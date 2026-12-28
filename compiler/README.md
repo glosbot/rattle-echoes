@@ -8,7 +8,7 @@ python3 tools/rattle.py run maker build hello_box
 
 | | |
 | --- | --- |
-| Runs on | Linux on x86-64 with AVX2, also Ubuntu in WSL on Windows. Nothing has to be installed beside Python 3.11 |
+| Runs on | Linux on x86-64 with AVX2, also Ubuntu in WSL on Windows. Nothing has to be installed beside Python 3.11.4 or newer |
 | Size | 31 MB, unpacked 123 MB |
 | Made from | [commit `3237c1496bb7566637d2bacf51c67d8c984d4e56`](https://github.com/anthropics/rattle/commit/3237c1496bb7566637d2bacf51c67d8c984d4e56), with its own `bootstrap.sh`, without any change |
 | SHA-256 of this file | `48c1ea42efe68014cc4c9a49f0b489fc902a481c4105ff72115eddf19970aec8` |

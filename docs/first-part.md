@@ -34,7 +34,7 @@ channel = "nightly-2026-08-15"
 
 ## 2. The program
 
-`src/main.rs`:
+`src/main.rs`. As it stands on this page it is under the [MIT licence](../LICENSE.md#mit-license): copy it and make it your own. The kernel that it calls keeps its licence.
 
 ```rust
 //! An angle bracket with four holes, as a STEP file: `cargo run --example bracket` writes bracket.step.

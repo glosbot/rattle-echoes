@@ -7,6 +7,7 @@ const HTML: &str = "text/html; charset=utf-8";
 const CSS: &str = "text/css; charset=utf-8";
 const JS: &str = "text/javascript; charset=utf-8";
 const JSON: &str = "application/json";
+const TEXT: &str = "text/plain; charset=utf-8";
 
 /// The address of each file, its media type and its text.
 #[rustfmt::skip]
@@ -74,6 +75,7 @@ pub(crate) const FILES: &[(&str, &str, &str)] = &[
     ("/viewer3d/viewcube.js", JS, include_str!("../viewer3d/viewcube.js")),
     ("/viewer3d/viewer3d.css", CSS, include_str!("../viewer3d/viewer3d.css")),
     ("/viewer3d/viewer3d.js", JS, include_str!("../viewer3d/viewer3d.js")),
+    ("/vendor/three/LICENSE", TEXT, include_str!("../third_party/three/LICENSE")),
     ("/vendor/three/build/three.module.js", JS, include_str!("../third_party/three/three.module.min.js")),
     ("/vendor/three/build/three.core.min.js", JS, include_str!("../third_party/three/three.core.min.js")),
     ("/vendor/three/examples/jsm/environments/RoomEnvironment.js", JS, include_str!("../third_party/three/RoomEnvironment.js")),

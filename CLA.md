@@ -1,7 +1,5 @@
 # Contributor licence agreement
 
-**Draft. Not legal advice. To be reviewed by a lawyer before the first outside contribution is accepted.**
-
 This agreement is between you (the person sending a contribution) and Sina Solaimanpour, the owner of RattleEchoes (the "owner"). It covers every contribution you send to RattleEchoes: code, documentation, tests, designs or any other material you submit through a pull request, patch, issue or other channel the project uses.
 
 1. **You keep ownership.** You keep the copyright and any other rights you have in your contribution. Nothing here transfers ownership to the owner.

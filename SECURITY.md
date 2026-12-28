@@ -1,6 +1,6 @@
 # A hole in it
 
-Please do not open a public issue. On GitHub choose **Security**, then **Report a vulnerability**. You get an answer there.
+Please do not open a public issue. On GitHub choose **Security**, then **Report a vulnerability**, or write to admin@glosbot.ai. You get an answer there.
 
 What counts: a file or an input that makes the kernel do more than return an error. The places to look first are the readers in [`kernel/io`](kernel/io/README.md): STEP, zip, PNG, JSON, fonts and the store.
 

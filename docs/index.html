@@ -138,7 +138,7 @@ footer p { max-width: 82ch; }
   <li><img src="pictures/flange-3.png" width="840" height="640" alt="The same with a rounded corner between disc and neck"><code>feature::fillet</code> <span>the corner, 6 mm</span></li>
   <li><img src="pictures/flange-4.png" width="840" height="640" alt="The same with two bevelled rims"><code>feature::chamfer</code> <span>both rims, 1.5 mm</span></li>
 </ol>
-<div class="says"><span>$ cargo run --example flange</span><br>15 faces, 77729.717 mm³ of material</div>
+<div class="says"><span>kernel$ cargo run --example flange</span><br>15 faces, 77729.717 mm³ of material</div>
 <p>An agent cannot trust a picture, but it can check a number. This one is the same as worked out by hand: <a href="https://github.com/glosbot/rattle-echoes/blob/main/kernel/echoes_kernel/examples/flange.rs">the program</a>, <a href="https://github.com/glosbot/rattle-echoes/blob/main/kernel/echoes_kernel/tests/examples.rs">its test</a>.</p>
 </section>
 
@@ -185,7 +185,7 @@ footer p { max-width: 82ch; }
 
 <section>
 <h2>A car, cell by cell</h2>
-<p>An electric SUV of 3,388 solids: battery, drive units, air springs, seats, panels, lamps. No two of them share space.</p>
+<p>An electric SUV of 3,388 solids: battery, drive units, air springs, seats, panels, lamps. No two of them share more than a cubic millimetre.</p>
 <figure>
   <video controls playsinline preload="none" poster="pictures/electric_suv-apart.webp" width="1440" height="810" aria-label="The electric SUV comes together, from the cells of its battery to its painted panels and lamps" src="electric_suv.mp4"></video>
   <figcaption>One minute, without sound. <a href="https://github.com/glosbot/rattle-echoes/blob/main/docs/designs/electric_suv.md">The SUV and what was checked</a></figcaption>
@@ -234,7 +234,7 @@ footer p { max-width: 82ch; }
     <dt>Triangles that know their surface</dt>
     <dd>Cutting works on triangles. Faces, edges and volumes come from the exact surface behind them, so a hole stays a cylinder.</dd>
     <dt>Decisions without rounding</dt>
-    <dd>Left or right, inside or outside: the answer is always the exact one, so two answers never contradict each other.</dd>
+    <dd>On which side of a line or of a flat triangle a point lies: the answer is always the exact one, so two answers never contradict each other. The triangles of a curved face lie up to 0.002 mm beside it.</dd>
     <dt>An error, not a guess</dt>
     <dd>What cannot be done says why. What nobody has written yet says that. A wrong body without an error is a bug.</dd>
   </dl>
@@ -285,7 +285,7 @@ cd rattle-echoes
 python3 tools/rattle.py run maker build hello_box
 <span># settings, 3D view and files in your browser</span>
 python3 tools/rattle.py run app</pre>
-    <p>On Linux, or in Ubuntu on Windows. Rattle's compiler is in the repository, nothing else has to be installed. Elsewhere Rust does it. <a href="https://github.com/glosbot/rattle-echoes/blob/main/docs/start.md">The first time, step by step</a>.</p>
+    <p>On Linux, or in Ubuntu on Windows, with an x86-64 processor that has AVX2 and Python 3.11.4 or newer. Rattle's compiler is in the repository, nothing else has to be installed. Elsewhere Rust does it. <a href="https://github.com/glosbot/rattle-echoes/blob/main/docs/start.md">The first time, step by step</a>.</p>
     <p>Full native support comes with glOS, which will be released as source available soon.</p>
   </div>
   <div>
@@ -298,7 +298,7 @@ python3 tools/rattle.py run app</pre>
 
 </main>
 <footer>
-<p><a href="https://github.com/glosbot/rattle-echoes/blob/main/LICENSE.md">Source available</a>. The kernel is free for hobby, learning, experiments and research; work for money needs <a href="https://github.com/glosbot/rattle-echoes/blob/main/COMMERCIAL.md">a contract</a>. Everything around the kernel is under the MIT licence.</p>
+<p><a href="https://github.com/glosbot/rattle-echoes/blob/main/LICENSE.md">Source available</a>. The kernel is free for hobby, learning, experiments and public research, and the files that you make that way are yours; work for money needs <a href="https://github.com/glosbot/rattle-echoes/blob/main/COMMERCIAL.md">a contract</a>. Everything around the kernel is under the MIT licence.</p>
 <p>The framework is independent work that follows the names and the order of Autodesk Fusion's programming interface; it does not belong to Autodesk. OpenCascade and OpenSCAD are named to say what results were compared with. This project has no connection with any of them.</p>
 </footer>
 </body>

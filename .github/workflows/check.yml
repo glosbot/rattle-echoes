@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: ${{ github.event_name == 'workflow_dispatch' && 120 || 30 }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
       - name: Form
         run: cargo fmt --all --check
       - name: Lint
@@ -46,7 +46,7 @@ jobs:
       run:
         working-directory: kernel
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
       - name: Rules and words
         run: python3 -B ../tools/lint.py
       - name: Is the validation report the newest?

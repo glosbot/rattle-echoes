@@ -30,8 +30,8 @@ READ, MISSING = 'in the code', ('being written', 'missing')
 NEEDED = ('everyday modelling', 'often wanted', 'special fields')
 # Where the pages lie, seen from the report.
 PLACES = {'list': 'operations.md', 'how': 'checking.md', 'kernel': '../kernel', 'spec': '../.agent/specs/04_validation_report.md',
-          'prove': 'cd kernel && RATTLE=/path/to/rattle python3 prove.py prove', 'write': 'python3 tools/validation.py',
-          'test': 'cd kernel && cargo test --release --workspace'}
+          'faults': '../examples/made/faults', 'prove': '(cd kernel && RATTLE=/path/to/rattle python3 prove.py prove)', 'write': 'python3 tools/validation.py',
+          'test': '(cd kernel && cargo test --release --workspace)'}
 
 
 def read(kernel):
@@ -151,8 +151,9 @@ def to_write(lines):
             yield from [f'#### {needed[0].upper() + needed[1:]}', '', *table(['Operation', 'There', 'Missing'], rows, right=(1,))]
 
 
-def report(lines, files, places=PLACES, more=()):
-    """The text of the report. `files` are those of the kernel that WANTED fits. `more` stands after the summary."""
+def report(lines, files, places=PLACES, more=(), notes=0):
+    """The text of the report. `files` are those of the kernel that WANTED fits. `more` stands after the summary. `notes` is the
+    number of files in which the faults are written down that were met while the examples were made."""
     lines, state = list(lines), list(proved.state(files))
     count = collections.Counter(line.state for line in lines)
     unchecked = [[line.operation, line.variant] for line in lines if line.state == READ]
@@ -197,6 +198,10 @@ def report(lines, files, places=PLACES, more=()):
         f'### Known faults: {len(tests)} open tests', '',
         'These tests are left out of the usual run because their answer is wrong or not understood yet.', '',
         *table(['Test', 'What is wrong'], [[f'[`{test}`]({kernel}/{name})', reason] for name, test, reason in tests]),
+        *([f'### Faults met in the examples: {notes} notes', '',
+           f'Whoever drew [the examples]({places["faults"].removesuffix("/made/faults")}) wrote down what the kernel refused or got wrong, in [one file for each operation]({places["faults"]}). '
+           'Some are serious: a STEP file that another program reads as another shape, without an error; a panic; a call that takes minutes. '
+           'They were not tried again since, so some may be repaired by now. Read the note of an operation before you rely on it.', ''] if notes else []),
         '## Check it yourself', '',
         '```', f'{places["test"]}     # what is compared and tested, more than an hour',
         f'{places["prove"]}     # the proofs that are missing or out of date',
@@ -205,7 +210,7 @@ def report(lines, files, places=PLACES, more=()):
 
 
 def main():
-    text, file = report(lines_of((TOP / 'docs/operations.md').read_text(encoding='utf-8')), read(TOP / 'kernel')), TOP / REPORT
+    text, file = report(lines_of((TOP / 'docs/operations.md').read_text(encoding='utf-8')), read(TOP / 'kernel'), notes=len(list((TOP / 'examples/made/faults').glob('*.md')))), TOP / REPORT
     if sys.argv[1:] == ['check']:
         same = file.exists() and file.read_text(encoding='utf-8') == text
         print(f'{REPORT}: {"up to date" if same else "out of date. python3 tools/validation.py writes it anew"}')

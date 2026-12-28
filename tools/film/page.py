@@ -7,7 +7,8 @@
 
 DESIGN.glb holds one node for every part, with `stage` and `group` in its notes, and the plan in the notes of the file.
 STORY.js says what comes when; it may be several files, one after the other. With --modules the notes of the file also hold a
-`kit`, and big parts move as whole pieces. FOLDER holds three.core.min.js and three.module.min.js (three.js 0.180, MIT).
+`kit`, and big parts move as whole pieces. FOLDER holds three.core.min.js, three.module.min.js and LICENSE
+(three.js 0.180, MIT). The page gets the text of that licence too: whoever passes it on, passes on three.js.
 Nothing but Python is needed, 3.11 or newer."""
 import array
 import base64
@@ -162,7 +163,10 @@ def plain(folder):
     module = module[:last.start()] + 'return{...core,' + ','.join(f'{new}:{old}' for old, new in words(last[1])) + '}'
     if re.search(r'\b(?:import|export)\s*\{', module):
         raise ValueError(f'{folder}: this three.js is built in another way')
-    return f'const THREE=(()=>{{const core=(()=>{{{core}}})();{module}}})();'
+    licence = (folder / 'LICENSE').read_text('utf-8').strip()
+    if '*/' in licence:
+        raise ValueError(f'{folder}/LICENSE cannot stand in a comment')
+    return f'/*!\nthree.js\n\n{licence}\n*/\nconst THREE=(()=>{{const core=(()=>{{{core}}})();{module}}})();'
 
 
 def main(given):
@@ -173,8 +177,8 @@ def main(given):
         print(__doc__)
         return 2
     design, *stories, out = map(pathlib.Path, given)
-    if not (three / 'three.core.min.js').is_file():
-        print(f'No three.js in {three}. Say where it is with --three FOLDER')
+    if missing := [name for name in ('three.core.min.js', 'three.module.min.js', 'LICENSE') if not (three / name).is_file()]:
+        print(f'{", ".join(missing)} of three.js missing in {three}. Say where it is with --three FOLDER')
         return 1
     own = {file.name: file for file in (HERE / 'src').glob('[2-9]-*.js')}
     if modules:

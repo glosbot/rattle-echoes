@@ -56,6 +56,8 @@ JUDGED operation=cut case=square_hole judge=opencascade box=0.0e0 area=2.3e-16 v
 
 82 cases have a wider limit for some of their numbers, nearly always because a judge itself is less exact there. The reason stands in the file and in what the test prints.
 
+In 191 cases OpenSCAD is not sure of its own number to the limit in the table. It only knows flat facets, so a round body is measured with three numbers of facets, and what the last step still changes, doubled, is written down as its uncertainty. There that is the limit: at most 0.07 % of a volume, an area or a moment of inertia, 0.012 mm for a place, and 0.025 mm² or mm³ for the rest. The test prints it as `limit=`. Where OpenCascade answers too, its own comparison keeps the limit of the table.
+
 ## Look for yourself
 
 In `kernel`:

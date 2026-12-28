@@ -1,7 +1,11 @@
 src/functions/ is copied from Rattle (https://github.com/anthropics/rattle), commit
 3237c1496bb7566637d2bacf51c67d8c984d4e56, library/core/src/num/elementary. Copyright 2026 Anthropic PBC, Apache-2.0,
 see rattle/LICENSE. It was changed here: plain Rust and functions of its own, without the contracts, and without what the
-kernel doesn't use. pair.rs is our own, and shared.rs is Rattle's common.rt. Its NOTICE says of these files:
+kernel doesn't use. pair.rs is our own, and shared.rs is Rattle's common.rt. The NOTICE of Rattle says:
+
+This product includes software developed at Anthropic PBC.
+
+And of these files:
 
 LLVM's libc, commit acfb7759cf64
 Apache-2.0 with LLVM's exceptions. See llvm-libc/LICENSE.TXT.

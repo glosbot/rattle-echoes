@@ -1,6 +1,6 @@
 # Files in and out
 
-Bytes in, bytes out: nothing here opens a file, knows the time or draws a random number, so the same input gives the same file. A damaged file is an error that says where, never a crash.
+Bytes in, bytes out: nothing here opens a file, knows the time or draws a random number, so the same input gives the same file. A damaged file has to be an error that says where, not a crash: thousands of files with random damage are tried in `tests/damaged.rs`, which is no proof.
 
 | Module | Reads | Writes |
 | --- | --- | --- |

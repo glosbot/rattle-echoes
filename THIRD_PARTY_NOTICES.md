@@ -4,7 +4,7 @@ Everything else in this repository is under [our own licences](LICENSE.md). What
 
 ## Source
 
-[`kernel/num/src/functions`](kernel/num/src/functions) (sine, cosine, logarithm and so on) comes from the library of [Rattle](https://github.com/anthropics/rattle), copyright 2026 Anthropic PBC, Apache License 2.0, and was changed here. Rattle took parts of it from others. [The notice](kernel/num/third_party/NOTICE) says which file has what from whom.
+[`kernel/num/src/functions`](kernel/num/src/functions) (sine, cosine, logarithm and so on) comes from the library of [Rattle](https://github.com/anthropics/rattle), copyright 2026 Anthropic PBC, Apache License 2.0, and was changed here. Only `pair.rs` in it is our own, under the licence of the kernel. Rattle took parts of the rest from others. [The notice](kernel/num/third_party/NOTICE) says which file has what from whom.
 
 | From | Licence | Text |
 | --- | --- | --- |
@@ -14,21 +14,32 @@ Everything else in this repository is under [our own licences](LICENSE.md). What
 | Arm's optimized routines | MIT, or Apache-2.0 with LLVM exceptions | [LICENSE](kernel/num/third_party/arm-optimized-routines/LICENSE) |
 | Go | BSD-3-Clause | [LICENSE](kernel/num/third_party/go/LICENSE) |
 | Julia | MIT | [LICENSE](kernel/num/third_party/julia/LICENSE) |
+| musl | MIT | [COPYRIGHT](kernel/num/third_party/musl/COPYRIGHT) |
+| SLEEF | BSL-1.0 | [LICENSE.txt](kernel/num/third_party/sleef/LICENSE.txt) |
 | Unicode, Inc. | Unicode License v3 | [LICENSE](kernel/third_party/unicode/LICENSE) |
 
 From Unicode are no programs, only [`tables.rs` for fonts](kernel/io/src/font/shape/tables.rs) and [`tables.rs` for the directions of writing](kernel/sketch/src/letters/bidi/tables.rs): what Unicode 15.1 says of its characters, put together by our own scripts.
 
-These licences allow use inside a program under other terms. The files keep their own heads, and you may use them under these licences alone.
+These licences allow use inside a program under other terms. The files keep their own heads, and you may use them, all but `pair.rs`, under these licences alone.
 
 ## Rattle's compiler
 
 [`compiler/rattle-3237c149.tar.xz`](compiler/README.md) is the compiler and the library of Rattle, copyright 2026 Anthropic PBC, Apache License 2.0. We built it, unchanged, from commit `3237c1496bb7566637d2bacf51c67d8c984d4e56`. The package holds its licence, its notice and those of all that it was built from. You may use it under these licences alone, for money too.
 
-A program that Rattle builds contains parts of its library, under Apache-2.0.
+A program that Rattle builds contains parts of its library, under Apache-2.0 and the licences of those that it was built from.
+
+## When you pass on a program
+
+A compiled program holds the kernel and parts of others. Whoever passes one on, for a purpose that [the licence](LICENSE.md) or a contract allows, gives these texts along:
+
+- `LICENSE.md`, `kernel/LICENSE`, `kernel/NOTICE` and this page;
+- the folders `kernel/num/third_party` and `kernel/third_party`;
+- `app/third_party/three/LICENSE`, when the page is in it;
+- `LICENSE`, `NOTICE` and the files that they name out of the package in `compiler/`, when Rattle built it. With Rust: the notices of Rust's own library.
 
 ## The 3D view
 
-[`app/third_party/three/`](app/third_party/three) is a part of [three.js](https://github.com/mrdoob/three.js) 0.180.0, unchanged, copyright 2010-2025 three.js authors, MIT License: [LICENSE](app/third_party/three/LICENSE). [`tools/film`](tools/film/README.md) puts it, with its notice, into each page that it makes.
+[`app/third_party/three/`](app/third_party/three) is a part of [three.js](https://github.com/mrdoob/three.js) 0.180.0, unchanged, copyright 2010-2025 three.js authors, MIT License: [LICENSE](app/third_party/three/LICENSE). [`tools/film`](tools/film/README.md) puts it, with its licence, into each page that it makes, and our page gives the licence under `/vendor/three/LICENSE`.
 
 ## The example designs
 

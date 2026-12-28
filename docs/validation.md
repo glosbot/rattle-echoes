@@ -392,10 +392,14 @@ These tests are left out of the usual run because their answer is wrong or not u
 | [`patterns_open_places`](../kernel/feature/tests/judged_patterns_places.rs) | the judges cut an edge where another solid of the same body touches a part of it, the kernel does not |
 | [`a_side_where_the_surface_turns_by_more_than_a_right_angle_has_no_fold`](../kernel/geom/tests/spline_pieces.rs) | one triangle stands at 106° to the surface; the side would need more points |
 
+### Faults met in the examples: 61 notes
+
+Whoever drew [the examples](../examples) wrote down what the kernel refused or got wrong, in [one file for each operation](../examples/made/faults). Some are serious: a STEP file that another program reads as another shape, without an error; a panic; a call that takes minutes. They were not tried again since, so some may be repaired by now. Read the note of an operation before you rely on it.
+
 ## Check it yourself
 
 ```
-cd kernel && cargo test --release --workspace     # what is compared and tested, more than an hour
-cd kernel && RATTLE=/path/to/rattle python3 prove.py prove     # the proofs that are missing or out of date
+(cd kernel && cargo test --release --workspace)     # what is compared and tested, more than an hour
+(cd kernel && RATTLE=/path/to/rattle python3 prove.py prove)     # the proofs that are missing or out of date
 python3 tools/validation.py     # this report
 ```

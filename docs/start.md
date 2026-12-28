@@ -7,7 +7,7 @@ There are two ways, and both build the same source files:
 | | [With Rattle](#with-rattle) | [With Rust](#with-rust) |
 | --- | --- | --- |
 | You need | Linux on x86-64 with AVX2, or Ubuntu in WSL on Windows | a computer that Rust runs on |
-| To install | nothing beside git and Python 3.11: [the compiler is here](../compiler/README.md) | git, a C compiler, rustup |
+| To install | nothing beside git and Python 3.11.4 or newer: [the compiler is here](../compiler/README.md) | git, a C compiler, rustup |
 | First design after | about 1 minute | about 2 minutes, and the download of Rust |
 | Space on the disk | 0.7 GB | 1 GB |
 
@@ -22,7 +22,7 @@ wsl --install -d Ubuntu-24.04
 On Linux you have it already. See whether all is there:
 
 ```sh
-python3 --version                # 3.11 or newer
+python3 --version                # 3.11.4 or newer
 git --version
 grep -c avx2 /proc/cpuinfo       # any number but 0
 ```

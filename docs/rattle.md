@@ -4,7 +4,7 @@
 
 ## The compiler is here
 
-[`compiler/`](../compiler/README.md) holds it, ready to use. You need Linux on x86-64 (Ubuntu in WSL on Windows is one) and Python 3.11 or newer, and nothing else: no Rust, no download.
+[`compiler/`](../compiler/README.md) holds it, ready to use. You need Linux on x86-64 with AVX2 (Ubuntu in WSL on Windows is one) and Python 3.11.4 or newer, and nothing else: no Rust, no download.
 
 ```
 cd rattle-echoes

@@ -12,13 +12,13 @@
 
 A flange in four calls, by [one short file](kernel/echoes_kernel/examples/flange.rs). [A test](kernel/echoes_kernel/tests/examples.rs) compares its volume with the one worked out by hand. The letters are [bodies too](kernel/echoes_kernel/examples/letters.rs).
 
-**State: under construction.** Good for trying and for reading. Not good yet for a product.
+**State: under construction.** Good for trying and for reading. Not good yet for a product: [what is not checked, and what we know to be wrong](docs/validation.md#what-is-left).
 
-**Source available.** The kernel is free for hobby, learning, experiments and research. Work for money needs [a contract](COMMERCIAL.md). Everything around the kernel is under the MIT licence.
+**Source available.** The kernel is free for hobby, learning, experiments and public research, and [the files that you make](LICENSE.md#the-files-that-you-make) that way are yours. Work for money needs [a contract](COMMERCIAL.md). Everything around the kernel is under the MIT licence.
 
 ## Try it
 
-On Linux, or in Ubuntu on Windows (WSL), nothing has to be installed beside Python 3.11: Rattle's compiler [is in here](compiler/README.md), ready to use.
+On Linux, or in Ubuntu on Windows (WSL), on a PC with an x86-64 processor that has AVX2 (most since 2015), nothing has to be installed beside Python 3.11.4 or newer: Rattle's compiler [is in here](compiler/README.md), ready to use.
 
 ```
 git clone https://github.com/glosbot/rattle-echoes rattle-echoes

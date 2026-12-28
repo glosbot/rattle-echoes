@@ -16,6 +16,8 @@ use std::time::Duration;
 const LONGEST: usize = 1 << 18;
 /// How long a browser may take to say what it wants, and to take a piece of the answer.
 const PATIENCE: Duration = Duration::from_secs(20);
+/// Connections at a time. A browser opens about six. The next ones wait until the computer's queue is full.
+const MOST: usize = 64;
 
 /// The page, open on this computer.
 pub struct App {
@@ -50,11 +52,18 @@ impl App {
 
     /// Answers until the program is ended. A connection that breaks ends only itself.
     pub fn run(&self) -> Result<()> {
+        let open = Arc::new(());
         loop {
             let (stream, _) = self.listener.accept()?;
-            let (work, port) = (Arc::clone(&self.work), self.port);
+            while Arc::strong_count(&open) > MOST {
+                thread::sleep(Duration::from_millis(5));
+            }
+            let (work, port, one) = (Arc::clone(&self.work), self.port, Arc::clone(&open));
             // Its result says whether the browser was still there. If not, nobody is left to tell.
-            thread::Builder::new().spawn(move || talk(stream, port, &work))?;
+            thread::Builder::new().spawn(move || {
+                let _ = talk(stream, port, &work);
+                drop(one);
+            })?;
         }
     }
 }

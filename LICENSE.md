@@ -14,6 +14,15 @@ Whoever gets the kernel chooses the row that fits. The framework, the designs, t
 
 The licensor is Sina Solaimanpour. The texts of the licences count, not this summary.
 
+## The files that you make
+
+This is about the STEP, STL, 3MF and GLB files, the pictures and the drawings that you make with RattleEchoes.
+
+- **As a hobby, to learn, or for any other purpose that the table calls free: they are yours.** Keep them, print them, change them, give them away, publish them. We claim nothing in them.
+- **For work that is done for money: the contract decides**, also when you want to earn money later with a file that you made for free. [Ask first](COMMERCIAL.md). In a free trial you may make files to see whether it fits, not for your business.
+
+The program that you write for your own design is yours in both cases. What the example designs of this repository look like stays under the licence of their folder.
+
 ## MIT License
 
 This one is for everything outside of `kernel/`, except the files of others that [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) names.

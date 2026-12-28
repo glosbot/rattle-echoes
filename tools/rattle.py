@@ -9,7 +9,7 @@
     python3 tools/rattle.py check [CRATE]                   the same with their tests and examples, without starting them
     python3 tools/rattle.py test CRATE [WORDS]              run its tests; WORDS pick those with one of them in the name
 
-It needs Linux on x86-64 and Python 3.11, nothing else, and it downloads nothing. The first call unpacks the compiler into
+It needs Linux on x86-64 with AVX2 and Python 3.11.4 or newer, nothing else, and it downloads nothing. The first call unpacks the compiler into
 target/. RATTLE=FOLDER takes a checkout of Rattle with a compiler that you built yourself instead.
 
 `run` and `build` compile with all optimizations (-O3); FAST=no is quicker to compile and slower to run. The tests are not
@@ -35,6 +35,8 @@ def compiler():
     """The folder with the compiler: your own, or the one in this repository, unpacked once."""
     if 'RATTLE' in os.environ:
         return pathlib.Path(os.environ['RATTLE']).resolve()
+    if not fits(pathlib.Path('/proc/cpuinfo').read_text('utf-8', 'replace')):
+        raise build.Failed("this processor has no AVX2, and the compiler in this repository needs it. With Rust, cargo builds everything: docs/start.md")
     into = TOP / 'target/compiler' / CHECKSUM[:12]
     if not into.is_dir():
         with PACKED.open('rb') as file:
@@ -51,6 +53,11 @@ def compiler():
         except OSError:     # somebody else was faster
             shutil.rmtree(new)
     return next(into.iterdir())
+
+
+def fits(processor):
+    """Whether the processor can run the packed compiler, by the text of /proc/cpuinfo."""
+    return any('avx2' in line.split() for line in processor.splitlines() if line.startswith('flags'))
 
 
 def main():
@@ -74,7 +81,9 @@ def main():
 
 
 if __name__ == '__main__':
-    if (platform.system(), platform.machine()) != ('Linux', 'x86_64') or sys.version_info < (3, 11):
-        sys.exit('Rattle needs Linux on x86-64, and this tool Python 3.11. On Windows, Ubuntu in WSL is one. With Rust, cargo builds everything.')
+    # Python unpacks without surprises since 3.11.4: `data_filter`.
+    if (platform.system(), platform.machine()) != ('Linux', 'x86_64') or sys.version_info < (3, 11) or not hasattr(tarfile, 'data_filter'):
+        sys.exit(f'Rattle needs Linux on x86-64, and this tool Python 3.11.4 or newer. This is {platform.system()} on {platform.machine()} with Python '
+                 f'{platform.python_version()}. On Windows, Ubuntu in WSL is a Linux. With Rust, cargo builds everything: docs/start.md')
     import build
     build.start(main)

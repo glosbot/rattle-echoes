@@ -16,7 +16,7 @@ Small changes are welcome as a pull request. For a large one, open an issue firs
 
 4. Say in the pull request what you ran and what you did not run.
 
-A new operation: [the way step by step](.agent/skills/01_add_an_operation.md). A new design: keep it in [a project of your own](docs/your-own-design.md). The three here are examples, and more of them make the repository heavier, not better.
+A new operation: [the way step by step](.agent/skills/01_add_an_operation.md). A new design: keep it in [a project of your own](docs/your-own-design.md). Those here are examples, and more of them make the repository heavier, not better.
 
 **Do not read or copy the source of other geometry kernels for it.** Books, papers and what you measure on results are fine. Copied source needs a question first, see [the rule](kernel/CONTRIBUTING.md#copied-source).
 

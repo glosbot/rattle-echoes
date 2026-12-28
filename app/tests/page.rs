@@ -38,6 +38,16 @@ fn ask(line: &str, more: &str, body: &str) -> (u16, String, Vec<u8>) {
     (status, head, bytes[end + 4..].to_vec())
 }
 
+/// A page of somebody else can open connections and say nothing. Up to the limit in `serve.rs` that stops nobody.
+#[test]
+fn silent_connections_do_not_block_the_page() {
+    let silent: Vec<TcpStream> =
+        (0..40).map(|_| TcpStream::connect(page().0.as_str()).expect("a connection")).collect();
+    assert_eq!(ask("GET /", "", "").0, 200);
+    drop(silent);
+    assert_eq!(ask("GET /", "", "").0, 200);
+}
+
 fn json(line: &str, more: &str, body: &str) -> Json {
     let (status, _, body) = ask(line, more, body);
     assert_eq!(status, 200, "{line}: {}", String::from_utf8_lossy(&body));
@@ -90,6 +100,9 @@ fn the_page_has_all_that_it_names() {
     }
     assert!(seen.len() > 50, "only {seen:?}");
     assert!(seen.iter().any(|path| path.ends_with("three.core.min.js")));
+    let (status, _, licence) = ask("GET /vendor/three/LICENSE", "", "");
+    assert_eq!(status, 200);
+    assert!(String::from_utf8(licence).expect("a text").contains("Permission is hereby granted, free of charge"));
 }
 
 /// The address that `name` means in the file at `path`.
