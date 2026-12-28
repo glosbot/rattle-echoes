@@ -2,6 +2,8 @@
 
 <img src="docs/pictures/letters.png" width="560" alt="The letters C, A and D as thick solid bodies with bevelled edges">
 
+# [Open the web page](https://glosbot.github.io/rattle-echoes/)
+
 **CAD here means Coded Agentic Design.** You say what a part has to be. An agent writes it as a short program that you can read, and the kernel turns it into an exact solid and answers with numbers.
 
 **A geometry kernel**: sketch, extrude, revolve, loft, round, cut, measure, write STEP. **A framework on top of it**, in which a design is a program with settings, and **three designs** that show how. Without outside packages and without `unsafe`, in the part of the language that both [Rattle](https://github.com/anthropics/rattle) and Rust understand: either compiler is enough.
