@@ -1,0 +1,70 @@
+OK    sketch_shift_tangram_boat | Tray under the square | result solid, 4592.548668 mm3, 4966.247780 mm2, 10 faces, 24 edges
+OK    sketch_shift_tangram_boat | Main sail in the square | result solid, 1600.000000 mm3, 1186.274170 mm2, 5 faces, 9 edges
+OK    sketch_shift_tangram_boat | Fore sail in the square | result solid, 1600.000000 mm3, 1186.274170 mm2, 5 faces, 9 edges
+OK    sketch_shift_tangram_boat | Hull middle in the square | result solid, 800.000000 mm3, 673.137085 mm2, 5 faces, 9 edges
+OK    sketch_shift_tangram_boat | Hull filler in the square | result solid, 400.000000 mm3, 393.137085 mm2, 5 faces, 9 edges
+OK    sketch_shift_tangram_boat | Hull square in the square | result solid, 800.000000 mm3, 626.274170 mm2, 6 faces, 12 edges
+OK    sketch_shift_tangram_boat | Bow in the square | result solid, 400.000000 mm3, 393.137085 mm2, 5 faces, 9 edges
+OK    sketch_shift_tangram_boat | Stern in the square | result solid, 800.000000 mm3, 673.137085 mm2, 6 faces, 12 edges
+OK    sketch_shift_tangram_boat | Main sail | result solid, 1600.000000 mm3, 1186.274170 mm2, 5 faces, 9 edges
+OK    sketch_shift_tangram_boat | Fore sail | result solid, 1600.000000 mm3, 1186.274170 mm2, 5 faces, 9 edges
+OK    sketch_shift_tangram_boat | Hull middle | result solid, 800.000000 mm3, 673.137085 mm2, 5 faces, 9 edges
+OK    sketch_shift_tangram_boat | Hull filler | result solid, 400.000000 mm3, 393.137085 mm2, 5 faces, 9 edges
+OK    sketch_shift_tangram_boat | Hull square | result solid, 800.000000 mm3, 626.274170 mm2, 6 faces, 12 edges
+OK    sketch_shift_tangram_boat | Bow | result solid, 400.000000 mm3, 393.137085 mm2, 5 faces, 9 edges
+OK    sketch_shift_tangram_boat | Stern | result solid, 800.000000 mm3, 673.137085 mm2, 6 faces, 12 edges
+OK    sketch_shift_tangram_boat | Mast | result solid, 81.430082 mm3, 186.045117 mm2, 3 faces, 2 edges
+OK    sketch_shift_tangram_boat | Sea | result solid, 5115.185789 mm3, 4016.920307 mm2, 10 faces, 24 edges
+NOTE  sketch_shift_tangram_boat | Corners from the middle, all added up 508.729105 mm, expected 508.729105
+NOTE  sketch_shift_tangram_boat | Area of the seven pieces in the boat 1600.000000 mm², expected 1600.000000
+OK    sketch_shift_flyer | Body | result solid, 6680.000000 mm3, 2772.065184 mm2, 9 faces, 21 edges
+OK    sketch_shift_flyer | Wing | result solid, 2548.117320 mm3, 2155.630940 mm2, 8 faces, 18 edges
+OK    sketch_shift_flyer | Tail plane | result solid, 637.500000 mm3, 692.787355 mm2, 8 faces, 18 edges
+OK    sketch_shift_flyer | Tail fin | result solid, 184.000000 mm3, 266.012617 mm2, 6 faces, 12 edges
+OK    sketch_shift_flyer | Propeller blades | result solid, 312.480000 mm3, 547.345548 mm2, 36 faces, 90 edges
+OK    sketch_shift_flyer | Hub | result solid, 56.548668 mm3, 81.681409 mm2, 3 faces, 2 edges
+OK    sketch_shift_flyer | Axle | result solid, 56.548668 mm3, 119.380521 mm2, 3 faces, 2 edges
+OK    sketch_shift_flyer | Axle block | result solid, 45.424778 mm3, 73.132741 mm2, 10 faces, 24 edges
+OK    sketch_shift_flyer | Wheels | result solid, 471.238898 mm3, 502.654825 mm2, 6 faces, 4 edges
+OK    sketch_shift_flyer | Card | result solid, 14389.079633 mm3, 15051.911486 mm2, 10 faces, 24 edges
+OK    sketch_shift_flyer | Drawn half | mark solid, 144.912564 mm3, 595.358219 mm2, 30 faces, 20 edges
+OK    sketch_shift_flyer | Mirrored copy | result solid, 144.912564 mm3, 595.358219 mm2, 30 faces, 20 edges
+NOTE  sketch_shift_flyer | Wood of the whole wing 2548.117320 mm³, expected 2548.117320
+OK    sketch_shift_sample_fan | The card as drawn | before solid, 1226.824320 mm3, 1984.572536 mm2, 7 faces, 14 edges
+OK    sketch_shift_sample_fan | Drawing of the card | mark solid, 105.407589 mm3, 473.567555 mm2, 13 faces, 8 edges
+OK    sketch_shift_sample_fan | Card 1 | result solid, 1226.824320 mm3, 1984.572536 mm2, 7 faces, 14 edges
+OK    sketch_shift_sample_fan | Card 2 | result solid, 1226.824320 mm3, 1984.572536 mm2, 7 faces, 14 edges
+OK    sketch_shift_sample_fan | Card 3 | result solid, 1226.824320 mm3, 1984.572536 mm2, 7 faces, 14 edges
+OK    sketch_shift_sample_fan | Card 4 | result solid, 1226.824320 mm3, 1984.572536 mm2, 7 faces, 14 edges
+OK    sketch_shift_sample_fan | Card 5 | result solid, 1226.824320 mm3, 1984.572536 mm2, 7 faces, 14 edges
+OK    sketch_shift_sample_fan | Card 6 | result solid, 1226.824320 mm3, 1984.572536 mm2, 7 faces, 14 edges
+OK    sketch_shift_sample_fan | Card 7 | result solid, 1226.824320 mm3, 1984.572536 mm2, 7 faces, 14 edges
+OK    sketch_shift_sample_fan | Rivet | result solid, 219.371132 mm3, 223.995556 mm2, 3 faces, 2 edges
+OK    sketch_shift_sample_fan | Rivet head above | result solid, 55.417694 mm3, 137.224767 mm2, 3 faces, 2 edges
+OK    sketch_shift_sample_fan | Rivet head below | result solid, 55.417694 mm3, 137.224767 mm2, 3 faces, 2 edges
+NOTE  sketch_shift_sample_fan | Card 1 is as large as the drawn one 1226.824320 mm³, expected 1226.824320
+NOTE  sketch_shift_sample_fan | Card 2 is as large as the drawn one 1226.824320 mm³, expected 1226.824320
+NOTE  sketch_shift_sample_fan | Card 3 is as large as the drawn one 1226.824320 mm³, expected 1226.824320
+NOTE  sketch_shift_sample_fan | Card 4 is as large as the drawn one 1226.824320 mm³, expected 1226.824320
+NOTE  sketch_shift_sample_fan | Card 5 is as large as the drawn one 1226.824320 mm³, expected 1226.824320
+NOTE  sketch_shift_sample_fan | Card 6 is as large as the drawn one 1226.824320 mm³, expected 1226.824320
+NOTE  sketch_shift_sample_fan | Card 7 is as large as the drawn one 1226.824320 mm³, expected 1226.824320
+NOTE  sketch_shift_sample_fan | Angle between first and last card 100.000000 deg, expected 100.000000
+OK    sketch_shift_heart_dishes | Heart as drawn | before solid, 1821.602946 mm3, 2070.444343 mm2, 6 faces, 12 edges
+OK    sketch_shift_heart_dishes | Dish 1 floor | result solid, 1821.602946 mm3, 2070.444343 mm2, 6 faces, 12 edges
+OK    sketch_shift_heart_dishes | Dish 1 wall | result solid, 1897.381629 mm3, 2325.725396 mm2, 10 faces, 24 edges
+OK    sketch_shift_heart_dishes | Dish 2 floor | result solid, 1024.651657 mm3, 1211.282705 mm2, 6 faces, 12 edges
+OK    sketch_shift_heart_dishes | Dish 2 wall | result solid, 800.457875 mm3, 1308.220535 mm2, 10 faces, 24 edges
+OK    sketch_shift_heart_dishes | Dish 3 floor | result solid, 576.366557 mm3, 716.339843 mm2, 6 faces, 12 edges
+OK    sketch_shift_heart_dishes | Dish 3 wall | result solid, 337.693166 mm3, 735.874051 mm2, 10 faces, 24 edges
+OK    sketch_shift_heart_dishes | Card | result solid, 4335.809725 mm3, 6092.203522 mm2, 10 faces, 24 edges
+OK    sketch_shift_heart_dishes | Drawing on the card | mark solid, 62.540664 mm3, 316.724560 mm2, 12 faces, 8 edges
+OK    sketch_shift_heart_dishes | Smaller copies | result solid, 82.084622 mm3, 418.465587 mm2, 24 faces, 16 edges
+OK    sketch_shift_heart_dishes | Board | result solid, 17457.292007 mm3, 12594.292007 mm2, 10 faces, 24 edges
+NOTE  sketch_shift_heart_dishes | Floor of dish 1 910.801473 mm², expected 910.801473
+NOTE  sketch_shift_heart_dishes | Floor of dish 2 512.325829 mm², expected 512.325829
+NOTE  sketch_shift_heart_dishes | Floor of dish 3 288.183279 mm², expected 288.183279
+EQUAL   sketch_shift_flyer | 23 solids, 25525.850528 mm3, 22857.960844 mm2
+EQUAL   sketch_shift_heart_dishes | 16 solids, 28333.340183 mm3, 27472.847987 mm2
+EQUAL   sketch_shift_sample_fan | 10 solids, 8917.976764 mm3, 14390.452846 mm2
+EQUAL   sketch_shift_tangram_boat | 17 solids, 22589.164539 mm3, 19431.954903 mm2

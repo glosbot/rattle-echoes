@@ -1,0 +1,369 @@
+# Written by judges/judge.py on 2026-12-25. Do not change it by hand.
+operation surfaces_curvature
+about Curvature at a point of a surface: the smallest and the largest, their mean and their product, and the normal.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case plane
+why Flat: nothing bends.
+param kind plane
+param sizes 0.0
+param at 3.0 -4.0
+param origin 1 2 3
+kind numbers
+cannot openscad OpenSCAD has flat facets, which have no curvature
+value opencascade least 0 0.0
+value opencascade most 0 0.0
+value opencascade mean 0 0.0
+value opencascade gauss 0 0.0
+value opencascade nx 0 0.0
+value opencascade ny 0 0.0
+value opencascade nz 0 1.0
+value formula least 0 0.0
+value formula most 0 0.0
+value formula mean 0 0.0
+value formula gauss 0 0.0
+value formula nx 0 0.0
+value formula ny 0 0.0
+value formula nz 0 1.0
+end
+case cylinder
+why Bent one way, straight the other.
+param kind cylinder
+param sizes 8.0
+param at 1.0 5.0
+param origin 1 2 3
+kind numbers
+cannot openscad OpenSCAD has flat facets, which have no curvature
+value opencascade radius 0 8.0
+value opencascade least 0 -0.125
+value opencascade most 0 0.0
+value opencascade mean 0 -0.0625
+value opencascade gauss 0 -0.0
+value opencascade nx 0 0.5403023058681398
+value opencascade ny 0 0.8414709848078965
+value opencascade nz 0 -0.0
+value formula radius 0 8.0
+value formula least 0 -0.125
+value formula most 0 0.0
+value formula mean 0 -0.0625
+value formula gauss 0 -0.0
+value formula nx 0 0.5403023058681398
+value formula ny 0 0.8414709848078965
+value formula nz 0 0.0
+end
+case ball
+why The same in all directions.
+param kind sphere
+param sizes 5.0
+param at 0.7 0.4
+param origin 1 2 3
+kind numbers
+cannot openscad OpenSCAD has flat facets, which have no curvature
+value opencascade radius 0 5.0
+value opencascade least 0 -0.2
+value opencascade most 0 -0.19999999999999996
+value opencascade mean 0 -0.19999999999999998
+value opencascade gauss 0 0.039999999999999994
+value opencascade nx 0 0.7044663052755918
+value opencascade ny 0 0.5933637833613874
+value opencascade nz 0 0.38941834230865047
+value formula radius 0 5.0
+value formula least 0 -0.2
+value formula most 0 -0.2
+value formula mean 0 -0.2
+value formula gauss 0 0.04000000000000001
+value formula nx 0 0.7044663052755917
+value formula ny 0 0.5933637833613874
+value formula nz 0 0.3894183423086505
+end
+case cone
+why The radius across the slanted line counts, not the one of the circle.
+param kind cone
+param sizes 6.0 0.4
+param at 0.5 2.0
+param origin 1 2 3
+kind numbers
+cannot openscad OpenSCAD has flat facets, which have no curvature
+value opencascade radius 0 7.432283510048285
+value opencascade least 0 -0.13454815046385432
+value opencascade most 0 0.0
+value opencascade mean 0 -0.06727407523192716
+value opencascade gauss 0 -0.0
+value opencascade nx 0 0.808307066774345
+value opencascade ny 0 0.44158016313715576
+value opencascade nz 0 -0.3894183423086505
+value formula radius 0 7.432283510048284
+value formula least 0 -0.13454815046385435
+value formula most 0 0.0
+value formula mean 0 -0.06727407523192717
+value formula gauss 0 -0.0
+value formula nx 0 0.8083070667743452
+value formula ny 0 0.4415801631371558
+value formula nz 0 -0.3894183423086505
+end
+case ring_outside
+why Outside of a ring: bent away both ways.
+param kind torus
+param sizes 12.0 4.0
+param at 0.3 0.0
+param origin 1 2 3
+kind numbers
+cannot openscad OpenSCAD has flat facets, which have no curvature
+value opencascade radius 0 4.0
+value opencascade least 0 -0.25
+value opencascade most 0 -0.0625
+value opencascade mean 0 -0.15625
+value opencascade gauss 0 0.015625
+value opencascade nx 0 0.955336489125606
+value opencascade ny 0 0.29552020666133955
+value opencascade nz 0 -0.0
+value formula radius 0 4.0
+value formula least 0 -0.25
+value formula most 0 -0.0625
+value formula mean 0 -0.15625
+value formula gauss 0 0.015625
+value formula nx 0 0.955336489125606
+value formula ny 0 0.29552020666133955
+value formula nz 0 0.0
+end
+case ring_inside
+why Inside of a ring: a saddle.
+param kind torus
+param sizes 12.0 4.0
+param at 0.3 3.141592653589793
+param origin 1 2 3
+kind numbers
+cannot openscad OpenSCAD has flat facets, which have no curvature
+value opencascade radius 0 4.0
+value opencascade least 0 -0.25
+value opencascade most 0 0.125
+value opencascade mean 0 -0.0625
+value opencascade gauss 0 -0.03125
+value opencascade nx 0 -0.955336489125606
+value opencascade ny 0 -0.29552020666133955
+value opencascade nz 0 0.0
+value formula radius 0 4.0
+value formula least 0 -0.25
+value formula most 0 0.125
+value formula mean 0 -0.0625
+value formula gauss 0 -0.03125
+value formula nx 0 -0.955336489125606
+value formula ny 0 -0.29552020666133955
+value formula nz 0 0.0
+end
+case ring_on_top
+why On top of a ring one of the two is nothing.
+param kind torus
+param sizes 12.0 4.0
+param at 0.3 1.5707963267948966
+param origin 1 2 3
+kind numbers
+cannot openscad OpenSCAD has flat facets, which have no curvature
+value opencascade radius 0 4.0
+value opencascade least 0 -0.25
+value opencascade most 0 -5.1026949964473055e-18
+value opencascade mean 0 -0.125
+value opencascade gauss 0 1.2756737491118264e-18
+value opencascade nx 0 5.849748867581718e-17
+value opencascade ny 0 1.809539375855869e-17
+value opencascade nz 0 1.0
+value formula radius 0 4.0
+value formula least 0 -0.25
+value formula most 0 0.0
+value formula mean 0 -0.125
+value formula gauss 0 -0.0
+value formula nx 0 0.0
+value formula ny 0 0.0
+value formula nz 0 1.0
+end
+case tiny
+why A ball of a hundredth of a millimetre.
+param kind sphere
+param sizes 0.01
+param at 2.0 -0.9
+param origin 1 2 3
+kind numbers
+cannot openscad OpenSCAD has flat facets, which have no curvature
+value opencascade radius 0 0.01
+value opencascade least 0 -100.0
+value opencascade most 0 -100.0
+value opencascade mean 0 -100.0
+value opencascade gauss 0 10000.0
+value opencascade nx 0 -0.2586810218620065
+value opencascade ny 0 0.5652283446377088
+value opencascade nz 0 -0.7833269096274833
+value formula radius 0 0.01
+value formula least 0 -100.0
+value formula most 0 -100.0
+value formula mean 0 -100.0
+value formula gauss 0 10000.0
+value formula nx 0 -0.25868102186200653
+value formula ny 0 0.5652283446377088
+value formula nz 0 -0.7833269096274834
+end
+case huge_far_away
+why A cylinder of a kilometre, far away.
+param kind cylinder
+param sizes 1000000.0
+param at 0.001 7.0
+param origin 100000.0 -200000.0 30000.0
+kind numbers
+cannot openscad OpenSCAD has flat facets, which have no curvature
+value opencascade radius 0 1000000.0
+value opencascade least 0 -1e-06
+value opencascade most 0 0.0
+value opencascade mean 0 -5e-07
+value opencascade gauss 0 -0.0
+value opencascade nx 0 0.9999995000000417
+value opencascade ny 0 0.0009999998333333417
+value opencascade nz 0 -0.0
+value formula radius 0 1000000.0
+value formula least 0 -1e-06
+value formula most 0 0.0
+value formula mean 0 -5e-07
+value formula gauss 0 -0.0
+value formula nx 0 0.9999995000000417
+value formula ny 0 0.0009999998333333417
+value formula nz 0 0.0
+end
+case spline
+why A place inside a spline surface.
+param kind spline
+param net 0.0 0.0 2.0
+param net 0.0 12.0 0.907192
+param net 0.0 24.0 -1.177002
+param net 0.0 36.0 -1.97496
+param net 10.0 0.0 4.732797
+param net 10.0 12.0 3.032149
+param net 10.0 24.0 1.176897
+param net 10.0 36.0 1.194474
+param net 20.0 0.0 2.939918
+param net 20.0 12.0 0.899925
+param net 20.0 24.0 -0.433481
+param net 20.0 36.0 0.396856
+param net 30.0 0.0 -1.338583
+param net 30.0 12.0 -3.395851
+param net 30.0 24.0 -3.996895
+param net 30.0 36.0 -2.48489
+param net 40.0 0.0 -2.708763
+param net 40.0 12.0 -4.458508
+param net 40.0 24.0 -4.232299
+param net 40.0 36.0 -2.277339
+param weights 1.0
+param at 0.3 0.6
+kind numbers
+cannot openscad OpenSCAD has flat facets, which have no curvature
+value opencascade radius 0 28.322045618162296
+value opencascade least 0 -0.035308184072647714
+value opencascade most 0 0.005952453156650207
+value opencascade mean 0 -0.014677865457998754
+value opencascade gauss 0 -0.00021017031173881844
+value opencascade nx 0 0.07870341495285585
+value opencascade ny 0 0.07941968318316237
+value opencascade nz 0 0.9937294835103991
+value formula radius 0 28.32204562313912
+value formula least 0 -0.03530818406644327
+value formula most 0 0.005952453164087429
+value formula mean 0 -0.01467786545117792
+value formula gauss 0 -0.0002101703119644816
+value formula nx 0 0.07870341495286873
+value formula ny 0 0.07941968318315709
+value formula nz 0 0.9937294835103985
+end
+case spline_behind
+why A place behind its inner knot.
+param kind spline
+param net 0.0 0.0 2.0
+param net 0.0 12.0 0.907192
+param net 0.0 24.0 -1.177002
+param net 0.0 36.0 -1.97496
+param net 10.0 0.0 4.732797
+param net 10.0 12.0 3.032149
+param net 10.0 24.0 1.176897
+param net 10.0 36.0 1.194474
+param net 20.0 0.0 2.939918
+param net 20.0 12.0 0.899925
+param net 20.0 24.0 -0.433481
+param net 20.0 36.0 0.396856
+param net 30.0 0.0 -1.338583
+param net 30.0 12.0 -3.395851
+param net 30.0 24.0 -3.996895
+param net 30.0 36.0 -2.48489
+param net 40.0 0.0 -2.708763
+param net 40.0 12.0 -4.458508
+param net 40.0 24.0 -4.232299
+param net 40.0 36.0 -2.277339
+param weights 1.0
+param at 0.8 0.25
+kind numbers
+cannot openscad OpenSCAD has flat facets, which have no curvature
+value opencascade radius 0 64.65369438327897
+value opencascade least 0 0.005918608453201164
+value opencascade most 0 0.01546702024592464
+value opencascade mean 0 0.010692814349562901
+value opencascade gauss 0 9.154323677336311e-05
+value opencascade nx 0 0.23083206950484467
+value opencascade ny 0 0.09982557096686288
+value opencascade nz 0 0.9678591896909644
+value formula radius 0 64.65369439228816
+value formula least 0 0.005918608449136041
+value formula most 0 0.015467020243769385
+value formula mean 0 0.010692814346452712
+value formula gauss 0 9.154323669773167e-05
+value formula nx 0 0.23083206950485866
+value formula ny 0 0.0998255709667967
+value formula nz 0 0.9678591896909681
+end
+case weights
+why The same surface with weights.
+param kind spline
+param net 0.0 0.0 2.0
+param net 0.0 12.0 0.907192
+param net 0.0 24.0 -1.177002
+param net 0.0 36.0 -1.97496
+param net 10.0 0.0 4.732797
+param net 10.0 12.0 3.032149
+param net 10.0 24.0 1.176897
+param net 10.0 36.0 1.194474
+param net 20.0 0.0 2.939918
+param net 20.0 12.0 0.899925
+param net 20.0 24.0 -0.433481
+param net 20.0 36.0 0.396856
+param net 30.0 0.0 -1.338583
+param net 30.0 12.0 -3.395851
+param net 30.0 24.0 -3.996895
+param net 30.0 36.0 -2.48489
+param net 40.0 0.0 -2.708763
+param net 40.0 12.0 -4.458508
+param net 40.0 24.0 -4.232299
+param net 40.0 36.0 -2.277339
+param weights 1.0 1.3 1.0 1.3 1.45 1.15 1.45 1.15 1.3 1.0 1.3 1.0 1.15 1.45 1.15 1.45 1.0 1.3 1.0 1.3
+param at 0.3 0.6
+kind numbers
+cannot openscad OpenSCAD has flat facets, which have no curvature
+value opencascade radius 0 27.83071695848159
+value opencascade least 0 -0.0359315213291781
+value opencascade most 0 0.006212707354349168
+value opencascade mean 0 -0.014859406987414468
+value opencascade gauss 0 -0.0002232320268147388
+value opencascade nx 0 0.08773949470450292
+value opencascade ny 0 0.08401534841977114
+value opencascade nz 0 0.9925941780500744
+value formula radius 0 27.830716961190824
+value formula least 0 -0.03593152132568028
+value formula most 0 0.006212707356295757
+value formula mean 0 -0.014859406984692262
+value formula gauss 0 -0.00022323202686295177
+value formula nx 0 0.08773949470489133
+value formula ny 0 0.08401534841974757
+value formula nz 0 0.9925941780500421
+end
+case tip
+why The tip of a cone has no tangent plane.
+param kind cone
+param sizes 6.0 -0.4
+param at 0.5 14.191334520234662
+param origin 1 2 3
+kind refused
+refused no curvature there
+end

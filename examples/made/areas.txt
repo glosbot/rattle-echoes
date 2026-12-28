@@ -1,0 +1,83 @@
+OK    areas_stained_glass | Curves of the sketch | mark solid, 10744.882952 mm3, 26942.631987 mm2, 62 faces, 40 edges
+OK    areas_stained_glass | Pane 1 | result solid, 1498.831277 mm3, 1250.694606 mm2, 4 faces, 6 edges
+OK    areas_stained_glass | Pane 2 | result solid, 2686.578287 mm3, 1893.501115 mm2, 4 faces, 6 edges
+OK    areas_stained_glass | Pane 3 | result solid, 11138.254952 mm3, 6586.414998 mm2, 4 faces, 6 edges
+OK    areas_stained_glass | Pane 4 | result solid, 371.137280 mm3, 366.943763 mm2, 5 faces, 9 edges
+OK    areas_stained_glass | Pane 5 | result solid, 20901.055902 mm3, 12043.291193 mm2, 9 faces, 21 edges
+OK    areas_stained_glass | Pane 6 | result solid, 42165.533389 mm3, 23488.194640 mm2, 8 faces, 18 edges
+OK    areas_stained_glass | Pane 7 | result solid, 10808.636035 mm3, 6867.778872 mm2, 7 faces, 15 edges
+OK    areas_stained_glass | Pane 8 | result solid, 19348.116841 mm3, 10896.368584 mm2, 7 faces, 15 edges
+OK    areas_stained_glass | Pane 9 | result solid, 8560.337326 mm3, 4936.133209 mm2, 3 faces, 2 edges
+OK    areas_stained_glass | Pane 10 | result solid, 729.229175 mm3, 591.375421 mm2, 6 faces, 12 edges
+OK    areas_stained_glass | Pane 11 | result solid, 729.229175 mm3, 591.375421 mm2, 6 faces, 12 edges
+OK    areas_stained_glass | Pane 12 | result solid, 729.229175 mm3, 591.375421 mm2, 6 faces, 12 edges
+OK    areas_stained_glass | Pane 13 | result solid, 729.229175 mm3, 591.375421 mm2, 6 faces, 12 edges
+OK    areas_stained_glass | Pane 14 | result solid, 729.229175 mm3, 591.375421 mm2, 6 faces, 12 edges
+OK    areas_stained_glass | Pane 15 | result solid, 729.229175 mm3, 591.375421 mm2, 6 faces, 12 edges
+OK    areas_stained_glass | Pane 16 | result solid, 729.229175 mm3, 591.375421 mm2, 6 faces, 12 edges
+OK    areas_stained_glass | Pane 17 | result solid, 729.229175 mm3, 591.375421 mm2, 6 faces, 12 edges
+OK    areas_stained_glass | Pane 18 | result solid, 729.229175 mm3, 591.375421 mm2, 6 faces, 12 edges
+OK    areas_stained_glass | Pane 19 | result solid, 7293.394062 mm3, 4586.954048 mm2, 6 faces, 12 edges
+OK    areas_stained_glass | Pane 20 | result solid, 729.229175 mm3, 591.375421 mm2, 6 faces, 12 edges
+OK    areas_stained_glass | Pane 21 | result solid, 8567.799289 mm3, 5119.076547 mm2, 7 faces, 15 edges
+OK    areas_stained_glass | Pane 22 | result solid, 8798.866595 mm3, 5243.448136 mm2, 6 faces, 12 edges
+OK    areas_stained_glass | Pane 23 | result solid, 10833.445528 mm3, 6375.618119 mm2, 6 faces, 12 edges
+OK    areas_stained_glass | Pane 24 | result solid, 15418.357214 mm3, 8894.199232 mm2, 6 faces, 12 edges
+OK    areas_stained_glass | Pane 25 | result solid, 24145.653218 mm3, 13607.754559 mm2, 6 faces, 12 edges
+OK    areas_stained_glass | Pane 26 | result solid, 24145.653218 mm3, 13607.754559 mm2, 6 faces, 12 edges
+OK    areas_stained_glass | Pane 27 | result solid, 15418.357214 mm3, 8894.199232 mm2, 6 faces, 12 edges
+OK    areas_stained_glass | Pane 28 | result solid, 10833.445528 mm3, 6375.618119 mm2, 6 faces, 12 edges
+OK    areas_stained_glass | Pane 29 | result solid, 8798.866595 mm3, 5243.448136 mm2, 6 faces, 12 edges
+OK    areas_stained_glass | Pane 30 | result solid, 8567.799289 mm3, 5119.076547 mm2, 7 faces, 15 edges
+OK    areas_stained_glass | Pane 31 | result solid, 68259.780962 mm3, 36815.246272 mm2, 10 faces, 24 edges
+OK    areas_stained_glass | Lead | result solid, 200588.289229 mm3, 113009.911074 mm2, 134 faces, 395 edges
+NOTE  areas_stained_glass | Number of panes 33.000000 
+NOTE  areas_stained_glass | All areas together 101318.895813 mm², expected 101318.895813
+OK    areas_floor_plan | Ground plate | result solid, 348214.512237 mm3, 122078.088092 mm2, 8 faces, 18 edges
+OK    areas_floor_plan | Living room | result solid, 27190.301192 mm3, 37415.235373 mm2, 9 faces, 20 edges
+OK    areas_floor_plan | Kitchen | result solid, 8694.000000 mm3, 12051.000000 mm2, 6 faces, 12 edges
+OK    areas_floor_plan | Bath | result solid, 1755.000000 mm3, 2547.000000 mm2, 6 faces, 12 edges
+OK    areas_floor_plan | Store | result solid, 1845.000000 mm3, 2673.000000 mm2, 6 faces, 12 edges
+OK    areas_floor_plan | Hall | result solid, 8778.000000 mm3, 12568.000000 mm2, 6 faces, 12 edges
+OK    areas_floor_plan | Bedroom 1 | result solid, 7393.500000 mm3, 10296.000000 mm2, 6 faces, 12 edges
+OK    areas_floor_plan | Bedroom 2 | result solid, 6439.500000 mm3, 8988.000000 mm2, 6 faces, 12 edges
+OK    areas_floor_plan | Bedroom 3 | result solid, 6678.000000 mm3, 9315.000000 mm2, 6 faces, 12 edges
+OK    areas_floor_plan | Grass in the court | result solid, 4100.956510 mm3, 3657.288441 mm2, 3 faces, 2 edges
+OK    areas_floor_plan | Tree in the court | result solid, 5788.874997 mm3, 1788.070975 mm2, 3 faces, 2 edges
+OK    areas_floor_plan | Walls | result solid, 309098.530525 mm3, 136426.258125 mm2, 110 faces, 324 edges
+OK    areas_floor_plan | Glass of the court | result solid, 11592.476884 mm3, 13138.907289 mm2, 4 faces, 4 edges
+OK    areas_floor_plan | Windows | result solid, 64281.522069 mm3, 26981.923896 mm2, 54 faces, 108 edges
+NOTE  areas_floor_plan | Number of areas 37.000000 
+NOTE  areas_floor_plan | Ground of the house 58035.752040 mm², expected 58035.752040
+OK    areas_pump_gasket | Housing | result solid, 398696.495669 mm3, 73965.499777 mm2, 45 faces, 80 edges
+OK    areas_pump_gasket | Rotor 1 | result solid, 49593.181630 mm3, 7893.251542 mm2, 7 faces, 6 edges
+OK    areas_pump_gasket | Rotor 2 | result solid, 49593.181630 mm3, 7893.251542 mm2, 7 faces, 6 edges
+OK    areas_pump_gasket | Gasket | result solid, 9135.185707 mm3, 10576.499848 mm2, 16 faces, 36 edges
+OK    areas_pump_gasket | Cover | result solid, 93617.497938 mm3, 23884.350913 mm2, 17 faces, 36 edges
+NOTE  areas_pump_gasket | Area of the gasket 4567.592853 mm², expected 4567.592853
+OK    areas_lantern | Coloured pane 1 | result solid, 1462.857052 mm3, 2036.513194 mm2, 6 faces, 12 edges
+OK    areas_lantern | Pane 2 | result solid, 4469.650925 mm3, 5954.274014 mm2, 6 faces, 12 edges
+OK    areas_lantern | Coloured pane 3 | result solid, 1462.857052 mm3, 2036.513194 mm2, 6 faces, 12 edges
+OK    areas_lantern | Pane 4 | result solid, 4469.650925 mm3, 5954.274014 mm2, 6 faces, 12 edges
+OK    areas_lantern | Roof 5 | result solid, 1708.116777 mm3, 2376.641706 mm2, 5 faces, 9 edges
+OK    areas_lantern | Roof 6 | result solid, 1708.116777 mm3, 2376.641706 mm2, 5 faces, 9 edges
+OK    areas_lantern | Coloured pane 7 | result solid, 1462.857052 mm3, 2036.513194 mm2, 6 faces, 12 edges
+OK    areas_lantern | Pane 8 | result solid, 4469.650925 mm3, 5954.274014 mm2, 6 faces, 12 edges
+OK    areas_lantern | Roof 9 | result solid, 1708.116777 mm3, 2376.641706 mm2, 5 faces, 9 edges
+OK    areas_lantern | Coloured pane 10 | result solid, 1462.857052 mm3, 2036.513194 mm2, 6 faces, 12 edges
+OK    areas_lantern | Pane 11 | result solid, 4469.650925 mm3, 5954.274014 mm2, 6 faces, 12 edges
+OK    areas_lantern | Roof 12 | result solid, 1708.116777 mm3, 2376.641706 mm2, 5 faces, 9 edges
+OK    areas_lantern | Coloured pane 13 | result solid, 1462.857052 mm3, 2036.513194 mm2, 6 faces, 12 edges
+OK    areas_lantern | Pane 14 | result solid, 4469.650925 mm3, 5954.274014 mm2, 6 faces, 12 edges
+OK    areas_lantern | Roof 15 | result solid, 1708.116777 mm3, 2376.641706 mm2, 5 faces, 9 edges
+OK    areas_lantern | Coloured pane 16 | result solid, 1462.857052 mm3, 2036.513194 mm2, 6 faces, 12 edges
+OK    areas_lantern | Pane 17 | result solid, 4469.650925 mm3, 5954.274014 mm2, 6 faces, 12 edges
+OK    areas_lantern | Roof 18 | result solid, 1708.116777 mm3, 2376.641706 mm2, 5 faces, 9 edges
+OK    areas_lantern | Frame | result solid, 33006.807316 mm3, 26858.407374 mm2, 69 faces, 204 edges
+OK    areas_lantern | Floor | result solid, 4918.669314 mm3, 5287.871376 mm2, 8 faces, 18 edges
+OK    areas_lantern | Candle | result solid, 16725.839288 mm3, 3801.327111 mm2, 3 faces, 2 edges
+NOTE  areas_lantern | Glass and roof 37855.650159 mm², expected 37855.650159
+EQUAL   areas_floor_plan | 22 solids, 811850.175693 mm3, 399923.764826 mm2
+EQUAL   areas_lantern | 21 solids, 100495.135533 mm3, 98152.177506 mm2
+EQUAL   areas_pump_gasket | 5 solids, 600635.567618 mm3, 124212.854503 mm2
+EQUAL   areas_stained_glass | 32 solids, 536440.480986 mm3, 307135.379771 mm2

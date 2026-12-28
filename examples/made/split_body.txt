@@ -1,0 +1,81 @@
+OK    split_body_orange | Whole orange | before solid, 268082.573106 mm3, 20106.192983 mm2, 1 faces, 0 edges
+OK    split_body_orange | Ball that divides | tool solid, 179594.380030 mm3, 15393.804003 mm2, 1 faces, 0 edges
+OK    split_body_orange | Slice 1 | result solid, 17959.438003 mm3, 5387.831401 mm2, 3 faces, 3 edges
+OK    split_body_orange | Slice 2 | result solid, 17959.438003 mm3, 5387.831401 mm2, 3 faces, 3 edges
+OK    split_body_orange | Slice 3 | result solid, 17959.438003 mm3, 5387.831401 mm2, 3 faces, 3 edges
+OK    split_body_orange | Slice 4 | result solid, 17959.438003 mm3, 5387.831401 mm2, 3 faces, 3 edges
+OK    split_body_orange | Slice 5 | result solid, 17959.438003 mm3, 5387.831401 mm2, 3 faces, 3 edges
+OK    split_body_orange | Slice 6 | result solid, 17959.438003 mm3, 5387.831401 mm2, 3 faces, 3 edges
+OK    split_body_orange | Slice 7 | result solid, 17959.438003 mm3, 5387.831401 mm2, 3 faces, 3 edges
+OK    split_body_orange | Slice 8 | result solid, 17959.438003 mm3, 5387.831401 mm2, 3 faces, 3 edges
+OK    split_body_orange | Slice 9 | result solid, 17959.438003 mm3, 5387.831401 mm2, 3 faces, 3 edges
+OK    split_body_orange | Slice 10 | result solid, 17959.438003 mm3, 5387.831401 mm2, 3 faces, 3 edges
+OK    split_body_orange | Peel 1 | result solid, 22122.048269 mm3, 10053.096491 mm2, 4 faces, 6 edges
+OK    split_body_orange | Peel 2 | result solid, 22122.048269 mm3, 10053.096491 mm2, 4 faces, 6 edges
+OK    split_body_orange | Peel 3 | result solid, 22122.048269 mm3, 10053.096491 mm2, 4 faces, 6 edges
+OK    split_body_orange | Peel 4 | result solid, 22122.048269 mm3, 10053.096491 mm2, 4 faces, 6 edges
+NOTE  split_body_orange | Volume of the flesh 179594.380030 mm³, expected 179594.380030
+NOTE  split_body_orange | Volume of the peel 88488.193076 mm³, expected 88488.193076
+NOTE  split_body_orange | Number of slices 10.000000 , expected 10.000000
+NOTE  split_body_orange | Volume of slice 1 17959.438003 mm³, expected 17959.438003
+NOTE  split_body_orange | Volume of slice 2 17959.438003 mm³, expected 17959.438003
+NOTE  split_body_orange | Volume of slice 3 17959.438003 mm³, expected 17959.438003
+NOTE  split_body_orange | Volume of slice 4 17959.438003 mm³, expected 17959.438003
+NOTE  split_body_orange | Volume of slice 5 17959.438003 mm³, expected 17959.438003
+NOTE  split_body_orange | Volume of slice 6 17959.438003 mm³, expected 17959.438003
+NOTE  split_body_orange | Volume of slice 7 17959.438003 mm³, expected 17959.438003
+NOTE  split_body_orange | Volume of slice 8 17959.438003 mm³, expected 17959.438003
+NOTE  split_body_orange | Volume of slice 9 17959.438003 mm³, expected 17959.438003
+NOTE  split_body_orange | Volume of slice 10 17959.438003 mm³, expected 17959.438003
+NOTE  split_body_orange | Number of flaps 4.000000 , expected 4.000000
+NOTE  split_body_orange | Volume of flap 1 22122.048269 mm³, expected 22122.048269
+NOTE  split_body_orange | Volume of flap 2 22122.048269 mm³, expected 22122.048269
+NOTE  split_body_orange | Volume of flap 3 22122.048269 mm³, expected 22122.048269
+NOTE  split_body_orange | Volume of flap 4 22122.048269 mm³, expected 22122.048269
+OK    split_body_mould | Block with the hollow | before solid, 401040.298022 mm3, 45886.460688 mm2, 14 faces, 19 edges
+OK    split_body_mould | Parting surface | tool surface, 0.000000 mm3, 6588.750783 mm2, 7 faces, 22 edges
+OK    split_body_mould | Wide parting surface | tool surface, 0.000000 mm3, 12518.626487 mm2, 7 faces, 22 edges
+OK    split_body_mould | Lower half | result solid, 218520.149011 mm3, 31779.973398 mm2, 20 faces, 51 edges
+OK    split_body_mould | Upper half, turned over | result solid, 182520.149011 mm3, 28179.973399 mm2, 20 faces, 51 edges
+OK    split_body_mould | Cast pawn | result solid, 35759.701978 mm3, 8286.460688 mm2, 8 faces, 7 edges
+NOTE  split_body_mould | Number of halves 2.000000 , expected 2.000000
+NOTE  split_body_mould | Volume of both halves 401040.298022 mm³, expected 401040.298022
+NOTE  split_body_mould | Volume of the lower half 218520.149011 mm³, expected 218520.149011
+STEP  split_body_mould | Lower half: no place for a seam on 1 faces, the first at 17.0000, -40.0000, 19.3668; other programs can take them for another part of their surface
+STEP  split_body_mould | Upper half, turned over: no place for a seam on 1 faces, the first at 17.0000, 40.0000, 19.3668; other programs can take them for another part of their surface
+OK    split_body_jigsaw | Board | before solid, 124416.000000 mm3, 35136.000000 mm2, 6 faces, 12 edges
+OK    split_body_jigsaw | Cutting surfaces | tool surface, 0.000000 mm3, 9927.973454 mm2, 85 faces, 272 edges
+OK    split_body_jigsaw | Piece 3 2 | result solid, 13054.990005 mm3, 5132.542504 mm2, 22 faces, 60 edges
+OK    split_body_jigsaw | Piece 2 1 | result solid, 12383.242504 mm3, 4785.406878 mm2, 18 faces, 48 edges
+OK    split_body_jigsaw | Piece 2 3 | result solid, 12383.242504 mm3, 4785.406878 mm2, 18 faces, 48 edges
+OK    split_body_jigsaw | Piece 1 2 | result solid, 12383.242504 mm3, 4785.406878 mm2, 18 faces, 48 edges
+OK    split_body_jigsaw | Piece 4 3 | result solid, 11711.495002 mm3, 4438.271252 mm2, 14 faces, 36 edges
+OK    split_body_jigsaw | Piece 4 1 | result solid, 11711.495002 mm3, 4438.271252 mm2, 14 faces, 36 edges
+OK    split_body_jigsaw | Piece 1 3 | result solid, 9024.504998 mm3, 3766.523751 mm2, 14 faces, 36 edges
+OK    split_body_jigsaw | Piece 1 1 | result solid, 9024.504998 mm3, 3766.523751 mm2, 14 faces, 36 edges
+OK    split_body_jigsaw | Piece 3 3 | result solid, 8352.757496 mm3, 3777.785626 mm2, 18 faces, 48 edges
+OK    split_body_jigsaw | Piece 3 1 | result solid, 8352.757496 mm3, 3777.785626 mm2, 18 faces, 48 edges
+OK    split_body_jigsaw | Piece 4 2 | result solid, 8352.757496 mm3, 3777.785626 mm2, 18 faces, 48 edges
+OK    split_body_jigsaw | Piece 2 2 | result solid, 7681.009995 mm3, 3789.047502 mm2, 22 faces, 60 edges
+NOTE  split_body_jigsaw | Cutting surfaces 17.000000 
+NOTE  split_body_jigsaw | Number of pieces 12.000000 , expected 12.000000
+NOTE  split_body_jigsaw | Volume of the shown pieces joined 124416.000000 mm³, expected 124416.000000
+NOTE  split_body_jigsaw | Volume of all pieces 124416.000000 mm³, expected 124416.000000
+OK    split_body_balloon | Whole envelope | before surface, 0.000000 mm3, 32980.174437 mm2, 2 faces, 2 edges
+OK    split_body_balloon | Surface around the crown | tool surface, 0.000000 mm3, 6911.503838 mm2, 1 faces, 2 edges
+OK    split_body_balloon | Crown | result surface, 0.000000 mm3, 1602.247238 mm2, 1 faces, 1 edges
+OK    split_body_balloon | Upper red panels | result surface, 0.000000 mm3, 8309.495077 mm2, 5 faces, 20 edges
+OK    split_body_balloon | Upper white panels | result surface, 0.000000 mm3, 8309.495077 mm2, 5 faces, 20 edges
+OK    split_body_balloon | Lower yellow panels | result surface, 0.000000 mm3, 7379.468523 mm2, 10 faces, 35 edges
+OK    split_body_balloon | Lower blue panels | result surface, 0.000000 mm3, 7379.468523 mm2, 10 faces, 35 edges
+OK    split_body_balloon | Basket | result solid, 3173.008580 mm3, 3336.371398 mm2, 5 faces, 4 edges
+OK    split_body_balloon | Ropes | result solid, 105.926729 mm3, 362.136883 mm2, 12 faces, 8 edges
+NOTE  split_body_balloon | Parts of the upper band 2.000000 , expected 2.000000
+NOTE  split_body_balloon | Area of the crown 1602.247238 mm², expected 1602.247238
+NOTE  split_body_balloon | Panels of band 1 10.000000 , expected 10.000000
+NOTE  split_body_balloon | Panels of band 2 10.000000 , expected 10.000000
+NOTE  split_body_balloon | Area of all parts together 32980.174438 mm², expected 32980.174437
+EQUAL   split_body_balloon | 5 solids, 3278.935309 mm3, 3698.508281 mm2
+EQUAL   split_body_jigsaw | 12 solids, 124416.000009 mm3, 51020.757526 mm2
+EQUAL   split_body_mould | 3 solids, 436800.001317 mm3, 68246.407788 mm2
+EQUAL   split_body_orange | 14 solids, 268083.227429 mm3, 94090.813282 mm2

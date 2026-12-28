@@ -1,0 +1,38 @@
+OK    cylinder_spindle | Spindle without bore | before solid, 782962.381894 mm3, 66574.267150 mm2, 14 faces, 13 edges
+OK    cylinder_spindle | Spindle | result solid, 644546.547253 mm3, 88479.912345 mm2, 16 faces, 16 edges
+OK    cylinder_spindle | Spindle, cut open | result solid, 322273.273626 mm3, 54295.521530 mm2, 18 faces, 48 edges
+OK    cylinder_spindle | Centre | result solid, 68002.649908 mm3, 9564.925403 mm2, 3 faces, 2 edges
+OK    cylinder_spindle | Centre, cut open | result solid, 34001.324954 mm3, 7560.235710 mm2, 4 faces, 7 edges
+OK    cylinder_spindle | Pulley | result solid, 259369.889482 mm3, 44773.438548 mm2, 17 faces, 17 edges
+OK    cylinder_spindle | Pulley, cut open | result solid, 129684.944741 mm3, 25146.719274 mm2, 19 faces, 51 edges
+OK    cylinder_spindle | Lock nut | result solid, 15880.750864 mm3, 6647.610055 mm2, 16 faces, 16 edges
+OK    cylinder_spindle | Lock nut, cut open | result solid, 7940.375432 mm3, 3503.805027 mm2, 14 faces, 28 edges
+NOTE  cylinder_spindle | Steel in the spindle 644546.547253 mm³, expected 644546.547252
+NOTE  cylinder_spindle | Steel in the centre 68002.649908 mm³, expected 68002.649908
+NOTE  cylinder_spindle | Metal in the pulley 259369.889482 mm³, expected 259369.889480
+OK    cylinder_table_lamp | Foot | result solid, 286848.353224 mm3, 35263.106264 mm2, 5 faces, 4 edges
+OK    cylinder_table_lamp | Stem | result solid, 43311.237785 mm3, 9933.623056 mm2, 6 faces, 5 edges
+OK    cylinder_table_lamp | Socket | result solid, 18472.564803 mm3, 3870.442149 mm2, 3 faces, 2 edges
+OK    cylinder_table_lamp | Bulb | result solid, 55742.206486 mm3, 7507.807268 mm2, 3 faces, 2 edges
+OK    cylinder_table_lamp | Shade as a full cone | before solid, 2133926.809958 mm3, 98792.218110 mm2, 3 faces, 2 edges
+OK    cylinder_table_lamp | Cone that hollows the shade | tool solid, 2067235.575214 mm3, 96517.867974 mm2, 3 faces, 2 edges
+OK    cylinder_table_lamp | Shade | result solid, 93698.708856 mm3, 102278.957519 mm2, 14 faces, 24 edges
+OK    cylinder_table_lamp | Pull switch | result solid, 791.956964 mm3, 1115.730877 mm2, 6 faces, 5 edges
+NOTE  cylinder_table_lamp | Cloth in the shade 105746.008720 mm³, expected 105746.008720
+NOTE  cylinder_table_lamp | Brass in the drop at the end of the cord 314.159265 mm³, expected 314.159265
+OK    cylinder_engine | Crankshaft | result solid, 64027.229076 mm3, 14975.972180 mm2, 7 faces, 6 edges
+OK    cylinder_engine | Front web, clear | result solid, 47628.115425 mm3, 12808.273249 mm2, 5 faces, 4 edges
+OK    cylinder_engine | Rod | result solid, 21572.507245 mm3, 8699.022776 mm2, 9 faces, 10 edges
+OK    cylinder_engine | Piston pin | result solid, 12867.963509 mm3, 3619.114737 mm2, 3 faces, 2 edges
+OK    cylinder_engine | Piston as a full cylinder | before solid, 156986.515873 mm3, 16452.457895 mm2, 3 faces, 2 edges
+OK    cylinder_engine | Piston, cut open | result solid, 31657.931763 mm3, 13604.041623 mm2, 16 faces, 38 edges
+OK    cylinder_engine | Ring 1 | result solid, 889.651916 mm3, 1224.054322 mm2, 6 faces, 12 edges
+OK    cylinder_engine | Ring 2 | result solid, 889.651916 mm3, 1224.054322 mm2, 6 faces, 12 edges
+OK    cylinder_engine | Liner with fins, cut open | result solid, 123803.883293 mm3, 62226.012578 mm2, 30 faces, 84 edges
+OK    cylinder_engine | Head, cut open | result solid, 85807.890944 mm3, 19541.733010 mm2, 10 faces, 24 edges
+OK    cylinder_engine | Spark plug | result solid, 7429.604826 mm3, 2655.375046 mm2, 10 faces, 9 edges
+NOTE  cylinder_engine | Steel in the pin 12867.963509 mm³, expected 12867.963509
+NOTE  cylinder_engine | Metal of liner and fins 123803.883293 mm³, expected 123803.883293
+EQUAL   cylinder_engine | 10 solids, 396574.429885 mm3, 140577.653847 mm2
+EQUAL   cylinder_spindle | 8 solids, 1481699.756256 mm3, 239972.167891 mm2
+EQUAL   cylinder_table_lamp | 6 solids, 498865.028053 mm3, 159969.667133 mm2

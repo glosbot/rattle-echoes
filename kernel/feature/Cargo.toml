@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: The RattleEchoes authors
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+[package]
+name = "feature"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+num = { path = "../num" }
+geom = { path = "../geom" }
+area2d = { path = "../area2d" }
+body = { path = "../body" }
+sketch = { path = "../sketch" }

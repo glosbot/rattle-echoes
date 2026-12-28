@@ -1,0 +1,5 @@
+# SPDX-FileCopyrightText: The RattleEchoes authors
+# SPDX-License-Identifier: MIT
+
+max_width = 120
+use_small_heuristics = "Max"

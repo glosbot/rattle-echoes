@@ -1,0 +1,30 @@
+OK    rest_pulley_shaft | Motor can | result solid, 100992.779035 mm3, 12377.875055 mm2, 5 faces, 4 edges
+OK    rest_pulley_shaft | Motor flange | result solid, 16000.131385 mm3, 7162.831250 mm2, 5 faces, 4 edges
+OK    rest_pulley_shaft | Round shaft | before solid, 13270.087369 mm3, 3719.645702 mm2, 3 faces, 2 edges
+OK    rest_pulley_shaft | Outline of the flat | tool solid, 95.247047 mm3, 659.330118 mm2, 6 faces, 12 edges
+OK    rest_pulley_shaft | Shaft | result solid, 12834.908085 mm3, 3719.235372 mm2, 6 faces, 8 edges
+OK    rest_pulley_shaft | Pulley, cut open | result solid, 12419.556114 mm3, 4210.813376 mm2, 11 faces, 27 edges
+OK    rest_pulley_shaft | Set screw | result solid, 459.028632 mm3, 399.532712 mm2, 8 faces, 14 edges
+NOTE  rest_pulley_shaft | Steel cut off 435.179284 mm³, expected 435.179284
+NOTE  rest_pulley_shaft | Width of the flat 10.583005 mm
+NOTE  rest_pulley_shaft | Volume of the half pulley 12419.556114 mm³
+OK    rest_tool_handle | Round handle | before solid, 144387.598346 mm3, 17495.361060 mm2, 6 faces, 52 edges
+OK    rest_tool_handle | Handle | result solid, 143001.049329 mm3, 17631.754213 mm2, 19 faces, 75 edges
+OK    rest_tool_handle | Label | result solid, 513.764600 mm3, 1788.658401 mm2, 10 faces, 24 edges
+OK    rest_tool_handle | Stripe 1 | result solid, 22.800000 mm3, 176.000000 mm2, 6 faces, 12 edges
+OK    rest_tool_handle | Stripe 2 | result solid, 22.800000 mm3, 176.000000 mm2, 6 faces, 12 edges
+OK    rest_tool_handle | Button | result solid, 718.639320 mm3, 511.206457 mm2, 3 faces, 2 edges
+OK    rest_tool_handle | Sleeve | result solid, 5227.610176 mm3, 1709.026404 mm2, 3 faces, 2 edges
+OK    rest_tool_handle | Bit | result solid, 1013.163631 mm3, 683.276289 mm2, 3 faces, 2 edges
+NOTE  rest_tool_handle | Plastic added, or taken away when below zero -1025.616491 mm³, expected -1025.616491
+STEP  rest_tool_handle | Handle: the way of 2 of its edges is not that of its triangles, so the file is wrong there, the first at 120.0040, -3.2385, -17.7063; an edge ended 0.0011 mm beside its corner at 119.9085, -0.6214, -17.9890 and is bent to reach it; an edge lies 0.0006 mm beside a face at 119.9543, -0.7523, -17.9837
+OK    rest_pipe_seat | Round pipe | before solid, 62015.038982 mm3, 42229.288450 mm2, 4 faces, 4 edges
+OK    rest_pipe_seat | Outline of the seat | tool solid, 159.278748 mm3, 1086.362740 mm2, 3 faces, 2 edges
+OK    rest_pipe_seat | Pipe, cut open | result solid, 56537.210588 mm3, 32367.045187 mm2, 22 faces, 54 edges
+OK    rest_pipe_seat | Sensor | result solid, 3868.083422 mm3, 1711.607557 mm2, 12 faces, 22 edges
+OK    rest_pipe_seat | Cable | result solid, 273.695552 mm3, 279.224755 mm2, 3 faces, 2 edges
+NOTE  rest_pipe_seat | Metal in the half 56537.210588 mm³, expected 56537.210588
+NOTE  rest_pipe_seat | Metal of the round pipe before 62015.038982 mm³
+EQUAL   rest_pipe_seat | 3 solids, 60678.989562 mm3, 34357.877498 mm2
+EQUAL   rest_pulley_shaft | 5 solids, 142706.403245 mm3, 27870.287767 mm2
+EQUAL   rest_tool_handle | 7 solids, 150519.822725 mm3, 22675.921763 mm2

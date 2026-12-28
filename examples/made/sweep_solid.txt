@@ -1,0 +1,50 @@
+OK    sweep_solid_kitchen | Drawer unit | result solid, 178260.000000 mm3, 31840.000000 mm2, 11 faces, 24 edges
+OK    sweep_solid_kitchen | Closed drawers | result solid, 7080.000000 mm3, 5748.000000 mm2, 22 faces, 48 edges
+OK    sweep_solid_kitchen | Oven | result solid, 147600.000000 mm3, 32280.000000 mm2, 11 faces, 24 edges
+OK    sweep_solid_kitchen | Knobs | result solid, 235.619449 mm3, 345.575192 mm2, 12 faces, 8 edges
+OK    sweep_solid_kitchen | Fridge | result solid, 150500.000000 mm3, 68078.000000 mm2, 11 faces, 24 edges
+OK    sweep_solid_kitchen | Shelves | result solid, 11700.000000 mm3, 16518.000000 mm2, 18 faces, 36 edges
+OK    sweep_solid_kitchen | Worktop | result solid, 30008.000000 mm3, 16468.000000 mm2, 6 faces, 12 edges
+OK    sweep_solid_kitchen | Cooking plates | result solid, 376.991118 mm3, 1362.194575 mm2, 12 faces, 8 edges
+OK    sweep_solid_kitchen | Drawer, closed | before solid, 11532.750000 mm3, 13258.500000 mm2, 20 faces, 48 edges
+OK    sweep_solid_kitchen | Drawer | result solid, 11532.750000 mm3, 13258.500000 mm2, 20 faces, 48 edges
+OK    sweep_solid_kitchen | Room of the drawer | result solid, 49660.000000 mm3, 15603.000000 mm2, 14 faces, 36 edges
+OK    sweep_solid_kitchen | Oven flap, closed | before solid, 11888.000000 mm3, 6964.000000 mm2, 11 faces, 24 edges
+OK    sweep_solid_kitchen | Oven flap | result solid, 11888.000000 mm3, 6964.000000 mm2, 11 faces, 24 edges
+OK    sweep_solid_kitchen | Room of the oven flap | result solid, 114611.583188 mm3, 14785.986647 mm2, 7 faces, 15 edges
+OK    sweep_solid_kitchen | Fridge door, closed | before solid, 47740.000000 mm3, 21436.000000 mm2, 11 faces, 24 edges
+OK    sweep_solid_kitchen | Fridge door | result solid, 47740.000000 mm3, 21436.000000 mm2, 11 faces, 24 edges
+OK    sweep_solid_kitchen | Room of the fridge door | result solid, 388018.806777 mm3, 38726.453483 mm2, 7 faces, 15 edges
+OK    sweep_solid_kitchen | Where the flap hits | result solid, 1297.507436 mm3, 1276.360378 mm2, 8 faces, 10 edges
+OK    sweep_solid_kitchen | Stool | result solid, 2885.264641 mm3, 2523.829653 mm2, 14 faces, 14 edges
+NOTE  sweep_solid_kitchen | Room of the drawer front 58609.000000 mm³, expected 58609.000000
+NOTE  sweep_solid_kitchen | Room of the oven flap 126211.583188 mm³, expected 126211.583188
+NOTE  sweep_solid_kitchen | Room of the fridge door 435578.806777 mm³, expected 435578.806777
+NOTE  sweep_solid_kitchen | Hit by the flap 1297.507436 mm³
+OK    sweep_solid_milling | Raw board | before solid, 657527.786842 mm3, 80140.743158 mm2, 10 faces, 24 edges
+OK    sweep_solid_milling | Room of the ball cutter | tool solid, 90605.022922 mm3, 26092.400126 mm2, 7 faces, 6 edges
+OK    sweep_solid_milling | Room of the flat cutter | tool solid, 14991.699591 mm3, 7578.272818 mm2, 27 faces, 75 edges
+OK    sweep_solid_milling | Board | result solid, 600981.500688 mm3, 87796.297207 mm2, 43 faces, 117 edges
+OK    sweep_solid_milling | Ball cutter | result solid, 7645.589321 mm3, 2441.017492 mm2, 3 faces, 2 edges
+OK    sweep_solid_milling | Holder of the ball cutter | result solid, 32738.537043 mm3, 6260.807355 mm2, 8 faces, 7 edges
+OK    sweep_solid_milling | Flat cutter | result solid, 2261.946711 mm3, 1231.504320 mm2, 3 faces, 2 edges
+OK    sweep_solid_milling | Holder of the flat cutter | result solid, 32738.537043 mm3, 6260.807355 mm2, 8 faces, 7 edges
+OK    sweep_solid_milling | Marble | result solid, 268.082573 mm3, 201.061930 mm2, 1 faces, 0 edges
+NOTE  sweep_solid_milling | Room of the ball 90605.022922 mm³, expected 90605.022922
+NOTE  sweep_solid_milling | Room of the flat cutter 14991.699591 mm³, expected 14991.699591
+OK    sweep_solid_gripper | First table | result solid, 98053.096491 mm3, 29381.238597 mm2, 14 faces, 20 edges
+OK    sweep_solid_gripper | Second table | result solid, 98053.096491 mm3, 29381.238597 mm2, 14 faces, 20 edges
+OK    sweep_solid_gripper | Way of the box | mark solid, 1016.155528 mm3, 2044.877428 mm2, 6 faces, 4 edges
+OK    sweep_solid_gripper | End of the way | mark solid, 323.290828 mm3, 614.408735 mm2, 4 faces, 3 edges
+OK    sweep_solid_gripper | Wall | result solid, 157500.000000 mm3, 36600.000000 mm2, 6 faces, 12 edges
+OK    sweep_solid_gripper | Gripper at the start | result solid, 66215.007435 mm3, 15666.123619 mm2, 20 faces, 40 edges
+OK    sweep_solid_gripper | Box at the start | result solid, 51200.000000 mm3, 8320.000000 mm2, 6 faces, 12 edges
+OK    sweep_solid_gripper | Gripper at the end | result solid, 66215.007435 mm3, 15666.123619 mm2, 20 faces, 40 edges
+OK    sweep_solid_gripper | Box at the end | result solid, 51200.000000 mm3, 8320.000000 mm2, 6 faces, 12 edges
+OK    sweep_solid_gripper | Room of the gripper | result solid, 1191620.340122 mm3, 138774.941719 mm2, 62 faces, 154 edges
+NOTE  sweep_solid_gripper | Room of the box on its way up 195200.000000 mm³, expected 195200.000000
+NOTE  sweep_solid_gripper | Room of the box on its way over 396800.000000 mm³, expected 396800.000000
+NOTE  sweep_solid_gripper | Hit by the gripper 0.000000 mm³
+EQUAL   sweep_solid_gripper | 8 solids, 1780056.548003 mm3, 282109.666149 mm2
+EQUAL   sweep_solid_kitchen | 27 solids, 1153394.522596 mm3, 287213.899927 mm2
+EQUAL   sweep_solid_milling | 6 solids, 676634.187968 mm3, 104191.496099 mm2

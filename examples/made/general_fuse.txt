@@ -1,0 +1,73 @@
+OK    general_fuse_venn | Ball 1 | tool solid, 24429.024474 mm3, 4071.504079 mm2, 1 faces, 0 edges
+OK    general_fuse_venn | Ball 2 | tool solid, 24429.024474 mm3, 4071.504079 mm2, 1 faces, 0 edges
+OK    general_fuse_venn | Ball 3 | tool solid, 24429.024474 mm3, 4071.504079 mm2, 1 faces, 0 edges
+OK    general_fuse_venn | Only the first, in place | result solid, 14796.638793 mm3, 3717.730052 mm2, 3 faces, 3 edges
+OK    general_fuse_venn | Only the first | result solid, 14796.638793 mm3, 3717.730052 mm2, 3 faces, 3 edges
+OK    general_fuse_venn | First and second, in place | result solid, 3466.486500 mm3, 1455.783340 mm2, 3 faces, 3 edges
+OK    general_fuse_venn | First and second | result solid, 3466.486500 mm3, 1455.783340 mm2, 3 faces, 3 edges
+OK    general_fuse_venn | Only the second, in place | result solid, 14796.638793 mm3, 3717.730052 mm2, 3 faces, 3 edges
+OK    general_fuse_venn | Only the second | result solid, 14796.638793 mm3, 3717.730052 mm2, 3 faces, 3 edges
+OK    general_fuse_venn | First and third, in place | result solid, 3466.486500 mm3, 1455.783340 mm2, 3 faces, 3 edges
+OK    general_fuse_venn | First and third | result solid, 3466.486500 mm3, 1455.783340 mm2, 3 faces, 3 edges
+OK    general_fuse_venn | Only the third, in place | result solid, 14796.638793 mm3, 3717.730052 mm2, 3 faces, 3 edges
+OK    general_fuse_venn | Only the third | result solid, 14796.638793 mm3, 3717.730052 mm2, 3 faces, 3 edges
+OK    general_fuse_venn | All three, in place | result solid, 2699.412682 mm3, 1061.322081 mm2, 3 faces, 3 edges
+OK    general_fuse_venn | All three | result solid, 2699.412682 mm3, 1061.322081 mm2, 3 faces, 3 edges
+OK    general_fuse_venn | Second and third, in place | result solid, 3466.486500 mm3, 1455.783340 mm2, 3 faces, 3 edges
+OK    general_fuse_venn | Second and third | result solid, 3466.486500 mm3, 1455.783340 mm2, 3 faces, 3 edges
+NOTE  general_fuse_venn | Pieces of the first ball 24429.024474 mm³, expected 24429.024474
+NOTE  general_fuse_venn | Pieces of the second 24429.024474 mm³, expected 24429.024474
+NOTE  general_fuse_venn | Pieces of the third 24429.024474 mm³, expected 24429.024474
+NOTE  general_fuse_venn | Pieces that the first and second share 6165.899181 mm³, expected 6165.899181
+NOTE  general_fuse_venn | Piece of all three 2699.412682 mm³
+OK    general_fuse_tanker | Tank wall | result surface, 0.000000 mm3, 37337.828688 mm2, 3 faces, 2 edges
+OK    general_fuse_tanker | Liquid 1 | result solid, 81635.267966 mm3, 10795.848665 mm2, 4 faces, 6 edges
+OK    general_fuse_tanker | Liquid 1, lifted out | result solid, 81635.267966 mm3, 10795.848665 mm2, 4 faces, 6 edges
+OK    general_fuse_tanker | Liquid 2 | result solid, 70852.083372 mm3, 10147.284516 mm2, 4 faces, 6 edges
+OK    general_fuse_tanker | Liquid 2, lifted out | result solid, 70852.083372 mm3, 10147.284516 mm2, 4 faces, 6 edges
+OK    general_fuse_tanker | Liquid 3 | result solid, 70852.083372 mm3, 10147.284516 mm2, 4 faces, 6 edges
+OK    general_fuse_tanker | Liquid 3, lifted out | result solid, 70852.083372 mm3, 10147.284516 mm2, 4 faces, 6 edges
+OK    general_fuse_tanker | Liquid 4 | result solid, 81635.267966 mm3, 10795.848665 mm2, 4 faces, 6 edges
+OK    general_fuse_tanker | Liquid 4, lifted out | result solid, 81635.267966 mm3, 10795.848665 mm2, 4 faces, 6 edges
+OK    general_fuse_tanker | Frame | result solid, 27520.000000 mm3, 13048.000000 mm2, 6 faces, 12 edges
+OK    general_fuse_tanker | Saddles | result solid, 3513.657972 mm3, 2362.688885 mm2, 12 faces, 24 edges
+OK    general_fuse_tanker | Wheels | result solid, 19113.449704 mm3, 7187.963991 mm2, 12 faces, 8 edges
+OK    general_fuse_tanker | Hubs | result solid, 678.584013 mm3, 1130.973355 mm2, 12 faces, 8 edges
+NOTE  general_fuse_tanker | All rooms together 484884.929328 mm³, expected 484884.929328
+NOTE  general_fuse_tanker | Liquid in the second compartment 70852.083372 mm³, expected 70852.083372
+NOTE  general_fuse_tanker | Full share of the second compartment 0.626470 
+OK    general_fuse_cable | Jacket | result solid, 21287.431821 mm3, 10964.158361 mm2, 6 faces, 8 edges
+OK    general_fuse_cable | Blue insulation | result solid, 4423.362456 mm3, 4523.893421 mm2, 4 faces, 4 edges
+OK    general_fuse_cable | Brown insulation | result solid, 4423.362456 mm3, 4523.893421 mm2, 4 faces, 4 edges
+OK    general_fuse_cable | Green insulation | result solid, 4423.362456 mm3, 4523.893421 mm2, 4 faces, 4 edges
+OK    general_fuse_cable | Wire 1 | result solid, 3053.628059 mm3, 2092.300707 mm2, 3 faces, 2 edges
+OK    general_fuse_cable | Wire 2 | result solid, 3053.628059 mm3, 2092.300707 mm2, 3 faces, 2 edges
+OK    general_fuse_cable | Wire 3 | result solid, 3053.628059 mm3, 2092.300707 mm2, 3 faces, 2 edges
+OK    general_fuse_cable | Jacket, pulled out | result solid, 21287.431821 mm3, 10964.158361 mm2, 6 faces, 8 edges
+OK    general_fuse_cable | Blue insulation, pulled out | result solid, 4423.362456 mm3, 4523.893421 mm2, 4 faces, 4 edges
+OK    general_fuse_cable | Brown insulation, pulled out | result solid, 4423.362456 mm3, 4523.893421 mm2, 4 faces, 4 edges
+OK    general_fuse_cable | Green insulation, pulled out | result solid, 4423.362456 mm3, 4523.893421 mm2, 4 faces, 4 edges
+OK    general_fuse_cable | Wire 1, pulled out | result solid, 3053.628059 mm3, 2092.300707 mm2, 3 faces, 2 edges
+OK    general_fuse_cable | Wire 2, pulled out | result solid, 3053.628059 mm3, 2092.300707 mm2, 3 faces, 2 edges
+OK    general_fuse_cable | Wire 3, pulled out | result solid, 3053.628059 mm3, 2092.300707 mm2, 3 faces, 2 edges
+NOTE  general_fuse_cable | Jacket 21287.431821 mm³, expected 21287.431821
+NOTE  general_fuse_cable | One insulation 4423.362456 mm³, expected 4423.362456
+NOTE  general_fuse_cable | One copper wire 3053.628059 mm³, expected 3053.628059
+NOTE  general_fuse_cable | Wall between jacket and one insulation 1759.291886 mm², expected 1759.291886
+OK    general_fuse_conduit | Outer wall | result solid, 86016.000000 mm3, 15488.000000 mm2, 6 faces, 12 edges
+OK    general_fuse_conduit | Floor | result solid, 76608.000000 mm3, 22320.000000 mm2, 6 faces, 12 edges
+OK    general_fuse_conduit | Inner wall | result solid, 36288.000000 mm3, 10440.000000 mm2, 6 faces, 12 edges
+OK    general_fuse_conduit | Membrane | result surface, 0.000000 mm3, 1920.000000 mm2, 1 faces, 4 edges
+OK    general_fuse_conduit | Main run in the open | result solid, 900.253621 mm3, 1469.954236 mm2, 24 faces, 16 edges
+OK    general_fuse_conduit | Crossing run | result solid, 467.217659 mm3, 740.033565 mm2, 6 faces, 4 edges
+OK    general_fuse_conduit | Sleeves | result solid, 943.957447 mm3, 798.950968 mm2, 9 faces, 6 edges
+OK    general_fuse_conduit | Places of division | result solid, 407.720083 mm3, 531.808804 mm2, 8 faces, 0 edges
+NOTE  general_fuse_conduit | Length of run in the outer wall 16.246826 mm, expected 16.246826
+NOTE  general_fuse_conduit | Length of run in the floor 8.000000 mm, expected 8.000000
+NOTE  general_fuse_conduit | Length of run in the inner wall 9.138840 mm, expected 9.138840
+NOTE  general_fuse_conduit | All pieces together 290.947575 mm, expected 290.947575
+NOTE  general_fuse_conduit | Pieces 13.000000 
+EQUAL   general_fuse_cable | 14 solids, 87436.806735 mm3, 61625.481493 mm2
+EQUAL   general_fuse_conduit | 24 solids, 201631.148811 mm3, 51788.747574 mm2
+EQUAL   general_fuse_tanker | 19 solids, 660775.623776 mm3, 107502.205712 mm2
+NEAR    general_fuse_venn | 14 solids, 114977.731818 mm3, 33164.263344 mm2 | area 33164.263344, the kernel says 33163.724514

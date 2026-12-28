@@ -1,0 +1,84 @@
+OK    surface_edit_dinghy | Outline of the sail as one surface | tool solid, 1240.557637 mm3, 3322.291207 mm2, 12 faces, 8 edges
+OK    surface_edit_dinghy | Cloths at the mast | result surface, 0.000000 mm3, 10917.732784 mm2, 5 faces, 20 edges
+OK    surface_edit_dinghy | Cloth 1 at the free edge | result surface, 0.000000 mm3, 3761.958125 mm2, 1 faces, 4 edges
+OK    surface_edit_dinghy | Cloth 2 at the free edge | result surface, 0.000000 mm3, 3354.168349 mm2, 1 faces, 4 edges
+OK    surface_edit_dinghy | Cloth 3 at the free edge | result surface, 0.000000 mm3, 2876.447699 mm2, 1 faces, 4 edges
+OK    surface_edit_dinghy | Cloth 4 at the free edge | result surface, 0.000000 mm3, 2143.613803 mm2, 1 faces, 4 edges
+OK    surface_edit_dinghy | Cloth 5 at the free edge | result surface, 0.000000 mm3, 1168.597893 mm2, 1 faces, 4 edges
+OK    surface_edit_dinghy | Battens | result surface, 0.000000 mm3, 1727.463806 mm2, 4 faces, 16 edges
+OK    surface_edit_dinghy | Hull, far half | result surface, 0.000000 mm3, 16384.914810 mm2, 1 faces, 4 edges
+OK    surface_edit_dinghy | Hull, near half | result surface, 0.000000 mm3, 16384.914810 mm2, 1 faces, 4 edges
+OK    surface_edit_dinghy | Direction u, far half | result solid, 251.021798 mm3, 372.040657 mm2, 4 faces, 3 edges
+OK    surface_edit_dinghy | Direction v, far half | result solid, 251.021798 mm3, 372.040657 mm2, 4 faces, 3 edges
+OK    surface_edit_dinghy | Direction front, far half | result solid, 251.021798 mm3, 372.040657 mm2, 4 faces, 3 edges
+OK    surface_edit_dinghy | Direction u, near half | result solid, 251.021798 mm3, 372.040657 mm2, 4 faces, 3 edges
+OK    surface_edit_dinghy | Direction v, near half | result solid, 251.021798 mm3, 372.040657 mm2, 4 faces, 3 edges
+OK    surface_edit_dinghy | Direction front, near half | result solid, 251.021798 mm3, 372.040657 mm2, 4 faces, 3 edges
+OK    surface_edit_dinghy | Front of the mirror image before it is turned | tool solid, 134.795269 mm3, 237.417617 mm2, 4 faces, 3 edges
+OK    surface_edit_dinghy | Transom | result solid, 5377.348380 mm3, 4137.746105 mm2, 27 faces, 75 edges
+OK    surface_edit_dinghy | Rail, far side | result solid, 4528.384789 mm3, 4057.040106 mm2, 3 faces, 2 edges
+OK    surface_edit_dinghy | Rail, near side | result solid, 4528.384789 mm3, 4057.040106 mm2, 3 faces, 2 edges
+OK    surface_edit_dinghy | Seat | result solid, 5712.000000 mm3, 3664.000000 mm2, 6 faces, 12 edges
+OK    surface_edit_dinghy | Mast | result solid, 9471.901851 mm3, 6371.149901 mm2, 3 faces, 2 edges
+OK    surface_edit_dinghy | Boom | result solid, 3202.564684 mm3, 2505.985628 mm2, 3 faces, 2 edges
+NOTE  surface_edit_dinghy | Area of all cloths and battens 25949.982459 mm², expected 25949.982459
+NOTE  surface_edit_dinghy | Outward part of the front of the turned half 0.807128 
+NOTE  surface_edit_dinghy | Front before and after turning, together 0.000000 , expected 0.000000
+OK    surface_edit_bonnet | The bonnet as it was drawn | before surface, 0.000000 mm3, 11260.775887 mm2, 1 faces, 4 edges
+OK    surface_edit_bonnet | Outer skin, as drawn | result surface, 0.000000 mm3, 11260.775887 mm2, 1 faces, 4 edges
+OK    surface_edit_bonnet | Outer skin, added nose | result surface, 0.000000 mm3, 3406.861585 mm2, 1 faces, 4 edges
+OK    surface_edit_bonnet | Inner skin | result surface, 0.000000 mm3, 13758.590870 mm2, 1 faces, 4 edges
+OK    surface_edit_bonnet | Side plates | result solid, 32448.446455 mm3, 24225.880219 mm2, 20 faces, 48 edges
+OK    surface_edit_bonnet | Fenders | result solid, 6785.840132 mm3, 7683.822369 mm2, 12 faces, 24 edges
+OK    surface_edit_bonnet | Wheel arch linings | result solid, 3338.633345 mm3, 6021.748169 mm2, 12 faces, 24 edges
+OK    surface_edit_bonnet | Tyres | result solid, 28500.528553 mm3, 7238.229474 mm2, 6 faces, 4 edges
+OK    surface_edit_bonnet | Hubs | result solid, 1528.070667 mm3, 1186.265386 mm2, 6 faces, 4 edges
+OK    surface_edit_bonnet | Front panel | result solid, 10362.288591 mm3, 8235.060005 mm2, 14 faces, 36 edges
+OK    surface_edit_bonnet | Grille frame | result solid, 724.805559 mm3, 1449.611118 mm2, 18 faces, 48 edges
+OK    surface_edit_bonnet | Grille bars | result solid, 1111.951249 mm3, 1916.586590 mm2, 21 faces, 14 edges
+OK    surface_edit_bonnet | Behind the grille | result solid, 4144.250756 mm3, 4954.332018 mm2, 6 faces, 12 edges
+OK    surface_edit_bonnet | Lamp glasses | result solid, 743.300822 mm3, 759.637104 mm2, 6 faces, 4 edges
+OK    surface_edit_bonnet | Lamp rings | result solid, 541.643890 mm3, 773.776985 mm2, 2 faces, 0 edges
+OK    surface_edit_bonnet | Bumper | result solid, 5830.795965 mm3, 3015.928947 mm2, 3 faces, 2 edges
+OK    surface_edit_bonnet | Bumper ends | result solid, 536.165146 mm3, 402.123860 mm2, 2 faces, 0 edges
+OK    surface_edit_bonnet | Bumper holders | result solid, 278.400000 mm3, 328.000000 mm2, 12 faces, 24 edges
+NOTE  surface_edit_bonnet | Largest move of the old part 0.000000 mm, expected 0.000000
+NOTE  surface_edit_bonnet | Growth of the shortest line along the bonnet 30.000000 mm, expected 30.000000
+NOTE  surface_edit_bonnet | Largest distance of the fitted skin from the true one 0.000671 mm
+NOTE  surface_edit_bonnet | Largest distance at 861 other places 0.000581 mm
+NOTE  surface_edit_bonnet | Error of the exact offset 0.000000 mm
+NOTE  surface_edit_bonnet | Area of one lining 1357.168026 mm², expected 1357.168026
+OK    surface_edit_roofs | Roof, as drawn | result surface, 0.000000 mm3, 5827.328026 mm2, 1 faces, 4 edges
+OK    surface_edit_roofs | Net, as drawn | result solid, 735.257939 mm3, 2052.161101 mm2, 45 faces, 24 edges
+OK    surface_edit_roofs | Direction u, as drawn | result solid, 178.639503 mm3, 251.403499 mm2, 4 faces, 3 edges
+OK    surface_edit_roofs | Direction v, as drawn | result solid, 178.639503 mm3, 251.403499 mm2, 4 faces, 3 edges
+OK    surface_edit_roofs | Direction front, as drawn | result solid, 178.639503 mm3, 251.403499 mm2, 4 faces, 3 edges
+OK    surface_edit_roofs | Posts, as drawn | result solid, 2055.757702 mm3, 1990.513105 mm2, 12 faces, 8 edges
+OK    surface_edit_roofs | Roof, degree raised | result surface, 0.000000 mm3, 5827.328026 mm2, 1 faces, 4 edges
+OK    surface_edit_roofs | Net, degree raised | result solid, 1047.932567 mm3, 2710.836083 mm2, 88 faces, 48 edges
+OK    surface_edit_roofs | Direction u, degree raised | result solid, 178.639503 mm3, 251.403499 mm2, 4 faces, 3 edges
+OK    surface_edit_roofs | Direction v, degree raised | result solid, 178.639503 mm3, 251.403499 mm2, 4 faces, 3 edges
+OK    surface_edit_roofs | Direction front, degree raised | result solid, 178.639503 mm3, 251.403499 mm2, 4 faces, 3 edges
+OK    surface_edit_roofs | Posts, degree raised | result solid, 2055.757702 mm3, 1990.513105 mm2, 12 faces, 8 edges
+OK    surface_edit_roofs | Roof, more knots | result surface, 0.000000 mm3, 5827.328026 mm2, 1 faces, 4 edges
+OK    surface_edit_roofs | Net, more knots | result solid, 2314.197190 mm3, 5066.996851 mm2, 301 faces, 168 edges
+OK    surface_edit_roofs | Direction u, more knots | result solid, 178.639503 mm3, 251.403499 mm2, 4 faces, 3 edges
+OK    surface_edit_roofs | Direction v, more knots | result solid, 178.639503 mm3, 251.403499 mm2, 4 faces, 3 edges
+OK    surface_edit_roofs | Direction front, more knots | result solid, 178.639503 mm3, 251.403499 mm2, 4 faces, 3 edges
+OK    surface_edit_roofs | Posts, more knots | result solid, 2055.757702 mm3, 1990.513105 mm2, 12 faces, 8 edges
+OK    surface_edit_roofs | Roof, one point pulled | result surface, 0.000000 mm3, 6260.410567 mm2, 1 faces, 4 edges
+OK    surface_edit_roofs | Net, one point pulled | result solid, 2373.302572 mm3, 5281.925514 mm2, 301 faces, 168 edges
+OK    surface_edit_roofs | Direction u, one point pulled | result solid, 178.639503 mm3, 251.403499 mm2, 4 faces, 3 edges
+OK    surface_edit_roofs | Direction v, one point pulled | result solid, 178.639503 mm3, 251.403499 mm2, 4 faces, 3 edges
+OK    surface_edit_roofs | Direction front, one point pulled | result solid, 178.639503 mm3, 251.403499 mm2, 4 faces, 3 edges
+OK    surface_edit_roofs | Posts, one point pulled | result solid, 2055.757702 mm3, 1990.513105 mm2, 12 faces, 8 edges
+OK    surface_edit_roofs | Pulled point | result solid, 179.594380 mm3, 153.938040 mm2, 1 faces, 0 edges
+OK    surface_edit_roofs | Where the pulled point was | tool solid, 33.510322 mm3, 50.265482 mm2, 1 faces, 0 edges
+NOTE  surface_edit_roofs | Largest move by the higher degree 0.000000 mm, expected 0.000000
+NOTE  surface_edit_roofs | Largest move by the new knots 0.000000 mm, expected 0.000000
+NOTE  surface_edit_roofs | Points of the finest net 49.000000 
+NOTE  surface_edit_roofs | Rise where the pulled point counts most 11.555556 mm, expected 11.555556
+NOTE  surface_edit_roofs | Move of a place outside its reach 0.000000 mm, expected 0.000000
+EQUAL   surface_edit_bonnet | 29 solids, 96875.121130 mm3, 68191.002243 mm2
+EQUAL   surface_edit_dinghy | 12 solids, 34326.715308 mm3, 27025.205818 mm2
+EQUAL   surface_edit_roofs | 356 solids, 17016.989495 mm3, 26244.752004 mm2

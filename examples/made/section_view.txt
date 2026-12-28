@@ -1,0 +1,76 @@
+OK    section_view_valve | Body | result solid, 143891.347888 mm3, 32777.214285 mm2, 54 faces, 154 edges
+OK    section_view_valve | Body: cut face | result solid, 1910.251430 mm3, 6900.134577 mm2, 85 faces, 213 edges
+OK    section_view_valve | Bonnet | result solid, 9980.839860 mm3, 3888.061659 mm2, 12 faces, 30 edges
+OK    section_view_valve | Bonnet: cut face | result solid, 295.200000 mm3, 1082.400000 mm2, 24 faces, 60 edges
+OK    section_view_valve | Seat ring | result solid, 296.880506 mm3, 413.840674 mm2, 6 faces, 12 edges
+OK    section_view_valve | Seat ring: cut face | result solid, 10.800000 mm3, 50.400000 mm2, 12 faces, 24 edges
+OK    section_view_valve | Disc | result solid, 1661.902514 mm3, 888.502153 mm2, 4 faces, 6 edges
+OK    section_view_valve | Disc: cut face | result solid, 110.400000 mm3, 405.200000 mm2, 6 faces, 12 edges
+OK    section_view_valve | Stem | result solid, 2945.243113 mm3, 2006.637061 mm2, 4 faces, 6 edges
+OK    section_view_valve | Stem: cut face | result solid, 450.000000 mm3, 1602.000000 mm2, 6 faces, 12 edges
+OK    section_view_valve | Packing | result solid, 703.716754 mm3, 591.787566 mm2, 6 faces, 12 edges
+OK    section_view_valve | Packing: cut face | result solid, 38.400000 mm3, 156.800000 mm2, 12 faces, 24 edges
+OK    section_view_valve | Gland nut | result solid, 1308.473340 mm3, 845.699052 mm2, 6 faces, 12 edges
+OK    section_view_valve | Gland nut: cut face | result solid, 58.800000 mm3, 229.600000 mm2, 12 faces, 24 edges
+OK    section_view_valve | Hand wheel | result solid, 6843.193039 mm3, 4106.070312 mm2, 17 faces, 48 edges
+OK    section_view_valve | Hand wheel: cut face | result solid, 201.551639 mm3, 770.257693 mm2, 20 faces, 48 edges
+NOTE  section_view_valve | Cut area of the seat ring 18.000000 mm², expected 18.000000
+NOTE  section_view_valve | Cut area of the packing 64.000000 mm², expected 64.000000
+OK    section_view_engine | Crank case | result solid, 96407.055867 mm3, 31900.472769 mm2, 17 faces, 36 edges
+OK    section_view_engine | Crank case: cut face | result solid, 1600.868707 mm3, 5682.224795 mm2, 12 faces, 30 edges
+OK    section_view_engine | Cylinder | result solid, 63607.826457 mm3, 35731.563447 mm2, 36 faces, 102 edges
+OK    section_view_engine | Cylinder: cut face | result solid, 770.400000 mm3, 2964.000000 mm2, 72 faces, 204 edges
+OK    section_view_engine | Head | result solid, 41772.443521 mm3, 14489.913826 mm2, 32 faces, 90 edges
+OK    section_view_engine | Head: cut face | result solid, 345.000000 mm3, 1360.000000 mm2, 60 faces, 144 edges
+OK    section_view_engine | Piston | result solid, 17587.490159 mm3, 8372.707155 mm2, 25 faces, 69 edges
+OK    section_view_engine | Piston: cut face | result solid, 380.220000 mm3, 1416.320000 mm2, 26 faces, 72 edges
+OK    section_view_engine | Upper ring | result solid, 553.705705 mm3, 827.101701 mm2, 6 faces, 12 edges
+OK    section_view_engine | Upper ring: cut face | result solid, 9.000000 mm3, 43.200000 mm2, 12 faces, 24 edges
+OK    section_view_engine | Lower ring | result solid, 553.705705 mm3, 827.101701 mm2, 6 faces, 12 edges
+OK    section_view_engine | Lower ring: cut face | result solid, 9.000000 mm3, 43.200000 mm2, 12 faces, 24 edges
+OK    section_view_engine | Piston pin | result solid, 1780.403389 mm3, 1433.571560 mm2, 4 faces, 4 edges
+OK    section_view_engine | Piston pin: cut face | result solid, 48.556456 mm3, 196.538036 mm2, 4 faces, 4 edges
+OK    section_view_engine | Connecting rod | result solid, 6258.133891 mm3, 4370.465953 mm2, 10 faces, 18 edges
+OK    section_view_engine | Connecting rod: cut face | result solid, 614.778744 mm3, 2248.454900 mm2, 8 faces, 16 edges
+OK    section_view_engine | Crank pin | result solid, 2243.097155 mm3, 1275.486617 mm2, 4 faces, 4 edges
+OK    section_view_engine | Crank pin: cut face | result solid, 158.336270 mm3, 580.566322 mm2, 4 faces, 4 edges
+OK    section_view_engine | Crank web and shaft | result solid, 28413.138166 mm3, 8081.015731 mm2, 8 faces, 14 edges
+OK    section_view_engine | Inlet valve | result solid, 753.196839 mm3, 846.108355 mm2, 8 faces, 18 edges
+OK    section_view_engine | Inlet valve: cut face | result solid, 136.800000 mm3, 522.000000 mm2, 14 faces, 36 edges
+OK    section_view_engine | Outlet valve | result solid, 753.196839 mm3, 846.108355 mm2, 8 faces, 18 edges
+OK    section_view_engine | Outlet valve: cut face | result solid, 136.800000 mm3, 522.000000 mm2, 14 faces, 36 edges
+OK    section_view_engine | Spark plug | result solid, 1314.426658 mm3, 1068.627373 mm2, 10 faces, 24 edges
+OK    section_view_engine | Spark plug: cut face | result solid, 213.480000 mm3, 777.600000 mm2, 18 faces, 48 edges
+NOTE  section_view_engine | Cut area of both rings 30.000000 mm², expected 30.000000
+NOTE  section_view_engine | Cut area of the piston pin 80.927427 mm², expected 80.927427
+NOTE  section_view_engine | Cut area of the crank pin 263.893783 mm², expected 263.893783
+NOTE  section_view_engine | Height of the piston pin over the crank 82.082310 mm
+OK    section_view_cake | Plate | result solid, 102232.884102 mm3, 33343.918281 mm2, 8 faces, 18 edges
+OK    section_view_cake | Plate: cut face | result solid, 1421.935186 mm3, 5045.801350 mm2, 14 faces, 36 edges
+OK    section_view_cake | Sponge 1 | result solid, 95168.974161 mm3, 17933.049089 mm2, 12 faces, 12 edges
+OK    section_view_cake | Sponge 1: cut face | result solid, 1043.712756 mm3, 3724.692701 mm2, 12 faces, 24 edges
+OK    section_view_cake | Sponge 2 | result solid, 95225.007607 mm3, 17963.585368 mm2, 13 faces, 12 edges
+OK    section_view_cake | Sponge 2: cut face | result solid, 1043.712756 mm3, 3724.692701 mm2, 12 faces, 24 edges
+OK    section_view_cake | Sponge 3 | result solid, 95168.974161 mm3, 17933.049089 mm2, 12 faces, 12 edges
+OK    section_view_cake | Sponge 3: cut face | result solid, 1043.712756 mm3, 3724.692701 mm2, 12 faces, 24 edges
+OK    section_view_cake | Cream 1 | result solid, 30190.705401 mm3, 13670.175883 mm2, 4 faces, 6 edges
+OK    section_view_cake | Cream 1: cut face | result solid, 372.000000 mm3, 1394.800000 mm2, 6 faces, 12 edges
+OK    section_view_cake | Cream 2 | result solid, 30190.705401 mm3, 13670.175883 mm2, 4 faces, 6 edges
+OK    section_view_cake | Cream 2: cut face | result solid, 372.000000 mm3, 1394.800000 mm2, 6 faces, 12 edges
+OK    section_view_cake | Chocolate coat | result solid, 54621.300672 mm3, 37764.811015 mm2, 6 faces, 12 edges
+OK    section_view_cake | Chocolate coat: cut face | result solid, 442.800000 mm3, 1774.800000 mm2, 10 faces, 24 edges
+OK    section_view_cake | Left cherry | result solid, 1615.454208 mm3, 906.377598 mm2, 4 faces, 4 edges
+OK    section_view_cake | Left cherry: cut face | result solid, 117.030775 mm3, 437.613289 mm2, 5 faces, 8 edges
+OK    section_view_cake | Left cherry: stone | result solid, 197.085721 mm3, 178.159720 mm2, 2 faces, 1 edges
+OK    section_view_cake | Left cherry: stone: cut face | result solid, 26.973715 mm3, 104.173413 mm2, 3 faces, 2 edges
+OK    section_view_cake | Right cherry | result solid, 1615.454208 mm3, 906.377598 mm2, 4 faces, 4 edges
+OK    section_view_cake | Right cherry: cut face | result solid, 117.030775 mm3, 437.613289 mm2, 5 faces, 8 edges
+OK    section_view_cake | Right cherry: stone | result solid, 197.085721 mm3, 178.159720 mm2, 2 faces, 1 edges
+OK    section_view_cake | Right cherry: stone: cut face | result solid, 26.973715 mm3, 104.173413 mm2, 3 faces, 2 edges
+OK    section_view_cake | Cherries behind | result solid, 8980.635299 mm3, 3032.422310 mm2, 6 faces, 3 edges
+NOTE  section_view_cake | Cut area of the sponge, holes taken away 5218.563779 mm², expected 5218.563779
+NOTE  section_view_cake | Cut area of the chocolate coat 738.000000 mm², expected 738.000000
+NOTE  section_view_cake | Area of all holes in the sponge 733.436221 mm²
+EQUAL   section_view_cake | 25 solids, 521432.152042 mm3, 179348.119317 mm2
+EQUAL   section_view_engine | 33 solids, 266421.060520 mm3, 126426.348593 mm2
+EQUAL   section_view_valve | 27 solids, 170707.034638 mm3, 56714.607821 mm2

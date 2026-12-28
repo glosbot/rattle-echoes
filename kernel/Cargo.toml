@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: The RattleEchoes authors
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+# The geometry kernel. It stands alone: nothing in here may need anything outside of this folder (see CONTRIBUTING.md).
+[workspace]
+resolver = "2"
+members = ["num", "geom", "area2d", "body", "sketch", "feature", "io", "echoes_kernel"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "PolyForm-Noncommercial-1.0.0"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+# Published coefficients keep all the digits of their source.
+excessive_precision = "allow"
+# Formulas with indices stay as they are in the books.
+needless_range_loop = "allow"
+# `!(a > b)` is meant: it also holds when one of them is not a number.
+neg_cmp_op_on_partial_ord = "allow"
+# `chunks_exact(8)` does the same as `as_chunks::<8>()`, and the kernel uses it everywhere.
+chunks_exact_to_as_chunks = "allow"
+
+[profile.dev]
+opt-level = 1

@@ -1,0 +1,52 @@
+OK    history_bracket | Casting, unpainted | before solid, 232121.521870 mm3, 35453.014165 mm2, 42 faces, 96 edges
+OK    history_bracket | Tool 1 | tool solid, 128000.000000 mm3, 30400.000000 mm2, 6 faces, 12 edges
+OK    history_bracket | Tool 2 | tool solid, 110880.000000 mm3, 17972.000000 mm2, 6 faces, 12 edges
+OK    history_bracket | Tool 3 | tool solid, 110880.000000 mm3, 17972.000000 mm2, 6 faces, 12 edges
+OK    history_bracket | Tool 4 | tool solid, 113411.494795 mm3, 14206.281980 mm2, 3 faces, 2 edges
+OK    history_bracket | Tool 5 | tool solid, 10800.000000 mm3, 3240.000000 mm2, 6 faces, 12 edges
+OK    history_bracket | Tool 6 | tool solid, 1639.911365 mm3, 1149.822911 mm2, 3 faces, 2 edges
+OK    history_bracket | Tool 7 | tool solid, 8144.578954 mm3, 2747.322776 mm2, 5 faces, 4 edges
+OK    history_bracket | Tool 8 | tool solid, 8144.578954 mm3, 2747.322776 mm2, 5 faces, 4 edges
+OK    history_bracket | Casting: whole | result surface, 0.000000 mm3, 3645.137244 mm2, 26 faces, 66 edges
+OK    history_bracket | Casting: will be cut | result surface, 0.000000 mm3, 17121.238652 mm2, 11 faces, 52 edges
+OK    history_bracket | Casting: will be gone | result surface, 0.000000 mm3, 14718.796476 mm2, 5 faces, 6 edges
+OK    history_bracket | Bracket: whole | result surface, 0.000000 mm3, 3645.137244 mm2, 26 faces, 66 edges
+OK    history_bracket | Bracket: cut | result surface, 0.000000 mm3, 14978.606047 mm2, 11 faces, 54 edges
+OK    history_bracket | Bracket: new | result surface, 0.000000 mm3, 16510.087273 mm2, 12 faces, 16 edges
+OK    history_bracket | Shaft | result solid, 83043.415072 mm3, 11032.079594 mm2, 3 faces, 2 edges
+OK    history_bracket | Left bolt | result solid, 3787.975342 mm3, 1707.455607 mm2, 5 faces, 4 edges
+OK    history_bracket | Right bolt | result solid, 3787.975342 mm3, 1707.455607 mm2, 5 faces, 4 edges
+NOTE  history_bracket | Volume of the finished part 175892.200268 mm³, expected 175892.200268
+NOTE  history_bracket | Area of the green faces, before and after 3645.108423 mm², expected 3645.108423
+NOTE  history_bracket | Faces that stayed whole 26.000000 
+NOTE  history_bracket | Faces that are gone 5.000000 
+NOTE  history_bracket | New faces 12.000000 
+OK    history_stand | Base, loose | result solid, 229438.407467 mm3, 46618.495499 mm2, 10 faces, 20 edges
+OK    history_stand | Upright, loose | result solid, 65594.691557 mm3, 18018.507567 mm2, 9 faces, 20 edges
+OK    history_stand | Tube, loose | result solid, 45842.120001 mm3, 16713.272917 mm2, 4 faces, 4 edges
+OK    history_stand | Front rib, loose | result solid, 8980.000000 mm3, 3444.258623 mm2, 7 faces, 15 edges
+OK    history_stand | Back rib, loose | result solid, 8980.000000 mm3, 3444.258623 mm2, 7 faces, 15 edges
+OK    history_stand | Stand in one colour | before solid, 358835.219025 mm3, 81122.191694 mm2, 32 faces, 74 edges
+OK    history_stand | Base, in the stand | result surface, 0.000000 mm3, 45082.495499 mm2, 10 faces, 32 edges
+OK    history_stand | Upright, in the stand | result surface, 0.000000 mm3, 15196.206799 mm2, 7 faces, 28 edges
+OK    history_stand | Tube, in the stand | result surface, 0.000000 mm3, 15330.972150 mm2, 5 faces, 6 edges
+OK    history_stand | Front rib, in the stand | result surface, 0.000000 mm3, 2756.258623 mm2, 5 faces, 14 edges
+OK    history_stand | Back rib, in the stand | result surface, 0.000000 mm3, 2756.258623 mm2, 5 faces, 14 edges
+OK    history_stand | Weld seams | mark solid, 10259.940881 mm3, 10712.330223 mm2, 56 faces, 36 edges
+NOTE  history_stand | Length of all seams 816.460154 mm, expected 816.460154
+NOTE  history_stand | Volume of the stand 358835.219025 mm³, expected 358835.219025
+OK    history_camera | Rough body: leather | result surface, 0.000000 mm3, 13855.433316 mm2, 8 faces, 24 edges
+OK    history_camera | Rough body: metal | result surface, 0.000000 mm3, 16484.966800 mm2, 27 faces, 68 edges
+OK    history_camera | Camera: leather | result surface, 0.000000 mm3, 9449.190956 mm2, 12 faces, 45 edges
+OK    history_camera | Camera: metal | result surface, 0.000000 mm3, 13846.123492 mm2, 27 faces, 112 edges
+OK    history_camera | Camera: new | result surface, 0.000000 mm3, 9884.933170 mm2, 40 faces, 105 edges
+OK    history_camera | Lens | result solid, 48915.042211 mm3, 9009.446919 mm2, 9 faces, 8 edges
+OK    history_camera | Glass | result solid, 549.653051 mm3, 834.658336 mm2, 3 faces, 2 edges
+OK    history_camera | Button | result solid, 788.162765 mm3, 478.527393 mm2, 3 faces, 2 edges
+OK    history_camera | Dial | result solid, 3126.915133 mm3, 1230.499011 mm2, 3 faces, 2 edges
+NOTE  history_camera | Leather that is left 9449.190956 mm², expected 9449.190956
+NOTE  history_camera | Leather faces before 8.000000 
+NOTE  history_camera | Leather faces after 12.000000 
+EQUAL   history_bracket | 3 solids, 90619.365757 mm3, 14446.990809 mm2
+EQUAL   history_camera | 4 solids, 53379.773159 mm3, 11553.131659 mm2
+EQUAL   history_stand | 5 solids, 358835.219025 mm3, 88238.793229 mm2

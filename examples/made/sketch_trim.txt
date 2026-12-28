@@ -1,0 +1,34 @@
+OK    sketch_trim_hand_wheel | Wheel | result solid, 61800.363484 mm3, 23432.329610 mm2, 24 faces, 64 edges
+OK    sketch_trim_hand_wheel | Disc before trimming | before solid, 111966.362174 mm3, 26540.174738 mm2, 4 faces, 4 edges
+OK    sketch_trim_hand_wheel | Collar | result solid, 2924.822760 mm3, 1671.327292 mm2, 4 faces, 4 edges
+OK    sketch_trim_hand_wheel | Grip pin | result solid, 156.097885 mm3, 164.148216 mm2, 3 faces, 2 edges
+OK    sketch_trim_hand_wheel | Grip | result solid, 1723.948969 mm3, 846.659220 mm2, 3 faces, 2 edges
+OK    sketch_trim_hand_wheel | Pieces trimmed away | mark solid, 117.181275 mm3, 616.065669 mm2, 90 faces, 60 edges
+NOTE  sketch_trim_hand_wheel | Area of the face of the wheel 6180.036348 mm², expected 6180.036348
+OK    sketch_trim_vent_grille | Slats | result solid, 6867.339412 mm3, 9062.313408 mm2, 60 faces, 120 edges
+OK    sketch_trim_vent_grille | Strut | result solid, 343.360000 mm3, 562.760000 mm2, 36 faces, 72 edges
+OK    sketch_trim_vent_grille | Frame | result solid, 39105.557368 mm3, 16486.513202 mm2, 14 faces, 36 edges
+OK    sketch_trim_vent_grille | Badge | result solid, 4976.408427 mm3, 2988.345764 mm2, 3 faces, 2 edges
+OK    sketch_trim_vent_grille | Lever | result solid, 307.876080 mm3, 252.898209 mm2, 3 faces, 2 edges
+OK    sketch_trim_vent_grille | Open window | before solid, 9600.000000 mm3, 19600.000000 mm2, 6 faces, 12 edges
+OK    sketch_trim_vent_grille | Added by extending | result solid, 412.458548 mm3, 1858.596003 mm2, 60 faces, 40 edges
+OK    sketch_trim_vent_grille | Short strokes as drawn | mark solid, 95.567249 mm3, 320.599530 mm2, 30 faces, 20 edges
+OK    sketch_trim_vent_grille | Strut pieces on the frame | mark solid, 15.927609 mm3, 54.317320 mm2, 6 faces, 4 edges
+OK    sketch_trim_vent_grille | Strut piece on the badge | mark solid, 53.092650 mm3, 166.016647 mm2, 3 faces, 2 edges
+NOTE  sketch_trim_vent_grille | Length of all slats together 720.347855 mm, expected 720.347855
+OK    sketch_trim_coat_rack | Hook 1 | result solid, 3048.173173 mm3, 2088.664132 mm2, 3 faces, 2 edges
+OK    sketch_trim_coat_rack | Rubber 1 | result solid, 1252.648210 mm3, 691.028021 mm2, 3 faces, 2 edges
+OK    sketch_trim_coat_rack | Hook 2 | result solid, 3048.173173 mm3, 2088.664132 mm2, 3 faces, 2 edges
+OK    sketch_trim_coat_rack | Rubber 2 | result solid, 1252.648210 mm3, 691.028021 mm2, 3 faces, 2 edges
+OK    sketch_trim_coat_rack | Hook 3 | result solid, 3048.173173 mm3, 2088.664132 mm2, 3 faces, 2 edges
+OK    sketch_trim_coat_rack | Rubber 3 | result solid, 1252.648210 mm3, 691.028021 mm2, 3 faces, 2 edges
+OK    sketch_trim_coat_rack | Board | result solid, 127020.743158 mm3, 26189.309649 mm2, 10 faces, 24 edges
+OK    sketch_trim_coat_rack | Screw 1 | result solid, 100.530965 mm3, 150.796447 mm2, 3 faces, 2 edges
+OK    sketch_trim_coat_rack | Screw 2 | result solid, 100.530965 mm3, 150.796447 mm2, 3 faces, 2 edges
+OK    sketch_trim_coat_rack | Pieces trimmed away | mark solid, 63.091669 mm3, 284.224453 mm2, 9 faces, 6 edges
+OK    sketch_trim_coat_rack | Curves as drawn | before solid, 28.627414 mm3, 287.028125 mm2, 10 faces, 6 edges
+NOTE  sketch_trim_coat_rack | Length of the joined curve 128.402649 mm, expected 128.402649
+NOTE  sketch_trim_coat_rack | Wire before the rubber 107.807075 mm, expected 107.807075
+EQUAL   sketch_trim_coat_rack | 9 solids, 140124.277116 mm3, 34829.978758 mm2
+EQUAL   sketch_trim_hand_wheel | 4 solids, 66605.233098 mm3, 26114.464338 mm2
+EQUAL   sketch_trim_vent_grille | 39 solids, 52012.999836 mm3, 31211.426582 mm2

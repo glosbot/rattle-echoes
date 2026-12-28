@@ -1,0 +1,47 @@
+OK    pattern_row_radiator | One tube | before solid, 185550.316103 mm3, 30669.798281 mm2, 3 faces, 2 edges
+OK    pattern_row_radiator | Radiator | result solid, 8700657.312124 mm3, 1229507.980559 mm2, 281 faces, 730 edges
+OK    pattern_row_radiator | The section that is repeated | result solid, 790968.846557 mm3, 114343.846767 mm2, 31 faces, 70 edges
+OK    pattern_row_radiator | Pipes and plugs | result solid, 93877.612353 mm3, 23007.384728 mm2, 20 faces, 16 edges
+OK    pattern_row_radiator | Valve knob | result solid, 58307.925504 mm3, 9084.655219 mm2, 26 faces, 72 edges
+OK    pattern_row_radiator | Feet | result solid, 124410.350741 mm3, 39832.424145 mm2, 26 faces, 52 edges
+OK    pattern_row_radiator | Total length | mark solid, 11438.015253 mm3, 8748.250689 mm2, 8 faces, 6 edges
+NOTE  pattern_row_radiator | Volume of the radiator 8700657.312124 mm³, expected 8700657.312124
+NOTE  pattern_row_radiator | From section to section 52.000000 mm
+OK    pattern_row_calculator | Case without wells | before solid, 112226.668249 mm3, 25104.492872 mm2, 27 faces, 64 edges
+OK    pattern_row_calculator | Cutting body of the first well | tool solid, 822.831853 mm3, 571.964594 mm2, 10 faces, 24 edges
+OK    pattern_row_calculator | Case | result solid, 98387.489565 mm3, 28982.071556 mm2, 209 faces, 544 edges
+OK    pattern_row_calculator | Display | result solid, 1119.141149 mm3, 2402.220351 mm2, 10 faces, 24 edges
+OK    pattern_row_calculator | First key | result solid, 761.648269 mm3, 508.660651 mm2, 18 faces, 40 edges
+OK    pattern_row_calculator | Keys of the digits | result solid, 7616.482694 mm3, 5086.606507 mm2, 180 faces, 400 edges
+OK    pattern_row_calculator | Keys of the functions | result solid, 3808.241347 mm3, 2543.303254 mm2, 90 faces, 200 edges
+OK    pattern_row_calculator | Long key | result solid, 1845.703843 mm3, 1090.299585 mm2, 18 faces, 40 edges
+OK    pattern_row_calculator | Tall key | result solid, 1901.253224 mm3, 1089.673037 mm2, 18 faces, 40 edges
+OK    pattern_row_calculator | Digits and signs | result solid, 68.753207 mm3, 648.630366 mm2, 792 faces, 1782 edges
+NOTE  pattern_row_calculator | Keys of the pattern 16.000000 , expected 16.000000
+OK    pattern_row_bottle_crates | The bottle that is drawn | result solid, 477897.503668 mm3, 38687.638178 mm2, 9 faces, 8 edges
+OK    pattern_row_bottle_crates | Copies of the bottle | result solid, 16726412.628393 mm3, 1354067.336243 mm2, 315 faces, 280 edges
+OK    pattern_row_bottle_crates | Caps | result solid, 59693.226082 mm3, 92668.689791 mm2, 180 faces, 144 edges
+OK    pattern_row_bottle_crates | Cutting body of the first cell | tool solid, 547649.820319 mm3, 41146.317928 mm2, 12 faces, 26 edges
+OK    pattern_row_bottle_crates | Crate 1 | result solid, 3104864.142844 mm3, 960768.516709 mm2, 228 faces, 616 edges
+OK    pattern_row_bottle_crates | Crate 2 | result solid, 3104864.142844 mm3, 960768.516709 mm2, 228 faces, 616 edges
+NOTE  pattern_row_bottle_crates | Volume of the copies 16726412.628393 mm³, expected 16726412.628389
+NOTE  pattern_row_bottle_crates | Bottles 36.000000 
+NOTE  pattern_row_bottle_crates | Volume of all cells 10273471.454401 mm³, expected 10273471.454401
+OK    pattern_row_billiard_rack | All places of the two rows | tool solid, 104719.755120 mm3, 31415.926536 mm2, 25 faces, 0 edges
+OK    pattern_row_billiard_rack | Yellow balls | result solid, 4188.790205 mm3, 1256.637061 mm2, 1 faces, 0 edges
+OK    pattern_row_billiard_rack | Blue balls | result solid, 7184.396975 mm3, 2371.509755 mm2, 4 faces, 2 edges
+OK    pattern_row_billiard_rack | Red balls | result solid, 11373.187180 mm3, 3628.146816 mm2, 5 faces, 2 edges
+OK    pattern_row_billiard_rack | Green balls | result solid, 15561.977384 mm3, 4884.783878 mm2, 6 faces, 2 edges
+OK    pattern_row_billiard_rack | Copper balls | result solid, 18557.584154 mm3, 5999.656571 mm2, 9 faces, 4 edges
+OK    pattern_row_billiard_rack | White caps | result solid, 5965.917174 mm3, 5260.204197 mm2, 20 faces, 10 edges
+OK    pattern_row_billiard_rack | Rack | result solid, 14224.459888 mm3, 9698.495378 mm2, 14 faces, 36 edges
+OK    pattern_row_billiard_rack | Cloth | result solid, 113049.434537 mm3, 59216.228157 mm2, 10 faces, 24 edges
+OK    pattern_row_billiard_rack | Rail | result solid, 75385.130044 mm3, 30014.449925 mm2, 18 faces, 48 edges
+OK    pattern_row_billiard_rack | White ball | result solid, 4188.790205 mm3, 1256.637061 mm2, 1 faces, 0 edges
+OK    pattern_row_billiard_rack | Tip of the cue | result solid, 39.678315 mm3, 65.380775 mm2, 3 faces, 2 edges
+OK    pattern_row_billiard_rack | Cue | result solid, 2907.523057 mm3, 2059.417667 mm2, 3 faces, 2 edges
+NOTE  pattern_row_billiard_rack | Balls 15.000000 , expected 15.000000
+EQUAL   pattern_row_billiard_rack | 31 solids, 272626.869119 mm3, 125711.547242 mm2
+EQUAL   pattern_row_bottle_crates | 74 solids, 23473731.643778 mm3, 3406960.697600 mm2
+EQUAL   pattern_row_calculator | 119 solids, 115508.713299 mm3, 42351.465306 mm2
+EQUAL   pattern_row_radiator | 9 solids, 9768222.044966 mm3, 1415776.294692 mm2

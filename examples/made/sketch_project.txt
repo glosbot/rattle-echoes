@@ -1,0 +1,30 @@
+OK    sketch_project_box_lid | Box | result solid, 40490.370856 mm3, 22796.866957 mm2, 31 faces, 68 edges
+OK    sketch_project_box_lid | Outline taken from the face | result solid, 369.666890 mm3, 1663.321477 mm2, 52 faces, 32 edges
+OK    sketch_project_box_lid | Lid | result solid, 10588.055306 mm3, 8803.614993 mm2, 21 faces, 50 edges
+OK    sketch_project_box_lid | Drawn new: window and buttons | mark solid, 159.566699 mm3, 714.274711 mm2, 15 faces, 8 edges
+OK    sketch_project_box_lid | Screws | result solid, 363.168111 mm3, 504.162789 mm2, 12 faces, 8 edges
+OK    sketch_project_box_lid | Buttons | result solid, 1330.024666 mm3, 965.851245 mm2, 9 faces, 6 edges
+OK    sketch_project_box_lid | Display | result solid, 1363.440000 mm3, 2892.080000 mm2, 6 faces, 12 edges
+NOTE  sketch_project_box_lid | Area of the rim that was taken 1201.265452 mm², expected 1201.265452
+NOTE  sketch_project_box_lid | Area of the lid 3529.351769 mm², expected 3529.351769
+OK    sketch_project_grip_tape | Deck | result solid, 76318.652594 mm3, 23781.996077 mm2, 14 faces, 28 edges
+OK    sketch_project_grip_tape | Trucks | result solid, 14408.112961 mm3, 6033.088303 mm2, 18 faces, 28 edges
+OK    sketch_project_grip_tape | Wheels | result solid, 19905.131053 mm3, 6936.636579 mm2, 12 faces, 8 edges
+OK    sketch_project_grip_tape | Outline taken from the deck | result solid, 780.189270 mm3, 2411.200953 mm2, 20 faces, 8 edges
+OK    sketch_project_grip_tape | Grip tape | result solid, 10681.635083 mm3, 18686.755915 mm2, 19 faces, 42 edges
+OK    sketch_project_grip_tape | Drawn new: stripe and window | mark solid, 197.639305 mm3, 618.739523 mm2, 13 faces, 8 edges
+OK    sketch_project_grip_tape | Screws | result solid, 700.298702 mm3, 940.969832 mm2, 24 faces, 16 edges
+NOTE  sketch_project_grip_tape | Area of the face that was taken 9539.831574 mm², expected 9539.831574
+NOTE  sketch_project_grip_tape | Area of the tape 8901.362569 mm², expected 8901.362569
+OK    sketch_project_console_panel | Console | result solid, 612643.217064 mm3, 47676.140811 mm2, 7 faces, 15 edges
+OK    sketch_project_console_panel | Outline taken from the face | result solid, 475.008809 mm3, 1592.410484 mm2, 12 faces, 8 edges
+OK    sketch_project_console_panel | Panel | result solid, 19245.876140 mm3, 20526.938070 mm2, 14 faces, 32 edges
+OK    sketch_project_console_panel | Drawn new: holes | mark solid, 140.295738 mm3, 628.625994 mm2, 16 faces, 8 edges
+OK    sketch_project_console_panel | Knobs | result solid, 6773.273761 mm3, 3166.725395 mm2, 12 faces, 8 edges
+OK    sketch_project_console_panel | Pointers | result solid, 19.704069 mm3, 77.408843 mm2, 12 faces, 8 edges
+OK    sketch_project_console_panel | Switch | result solid, 1280.000000 mm3, 736.000000 mm2, 6 faces, 12 edges
+NOTE  sketch_project_console_panel | Area of the slope that was taken 10400.000000 mm², expected 10400.000000
+NOTE  sketch_project_console_panel | Area of the panel 9622.938070 mm², expected 9622.938070
+EQUAL   sketch_project_box_lid | 30 solids, 54504.725828 mm3, 37625.897460 mm2
+EQUAL   sketch_project_console_panel | 15 solids, 640437.079843 mm3, 73775.623603 mm2
+EQUAL   sketch_project_grip_tape | 30 solids, 122794.019671 mm3, 58790.647659 mm2

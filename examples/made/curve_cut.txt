@@ -1,0 +1,72 @@
+OK    curve_cut_racing_circuit | Board | result solid, 507000.000000 mm3, 209300.000000 mm2, 6 faces, 12 edges
+OK    curve_cut_racing_circuit | Line as it was drawn | tool solid, 1056.784473 mm3, 3522.614725 mm2, 1 faces, 0 edges
+OK    curve_cut_racing_circuit | Sector 1 | result solid, 18688.051996 mm3, 14447.506403 mm2, 6 faces, 12 edges
+OK    curve_cut_racing_circuit | Sector 2 | result solid, 18688.051341 mm3, 14447.505967 mm2, 6 faces, 12 edges
+OK    curve_cut_racing_circuit | Sector 3 | result solid, 18688.051747 mm3, 14447.506237 mm2, 6 faces, 12 edges
+OK    curve_cut_racing_circuit | Red kerb stones | result solid, 1373.138967 mm3, 1584.853456 mm2, 48 faces, 96 edges
+OK    curve_cut_racing_circuit | White kerb stones | result solid, 1384.967869 mm3, 1596.025185 mm2, 48 faces, 96 edges
+OK    curve_cut_racing_circuit | Black squares | result solid, 30.000000 mm3, 148.000000 mm2, 48 faces, 96 edges
+OK    curve_cut_racing_circuit | White squares | result solid, 30.000000 mm3, 148.000000 mm2, 48 faces, 96 edges
+OK    curve_cut_racing_circuit | Gate posts | result solid, 1335.176878 mm3, 1146.681319 mm2, 6 faces, 4 edges
+OK    curve_cut_racing_circuit | Gate beam | result solid, 667.588439 mm3, 573.340659 mm2, 3 faces, 2 edges
+OK    curve_cut_racing_circuit | Driving direction | mark solid, 882.702084 mm3, 1228.392987 mm2, 24 faces, 18 edges
+OK    curve_cut_racing_circuit | Lower seats | result solid, 3780.000000 mm3, 2208.000000 mm2, 6 faces, 12 edges
+OK    curve_cut_racing_circuit | Middle seats | result solid, 7560.000000 mm3, 3156.000000 mm2, 6 faces, 12 edges
+OK    curve_cut_racing_circuit | Upper seats | result solid, 11340.000000 mm3, 4104.000000 mm2, 6 faces, 12 edges
+NOTE  curve_cut_racing_circuit | New start: distance from the place along the old line 0.000000 mm, expected 0.000000
+NOTE  curve_cut_racing_circuit | Length of a lap after moving the start 934.402536 mm, expected 934.402536
+NOTE  curve_cut_racing_circuit | Driving direction at the start, against the drawn one 1.000000 , expected 1.000000
+NOTE  curve_cut_racing_circuit | Length of the first sector 311.467512 mm, expected 311.467512
+NOTE  curve_cut_racing_circuit | All sectors together 934.402536 mm, expected 934.402536
+NOTE  curve_cut_racing_circuit | Volume of the first sector 18688.051996 mm³, expected 18688.050721
+OK    curve_cut_coaster | Ground | result solid, 425500.000000 mm3, 176200.000000 mm2, 6 faces, 12 edges
+OK    curve_cut_coaster | Line of the ride | tool solid, 775.980719 mm3, 3103.922129 mm2, 1 faces, 0 edges
+OK    curve_cut_coaster | Rails of piece 1 | result solid, 2031.310143 mm3, 2128.986316 mm2, 12 faces, 24 edges
+OK    curve_cut_coaster | Sleepers of piece 1 | result solid, 637.114990 mm3, 1043.888407 mm2, 18 faces, 12 edges
+OK    curve_cut_coaster | Rails of piece 2 | result solid, 2074.254859 mm3, 2150.293404 mm2, 12 faces, 24 edges
+OK    curve_cut_coaster | Sleepers of piece 2 | result solid, 637.114990 mm3, 1043.888407 mm2, 18 faces, 12 edges
+OK    curve_cut_coaster | Rails of piece 3 | result solid, 2082.118432 mm3, 2154.219915 mm2, 12 faces, 24 edges
+OK    curve_cut_coaster | Sleepers of piece 3 | result solid, 637.114990 mm3, 1043.888407 mm2, 18 faces, 12 edges
+OK    curve_cut_coaster | Rails of piece 4 | result solid, 2090.618784 mm3, 2158.717777 mm2, 12 faces, 24 edges
+OK    curve_cut_coaster | Sleepers of piece 4 | result solid, 637.114990 mm3, 1043.888407 mm2, 18 faces, 12 edges
+OK    curve_cut_coaster | Rails of piece 5 | result solid, 1761.841096 mm3, 1994.414117 mm2, 12 faces, 24 edges
+OK    curve_cut_coaster | Sleepers of piece 5 | result solid, 637.114990 mm3, 1043.888407 mm2, 18 faces, 12 edges
+OK    curve_cut_coaster | Rails of piece 6 | result solid, 2094.742302 mm3, 2161.081049 mm2, 12 faces, 24 edges
+OK    curve_cut_coaster | Sleepers of piece 6 | result solid, 637.114990 mm3, 1043.888407 mm2, 18 faces, 12 edges
+OK    curve_cut_coaster | Rails of piece 7 | result solid, 2047.723703 mm3, 2137.577101 mm2, 12 faces, 24 edges
+OK    curve_cut_coaster | Sleepers of piece 7 | result solid, 637.114990 mm3, 1043.888407 mm2, 18 faces, 12 edges
+OK    curve_cut_coaster | Rails of piece 8 | result solid, 1961.198780 mm3, 2094.209851 mm2, 12 faces, 24 edges
+OK    curve_cut_coaster | Sleepers of piece 8 | result solid, 637.114990 mm3, 1043.888407 mm2, 18 faces, 12 edges
+OK    curve_cut_coaster | Rails of piece 9 | result solid, 2076.079786 mm3, 2151.266183 mm2, 12 faces, 24 edges
+OK    curve_cut_coaster | Sleepers of piece 9 | result solid, 637.114990 mm3, 1043.888407 mm2, 18 faces, 12 edges
+OK    curve_cut_coaster | Rails of piece 10 | result solid, 1936.298632 mm3, 2081.798409 mm2, 12 faces, 24 edges
+OK    curve_cut_coaster | Sleepers of piece 10 | result solid, 637.114990 mm3, 1043.888407 mm2, 18 faces, 12 edges
+OK    curve_cut_coaster | Rails of piece 11 | result solid, 2097.418463 mm3, 2162.703270 mm2, 12 faces, 24 edges
+OK    curve_cut_coaster | Sleepers of piece 11 | result solid, 637.114990 mm3, 1043.888407 mm2, 18 faces, 12 edges
+OK    curve_cut_coaster | Rails of piece 12 | result solid, 2002.186681 mm3, 2114.459159 mm2, 12 faces, 24 edges
+OK    curve_cut_coaster | Sleepers of piece 12 | result solid, 637.114990 mm3, 1043.888407 mm2, 18 faces, 12 edges
+OK    curve_cut_coaster | Rails of piece 13 | result solid, 2077.569714 mm3, 2152.012814 mm2, 12 faces, 24 edges
+OK    curve_cut_coaster | Sleepers of piece 13 | result solid, 637.114990 mm3, 1043.888407 mm2, 18 faces, 12 edges
+OK    curve_cut_coaster | Rails of piece 14 | result solid, 2063.128750 mm3, 2145.314936 mm2, 12 faces, 24 edges
+OK    curve_cut_coaster | Sleepers of piece 14 | result solid, 637.114990 mm3, 1043.888407 mm2, 18 faces, 12 edges
+OK    curve_cut_coaster | Pillars | result solid, 19409.714152 mm3, 13731.490783 mm2, 42 faces, 28 edges
+OK    curve_cut_coaster | Start marker | result solid, 1715.083588 mm3, 1104.051453 mm2, 3 faces, 2 edges
+NOTE  curve_cut_coaster | Length of the track after moving its start 988.008856 mm, expected 988.008856
+NOTE  curve_cut_coaster | Length of piece 1 65.572061 mm, expected 65.572061
+NOTE  curve_cut_coaster | Length of piece 8 65.572061 mm, expected 65.572061
+NOTE  curve_cut_coaster | All pieces and all gaps together 988.008856 mm, expected 988.008856
+OK    curve_cut_zip | Middle line | tool solid, 150.796449 mm3, 754.987577 mm2, 3 faces, 2 edges
+OK    curve_cut_zip | One side: cloth | result solid, 9170.218333 mm3, 13267.987758 mm2, 12 faces, 24 edges
+OK    curve_cut_zip | Other side: cloth | result solid, 9170.218333 mm3, 13267.987758 mm2, 12 faces, 24 edges
+OK    curve_cut_zip | One side: teeth | result solid, 3351.600000 mm3, 4536.000000 mm2, 168 faces, 336 edges
+OK    curve_cut_zip | Other side: teeth | result solid, 3231.900000 mm3, 4374.000000 mm2, 162 faces, 324 edges
+OK    curve_cut_zip | Slider | result solid, 2705.486678 mm3, 1510.690230 mm2, 10 faces, 24 edges
+OK    curve_cut_zip | Slider pin | result solid, 150.796447 mm3, 175.929189 mm2, 3 faces, 2 edges
+OK    curve_cut_zip | Pull tab | result solid, 990.000000 mm3, 1057.510771 mm2, 6 faces, 12 edges
+OK    curve_cut_zip | Lower stop | result solid, 247.500000 mm3, 249.500000 mm2, 6 faces, 12 edges
+NOTE  curve_cut_zip | Length of the closed part 150.000000 mm, expected 150.000000
+NOTE  curve_cut_zip | One side: teeth 28.000000 
+NOTE  curve_cut_zip | Other side: teeth 27.000000 
+EQUAL   curve_cut_coaster | 128 solids, 483940.897678 mm3, 235437.037529 mm2
+EQUAL   curve_cut_racing_circuit | 42 solids, 590565.034676 mm3, 267307.419165 mm2
+EQUAL   curve_cut_zip | 63 solids, 29017.720037 mm3, 38439.605697 mm2

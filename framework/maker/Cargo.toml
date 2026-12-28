@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: The RattleEchoes authors
+# SPDX-License-Identifier: MIT
+
+[package]
+name = "maker"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+io = { path = "../../kernel/io" }
+material = { path = "../material" }
+design = { path = "../design" }
+fusion = { path = "../fusion" }
+cad = { path = "../cad" }
+hello_box = { path = "../../designs/hello_box" }
+te_sign_v3 = { path = "../../designs/te_sign_v3" }
+icefinder_v0 = { path = "../../designs/icefinder_v0" }
+
+[dev-dependencies]
+num = { path = "../../kernel/num" }
+picture = { path = "../picture" }

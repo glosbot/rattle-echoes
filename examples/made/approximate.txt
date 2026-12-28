@@ -1,0 +1,50 @@
+OK    approximate_guitar | Traced points | mark solid, 6326.905805 mm3, 5840.220743 mm2, 44 faces, 0 edges
+OK    approximate_guitar | Curve near the points | result solid, 2864.381354 mm3, 4406.740256 mm2, 1 faces, 0 edges
+OK    approximate_guitar | Control points | result solid, 741.977438 mm3, 1992.633002 mm2, 64 faces, 32 edges
+OK    approximate_guitar | Body | result solid, 380699.331427 mm3, 48689.786640 mm2, 4 faces, 4 edges
+OK    approximate_guitar | Neck | result solid, 19080.000000 mm3, 6508.000000 mm2, 6 faces, 12 edges
+OK    approximate_guitar | Head | result solid, 7875.000000 mm3, 3195.000000 mm2, 6 faces, 12 edges
+OK    approximate_guitar | Bridge | result solid, 1497.600000 mm3, 1204.800000 mm2, 6 faces, 12 edges
+OK    approximate_guitar | Frets | result solid, 246.400000 mm3, 824.640000 mm2, 48 faces, 96 edges
+OK    approximate_guitar | Tuning pegs | result solid, 1108.353888 mm3, 1087.242386 mm2, 18 faces, 12 edges
+OK    approximate_guitar | Strings | result solid, 4448.786318 mm3, 8935.271748 mm2, 18 faces, 12 edges
+OK    approximate_guitar | Curve through every point | before solid, 275.284886 mm3, 1376.423880 mm2, 1 faces, 0 edges
+NOTE  approximate_guitar | Control points through every point 47.000000 
+NOTE  approximate_guitar | Control points of the near curve 17.000000 
+NOTE  approximate_guitar | Farthest traced point from the curve 2.992683 mm, expected 2.992683
+NOTE  approximate_guitar | Volume of the body 380699.331427 mm³, expected 380699.331427
+OK    approximate_shelter | Roof panel 1 | result solid, 3780.000000 mm3, 5924.545707 mm2, 6 faces, 12 edges
+OK    approximate_shelter | Roof panel 2 | result solid, 3780.000000 mm3, 5924.545707 mm2, 6 faces, 12 edges
+OK    approximate_shelter | Roof panel 3 | result solid, 3780.000000 mm3, 5924.545707 mm2, 6 faces, 12 edges
+OK    approximate_shelter | Roof panel 4 | result solid, 3780.000000 mm3, 5924.545707 mm2, 6 faces, 12 edges
+OK    approximate_shelter | Roof panel 5 | result solid, 3780.000000 mm3, 5924.545707 mm2, 6 faces, 12 edges
+OK    approximate_shelter | Posts | result solid, 13259.429522 mm3, 9065.814352 mm2, 12 faces, 8 edges
+OK    approximate_shelter | Back wall | result solid, 18240.000000 mm3, 19088.000000 mm2, 6 faces, 12 edges
+OK    approximate_shelter | Bench | result solid, 14620.000000 mm3, 8084.000000 mm2, 18 faces, 36 edges
+OK    approximate_shelter | Pavement | result solid, 110200.000000 mm3, 41422.000000 mm2, 6 faces, 12 edges
+OK    approximate_shelter | Surveyed net | result solid, 150.695393 mm3, 695.517198 mm2, 131 faces, 0 edges
+OK    approximate_shelter | Lean net | result solid, 789.235095 mm3, 1479.815804 mm2, 46 faces, 0 edges
+OK    approximate_shelter | Lean net, rods | result solid, 32.280687 mm3, 206.642367 mm2, 135 faces, 90 edges
+NOTE  approximate_shelter | Control points of one wave, surveyed 54.000000 
+NOTE  approximate_shelter | Control points of one wave, made lean 20.000000 
+NOTE  approximate_shelter | Farthest the surface moved, on a grid 0.013601 mm
+NOTE  approximate_shelter | Volume of one panel 3780.000000 mm³, expected 3780.000000
+OK    approximate_trail | Recorded positions | result solid, 740.862946 mm3, 1307.405199 mm2, 36 faces, 0 edges
+OK    approximate_trail | Curve through all positions | before solid, 159.777185 mm3, 640.679104 mm2, 3 faces, 2 edges
+OK    approximate_trail | Trail | result solid, 313.530052 mm3, 898.878653 mm2, 3 faces, 2 edges
+OK    approximate_trail | Tolerance tube | result solid, 5758.712696 mm3, 3895.690209 mm2, 3 faces, 2 edges
+OK    approximate_trail | Pins | mark solid, 461.738722 mm3, 1361.691921 mm2, 72 faces, 36 edges
+OK    approximate_trail | Map | result solid, 165550.000000 mm3, 51850.000000 mm2, 6 faces, 12 edges
+OK    approximate_trail | Lake | result solid, 1701.172422 mm3, 2447.300677 mm2, 3 faces, 2 edges
+OK    approximate_trail | Trunks | result solid, 356.256607 mm3, 538.343317 mm2, 21 faces, 14 edges
+OK    approximate_trail | Fir trees | result solid, 6070.290045 mm3, 3893.454494 mm2, 14 faces, 7 edges
+OK    approximate_trail | Hut | result solid, 1940.400000 mm3, 946.400000 mm2, 6 faces, 12 edges
+OK    approximate_trail | Hut roof | result solid, 1327.008737 mm3, 1013.384555 mm2, 2 faces, 1 edges
+NOTE  approximate_trail | Control points through all positions 38.000000 
+NOTE  approximate_trail | Control points of the lean curve 18.000000 
+NOTE  approximate_trail | Farthest the curve may have moved 1.782182 mm
+NOTE  approximate_trail | Farthest recorded position from the lean curve 1.191887 mm
+NOTE  approximate_trail | Volume of the tube 5758.712696 mm³, expected 5758.711923
+EQUAL   approximate_guitar | 57 solids, 418561.830609 mm3, 76844.114585 mm2
+EQUAL   approximate_shelter | 236 solids, 176191.640697 mm3, 109664.518247 mm2
+EQUAL   approximate_trail | 56 solids, 183758.230684 mm3, 66790.857310 mm2

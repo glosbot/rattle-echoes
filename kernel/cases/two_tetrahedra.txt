@@ -1,0 +1,61 @@
+case two_tetrahedra
+why Two tetrahedra in one cube: every edge of one crosses an edge of the other.
+solid a 4 4
+v 0 0 0
+v 12 12 0
+v 12 0 12
+v 0 12 12
+t 0 1 2
+t 0 3 1
+t 0 2 3
+t 1 3 2
+solid b 4 4
+v 12 12 12
+v 0 0 12
+v 0 12 0
+v 12 0 0
+t 0 2 1
+t 0 3 2
+t 0 1 3
+t 1 2 3
+result cut a b
+volume 288
+area 498.8306325798367
+centre 6 6 6
+box 0 0 0 12 12 12
+bodies 4
+cavities 0
+faces 16
+body 72 3 3 3
+body 72 3 9 9
+body 72 9 3 9
+body 72 9 9 3
+result cut b a
+volume 288
+area 498.8306325798367
+centre 6 6 6
+box 0 0 0 12 12 12
+bodies 4
+cavities 0
+faces 16
+body 72 3 3 9
+body 72 3 9 3
+body 72 9 3 3
+body 72 9 9 9
+result join a b
+volume 864
+area 748.245948869755
+centre 6 6 6
+box 0 0 0 12 12 12
+bodies 1
+cavities 0
+faces 24
+result common a b
+volume 288
+area 249.41531628991834
+centre 6 6 6
+box 0 0 0 12 12 12
+bodies 1
+cavities 0
+faces 8
+end

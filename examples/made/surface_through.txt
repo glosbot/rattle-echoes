@@ -1,0 +1,43 @@
+OK    surface_through_deck | Given points | mark solid, 598.180185 mm3, 1380.415812 mm2, 65 faces, 0 edges
+OK    surface_through_deck | Surface | tool surface, 0.000000 mm3, 10960.385869 mm2, 1 faces, 4 edges
+OK    surface_through_deck | Deck | result solid, 42329.541961 mm3, 23802.504415 mm2, 6 faces, 12 edges
+OK    surface_through_deck | Front truck | result solid, 1687.753183 mm3, 1623.346154 mm2, 15 faces, 32 edges
+OK    surface_through_deck | Front left wheel | result solid, 1332.553648 mm3, 907.668949 mm2, 6 faces, 6 edges
+OK    surface_through_deck | Front right wheel | result solid, 1332.553648 mm3, 907.668949 mm2, 6 faces, 6 edges
+OK    surface_through_deck | Rear truck | result solid, 1687.753183 mm3, 1623.346154 mm2, 15 faces, 32 edges
+OK    surface_through_deck | Rear left wheel | result solid, 1332.553648 mm3, 907.668949 mm2, 6 faces, 6 edges
+OK    surface_through_deck | Rear right wheel | result solid, 1332.553648 mm3, 907.668949 mm2, 6 faces, 6 edges
+NOTE  surface_through_deck | Greatest distance from the given points 0.000000 mm, expected 0.000000
+OK    surface_through_bottle | Given points | mark solid, 670.206433 mm3, 2010.619298 mm2, 160 faces, 0 edges
+OK    surface_through_bottle | Bottle | result solid, 29387.871190 mm3, 54071.276286 mm2, 4 faces, 4 edges
+OK    surface_through_bottle | Cap | result solid, 3766.036457 mm3, 3744.661677 mm2, 44 faces, 122 edges
+NOTE  surface_through_bottle | Greatest distance from the given points 0.000000 mm, expected 0.000000
+OK    surface_through_egg_tray | Places where the function is zero | mark solid, 339.292007 mm3, 678.584013 mm2, 24 faces, 0 edges
+OK    surface_through_egg_tray | Tray | result solid, 34848.000000 mm3, 53911.019198 mm2, 6 faces, 12 edges
+OK    surface_through_egg_tray | Egg 1 | result solid, 19073.743280 mm3, 3519.037395 mm2, 1 faces, 0 edges
+OK    surface_through_egg_tray | Egg 2 | result solid, 19073.743280 mm3, 3519.037395 mm2, 1 faces, 0 edges
+OK    surface_through_egg_tray | Egg 3 | result solid, 19073.743280 mm3, 3519.037395 mm2, 1 faces, 0 edges
+NOTE  surface_through_egg_tray | Greatest distance of the surface from the dots 0.000000 mm, expected 0.000000
+NOTE  surface_through_egg_tray | Height of a hill inside the tray 7.333333 mm, expected 7.333333
+NOTE  surface_through_egg_tray | Height of the function there 11.000000 mm
+NOTE  surface_through_egg_tray | Volume of the tray 34848.000000 mm³, expected 34848.000000
+NOTE  surface_through_egg_tray | Foot of egg 1 above the bottom of its cup 1.200913 mm
+NOTE  surface_through_egg_tray | Foot of egg 2 above the bottom of its cup 1.151236 mm
+NOTE  surface_through_egg_tray | Foot of egg 3 above the bottom of its cup 1.200913 mm
+OK    surface_through_mouse | Given curves | mark solid, 646.045585 mm3, 2364.462396 mm2, 24 faces, 16 edges
+OK    surface_through_mouse | Surface | tool surface, 0.000000 mm3, 8845.181764 mm2, 1 faces, 4 edges
+OK    surface_through_mouse | Palm rest | result solid, 9270.671675 mm3, 10307.813711 mm2, 6 faces, 12 edges
+OK    surface_through_mouse | Buttons | result solid, 6116.873293 mm3, 7178.389920 mm2, 14 faces, 39 edges
+OK    surface_through_mouse | Wheel | result solid, 1237.002107 mm3, 683.296402 mm2, 3 faces, 2 edges
+OK    surface_through_mouse | Base | result solid, 26884.000000 mm3, 12816.655476 mm2, 6 faces, 12 edges
+NOTE  surface_through_mouse | Greatest distance from the given curves 0.000000 mm, expected 0.000000
+OK    surface_through_mask | Given points | mark solid, 603.437117 mm3, 2586.159073 mm2, 420 faces, 0 edges
+OK    surface_through_mask | Surface | tool surface, 0.000000 mm3, 12615.322570 mm2, 1 faces, 4 edges
+OK    surface_through_mask | Mask | result solid, 10685.284395 mm3, 16170.546029 mm2, 5 faces, 6 edges
+NOTE  surface_through_mask | Points farther away than the tolerance 0.000000 , expected 0.000000
+NOTE  surface_through_mask | Greatest distance from a point 1.470107 mm
+EQUAL   surface_through_bottle | 2 solids, 33153.907655 mm3, 57815.936852 mm2
+EQUAL   surface_through_deck | 7 solids, 51035.262919 mm3, 30679.872222 mm2
+EQUAL   surface_through_egg_tray | 4 solids, 92069.232322 mm3, 64468.134871 mm2
+EQUAL   surface_through_mask | 1 solids, 10685.284388 mm3, 16170.546021 mm2
+EQUAL   surface_through_mouse | 4 solids, 43508.547076 mm3, 30986.155422 mm2

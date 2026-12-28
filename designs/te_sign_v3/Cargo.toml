@@ -1,0 +1,21 @@
+# SPDX-FileCopyrightText: The RattleEchoes authors
+# SPDX-License-Identifier: MIT
+
+[package]
+name = "te_sign_v3"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+io = { path = "../../kernel/io" }
+random = { path = "../../framework/random" }
+cad = { path = "../../framework/cad" }
+
+[dev-dependencies]
+design = { path = "../../framework/design" }
+fusion = { path = "../../framework/fusion" }

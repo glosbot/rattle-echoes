@@ -1,0 +1,96 @@
+OK    curve_crossing_wire_lantern | Ring 1 | result solid, 7994.379565 mm3, 7106.115169 mm2, 1 faces, 0 edges
+OK    curve_crossing_wire_lantern | Ring 2 | result solid, 7994.379565 mm3, 7106.115169 mm2, 1 faces, 0 edges
+OK    curve_crossing_wire_lantern | Ring 3 | result solid, 7994.379565 mm3, 7106.115169 mm2, 1 faces, 0 edges
+OK    curve_crossing_wire_lantern | Ring 4 | result solid, 7994.379565 mm3, 7106.115169 mm2, 1 faces, 0 edges
+OK    curve_crossing_wire_lantern | Ring 5 | result solid, 7994.379565 mm3, 7106.115169 mm2, 1 faces, 0 edges
+OK    curve_crossing_wire_lantern | Ring 6 | result solid, 7994.379565 mm3, 7106.115169 mm2, 1 faces, 0 edges
+OK    curve_crossing_wire_lantern | Rivet 1 | result solid, 696.909970 mm3, 380.132711 mm2, 1 faces, 0 edges
+OK    curve_crossing_wire_lantern | Rivet 2 | result solid, 696.909970 mm3, 380.132711 mm2, 1 faces, 0 edges
+OK    curve_crossing_wire_lantern | Rivet 3 | result solid, 696.909970 mm3, 380.132711 mm2, 1 faces, 0 edges
+OK    curve_crossing_wire_lantern | Rivet 4 | result solid, 696.909970 mm3, 380.132711 mm2, 1 faces, 0 edges
+OK    curve_crossing_wire_lantern | Rivet 5 | result solid, 696.909970 mm3, 380.132711 mm2, 1 faces, 0 edges
+OK    curve_crossing_wire_lantern | Rivet 6 | result solid, 696.909970 mm3, 380.132711 mm2, 1 faces, 0 edges
+OK    curve_crossing_wire_lantern | Rivet 7 | result solid, 696.909970 mm3, 380.132711 mm2, 1 faces, 0 edges
+OK    curve_crossing_wire_lantern | Rivet 8 | result solid, 696.909970 mm3, 380.132711 mm2, 1 faces, 0 edges
+OK    curve_crossing_wire_lantern | Rivet 9 | result solid, 696.909970 mm3, 380.132711 mm2, 1 faces, 0 edges
+OK    curve_crossing_wire_lantern | Rivet 10 | result solid, 696.909970 mm3, 380.132711 mm2, 1 faces, 0 edges
+OK    curve_crossing_wire_lantern | Rivet 11 | result solid, 696.909970 mm3, 380.132711 mm2, 1 faces, 0 edges
+OK    curve_crossing_wire_lantern | Rivet 12 | result solid, 696.909970 mm3, 380.132711 mm2, 1 faces, 0 edges
+OK    curve_crossing_wire_lantern | Rivet 13 | result solid, 696.909970 mm3, 380.132711 mm2, 1 faces, 0 edges
+OK    curve_crossing_wire_lantern | Rivet 14 | result solid, 696.909970 mm3, 380.132711 mm2, 1 faces, 0 edges
+OK    curve_crossing_wire_lantern | Rivet 15 | result solid, 696.909970 mm3, 380.132711 mm2, 1 faces, 0 edges
+OK    curve_crossing_wire_lantern | Rivet 16 | result solid, 696.909970 mm3, 380.132711 mm2, 1 faces, 0 edges
+OK    curve_crossing_wire_lantern | Rivet 17 | result solid, 696.909970 mm3, 380.132711 mm2, 1 faces, 0 edges
+OK    curve_crossing_wire_lantern | Rivet 18 | result solid, 696.909970 mm3, 380.132711 mm2, 1 faces, 0 edges
+OK    curve_crossing_wire_lantern | Rivet 19 | result solid, 696.909970 mm3, 380.132711 mm2, 1 faces, 0 edges
+OK    curve_crossing_wire_lantern | Rivet 20 | result solid, 696.909970 mm3, 380.132711 mm2, 1 faces, 0 edges
+OK    curve_crossing_wire_lantern | Rivet 21 | result solid, 696.909970 mm3, 380.132711 mm2, 1 faces, 0 edges
+OK    curve_crossing_wire_lantern | Rivet 22 | result solid, 696.909970 mm3, 380.132711 mm2, 1 faces, 0 edges
+OK    curve_crossing_wire_lantern | Rivet 23 | result solid, 696.909970 mm3, 380.132711 mm2, 1 faces, 0 edges
+OK    curve_crossing_wire_lantern | Rivet 24 | result solid, 696.909970 mm3, 380.132711 mm2, 1 faces, 0 edges
+OK    curve_crossing_wire_lantern | Rivet 25 | result solid, 696.909970 mm3, 380.132711 mm2, 1 faces, 0 edges
+OK    curve_crossing_wire_lantern | Rivet 26 | result solid, 696.909970 mm3, 380.132711 mm2, 1 faces, 0 edges
+OK    curve_crossing_wire_lantern | Rivet 27 | result solid, 696.909970 mm3, 380.132711 mm2, 1 faces, 0 edges
+OK    curve_crossing_wire_lantern | Rivet 28 | result solid, 696.909970 mm3, 380.132711 mm2, 1 faces, 0 edges
+OK    curve_crossing_wire_lantern | Rivet 29 | result solid, 696.909970 mm3, 380.132711 mm2, 1 faces, 0 edges
+OK    curve_crossing_wire_lantern | Rivet 30 | result solid, 696.909970 mm3, 380.132711 mm2, 1 faces, 0 edges
+OK    curve_crossing_wire_lantern | Lamp | result solid, 57905.835791 mm3, 7238.229474 mm2, 1 faces, 0 edges
+OK    curve_crossing_wire_lantern | Stem | result solid, 8011.061267 mm3, 3361.504139 mm2, 3 faces, 2 edges
+OK    curve_crossing_wire_lantern | Foot | result solid, 71596.896575 mm3, 17649.467528 mm2, 4 faces, 4 edges
+NOTE  curve_crossing_wire_lantern | Crossings found 30.000000 , expected 30.000000
+NOTE  curve_crossing_wire_lantern | Farthest from the place by the formula, plus 1 1.000000 mm, expected 1.000000
+OK    curve_crossing_fountain | Basin | result solid, 1007084.648996 mm3, 185940.035721 mm2, 5 faces, 4 edges
+OK    curve_crossing_fountain | Column | result solid, 18321.768356 mm3, 4580.442089 mm2, 3 faces, 2 edges
+OK    curve_crossing_fountain | Nozzle head | result solid, 4825.486316 mm3, 2211.681228 mm2, 3 faces, 2 edges
+OK    curve_crossing_fountain | Water | result solid, 38013.271108 mm3, 76717.692601 mm2, 3 faces, 2 edges
+OK    curve_crossing_fountain | Short jets | result solid, 9434.846417 mm3, 10625.665350 mm2, 21 faces, 14 edges
+OK    curve_crossing_fountain | Long jets | result solid, 13193.535005 mm3, 14801.986006 mm2, 21 faces, 14 edges
+OK    curve_crossing_fountain | Splash 1 | result solid, 270.821945 mm3, 386.888493 mm2, 1 faces, 0 edges
+OK    curve_crossing_fountain | Splash 2 | result solid, 270.821945 mm3, 386.888493 mm2, 1 faces, 0 edges
+OK    curve_crossing_fountain | Splash 3 | result solid, 270.821945 mm3, 386.888493 mm2, 1 faces, 0 edges
+OK    curve_crossing_fountain | Splash 4 | result solid, 270.821945 mm3, 386.888493 mm2, 1 faces, 0 edges
+OK    curve_crossing_fountain | Splash 5 | result solid, 270.821945 mm3, 386.888493 mm2, 1 faces, 0 edges
+OK    curve_crossing_fountain | Splash 6 | result solid, 270.821945 mm3, 386.888493 mm2, 1 faces, 0 edges
+OK    curve_crossing_fountain | Splash 7 | result solid, 270.821945 mm3, 386.888493 mm2, 1 faces, 0 edges
+OK    curve_crossing_fountain | Splash 8 | result solid, 270.821945 mm3, 386.888493 mm2, 1 faces, 0 edges
+OK    curve_crossing_fountain | Splash 9 | result solid, 270.821945 mm3, 386.888493 mm2, 1 faces, 0 edges
+OK    curve_crossing_fountain | Splash 10 | result solid, 270.821945 mm3, 386.888493 mm2, 1 faces, 0 edges
+OK    curve_crossing_fountain | Splash 11 | result solid, 270.821945 mm3, 386.888493 mm2, 1 faces, 0 edges
+OK    curve_crossing_fountain | Splash 12 | result solid, 270.821945 mm3, 386.888493 mm2, 1 faces, 0 edges
+OK    curve_crossing_fountain | Splash 13 | result solid, 270.821945 mm3, 386.888493 mm2, 1 faces, 0 edges
+OK    curve_crossing_fountain | Splash 14 | result solid, 270.821945 mm3, 386.888493 mm2, 1 faces, 0 edges
+OK    curve_crossing_fountain | Landing places | mark solid, 916.297857 mm3, 1099.557429 mm2, 14 faces, 0 edges
+NOTE  curve_crossing_fountain | Distance from the axis where a short jet lands 80.942387 mm, expected 80.942387
+NOTE  curve_crossing_fountain | Distance from the axis where a long jet lands 134.535654 mm, expected 134.535654
+OK    curve_crossing_drum_on_rollers | Drum | result solid, 3139833.361704 mm3, 125437.511473 mm2, 3 faces, 2 edges
+OK    curve_crossing_drum_on_rollers | Base | result solid, 645120.000000 mm3, 118848.000000 mm2, 6 faces, 12 edges
+OK    curve_crossing_drum_on_rollers | Roller 1 | result solid, 60821.233773 mm3, 8570.264759 mm2, 3 faces, 2 edges
+OK    curve_crossing_drum_on_rollers | Axle 1 | result solid, 6333.450790 mm3, 2337.344934 mm2, 3 faces, 2 edges
+OK    curve_crossing_drum_on_rollers | Bearings 1 | result solid, 9216.000000 mm3, 3968.000000 mm2, 12 faces, 24 edges
+OK    curve_crossing_drum_on_rollers | Roller 2 | result solid, 60821.233773 mm3, 8570.264759 mm2, 3 faces, 2 edges
+OK    curve_crossing_drum_on_rollers | Axle 2 | result solid, 6333.450790 mm3, 2337.344934 mm2, 3 faces, 2 edges
+OK    curve_crossing_drum_on_rollers | Bearings 2 | result solid, 9216.000000 mm3, 3968.000000 mm2, 12 faces, 24 edges
+OK    curve_crossing_drum_on_rollers | Roller 3 | result solid, 60821.233773 mm3, 8570.264759 mm2, 3 faces, 2 edges
+OK    curve_crossing_drum_on_rollers | Axle 3 | result solid, 6333.450790 mm3, 2337.344934 mm2, 3 faces, 2 edges
+OK    curve_crossing_drum_on_rollers | Bearings 3 | result solid, 9216.000000 mm3, 3968.000000 mm2, 12 faces, 24 edges
+OK    curve_crossing_drum_on_rollers | Roller 4 | result solid, 60821.233773 mm3, 8570.264759 mm2, 3 faces, 2 edges
+OK    curve_crossing_drum_on_rollers | Axle 4 | result solid, 6333.450790 mm3, 2337.344934 mm2, 3 faces, 2 edges
+OK    curve_crossing_drum_on_rollers | Bearings 4 | result solid, 9216.000000 mm3, 3968.000000 mm2, 12 faces, 24 edges
+OK    curve_crossing_drum_on_rollers | Tall pipe | result solid, 60082.959500 mm3, 41016.633685 mm2, 4 faces, 4 edges
+OK    curve_crossing_drum_on_rollers | Side pipe | result solid, 34871.678455 mm3, 23945.219206 mm2, 4 faces, 4 edges
+OK    curve_crossing_drum_on_rollers | Weld seams | result solid, 8690.284902 mm3, 5793.523197 mm2, 2 faces, 0 edges
+OK    curve_crossing_drum_on_rollers | Gauge ball | result solid, 3053.628059 mm3, 1017.876020 mm2, 1 faces, 0 edges
+OK    curve_crossing_drum_on_rollers | Gauge pin | result solid, 1039.081770 mm3, 670.730032 mm2, 3 faces, 2 edges
+OK    curve_crossing_drum_on_rollers | Gauge | result solid, 16286.016316 mm3, 3845.309408 mm2, 3 faces, 2 edges
+OK    curve_crossing_drum_on_rollers | Lines of touching | mark solid, 6157.521601 mm3, 3826.459852 mm2, 12 faces, 8 edges
+OK    curve_crossing_drum_on_rollers | Point of touching | mark solid, 523.598776 mm3, 314.159265 mm2, 1 faces, 0 edges
+NOTE  curve_crossing_drum_on_rollers | Tall pipe: seam from the axis of the drum 62.000000 mm, expected 62.000000
+NOTE  curve_crossing_drum_on_rollers | Tall pipe: seam from the axis of the pipe 26.999998 mm, expected 27.000000
+NOTE  curve_crossing_drum_on_rollers | Side pipe: seam from the axis of the drum 61.999997 mm, expected 62.000000
+NOTE  curve_crossing_drum_on_rollers | Side pipe: seam from the axis of the pipe 19.999986 mm, expected 20.000000
+NOTE  curve_crossing_drum_on_rollers | Point of the gauge from the axis of the drum 62.000000 mm, expected 62.000000
+NOTE  curve_crossing_drum_on_rollers | Length of a touching line 40.000000 mm, expected 40.000000
+NOTE  curve_crossing_drum_on_rollers | Touching line from the axis of the drum 62.000000 mm, expected 62.000000
+EQUAL   curve_crossing_drum_on_rollers | 25 solids, 4214459.749128 mm3, 380077.241840 mm2
+EQUAL   curve_crossing_fountain | 32 solids, 1094665.062654 mm3, 300293.941893 mm2
+EQUAL   curve_crossing_wire_lantern | 39 solids, 206387.370132 mm3, 82289.873486 mm2

@@ -1,0 +1,69 @@
+case cavity_touches_an_edge
+why A cavity that reaches an outer edge along a line.
+solid a 8 12
+v 0 0 0
+v 20 0 0
+v 0 20 0
+v 20 20 0
+v 0 0 20
+v 20 0 20
+v 0 20 20
+v 20 20 20
+t 0 2 3
+t 0 3 1
+t 4 5 7
+t 4 7 6
+t 0 1 5
+t 0 5 4
+t 1 3 7
+t 1 7 5
+t 3 2 6
+t 3 6 7
+t 2 0 4
+t 2 4 6
+solid b 6 8
+v 0 0 5
+v 6 2 5
+v 2 6 5
+v 0 0 15
+v 6 2 15
+v 2 6 15
+t 2 1 0
+t 3 4 5
+t 0 1 4
+t 0 4 3
+t 1 2 5
+t 1 5 4
+t 2 0 3
+t 2 3 5
+result cut a b
+volume 7840
+area 2615.059648901659
+centre 10.149659863945578 10.149659863945578 10
+box 0 0 0 20 20 20
+bodies 1
+cavities 1
+faces 11
+result cut b a
+volume 0
+area 0
+bodies 0
+cavities 0
+faces 0
+result join a b
+volume 8000
+area 2400
+centre 10 10 10
+box 0 0 0 20 20 20
+bodies 1
+cavities 0
+faces 6
+result common a b
+volume 160
+area 215.059648901659
+centre 2.6666666666666665 2.6666666666666665 10
+box 0 0 5 6 6 15
+bodies 1
+cavities 0
+faces 5
+end

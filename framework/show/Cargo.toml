@@ -1,0 +1,25 @@
+# SPDX-FileCopyrightText: The RattleEchoes authors
+# SPDX-License-Identifier: MIT
+
+[package]
+name = "show"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+num = { path = "../../kernel/num" }
+body = { path = "../../kernel/body" }
+io = { path = "../../kernel/io" }
+material = { path = "../material" }
+picture = { path = "../picture" }
+
+[dev-dependencies]
+geom = { path = "../../kernel/geom" }
+area2d = { path = "../../kernel/area2d" }
+sketch = { path = "../../kernel/sketch" }
+feature = { path = "../../kernel/feature" }

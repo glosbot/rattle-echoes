@@ -1,0 +1,32 @@
+OK    measure_casting | Cover as one body | tool solid, 394564.436006 mm3, 61579.806985 mm2, 84 faces, 214 edges
+OK    measure_casting | Leans enough | result surface, 0.000000 mm3, 39148.360048 mm2, 74 faces, 209 edges
+OK    measure_casting | Leans too little | result surface, 0.000000 mm3, 3021.119796 mm2, 4 faces, 8 edges
+OK    measure_casting | Upright or hanging over | result surface, 0.000000 mm3, 3166.725395 mm2, 5 faces, 10 edges
+OK    measure_casting | Looks down, for the lower half | result surface, 0.000000 mm3, 16243.601746 mm2, 1 faces, 13 edges
+OK    measure_casting | Board under the lower side | result solid, 242893.953888 mm3, 55741.245967 mm2, 10 faces, 24 edges
+OK    measure_casting | The mould opens this way | mark solid, 902.432962 mm3, 773.741277 mm2, 4 faces, 3 edges
+NOTE  measure_casting | Screw post, smallest slope 2.000000 deg, expected 2.000000
+NOTE  measure_casting | Screw post, largest slope 2.000000 deg, expected 2.000000
+NOTE  measure_casting | Faces: leans enough 74.000000 
+NOTE  measure_casting | Faces: leans too little 4.000000 
+NOTE  measure_casting | Faces: upright or hanging over 5.000000 
+NOTE  measure_casting | Faces: looks down, for the lower half 1.000000 
+OK    measure_phone_cover | Cover | result solid, 57694.043835 mm3, 41669.645702 mm2, 48 faces, 132 edges
+OK    measure_phone_cover | Hangs over, is caught | result surface, 0.000000 mm3, 1781.188530 mm2, 4 faces, 14 edges
+OK    measure_phone_cover | Gaps where they are widest | mark solid, 146.986994 mm3, 322.950912 mm2, 16 faces, 12 edges
+NOTE  measure_phone_cover | Places that are caught 4.000000 , expected 4.000000
+NOTE  measure_phone_cover | Widest gap, from the floor to the lip 14.000000 mm, expected 14.000000
+NOTE  measure_phone_cover | Smallest gap, the height of an opening 9.000000 mm, expected 9.000000
+OK    measure_printed_jug | Carries itself | result surface, 0.000000 mm3, 47738.583684 mm2, 93 faces, 239 edges
+OK    measure_printed_jug | Just possible | result surface, 0.000000 mm3, 7465.543920 mm2, 19 faces, 62 edges
+OK    measure_printed_jug | Hangs over too much | result surface, 0.000000 mm3, 6015.034808 mm2, 11 faces, 35 edges
+OK    measure_printed_jug | Jug from below: carries itself | result surface, 0.000000 mm3, 47738.583684 mm2, 93 faces, 239 edges
+OK    measure_printed_jug | Jug from below: just possible | result surface, 0.000000 mm3, 7465.543920 mm2, 19 faces, 62 edges
+OK    measure_printed_jug | Jug from below: hangs over | result surface, 0.000000 mm3, 6015.034808 mm2, 11 faces, 35 edges
+OK    measure_printed_jug | Supports | result solid, 3072.406777 mm3, 6632.813555 mm2, 366 faces, 732 edges
+OK    measure_printed_jug | Bed of the printer | result solid, 148355.865386 mm3, 53985.090206 mm2, 10 faces, 24 edges
+NOTE  measure_printed_jug | Area that hangs over too much 6015.034808 mm², expected 6015.034808
+NOTE  measure_printed_jug | Supports 61.000000 
+EQUAL   measure_casting | 1 solids, 242893.953888 mm3, 55741.245967 mm2
+EQUAL   measure_phone_cover | 1 solids, 57694.043835 mm3, 41669.645702 mm2
+EQUAL   measure_printed_jug | 62 solids, 151428.272164 mm3, 60617.903761 mm2

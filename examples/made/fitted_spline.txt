@@ -1,0 +1,50 @@
+OK    fitted_spline_lamp | Profiles | mark solid, 416.984881 mm3, 1052.702198 mm2, 12 faces, 24 edges
+OK    fitted_spline_lamp | Points the curves run through | mark solid, 654.498470 mm3, 785.398163 mm2, 10 faces, 0 edges
+OK    fitted_spline_lamp | Direction at the rim | mark solid, 280.217331 mm3, 376.731349 mm2, 4 faces, 3 edges
+OK    fitted_spline_lamp | Axis of the turn | mark solid, 40.715041 mm3, 271.999092 mm2, 3 faces, 2 edges
+OK    fitted_spline_lamp | Foot | result solid, 102135.152687 mm3, 14282.539530 mm2, 5 faces, 9 edges
+OK    fitted_spline_lamp | Socket | result solid, 1847.256480 mm3, 835.663646 mm2, 3 faces, 2 edges
+OK    fitted_spline_lamp | Bulb | result solid, 9202.772080 mm3, 2123.716634 mm2, 1 faces, 0 edges
+OK    fitted_spline_lamp | Shade and struts | result solid, 20839.928584 mm3, 32222.705222 mm2, 13 faces, 22 edges
+NOTE  fitted_spline_lamp | 1 mm and the largest miss of a point of the foot 1.000000 mm, expected 1.000000
+NOTE  fitted_spline_lamp | 1 mm and the largest miss of a point of the shade 1.000000 mm, expected 1.000000
+NOTE  fitted_spline_lamp | Volume of the foot 102135.152687 mm³, expected 102135.152687
+NOTE  fitted_spline_lamp | Volume of the shade 20269.940704 mm³, expected 20269.940704
+OK    fitted_spline_instrument | The bare outline | mark solid, 2904.944379 mm3, 4841.573906 mm2, 4 faces, 4 edges
+OK    fitted_spline_instrument | Points the curve runs through | mark solid, 3753.156024 mm3, 2814.867018 mm2, 14 faces, 0 edges
+OK    fitted_spline_instrument | Back, near half | result solid, 16213.502043 mm3, 17089.890804 mm2, 4 faces, 6 edges
+OK    fitted_spline_instrument | Back, far half | result solid, 15054.403820 mm3, 15918.676295 mm2, 4 faces, 6 edges
+OK    fitted_spline_instrument | Side, near half | result solid, 13804.953171 mm3, 14281.752903 mm2, 6 faces, 12 edges
+OK    fitted_spline_instrument | Side, far half | result solid, 13133.870733 mm3, 13918.797494 mm2, 6 faces, 12 edges
+OK    fitted_spline_instrument | Top, near half | result solid, 15305.581766 mm3, 16220.784677 mm2, 6 faces, 12 edges
+OK    fitted_spline_instrument | Top, far half | result solid, 14146.483543 mm3, 15049.570168 mm2, 6 faces, 12 edges
+OK    fitted_spline_instrument | Ring | result solid, 231.849538 mm3, 927.398151 mm2, 4 faces, 4 edges
+OK    fitted_spline_instrument | Neck | result solid, 58235.028132 mm3, 14203.171751 mm2, 12 faces, 28 edges
+OK    fitted_spline_instrument | Fingerboard | result solid, 6952.000000 mm3, 7672.000000 mm2, 6 faces, 12 edges
+OK    fitted_spline_instrument | Frets | result solid, 253.440000 mm3, 1079.040000 mm2, 72 faces, 144 edges
+OK    fitted_spline_instrument | Nut | result solid, 352.000000 mm3, 384.000000 mm2, 6 faces, 12 edges
+OK    fitted_spline_instrument | Bridge | result solid, 1400.000000 mm3, 1030.000000 mm2, 6 faces, 12 edges
+OK    fitted_spline_instrument | Strings | result solid, 747.702286 mm3, 2997.092328 mm2, 12 faces, 8 edges
+OK    fitted_spline_instrument | Tuning pegs | result solid, 594.640657 mm3, 627.313221 mm2, 12 faces, 8 edges
+NOTE  fitted_spline_instrument | 1 mm and the largest miss of a point 1.000000 mm, expected 1.000000
+NOTE  fitted_spline_instrument | Area of the outline 15633.952932 mm², expected 15633.952932
+NOTE  fitted_spline_instrument | Volume of the back 31267.905864 mm³, expected 31267.905864
+OK    fitted_spline_hull | Frames | result solid, 9458.630294 mm3, 10970.177187 mm2, 63 faces, 147 edges
+OK    fitted_spline_hull | Frame curves | mark solid, 1780.338072 mm3, 5118.038713 mm2, 48 faces, 96 edges
+OK    fitted_spline_hull | Points of the frames | mark solid, 610.725612 mm3, 1017.876020 mm2, 25 faces, 0 edges
+OK    fitted_spline_hull | Directions of the middle frame | mark solid, 231.891426 mm3, 399.437009 mm2, 8 faces, 6 edges
+OK    fitted_spline_hull | Planking | result solid, 11801.347015 mm3, 15681.073093 mm2, 6 faces, 12 edges
+OK    fitted_spline_hull | Floor boards | result solid, 2633.100000 mm3, 4730.000000 mm2, 18 faces, 36 edges
+OK    fitted_spline_hull | Benches | result solid, 2642.550768 mm3, 3291.060922 mm2, 18 faces, 36 edges
+OK    fitted_spline_hull | Gunwale, piece 1 | result solid, 1153.501370 mm3, 1336.213772 mm2, 6 faces, 12 edges
+OK    fitted_spline_hull | Gunwale, piece 2 | result solid, 1153.509670 mm3, 1336.218404 mm2, 6 faces, 12 edges
+OK    fitted_spline_hull | Gunwale, piece 3 | result solid, 1322.553131 mm3, 1525.263333 mm2, 6 faces, 12 edges
+OK    fitted_spline_hull | Gunwale, piece 4 | result solid, 1396.365123 mm3, 1591.554859 mm2, 6 faces, 12 edges
+OK    fitted_spline_hull | Directions of the gunwale | mark solid, 211.799642 mm3, 418.545739 mm2, 8 faces, 6 edges
+OK    fitted_spline_hull | Keel | result solid, 4228.604098 mm3, 4024.201472 mm2, 8 faces, 18 edges
+OK    fitted_spline_hull | Stand | result solid, 18474.184200 mm3, 10030.061400 mm2, 16 faces, 36 edges
+NOTE  fitted_spline_hull | 1 mm and the largest miss of a point of a frame 1.000000 mm, expected 1.000000
+NOTE  fitted_spline_hull | 1 mm and the largest miss of a point of the gunwale 1.000000 mm, expected 1.000000
+EQUAL   fitted_spline_hull | 20 solids, 54264.340420 mm3, 54515.829468 mm2
+EQUAL   fitted_spline_instrument | 31 solids, 156425.455690 mm3, 121399.487790 mm2
+EQUAL   fitted_spline_lamp | 4 solids, 134025.109163 mm3, 49464.625068 mm2

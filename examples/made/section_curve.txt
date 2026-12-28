@@ -1,0 +1,41 @@
+OK    section_curve_pipe_saddle | Main rod | tool solid, 276083.162397 mm3, 25484.599606 mm2, 3 faces, 2 edges
+OK    section_curve_pipe_saddle | Branch rod | tool solid, 62731.322107 mm3, 9449.910702 mm2, 3 faces, 2 edges
+OK    section_curve_pipe_saddle | Crossing curve | mark solid, 421.868762 mm3, 767.034113 mm2, 1 faces, 0 edges
+OK    section_curve_pipe_saddle | Main pipe | result solid, 58151.446979 mm3, 39996.471484 mm2, 10 faces, 24 edges
+OK    section_curve_pipe_saddle | Branch pipe | result solid, 14336.840750 mm3, 10189.374255 mm2, 8 faces, 16 edges
+OK    section_curve_pipe_saddle | Curve on the branch end | mark solid, 421.868762 mm3, 767.034113 mm2, 1 faces, 0 edges
+OK    section_curve_pipe_saddle | Template | result solid, 2309.883005 mm3, 4859.766526 mm2, 6 faces, 12 edges
+OK    section_curve_pipe_saddle | Curve on the template | mark solid, 282.408130 mm3, 632.663004 mm2, 3 faces, 2 edges
+NOTE  section_curve_pipe_saddle | Length of the curve 110.979332 mm
+NOTE  section_curve_pipe_saddle | Length of the curve on the template 110.979328 mm, expected 110.979332
+NOTE  section_curve_pipe_saddle | Height of the template 32.191658 mm
+OK    section_curve_conic | Cone | result solid, 344618.831087 mm3, 29953.073537 mm2, 2 faces, 1 edges
+OK    section_curve_conic | Small ball | result solid, 13555.896507 mm3, 2749.389612 mm2, 1 faces, 0 edges
+OK    section_curve_conic | Large ball | result solid, 157429.143933 mm3, 14099.624511 mm2, 1 faces, 0 edges
+OK    section_curve_conic | Ellipse | mark solid, 473.901712 mm3, 947.803435 mm2, 1 faces, 0 edges
+OK    section_curve_conic | Strings to the foci | result solid, 161.450679 mm3, 335.467729 mm2, 6 faces, 4 edges
+OK    section_curve_conic | Line between the balls | result solid, 161.450679 mm3, 329.184544 mm2, 3 faces, 2 edges
+OK    section_curve_conic | Foci and point | result solid, 196.349541 mm3, 235.619449 mm2, 3 faces, 0 edges
+OK    section_curve_conic | Lower part | result solid, 312888.045119 mm3, 27111.209849 mm2, 3 faces, 2 edges
+OK    section_curve_conic | Flat face of the cut | result solid, 1796.866894 mm3, 3744.581393 mm2, 3 faces, 2 edges
+OK    section_curve_conic | Tip, lifted | result solid, 31730.785968 mm3, 6435.597475 mm2, 2 faces, 1 edges
+NOTE  section_curve_conic | Length of the ellipse 150.847606 mm
+NOTE  section_curve_conic | From the tip to the point 71.823198 mm, expected 71.823198
+NOTE  section_curve_conic | Both strings together 51.391347 mm, expected 51.391347
+NOTE  section_curve_conic | Area of the cut face 1796.866894 mm², expected 1796.866894
+OK    section_curve_volcano | Mountain | result solid, 122148.985247 mm3, 19319.388783 mm2, 11 faces, 15 edges
+OK    section_curve_volcano | Contour lines | mark solid, 1194.062601 mm3, 5340.025862 mm2, 86 faces, 52 edges
+OK    section_curve_volcano | Sheet 1 | result solid, 30489.091928 mm3, 16565.098471 mm2, 8 faces, 18 edges
+OK    section_curve_volcano | Sheet 2 | result solid, 26222.337417 mm3, 14350.444065 mm2, 8 faces, 18 edges
+OK    section_curve_volcano | Sheet 3 | result solid, 21926.180687 mm3, 12117.513982 mm2, 8 faces, 18 edges
+OK    section_curve_volcano | Sheet 4 | result solid, 17942.881307 mm3, 10047.682027 mm2, 8 faces, 18 edges
+OK    section_curve_volcano | Sheet 5 | result solid, 14230.156707 mm3, 8134.795013 mm2, 8 faces, 18 edges
+OK    section_curve_volcano | Sheet 6 | result solid, 10487.392100 mm3, 6169.626187 mm2, 7 faces, 8 edges
+OK    section_curve_volcano | Sheet 7 | result solid, 7367.028081 mm3, 4490.855020 mm2, 7 faces, 6 edges
+OK    section_curve_volcano | Sheet 8 | result solid, 5040.464944 mm3, 3184.123498 mm2, 4 faces, 4 edges
+OK    section_curve_volcano | Sheet 9 | result solid, 3133.520434 mm3, 2187.732254 mm2, 4 faces, 4 edges
+NOTE  section_curve_volcano | Height of the lifted sheet 28.000000 mm
+NOTE  section_curve_volcano | Area of the lifted sheet 1260.116236 mm², expected 1260.116236
+EQUAL   section_curve_conic | 12 solids, 862538.779607 mm3, 84993.756842 mm2
+EQUAL   section_curve_pipe_saddle | 3 solids, 74798.170736 mm3, 55045.612263 mm2
+EQUAL   section_curve_volcano | 12 solids, 258988.038820 mm3, 96567.259310 mm2

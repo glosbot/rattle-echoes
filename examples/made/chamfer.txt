@@ -1,0 +1,27 @@
+OK    chamfer_emerald | Rough block | result solid, 571.299890 mm3, 438.172179 mm2, 6 faces, 12 edges
+OK    chamfer_emerald | Eight sides | result solid, 505.177217 mm3, 382.185167 mm2, 10 faces, 24 edges
+OK    chamfer_emerald | First slopes | result solid, 329.491362 mm3, 272.030602 mm2, 26 faces, 56 edges
+OK    chamfer_emerald | Finished stone | result solid, 323.344525 mm3, 269.259898 mm2, 34 faces, 72 edges
+OK    chamfer_emerald | Ring | result solid, 756.765841 mm3, 1113.425099 mm2, 44 faces, 102 edges
+OK    chamfer_emerald | Stone in the ring | result solid, 323.344525 mm3, 269.259898 mm2, 34 faces, 72 edges
+NOTE  chamfer_emerald | Volume of the cut stone 323.344525 mm³, expected 323.344525
+OK    chamfer_shaft | Shaft | result solid, 16036.829384 mm3, 4949.086925 mm2, 45 faces, 70 edges
+OK    chamfer_shaft | Key | result solid, 434.900994 mm3, 373.119997 mm2, 26 faces, 56 edges
+OK    chamfer_shaft | Nut | result solid, 1324.125312 mm3, 987.928371 mm2, 23 faces, 46 edges
+OK    chamfer_shaft | Sharp shaft | result solid, 16936.325996 mm3, 5177.344693 mm2, 13 faces, 12 edges
+NOTE  chamfer_shaft | Volume of the turned shaft 16728.554880 mm³, expected 16728.554880
+OK    chamfer_keypad | Plate with sharp edges | before solid, 33923.054726 mm3, 13285.029988 mm2, 14 faces, 32 edges
+OK    chamfer_keypad | Plate | result solid, 33319.767895 mm3, 12921.242103 mm2, 26 faces, 52 edges
+OK    chamfer_keypad | Key 4 | result solid, 2437.875000 mm3, 1074.623493 mm2, 16 faces, 34 edges
+OK    chamfer_keypad | Key 5 | result solid, 2437.875000 mm3, 1074.623493 mm2, 16 faces, 34 edges
+OK    chamfer_keypad | Key 6 | result solid, 2437.875000 mm3, 1074.623493 mm2, 16 faces, 34 edges
+OK    chamfer_keypad | Key 1 | result solid, 2437.875000 mm3, 1074.623493 mm2, 16 faces, 34 edges
+OK    chamfer_keypad | Key 2 | result solid, 2437.875000 mm3, 1074.623493 mm2, 16 faces, 34 edges
+OK    chamfer_keypad | Key 3 | result solid, 2437.875000 mm3, 1074.623493 mm2, 16 faces, 34 edges
+OK    chamfer_keypad | Wide key | result solid, 7879.650000 mm3, 2901.908522 mm2, 16 faces, 34 edges
+OK    chamfer_keypad | Key block with sharp edges | result solid, 2601.000000 mm3, 1190.000000 mm2, 6 faces, 12 edges
+OK    chamfer_keypad | The same key, bevelled | result solid, 2437.875000 mm3, 1074.623493 mm2, 16 faces, 34 edges
+NOTE  chamfer_keypad | Material that the plate loses 603.286830 mm³, expected 603.286830
+EQUAL   chamfer_emerald | 6 solids, 2809.423359 mm3, 2744.332844 mm2
+EQUAL   chamfer_keypad | 10 solids, 60865.542895 mm3, 24535.515081 mm2
+EQUAL   chamfer_shaft | 4 solids, 34732.181686 mm3, 11487.479986 mm2

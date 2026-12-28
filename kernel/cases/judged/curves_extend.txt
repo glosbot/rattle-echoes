@@ -1,0 +1,751 @@
+# Written by judges/judge.py on 2026-12-25. Do not change it by hand.
+operation curves_extend
+about A curve made longer at one end: straight on, on the circle of its bend, or as the curve itself goes on.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case line_new_piece
+why A line goes on as itself.
+param curve line
+param origin 1 2 3
+param direction 2 -1 2
+param ends -3 6
+param at_end 1
+param length 4
+param how round
+param result new
+param until 0
+kind numbers
+how openscad exact
+value opencascade length 0 4.0
+value opencascade centre 0 6.333333333333333 -0.6666666666666669 8.333333333333327
+value opencascade box 0 5.0 -1.3333333333333333 7.0 7.666666666666666 0.0 9.666666666666666
+value opencascade p0 0 5.0 0.0 7.0
+value opencascade p1 0 5.666666666666667 -0.3333333333333333 7.666666666666667
+value opencascade p2 0 6.333333333333333 -0.6666666666666666 8.333333333333334
+value opencascade p3 0 7.0 -1.0 9.0
+value opencascade p4 0 7.666666666666666 -1.3333333333333333 9.666666666666666
+value openscad length 0 4.0
+value openscad centre 1.91e-06 6.3333330154418945 -0.6666660308837891 8.333333015441895
+value formula length 0 4.0
+value formula centre 0 6.333333333333333 -0.6666666666666665 8.333333333333332
+end
+case line_at_its_start
+why The other end of a line.
+param curve line
+param origin 0 0 0
+param direction 1 0 0
+param ends 2 9
+param at_end 0
+param length 5
+param how natural
+param result whole
+param until 0
+kind numbers
+how openscad exact
+value opencascade length 0 12.0
+value opencascade centre 0 3.0 0.0 0.0
+value opencascade box 0 -3.0 0.0 0.0 9.0 0.0 0.0
+value opencascade p0 0 -3.0 0.0 0.0
+value opencascade p1 0 0.0 0.0 0.0
+value opencascade p2 0 3.0 0.0 0.0
+value opencascade p3 0 6.0 0.0 0.0
+value opencascade p4 0 9.0 0.0 0.0
+value openscad length 0 12.0
+value openscad centre 1.91e-06 3.0 0.0 0.0
+value formula length 0 12.0
+value formula centre 0 3.0 0.0 0.0
+value formula box 0 -3.0 0.0 0.0 9.0 0.0 0.0
+end
+case arc_natural
+why An arc goes on on its circle.
+param curve circle
+param centre 1 2 3
+param z 1 2 2
+param x 2 1 -2
+param sizes 6
+param ends 0.2 1.4
+param at_end 1
+param length 9
+param how natural
+param result whole
+param until 0
+kind numbers
+how openscad exact
+value opencascade length 0 16.20000000000001
+value opencascade centre 0 -1.8302885104769038 4.920466284741171 1.4946779704972772
+value opencascade box 0 -4.65685424949238 1.0150809865567485 -1.4721359549995796 4.125588988184722 6.47213595499958 6.405334002170397
+value opencascade p0 0 4.125588988184722 4.754810478862728 -1.3176049729550892
+value opencascade p1 0 0.4938134237091898 6.352167725270759 -1.0990744371253536
+value opencascade p2 0 -2.9159557455450558 6.040724712363614 0.9172531604089138
+value opencascade p3 0 -4.608241165457332 3.9570760158391014 3.8470445668895645
+value opencascade p4 0 -3.840829977454292 1.0150809865567485 6.405334002170397
+value openscad length 0 16.19999885559082
+value openscad centre 1.91e-06 -1.8302888870239258 4.920465469360352 1.4946775436401367
+value formula length 0 16.2
+end
+case arc_natural_backwards
+why Walked against the circle, at the start.
+param curve circle
+param centre 0 0 0
+param z 0 0 1
+param x 1 0 0
+param sizes 4
+param ends 3 1
+param at_end 0
+param length 2
+param how natural
+param result whole
+param until 0
+kind numbers
+how openscad exact
+value opencascade length 0 10.0
+value opencascade centre 0 -1.9076067399960273 2.3628143890542974 0.0
+value opencascade box 0 -4.0 -1.4031329107584802 0.0 2.161209223472558 4.0 0.0
+value opencascade p0 0 -3.745826749163185 -1.4031329107584802 0.0
+value opencascade p1 0 -3.8586965852852657 1.0537839734536825 0.0
+value opencascade p2 0 -2.512694490890957 3.1122927875516844 0.0
+value opencascade p3 0 -0.21670854010774626 3.9941253621593265 0.0
+value opencascade p4 0 2.161209223472558 3.3658839392315865 0.0
+value openscad length 0 9.999999046325684
+value openscad centre 1.91e-06 -1.907606601715088 2.362813949584961 0.0
+value formula length 0 10.0
+end
+case arc_straight
+why Along the tangent.
+param curve circle
+param centre 0 0 0
+param z 0 0 1
+param x 1 0 0
+param sizes 5
+param ends 0 2
+param at_end 1
+param length 7
+param how straight
+param result whole
+param until 0
+kind numbers
+how openscad exact
+value opencascade length 0 17.0
+value opencascade centre 0 -0.8300288568080669 3.354910785716025 0.0
+value opencascade box 0 -8.445816170515483 0.0 0.0 5.0 5.0 0.0
+value opencascade p0 0 5.0 0.0 0.0
+value opencascade p1 0 3.299915729424911 3.7564020257014636 0.0
+value opencascade p2 0 -0.6442224714776232 4.958324052262343 0.0
+value opencascade p3 0 -4.581302106506337 3.402083333623767 0.0
+value opencascade p4 0 -8.445816170515483 1.633459278298412 0.0
+value openscad length 0 16.999999046325684
+value openscad centre 1.91e-06 -0.8300290107727051 3.354909896850586 0.0
+value formula length 0 17.0
+end
+case arc_round_at_start
+why The circle of the bend of a circle is that circle.
+param curve circle
+param centre 0 0 0
+param z 0 0 1
+param x 1 0 0
+param sizes 5
+param ends 1 2
+param at_end 0
+param length 8
+param how round
+param result whole
+param until 0
+kind numbers
+how openscad exact
+value opencascade length 0 12.999999999999998
+value opencascade centre 0 2.8344998081167616 2.387466252801579 0.0
+value opencascade box 0 -2.080734182735712 -2.8232123669751763 0.0 5.0 5.0 0.0
+value opencascade p0 0 4.126678074548393 -2.8232123669751763 0.0
+value opencascade p1 0 4.993751301974832 0.24989584635339446 0.0
+value opencascade p2 0 3.8242109364224417 3.221088436188455 0.0
+value opencascade p3 0 1.0950334354652074 4.878616789133296 0.0
+value opencascade p4 0 -2.080734182735712 4.546487134128409 0.0
+value openscad length 0 12.999999046325684
+value openscad centre 1.91e-06 2.8344998359680176 2.387465476989746 0.0
+value formula length 0 13.0
+end
+case full_circle_straight
+why A whole circle ends where it begins; the line leaves its end.
+param curve circle
+param centre 0 0 0
+param z 0 0 1
+param x 1 0 0
+param sizes 5
+param ends 0 6.283185307179586
+param at_end 1
+param length 6
+param how straight
+param result whole
+param until 0
+kind numbers
+how openscad exact
+value opencascade length 0 37.415926535897924
+value opencascade centre 0 0.8017975973738647 0.48107855842431907 0.0
+value opencascade box 0 -5.0 -5.0 0.0 5.000000000000002 5.999999999999999 0.0
+value opencascade p0 0 5.0 0.0 0.0
+value opencascade p1 0 -1.4776010333066958 4.7766824456280315 0.0
+value opencascade p2 0 -4.126678074548394 -2.8232123669751727 0.0
+value opencascade p3 0 3.916634548137412 -3.1080498413533286 0.0
+value opencascade p4 0 5.000000000000002 5.999999999999999 0.0
+value openscad length 0 37.415886482313
+value openscad centre 1.91e-06 0.8017978668212891 0.4810786247253418 0.0
+value formula length 0 37.41592653589793
+end
+case ellipse_round
+why The circle that bends as the ellipse does at its end.
+param curve ellipse
+param centre 0 0 0
+param z 0 0 1
+param x 1 0 0
+param sizes 10 4
+param ends 0 1.2
+param at_end 1
+param length 5
+param how round
+param result new
+param until 0
+kind numbers
+how openscad exact
+value opencascade length 0 5.000000000000002
+value opencascade centre 0 1.13450861992958 3.914818790827861 0.0
+value opencascade box 0 -1.3615230223908905 3.7281563438689034 0.0 3.6235775447667367 3.977337363190969 0.0
+value opencascade p0 0 3.6235775447667367 3.7281563438689034 0.0
+value opencascade p1 0 2.3834339770480932 3.883339381766614 0.0
+value opencascade p2 0 1.136250536025834 3.9644029879346334 0.0
+value opencascade p3 0 -0.113546861471578 3.971059489552026 0.0
+value opencascade p4 0 -1.3615230223908905 3.903285264494272 0.0
+value openscad length 0 4.999999046325684
+value openscad centre 1.91e-06 1.1345086097717285 3.91481876373291 0.0
+value formula length 0 5.0
+end
+case ellipse_natural
+why More than a whole round further on the ellipse.
+param curve ellipse
+param centre 0 0 0
+param z 0 0 1
+param x 1 0 0
+param sizes 10 4
+param ends 0 1
+param at_end 1
+param length 60
+param how natural
+param result new
+param until 0
+param top 12
+kind numbers
+how openscad exact
+value opencascade length 0 60.00000000000004
+value opencascade centre 0 -0.35016845929035806 0.836763685541779 0.0
+value opencascade box 0 -10.0 -4.0 0.0 10.0 4.0 0.0
+value opencascade p0 0 5.403023058681398 3.365883939231586 0.0
+value opencascade p1 0 -9.08897067507348 1.6680821115354878 0.0
+value opencascade p2 0 1.5319364356080705 -3.952784755227766 0.0
+value opencascade p3 0 6.3877079775458405 3.077588323180272 0.0
+value opencascade p4 0 -8.252029285666856 2.2593454864096034 0.0
+value openscad length 0 59.99999141693115
+value openscad centre 1.91e-06 -0.35016870498657227 0.8367633819580078 0.0
+value formula length 0 60.0
+end
+case spline_straight
+why A spline with a straight tail.
+param curve spline
+param degree 3
+param knots 0 0 0 0 1 2 2 2 2
+param points 0 0 0
+param points 4 8 0
+param points 10 9 0
+param points 15 -5 0
+param points 22 1 0
+param weights 1 1 1 1 1
+param ends 0 2
+param at_end 1
+param length 6
+param how straight
+param result whole
+param until 0
+kind numbers
+how openscad exact
+value opencascade length 0 35.720767299417645
+value opencascade centre 0 12.553402904148458 2.6674934390735583 0.0
+value opencascade box 0 -1e-07 -1.3501957140660605 -1e-07 26.55553961419178 7.1276415297912505 1e-07
+value opencascade p0 0 0.0 0.0 0.0
+value opencascade p1 0 5.443613186521312 6.887034905203285 0.0
+value opencascade p2 0 12.073238043856525 2.049418651650591 0.0
+value opencascade p3 0 19.59600821738546 -0.6635136732292977 0.0
+value opencascade p4 0 26.55553961419178 4.904748240735811 0.0
+value openscad length 0 35.720765113830566
+value openscad centre 1.91e-06 12.553403377532959 2.6674928665161133 0.0
+end
+case spline_round_at_start
+why A circle at the start of a spline.
+param curve spline
+param degree 3
+param knots 0 0 0 0 1 2 2 2 2
+param points 0 0 0
+param points 4 8 0
+param points 10 9 0
+param points 15 -5 0
+param points 22 1 0
+param weights 1 1 1 1 1
+param ends 0 2
+param at_end 0
+param length 6
+param how round
+param result whole
+param until 0
+kind numbers
+how openscad exact
+value opencascade length 0 35.72076729941763
+value opencascade centre 0 8.268869479109505 1.7122115350600693 0.0
+value opencascade box 0 -2.3469383087357514 -5.517837297834486 -1e-07 22.000000099999994 7.1276415297912505 1e-07
+value opencascade p0 0 -2.3469383087357514 -5.517837297834486 0.0
+value opencascade p1 0 1.403452704880893 2.5713605494473075 0.0
+value opencascade p2 0 8.240524450562505 6.616019759540264 0.0
+value opencascade p3 0 14.01856698048677 -0.1328240366432113 0.0
+value opencascade p4 0 22.0 1.0 0.0
+value openscad length 0 35.720765113830566
+value openscad centre 1.91e-06 8.268868923187256 1.7122106552124023 0.0
+end
+case spline_natural
+why The last polynomial goes on.
+param curve spline
+param degree 3
+param knots 0 0 0 0 1 2 2 2 2
+param points 0 0 0
+param points 4 8 0
+param points 10 9 0
+param points 15 -5 0
+param points 22 1 0
+param weights 1 1 1 1 1
+param ends 0 2
+param at_end 1
+param length 8
+param how natural
+param result new
+param until 0
+param top 2
+kind numbers
+how openscad exact
+value opencascade length 0 7.999999999999998
+value opencascade centre 0 24.75274475361425 3.8926356327676954 0.0
+value opencascade box 0 21.9999999 0.9999999 -1e-07 27.28993309864317 6.979675219941653 1e-07
+value opencascade p0 0 22.0 1.0 0.0
+value opencascade p1 0 23.45477678514166 2.371505585132828 0.0
+value opencascade p2 0 24.805488101669162 3.846075763845957 0.0
+value opencascade p3 0 26.078076719521174 5.388756920870077 0.0
+value opencascade p4 0 27.28993299864317 6.979675119941653 0.0
+value openscad length 0 8.0
+value openscad centre 1.91e-06 24.752744674682617 3.8926353454589844 0.0
+value formula length 0 8.0
+end
+case spline_natural_at_start
+why The first polynomial goes on backwards.
+param curve spline
+param degree 3
+param knots 0 0 0 0 1 2 2 2 2
+param points 0 0 0
+param points 4 8 0
+param points 10 9 0
+param points 15 -5 0
+param points 22 1 0
+param weights 1 1 1 1 1
+param ends 0 2
+param at_end 0
+param length 8
+param how natural
+param result whole
+param until 0
+param top 2
+kind numbers
+how openscad exact
+value opencascade length 0 37.72076729941765
+value opencascade centre 0 7.678887722130922 1.2827136977279647 0.0
+value opencascade box 0 -3.154877350616854 -7.348139718418632 -1e-07 22.000000099999994 7.1276415297912505 1e-07
+value opencascade p0 0 -3.1548772506168543 -7.348139618418632 0.0
+value opencascade p1 0 0.6598509331360529 1.2688016649332883 0.0
+value opencascade p2 0 7.331744742964348 7.025051139540908 0.0
+value opencascade p3 0 13.646976797113311 0.20159958835800063 0.0
+value opencascade p4 0 22.0 1.0 0.0
+value openscad length 0 37.720765113830566
+value openscad centre 1.91e-06 7.678887844085693 1.2827129364013672 0.0
+end
+case spline_natural_at_a_knot
+why A piece that ends at a knot goes on as it was, not as the next one.
+param curve spline
+param degree 3
+param knots 0 0 0 0 1 2 2 2 2
+param points 0 0 0
+param points 4 8 0
+param points 10 9 0
+param points 15 -5 0
+param points 22 1 0
+param weights 1 1 1 1 1
+param ends 0 1
+param at_end 1
+param length 5
+param how natural
+param result whole
+param until 0
+param top 2
+kind numbers
+how openscad exact
+value opencascade length 0 18.904316530466094
+value opencascade centre 0 6.1175167526480445 4.336453256688088 0.0
+value opencascade box 0 -1e-07 -1e-07 -1e-07 12.38265060034101 7.1276415297912505 1e-07
+value opencascade p0 0 0.0 0.0 0.0
+value opencascade p1 0 2.3877521513928732 4.072902895836807 0.0
+value opencascade p2 0 5.939089142078176 7.049435573053158 0.0
+value opencascade p3 0 9.924259728824207 5.038665469081042 0.0
+value opencascade p4 0 12.382650500341011 1.012026883158129 0.0
+value openscad length 0 18.90431499481201
+value openscad centre 1.91e-06 6.117516994476318 4.336452484130859 0.0
+end
+case spline_round_at_a_knot
+why The bend of the piece that ends at the knot.
+param curve spline
+param degree 3
+param knots 0 0 0 0 1 2 2 2 2
+param points 0 0 0
+param points 4 8 0
+param points 10 9 0
+param points 15 -5 0
+param points 22 1 0
+param weights 1 1 1 1 1
+param ends 0 1
+param at_end 1
+param length 5
+param how round
+param result whole
+param until 0
+kind numbers
+how openscad exact
+value opencascade length 0 18.904316530466094
+value opencascade centre 0 6.08754426222679 4.320861982771843 0.0
+value opencascade box 0 -1e-07 -1e-07 -1e-07 11.957174711280715 7.1276415297912505 1e-07
+value opencascade p0 0 0.0 0.0 0.0
+value opencascade p1 0 2.3877521513928732 4.072902895836807 0.0
+value opencascade p2 0 5.939089142078176 7.049435573053158 0.0
+value opencascade p3 0 9.924164093981217 5.038587663750934 0.0
+value opencascade p4 0 11.957174711280715 0.8170645475461753 0.0
+value openscad length 0 18.904315948486328
+value openscad centre 1.91e-06 6.0875444412231445 4.32086181640625 0.0
+end
+case parabola_as_spline
+why A spline of degree 2 goes on as the same parabola.
+param curve spline
+param degree 2
+param knots 0 0 0 1 1 1
+param points 0 0 0
+param points 5 10 0
+param points 10 0 0
+param weights 1 1 1
+param ends 0 1
+param at_end 1
+param length 12
+param how natural
+param result new
+param until 0
+param top 4
+kind numbers
+how openscad exact
+value opencascade length 0 11.999999999999998
+value opencascade centre 0 12.182129538517133 -5.581019545961176 0.0
+value opencascade box 0 9.9999999 -11.28699681751662 -1e-07 14.024133498148716 1e-07 1e-07
+value opencascade p0 0 10.0 0.0 0.0
+value opencascade p1 0 11.220733047905943 -2.7395039306618334 0.0
+value opencascade p2 0 12.263627787855842 -5.552057728102312 0.0
+value opencascade p3 0 13.187240317305271 -8.406180802661781 0.0
+value opencascade p4 0 14.024133398148717 -11.28699671751662 0.0
+value openscad length 0 12.0
+value openscad centre 1.91e-06 12.18212890625 -5.581019401550293 0.0
+value formula length 0 12.0
+end
+case rational_quarter_natural
+why A quarter circle written as a spline goes on on the circle.
+param curve spline
+param degree 2
+param knots 0 0 0 1 1 1
+param points 5 0 0
+param points 5 5 0
+param points 0 5 0
+param weights 1 0.7071067811865476 1
+param ends 0 1
+param at_end 1
+param length 6
+param how natural
+param result whole
+param until 0
+param top 10
+kind numbers
+how openscad exact
+value opencascade length 0 13.85398163397448
+value opencascade centre 0 0.6538873878467795 3.486432884444637 0.0
+value opencascade box 0 -4.660195529836133 -1e-07 -1e-07 5.0000001 5.0000001 1e-07
+value opencascade p0 0 5.0 0.0 0.0
+value opencascade p1 0 3.8476257097296847 3.193082585500591 0.0
+value opencascade p2 0 0.9216894408691431 4.914314659704885 0.0
+value opencascade p3 0 -2.429099314099879 4.370294786652213 0.0
+value opencascade p4 0 -4.660195429836133 1.8117887723833677 0.0
+value openscad length 0 13.85398006439209
+value openscad centre 1.91e-06 0.6538872718811035 3.4864320755004883 0.0
+value formula length 0 13.853981633974483
+end
+case rational_towards_infinity
+why The curve runs to infinity, so it reaches every length before.
+param curve spline
+param degree 2
+param knots 0 0 0 1 1 1
+param points 0 0 0
+param points 1 1 0
+param points 2 0 0
+param weights 1 3 1
+param ends 0 1
+param at_end 1
+param length 20
+param how natural
+param result new
+param until 0
+param top 0.20710678
+kind numbers
+how openscad exact
+value opencascade length 0 19.999999999999297
+value opencascade centre 0 8.885497849225166 -7.251689511679578 0.0
+value opencascade box 0 1.9999999 -14.523817382032197 -1e-07 15.74960973178889 1e-07 1e-07
+value opencascade p0 0 2.0 0.0 0.0
+value opencascade p1 0 5.454522959435579 -3.6145935105930818 0.0
+value opencascade p2 0 8.887716711255491 -7.249587111114585 0.0
+value opencascade p3 0 12.318958452314718 -10.886423645883118 0.0
+value opencascade p4 0 15.749609631788891 -14.523817282032198 0.0
+value openscad length 0 19.999999046325684
+value openscad centre 1.91e-06 8.885497570037842 -7.2516889572143555 0.0
+value formula length 0 20.0
+end
+case flat_end_round
+why Where the end does not bend, the circle is a line.
+param curve spline
+param degree 3
+param knots 0 0 0 0 1 1 1 1
+param points 0 0 0
+param points 3 5 0
+param points 6 6 0
+param points 9 7 0
+param weights 1 1 1 1
+param ends 0 1
+param at_end 1
+param length 4
+param how round
+param result whole
+param until 0
+kind numbers
+how openscad exact
+value opencascade length 0 15.724124636280463
+value opencascade centre 0 5.769464417065384 5.011099259378266 0.0
+value opencascade box 0 -1e-07 -1e-07 -1e-07 12.794733192202056 8.264911064067352 1e-07
+value opencascade p0 0 0.0 0.0 0.0
+value opencascade p1 0 2.3346378489179824 3.1533983780727537 0.0
+value opencascade p2 0 5.423655909896488 5.556898808441671 0.0
+value opencascade p3 0 9.065429587476084 7.021809862492028 0.0
+value opencascade p4 0 12.794733192202056 8.264911064067352 0.0
+value openscad length 0 15.724123001098633
+value openscad centre 1.91e-06 5.769464492797852 5.011098861694336 0.0
+end
+case closed_loop_straight
+why A closed spline goes on straight behind its end.
+param curve spline
+param degree 3
+param knots 0 0 0 0 1 1 1 1
+param points 0 0 0
+param points 12 2 0
+param points -2 14 0
+param points 0 0 0
+param weights 1 1 1 1
+param ends 0 1
+param at_end 1
+param length 5
+param how straight
+param result whole
+param until 0
+kind numbers
+how openscad exact
+value opencascade length 0 24.011990205121524
+value opencascade centre 0 1.7066187520092353 2.1174923207062597 0.0
+value opencascade box 0 -0.19927317523797158 -4.949747468305833 -1e-07 4.915826463219829 6.690985983271434 1e-07
+value opencascade p0 0 0.0 0.0 0.0
+value opencascade p1 0 4.837692301103308 3.0014217076215033 0.0
+value opencascade p2 0 1.3054316044426508 6.514888652300758 0.0
+value opencascade p3 0 -0.12006597086435673 0.9956982829682968 0.0
+value opencascade p4 0 0.7071067811865475 -4.949747468305833 0.0
+value openscad length 0 24.011988639831543
+value openscad centre 1.91e-06 1.7066187858581543 2.1174917221069336 0.0
+end
+case closed_loop_at_start
+why A closed spline goes on before its start.
+param curve spline
+param degree 3
+param knots 0 0 0 0 1 1 1 1
+param points 0 0 0
+param points 12 2 0
+param points -2 14 0
+param points 0 0 0
+param weights 1 1 1 1
+param ends 0 1
+param at_end 0
+param length 5
+param how straight
+param result whole
+param until 0
+kind numbers
+how openscad exact
+value opencascade length 0 24.011990205121517
+value opencascade centre 0 1.1195082759329442 2.5472518384011598 0.0
+value opencascade box 0 -4.931969619160719 -0.8219949365267865 -1e-07 4.915826463219829 6.690985983271434 1e-07
+value opencascade p0 0 -4.931969619160719 -0.8219949365267865 0.0
+value opencascade p1 0 0.9827985463918919 0.19916925881624545 0.0
+value opencascade p2 0 4.889367068527479 3.9966378622997896 0.0
+value opencascade p3 0 0.562249632028955 5.857052236458327 0.0
+value opencascade p4 0 0.0 0.0 0.0
+value openscad length 0 24.011988639831543
+value openscad centre 1.91e-06 1.1195082664489746 2.5472517013549805 0.0
+end
+case until_a_wall
+why Straight up to a plane.
+param curve line
+param origin 0 0 0
+param direction 1 1 0
+param ends 0 5
+param at_end 1
+param length 100
+param how straight
+param result whole
+param until 1
+param wall 20 0 0
+param facing 1 0 0
+kind numbers
+how openscad exact
+value opencascade length 0 28.284271247461902
+value opencascade centre 0 9.999999999999996 9.999999999999996 0.0
+value opencascade box 0 0.0 0.0 0.0 20.0 20.0 0.0
+value opencascade p0 0 0.0 0.0 0.0
+value opencascade p1 0 5.000000000000001 5.000000000000001 0.0
+value opencascade p2 0 10.0 10.0 0.0
+value opencascade p3 0 15.000000000000002 15.000000000000002 0.0
+value opencascade p4 0 20.0 20.0 0.0
+value openscad length 0 28.284271240234375
+value openscad centre 1.91e-06 10.0 9.999999046325684 0.0
+value formula length 0 28.284271247461902
+end
+case arc_until_a_wall
+why On the circle up to the first of two meetings with a plane.
+param curve circle
+param centre 0 0 0
+param z 0 0 1
+param x 1 0 0
+param sizes 5
+param ends 0 1
+param at_end 1
+param length 30
+param how natural
+param result whole
+param until 1
+param wall -3 0 0
+param facing 1 0 0
+kind numbers
+how openscad exact
+value opencascade length 0 11.071487177940881
+value opencascade centre 0 1.8064420505177057 3.6128841010354105 0.0
+value opencascade box 0 -2.999999999999999 0.0 0.0 5.0 5.0 0.0
+value opencascade p0 0 5.0 0.0 0.0
+value opencascade p1 0 4.2532540417602025 2.628655560595663 0.0
+value opencascade p2 0 2.2360679774998 4.472135954999574 0.0
+value opencascade p3 0 -0.44902797657956695 4.979796569765562 0.0
+value opencascade p4 0 -2.999999999999999 4.000000000000001 0.0
+value openscad length 0 11.071486473083496
+value openscad centre 1.91e-06 1.8064417839050293 3.6128835678100586 0.0
+value formula length 0 11.071487177940904
+end
+case spline_until_a_wall
+why The straight tail of a spline up to a tilted plane.
+param curve spline
+param degree 3
+param knots 0 0 0 0 1 2 2 2 2
+param points 0 0 0
+param points 4 8 0
+param points 10 9 0
+param points 15 -5 0
+param points 22 1 0
+param weights 1 1 1 1 1
+param ends 0 2
+param at_end 1
+param length 100
+param how straight
+param result whole
+param until 1
+param wall 30 0 0
+param facing 1 0.2 0
+kind numbers
+how openscad exact
+value opencascade length 0 38.490577880745064
+value opencascade centre 0 13.636673677101895 2.8933450530069216 0.0
+value opencascade box 0 -1e-07 -1.3501957140660605 -1e-07 28.658536585365855 7.1276415297912505 1e-07
+value opencascade p0 0 0.0 0.0 0.0
+value opencascade p1 0 6.105956756561922 7.084257863980283 0.0
+value opencascade p2 0 12.93059976884193 0.962231848454575 0.0
+value opencascade p3 0 21.338964400083157 0.4613002846368256 0.0
+value opencascade p4 0 28.658536585365855 6.707317073170734 0.0
+value openscad length 0 38.49057579040527
+value openscad centre 1.91e-06 13.636673927307129 2.8933448791503906 0.0
+end
+case no_length
+why A piece of length 0.
+param curve circle
+param centre 0 0 0
+param z 0 0 1
+param x 1 0 0
+param sizes 5
+param ends 0 1
+param at_end 1
+param length 0
+param how straight
+param result new
+param until 0
+kind refused
+refused OpenCascade: Standard_ConstructionError
+cannot openscad only OpenCascade can refuse
+end
+case no_direction
+why The last two points of the spline are one, so it has no direction there.
+param curve spline
+param degree 3
+param knots 0 0 0 0 1 1 1 1
+param points 0 0 0
+param points 3 5 0
+param points 6 6 0
+param points 6 6 0
+param weights 1 1 1 1
+param ends 0 1
+param at_end 1
+param length 4
+param how straight
+param result new
+param until 0
+kind refused
+refused OpenCascade: Standard_ConstructionError
+cannot openscad only OpenCascade can refuse
+end
+case wall_not_met
+why The wall lies behind.
+param curve line
+param origin 0 0 0
+param direction 1 0 0
+param ends 0 5
+param at_end 1
+param length 100
+param how straight
+param result new
+param until 1
+param wall -3 0 0
+param facing 1 0 0
+kind refused
+refused OpenCascade: the longer curve does not meet the plane
+cannot openscad only OpenCascade can refuse
+end

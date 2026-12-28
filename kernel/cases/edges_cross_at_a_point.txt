@@ -1,0 +1,65 @@
+case edges_cross_at_a_point
+why Two edges cross in one point; the bodies share only that point.
+solid a 6 8
+v 0 0 0
+v 10 0 0
+v 5 5 0
+v 0 0 30
+v 10 0 30
+v 5 5 30
+t 2 1 0
+t 3 4 5
+t 0 1 4
+t 0 4 3
+t 1 2 5
+t 1 5 4
+t 2 0 3
+t 2 3 5
+solid b 6 8
+v -10 10 10
+v -10 10 20
+v -10 5 15
+v 20 10 10
+v 20 10 20
+v 20 5 15
+t 2 1 0
+t 3 4 5
+t 0 1 4
+t 0 4 3
+t 1 2 5
+t 1 5 4
+t 2 0 3
+t 2 3 5
+result cut a b
+volume 750
+area 774.2640687119285
+centre 5 1.6666666666666667 15
+box 0 0 0 10 5 30
+bodies 1
+cavities 0
+faces 5
+result cut b a
+volume 750
+area 774.2640687119285
+centre 5 8.333333333333334 15
+box -10 5 10 20 10 20
+bodies 1
+cavities 0
+faces 5
+result join a b
+volume 1500
+area 1548.528137423857
+centre 5 5 15
+box -10 0 0 20 10 30
+bodies 2
+cavities 0
+faces 10
+body 750 5 1.6666666666666667 15
+body 750 5 8.333333333333334 15
+result common a b
+volume 0
+area 0
+bodies 0
+cavities 0
+faces 0
+end

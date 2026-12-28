@@ -1,0 +1,237 @@
+# Written by judges/judge.py on 2026-12-25. Do not change it by hand.
+operation sections_wrap
+about Project to surface: flat curves wrapped around a cylinder or a cone without stretching them.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case level_line
+why A level line around a cylinder: an arc as long as the line.
+param parts 2 10 10 40 0 0 0 0 0 1
+param curves 1 -8 12 0 9 12 0
+param out 1 0 0
+param origin 10 0 0
+param up 1.0 0.0 0.0
+param along 0 1 0
+kind numbers
+cannot openscad OpenSCAD has no curves on a body
+value opencascade length 0 17.000000000297998
+value opencascade centre 0 8.827547062012105 0.44174553574854847 11.999999999999977
+value opencascade box 0 6.216099582706645 -7.173561008995229 11.999999899999994 10.000000098609755 7.833269196274832 12.000000100000019
+value opencascade chains 0 1.0
+value formula length 0 17.0
+value formula chains 0 1.0
+end
+case upright_line
+why A line along the axis stays a line.
+param parts 2 10 10 40 0 0 0 0 0 1
+param curves 1 6 5 0 6 25 0
+param out 1 0 0
+param origin 10 0 0
+param up 1.0 0.0 0.0
+param along 0 1 0
+kind numbers
+cannot openscad OpenSCAD has no curves on a body
+value opencascade length 0 20.0
+value opencascade centre 0 8.253356149096918 5.646424733950484 15.00000000000001
+value opencascade box 0 8.253356049096784 5.646424633950353 4.9999999 8.253356249096782 5.646424833950354 25.0000001
+value opencascade chains 0 1.0
+value formula length 0 20.0
+value formula centre 0 8.253356149096783 5.6464247339503535 15.0
+end
+case slanted_line
+why A slanted line becomes a piece of a helix.
+param parts 2 10 10 40 0 0 0 0 0 1
+param curves 1 -20 4 0 25 34 0
+param out 1 0 0
+param origin 10 0 0
+param up 1.0 0.0 0.0
+param along 0 1 0
+kind numbers
+cannot openscad OpenSCAD has no curves on a body
+value opencascade length 0 54.08326913171738
+value opencascade centre 0 3.350599046611812 0.855548397803218 19.00000000000001
+value opencascade box 0 -8.011436255469302 -10.000000100305451 3.9999998999999984 10.000000099952759 10.000000100277218 34.00000009999999
+value opencascade chains 0 1.0
+value formula length 0 54.08326913195984
+end
+case twice_around
+why A line longer than the way around: a helix of nearly two turns.
+param parts 2 10 10 40 0 0 0 0 0 1
+param curves 1 -60 4 0 60 36 0
+param out 1 0 0
+param origin 10 0 0
+param up 1.0 0.0 0.0
+param along 0 1 0
+kind numbers
+cannot openscad OpenSCAD has no curves on a body
+value opencascade length 0 124.19339756966957
+value opencascade centre 0 -0.46569249699832727 2.267049332368859e-15 20.000000000000004
+value opencascade box 0 -10.000000099197456 -10.000000100175246 3.999999900000001 10.000000099999989 10.000000100175248 36.00000009999998
+value opencascade chains 0 1.0
+value formula length 0 124.1933975700802
+end
+case circle
+why A circle: its length stays, its shape is bent.
+param parts 2 10 10 40 0 0 0 0 0 1
+param curves 2 7 0 20 0 0 0 1 1 0 0 0 360
+param out 1 0 0
+param origin 10 0 0
+param up 1.0 0.0 0.0
+param along 0 1 0
+kind numbers
+cannot openscad OpenSCAD has no curves on a body
+value opencascade length 0 43.98229114889185
+value opencascade centre 0 8.812008716664367 -6.528825203457523e-08 20.000000000002046
+value opencascade box 0 7.648421772844885 -6.4421769723774975 12.999999899997961 10.000000100001717 6.4421769723769104 27.000000100003465
+value opencascade chains 0 1.0
+value formula length 0 43.982297150257104
+value formula chains 0 1.0
+end
+case free_curve
+why A free curve.
+param parts 2 10 10 40 0 0 0 0 0 1
+param curves 3 -12 8 0 -4 30 0 6 0 0 14 28 0
+param out 1 0 0
+param origin 10 0 0
+param up 1.0 0.0 0.0
+param along 0 1 0
+kind numbers
+cannot openscad OpenSCAD has no curves on a body
+value opencascade length 0 38.34270820774755
+value opencascade centre 0 6.411137022513248 1.2821030646470473 17.08121303380007
+value opencascade box 0 1.699671329002369 -9.320390959672261 7.999999899999999 10.000000097888535 9.854497399884607 28.00000010000015
+value opencascade chains 0 1.0
+end
+case triangle
+why A closed border of three lines.
+param parts 2 10 10 40 0 0 0 0 0 1
+param curves 1 -9 10 0 12 10 0
+param curves 1 12 10 0 3 30 0
+param curves 1 3 30 0 -9 10 0
+param out 1 0 0
+param origin 10 0 0
+param up 1.0 0.0 0.0
+param along 0 1 0
+kind numbers
+cannot openscad OpenSCAD has no curves on a body
+value opencascade length 0 66.25551977843193
+value opencascade centre 0 8.094983364917303 1.5932389960924391 16.83045275769318
+value opencascade box 0 3.6235774447667257 -7.833269196274833 9.999999899999986 10.000000100570842 9.320390959672265 30.000000100000012
+value opencascade chains 0 1.0
+value formula length 0 66.25551977884251
+value formula chains 0 1.0
+end
+case over_the_end
+why A circle that reaches beyond the end of the cylinder: only the rest is there.
+param parts 2 10 10 40 0 0 0 0 0 1
+param curves 2 6 0 37 0 0 0 1 1 0 0 0 360
+param out 1 0 0
+param origin 10 0 0
+param up 1.0 0.0 0.0
+param along 0 1 0
+kind numbers
+cannot openscad OpenSCAD has no curves on a body
+value opencascade length 0 25.132741893430477
+value opencascade centre 0 8.940180247115798 3.0768586224118698e-09 34.51901986343536
+value opencascade box 0 8.253356049096784 -5.646424833950937 30.999999899997956 10.000000099999175 5.646424833950354 40.00000009999995
+value opencascade chains 0 1.0
+value formula length 0 25.132741228718345
+value formula chains 0 1.0
+end
+case other_side
+why A plane that touches on another side.
+param parts 2 10 10 40 0 0 0 0 0 1
+param curves 2 5 4 15 0 0 0 1 1 0 0 0 360
+param out 0.6 -0.8 0
+param origin 6.0 -8.0 0
+param up 0.6 -0.8 0.0
+param along 0.8 0.6 0
+kind numbers
+cannot openscad OpenSCAD has no curves on a body
+value opencascade length 0 31.415955676641573
+value opencascade centre 0 8.109986946358468 -4.722359614893479 14.999999999995163
+value opencascade box 0 5.171357558493142 -8.559033922104831 9.999999900000246 9.996275186643855 -0.27291818840041526 20.000000099997706
+value opencascade chains 0 1.0
+value formula length 0 31.41592653589793
+end
+case cone_line
+why A line on the flat skin of a cone.
+param parts 2 14 8 30 0 0 0 0 0 1
+param curves 1 -8 6 0 10 22 0
+param out 1 0 0
+param origin 14 0 0
+param up 0.9805806756909201 0.0 0.19611613513818402
+param along 0 1 0
+kind numbers
+cannot openscad OpenSCAD has no curves on a body
+value opencascade length 0 24.083189157539717
+value opencascade centre 0 10.064179649059048 0.8457604802214177 13.48008344068051
+value opencascade box 0 5.182815293023152 -7.5145376900904255 5.405371032163982 11.615860062802383 8.413823476935086 20.58998107136143
+value opencascade chains 0 1.0
+value formula length 0 24.08318915758459
+end
+case cone_circle
+why A circle on a cone.
+param parts 2 14 8 30 0 0 0 0 0 1
+param curves 2 6 2 14 0 0 0 1 1 0 0 0 360
+param out 1 0 0
+param origin 14 0 0
+param up 0.9805806756909201 0.0 0.19611613513818402
+param along 0 1 0
+kind numbers
+cannot openscad OpenSCAD has no curves on a body
+value opencascade length 0 37.69911411077903
+value opencascade centre 0 10.340465531473345 1.8564145186903527 13.54016686138328
+value opencascade box 0 8.382110083478679 -3.919771933263682 7.810481159250928 12.38463567439339 7.37654145204316 19.577448956609857
+value opencascade chains 0 1.0
+value formula length 0 37.69911184307752
+value formula chains 0 1.0
+end
+case cone_free_curve
+why A free curve on a cone.
+param parts 2 14 8 30 0 0 0 0 0 1
+param curves 3 -12 8 0 -4 30 0 6 0 0 14 20 0
+param out 1 0 0
+param origin 14 0 0
+param up 0.9805806756909201 0.0 0.19611613513818402
+param along 0 1 0
+kind numbers
+cannot openscad OpenSCAD has no curves on a body
+value opencascade length 0 34.97036326866804
+value opencascade centre 0 8.305013956548768 0.46702603671847576 13.488586447374928
+value opencascade box 0 2.223367826847802 -10.320825243681556 6.740616064665576 11.064901330781314 10.2129492585233 17.774996211610084
+value opencascade chains 0 1.0
+end
+case wide_cone_circle
+why The same on a cone that opens upwards.
+param parts 2 8 14 30 0 0 0 0 0 1
+param curves 2 6 2 14 0 0 0 1 1 0 0 0 360
+param out 1 0 0
+param origin 8 0 0
+param up 0.9805806756909201 0.0 -0.19611613513818402
+param along 0 1 0
+kind numbers
+cannot openscad OpenSCAD has no curves on a body
+value opencascade length 0 37.69911241810982
+value opencascade centre 0 9.791039277107549 1.842831314087381 13.924991281958754
+value opencascade box 0 7.764143746328137 -3.9120771254144278 7.880426553922822 11.875297198530154 7.318847511258495 19.647394096958948
+value opencascade chains 0 1.0
+value formula length 0 37.69911184307752
+value formula chains 0 1.0
+end
+case far_away
+why A post ten metres away.
+param parts 2 10 10 40 10000 10000 0 0 0 1
+param curves 2 7 0 20 0 0 0 1 1 0 0 0 360
+param out 1 0 0
+param origin 10010 10000 0
+param up 1.0 0.0 0.0
+param along 0 1 0
+kind numbers
+cannot openscad OpenSCAD has no curves on a body
+value opencascade length 0 43.98229118075303
+value opencascade centre 0 10008.812008717472 9999.999999933847 20.0000000007083
+value opencascade box 0 10007.648421772838 9993.557823028596 12.99999989999897 10010.000000099852 10006.44217697238 27.000000099999255
+value opencascade chains 0 1.0
+value formula length 0 43.982297150257104
+value formula chains 0 1.0
+end

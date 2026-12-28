@@ -1,0 +1,51 @@
+OK    check_toolbox | Sound toolbox | result solid, 197280.805750 mm3, 23402.217863 mm2, 36 faces, 86 edges
+OK    check_toolbox | Damaged toolbox | result surface, 0.000000 mm3, 20378.217863 mm2, 35 faces, 86 edges
+OK    check_toolbox | Open edges | result solid, 1520.028190 mm3, 2641.953758 mm2, 36 faces, 24 edges
+OK    check_toolbox | Sound box: post | result solid, 122.145122 mm3, 156.074323 mm2, 3 faces, 2 edges
+OK    check_toolbox | Sound box: green lamp | result solid, 904.778684 mm3, 452.389342 mm2, 1 faces, 0 edges
+OK    check_toolbox | Damaged box: post | result solid, 122.145122 mm3, 156.074323 mm2, 3 faces, 2 edges
+OK    check_toolbox | Damaged box: red lamp | result solid, 904.778684 mm3, 452.389342 mm2, 1 faces, 0 edges
+NOTE  check_toolbox | Open edges of the sound box 0.000000 , expected 0.000000
+NOTE  check_toolbox | Open edges of the damaged box 12.000000 
+NOTE  check_toolbox | Length of the open edges 336.000000 mm, expected 336.000000
+NOTE  check_toolbox | Volume of the sound box 197280.805750 mm³
+OK    check_inspection | Tray | result solid, 79520.000000 mm3, 54108.000000 mm2, 11 faces, 24 edges
+OK    check_inspection | Flange | result solid, 5789.955261 mm3, 3788.760740 mm2, 10 faces, 14 edges
+OK    check_inspection | Flange: post | result solid, 51.529974 mm3, 87.791807 mm2, 3 faces, 2 edges
+OK    check_inspection | Flange: green lamp | result solid, 381.703507 mm3, 254.469005 mm2, 1 faces, 0 edges
+OK    check_inspection | Nut | result surface, 0.000000 mm3, 2717.343827 mm2, 9 faces, 22 edges
+OK    check_inspection | Nut: turned triangle | result surface, 0.000000 mm3, 57.140671 mm2, 1 faces, 3 edges
+OK    check_inspection | Nut: bad edges | result solid, 77.758787 mm3, 206.460684 mm2, 9 faces, 6 edges
+OK    check_inspection | Nut: post | result solid, 51.529974 mm3, 87.791807 mm2, 3 faces, 2 edges
+OK    check_inspection | Nut: red lamp | result solid, 381.703507 mm3, 254.469005 mm2, 1 faces, 0 edges
+OK    check_inspection | Bracket | result surface, 0.000000 mm3, 4225.430058 mm2, 10 faces, 24 edges
+OK    check_inspection | Bracket: bad edges | result solid, 149.541830 mm3, 385.918290 mm2, 9 faces, 6 edges
+OK    check_inspection | Bracket: post | result solid, 51.529974 mm3, 87.791807 mm2, 3 faces, 2 edges
+OK    check_inspection | Bracket: red lamp | result solid, 381.703507 mm3, 254.469005 mm2, 1 faces, 0 edges
+OK    check_inspection | Knob | result surface, 0.000000 mm3, 2715.525264 mm2, 18 faces, 48 edges
+OK    check_inspection | Knob: bad edges | result solid, 209.285149 mm3, 555.382781 mm2, 24 faces, 16 edges
+OK    check_inspection | Knob: post | result solid, 51.529974 mm3, 87.791807 mm2, 3 faces, 2 edges
+OK    check_inspection | Knob: red lamp | result solid, 381.703507 mm3, 254.469005 mm2, 1 faces, 0 edges
+OK    check_inspection | Spacer | result solid, 7671.769260 mm3, 3983.539485 mm2, 6 faces, 6 edges
+OK    check_inspection | Spacer: post | result solid, 51.529974 mm3, 87.791807 mm2, 3 faces, 2 edges
+OK    check_inspection | Spacer: green lamp | result solid, 381.703507 mm3, 254.469005 mm2, 1 faces, 0 edges
+NOTE  check_inspection | Flange: bad edges 0.000000 , expected 0.000000
+NOTE  check_inspection | Nut: bad edges 3.000000 , expected 3.000000
+NOTE  check_inspection | Bracket: bad edges 3.000000 , expected 3.000000
+NOTE  check_inspection | Knob: bad edges 8.000000 , expected 8.000000
+NOTE  check_inspection | Spacer: bad edges 0.000000 , expected 0.000000
+NOTE  check_inspection | Parts with a red lamp 3.000000 
+OK    check_heat_sink | Heat sink as drawn | result solid, 72128.000000 mm3, 31696.000000 mm2, 34 faces, 96 edges
+OK    check_heat_sink | Heat sink from the file | result solid, 72128.000000 mm3, 31696.000000 mm2, 34 faces, 96 edges
+OK    check_heat_sink | Edges astray | result solid, 490.601729 mm3, 1105.494242 mm2, 9 faces, 6 edges
+OK    check_heat_sink | As drawn: post | result solid, 122.145122 mm3, 156.074323 mm2, 3 faces, 2 edges
+OK    check_heat_sink | As drawn: green lamp | result solid, 904.778684 mm3, 452.389342 mm2, 1 faces, 0 edges
+OK    check_heat_sink | From the file: post | result solid, 122.145122 mm3, 156.074323 mm2, 3 faces, 2 edges
+OK    check_heat_sink | From the file: red lamp | result solid, 904.778684 mm3, 452.389342 mm2, 1 faces, 0 edges
+NOTE  check_heat_sink | Edges astray as drawn 0.000000 , expected 0.000000
+NOTE  check_heat_sink | Edges astray from the file 3.000000 , expected 3.000000
+NOTE  check_heat_sink | Straight way from end to end of the found edges 168.000000 mm, expected 168.000000
+NOTE  check_heat_sink | Length of the stored curves 192.794308 mm
+EQUAL   check_heat_sink | 9 solids, 146800.449378 mm3, 65714.421561 mm2
+EQUAL   check_inspection | 27 solids, 95584.477691 mm3, 64739.366038 mm2
+EQUAL   check_toolbox | 17 solids, 200854.681552 mm3, 27261.098951 mm2

@@ -1,0 +1,626 @@
+# Written by judges/judge.py on 2026-12-25. Do not change it by hand.
+operation sheet-booleans-shared
+about Shared faces: neighbouring solids that keep one common face wherever two of them touch.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case block_on_block
+why A small block on a face of a large one, which gets a face in a face.
+param n 2
+param less 0 0
+param a_kind block
+param a 0 0 0 20 20 10
+param b_kind block
+param b 3 4 10 5 5 5
+kind numbers
+how openscad exact
+value opencascade shared 0 1.0
+value opencascade unmatched 0 0.0
+value opencascade volume1 0 3999.999999999999
+value opencascade area1 0 1600.0
+value opencascade faces1 0 7.0
+value opencascade volume2 0 124.99999999999997
+value opencascade area2 0 150.0
+value opencascade faces2 0 6.0
+value opencascade common1 0 25.0
+value opencascade middle1 0 5.5 6.5 10.0
+value opencascade pair1 0 12.0
+value opencascade total 0 4124.999999999999
+value openscad total 0 4125.0
+value formula shared 0 1.0
+value formula common1 0 25.0
+value formula volume1 0 4000.0
+value formula volume2 0 125.0
+value formula area1 0 1600.0
+value formula area2 0 150.0
+value formula faces1 0 7.0
+value formula faces2 0 6.0
+value formula middle1 0 5.5 6.5 10.0
+end
+case pin_on_block
+why A pin on a block: a round disc in a flat face.
+param n 2
+param less 0 0
+param a_kind block
+param a 0 0 0 20 20 10
+param b_kind pin
+param b 8 9 10 3 6
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade shared 0 1.0
+value opencascade unmatched 0 0.0
+value opencascade volume1 0 3999.9999999999995
+value opencascade area1 0 1600.0
+value opencascade faces1 0 7.0
+value opencascade volume2 0 169.6460032938488
+value opencascade area2 0 169.64600329384885
+value opencascade faces2 0 3.0
+value opencascade common1 0 28.27433388230812
+value opencascade middle1 0 8.0 9.0 10.0
+value opencascade pair1 0 12.0
+value opencascade total 0 4169.6460032938485
+value openscad total 0.000542 4169.645776143199
+value formula shared 0 1.0
+value formula common1 0 28.274333882308138
+value formula volume2 0 169.64600329384882
+value formula middle1 0 8.0 9.0 10.0
+end
+case pin_in_hole
+why A pin that fills a hole: the common face is round.
+param n 2
+param less 1 0
+param a_kind block
+param a 0 0 0 20 20 10
+param a_less_kind pin
+param a_less 10 10 -1 4 12
+param b_kind pin
+param b 10 10 0 4 10
+kind numbers
+how openscad exact
+value opencascade shared 0 1.0
+value opencascade unmatched 0 0.0
+value opencascade volume1 0 3497.345175425633
+value opencascade area1 0 1750.7964473723102
+value opencascade faces1 0 7.0
+value opencascade volume2 0 502.6548245743667
+value opencascade area2 0 351.8583772020568
+value opencascade faces2 0 3.0
+value opencascade common1 0 251.32741228718342
+value opencascade middle1 0 10.0 10.0 5.0
+value opencascade pair1 0 12.0
+value opencascade total 0 3999.9999999999995
+value openscad total 0 4000.0
+value formula shared 0 1.0
+value formula common1 0 251.32741228718345
+value formula volume1 0 3497.345175425633
+value formula volume2 0 502.6548245743669
+end
+case pin_proud_of_hole
+why A pin longer than the plate: its side is divided into three bands.
+param n 2
+param less 1 0
+param a_kind block
+param a 0 0 0 20 20 10
+param a_less_kind pin
+param a_less 10 10 -1 4 12
+param b_kind pin
+param b 10 10 -5 4 20
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade shared 0 1.0
+value opencascade unmatched 0 0.0
+value opencascade volume1 0 3497.345175425633
+value opencascade area1 0 1750.7964473723102
+value opencascade faces1 0 7.0
+value opencascade volume2 0 1005.3096491487335
+value opencascade area2 0 603.1857894892402
+value opencascade faces2 0 5.0
+value opencascade common1 0 251.32741228718342
+value opencascade middle1 0 10.0 10.0 5.0
+value opencascade pair1 0 12.0
+value opencascade total 0 4502.654824574366
+value openscad total 0.000699 4502.6557292183115
+value formula shared 0 1.0
+value formula common1 0 251.32741228718345
+value formula volume2 0 1005.3096491487338
+value formula area2 0 603.1857894892403
+value formula faces2 0 5.0
+end
+case pin_in_a_blind_hole
+why A pin in a hole with a floor: a round band and a disc are shared.
+param n 2
+param less 1 0
+param a_kind block
+param a 0 0 0 20 20 10
+param a_less_kind pin
+param a_less 10 10 4 4 8
+param b_kind pin
+param b 10 10 4 4 9
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade shared 0 2.0
+value opencascade unmatched 0 0.0
+value opencascade volume1 0 3698.4071052553786
+value opencascade area1 0 1750.7964473723102
+value opencascade faces1 0 8.0
+value opencascade volume2 0 452.38934211693004
+value opencascade area2 0 326.72563597333846
+value opencascade faces2 0 4.0
+value opencascade common1 0 50.265482457436676
+value opencascade middle1 0 10.000000000000002 10.0 4.0
+value opencascade common2 0 150.79644737231004
+value opencascade middle2 0 10.0 10.0 7.0
+value opencascade pair1 0 12.0
+value opencascade pair2 0 12.0
+value opencascade total 0 4150.796447372309
+value openscad total 0.000544 4150.796718765493
+value formula shared 0 2.0
+value formula common1 0 50.26548245743669
+value formula common2 0 150.79644737231007
+end
+case ball_in_a_hollow
+why A ball that fills a cavity: the whole ball surface is shared.
+param n 2
+param less 1 0
+param a_kind block
+param a 0 0 0 20 20 20
+param a_less_kind orb
+param a_less 10 10 10 5
+param b_kind orb
+param b 10 10 10 5
+kind numbers
+how openscad exact
+value opencascade shared 0 1.0
+value opencascade unmatched 0 0.0
+value opencascade volume1 0 7476.401224401699
+value opencascade area1 0 2714.159265358979
+value opencascade faces1 0 7.0
+value opencascade volume2 0 523.598775598299
+value opencascade area2 0 314.1592653589793
+value opencascade faces2 0 1.0
+value opencascade common1 0 314.1592653589793
+value opencascade middle1 0 10.0 10.0 10.0
+value opencascade pair1 0 12.0
+value opencascade total 0 7999.999999999998
+value openscad total 0 8000.0
+value formula shared 0 1.0
+value formula common1 0 314.1592653589793
+value formula volume1 0 7476.401224401701
+value formula volume2 0 523.5987755982989
+end
+case ball_in_a_dimple
+why A ball half sunk into a face: half of its surface is shared.
+param n 2
+param less 1 0
+param a_kind block
+param a 0 0 0 20 20 10
+param a_less_kind orb
+param a_less 10 10 10 5
+param b_kind orb
+param b 10 10 10 5
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade shared 0 1.0
+value opencascade unmatched 0 0.0
+value opencascade volume1 0 3738.2006122008506
+value opencascade area1 0 1678.5398163397447
+value opencascade faces1 0 7.0
+value opencascade volume2 0 523.5987755982989
+value opencascade area2 0 314.1592653589793
+value opencascade faces2 0 2.0
+value opencascade common1 0 157.0796326794896
+value opencascade middle1 0 9.999999999999998 10.0 7.499999999999999
+value opencascade pair1 0 12.0
+value opencascade total 0 4261.799387799149
+value openscad total 0.000615 4261.798698841008
+value formula shared 0 1.0
+value formula common1 0 157.07963267948966
+value formula volume1 0 3738.2006122008506
+end
+case three_in_a_row
+why Three blocks in a row share two faces.
+param n 3
+param less 0 0 0
+param a_kind block
+param a 0 0 0 10 10 10
+param b_kind block
+param b 10 2 2 8 6 6
+param c_kind block
+param c 18 0 0 4 10 10
+kind numbers
+how openscad exact
+value opencascade shared 0 2.0
+value opencascade unmatched 0 0.0
+value opencascade volume1 0 999.9999999999998
+value opencascade area1 0 600.0
+value opencascade faces1 0 7.0
+value opencascade volume2 0 288.0
+value opencascade area2 0 264.0
+value opencascade faces2 0 6.0
+value opencascade volume3 0 399.9999999999999
+value opencascade area3 0 360.0
+value opencascade faces3 0 7.0
+value opencascade common1 0 35.99999999999999
+value opencascade middle1 0 10.0 5.0 5.0
+value opencascade common2 0 35.99999999999999
+value opencascade middle2 0 18.0 5.0 5.0
+value opencascade pair1 0 12.0
+value opencascade pair2 0 23.0
+value opencascade total 0 1687.9999999999995
+value openscad total 0 1688.0
+value formula shared 0 2.0
+value formula common1 0 36.0
+value formula common2 0 36.0
+value formula volume2 0 288.0
+end
+case two_places
+why A bar across a U touches it in two places.
+param n 2
+param less 1 0
+param a_kind block
+param a 0 0 0 30 10 10
+param a_less_kind block
+param a_less 10 -1 4 10 12 7
+param b_kind block
+param b 5 2 10 20 5 4
+kind numbers
+how openscad exact
+value opencascade shared 0 2.0
+value opencascade unmatched 0 0.0
+value opencascade volume1 0 2399.9999999999995
+value opencascade area1 0 1400.0
+value opencascade faces1 0 12.0
+value opencascade volume2 0 400.0
+value opencascade area2 0 400.0
+value opencascade faces2 0 8.0
+value opencascade common1 0 25.0
+value opencascade middle1 0 7.5 4.5 10.0
+value opencascade common2 0 25.0
+value opencascade middle2 0 22.5 4.5 10.0
+value opencascade pair1 0 12.0
+value opencascade pair2 0 12.0
+value opencascade total 0 2799.9999999999995
+value openscad total 0 2800.0
+value formula shared 0 2.0
+value formula common1 0 25.0
+value formula common2 0 25.0
+value formula volume1 0 2400.0
+value formula volume2 0 400.0
+end
+case four_around_an_edge
+why Four blocks around one edge: four faces, and the diagonal pairs share only the edge.
+param n 4
+param less 0 0 0 0
+param a_kind block
+param a 0 0 0 10 10 10
+param b_kind block
+param b -10 0 0 10 10 10
+param c_kind block
+param c -10 -10 0 10 10 10
+param d_kind block
+param d 0 -10 0 10 10 10
+kind numbers
+how openscad exact
+value opencascade shared 0 4.0
+value opencascade unmatched 0 0.0
+value opencascade volume1 0 999.9999999999998
+value opencascade area1 0 600.0
+value opencascade faces1 0 6.0
+value opencascade volume2 0 999.9999999999998
+value opencascade area2 0 600.0
+value opencascade faces2 0 6.0
+value opencascade volume3 0 999.9999999999998
+value opencascade area3 0 600.0
+value opencascade faces3 0 6.0
+value opencascade volume4 0 999.9999999999998
+value opencascade area4 0 600.0
+value opencascade faces4 0 6.0
+value opencascade common1 0 100.0
+value opencascade middle1 0 -5.0 0.0 5.0
+value opencascade common2 0 100.0
+value opencascade middle2 0 0.0 -5.0 5.0
+value opencascade common3 0 100.0
+value opencascade middle3 0 0.0 5.0 5.0
+value opencascade common4 0 100.0
+value opencascade middle4 0 5.0 0.0 5.0
+value opencascade pair1 0 12.0
+value opencascade pair2 0 14.0
+value opencascade pair3 0 23.0
+value opencascade pair4 0 34.0
+value opencascade total 0 3999.999999999999
+value openscad total 0 4000.0
+value formula shared 0 4.0
+value formula common1 0 100.0
+value formula common4 0 100.0
+end
+case only_an_edge
+why Two blocks that touch along an edge share no face.
+param n 2
+param less 0 0
+param a_kind block
+param a 0 0 0 10 10 10
+param b_kind block
+param b 10 10 0 10 10 10
+kind numbers
+cannot openscad two cubes that touch along an edge are no proper body for OpenSCAD
+value opencascade shared 0 0.0
+value opencascade unmatched 0 0.0
+value opencascade volume1 0 999.9999999999998
+value opencascade area1 0 600.0
+value opencascade faces1 0 6.0
+value opencascade volume2 0 999.9999999999998
+value opencascade area2 0 600.0
+value opencascade faces2 0 6.0
+value formula shared 0 0.0
+value formula volume1 0 1000.0
+value formula volume2 0 1000.0
+value formula area1 0 600.0
+value formula faces1 0 6.0
+end
+case apart
+why Two blocks that do not touch share nothing.
+param n 2
+param less 0 0
+param a_kind block
+param a 0 0 0 10 10 10
+param b_kind block
+param b 11 0 0 10 10 10
+kind numbers
+how openscad exact
+value opencascade shared 0 0.0
+value opencascade unmatched 0 0.0
+value opencascade volume1 0 999.9999999999998
+value opencascade area1 0 600.0
+value opencascade faces1 0 6.0
+value opencascade volume2 0 999.9999999999998
+value opencascade area2 0 600.0
+value opencascade faces2 0 6.0
+value opencascade total 0 1999.9999999999995
+value openscad total 0 2000.0
+value formula shared 0 0.0
+value formula total 0 2000.0
+end
+case different_size_in_one_plane
+why Two blocks side by side whose faces in one plane only partly cover each other.
+param n 2
+param less 0 0
+param a_kind block
+param a 0 0 0 10 10 10
+param b_kind block
+param b 10 6 -3 5 10 8
+kind numbers
+how openscad exact
+value opencascade shared 0 1.0
+value opencascade unmatched 0 0.0
+value opencascade volume1 0 999.9999999999998
+value opencascade area1 0 600.0
+value opencascade faces1 0 7.0
+value opencascade volume2 0 399.99999999999994
+value opencascade area2 0 340.0
+value opencascade faces2 0 7.0
+value opencascade common1 0 20.0
+value opencascade middle1 0 10.0 8.0 2.5
+value opencascade pair1 0 12.0
+value opencascade total 0 1399.9999999999998
+value openscad total 0 1400.0
+value formula shared 0 1.0
+value formula common1 0 20.0
+value formula area1 0 600.0
+value formula area2 0 340.0
+value formula faces1 0 7.0
+value formula faces2 0 7.0
+end
+case cone_in_a_cone
+why A conical plug in its seat.
+param n 2
+param less 1 0
+param a_kind block
+param a -10 -10 0 20 20 10
+param a_less_kind frustum
+param a_less 0 0 -1 2.6 8.6 12
+param b_kind frustum
+param b 0 0 0 3.1 8.1 10
+kind numbers
+cannot openscad the facets of the two cones are the same only where the judge of one body does not look
+value opencascade shared 0 1.0
+value opencascade unmatched 0 0.0
+value opencascade volume1 0 2949.346696884453
+value opencascade area1 0 1757.0790255352567
+value opencascade faces1 0 7.0
+value opencascade volume2 0 1050.6533031155468
+value opencascade area2 0 629.700224341305
+value opencascade faces2 0 3.0
+value opencascade common1 0 393.3896249382809
+value opencascade middle1 0 0.0 -4.628745060554599e-16 5.74404761904762
+value opencascade pair1 0 12.0
+value formula shared 0 1.0
+value formula common1 0 393.3896249382807
+value formula volume2 0 1050.6533031155466
+end
+case three_coaxial
+why A pin in a sleeve in a sleeve: round faces on round faces.
+param n 3
+param less 0 1 1
+param a_kind pin
+param a 0 0 0 3 10
+param b_kind pin
+param b 0 0 0 6 10
+param b_less_kind pin
+param b_less 0 0 -1 3 12
+param c_kind pin
+param c 0 0 0 9 10
+param c_less_kind pin
+param c_less 0 0 -1 6 12
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade shared 0 2.0
+value opencascade unmatched 0 0.0
+value opencascade volume1 0 282.74333882308133
+value opencascade area1 0 245.0442269800039
+value opencascade faces1 0 3.0
+value opencascade volume2 0 848.230016469244
+value opencascade area2 0 735.1326809400117
+value opencascade faces2 0 4.0
+value opencascade volume3 0 1413.7166941154064
+value opencascade area3 0 1225.2211349000197
+value opencascade faces3 0 4.0
+value opencascade common1 0 188.49555921538766
+value opencascade middle1 0 1.7763568394002505e-15 -3.460536184206489e-16 5.000000000000001
+value opencascade common2 0 376.9911184307753
+value opencascade middle2 0 3.552713678800501e-15 -6.921072368412978e-16 5.000000000000001
+value opencascade pair1 0 12.0
+value opencascade pair2 0 23.0
+value opencascade total 0 2544.6900494077317
+value openscad total 0.000442 2544.689287726559
+value formula shared 0 2.0
+value formula common1 0 188.49555921538757
+value formula common2 0 376.99111843077515
+end
+case pins_side_by_side
+why Two pins that touch along a line share no face.
+param n 2
+param less 0 0
+param a_kind pin
+param a 0 0 0 5 10
+param b_kind pin
+param b 10 0 0 5 10
+kind numbers
+cannot openscad facets of two pins that touch are no judge of a line
+value opencascade shared 0 0.0
+value opencascade unmatched 0 0.0
+value opencascade volume1 0 785.3981633974481
+value opencascade area1 0 471.2388980384691
+value opencascade volume2 0 785.3981633974481
+value opencascade area2 0 471.23889803846896
+value formula shared 0 0.0
+value formula volume1 0 785.3981633974482
+value formula volume2 0 785.3981633974482
+end
+case ball_on_a_block
+why A ball that rests on a face touches it in one point only.
+param n 2
+param less 0 0
+param a_kind block
+param a 0 0 0 10 10 10
+param b_kind orb
+param b 5 5 13 3
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade shared 0 0.0
+value opencascade unmatched 0 0.0
+value opencascade volume1 0 999.9999999999998
+value opencascade area1 0 600.0
+value opencascade faces1 0 6.0
+value opencascade volume2 0 113.09733552923255
+value opencascade area2 0 113.09733552923255
+value opencascade faces2 0 1.0
+value opencascade total 0 1113.0973355292324
+value openscad total 0.000268 1113.0976742507908
+value formula shared 0 0.0
+value formula volume2 0 113.09733552923255
+end
+case pin_end_on_pin_end
+why Two pins end to end with different radii: the smaller disc is shared.
+param n 2
+param less 0 0
+param a_kind xpin
+param a 0 0 0 5 10
+param b_kind xpin
+param b 10 0 0 3 8
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade shared 0 1.0
+value opencascade unmatched 0 0.0
+value opencascade volume1 0 785.3981633974483
+value opencascade area1 0 471.2388980384691
+value opencascade faces1 0 4.0
+value opencascade volume2 0 226.19467105846508
+value opencascade area2 0 207.34511513692638
+value opencascade faces2 0 3.0
+value opencascade common1 0 28.27433388230812
+value opencascade middle1 0 10.0 -3.960758072541727e-16 -8.881784197001252e-16
+value opencascade pair1 0 12.0
+value opencascade total 0 1011.5928344559134
+value openscad total 0.000135 1011.5925094694217
+value formula shared 0 1.0
+value formula common1 0 28.274333882308138
+value formula area1 0 471.23889803846896
+value formula faces1 0 4.0
+value formula faces2 0 3.0
+end
+case far_away
+why A pin in a hole 5000 mm from the origin.
+param n 2
+param less 1 0
+param a_kind block
+param a 5000 5000 5000 20 20 10
+param a_less_kind pin
+param a_less 5010 5010 4999 4 12
+param b_kind pin
+param b 5010 5010 5000 4 10
+kind numbers
+cannot openscad facets 5000 mm from the origin lie in an STL file with too few digits
+value opencascade shared 0 1.0
+value opencascade unmatched 0 0.0
+value opencascade volume1 0 3497.3451754256394
+value opencascade area1 0 1750.7964473723102
+value opencascade faces1 0 7.0
+value opencascade volume2 0 502.65482457436065
+value opencascade area2 0 351.8583772020568
+value opencascade faces2 0 3.0
+value opencascade common1 0 251.32741228718342
+value opencascade middle1 0 5010.0 5010.0 5005.0
+value opencascade pair1 0 12.0
+value formula shared 0 1.0
+value formula common1 0 251.32741228718345
+end
+case tiny_on_huge
+why A block of 0.01 mm on a block of 1 m.
+param n 2
+param less 0 0
+param a_kind block
+param a 0 0 0 1000 1000 1000
+param b_kind block
+param b 300 400 1000 0.01 0.01 0.01
+kind numbers
+how openscad exact
+value opencascade shared 0 1.0
+value opencascade unmatched 0 0.0
+value opencascade volume1 0 1000000000.0
+value opencascade area1 0 6000000.000000001
+value opencascade faces1 0 7.0
+value opencascade volume2 0 9.999999999972714e-07
+value opencascade area2 0 0.0005999999999989086
+value opencascade faces2 0 6.0
+value opencascade common1 0 9.99999999998181e-05
+value opencascade middle1 0 300.005 400.005 1000.0000000000001
+value opencascade pair1 0 12.0
+value opencascade total 0 1000000000.000001
+value openscad total 0 1000000000.000001
+value formula shared 0 1.0
+value formula common1 0 0.0001
+value formula volume2 0 1e-06
+value formula faces1 0 7.0
+value formula middle1 0 300.005 400.005 1000.0
+end
+case overlapping
+why Bodies that overlap have no common faces to share: wrong input.
+param n 2
+param less 0 0
+param a_kind block
+param a 0 0 0 10 10 10
+param b_kind block
+param b 9 2 3 5 5 5
+kind refused
+refused two bodies have 25 mm3 in common
+end
+case one_inside_the_other
+why A block wholly inside another: wrong input.
+param n 2
+param less 0 0
+param a_kind block
+param a 0 0 0 10 10 10
+param b_kind block
+param b 2 2 2 3 3 3
+kind refused
+refused two bodies have 27 mm3 in common
+end

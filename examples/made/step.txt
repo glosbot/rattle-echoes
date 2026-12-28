@@ -1,0 +1,55 @@
+OK    step_caster | Tyre | result solid, 55365.334532 mm3, 16032.410885 mm2, 6 faces, 6 edges
+OK    step_caster | Wheel | result solid, 41078.339592 mm3, 16635.321207 mm2, 18 faces, 24 edges
+OK    step_caster | Fork | result solid, 23019.362626 mm3, 12435.073405 mm2, 24 faces, 64 edges
+OK    step_caster | Axle | result solid, 1215.356534 mm3, 891.018508 mm2, 3 faces, 2 edges
+OK    step_caster | Nut 1 | result solid, 261.025639 mm3, 349.911043 mm2, 9 faces, 20 edges
+OK    step_caster | Nut 2 | result solid, 261.025639 mm3, 349.911043 mm2, 9 faces, 20 edges
+OK    step_caster | Ball race | result solid, 6861.238355 mm3, 3103.893542 mm2, 4 faces, 4 edges
+OK    step_caster | Top plate | result solid, 14259.504441 mm3, 8475.805269 mm2, 14 faces, 32 edges
+OK    step_caster | Screw 1 | result solid, 656.844192 mm3, 602.243312 mm2, 7 faces, 6 edges
+OK    step_caster | Screw 2 | result solid, 656.844192 mm3, 602.243312 mm2, 7 faces, 6 edges
+OK    step_caster | Screw 3 | result solid, 656.844192 mm3, 602.243312 mm2, 7 faces, 6 edges
+OK    step_caster | Screw 4 | result solid, 656.844192 mm3, 602.243312 mm2, 7 faces, 6 edges
+OK    step_caster | Tyre from the file | result solid, 55365.334532 mm3, 16032.410885 mm2, 6 faces, 6 edges
+OK    step_caster | Wheel from the file | result solid, 41078.339592 mm3, 16635.321207 mm2, 18 faces, 24 edges
+OK    step_caster | Fork from the file | result solid, 23019.362626 mm3, 12435.073406 mm2, 24 faces, 64 edges
+OK    step_caster | Axle from the file | result solid, 1215.356534 mm3, 891.018508 mm2, 3 faces, 2 edges
+OK    step_caster | Nut 1 from the file | result solid, 261.025639 mm3, 349.911043 mm2, 9 faces, 20 edges
+OK    step_caster | Nut 2 from the file | result solid, 261.025639 mm3, 349.911043 mm2, 9 faces, 20 edges
+OK    step_caster | Ball race from the file | result solid, 6861.238355 mm3, 3103.893542 mm2, 4 faces, 4 edges
+OK    step_caster | Top plate from the file | result solid, 14259.504441 mm3, 8475.805269 mm2, 14 faces, 32 edges
+OK    step_caster | Screw 1 from the file | result solid, 656.844192 mm3, 602.243312 mm2, 7 faces, 6 edges
+OK    step_caster | Screw 2 from the file | result solid, 656.844192 mm3, 602.243312 mm2, 7 faces, 6 edges
+OK    step_caster | Screw 3 from the file | result solid, 656.844192 mm3, 602.243312 mm2, 7 faces, 6 edges
+OK    step_caster | Screw 4 from the file | result solid, 656.844192 mm3, 602.243312 mm2, 7 faces, 6 edges
+NOTE  step_caster | Size of the file 109621.000000 bytes
+NOTE  step_caster | Places of parts in the file 12.000000 , expected 12.000000
+NOTE  step_caster | Round faces in the file 37.000000 
+NOTE  step_caster | Names that came back 12.000000 , expected 12.000000
+NOTE  step_caster | Volume of the read bodies 144948.564125 mm³, expected 144948.564125
+OK    step_valve_body | Valve body as drawn | result solid, 239568.986997 mm3, 58384.251326 mm2, 19 faces, 22 edges
+OK    step_valve_body | The body as it came from the file | before solid, 239568.986997 mm3, 58384.251326 mm2, 19 faces, 22 edges
+OK    step_valve_body | Cutting block | tool solid, 4000000.000000 mm3, 160000.000000 mm2, 6 faces, 12 edges
+OK    step_valve_body | Read, drilled and cut | result solid, 115712.989419 mm3, 33761.099018 mm2, 40 faces, 110 edges
+NOTE  step_valve_body | Size of the file 20078.000000 bytes
+NOTE  step_valve_body | Round faces in the file 10.000000 
+NOTE  step_valve_body | Volume of the read body 239568.986997 mm³, expected 239568.986997
+NOTE  step_valve_body | Volume by formula 239568.986997 mm³, expected 239568.986997
+NOTE  step_valve_body | Volume after drilling 231425.978839 mm³, expected 231425.978839
+NOTE  step_valve_body | Volume of the half 115712.989419 mm³, expected 115712.989419
+OK    step_twisted_bottle | Glass | result solid, 22310.176759 mm3, 5265.916920 mm2, 12 faces, 30 edges
+OK    step_twisted_bottle | Shoulder | result solid, 1570.168008 mm3, 1043.322921 mm2, 3 faces, 2 edges
+OK    step_twisted_bottle | Neck | result solid, 706.858347 mm3, 439.822972 mm2, 3 faces, 2 edges
+OK    step_twisted_bottle | Cap | result solid, 3464.925370 mm3, 1633.842257 mm2, 6 faces, 5 edges
+OK    step_twisted_bottle | Glass from the file | result solid, 22310.176759 mm3, 5265.916921 mm2, 12 faces, 30 edges
+OK    step_twisted_bottle | Shoulder from the file | result solid, 1570.168008 mm3, 1043.322921 mm2, 3 faces, 2 edges
+OK    step_twisted_bottle | Neck from the file | result solid, 706.858347 mm3, 439.822972 mm2, 3 faces, 2 edges
+OK    step_twisted_bottle | Cap from the file | result solid, 3464.925369 mm3, 1633.842257 mm2, 6 faces, 5 edges
+NOTE  step_twisted_bottle | Size of the file 31949.000000 bytes
+NOTE  step_twisted_bottle | Spline surfaces in the file 10.000000 , expected 10.000000
+NOTE  step_twisted_bottle | Volume of the read parts 28052.128484 mm³, expected 28052.128484
+NOTE  step_twisted_bottle | Area of the glass as read 5265.916921 mm²
+NOTE  step_twisted_bottle | Area of the glass as drawn 5265.916920 mm²
+EQUAL   step_caster | 24 solids, 289897.128253 mm3, 121364.636299 mm2
+EQUAL   step_twisted_bottle | 8 solids, 56104.256968 mm3, 16765.810140 mm2
+EQUAL   step_valve_body | 2 solids, 355281.980835 mm3, 92145.351863 mm2

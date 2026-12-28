@@ -1,0 +1,85 @@
+OK    constraints_belt_drive | Sheet with the rough drawing | result solid, 12876.647780 mm3, 21959.578745 mm2, 10 faces, 24 edges
+OK    constraints_belt_drive | Rough drawing | mark solid, 670.506048 mm3, 3066.546341 mm2, 224 faces, 156 edges
+OK    constraints_belt_drive | Rough drawing above the drive | before solid, 298.002688 mm3, 2025.137680 mm2, 224 faces, 156 edges
+OK    constraints_belt_drive | Belt | result solid, 7983.350704 mm3, 7096.311737 mm2, 10 faces, 24 edges
+OK    constraints_belt_drive | Motor pulley | result solid, 3295.727043 mm3, 1996.246512 mm2, 8 faces, 12 edges
+OK    constraints_belt_drive | Driven pulley | result solid, 14155.898687 mm3, 6207.865623 mm2, 10 faces, 16 edges
+OK    constraints_belt_drive | Idler | result solid, 1189.006426 mm3, 798.608561 mm2, 4 faces, 4 edges
+OK    constraints_belt_drive | Shafts | result solid, 1704.942333 mm3, 1188.652996 mm2, 9 faces, 6 edges
+OK    constraints_belt_drive | Base | result solid, 53322.723625 mm3, 23696.785488 mm2, 6 faces, 12 edges
+NOTE  constraints_belt_drive | Length of a straight run 82.987951 mm, expected 82.987951
+NOTE  constraints_belt_drive | Length of the belt on the pulleys 286.254878 mm, expected 286.254878
+NOTE  constraints_belt_drive | Idler below the middle of the lower run -28.399060 mm, expected -28.399060
+NOTE  constraints_belt_drive | Directions that can still move 0.000000 , expected 0.000000
+OK    constraints_butterfly | Rough drawing | mark solid, 373.628009 mm3, 1825.402774 mm2, 400 faces, 272 edges
+OK    constraints_butterfly | Rough drawing behind the butterfly | before solid, 226.021882 mm3, 1391.606077 mm2, 400 faces, 272 edges
+OK    constraints_butterfly | Upper wings | result solid, 2955.388370 mm3, 3598.552187 mm2, 12 faces, 22 edges
+OK    constraints_butterfly | Lower wings | result solid, 1152.680995 mm3, 1549.104175 mm2, 10 faces, 16 edges
+OK    constraints_butterfly | Eye spots | result solid, 560.577499 mm3, 784.401604 mm2, 8 faces, 8 edges
+OK    constraints_butterfly | Red spots | result solid, 267.205022 mm3, 356.633598 mm2, 6 faces, 4 edges
+OK    constraints_butterfly | Body | result solid, 1575.068894 mm3, 1052.617881 mm2, 6 faces, 4 edges
+OK    constraints_butterfly | Feelers | result solid, 50.753955 mm3, 188.361167 mm2, 6 faces, 4 edges
+OK    constraints_butterfly | White dots | result solid, 30.159289 mm3, 135.716803 mm2, 36 faces, 24 edges
+OK    constraints_butterfly | Beads | result solid, 57.553977 mm3, 132.700874 mm2, 12 faces, 8 edges
+NOTE  constraints_butterfly | Farthest a left point is from the mirror of its right one 0.000000 mm, expected 0.000000
+NOTE  constraints_butterfly | Bend of the outer edge at the joint, per mm 0.055841 , expected 0.055841
+NOTE  constraints_butterfly | Way from the first dot to the edge of the lower wing 3.500000 mm, expected 3.500000
+NOTE  constraints_butterfly | Slope of the feeler where it starts 62.000000 deg, expected 62.000000
+OK    constraints_tube_rack | Sheet with the rough drawing | result solid, 17241.959780 mm3, 29320.154745 mm2, 10 faces, 24 edges
+OK    constraints_tube_rack | Rough drawing | mark solid, 591.652671 mm3, 2637.201495 mm2, 90 faces, 84 edges
+OK    constraints_tube_rack | Rough drawing above the rack | before solid, 262.956742 mm3, 1756.437870 mm2, 90 faces, 84 edges
+OK    constraints_tube_rack | Upper shelf | result solid, 24488.843003 mm3, 15722.863795 mm2, 25 faces, 54 edges
+OK    constraints_tube_rack | Lower shelf | result solid, 31124.389342 mm3, 17024.991118 mm2, 10 faces, 24 edges
+OK    constraints_tube_rack | Legs | result solid, 1874.701434 mm3, 1707.015784 mm2, 12 faces, 8 edges
+OK    constraints_tube_rack | Label strips | result solid, 223.436800 mm3, 708.480000 mm2, 12 faces, 24 edges
+OK    constraints_tube_rack | Tubes | result solid, 18102.862180 mm3, 35445.710265 mm2, 40 faces, 32 edges
+OK    constraints_tube_rack | Red water | result solid, 6446.548125 mm3, 2827.433388 mm2, 9 faces, 6 edges
+OK    constraints_tube_rack | Green water | result solid, 9839.468191 mm3, 3958.406744 mm2, 9 faces, 6 edges
+OK    constraints_tube_rack | Blue water | result solid, 5428.672105 mm3, 2261.946711 mm2, 6 faces, 4 edges
+OK    constraints_tube_rack | Drying pegs | result solid, 1706.513129 mm3, 1807.044094 mm2, 12 faces, 8 edges
+OK    constraints_tube_rack | Stirring rods | result solid, 2065.232745 mm3, 3024.222752 mm2, 18 faces, 12 edges
+OK    constraints_tube_rack | Beaker | result solid, 1763.061797 mm3, 3602.778455 mm2, 4 faces, 4 edges
+NOTE  constraints_tube_rack | Last hole from the left edge 80.000000 mm, expected 80.000000
+NOTE  constraints_tube_rack | Last hole from the front edge 36.000000 mm, expected 36.000000
+NOTE  constraints_tube_rack | Last peg from the left edge 80.000000 mm, expected 80.000000
+NOTE  constraints_tube_rack | Third small hole, above the station 12.124356 mm, expected 12.124356
+NOTE  constraints_tube_rack | Station above the front edge 31.000000 mm, expected 31.000000
+NOTE  constraints_tube_rack | Back right corner from the front 62.000000 mm, expected 62.000000
+NOTE  constraints_tube_rack | Directions that can still move 4.000000 
+OK    constraints_rose_window | Rough drawing | mark solid, 2476.832222 mm3, 9042.775232 mm2, 113 faces, 94 edges
+OK    constraints_rose_window | Rough drawing behind the window | before solid, 1003.014702 mm3, 5746.136695 mm2, 113 faces, 94 edges
+OK    constraints_rose_window | Stone | result solid, 31004.631775 mm3, 17868.302080 mm2, 35 faces, 92 edges
+OK    constraints_rose_window | Clear pane | result solid, 18703.786022 mm3, 23992.971414 mm2, 3 faces, 2 edges
+OK    constraints_rose_window | Lead rings | result solid, 3585.637926 mm3, 6075.664263 mm2, 24 faces, 24 edges
+OK    constraints_rose_window | Red glass | result solid, 1919.759412 mm3, 2230.400094 mm2, 6 faces, 4 edges
+OK    constraints_rose_window | Blue glass | result solid, 1919.759412 mm3, 2230.400094 mm2, 6 faces, 4 edges
+OK    constraints_rose_window | Yellow glass | result solid, 1919.759412 mm3, 2230.400094 mm2, 6 faces, 4 edges
+OK    constraints_rose_window | Brass rose | result solid, 347.796926 mm3, 488.037622 mm2, 4 faces, 4 edges
+NOTE  constraints_rose_window | Radius inside the rim 54.000000 mm, expected 54.000000
+NOTE  constraints_rose_window | Last hub corner off its place 0.000000 mm, expected 0.000000
+NOTE  constraints_rose_window | Top of a turned side from the middle 54.037024 mm, expected 54.037024
+NOTE  constraints_rose_window | Last pane off its place in the ring 0.000000 mm, expected 0.000000
+NOTE  constraints_rose_window | Radius of a pane 12.410000 mm
+NOTE  constraints_rose_window | Directions that can still move 0.000000 
+OK    constraints_cam_followers | Card with the rough drawing | result solid, 13380.647780 mm3, 22799.578745 mm2, 10 faces, 24 edges
+OK    constraints_cam_followers | Rough drawing | mark solid, 257.475041 mm3, 1036.970289 mm2, 20 faces, 16 edges
+OK    constraints_cam_followers | Rough drawing behind the cam | before solid, 126.162770 mm3, 724.559458 mm2, 20 faces, 16 edges
+OK    constraints_cam_followers | Cam | result solid, 4669.977480 mm3, 2317.658483 mm2, 4 faces, 4 edges
+OK    constraints_cam_followers | Shaft | result solid, 544.752166 mm3, 393.076073 mm2, 3 faces, 2 edges
+OK    constraints_cam_followers | Back plate | result solid, 27061.732259 mm3, 19211.924733 mm2, 11 faces, 26 edges
+OK    constraints_cam_followers | Flat tappet | result solid, 1152.057160 mm3, 1044.238780 mm2, 9 faces, 14 edges
+OK    constraints_cam_followers | Roller | result solid, 714.404453 mm3, 561.593616 mm2, 4 faces, 4 edges
+OK    constraints_cam_followers | Roller rod | result solid, 315.407102 mm3, 407.383990 mm2, 6 faces, 4 edges
+OK    constraints_cam_followers | Square pin | result solid, 253.320439 mm3, 260.178722 mm2, 3 faces, 2 edges
+OK    constraints_cam_followers | Guides | result solid, 1512.000000 mm3, 1412.000000 mm2, 24 faces, 48 edges
+OK    constraints_cam_followers | Tape | result solid, 419.368288 mm3, 1056.420720 mm2, 6 faces, 12 edges
+NOTE  constraints_cam_followers | Height of the flat tappet 22.095853 mm, expected 22.095853
+NOTE  constraints_cam_followers | Way from the roller's middle to the cam 7.000000 mm, expected 7.000000
+NOTE  constraints_cam_followers | Tip of the pin off the cam 0.000000 mm, expected 0.000000
+NOTE  constraints_cam_followers | Pin against the tangent of the cam, cosine 0.000000 , expected 0.000000
+NOTE  constraints_cam_followers | Length of the tape 104.842072 mm, expected 104.842072
+EQUAL   constraints_belt_drive | 9 solids, 94528.296598 mm3, 62944.049661 mm2
+EQUAL   constraints_butterfly | 28 solids, 6649.388126 mm3, 7798.098569 mm2
+EQUAL   constraints_cam_followers | 15 solids, 50023.667609 mm3, 49464.054354 mm2
+EQUAL   constraints_rose_window | 16 solids, 59401.130886 mm3, 55116.175660 mm2
+EQUAL   constraints_tube_rack | 36 solids, 120305.688631 mm3, 117411.047851 mm2

@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: The RattleEchoes authors
+# SPDX-License-Identifier: MIT
+
+[package]
+name = "echoes"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+io = { path = "../../kernel/io" }
+echoes_kernel = { path = "../../kernel/echoes_kernel" }
+material = { path = "../material" }
+design = { path = "../design" }
+fusion = { path = "../fusion" }
+cad = { path = "../cad" }

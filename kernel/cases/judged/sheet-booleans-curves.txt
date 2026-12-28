@@ -1,0 +1,1360 @@
+# Written by judges/judge.py on 2026-12-25. Do not change it by hand.
+operation sheet-booleans-curves
+about Curves divided by solids, surface bodies and each other: the pieces and how long they are in, on and outside.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case curves_through_block
+why A line straight through a block: three pieces.
+param curves 1
+param n 1
+param c0 line
+param p0 -5 4 6 15 4 6
+param k0 block
+param b0 10 10 10 0 0 0
+kind numbers
+how openscad exact
+value opencascade pieces 0 3.0
+value opencascade pieces0 0 3.0
+value opencascade len0_0 0 5.0
+value opencascade x0_0 0 -2.5
+value opencascade y0_0 0 4.0
+value opencascade z0_0 0 6.0
+value opencascade in0_0 0 0.0
+value opencascade on0_0 0 0.0
+value opencascade len0_1 0 10.0
+value opencascade x0_1 0 5.0
+value opencascade y0_1 0 4.0
+value opencascade z0_1 0 6.0
+value opencascade in0_1 0 1.0
+value opencascade on0_1 0 0.0
+value opencascade len0_2 0 5.0
+value opencascade x0_2 0 12.5
+value opencascade y0_2 0 4.0
+value opencascade z0_2 0 6.0
+value opencascade in0_2 0 0.0
+value opencascade on0_2 0 0.0
+value opencascade in_length0 0 10.0
+value opencascade on_length0 0 0.0
+value opencascade out_length0 0 10.0
+value opencascade in_total 0 10.0
+value openscad in_total 0 10.0
+value formula pieces 0 3.0
+value formula in_length0 0 10.0
+value formula out_length0 0 10.0
+end
+case curves_slanted
+why A slanted line through two blocks that overlap: five pieces.
+param curves 1
+param n 2
+param c0 line
+param p0 -4 2 1 20 9 12
+param k0 block
+param b0 10 10 10 0 0 0
+param k1 block
+param b1 10 10 10 6 2 3
+kind numbers
+how openscad exact
+value opencascade pieces 0 5.0
+value opencascade pieces0 0 5.0
+value opencascade len0_0 0 4.552166761249221
+value opencascade x0_0 0 -2.0
+value opencascade y0_0 0 2.583333333333333
+value opencascade z0_0 0 1.9166666666666665
+value opencascade in0_0 0 0.0
+value opencascade on0_0 0 0.0
+value opencascade len0_1 0 6.8282501418738315
+value opencascade x0_1 0 3.0000000000000004
+value opencascade y0_1 0 4.041666666666667
+value opencascade z0_1 0 4.208333333333333
+value opencascade in0_1 0 1.0
+value opencascade on0_1 0 0.0
+value opencascade len0_2 0 4.552166761249222
+value opencascade x0_2 0 8.0
+value opencascade y0_2 0 5.5
+value opencascade z0_2 0 6.5
+value opencascade in0_2 0 3.0
+value opencascade on0_2 0 0.0
+value opencascade len0_3 0 6.828250141873831
+value opencascade x0_3 0 13.000000000000002
+value opencascade y0_3 0 6.958333333333333
+value opencascade z0_3 0 8.791666666666668
+value opencascade in0_3 0 2.0
+value opencascade on0_3 0 0.0
+value opencascade len0_4 0 4.552166761249222
+value opencascade x0_4 0 18.0
+value opencascade y0_4 0 8.416666666666666
+value opencascade z0_4 0 11.083333333333334
+value opencascade in0_4 0 0.0
+value opencascade on0_4 0 0.0
+value opencascade in_length0 0 11.380416903123052
+value opencascade on_length0 0 0.0
+value opencascade out_length0 0 15.932583664372274
+value opencascade in_length1 0 11.380416903123052
+value opencascade on_length1 0 0.0
+value opencascade out_length1 0 15.932583664372274
+value opencascade in_total 0 22.760833806246104
+value openscad in_total 0 22.760859218976524
+end
+case curves_ball_and_wall
+why A line through a ball and then across a flat wall.
+param curves 1
+param n 2
+param c0 line
+param p0 -10 3 0 10 3 0
+param k0 ball
+param b0 5 0 0 0
+param k1 sheet
+param b1 8 -3 -3 0 7 0 0 0 6
+kind numbers
+cannot openscad OpenSCAD has no curves; a rod tells a length only across flat faces
+value opencascade pieces 0 4.0
+value opencascade pieces0 0 4.0
+value opencascade len0_0 0 6.0
+value opencascade x0_0 0 -7.0
+value opencascade y0_0 0 3.0
+value opencascade z0_0 0 0.0
+value opencascade in0_0 0 0.0
+value opencascade on0_0 0 0.0
+value opencascade len0_1 0 8.0
+value opencascade x0_1 0 0.0
+value opencascade y0_1 0 3.0
+value opencascade z0_1 0 0.0
+value opencascade in0_1 0 1.0
+value opencascade on0_1 0 0.0
+value opencascade len0_2 0 4.0
+value opencascade x0_2 0 6.0
+value opencascade y0_2 0 3.0
+value opencascade z0_2 0 0.0
+value opencascade in0_2 0 0.0
+value opencascade on0_2 0 0.0
+value opencascade len0_3 0 2.0
+value opencascade x0_3 0 9.0
+value opencascade y0_3 0 3.0
+value opencascade z0_3 0 0.0
+value opencascade in0_3 0 0.0
+value opencascade on0_3 0 0.0
+value opencascade in_length0 0 8.0
+value opencascade on_length0 0 0.0
+value opencascade out_length0 0 12.0
+value opencascade in_length1 0 0.0
+value opencascade on_length1 0 0.0
+value opencascade out_length1 0 20.0
+value opencascade in_total 0 8.0
+value formula pieces 0 4.0
+value formula in_length0 0 8.0
+value formula out_length0 0 12.0
+end
+case curves_tangent_ball
+why A line that only touches a ball is divided where it does.
+param curves 1
+param n 1
+param c0 line
+param p0 -10 5 0 10 5 0
+param k0 ball
+param b0 5 0 0 0
+kind numbers
+cannot openscad OpenSCAD has no curves; a rod tells a length only across flat faces
+value opencascade pieces 0 2.0
+value opencascade pieces0 0 2.0
+value opencascade len0_0 0 10.0
+value opencascade x0_0 0 -5.0
+value opencascade y0_0 0 5.0
+value opencascade z0_0 0 0.0
+value opencascade in0_0 0 0.0
+value opencascade on0_0 0 0.0
+value opencascade len0_1 0 10.0
+value opencascade x0_1 0 4.999999999999999
+value opencascade y0_1 0 5.0
+value opencascade z0_1 0 0.0
+value opencascade in0_1 0 0.0
+value opencascade on0_1 0 0.0
+value opencascade in_length0 0 0.0
+value opencascade on_length0 0 0.0
+value opencascade out_length0 0 20.0
+value opencascade in_total 0 0.0
+value formula pieces 0 2.0
+value formula in_length0 0 0.0
+value formula len0_0 0 10.0
+end
+case curves_tangent_pin
+why A line that touches a pin from outside.
+param curves 1
+param n 1
+param c0 line
+param p0 -10 3 4 6 3 4
+param k0 pin
+param b0 3 10 0 0 0 0 0 1
+kind numbers
+cannot openscad OpenSCAD has no curves; a rod tells a length only across flat faces
+value opencascade pieces 0 2.0
+value opencascade pieces0 0 2.0
+value opencascade len0_0 0 10.0
+value opencascade x0_0 0 -5.0
+value opencascade y0_0 0 3.0
+value opencascade z0_0 0 4.0
+value opencascade in0_0 0 0.0
+value opencascade on0_0 0 0.0
+value opencascade len0_1 0 6.0
+value opencascade x0_1 0 3.0
+value opencascade y0_1 0 3.0
+value opencascade z0_1 0 4.0
+value opencascade in0_1 0 0.0
+value opencascade on0_1 0 0.0
+value opencascade in_length0 0 0.0
+value opencascade on_length0 0 0.0
+value opencascade out_length0 0 16.0
+value opencascade in_total 0 0.0
+value formula pieces 0 2.0
+value formula len0_0 0 10.0
+value formula len0_1 0 6.0
+end
+case curves_along_face
+why A line that runs on the top of a block and beyond.
+param curves 1
+param n 1
+param c0 line
+param p0 -5 3 10 15 7 10
+param k0 block
+param b0 10 10 10 0 0 0
+kind numbers
+cannot openscad OpenSCAD has no curves; a rod tells a length only across flat faces
+value opencascade pieces 0 3.0
+value opencascade pieces0 0 3.0
+value opencascade len0_0 0 5.099019513592785
+value opencascade x0_0 0 -2.4999999999999996
+value opencascade y0_0 0 3.5
+value opencascade z0_0 0 10.0
+value opencascade in0_0 0 0.0
+value opencascade on0_0 0 0.0
+value opencascade len0_1 0 10.198039027185569
+value opencascade x0_1 0 5.000000000000002
+value opencascade y0_1 0 5.0
+value opencascade z0_1 0 10.0
+value opencascade in0_1 0 0.0
+value opencascade on0_1 0 1.0
+value opencascade len0_2 0 5.099019513592783
+value opencascade x0_2 0 12.500000000000002
+value opencascade y0_2 0 6.5
+value opencascade z0_2 0 10.0
+value opencascade in0_2 0 0.0
+value opencascade on0_2 0 0.0
+value opencascade in_length0 0 0.0
+value opencascade on_length0 0 10.198039027185569
+value opencascade out_length0 0 10.198039027185569
+value opencascade in_total 0 0.0
+value formula pieces 0 3.0
+value formula on_length0 0 10.198039027185569
+value formula in_length0 0 0.0
+end
+case curves_along_edge
+why A line that runs along an edge of a block.
+param curves 1
+param n 1
+param c0 line
+param p0 -5 0 10 15 0 10
+param k0 block
+param b0 10 10 10 0 0 0
+kind numbers
+cannot openscad OpenSCAD has no curves; a rod tells a length only across flat faces
+value opencascade pieces 0 3.0
+value opencascade pieces0 0 3.0
+value opencascade len0_0 0 5.0
+value opencascade x0_0 0 -2.5
+value opencascade y0_0 0 0.0
+value opencascade z0_0 0 10.0
+value opencascade in0_0 0 0.0
+value opencascade on0_0 0 0.0
+value opencascade len0_1 0 10.0
+value opencascade x0_1 0 5.0
+value opencascade y0_1 0 0.0
+value opencascade z0_1 0 10.0
+value opencascade in0_1 0 0.0
+value opencascade on0_1 0 1.0
+value opencascade len0_2 0 5.0
+value opencascade x0_2 0 12.5
+value opencascade y0_2 0 0.0
+value opencascade z0_2 0 10.0
+value opencascade in0_2 0 0.0
+value opencascade on0_2 0 0.0
+value opencascade in_length0 0 0.0
+value opencascade on_length0 0 10.0
+value opencascade out_length0 0 10.0
+value opencascade in_total 0 0.0
+value formula pieces 0 3.0
+value formula on_length0 0 10.0
+value formula out_length0 0 10.0
+end
+case curves_through_corners
+why A line through two opposite corners of a block.
+param curves 1
+param n 1
+param c0 line
+param p0 -5 -5 -5 15 15 15
+param k0 block
+param b0 10 10 10 0 0 0
+kind numbers
+cannot openscad OpenSCAD has no curves; a rod tells a length only across flat faces
+value opencascade pieces 0 3.0
+value opencascade pieces0 0 3.0
+value opencascade len0_0 0 8.660254037844386
+value opencascade x0_0 0 -2.5
+value opencascade y0_0 0 -2.5
+value opencascade z0_0 0 -2.5
+value opencascade in0_0 0 0.0
+value opencascade on0_0 0 0.0
+value opencascade len0_1 0 17.32050807568877
+value opencascade x0_1 0 4.999999999999998
+value opencascade y0_1 0 4.999999999999998
+value opencascade z0_1 0 4.999999999999998
+value opencascade in0_1 0 1.0
+value opencascade on0_1 0 0.0
+value opencascade len0_2 0 8.660254037844393
+value opencascade x0_2 0 12.499999999999998
+value opencascade y0_2 0 12.499999999999998
+value opencascade z0_2 0 12.499999999999998
+value opencascade in0_2 0 0.0
+value opencascade on0_2 0 0.0
+value opencascade in_length0 0 17.32050807568877
+value opencascade on_length0 0 0.0
+value opencascade out_length0 0 17.320508075688778
+value opencascade in_total 0 17.32050807568877
+value formula pieces 0 3.0
+value formula in_length0 0 17.32050807568877
+end
+case curves_on_ruling
+why A line that lies on the round face of a pin.
+param curves 1
+param n 1
+param c0 line
+param p0 0 4 -5 0 4 15
+param k0 pin
+param b0 4 10 0 0 0 0 0 1
+kind numbers
+cannot openscad OpenSCAD has no curves; a rod tells a length only across flat faces
+value opencascade pieces 0 3.0
+value opencascade pieces0 0 3.0
+value opencascade len0_0 0 5.0
+value opencascade x0_0 0 0.0
+value opencascade y0_0 0 4.0
+value opencascade z0_0 0 -2.5
+value opencascade in0_0 0 0.0
+value opencascade on0_0 0 0.0
+value opencascade len0_1 0 10.0
+value opencascade x0_1 0 0.0
+value opencascade y0_1 0 4.0
+value opencascade z0_1 0 5.0
+value opencascade in0_1 0 0.0
+value opencascade on0_1 0 1.0
+value opencascade len0_2 0 5.0
+value opencascade x0_2 0 0.0
+value opencascade y0_2 0 4.0
+value opencascade z0_2 0 12.5
+value opencascade in0_2 0 0.0
+value opencascade on0_2 0 0.0
+value opencascade in_length0 0 0.0
+value opencascade on_length0 0 10.0
+value opencascade out_length0 0 10.0
+value opencascade in_total 0 0.0
+value formula pieces 0 3.0
+value formula on_length0 0 10.0
+value formula out_length0 0 10.0
+end
+case curves_circle_block
+why A circle that crosses two side faces of a block.
+param curves 1
+param n 1
+param c0 arc
+param p0 0 5 5 6 0 360 0 0 1 1 0 0
+param k0 block
+param b0 10 20 10 0 -5 0
+kind numbers
+cannot openscad OpenSCAD has no curves; a rod tells a length only across flat faces
+value opencascade pieces 0 2.0
+value opencascade pieces0 0 2.0
+value opencascade len0_0 0 18.84955592153876
+value opencascade x0_0 0 -3.8197186342054867
+value opencascade y0_0 0 4.999999999999999
+value opencascade z0_0 0 4.999999999999999
+value opencascade in0_0 0 0.0
+value opencascade on0_0 0 0.0
+value opencascade len0_1 0 18.84955592153876
+value opencascade x0_1 0 3.819718634205486
+value opencascade y0_1 0 5.0
+value opencascade z0_1 0 4.999999999999999
+value opencascade in0_1 0 1.0
+value opencascade on0_1 0 0.0
+value opencascade in_length0 0 18.84955592153876
+value opencascade on_length0 0 0.0
+value opencascade out_length0 0 18.84955592153876
+value opencascade in_total 0 18.84955592153876
+value formula pieces 0 2.0
+value formula in_length0 0 18.84955592153876
+value formula out_length0 0 18.84955592153876
+end
+case curves_circle_touches
+why A circle that touches a face of a block from outside in one point.
+param curves 1
+param n 1
+param c0 arc
+param p0 -4 5 5 4 0 360 0 0 1 1 0 0
+param k0 block
+param b0 10 10 10 0 0 0
+kind numbers
+cannot openscad OpenSCAD has no curves; a rod tells a length only across flat faces
+value opencascade pieces 0 1.0
+value opencascade pieces0 0 1.0
+value opencascade len0_0 0 25.132741228718345
+value opencascade x0_0 0 -3.99999999999998
+value opencascade y0_0 0 5.0
+value opencascade z0_0 0 5.0
+value opencascade in0_0 0 0.0
+value opencascade on0_0 0 0.0
+value opencascade in_length0 0 0.0
+value opencascade on_length0 0 0.0
+value opencascade out_length0 0 25.132741228718345
+value opencascade in_total 0 0.0
+value formula pieces 0 1.0
+value formula out_length0 0 25.132741228718345
+end
+case curves_circle_on_pin
+why A circle all on the round face of a pin: nothing divides it.
+param curves 1
+param n 1
+param c0 arc
+param p0 0 0 4 3 0 360 0 0 1 1 0 0
+param k0 pin
+param b0 3 10 0 0 0 0 0 1
+kind numbers
+cannot openscad OpenSCAD has no curves; a rod tells a length only across flat faces
+value opencascade pieces 0 1.0
+value opencascade pieces0 0 1.0
+value opencascade len0_0 0 18.84955592153876
+value opencascade x0_0 0 1.4210854715202e-14
+value opencascade y0_0 0 2.5905203907920316e-16
+value opencascade z0_0 0 4.0
+value opencascade in0_0 0 0.0
+value opencascade on0_0 0 1.0
+value opencascade in_length0 0 0.0
+value opencascade on_length0 0 18.84955592153876
+value opencascade out_length0 0 0.0
+value opencascade in_total 0 0.0
+value formula pieces 0 1.0
+value formula on_length0 0 18.84955592153876
+end
+case curves_circle_on_ball
+why A great circle of a ball through a block: on the ball, partly in the block.
+param curves 1
+param n 2
+param c0 arc
+param p0 0 0 0 5 0 360 0 1 1 1 0 0
+param k0 ball
+param b0 5 0 0 0
+param k1 block
+param b1 20 20 20 -10 -10 0
+kind numbers
+cannot openscad OpenSCAD has no curves; a rod tells a length only across flat faces
+value opencascade pieces 0 2.0
+value opencascade pieces0 0 2.0
+value opencascade len0_0 0 15.707963267948966
+value opencascade x0_0 0 -5.551115123125783e-16
+value opencascade y0_0 0 -2.2507907903927658
+value opencascade z0_0 0 2.2507907903927658
+value opencascade in0_0 0 2.0
+value opencascade on0_0 0 1.0
+value opencascade len0_1 0 15.707963267948966
+value opencascade x0_1 0 -6.661338147750939e-17
+value opencascade y0_1 0 2.2507907903927658
+value opencascade z0_1 0 -2.2507907903927658
+value opencascade in0_1 0 0.0
+value opencascade on0_1 0 1.0
+value opencascade in_length0 0 0.0
+value opencascade on_length0 0 31.41592653589793
+value opencascade out_length0 0 0.0
+value opencascade in_length1 0 15.707963267948966
+value opencascade on_length1 0 0.0
+value opencascade out_length1 0 15.707963267948966
+value opencascade in_total 0 15.707963267948966
+value formula pieces 0 2.0
+value formula on_length0 0 31.41592653589793
+value formula in_length1 0 15.707963267948966
+end
+case curves_arc_on_face
+why An arc on the top of a block that leaves over an edge.
+param curves 1
+param n 1
+param c0 arc
+param p0 0 5 10 4 -135 135 0 0 1 1 0 0
+param k0 block
+param b0 10 10 10 0 0 0
+kind numbers
+cannot openscad OpenSCAD has no curves; a rod tells a length only across flat faces
+value opencascade pieces 0 3.0
+value opencascade pieces0 0 3.0
+value opencascade len0_0 0 3.141592653589818
+value opencascade x0_0 0 -1.4916929143122153
+value opencascade y0_0 0 1.3987347353715727
+value opencascade z0_0 0 9.999999999999998
+value opencascade in0_0 0 0.0
+value opencascade on0_0 0 0.0
+value opencascade len0_1 0 3.1415926535898073
+value opencascade x0_1 0 -1.491692914312214
+value opencascade y0_1 0 8.601265264628427
+value opencascade z0_1 0 9.999999999999998
+value opencascade in0_1 0 0.0
+value opencascade on0_1 0 0.0
+value opencascade len0_2 0 12.56637061435913
+value opencascade x0_2 0 2.5464790894703335
+value opencascade y0_2 0 5.000000000000001
+value opencascade z0_2 0 10.0
+value opencascade in0_2 0 0.0
+value opencascade on0_2 0 1.0
+value opencascade in_length0 0 0.0
+value opencascade on_length0 0 12.56637061435913
+value opencascade out_length0 0 6.283185307179625
+value opencascade in_total 0 0.0
+value formula on_length0 0 12.566370614359172
+end
+case curves_ellipse_ball
+why An ellipse through a ball.
+param curves 1
+param n 1
+param c0 ellipse
+param p0 0 0 1 10 4 0 360 0 0 1 1 0 0
+param k0 ball
+param b0 6 0 0 0
+kind numbers
+cannot openscad OpenSCAD has no curves; a rod tells a length only across flat faces
+value opencascade pieces 0 4.0
+value opencascade pieces0 0 4.0
+value opencascade len0_0 0 13.434965638470644
+value opencascade x0_0 0 -7.777735378408974
+value opencascade y0_0 0 4.531175600025335e-16
+value opencascade z0_0 0 1.0
+value opencascade in0_0 0 0.0
+value opencascade on0_0 0 0.0
+value opencascade len0_1 0 9.5781469571942
+value opencascade x0_1 0 -1.700540283427994e-15
+value opencascade y0_1 0 -3.842688903010449
+value opencascade z0_1 0 1.0
+value opencascade in0_1 0 1.0
+value opencascade on0_1 0 0.0
+value opencascade len0_2 0 9.578146957194196
+value opencascade x0_2 0 5.745068525094575e-16
+value opencascade y0_2 0 3.842688903010449
+value opencascade z0_2 0 1.0
+value opencascade in0_2 0 1.0
+value opencascade on0_2 0 0.0
+value opencascade len0_3 0 13.434965638470647
+value opencascade x0_3 0 7.777697915211191
+value opencascade y0_3 0 -1.0577514745932525e-15
+value opencascade z0_3 0 1.0
+value opencascade in0_3 0 0.0
+value opencascade on0_3 0 0.0
+value opencascade in_length0 0 19.156293914388396
+value opencascade on_length0 0 0.0
+value opencascade out_length0 0 26.86993127694129
+value opencascade in_total 0 19.156293914388396
+end
+case curves_spline_block
+why A cubic spline in and out of a block and a pin.
+param curves 1
+param n 2
+param c0 spline
+param p0 -5 5 5 3 20 4 7 -12 6 11 16 5 16 5 5
+param k0 block
+param b0 10 10 10 0 0 0
+param k1 pin
+param b1 2 20 8 5 -5 0 0 1
+kind numbers
+cannot openscad OpenSCAD has no curves; a rod tells a length only across flat faces
+value opencascade pieces 0 5.0
+value opencascade pieces0 0 5.0
+value opencascade len0_0 0 11.84053028410564
+value opencascade x0_0 0 -1.3356509059665382
+value opencascade y0_0 0 9.180162097800402
+value opencascade z0_0 0 4.7164074016646085
+value opencascade in0_0 0 0.0
+value opencascade on0_0 0 0.0
+value opencascade len0_1 0 8.57800080038671
+value opencascade x0_1 0 5.252767963387656
+value opencascade y0_1 0 6.245642603181552
+value opencascade z0_1 0 4.948275232661782
+value opencascade in0_1 0 1.0
+value opencascade on0_1 0 0.0
+value opencascade len0_2 0 3.832887985036868
+value opencascade x0_2 0 8.604879073384426
+value opencascade y0_2 0 4.62020910522341
+value opencascade z0_2 0 5.306264222682255
+value opencascade in0_2 0 3.0
+value opencascade on0_2 0 0.0
+value opencascade len0_3 0 0.9865496635994366
+value opencascade x0_3 0 9.755533785264397
+value opencascade y0_3 0 6.734142229724142
+value opencascade z0_3 0 5.259728539140842
+value opencascade in0_3 0 1.0
+value opencascade on0_3 0 0.0
+value opencascade len0_4 0 9.109626972738804
+value opencascade x0_4 0 13.23531034207572
+value opencascade y0_4 0 7.785762108584551
+value opencascade z0_4 0 5.07831829308991
+value opencascade in0_4 0 0.0
+value opencascade on0_4 0 0.0
+value opencascade in_length0 0 13.397438449023014
+value opencascade on_length0 0 0.0
+value opencascade out_length0 0 20.95015725684444
+value opencascade in_length1 0 3.832887985036868
+value opencascade on_length1 0 0.0
+value opencascade out_length1 0 30.51470772083059
+value opencascade in_total 0 17.230326434059883
+end
+case curves_torus
+why A line through a ring: four crossings.
+param curves 1
+param n 1
+param c0 line
+param p0 -12 0.5 0 12 0.5 0
+param k0 torus
+param b0 6 2 0 0 0
+kind numbers
+cannot openscad OpenSCAD has no curves; a rod tells a length only across flat faces
+value opencascade pieces 0 5.0
+value opencascade pieces0 0 5.0
+value opencascade len0_0 0 4.015640288664303
+value opencascade x0_0 0 -9.99217985566785
+value opencascade y0_0 0 0.5
+value opencascade z0_0 0 0.0
+value opencascade in0_0 0 0.0
+value opencascade on0_0 0 0.0
+value opencascade len0_1 0 4.015732744738811
+value opencascade x0_1 0 -5.976493338966292
+value opencascade y0_1 0 0.5
+value opencascade z0_1 0 0.0
+value opencascade in0_1 0 1.0
+value opencascade on0_1 0 0.0
+value opencascade len0_2 0 7.937253933193773
+value opencascade x0_2 0 0.0
+value opencascade y0_2 0 0.5
+value opencascade z0_2 0 0.0
+value opencascade in0_2 0 0.0
+value opencascade on0_2 0 0.0
+value opencascade len0_3 0 4.015732744738756
+value opencascade x0_3 0 5.9764933389662644
+value opencascade y0_3 0 0.5
+value opencascade z0_3 0 0.0
+value opencascade in0_3 0 1.0
+value opencascade on0_3 0 0.0
+value opencascade len0_4 0 4.015640288664358
+value opencascade x0_4 0 9.992179855667821
+value opencascade y0_4 0 0.5
+value opencascade z0_4 0 0.0
+value opencascade in0_4 0 0.0
+value opencascade on0_4 0 0.0
+value opencascade in_length0 0 8.031465489477567
+value opencascade on_length0 0 0.0
+value opencascade out_length0 0 15.968534510522433
+value opencascade in_total 0 8.031465489477567
+end
+case curves_cone_tip
+why A line across the tip of a cone.
+param curves 1
+param n 1
+param c0 line
+param p0 -5 0 6 5 0 6
+param k0 cone
+param b0 4 0 6 0 0 0 0 0 1
+kind numbers
+cannot openscad OpenSCAD has no curves; a rod tells a length only across flat faces
+value opencascade pieces 0 2.0
+value opencascade pieces0 0 2.0
+value opencascade len0_0 0 5.000000000000001
+value opencascade x0_0 0 -2.4999999999999996
+value opencascade y0_0 0 0.0
+value opencascade z0_0 0 6.0
+value opencascade in0_0 0 0.0
+value opencascade on0_0 0 0.0
+value opencascade len0_1 0 4.999999999999999
+value opencascade x0_1 0 2.5
+value opencascade y0_1 0 0.0
+value opencascade z0_1 0 6.0
+value opencascade in0_1 0 0.0
+value opencascade on0_1 0 0.0
+value opencascade in_length0 0 0.0
+value opencascade on_length0 0 0.0
+value opencascade out_length0 0 10.0
+value opencascade in_total 0 0.0
+value formula pieces 0 2.0
+value formula len0_0 0 5.0
+value formula len0_1 0 5.0
+value formula in_length0 0 0.0
+end
+case curves_ball_poles
+why A line through the two poles of a ball, where the face of a turned body has a point.
+param curves 1
+param n 1
+param c0 line
+param p0 0 0 -9 0 0 9
+param k0 ball
+param b0 5 0 0 0
+kind numbers
+cannot openscad OpenSCAD has no curves; a rod tells a length only across flat faces
+value opencascade pieces 0 3.0
+value opencascade pieces0 0 3.0
+value opencascade len0_0 0 4.0
+value opencascade x0_0 0 0.0
+value opencascade y0_0 0 0.0
+value opencascade z0_0 0 -7.0
+value opencascade in0_0 0 0.0
+value opencascade on0_0 0 0.0
+value opencascade len0_1 0 10.0
+value opencascade x0_1 0 0.0
+value opencascade y0_1 0 0.0
+value opencascade z0_1 0 0.0
+value opencascade in0_1 0 1.0
+value opencascade on0_1 0 0.0
+value opencascade len0_2 0 4.0
+value opencascade x0_2 0 0.0
+value opencascade y0_2 0 0.0
+value opencascade z0_2 0 7.0
+value opencascade in0_2 0 0.0
+value opencascade on0_2 0 0.0
+value opencascade in_length0 0 10.0
+value opencascade on_length0 0 0.0
+value opencascade out_length0 0 8.0
+value opencascade in_total 0 10.0
+value formula pieces 0 3.0
+value formula in_length0 0 10.0
+end
+case curves_pole_touch
+why A line that touches a ball in its pole.
+param curves 1
+param n 1
+param c0 line
+param p0 -6 0 5 6 0 5
+param k0 ball
+param b0 5 0 0 0
+kind numbers
+cannot openscad OpenSCAD has no curves; a rod tells a length only across flat faces
+value opencascade pieces 0 2.0
+value opencascade pieces0 0 2.0
+value opencascade len0_0 0 6.0
+value opencascade x0_0 0 -3.0
+value opencascade y0_0 0 0.0
+value opencascade z0_0 0 5.0
+value opencascade in0_0 0 0.0
+value opencascade on0_0 0 0.0
+value opencascade len0_1 0 6.0
+value opencascade x0_1 0 3.0
+value opencascade y0_1 0 0.0
+value opencascade z0_1 0 5.0
+value opencascade in0_1 0 0.0
+value opencascade on0_1 0 0.0
+value opencascade in_length0 0 0.0
+value opencascade on_length0 0 0.0
+value opencascade out_length0 0 12.0
+value opencascade in_total 0 0.0
+value formula pieces 0 2.0
+value formula len0_0 0 6.0
+value formula out_length0 0 12.0
+end
+case curves_cone_ruling
+why A line along the slanted face of a cone up to its tip and on.
+param curves 1
+param n 1
+param c0 line
+param p0 6 0 -3 -2 0 9
+param k0 cone
+param b0 4 0 6 0 0 0 0 0 1
+kind numbers
+cannot openscad OpenSCAD has no curves; a rod tells a length only across flat faces
+value opencascade pieces 0 3.0
+value opencascade pieces0 0 3.0
+value opencascade len0_0 0 3.6055512754639896
+value opencascade x0_0 0 -0.9999999999999996
+value opencascade y0_0 0 0.0
+value opencascade z0_0 0 7.499999999999999
+value opencascade in0_0 0 0.0
+value opencascade on0_0 0 0.0
+value opencascade len0_1 0 7.211102550927978
+value opencascade x0_1 0 2.0
+value opencascade y0_1 0 -4.898587196589414e-16
+value opencascade z0_1 0 3.0
+value opencascade in0_1 0 0.0
+value opencascade on0_1 0 1.0
+value opencascade len0_2 0 3.6055512754639896
+value opencascade x0_2 0 4.999999999999999
+value opencascade y0_2 0 0.0
+value opencascade z0_2 0 -1.4999999999999998
+value opencascade in0_2 0 0.0
+value opencascade on0_2 0 0.0
+value opencascade in_length0 0 0.0
+value opencascade on_length0 0 7.211102550927978
+value opencascade out_length0 0 7.211102550927979
+value opencascade in_total 0 0.0
+value formula pieces 0 3.0
+value formula on_length0 0 7.211102550927978
+end
+case curves_cone_axis
+why A line along the axis of a cone, through its base and its tip.
+param curves 1
+param n 1
+param c0 line
+param p0 0 0 -3 0 0 9
+param k0 cone
+param b0 4 0 6 0 0 0 0 0 1
+kind numbers
+cannot openscad OpenSCAD has no curves; a rod tells a length only across flat faces
+value opencascade pieces 0 3.0
+value opencascade pieces0 0 3.0
+value opencascade len0_0 0 3.0
+value opencascade x0_0 0 0.0
+value opencascade y0_0 0 0.0
+value opencascade z0_0 0 -1.5
+value opencascade in0_0 0 0.0
+value opencascade on0_0 0 0.0
+value opencascade len0_1 0 6.0
+value opencascade x0_1 0 0.0
+value opencascade y0_1 0 0.0
+value opencascade z0_1 0 3.0
+value opencascade in0_1 0 1.0
+value opencascade on0_1 0 0.0
+value opencascade len0_2 0 3.0
+value opencascade x0_2 0 0.0
+value opencascade y0_2 0 0.0
+value opencascade z0_2 0 7.5
+value opencascade in0_2 0 0.0
+value opencascade on0_2 0 0.0
+value opencascade in_length0 0 6.0
+value opencascade on_length0 0 0.0
+value opencascade out_length0 0 6.0
+value opencascade in_total 0 6.0
+value formula pieces 0 3.0
+value formula in_length0 0 6.0
+end
+case curves_tube
+why A circle and a line across a round wall without caps.
+param curves 2
+param n 1
+param c0 arc
+param p0 5 0 0 5 0 360 0 0 1 1 0 0
+param c1 line
+param p1 -10 1 0 10 1 0
+param k0 tube
+param b0 0 0 5 -3 3
+kind numbers
+cannot openscad OpenSCAD has no curves; a rod tells a length only across flat faces
+value opencascade pieces 0 9.0
+value opencascade pieces0 0 4.0
+value opencascade len0_0 0 6.242777359934668
+value opencascade x0_0 0 0.7309649923363583
+value opencascade y0_0 0 -1.9214040059819226
+value opencascade z0_0 0 0.0
+value opencascade in0_0 0 0.0
+value opencascade on0_0 0 0.0
+value opencascade len0_1 0 4.229198152031302
+value opencascade x0_1 0 1.0629333277719712
+value opencascade y0_1 0 2.836210789052422
+value opencascade z0_1 0 0.0
+value opencascade in0_1 0 0.0
+value opencascade on0_1 0 0.0
+value opencascade len0_2 0 9.465185908014275
+value opencascade x0_2 0 6.759145066607984
+value opencascade y0_2 0 3.9085230641384197
+value opencascade z0_2 0 0.0
+value opencascade in0_2 0 0.0
+value opencascade on0_2 0 0.0
+value opencascade len0_3 0 11.478765115917687
+value opencascade x0_3 0 7.321733638198984
+value opencascade y0_3 0 -3.222898722488072
+value opencascade z0_3 0 0.0
+value opencascade in0_3 0 0.0
+value opencascade on0_3 0 0.0
+value opencascade pieces1 0 5.0
+value opencascade len1_0 0 5.101020514433644
+value opencascade x1_0 0 -7.449489742783178
+value opencascade y1_0 0 1.0
+value opencascade z1_0 0 0.0
+value opencascade in1_0 0 0.0
+value opencascade on1_0 0 0.0
+value opencascade len1_1 0 5.000000000000012
+value opencascade x1_1 0 -2.3989794855663495
+value opencascade y1_1 0 1.0
+value opencascade z1_1 0 0.0
+value opencascade in1_1 0 0.0
+value opencascade on1_1 0 0.0
+value opencascade len1_2 0 4.797958971132699
+value opencascade x1_2 0 2.500000000000007
+value opencascade y1_2 0 1.0
+value opencascade z1_2 0 0.0
+value opencascade in1_2 0 0.0
+value opencascade on1_2 0 0.0
+value opencascade len1_3 0 4.9999999999999805
+value opencascade x1_3 0 7.398979485566348
+value opencascade y1_3 0 1.0
+value opencascade z1_3 0 0.0
+value opencascade in1_3 0 0.0
+value opencascade on1_3 0 0.0
+value opencascade len1_4 0 0.10102051443366378
+value opencascade x1_4 0 9.949489742783168
+value opencascade y1_4 0 1.0
+value opencascade z1_4 0 0.0
+value opencascade in1_4 0 0.0
+value opencascade on1_4 0 0.0
+value opencascade in_length0 0 0.0
+value opencascade on_length0 0 0.0
+value opencascade out_length0 0 51.41592653589793
+value opencascade in_total 0 0.0
+end
+case curves_three_bodies
+why A line through a ball, a pin and a block that overlap: round on round.
+param curves 1
+param n 3
+param c0 line
+param p0 -12 0.5 1 20 0.5 1
+param k0 ball
+param b0 5 0 0 0
+param k1 pin
+param b1 3 12 -1 0 0 1 0 0
+param k2 block
+param b2 8 8 8 7 -4 -4
+kind numbers
+cannot openscad OpenSCAD has no curves; a rod tells a length only across flat faces
+value opencascade pieces 0 7.0
+value opencascade pieces0 0 7.0
+value opencascade len0_0 0 7.126602827595518
+value opencascade x0_0 0 -8.43669858620224
+value opencascade y0_0 0 0.5
+value opencascade z0_0 0 1.0
+value opencascade in0_0 0 0.0
+value opencascade on0_0 0 0.0
+value opencascade len0_1 0 3.8733971724044816
+value opencascade x0_1 0 -2.9366985862022403
+value opencascade y0_1 0 0.5
+value opencascade z0_1 0 1.0
+value opencascade in0_1 0 1.0
+value opencascade on0_1 0 0.0
+value opencascade len0_2 0 5.873397172404481
+value opencascade x0_2 0 1.9366985862022401
+value opencascade y0_2 0 0.5
+value opencascade z0_2 0 1.0
+value opencascade in0_2 0 3.0
+value opencascade on0_2 0 0.0
+value opencascade len0_3 0 2.1266028275955193
+value opencascade x0_3 0 5.93669858620224
+value opencascade y0_3 0 0.5
+value opencascade z0_3 0 1.0
+value opencascade in0_3 0 2.0
+value opencascade on0_3 0 0.0
+value opencascade len0_4 0 4.0
+value opencascade x0_4 0 9.0
+value opencascade y0_4 0 0.5
+value opencascade z0_4 0 1.0
+value opencascade in0_4 0 6.0
+value opencascade on0_4 0 0.0
+value opencascade len0_5 0 4.0
+value opencascade x0_5 0 13.0
+value opencascade y0_5 0 0.5
+value opencascade z0_5 0 1.0
+value opencascade in0_5 0 4.0
+value opencascade on0_5 0 0.0
+value opencascade len0_6 0 5.0
+value opencascade x0_6 0 17.5
+value opencascade y0_6 0 0.5
+value opencascade z0_6 0 1.0
+value opencascade in0_6 0 0.0
+value opencascade on0_6 0 0.0
+value opencascade in_length0 0 9.746794344808961
+value opencascade on_length0 0 0.0
+value opencascade out_length0 0 22.25320565519104
+value opencascade in_length1 0 12.0
+value opencascade on_length1 0 0.0
+value opencascade out_length1 0 20.0
+value opencascade in_length2 0 8.0
+value opencascade on_length2 0 0.0
+value opencascade out_length2 0 24.0
+value opencascade in_total 0 29.74679434480896
+end
+case curves_cross
+why Three curves and no body divide each other.
+param curves 3
+param n 0
+param c0 line
+param p0 -8 0 0 8 0 0
+param c1 line
+param p1 1 -8 0 1 8 0
+param c2 arc
+param p2 0 0 0 5 0 360 0 0 1 1 0 0
+kind numbers
+cannot openscad OpenSCAD has no curves; a rod tells a length only across flat faces
+value opencascade pieces 0 12.0
+value opencascade pieces0 0 4.0
+value opencascade len0_0 0 3.0
+value opencascade x0_0 0 -6.5
+value opencascade y0_0 0 0.0
+value opencascade z0_0 0 0.0
+value opencascade in0_0 0 0.0
+value opencascade on0_0 0 0.0
+value opencascade len0_1 0 6.0
+value opencascade x0_1 0 -2.0
+value opencascade y0_1 0 0.0
+value opencascade z0_1 0 0.0
+value opencascade in0_1 0 0.0
+value opencascade on0_1 0 0.0
+value opencascade len0_2 0 4.0
+value opencascade x0_2 0 3.0
+value opencascade y0_2 0 0.0
+value opencascade z0_2 0 0.0
+value opencascade in0_2 0 0.0
+value opencascade on0_2 0 0.0
+value opencascade len0_3 0 3.0
+value opencascade x0_3 0 6.5
+value opencascade y0_3 0 0.0
+value opencascade z0_3 0 0.0
+value opencascade in0_3 0 0.0
+value opencascade on0_3 0 0.0
+value opencascade pieces1 0 4.0
+value opencascade len1_0 0 3.101020514433591
+value opencascade x1_0 0 1.0
+value opencascade y1_0 0 -6.4494897427832045
+value opencascade z1_0 0 0.0
+value opencascade in1_0 0 0.0
+value opencascade on1_0 0 0.0
+value opencascade len1_1 0 4.898979485566409
+value opencascade x1_1 0 1.0
+value opencascade y1_1 0 -2.4494897427832045
+value opencascade z1_1 0 0.0
+value opencascade in1_1 0 0.0
+value opencascade on1_1 0 0.0
+value opencascade len1_2 0 4.898979485566409
+value opencascade x1_2 0 1.0
+value opencascade y1_2 0 2.4494897427832036
+value opencascade z1_2 0 0.0
+value opencascade in1_2 0 0.0
+value opencascade on1_2 0 0.0
+value opencascade len1_3 0 3.101020514433591
+value opencascade x1_3 0 1.0
+value opencascade y1_3 0 6.449489742783204
+value opencascade z1_3 0 0.0
+value opencascade in1_3 0 0.0
+value opencascade on1_3 0 0.0
+value opencascade pieces2 0 4.0
+value opencascade len2_0 0 8.860771237925999
+value opencascade x2_0 0 -2.7644204742571983
+value opencascade y2_0 0 -3.3857097982163102
+value opencascade z2_0 0 0.0
+value opencascade in2_0 0 0.0
+value opencascade on2_0 0 0.0
+value opencascade len2_1 0 8.860771237925999
+value opencascade x2_1 0 -2.764420474257197
+value opencascade y2_1 0 3.3857097982163116
+value opencascade z2_1 0 0.0
+value opencascade in2_1 0 0.0
+value opencascade on2_1 0 0.0
+value opencascade len2_2 0 6.847192030022966
+value opencascade x2_2 0 3.5773638771088683
+value opencascade y2_2 0 -2.920905374393831
+value opencascade z2_2 0 0.0
+value opencascade in2_2 0 0.0
+value opencascade on2_2 0 0.0
+value opencascade len2_3 0 6.847192030022966
+value opencascade x2_3 0 3.5773638771088705
+value opencascade y2_3 0 2.9209053743938287
+value opencascade z2_3 0 0.0
+value opencascade in2_3 0 0.0
+value opencascade on2_3 0 0.0
+value opencascade in_total 0 0.0
+value formula pieces0 0 4.0
+value formula pieces1 0 4.0
+value formula pieces2 0 4.0
+end
+case curves_touch_each_other
+why Two circles that touch, and a line that touches both.
+param curves 3
+param n 0
+param c0 arc
+param p0 -3 0 0 3 0 360 0 0 1 0 1 0
+param c1 arc
+param p1 3 0 0 3 0 360 0 0 1 0 1 0
+param c2 line
+param p2 -9 3 0 9 3 0
+kind numbers
+cannot openscad OpenSCAD has no curves; a rod tells a length only across flat faces
+value opencascade pieces 0 7.0
+value opencascade pieces0 0 2.0
+value opencascade len0_0 0 14.137166941153877
+value opencascade x0_0 0 -3.6366197723676303
+value opencascade y0_0 0 -0.6366197723675899
+value opencascade z0_0 0 0.0
+value opencascade in0_0 0 0.0
+value opencascade on0_0 0 0.0
+value opencascade len0_1 0 4.7123889803848815
+value opencascade x0_1 0 -1.090140682897211
+value opencascade y0_1 0 1.909859317102666
+value opencascade z0_1 0 0.0
+value opencascade in0_1 0 0.0
+value opencascade on0_1 0 0.0
+value opencascade pieces1 0 2.0
+value opencascade len1_0 0 4.712388980384882
+value opencascade x1_0 0 1.0901406828972116
+value opencascade y1_0 0 1.9098593171026657
+value opencascade z1_0 0 0.0
+value opencascade in1_0 0 0.0
+value opencascade on1_0 0 0.0
+value opencascade len1_1 0 14.137166941153877
+value opencascade x1_1 0 3.6366197723676295
+value opencascade y1_1 0 -0.6366197723675903
+value opencascade z1_1 0 0.0
+value opencascade in1_1 0 0.0
+value opencascade on1_1 0 0.0
+value opencascade pieces2 0 3.0
+value opencascade len2_0 0 6.0
+value opencascade x2_0 0 -6.0
+value opencascade y2_0 0 3.0
+value opencascade z2_0 0 0.0
+value opencascade in2_0 0 0.0
+value opencascade on2_0 0 0.0
+value opencascade len2_1 0 6.0
+value opencascade x2_1 0 0.0
+value opencascade y2_1 0 3.0
+value opencascade z2_1 0 0.0
+value opencascade in2_1 0 0.0
+value opencascade on2_1 0 0.0
+value opencascade len2_2 0 6.0
+value opencascade x2_2 0 6.000000000000001
+value opencascade y2_2 0 3.0
+value opencascade z2_2 0 0.0
+value opencascade in2_2 0 0.0
+value opencascade on2_2 0 0.0
+value opencascade in_total 0 0.0
+value formula pieces0 0 2.0
+value formula pieces1 0 2.0
+value formula pieces2 0 3.0
+end
+case curves_overlap
+why Two lines on each other in part.
+param curves 2
+param n 0
+param c0 line
+param p0 0 0 0 10 0 0
+param c1 line
+param p1 6 0 0 18 0 0
+kind numbers
+cannot openscad OpenSCAD has no curves; a rod tells a length only across flat faces
+value opencascade pieces 0 4.0
+value opencascade pieces0 0 2.0
+value opencascade len0_0 0 6.0
+value opencascade x0_0 0 3.0
+value opencascade y0_0 0 0.0
+value opencascade z0_0 0 0.0
+value opencascade in0_0 0 0.0
+value opencascade on0_0 0 0.0
+value opencascade len0_1 0 4.0
+value opencascade x0_1 0 8.0
+value opencascade y0_1 0 0.0
+value opencascade z0_1 0 0.0
+value opencascade in0_1 0 0.0
+value opencascade on0_1 0 0.0
+value opencascade pieces1 0 2.0
+value opencascade len1_0 0 4.0
+value opencascade x1_0 0 8.0
+value opencascade y1_0 0 0.0
+value opencascade z1_0 0 0.0
+value opencascade in1_0 0 0.0
+value opencascade on1_0 0 0.0
+value opencascade len1_1 0 8.0
+value opencascade x1_1 0 14.0
+value opencascade y1_1 0 0.0
+value opencascade z1_1 0 0.0
+value opencascade in1_1 0 0.0
+value opencascade on1_1 0 0.0
+value opencascade in_total 0 0.0
+value formula pieces 0 4.0
+value formula pieces0 0 2.0
+value formula pieces1 0 2.0
+end
+case curves_never_meets
+why One line inside of a block and one far from it: nothing divides them.
+param curves 2
+param n 1
+param c0 line
+param p0 2 2 2 8 7 6
+param c1 line
+param p1 20 0 0 30 0 0
+param k0 block
+param b0 10 10 10 0 0 0
+kind numbers
+how openscad exact
+value opencascade pieces 0 2.0
+value opencascade pieces0 0 1.0
+value opencascade len0_0 0 8.774964387392123
+value opencascade x0_0 0 5.0
+value opencascade y0_0 0 4.5
+value opencascade z0_0 0 4.0
+value opencascade in0_0 0 1.0
+value opencascade on0_0 0 0.0
+value opencascade pieces1 0 1.0
+value opencascade len1_0 0 10.0
+value opencascade x1_0 0 25.0
+value opencascade y1_0 0 0.0
+value opencascade z1_0 0 0.0
+value opencascade in1_0 0 0.0
+value opencascade on1_0 0 0.0
+value opencascade in_length0 0 8.774964387392123
+value opencascade on_length0 0 0.0
+value opencascade out_length0 0 10.0
+value opencascade in_total 0 8.774964387392123
+value openscad in_total 0 8.77498327874855
+value formula pieces 0 2.0
+value formula in_length0 0 8.774964387392123
+end
+case curves_ends_on_faces
+why A line that begins and ends on faces of a block is not divided.
+param curves 1
+param n 1
+param c0 line
+param p0 0 4 4 10 6 7
+param k0 block
+param b0 10 10 10 0 0 0
+kind numbers
+how openscad exact
+value opencascade pieces 0 1.0
+value opencascade pieces0 0 1.0
+value opencascade len0_0 0 10.63014581273465
+value opencascade x0_0 0 5.0
+value opencascade y0_0 0 5.0
+value opencascade z0_0 0 5.500000000000001
+value opencascade in0_0 0 1.0
+value opencascade on0_0 0 0.0
+value opencascade in_length0 0 10.63014581273465
+value opencascade on_length0 0 0.0
+value opencascade out_length0 0 0.0
+value opencascade in_total 0 10.63014581273465
+value openscad in_total 0 10.630127504202415
+value formula pieces 0 1.0
+value formula in_length0 0 10.63014581273465
+end
+case curves_tiny_slab
+why A line of a metre through a slab a thousandth of a millimetre thick.
+param curves 1
+param n 1
+param c0 line
+param p0 0 1 1 1000 1 1
+param k0 block
+param b0 0.001 10 10 700 -4 -4
+kind numbers
+cannot openscad OpenSCAD has no curves; a rod tells a length only across flat faces
+value opencascade pieces 0 3.0
+value opencascade pieces0 0 3.0
+value opencascade len0_0 0 700.0
+value opencascade x0_0 0 350.0
+value opencascade y0_0 0 1.0
+value opencascade z0_0 0 1.0
+value opencascade in0_0 0 0.0
+value opencascade on0_0 0 0.0
+value opencascade len0_1 0 0.0009999999999763531
+value opencascade x0_1 0 700.0005
+value opencascade y0_1 0 1.0
+value opencascade z0_1 0 1.0
+value opencascade in0_1 0 1.0
+value opencascade on0_1 0 0.0
+value opencascade len0_2 0 299.999
+value opencascade x0_2 0 850.0005
+value opencascade y0_2 0 1.0
+value opencascade z0_2 0 1.0
+value opencascade in0_2 0 0.0
+value opencascade on0_2 0 0.0
+value opencascade in_length0 0 0.0009999999999763531
+value opencascade on_length0 0 0.0
+value opencascade out_length0 0 999.999
+value opencascade in_total 0 0.0009999999999763531
+value formula pieces 0 3.0
+value formula in_length0 0 0.001
+value formula out_length0 0 999.999
+end
+case curves_far_away
+why A line and a circle through a pin five metres from the origin.
+param curves 2
+param n 1
+param c0 line
+param p0 4990 5001 5005 5010 5001 5005
+param c1 arc
+param p1 5004 5000 5005 4 0 360 0 0 1 1 0 0
+param k0 pin
+param b0 5 10 5000 5000 5000 0 0 1
+param base 5000 5000 5000
+kind numbers
+cannot openscad OpenSCAD has no curves; a rod tells a length only across flat faces
+value opencascade pieces 0 9.0
+value opencascade pieces0 0 5.0
+value opencascade len0_0 0 5.1010205144339125
+value opencascade x0_0 0 -7.449489742783044
+value opencascade y0_0 0 1.0
+value opencascade z0_0 0 5.0
+value opencascade in0_0 0 0.0
+value opencascade on0_0 0 0.0
+value opencascade len0_1 0 5.02599613935854
+value opencascade x0_1 0 -2.3859814158868176
+value opencascade y0_1 0 1.0
+value opencascade z0_1 0 5.0
+value opencascade in0_1 0 1.0
+value opencascade on0_1 0 0.0
+value opencascade len0_2 0 4.771962831773635
+value opencascade x0_2 0 2.51299806967927
+value opencascade y0_2 0 1.0
+value opencascade z0_2 0 5.0
+value opencascade in0_2 0 1.0
+value opencascade on0_2 0 0.0
+value opencascade len0_3 0 2.97400386064146
+value opencascade x0_3 0 6.385981415886818
+value opencascade y0_3 0 1.0
+value opencascade z0_3 0 5.0
+value opencascade in0_3 0 0.0
+value opencascade on0_3 0 0.0
+value opencascade len0_4 0 2.1270166537924524
+value opencascade x0_4 0 8.936491673103774
+value opencascade y0_4 0 1.0
+value opencascade z0_4 0 5.0
+value opencascade in0_4 0 0.0
+value opencascade on0_4 0 0.0
+value opencascade pieces1 0 4.0
+value opencascade len1_0 0 6.411773284064521
+value opencascade x1_0 0 0.9411745975576196
+value opencascade y1_0 0 -1.8702990348447202
+value opencascade z1_0 0 5.0
+value opencascade in1_0 0 1.0
+value opencascade on1_0 0 0.0
+value opencascade len1_1 0 4.39033124292796
+value opencascade x1_1 0 1.3549843158862132
+value opencascade y1_1 0 2.731441597748926
+value opencascade z1_1 0 5.0
+value opencascade in1_1 0 1.0
+value opencascade on1_1 0 0.0
+value opencascade len1_2 0 6.154597330294649
+value opencascade x1_2 0 5.8868001223791
+value opencascade y1_2 0 3.085812501713008
+value opencascade z1_2 0 5.0
+value opencascade in1_2 0 0.0
+value opencascade on1_2 0 0.0
+value opencascade len1_3 0 8.176039371431214
+value opencascade x1_3 0 6.3987769756258785
+value opencascade y1_3 0 -2.322876948366684
+value opencascade z1_3 0 5.0
+value opencascade in1_3 0 0.0
+value opencascade on1_3 0 0.0
+value opencascade in_length0 0 20.600063498124655
+value opencascade on_length0 0 0.0
+value opencascade out_length0 0 24.53267773059369
+value opencascade in_total 0 20.600063498124655
+value formula in_length0 0 20.600063498125216
+end
+case curves_no_length
+why A line from a point to itself is refused.
+param curves 1
+param n 1
+param c0 line
+param p0 1 2 3 1 2 3
+param k0 block
+param b0 10 10 10 0 0 0
+kind refused
+refused no edge: BRep_API: command not done
+cannot openscad OpenSCAD has no curves; a rod tells a length only across flat faces
+end

@@ -1,0 +1,95 @@
+case cone_tip_ends_at_the_far_face
+why The tip of a drill touches the bottom face from inside.
+solid a 8 12
+v 0 0 0
+v 40 0 0
+v 0 30 0
+v 40 30 0
+v 0 0 6
+v 40 0 6
+v 0 30 6
+v 40 30 6
+t 0 2 3
+t 0 3 1
+t 4 5 7
+t 4 7 6
+t 0 1 5
+t 0 5 4
+t 1 3 7
+t 1 7 5
+t 3 2 6
+t 3 6 7
+t 2 0 4
+t 2 4 6
+solid b 14 24
+v 20 15 0
+v 24 15 8
+v 23.46484375 17 8
+v 22 18.46484375 8
+v 20 19 8
+v 18 18.46484375 8
+v 16.53515625 17 8
+v 16 15 8
+v 16.53515625 13 8
+v 18 11.53515625 8
+v 20 11 8
+v 22 11.53515625 8
+v 23.46484375 13 8
+v 20 15 8
+t 0 2 1
+t 0 3 2
+t 0 4 3
+t 0 5 4
+t 0 6 5
+t 0 7 6
+t 0 8 7
+t 0 9 8
+t 0 10 9
+t 0 11 10
+t 0 12 11
+t 0 1 12
+t 1 2 13
+t 2 3 13
+t 3 4 13
+t 4 5 13
+t 5 6 13
+t 6 7 13
+t 7 8 13
+t 8 9 13
+t 9 10 13
+t 10 11 13
+t 11 12 13
+t 12 1 13
+result cut a b
+volume 7145.988430023193
+area 3275.0856125910814
+centre 20 15 2.9886625404227045
+box 0 0 0 40 30 6
+bodies 1
+cavities 0
+faces 18
+result cut b a
+volume 74.01585515340169
+area 123.30937864071944
+centre 20 15 7.094594594594595
+box 16 11 6 24 19 8
+bodies 1
+cavities 0
+faces 14
+result join a b
+volume 7274.015855153401
+area 3309.2978086639127
+centre 20 15 3.041664044519604
+box 0 0 0 40 30 8
+bodies 1
+cavities 0
+faces 19
+result common a b
+volume 54.01156997680664
+area 89.09718256788788
+centre 20 15 4.5
+box 17 12 0 23 18 6
+bodies 1
+cavities 0
+faces 13
+end

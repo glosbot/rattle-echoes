@@ -1,0 +1,79 @@
+OK    trim_surface_mask | Half round wall | before surface, 0.000000 mm3, 107520.000000 mm2, 1 faces, 4 edges
+OK    trim_surface_mask | Sketch of the outline | tool solid, 84806.652534 mm3, 114397.855482 mm2, 8 faces, 18 edges
+OK    trim_surface_mask | Sketch of the window | tool solid, 9558.584013 mm3, 13229.876020 mm2, 10 faces, 24 edges
+OK    trim_surface_mask | Curved surface between the colours | tool surface, 0.000000 mm3, 34200.000000 mm2, 1 faces, 4 edges
+OK    trim_surface_mask | Drill 1 | tool solid, 5701.990666 mm3, 2263.517507 mm2, 3 faces, 2 edges
+OK    trim_surface_mask | Drill 2 | tool solid, 5701.990666 mm3, 2263.517507 mm2, 3 faces, 2 edges
+OK    trim_surface_mask | Drill 3 | tool solid, 5701.990666 mm3, 2263.517507 mm2, 3 faces, 2 edges
+OK    trim_surface_mask | Drill 4 | tool solid, 5701.990666 mm3, 2263.517507 mm2, 3 faces, 2 edges
+OK    trim_surface_mask | Drill 5 | tool solid, 5701.990666 mm3, 2263.517507 mm2, 3 faces, 2 edges
+OK    trim_surface_mask | Drill 6 | tool solid, 5701.990666 mm3, 2263.517507 mm2, 3 faces, 2 edges
+OK    trim_surface_mask | Drill 7 | tool solid, 5701.990666 mm3, 2263.517507 mm2, 3 faces, 2 edges
+OK    trim_surface_mask | Drill 8 | tool solid, 5701.990666 mm3, 2263.517507 mm2, 3 faces, 2 edges
+OK    trim_surface_mask | Mask | result surface, 0.000000 mm3, 38423.663658 mm2, 1 faces, 14 edges
+OK    trim_surface_mask | Chin | result surface, 0.000000 mm3, 15583.980033 mm2, 1 faces, 14 edges
+OK    trim_surface_mask | Glass | result surface, 0.000000 mm3, 7030.422463 mm2, 1 faces, 1 edges
+OK    trim_surface_mask | Glass frame | result surface, 0.000000 mm3, 3635.806506 mm2, 1 faces, 2 edges
+OK    trim_surface_mask | Left pin | result solid, 1385.442360 mm3, 703.716754 mm2, 3 faces, 2 edges
+OK    trim_surface_mask | Right pin | result solid, 1385.442360 mm3, 703.716754 mm2, 3 faces, 2 edges
+OK    trim_surface_mask | Headband | result solid, 41452.338485 mm3, 16580.935394 mm2, 1 faces, 0 edges
+NOTE  trim_surface_mask | Area of the window 6640.570326 mm², expected 6640.570343
+NOTE  trim_surface_mask | Both colours together 54777.975514 mm², expected 54777.975514
+NOTE  trim_surface_mask | Area after the air holes 15583.980033 mm², expected 15583.979983
+OK    trim_surface_lamp | Plain round wall | before surface, 0.000000 mm3, 145141.580596 mm2, 1 faces, 2 edges
+OK    trim_surface_lamp | Scallop drill 1 | tool solid, 57198.977444 mm3, 8545.132018 mm2, 3 faces, 2 edges
+OK    trim_surface_lamp | Scallop drill 2 | tool solid, 57198.977444 mm3, 8545.132018 mm2, 3 faces, 2 edges
+OK    trim_surface_lamp | Scallop drill 3 | tool solid, 57198.977444 mm3, 8545.132018 mm2, 3 faces, 2 edges
+OK    trim_surface_lamp | Scallop drill 4 | tool solid, 57198.977444 mm3, 8545.132018 mm2, 3 faces, 2 edges
+OK    trim_surface_lamp | Scallop drill 5 | tool solid, 57198.977444 mm3, 8545.132018 mm2, 3 faces, 2 edges
+OK    trim_surface_lamp | Scallop drill 6 | tool solid, 57198.977444 mm3, 8545.132018 mm2, 3 faces, 2 edges
+OK    trim_surface_lamp | Scallop drill 7 | tool solid, 57198.977444 mm3, 8545.132018 mm2, 3 faces, 2 edges
+OK    trim_surface_lamp | Scallop drill 8 | tool solid, 57198.977444 mm3, 8545.132018 mm2, 3 faces, 2 edges
+OK    trim_surface_lamp | Scallop drill 9 | tool solid, 57198.977444 mm3, 8545.132018 mm2, 3 faces, 2 edges
+OK    trim_surface_lamp | Scallop drill 10 | tool solid, 57198.977444 mm3, 8545.132018 mm2, 3 faces, 2 edges
+OK    trim_surface_lamp | Scallop drill 11 | tool solid, 57198.977444 mm3, 8545.132018 mm2, 3 faces, 2 edges
+OK    trim_surface_lamp | Scallop drill 12 | tool solid, 57198.977444 mm3, 8545.132018 mm2, 3 faces, 2 edges
+OK    trim_surface_lamp | Window punch 1 | tool solid, 277972.721597 mm3, 26408.778262 mm2, 6 faces, 12 edges
+OK    trim_surface_lamp | Window punch 2 | tool solid, 277972.721597 mm3, 26408.778262 mm2, 6 faces, 12 edges
+OK    trim_surface_lamp | Window punch 3 | tool solid, 277972.721597 mm3, 26408.778262 mm2, 6 faces, 12 edges
+OK    trim_surface_lamp | Window punch 4 | tool solid, 277972.721597 mm3, 26408.778262 mm2, 6 faces, 12 edges
+OK    trim_surface_lamp | Window punch 5 | tool solid, 277972.721597 mm3, 26408.778262 mm2, 6 faces, 12 edges
+OK    trim_surface_lamp | Window punch 6 | tool solid, 277972.721597 mm3, 26408.778262 mm2, 6 faces, 12 edges
+OK    trim_surface_lamp | Star drill 1 | tool solid, 16031.547311 mm3, 4071.504079 mm2, 3 faces, 2 edges
+OK    trim_surface_lamp | Star drill 2 | tool solid, 16031.547311 mm3, 4071.504079 mm2, 3 faces, 2 edges
+OK    trim_surface_lamp | Star drill 3 | tool solid, 16031.547311 mm3, 4071.504079 mm2, 3 faces, 2 edges
+OK    trim_surface_lamp | Star drill 4 | tool solid, 16031.547311 mm3, 4071.504079 mm2, 3 faces, 2 edges
+OK    trim_surface_lamp | Star drill 5 | tool solid, 16031.547311 mm3, 4071.504079 mm2, 3 faces, 2 edges
+OK    trim_surface_lamp | Star drill 6 | tool solid, 16031.547311 mm3, 4071.504079 mm2, 3 faces, 2 edges
+OK    trim_surface_lamp | Star drill 7 | tool solid, 9017.745363 mm3, 2958.202182 mm2, 3 faces, 2 edges
+OK    trim_surface_lamp | Star drill 8 | tool solid, 9017.745363 mm3, 2958.202182 mm2, 3 faces, 2 edges
+OK    trim_surface_lamp | Star drill 9 | tool solid, 9017.745363 mm3, 2958.202182 mm2, 3 faces, 2 edges
+OK    trim_surface_lamp | Star drill 10 | tool solid, 9017.745363 mm3, 2958.202182 mm2, 3 faces, 2 edges
+OK    trim_surface_lamp | Star drill 11 | tool solid, 9017.745363 mm3, 2958.202182 mm2, 3 faces, 2 edges
+OK    trim_surface_lamp | Star drill 12 | tool solid, 9017.745363 mm3, 2958.202182 mm2, 3 faces, 2 edges
+OK    trim_surface_lamp | Shade | result surface, 0.000000 mm3, 110644.791643 mm2, 1 faces, 61 edges
+OK    trim_surface_lamp | Cut-out window | result surface, 0.000000 mm3, 4440.920610 mm2, 1 faces, 4 edges
+OK    trim_surface_lamp | Foot | result solid, 420864.507036 mm3, 49800.106940 mm2, 3 faces, 2 edges
+OK    trim_surface_lamp | Stem | result solid, 36389.067707 mm3, 8595.397500 mm2, 3 faces, 2 edges
+OK    trim_surface_lamp | Socket | result solid, 24931.679299 mm3, 4724.955351 mm2, 3 faces, 2 edges
+OK    trim_surface_lamp | Bulb | result solid, 113097.335529 mm3, 11309.733553 mm2, 1 faces, 0 edges
+OK    trim_surface_lamp | Carrier ring | result solid, 61544.330887 mm3, 31796.557299 mm2, 23 faces, 46 edges
+NOTE  trim_surface_lamp | Area of the plain wall 145141.580596 mm², expected 145141.580596
+NOTE  trim_surface_lamp | Area after the scallops 139677.647754 mm², expected 139677.647649
+NOTE  trim_surface_lamp | Area after the windows 113032.124096 mm², expected 113032.123925
+NOTE  trim_surface_lamp | Area of the finished shade 110644.791643 mm², expected 110644.791369
+OK    trim_surface_door | Curved sheet | before surface, 0.000000 mm3, 1820000.000000 mm2, 1 faces, 4 edges
+OK    trim_surface_door | Punch 1 | tool solid, 2261946.710585 mm3, 123150.432021 mm2, 3 faces, 2 edges
+OK    trim_surface_door | Punch 2 | tool solid, 3534291.735289 mm3, 157079.632679 mm2, 3 faces, 2 edges
+OK    trim_surface_door | Punch 3 | tool solid, 1108353.888186 mm3, 84094.152151 mm2, 3 faces, 2 edges
+OK    trim_surface_door | Punch 4 | tool solid, 1634256.498397 mm3, 103396.097415 mm2, 3 faces, 2 edges
+OK    trim_surface_door | Damaged door | result surface, 0.000000 mm3, 694186.409880 mm2, 1 faces, 25 edges
+OK    trim_surface_door | Handle of the damaged door | result solid, 81724.458948 mm3, 14850.052807 mm2, 10 faces, 24 edges
+OK    trim_surface_door | Repaired door | result surface, 0.000000 mm3, 713328.466093 mm2, 1 faces, 21 edges
+OK    trim_surface_door | Handle of the repaired door | result solid, 81724.458948 mm3, 14850.052807 mm2, 10 faces, 24 edges
+OK    trim_surface_door | Press blank | result surface, 0.000000 mm3, 1269733.276542 mm2, 1 faces, 4 edges
+NOTE  trim_surface_door | Area of the repaired door, as before the damage 713328.466093 mm², expected 713328.466093
+NOTE  trim_surface_door | Area of the blank 1269733.276542 mm², expected 1269733.276542
+EQUAL   trim_surface_door | 2 solids, 163448.917896 mm3, 29700.105614 mm2
+EQUAL   trim_surface_lamp | 5 solids, 656826.920457 mm3, 106226.750643 mm2
+EQUAL   trim_surface_mask | 3 solids, 44223.223205 mm3, 17988.368903 mm2

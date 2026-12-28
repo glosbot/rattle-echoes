@@ -1,0 +1,33 @@
+OK    replace_face_saddle | Flat foot: underside | result surface, 0.000000 mm3, 5667.867289 mm2, 1 faces, 12 edges
+OK    replace_face_saddle | Flat foot: other faces | result surface, 0.000000 mm3, 26971.414874 mm2, 39 faces, 96 edges
+OK    replace_face_saddle | Fitted foot: underside | result surface, 0.000000 mm3, 6148.297490 mm2, 1 faces, 12 edges
+OK    replace_face_saddle | Fitted foot: other faces | result surface, 0.000000 mm3, 30044.782845 mm2, 39 faces, 96 edges
+OK    replace_face_saddle | Flat foot, as drawn | before solid, 124642.152712 mm3, 32639.282162 mm2, 40 faces, 96 edges
+OK    replace_face_saddle | Pipe surface taken from here | tool solid, 238761.041673 mm3, 98488.929690 mm2, 4 faces, 4 edges
+OK    replace_face_saddle | Fitted foot on the pipe | result solid, 145109.593435 mm3, 36193.080329 mm2, 40 faces, 96 edges
+OK    replace_face_saddle | Pipe | result solid, 238761.041673 mm3, 98488.929690 mm2, 4 faces, 4 edges
+NOTE  replace_face_saddle | Volume of the fitted foot 145109.593435 mm³, expected 145109.593435
+NOTE  replace_face_saddle | The walls grow down at the sides by 12.436720 mm
+OK    replace_face_dish | Wavy surface | tool surface, 0.000000 mm3, 22086.920293 mm2, 1 faces, 4 edges
+OK    replace_face_dish | Flat dish: rim | result surface, 0.000000 mm3, 2492.243502 mm2, 1 faces, 2 edges
+OK    replace_face_dish | Flat dish: other faces | result surface, 0.000000 mm3, 51171.717457 mm2, 75 faces, 204 edges
+OK    replace_face_dish | Changed dish: rim | result surface, 0.000000 mm3, 2803.580207 mm2, 1 faces, 2 edges
+OK    replace_face_dish | Changed dish: other faces | result surface, 0.000000 mm3, 49892.742231 mm2, 75 faces, 204 edges
+OK    replace_face_dish | Flat dish, as drawn | before solid, 144416.136601 mm3, 53664.000582 mm2, 76 faces, 204 edges
+OK    replace_face_dish | Finished dish | result solid, 140379.706449 mm3, 52697.472944 mm2, 76 faces, 204 edges
+OK    replace_face_dish | Soap | result solid, 73311.147369 mm3, 11787.043684 mm2, 10 faces, 24 edges
+NOTE  replace_face_dish | Volume of the wavy dish 140379.706449 mm³, expected 140379.706449
+OK    replace_face_birdhouse | Flat box: rim | result surface, 0.000000 mm3, 4200.000000 mm2, 1 faces, 8 edges
+OK    replace_face_birdhouse | Flat box: other faces | result surface, 0.000000 mm3, 153910.796447 mm2, 29 faces, 76 edges
+OK    replace_face_birdhouse | Changed box: rim | result surface, 0.000000 mm3, 4416.141342 mm2, 1 faces, 8 edges
+OK    replace_face_birdhouse | Changed box: other faces | result surface, 0.000000 mm3, 153910.796447 mm2, 29 faces, 76 edges
+OK    replace_face_birdhouse | Roof held above | result solid, 206890.973355 mm3, 47035.185789 mm2, 10 faces, 24 edges
+OK    replace_face_birdhouse | Flat box, as drawn | before solid, 753042.478399 mm3, 158110.796447 mm2, 30 faces, 76 edges
+OK    replace_face_birdhouse | Finished box | result solid, 753042.478399 mm3, 158326.937789 mm2, 30 faces, 76 edges
+OK    replace_face_birdhouse | Roof | result solid, 206890.973355 mm3, 47035.185789 mm2, 10 faces, 24 edges
+NOTE  replace_face_birdhouse | Volume of the slanted box 753042.478399 mm³, expected 753042.478399
+NOTE  replace_face_birdhouse | Area of the slanted rim 4416.141342 mm², expected 4416.141342
+NOTE  replace_face_birdhouse | The high side stands higher than the low side by 35.741167 mm
+EQUAL   replace_face_birdhouse | 3 solids, 1166824.425110 mm3, 252397.309368 mm2
+EQUAL   replace_face_dish | 2 solids, 213690.853819 mm3, 64484.516631 mm2
+EQUAL   replace_face_saddle | 2 solids, 383870.635149 mm3, 134682.010023 mm2

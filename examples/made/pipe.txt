@@ -1,0 +1,82 @@
+OK    pipe_bicycle | Top tube | result solid, 106563.013405 mm3, 85666.671751 mm2, 4 faces, 4 edges
+OK    pipe_bicycle | Lower tube | result solid, 139197.880638 mm3, 111884.521280 mm2, 4 faces, 4 edges
+OK    pipe_bicycle | Seat tube | result solid, 111185.935645 mm3, 89396.425469 mm2, 4 faces, 4 edges
+OK    pipe_bicycle | Head tube | result solid, 45892.802167 mm3, 37366.122209 mm2, 4 faces, 4 edges
+OK    pipe_bicycle | Chain stay, right | result solid, 52349.774101 mm3, 42139.000675 mm2, 4 faces, 4 edges
+OK    pipe_bicycle | Seat stay, right | result solid, 50206.678481 mm3, 40377.400289 mm2, 4 faces, 4 edges
+OK    pipe_bicycle | Chain stay, left | result solid, 52349.774101 mm3, 42139.000675 mm2, 4 faces, 4 edges
+OK    pipe_bicycle | Seat stay, left | result solid, 50206.678481 mm3, 40377.400289 mm2, 4 faces, 4 edges
+OK    pipe_bicycle | Crank shell | result solid, 39810.262106 mm3, 21010.971667 mm2, 4 faces, 4 edges
+OK    pipe_bicycle | Dropouts | result solid, 16084.954386 mm3, 5227.610176 mm2, 6 faces, 4 edges
+OK    pipe_bicycle | Fork blade, right | result solid, 42837.646702 mm3, 43101.540485 mm2, 8 faces, 8 edges
+OK    pipe_bicycle | Fork blade, left | result solid, 42837.646702 mm3, 43101.540485 mm2, 8 faces, 8 edges
+OK    pipe_bicycle | Fork crown | result solid, 81995.568259 mm3, 12346.459129 mm2, 3 faces, 2 edges
+OK    pipe_bicycle | Steerer | result solid, 37086.097866 mm3, 37437.956243 mm2, 4 faces, 4 edges
+OK    pipe_bicycle | Stem | result solid, 61097.760305 mm3, 10751.655432 mm2, 6 faces, 12 edges
+OK    pipe_bicycle | Path of the bar | tool solid, 7336.063436 mm3, 9965.201085 mm2, 39 faces, 26 edges
+OK    pipe_bicycle | Drop bar | result solid, 469508.059892 mm3, 79156.122000 mm2, 15 faces, 14 edges
+OK    pipe_bicycle | Rear tyre | result solid, 1836891.292713 mm3, 216104.857966 mm2, 1 faces, 0 edges
+OK    pipe_bicycle | Rear rim | result solid, 294555.727201 mm3, 294555.727201 mm2, 8 faces, 8 edges
+OK    pipe_bicycle | Rear spokes | result solid, 25665.214510 mm3, 28720.480215 mm2, 30 faces, 20 edges
+OK    pipe_bicycle | Rear axle | result solid, 15381.237632 mm3, 5353.273882 mm2, 3 faces, 2 edges
+OK    pipe_bicycle | Rear hub | result solid, 41054.332797 mm3, 16172.918981 mm2, 6 faces, 4 edges
+OK    pipe_bicycle | Front tyre | result solid, 1836891.292713 mm3, 216104.857966 mm2, 1 faces, 0 edges
+OK    pipe_bicycle | Front rim | result solid, 294555.727201 mm3, 294555.727201 mm2, 8 faces, 8 edges
+OK    pipe_bicycle | Front spokes | result solid, 25665.214510 mm3, 28720.480215 mm2, 30 faces, 20 edges
+OK    pipe_bicycle | Front axle | result solid, 15381.237632 mm3, 5353.273882 mm2, 3 faces, 2 edges
+OK    pipe_bicycle | Front hub | result solid, 41054.332797 mm3, 16172.918981 mm2, 6 faces, 4 edges
+OK    pipe_bicycle | Chain wheel | result solid, 36191.147369 mm3, 18095.573685 mm2, 4 faces, 4 edges
+OK    pipe_bicycle | Arms of the chain wheel | result solid, 28274.333882 mm3, 12095.131716 mm2, 15 faces, 10 edges
+OK    pipe_bicycle | Crank part 1 | result solid, 53452.648745 mm3, 12526.366388 mm2, 6 faces, 12 edges
+OK    pipe_bicycle | Crank part 2 | result solid, 7888.539153 mm3, 2261.946711 mm2, 3 faces, 2 edges
+OK    pipe_bicycle | Crank part 3 | result solid, 53452.648745 mm3, 12526.366388 mm2, 6 faces, 12 edges
+OK    pipe_bicycle | Crank part 4 | result solid, 7888.539153 mm3, 2261.946711 mm2, 3 faces, 2 edges
+OK    pipe_bicycle | Crank axle | result solid, 28550.794036 mm3, 7539.822369 mm2, 3 faces, 2 edges
+OK    pipe_bicycle | Seat post | result solid, 29810.231927 mm3, 5751.384813 mm2, 3 faces, 2 edges
+OK    pipe_bicycle | Saddle | result solid, 526902.637944 mm3, 55647.609708 mm2, 6 faces, 12 edges
+OK    pipe_bicycle | Tube cut open | result solid, 355196.319396 mm3, 101586.993968 mm2, 6 faces, 12 edges
+NOTE  pipe_bicycle | Length of the bar 1037.840674 mm
+NOTE  pipe_bicycle | Volume of the rear rim 294555.727201 mm³, expected 294555.727201
+NOTE  pipe_bicycle | Volume of the front rim 294555.727201 mm³, expected 294555.727201
+NOTE  pipe_bicycle | Volume of the cut piece 355196.319396 mm³, expected 355196.319396
+OK    pipe_tank | Path of the tube | tool solid, 20900.800037 mm3, 28164.613889 mm2, 63 faces, 42 edges
+OK    pipe_tank | Heating coil | result solid, 1179314.932618 mm3, 197457.267454 mm2, 21 faces, 20 edges
+OK    pipe_tank | Inlet | result solid, 34636.059006 mm3, 23486.546678 mm2, 4 faces, 4 edges
+OK    pipe_tank | Outlet | result solid, 34636.059006 mm3, 23486.546678 mm2, 4 faces, 4 edges
+OK    pipe_tank | Tank | result solid, 4341824.000000 mm3, 1109040.000000 mm2, 10 faces, 24 edges
+OK    pipe_tank | Left side | result solid, 999505.133465 mm3, 262703.185910 mm2, 8 faces, 16 edges
+OK    pipe_tank | Right side | result solid, 1008000.000000 mm3, 263520.000000 mm2, 6 faces, 12 edges
+OK    pipe_tank | Frame of the stand | result solid, 583000.000000 mm3, 466400.000000 mm2, 20 faces, 48 edges
+OK    pipe_tank | Legs | result solid, 200200.000000 mm3, 162360.000000 mm2, 40 faces, 96 edges
+NOTE  pipe_tank | Length of the coil laid 2606.858347 mm
+NOTE  pipe_tank | Volume of the inlet 34636.059006 mm³, expected 34636.059006
+NOTE  pipe_tank | Volume of the outlet 34636.059006 mm³, expected 34636.059006
+NOTE  pipe_tank | Volume of the frame of the stand 583000.000000 mm³, expected 583000.000000
+OK    pipe_chair | Path of the frame | tool solid, 26012.099730 mm3, 34923.131478 mm2, 51 faces, 34 edges
+OK    pipe_chair | Frame | result solid, 1192306.824615 mm3, 795519.216410 mm2, 74 faces, 216 edges
+OK    pipe_chair | Seat | result solid, 3168000.000000 mm3, 436672.000000 mm2, 24 faces, 48 edges
+OK    pipe_chair | Screws | result solid, 3694.512961 mm3, 3518.583772 mm2, 24 faces, 16 edges
+OK    pipe_chair | Back | result solid, 1710000.000000 mm3, 232840.000000 mm2, 12 faces, 24 edges
+OK    pipe_chair | Left pin | result solid, 16708.800000 mm3, 3945.920000 mm2, 6 faces, 12 edges
+OK    pipe_chair | Left lid | result solid, 5400.000000 mm3, 2520.000000 mm2, 6 faces, 12 edges
+OK    pipe_chair | Right pin | result solid, 16708.800000 mm3, 3945.920000 mm2, 6 faces, 12 edges
+OK    pipe_chair | Right lid | result solid, 5400.000000 mm3, 2520.000000 mm2, 6 faces, 12 edges
+NOTE  pipe_chair | Volume of the tube 1192306.824615 mm³, expected 1192306.824615
+OK    pipe_sign | Wall | result solid, 8892000.000000 mm3, 396000.000000 mm2, 6 faces, 12 edges
+OK    pipe_sign | Wall plate | result solid, 384000.000000 mm3, 88000.000000 mm2, 6 faces, 12 edges
+OK    pipe_sign | Screws | result solid, 6107.256119 mm3, 3392.920066 mm2, 12 faces, 8 edges
+OK    pipe_sign | Path of the arm | tool solid, 2208.011386 mm3, 4434.872329 mm2, 9 faces, 6 edges
+OK    pipe_sign | Arm | result solid, 69731.736624 mm3, 69930.167405 mm2, 20 faces, 42 edges
+OK    pipe_sign | Path of the scrolled brace | tool solid, 3371.045200 mm3, 6792.355882 mm2, 24 faces, 16 edges
+OK    pipe_sign | Scrolled brace | result solid, 106461.786148 mm3, 106660.216928 mm2, 36 faces, 88 edges
+OK    pipe_sign | Rings | result solid, 12346.957463 mm3, 6173.478732 mm2, 2 faces, 0 edges
+OK    pipe_sign | Hanging rods | result solid, 7685.893319 mm3, 4044.008590 mm2, 6 faces, 4 edges
+OK    pipe_sign | Board | result solid, 1173300.097897 mm3, 117891.680264 mm2, 10 faces, 24 edges
+OK    pipe_sign | Field | result solid, 65144.065265 mm3, 34381.590001 mm2, 3 faces, 2 edges
+OK    pipe_sign | Emblem | result solid, 20474.594409 mm3, 10132.296509 mm2, 9 faces, 18 edges
+NOTE  pipe_sign | Volume of the arm 69731.736624 mm³, expected 69731.736624
+NOTE  pipe_sign | Volume of the scrolled brace 106461.786148 mm³, expected 106461.786147
+EQUAL   pipe_bicycle | 61 solids, 6953913.983352 mm3, 2093588.057192 mm2
+EQUAL   pipe_chair | 19 solids, 6118218.937584 mm3, 1481481.640182 mm2
+EQUAL   pipe_sign | 15 solids, 10737252.387247 mm3, 836606.358493 mm2
+EQUAL   pipe_tank | 11 solids, 8381116.184102 mm3, 2508453.546720 mm2

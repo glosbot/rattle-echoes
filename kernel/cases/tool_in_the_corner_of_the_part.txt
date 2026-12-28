@@ -1,0 +1,75 @@
+case tool_in_the_corner_of_the_part
+why Three faces of the tool lie in three faces of the part.
+solid a 8 12
+v 0 0 0
+v 40 0 0
+v 0 30 0
+v 40 30 0
+v 0 0 6
+v 40 0 6
+v 0 30 6
+v 40 30 6
+t 0 2 3
+t 0 3 1
+t 4 5 7
+t 4 7 6
+t 0 1 5
+t 0 5 4
+t 1 3 7
+t 1 7 5
+t 3 2 6
+t 3 6 7
+t 2 0 4
+t 2 4 6
+solid b 8 12
+v 0 0 0
+v 8 0 0
+v 0 10 0
+v 8 10 0
+v 0 0 2
+v 8 0 2
+v 0 10 2
+v 8 10 2
+t 0 2 3
+t 0 3 1
+t 4 5 7
+t 4 7 6
+t 0 1 5
+t 0 5 4
+t 1 3 7
+t 1 7 5
+t 3 2 6
+t 3 6 7
+t 2 0 4
+t 2 4 6
+result cut a b
+volume 7040
+area 3240
+centre 20.363636363636363 15.227272727272727 3.0454545454545454
+box 0 0 0 40 30 6
+bodies 1
+cavities 0
+faces 9
+result cut b a
+volume 0
+area 0
+bodies 0
+cavities 0
+faces 0
+result join a b
+volume 7200
+area 3240
+centre 20 15 3
+box 0 0 0 40 30 6
+bodies 1
+cavities 0
+faces 6
+result common a b
+volume 160
+area 232
+centre 4 5 1
+box 0 0 0 8 10 2
+bodies 1
+cavities 0
+faces 6
+end

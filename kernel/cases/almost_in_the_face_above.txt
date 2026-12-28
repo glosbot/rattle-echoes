@@ -1,0 +1,78 @@
+case almost_in_the_face_above
+why The tool ends one step of the grid above the face, 0.00000095 mm.
+thin
+solid a 8 12
+v 0 0 0
+v 40 0 0
+v 0 30 0
+v 40 30 0
+v 0 0 6
+v 40 0 6
+v 0 30 6
+v 40 30 6
+t 0 2 3
+t 0 3 1
+t 4 5 7
+t 4 7 6
+t 0 1 5
+t 0 5 4
+t 1 3 7
+t 1 7 5
+t 3 2 6
+t 3 6 7
+t 2 0 4
+t 2 4 6
+solid b 8 12
+v 10 10 2
+v 20 10 2
+v 10 20 2
+v 20 20 2
+v 10 10 6.000000953674316
+v 20 10 6.000000953674316
+v 10 20 6.000000953674316
+v 20 20 6.000000953674316
+t 0 2 3
+t 0 3 1
+t 4 5 7
+t 4 7 6
+t 0 1 5
+t 0 5 4
+t 1 3 7
+t 1 7 5
+t 3 2 6
+t 3 6 7
+t 2 0 4
+t 2 4 6
+result cut a b
+volume 6800
+area 3400
+centre 20.294117647058822 15 2.9411764705882355
+box 0 0 0 40 30 6
+bodies 1
+cavities 0
+faces 11
+result cut b a
+volume 9.5367431640625e-05
+area 200.00003814697266
+centre 15 15 6.000000476837158
+box 10 10 6 20 20 6.000000953674316
+bodies 1
+cavities 0
+faces 6
+result join a b
+volume 7200.000095367432
+area 3240.0000381469727
+centre 19.999999933772617 15 3.0000000397364355
+box 0 0 0 40 30 6.000000953674316
+bodies 1
+cavities 0
+faces 11
+result common a b
+volume 400
+area 360
+centre 15 15 4
+box 10 10 2 20 20 6
+bodies 1
+cavities 0
+faces 6
+end

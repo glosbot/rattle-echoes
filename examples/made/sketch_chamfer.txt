@@ -1,0 +1,39 @@
+OK    sketch_chamfer_tiled_table | Tile with sharp corners | before solid, 7220.000000 mm3, 3648.000000 mm2, 6 faces, 12 edges
+OK    sketch_chamfer_tiled_table | Table top | result solid, 253210.867018 mm3, 61897.840614 mm2, 15 faces, 36 edges
+OK    sketch_chamfer_tiled_table | Tiles | result solid, 76150.800000 mm3, 38544.154282 mm2, 120 faces, 288 edges
+OK    sketch_chamfer_tiled_table | Stones | result solid, 3966.411433 mm3, 2975.484761 mm2, 36 faces, 72 edges
+OK    sketch_chamfer_tiled_table | Leg 1 | result solid, 10173.105331 mm3, 3617.229781 mm2, 3 faces, 2 edges
+OK    sketch_chamfer_tiled_table | Leg 2 | result solid, 10173.105331 mm3, 3617.229781 mm2, 3 faces, 2 edges
+OK    sketch_chamfer_tiled_table | Leg 3 | result solid, 10173.105331 mm3, 3617.229781 mm2, 3 faces, 2 edges
+OK    sketch_chamfer_tiled_table | Leg 4 | result solid, 10173.105331 mm3, 3617.229781 mm2, 3 faces, 2 edges
+OK    sketch_chamfer_tiled_table | Corners cut off | mark solid, 81.430082 mm3, 289.529179 mm2, 24 faces, 16 edges
+OK    sketch_chamfer_tiled_table | New lines | result solid, 159.943786 mm3, 345.020313 mm2, 12 faces, 8 edges
+NOTE  sketch_chamfer_tiled_table | Area of a tile 1282.000000 mm², expected 1282.000000
+OK    sketch_chamfer_keyed_plug | Face without a key | before solid, 13440.000000 mm3, 3712.000000 mm2, 6 faces, 12 edges
+OK    sketch_chamfer_keyed_plug | Grip of the plug | result solid, 24081.557368 mm3, 5405.380461 mm2, 10 faces, 24 edges
+OK    sketch_chamfer_keyed_plug | Keyed shell | result solid, 10860.754091 mm3, 4312.451314 mm2, 16 faces, 36 edges
+OK    sketch_chamfer_keyed_plug | Cable | result solid, 2085.978252 mm3, 948.603902 mm2, 3 faces, 2 edges
+OK    sketch_chamfer_keyed_plug | Socket | result solid, 47801.459750 mm3, 10979.557525 mm2, 19 faces, 48 edges
+OK    sketch_chamfer_keyed_plug | Pins | result solid, 530.803495 mm3, 760.014095 mm2, 18 faces, 12 edges
+OK    sketch_chamfer_keyed_plug | Screw lugs | result solid, 767.957532 mm3, 861.762828 mm2, 14 faces, 28 edges
+OK    sketch_chamfer_keyed_plug | Corners cut off, plug | mark solid, 25.132741 mm3, 133.706184 mm2, 24 faces, 16 edges
+OK    sketch_chamfer_keyed_plug | New lines, plug | result solid, 55.833588 mm3, 171.839580 mm2, 12 faces, 8 edges
+OK    sketch_chamfer_keyed_plug | Corners cut off, socket | mark solid, 25.132741 mm3, 133.706184 mm2, 24 faces, 16 edges
+OK    sketch_chamfer_keyed_plug | New lines, socket | result solid, 55.833588 mm3, 171.839580 mm2, 12 faces, 8 edges
+NOTE  sketch_chamfer_keyed_plug | Area of the keyed face 867.000000 mm², expected 867.000000
+OK    sketch_chamfer_sharpening_chisel | Holder | result solid, 34800.000000 mm3, 9500.000000 mm2, 6 faces, 12 edges
+OK    sketch_chamfer_sharpening_chisel | Stone | result solid, 8962.500000 mm3, 3531.500000 mm2, 6 faces, 12 edges
+OK    sketch_chamfer_sharpening_chisel | Blade before grinding | before solid, 4176.000000 mm3, 2522.000000 mm2, 6 faces, 12 edges
+OK    sketch_chamfer_sharpening_chisel | Blade | result solid, 3806.519237 mm3, 2421.781955 mm2, 7 faces, 15 edges
+OK    sketch_chamfer_sharpening_chisel | Ring | result solid, 2177.400169 mm3, 981.433545 mm2, 3 faces, 2 edges
+OK    sketch_chamfer_sharpening_chisel | Handle | result solid, 14756.000000 mm3, 3837.311109 mm2, 10 faces, 24 edges
+OK    sketch_chamfer_sharpening_chisel | Corner cut off | mark solid, 12.067374 mm3, 51.411088 mm2, 6 faces, 4 edges
+OK    sketch_chamfer_sharpening_chisel | Ground face | result solid, 45.568781 mm3, 90.454984 mm2, 3 faces, 2 edges
+OK    sketch_chamfer_sharpening_chisel | Corners cut off the handle | mark solid, 22.116812 mm3, 118.626539 mm2, 24 faces, 16 edges
+OK    sketch_chamfer_sharpening_chisel | New lines of the handle | result solid, 47.894278 mm3, 149.155838 mm2, 12 faces, 8 edges
+NOTE  sketch_chamfer_sharpening_chisel | Area of the side view 237.907452 mm², expected 237.907452
+NOTE  sketch_chamfer_sharpening_chisel | Length of the ground face 11.987598 mm, expected 11.987598
+NOTE  sketch_chamfer_sharpening_chisel | Area of the handle section 263.500000 mm², expected 263.500000
+EQUAL   sketch_chamfer_keyed_plug | 20 solids, 86240.177664 mm3, 23611.449284 mm2
+EQUAL   sketch_chamfer_sharpening_chisel | 10 solids, 64595.882465 mm3, 20511.637430 mm2
+EQUAL   sketch_chamfer_tiled_table | 27 solids, 374180.443561 mm3, 118231.419095 mm2

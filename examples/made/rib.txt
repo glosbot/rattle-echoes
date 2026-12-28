@@ -1,0 +1,30 @@
+OK    rib_bracket | Angle without ribs | before solid, 214214.159868 mm3, 51104.778684 mm2, 14 faces, 30 edges
+OK    rib_bracket | Angle | result solid, 214214.159868 mm3, 51104.778684 mm2, 14 faces, 30 edges
+OK    rib_bracket | Ribs | result solid, 62103.850405 mm3, 23436.260746 mm2, 21 faces, 39 edges
+OK    rib_bracket | Clamping screws | result solid, 4987.592497 mm3, 3144.105928 mm2, 12 faces, 8 edges
+OK    rib_bracket | Lines of the ribs | mark solid, 864.957040 mm3, 2178.477555 mm2, 12 faces, 8 edges
+NOTE  rib_bracket | Volume of the four ribs 62103.850405 mm³, expected 62103.850405
+OK    rib_tray | Box without ribs | before solid, 81600.000000 mm3, 55900.000000 mm2, 11 faces, 24 edges
+OK    rib_tray | Box | result solid, 79869.600000 mm3, 54860.141538 mm2, 18 faces, 48 edges
+OK    rib_tray | Web | result solid, 18911.946711 mm3, 18221.548487 mm2, 54 faces, 140 edges
+OK    rib_tray | Cut out of the front wall | result solid, 1159.200000 mm3, 1028.870769 mm2, 6 faces, 12 edges
+OK    rib_tray | Lines of the notches | mark solid, 74.315927 mm3, 306.688488 mm2, 18 faces, 12 edges
+NOTE  rib_tray | Volume of the web 18911.946711 mm³, expected 18911.946711
+NOTE  rib_tray | Material cut out of the wall at y = 1.5 1159.200000 mm³, expected 1159.200000
+NOTE  rib_tray | Material cut out of the wall at y = 98.5 571.200000 mm³, expected 571.200000
+OK    rib_spindle | Plain shaft | before solid, 63334.507896 mm3, 11460.530000 mm2, 3 faces, 2 edges
+OK    rib_spindle | Shaft | result solid, 62109.286761 mm3, 11859.348071 mm2, 12 faces, 18 edges
+OK    rib_spindle | Pulley | result solid, 69818.755133 mm3, 14767.293157 mm2, 7 faces, 7 edges
+OK    rib_spindle | Cam | result solid, 8210.028801 mm3, 2836.307942 mm2, 6 faces, 12 edges
+OK    rib_spindle | Cut out for the belt | result solid, 13119.290921 mm3, 7378.267235 mm2, 3 faces, 3 edges
+OK    rib_spindle | Cut out for the ring | result solid, 345.575192 mm3, 622.035345 mm2, 4 faces, 4 edges
+OK    rib_spindle | Cut out of the pocket | result solid, 879.645943 mm3, 681.561410 mm2, 6 faces, 12 edges
+OK    rib_spindle | Lines beside the axis | tool solid, 105.370232 mm3, 486.124973 mm2, 42 faces, 28 edges
+NOTE  rib_spindle | Volume of the pulley 82938.046055 mm³, expected 82938.046055
+NOTE  rib_spindle | Volume cut out for the belt 13119.290921 mm³, expected 13119.290921
+NOTE  rib_spindle | Volume of the cam 8210.028801 mm³, expected 8210.028801
+NOTE  rib_spindle | Volume of the ring groove 345.575192 mm³, expected 345.575192
+NOTE  rib_spindle | Volume of the key pocket 879.645943 mm³, expected 879.645943
+EQUAL   rib_bracket | 9 solids, 281305.602770 mm3, 77685.145358 mm2
+EQUAL   rib_spindle | 6 solids, 154482.582753 mm3, 38144.813158 mm2
+EQUAL   rib_tray | 5 solids, 99940.746711 mm3, 74110.560793 mm2

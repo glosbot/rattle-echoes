@@ -1,0 +1,25 @@
+# Written by judges/judge.py on 2026-12-24. Do not change it by hand.
+operation distance
+about Distance: the smallest one between two bodies.
+judge opencascade 7.8.1.1.post1
+judge openscad 2025.02.01
+case corner_to_corner
+why Two blocks that are nearest at their corners.
+param size 4 5 6
+param other 3 3 3
+param at 7 9 18
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade distance 0 13.0
+value formula distance 0 13.0
+end
+case ball_to_face
+why A ball over a face: the nearest place lies on the round surface, not on its facets.
+param size 10 10 2
+param r 3
+param at 4 5 12
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade distance 0 7.0
+value formula distance 0 7.0
+end

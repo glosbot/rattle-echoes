@@ -1,0 +1,619 @@
+# Written by judges/judge.py on 2026-12-25. Do not change it by hand.
+operation curves_special
+about Where a curve bends most and least, and its turning points.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case ellipse
+why The four ends of its axes.
+param curve ellipse
+param centre 0 0 0
+param z 0 0 1
+param x 1 0 0
+param sizes 10 4
+param ends -0.3 5.983185307179586
+kind numbers
+how openscad exact
+value opencascade count 0 4.0
+value opencascade kind0 0 1.0
+value opencascade p0 0 10.0 0.0 0.0
+value opencascade bend0 0 0.625
+value opencascade kind1 0 2.0
+value opencascade p1 0 6.123233995736766e-16 4.0 0.0
+value opencascade bend1 0 0.04
+value opencascade kind2 0 1.0
+value opencascade p2 0 -10.0 4.898587196589413e-16 0.0
+value opencascade bend2 0 0.625
+value opencascade kind3 0 2.0
+value opencascade p3 0 -1.8369701987210296e-15 -4.0 0.0
+value opencascade bend3 0 0.04
+value openscad count 0 4.0
+value openscad kind0 0 1.0
+value openscad p0 0 10.0 -2.86102294921875e-08 0.0
+value openscad bend0 0 0.625
+value openscad kind1 0 2.0
+value openscad p1 0 8.58306884765625e-08 4.0 0.0
+value openscad bend1 0 0.04
+value openscad kind2 0 1.0
+value openscad p2 0 -10.0 2.86102294921875e-08 0.0
+value openscad bend2 0 0.625
+value openscad kind3 0 2.0
+value openscad p3 0 -8.58306884765625e-08 -4.0 0.0
+value openscad bend3 0 0.04
+value formula count 0 4.0
+value formula kind0 0 1.0
+value formula p0 0 10.0 0.0 0.0
+value formula bend0 0 0.625
+value formula kind1 0 2.0
+value formula p1 0 0.0 4.0 0.0
+value formula bend1 0 0.04
+value formula kind2 0 1.0
+value formula p2 0 -10.0 0.0 0.0
+value formula bend2 0 0.625
+value formula kind3 0 2.0
+value formula p3 0 0.0 -4.0 0.0
+value formula bend3 0 0.04
+end
+case ellipse_backwards
+why Walked backwards, the places come in the other order.
+param curve ellipse
+param centre 0 0 0
+param z 0 0 1
+param x 1 0 0
+param sizes 10 6
+param ends 4 1
+kind numbers
+how openscad exact
+value opencascade count 0 2.0
+value opencascade kind0 0 1.0
+value opencascade p0 0 -10.0 7.347880794884119e-16 0.0
+value opencascade bend0 0 0.2777777777777778
+value opencascade kind1 0 2.0
+value opencascade p1 0 6.123233995736766e-16 6.0 0.0
+value opencascade bend1 0 0.06
+value openscad count 0 2.0
+value openscad kind0 0 1.0
+value openscad p0 0 -10.0 2.86102294921875e-08 0.0
+value openscad bend0 0 0.27777777767181394
+value openscad kind1 0 2.0
+value openscad p1 0 7.62939453125e-08 6.0 0.0
+value openscad bend1 0 0.06
+value formula count 0 2.0
+value formula kind0 0 1.0
+value formula p0 0 -10.0 0.0 0.0
+value formula bend0 0 0.2777777777777778
+value formula kind1 0 2.0
+value formula p1 0 0.0 6.0 0.0
+value formula bend1 0 0.06
+end
+case ellipse_tilted
+why In a tilted plane.
+param curve ellipse
+param centre 1 2 3
+param z 1 2 2
+param x 2 1 -2
+param sizes 7 3
+param ends 1 6
+kind numbers
+how openscad exact
+value opencascade count 0 3.0
+value opencascade kind0 0 2.0
+value opencascade p0 0 -0.9999999999999998 4.0 1.9999999999999996
+value opencascade bend0 0 0.061224489795918366
+value opencascade kind1 0 1.0
+value opencascade p1 0 -3.6666666666666665 -0.3333333333333328 7.666666666666666
+value opencascade bend1 0 0.7777777777777778
+value opencascade kind2 0 2.0
+value opencascade p2 0 2.999999999999999 -4.440892098500626e-16 4.000000000000001
+value opencascade bend2 0 0.061224489795918366
+value openscad count 0 3.0
+value openscad kind0 0 2.0
+value openscad p0 0 -0.9999999618530273 4.000000009536743 1.9999999618530273
+value openscad bend0 0 0.06122448921203613
+value openscad kind1 0 1.0
+value openscad p1 0 -3.666666669845581 -0.3333333206176758 7.666666660308838
+value openscad bend1 0 0.777777777671814
+value openscad kind2 0 2.0
+value openscad p2 0 2.999999933242798 -2.86102294921875e-08 4.000000057220459
+value openscad bend2 0 0.06122448921203613
+end
+case ellipse_nearly_a_circle
+why The axes differ by a thousandth.
+param curve ellipse
+param centre 0 0 0
+param z 0 0 1
+param x 1 0 0
+param sizes 10 9.99
+param ends -0.3 5.983185307179586
+kind numbers
+how openscad exact
+value opencascade count 0 4.0
+value opencascade kind0 0 1.0
+value opencascade p0 0 10.0 0.0 0.0
+value opencascade bend0 0 0.10020030040050061
+value opencascade kind1 0 2.0
+value opencascade p1 0 6.123233995736766e-16 9.99 0.0
+value opencascade bend1 0 0.09990000000000002
+value opencascade kind2 0 1.0
+value opencascade p2 0 -10.0 1.2234221523482059e-15 0.0
+value opencascade bend2 0 0.10020030040050061
+value opencascade kind3 0 2.0
+value opencascade p3 0 -1.8369701987210296e-15 -9.99 0.0
+value opencascade bend3 0 0.09990000000000002
+value openscad count 0 4.0
+value openscad kind0 0 1.0
+value openscad p0 0 9.999999990463257 -4.0149688720703125e-06 0.0
+value openscad bend0 0 0.10020030021667481
+value openscad kind1 0 2.0
+value openscad p1 0 1.2874603271484376e-06 9.989999990463257 0.0
+value openscad bend1 0 0.09989999961853027
+value openscad kind2 0 1.0
+value openscad p2 0 -9.999999990463257 1.2683868408203126e-06 0.0
+value openscad bend2 0 0.10020030021667481
+value openscad kind3 0 2.0
+value openscad p3 0 -1.0585784912109376e-06 -9.989999990463257 0.0
+value openscad bend3 0 0.09989999961853027
+value formula count 0 4.0
+value formula kind0 0 1.0
+value formula p0 0 10.0 0.0 0.0
+value formula bend0 0 0.1002003004005006
+value formula kind1 0 2.0
+value formula p1 0 0.0 9.99 0.0
+value formula bend1 0 0.0999
+value formula kind2 0 1.0
+value formula p2 0 -10.0 0.0 0.0
+value formula bend2 0 0.1002003004005006
+value formula kind3 0 2.0
+value formula p3 0 0.0 -9.99 0.0
+value formula bend3 0 0.0999
+end
+case ellipse_thin
+why Fifty times as long as wide.
+param curve ellipse
+param centre 0 0 0
+param z 0 0 1
+param x 1 0 0
+param sizes 50 1
+param ends -0.3 5.983185307179586
+kind numbers
+how openscad exact
+value opencascade count 0 4.0
+value opencascade kind0 0 1.0
+value opencascade p0 0 50.0 0.0 0.0
+value opencascade bend0 0 50.0
+value opencascade kind1 0 2.0
+value opencascade p1 0 3.061616997868383e-15 1.0 0.0
+value opencascade bend1 0 0.0004
+value opencascade kind2 0 1.0
+value opencascade p2 0 -50.0 1.2246467991473532e-16 0.0
+value opencascade bend2 0 50.0
+value opencascade kind3 0 2.0
+value opencascade p3 0 -9.184850993605149e-15 -1.0 0.0
+value opencascade bend3 0 0.0004
+value openscad count 0 4.0
+value openscad kind0 0 1.0
+value openscad p0 0 50.0 0.0 0.0
+value openscad bend0 0 50.0
+value openscad kind1 0 2.0
+value openscad p1 0 4.1961669921875e-07 1.0 0.0
+value openscad bend1 0 0.00039999961853027344
+value openscad kind2 0 1.0
+value openscad p2 0 -50.0 0.0 0.0
+value openscad bend2 0 50.0
+value openscad kind3 0 2.0
+value openscad p3 0 -4.1961669921875e-07 -1.0 0.0
+value openscad bend3 0 0.00039999961853027344
+value formula count 0 4.0
+value formula kind0 0 1.0
+value formula p0 0 50.0 0.0 0.0
+value formula bend0 0 50.0
+value formula kind1 0 2.0
+value formula p1 0 0.0 1.0 0.0
+value formula bend1 0 0.0004
+value formula kind2 0 1.0
+value formula p2 0 -50.0 0.0 0.0
+value formula bend2 0 50.0
+value formula kind3 0 2.0
+value formula p3 0 0.0 -1.0 0.0
+value formula bend3 0 0.0004
+end
+case ellipse_far_away
+why A tiny ellipse 100 m away.
+param curve ellipse
+param centre 100000.0 -100000.0 0
+param z 0 0 1
+param x 1 0 0
+param sizes 0.2 0.1
+param ends 1 6
+kind numbers
+how openscad exact
+value opencascade count 0 3.0
+value opencascade kind0 0 2.0
+value opencascade p0 0 100000.0 -99999.9 0.0
+value opencascade bend0 0 2.5
+value opencascade kind1 0 1.0
+value opencascade p1 0 99999.8 -100000.0 0.0
+value opencascade bend1 0 20.0
+value opencascade kind2 0 2.0
+value opencascade p2 0 100000.0 -100000.1 0.0
+value opencascade bend2 0 2.5
+value openscad count 0 3.0
+value openscad kind0 0 2.0
+value openscad p0 0 99999.9999989211 -99999.9000000001 0.0
+value openscad bend0 0 2.499999990463257
+value openscad kind1 0 1.0
+value openscad p1 0 99999.80000000009 -99999.99999999962 0.0
+value openscad bend1 0 19.999999990463255
+value openscad kind2 0 2.0
+value openscad p2 0 100000.0000010789 -100000.0999999999 0.0
+value openscad bend2 0 2.499999990463257
+end
+case parabola
+why Its tip.
+param curve parabola
+param centre 0 0 0
+param z 0 0 1
+param x 1 0 0
+param sizes 3
+param ends -5 8
+kind numbers
+how openscad exact
+value opencascade count 0 1.0
+value opencascade kind0 0 1.0
+value opencascade p0 0 0.0 0.0 0.0
+value opencascade bend0 0 0.16666666666666666
+value openscad count 0 1.0
+value openscad kind0 0 1.0
+value openscad p0 0 0.0 -1.049041748046875e-07 0.0
+value openscad bend0 0 0.1666666660308838
+value formula count 0 1.0
+value formula kind0 0 1.0
+value formula p0 0 0.0 0.0 0.0
+value formula bend0 0 0.16666666666666666
+end
+case parabola_arm
+why An arm bends less and less: no special place.
+param curve parabola
+param centre 0 0 0
+param z 0 0 1
+param x 1 0 0
+param sizes 3
+param ends 2 9
+kind numbers
+how openscad exact
+value opencascade count 0 0.0
+value openscad count 0 0.0
+value formula count 0 0.0
+end
+case hyperbola
+why Its tip.
+param curve hyperbola
+param centre 0 0 0
+param z 0 0 1
+param x 1 0 0
+param sizes 4 3
+param ends -1 1.5
+kind numbers
+how openscad exact
+value opencascade count 0 1.0
+value opencascade kind0 0 1.0
+value opencascade p0 0 4.0 0.0 0.0
+value opencascade bend0 0 0.4444444444444444
+value openscad count 0 1.0
+value openscad kind0 0 1.0
+value openscad p0 0 4.0 -1.9073486328125e-08 0.0
+value openscad bend0 0 0.44444444370269776
+value formula count 0 1.0
+value formula kind0 0 1.0
+value formula p0 0 4.0 0.0 0.0
+value formula bend0 0 0.4444444444444444
+end
+case cube
+why y = x^3 has a turning point and bends most on both sides of it.
+param curve spline
+param degree 3
+param knots 0 0 0 0 2 2 2 2
+param points -1 -1 0
+param points -0.3333333333333333 1 0
+param points 0.3333333333333333 -1 0
+param points 1 1 0
+param weights 1 1 1 1
+param ends 0 2
+kind numbers
+how openscad exact
+value opencascade count 0 3.0
+value opencascade kind0 0 1.0
+value opencascade p0 0 -0.3860973955973175 -0.05755600164885255 0.0
+value opencascade bend0 0 1.7622854390676068
+value opencascade kind1 0 3.0
+value opencascade p1 0 0.0 0.0 0.0
+value opencascade bend1 0 0.0
+value opencascade kind2 0 1.0
+value opencascade p2 0 0.38609739559885203 0.05755600164953889 0.0
+value opencascade bend2 0 1.7622854390676073
+value openscad count 0 3.0
+value openscad kind0 0 1.0
+value openscad p0 0 -0.3860973930358887 -0.05755599975585937 0.0
+value openscad bend0 0 1.7622854385375977
+value openscad kind1 0 3.0
+value openscad p1 0 0.0 0.0 0.0
+value openscad bend1 0 0.0
+value openscad kind2 0 1.0
+value openscad p2 0 0.3860973930358887 0.05755599975585937 0.0
+value openscad bend2 0 1.7622854385375977
+value formula count 0 3.0
+value formula kind0 0 1.0
+value formula p0 0 -0.3860973950960897 -0.057556001424696704 0.0
+value formula bend0 0 1.762285439067607
+value formula kind1 0 3.0
+value formula p1 0 0.0 0.0 0.0
+value formula bend1 0 0.0
+value formula kind2 0 1.0
+value formula p2 0 0.3860973950960897 0.057556001424696704 0.0
+value formula bend2 0 1.762285439067607
+end
+case s_shape
+why A turning point in the middle.
+param curve spline
+param degree 3
+param knots 0 0 0 0 1 1 1 1
+param points 0 0 0
+param points 10 10 0
+param points 20 -10 0
+param points 30 0 0
+param weights 1 1 1 1
+param ends 0 1
+kind numbers
+how openscad exact
+value opencascade count 0 3.0
+value opencascade kind0 0 1.0
+value opencascade p0 0 4.474912266822748 2.6715602900093662 0.0
+value opencascade bend0 0 0.12915752374585854
+value opencascade kind1 0 3.0
+value opencascade p1 0 15.0 0.0 0.0
+value opencascade bend1 0 0.0
+value opencascade kind2 0 1.0
+value opencascade p2 0 25.52508773313507 -2.6715602900194275 0.0
+value opencascade bend2 0 0.12915752374585854
+value openscad count 0 3.0
+value openscad kind0 0 1.0
+value openscad p0 0 4.474912204742432 2.6715602684020996 0.0
+value openscad bend0 0 0.1291575231552124
+value openscad kind1 0 3.0
+value openscad p1 0 15.0 0.0 0.0
+value openscad bend1 0 0.0
+value openscad kind2 0 1.0
+value openscad p2 0 25.52508768081665 -2.671560297012329 0.0
+value openscad bend2 0 0.1291575231552124
+end
+case quintic
+why A curve of degree 5 with several of each kind.
+param curve spline
+param degree 5
+param knots 0 0 0 0 0 0 1 1 1 1 1 1
+param points 0 0 0
+param points 5 20 0
+param points 15 -30 0
+param points 20 40 0
+param points 30 -10 0
+param points 40 5 0
+param weights 1 1 1 1 1 1
+param ends 0 1
+kind numbers
+how openscad exact
+value opencascade count 0 7.0
+value opencascade kind0 0 1.0
+value opencascade p0 0 2.6985793020446653 4.62463343985362 0.0
+value opencascade bend0 0 0.44977431294102727
+value opencascade kind1 0 3.0
+value opencascade p1 0 6.426044595895167 4.003569576046598 0.0
+value opencascade bend1 0 0.0
+value opencascade kind2 0 1.0
+value opencascade p2 0 10.924713773240628 2.899858051821721 0.0
+value opencascade bend2 0 0.1181485474825652
+value opencascade kind3 0 3.0
+value opencascade p3 0 17.217755731472877 4.650055080839188 0.0
+value opencascade bend3 0 0.0
+value opencascade kind4 0 1.0
+value opencascade p4 0 23.834711703977334 6.451634971257741 0.0
+value opencascade bend4 0 0.1108723845134876
+value opencascade kind5 0 3.0
+value opencascade p5 0 30.61373515416367 4.157090712945397 0.0
+value opencascade bend5 0 0.0
+value opencascade kind6 0 1.0
+value opencascade p6 0 36.893048242624936 2.4334041426883832 0.0
+value opencascade bend6 0 0.25608304657583114
+value openscad count 0 7.0
+value openscad kind0 0 1.0
+value openscad p0 0 2.698579273223877 4.62463342666626 0.0
+value openscad bend0 0 0.44977431201934814
+value openscad kind1 0 3.0
+value openscad p1 0 6.426044588088989 4.003569574356079 0.0
+value openscad bend1 0 0.0
+value openscad kind2 0 1.0
+value openscad p2 0 10.9247137260437 2.8998580455780028 0.0
+value openscad bend2 0 0.11814854717254639
+value openscad kind3 0 3.0
+value openscad p3 0 17.217755727767944 4.650055074691773 0.0
+value openscad bend3 0 0.0
+value openscad kind4 0 1.0
+value openscad p4 0 23.834711685180665 6.451634969711304 0.0
+value openscad bend4 0 0.1108723840713501
+value openscad kind5 0 3.0
+value openscad p5 0 30.613735151290893 4.157090711593628 0.0
+value openscad bend5 0 0.0
+value openscad kind6 0 1.0
+value openscad p6 0 36.893048191070555 2.433404121398926 0.0
+value openscad bend6 0 0.2560830459594727
+end
+case with_weights
+why A cubic with unlike weights.
+param curve spline
+param degree 3
+param knots 0 0 0 0 1 1 1 1
+param points 0 0 0
+param points 5 20 0
+param points 25 20 0
+param points 30 0 0
+param weights 1 3 2 1
+param ends 0 1
+kind numbers
+how openscad exact
+value opencascade count 0 1.0
+value opencascade kind0 0 1.0
+value opencascade p0 0 8.506631732462216 16.626536677574567 0.0
+value opencascade bend0 0 0.11872127714846313
+value openscad count 0 1.0
+value openscad kind0 0 1.0
+value openscad p0 0 8.506631736755372 16.626536674499512 0.0
+value openscad bend0 0 0.11872127628326416
+end
+case smooth_spline
+why A spline of degree 5 with an inner knot.
+param curve spline
+param degree 5
+param knots 0 0 0 0 0 0 1 2 2 2 2 2 2
+param points 0 0 0
+param points 8 15 0
+param points 16 -20 0
+param points 24 25 0
+param points 32 -5 0
+param points 40 9 0
+param points 50 0 0
+param weights 1 1 1 1 1 1 1
+param ends 0 2
+kind numbers
+how openscad exact
+value opencascade count 0 9.0
+value opencascade kind0 0 1.0
+value opencascade p0 0 5.707756593742971 5.634383307400882 0.0
+value opencascade bend0 0 0.254526835014916
+value opencascade kind1 0 3.0
+value opencascade p1 0 10.915191018798094 3.7867018767110845 0.0
+value opencascade bend1 0 0.0
+value opencascade kind2 0 1.0
+value opencascade p2 0 15.896171710811668 1.7485151132611105 0.0
+value opencascade bend2 0 0.17023291636234794
+value opencascade kind3 0 3.0
+value opencascade p3 0 21.310529230758736 3.401484225944499 0.0
+value opencascade bend3 0 0.0
+value opencascade kind4 0 1.0
+value opencascade p4 0 26.036819043658213 5.205055068774802 0.0
+value opencascade bend4 0 0.08730646233658376
+value opencascade kind5 0 3.0
+value opencascade p5 0 31.58211663031826 5.2179913785732985 0.0
+value opencascade bend5 0 0.0
+value opencascade kind6 0 1.0
+value opencascade p6 0 34.085493952091085 5.0137527752821835 0.0
+value opencascade bend6 0 0.021315619887875878
+value opencascade kind7 0 3.0
+value opencascade p7 0 36.73871838603813 4.917963372656421 0.0
+value opencascade bend7 0 0.0
+value opencascade kind8 0 1.0
+value opencascade p8 0 43.26443185715668 4.093312490214978 0.0
+value opencascade bend8 0 0.0686604031428074
+value openscad count 0 9.0
+value openscad kind0 0 1.0
+value openscad p0 0 5.707756595611572 5.634383306503296 0.0
+value openscad bend0 0 0.254526834487915
+value openscad kind1 0 3.0
+value openscad p1 0 10.915191011428833 3.7867018699646 0.0
+value openscad bend1 0 0.0
+value openscad kind2 0 1.0
+value openscad p2 0 15.89617169380188 1.7485151100158691 0.0
+value openscad bend2 0 0.1702329158782959
+value openscad kind3 0 3.0
+value openscad p3 0 21.3105292224884 3.4014842224121096 0.0
+value openscad bend3 0 0.0
+value openscad kind4 0 1.0
+value openscad p4 0 26.03681900024414 5.205055055618286 0.0
+value openscad bend4 0 0.08730646228790283
+value openscad kind5 0 3.0
+value openscad p5 0 31.582116622924804 5.217991371154785 0.0
+value openscad bend5 0 0.0
+value openscad kind6 0 1.0
+value openscad p6 0 34.0854939365387 5.013752775192261 0.0
+value openscad bend6 0 0.021315619468688964
+value openscad kind7 0 3.0
+value openscad p7 0 36.73871838569641 4.917963371276856 0.0
+value openscad bend7 0 0.0
+value openscad kind8 0 1.0
+value openscad p8 0 43.26443177223206 4.093312511444092 0.0
+value openscad bend8 0 0.06866040229797363
+end
+case straight
+why A straight spline has none.
+param curve spline
+param degree 3
+param knots 0 0 0 0 1 1 1 1
+param points 0 0 0
+param points 1 2 0
+param points 2 4 0
+param points 5 10 0
+param weights 1 1 1 1
+param ends 0 1
+kind numbers
+how openscad exact
+value opencascade count 0 0.0
+value openscad count 0 0.0
+value formula count 0 0.0
+end
+case twisted_cube
+why (t, t^2, t^3) in space bends most at 0, with 2.
+param curve spline
+param degree 3
+param knots -1 -1 -1 -1 1.5 1.5 1.5 1.5
+param points -1 1 -1
+param points -0.16666666666666666 -0.6666666666666666 1.5
+param points 0.6666666666666666 -0.25 -2.25
+param points 1.5 2.25 3.375
+param weights 1 1 1 1
+param ends -1 1.5
+kind numbers
+how openscad exact
+value opencascade count 0 1.0
+value opencascade kind0 0 1.0
+value opencascade p0 0 -9.125060401737883e-09 9.436895725857443e-17 -4.4408925902742504e-18
+value opencascade bend0 0 1.9999999999999991
+value openscad count 0 1.0
+value openscad kind0 0 1.0
+value openscad p0 0 0.0 0.0 0.0
+value openscad bend0 0 2.0
+value formula count 0 1.0
+value formula kind0 0 1.0
+value formula p0 0 0.0 0.0 0.0
+value formula bend0 0 2.0
+end
+case in_space
+why A cubic in space.
+param curve spline
+param degree 3
+param knots 0 0 0 0 1 1 1 1
+param points 0 0 0
+param points 12 1 6
+param points 9 14 -8
+param points 2 12 9
+param weights 1 1 1 1
+param ends 0 1
+kind numbers
+how openscad exact
+value opencascade count 0 3.0
+value opencascade kind0 0 1.0
+value opencascade p0 0 6.287212580739004 2.505350773197205 1.5575936696471255
+value opencascade bend0 0 0.17497705552001871
+value opencascade kind1 0 2.0
+value opencascade p1 0 7.934740940034709 5.345947635022998 0.8307058697402947
+value opencascade bend1 0 0.15279842075061456
+value opencascade kind2 0 1.0
+value opencascade p2 0 7.313012323842523 9.9117360769208 0.4108066326492654
+value opencascade bend2 0 0.28794617459853716
+value openscad count 0 3.0
+value openscad kind0 0 1.0
+value openscad p0 0 6.2872125434875485 2.5053507328033446 1.5575936698913575
+value openscad bend0 0 0.17497705459594726
+value openscad kind1 0 2.0
+value openscad p1 0 7.934740934371948 5.345947637557983 0.8307058620452881
+value openscad bend1 0 0.15279841995239257
+value openscad kind2 0 1.0
+value openscad p2 0 7.3130123329162595 9.911736040115356 0.4108066177368164
+value openscad bend2 0 0.2879461736679077
+end

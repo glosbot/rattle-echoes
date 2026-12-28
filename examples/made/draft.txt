@@ -1,0 +1,41 @@
+OK    draft_ice_tray | Tray with upright walls | before solid, 78270.654955 mm3, 40576.384298 mm2, 78 faces, 204 edges
+OK    draft_ice_tray | Tray | result solid, 106897.088360 mm3, 36171.814711 mm2, 78 faces, 204 edges
+OK    draft_ice_tray | Ice cube 1 | result solid, 10368.332705 mm3, 2740.915419 mm2, 10 faces, 24 edges
+OK    draft_ice_tray | Ice cube 2 | result solid, 10368.332705 mm3, 2740.915419 mm2, 10 faces, 24 edges
+OK    draft_ice_tray | Slice through the tray | result solid, 5454.345173 mm3, 4385.145745 mm2, 22 faces, 60 edges
+NOTE  draft_ice_tray | Volume of one ice cube 10368.332705 mm³, expected 10368.332705
+NOTE  draft_ice_tray | Millilitres of water in the whole tray 82.946662 
+OK    draft_casting | Flange with upright walls | before solid, 100953.697303 mm3, 20355.671955 mm2, 17 faces, 34 edges
+OK    draft_casting | Casting | result solid, 91492.670807 mm3, 19232.438511 mm2, 28 faces, 53 edges
+OK    draft_casting | Lower half of the mould | result solid, 204655.122408 mm3, 34944.376094 mm2, 23 faces, 44 edges
+OK    draft_casting | Upper half of the mould | result solid, 207852.206785 mm3, 34587.965111 mm2, 23 faces, 44 edges
+NOTE  draft_casting | Volume of the casting 91492.670807 mm³, expected 91492.670807
+OK    draft_buckets | Upright cylinder | before solid, 139980.471736 mm3, 14578.213067 mm2, 4 faces, 3 edges
+OK    draft_buckets | Bucket | result solid, 13177.575076 mm3, 19089.426005 mm2, 7 faces, 6 edges
+OK    draft_buckets | Handle | result solid, 300.035974 mm3, 606.355133 mm2, 3 faces, 2 edges
+OK    draft_buckets | Stacked bucket 1 | result solid, 6588.787538 mm3, 9742.168214 mm2, 8 faces, 18 edges
+OK    draft_buckets | Stacked bucket 2 | result solid, 6588.787538 mm3, 9742.168214 mm2, 8 faces, 18 edges
+OK    draft_buckets | Stacked bucket 3 | result solid, 6588.787538 mm3, 9742.168214 mm2, 8 faces, 18 edges
+NOTE  draft_buckets | Volume of the solid bucket 110078.515185 mm³, expected 110078.515189
+NOTE  draft_buckets | Height that each further bucket adds to the stack 11.059415 mm
+OK    draft_door_stop | Block | before solid, 92000.000000 mm3, 13960.000000 mm2, 6 faces, 12 edges
+OK    draft_door_stop | Door stop | result solid, 53473.735191 mm3, 12464.665357 mm2, 7 faces, 14 edges
+OK    draft_door_stop | Edge that stays | mark solid, 103.314416 mm3, 234.676971 mm2, 3 faces, 2 edges
+OK    draft_door_stop | Floor | result solid, 35712.000000 mm3, 19424.000000 mm2, 6 faces, 12 edges
+OK    draft_door_stop | Door | result solid, 13888.000000 mm3, 4864.000000 mm2, 6 faces, 12 edges
+OK    draft_door_stop | Block before the draft | result solid, 92000.000000 mm3, 13960.000000 mm2, 6 faces, 12 edges
+NOTE  draft_door_stop | Volume of the wedge 53473.735191 mm³, expected 53473.735191
+OK    draft_roof_vent | Straight pipe | before solid, 64644.552033 mm3, 9072.919584 mm2, 3 faces, 2 edges
+OK    draft_roof_vent | Roof | result solid, 204604.100676 mm3, 27193.622724 mm2, 7 faces, 14 edges
+OK    draft_roof_vent | Flue | result solid, 29770.035562 mm3, 7598.894006 mm2, 4 faces, 4 edges
+OK    draft_roof_vent | Cap | result solid, 1296.671424 mm3, 1183.702403 mm2, 2 faces, 1 edges
+OK    draft_roof_vent | Pin 1 | result solid, 22.116812 mm3, 59.313269 mm2, 3 faces, 2 edges
+OK    draft_roof_vent | Pin 2 | result solid, 22.116812 mm3, 59.313269 mm2, 3 faces, 2 edges
+OK    draft_roof_vent | Pin 3 | result solid, 22.116812 mm3, 59.313269 mm2, 3 faces, 2 edges
+OK    draft_roof_vent | Roof with a straight pipe | result solid, 254834.051721 mm3, 33484.149358 mm2, 10 faces, 16 edges
+NOTE  draft_roof_vent | Volume of roof and flue, together and shared 255886.328138 mm³, expected 255886.328561
+EQUAL   draft_buckets | 5 solids, 33243.973698 mm3, 48922.285773 mm2
+EQUAL   draft_casting | 3 solids, 504000.000000 mm3, 88764.779716 mm2
+EQUAL   draft_door_stop | 4 solids, 195073.735191 mm3, 50712.665357 mm2
+EQUAL   draft_ice_tray | 4 solids, 133088.098943 mm3, 46038.791296 mm2
+EQUAL   draft_roof_vent | 7 solids, 490571.112658 mm3, 69638.288689 mm2

@@ -1,0 +1,1648 @@
+# Written by judges/judge.py on 2026-12-25. Do not change it by hand.
+operation sheet-booleans-split-face
+about Split face: faces of a body divided by curves on them, or by a plane, a body or a sketch thrown onto them.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case curve_circle_on_top
+why A circle on the top of a block.
+param body 1 -10 -10 0 20 20 5
+param curves 1 2 1 5 0 0 1 1 0 0 4 0 360
+param pick 2 1 5
+param knife curves
+param extra 0 0 0 1
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade count 0 7.0
+value opencascade length 0 205.13274122871834
+value opencascade total 0 1200.0
+value opencascade area1 0 400.0
+value opencascade x1 0 2.220446049250313e-16
+value opencascade y1 0 2.220446049250313e-16
+value opencascade z1 0 0.0
+value opencascade area2 0 349.73451754256337
+value opencascade x2 0 -0.2874493647960803
+value opencascade y2 0 -0.14372468239804054
+value opencascade z2 0 5.0
+value opencascade area3 0 100.0
+value opencascade x3 0 -10.0
+value opencascade y3 0 1.7763568394002506e-16
+value opencascade z3 0 2.5
+value opencascade area4 0 100.0
+value opencascade x4 0 2.220446049250313e-16
+value opencascade y4 0 -10.0
+value opencascade z4 0 2.5
+value opencascade area5 0 100.0
+value opencascade x5 0 2.220446049250313e-16
+value opencascade y5 0 10.0
+value opencascade z5 0 2.5
+value opencascade area6 0 100.0
+value opencascade x6 0 10.0
+value opencascade y6 0 1.7763568394002506e-16
+value opencascade z6 0 2.5
+value opencascade area7 0 50.265482457436676
+value opencascade x7 0 2.000000000000001
+value opencascade y7 0 0.9999999999999999
+value opencascade z7 0 5.0
+value opencascade volume 0 2000.0
+value opencascade piece 0 50.265482457436676
+value openscad piece 8.01e-06 50.26546697659138
+value formula count 0 7.0
+value formula total 0 1200.0
+value formula area1 0 400.0
+value formula area2 0 349.7345175425633
+value formula area3 0 100.0
+value formula area4 0 100.0
+value formula area5 0 100.0
+value formula area6 0 100.0
+value formula area7 0 50.26548245743669
+value formula length 0 205.13274122871834
+value formula volume 0 2000.0
+end
+case curve_lines_to_edges
+why Two lines from edge to edge that meet in a corner.
+param body 1 -10 -10 0 20 20 5
+param curves 0 -10 0 5 0 0 5
+param curves 0 0 0 5 0 10 5
+param pick -5 5 5
+param knife curves
+param extra 0 0 0 1
+kind numbers
+how openscad exact
+value opencascade count 0 7.0
+value opencascade length 0 200.0
+value opencascade total 0 1200.0
+value opencascade area1 0 400.0
+value opencascade x1 0 2.220446049250313e-16
+value opencascade y1 0 2.220446049250313e-16
+value opencascade z1 0 0.0
+value opencascade area2 0 300.0
+value opencascade x2 0 1.6666666666666672
+value opencascade y2 0 -1.6666666666666663
+value opencascade z2 0 5.0
+value opencascade area3 0 100.0
+value opencascade x3 0 -10.0
+value opencascade y3 0 -2.842170943040401e-16
+value opencascade z3 0 2.5
+value opencascade area4 0 100.0
+value opencascade x4 0 -5.0
+value opencascade y4 0 5.0
+value opencascade z4 0 5.0
+value opencascade area5 0 100.0
+value opencascade x5 0 2.220446049250313e-16
+value opencascade y5 0 -10.0
+value opencascade z5 0 2.5
+value opencascade area6 0 100.0
+value opencascade x6 0 0.0
+value opencascade y6 0 10.0
+value opencascade z6 0 2.5
+value opencascade area7 0 100.0
+value opencascade x7 0 10.0
+value opencascade y7 0 1.7763568394002506e-16
+value opencascade z7 0 2.5
+value opencascade volume 0 1999.9999999999995
+value opencascade piece 0 100.0
+value openscad piece 0 100.0
+value formula count 0 7.0
+value formula total 0 1200.0
+value formula area1 0 400.0
+value formula area2 0 300.0
+value formula area3 0 100.0
+value formula area4 0 100.0
+value formula area5 0 100.0
+value formula area6 0 100.0
+value formula area7 0 100.0
+value formula length 0 200.0
+value formula volume 0 2000.0
+end
+case curve_crossing_lines
+why Two lines that cross: four pieces.
+param body 1 -10 -10 0 20 20 5
+param curves 0 -10 -2 5 10 -2 5
+param curves 0 3 -10 5 3 10 5
+param pick 6.5 -6 5
+param knife curves
+param extra 0 0 0 1
+kind numbers
+how openscad exact
+value opencascade count 0 9.0
+value opencascade length 0 220.0
+value opencascade total 0 1200.0
+value opencascade area1 0 400.0
+value opencascade x1 0 2.220446049250313e-16
+value opencascade y1 0 2.220446049250313e-16
+value opencascade z1 0 0.0
+value opencascade area2 0 156.0
+value opencascade x2 0 -3.5
+value opencascade y2 0 4.0
+value opencascade z2 0 5.0
+value opencascade area3 0 104.0
+value opencascade x3 0 -3.5
+value opencascade y3 0 -6.0
+value opencascade z3 0 5.0
+value opencascade area4 0 100.0
+value opencascade x4 0 -10.0
+value opencascade y4 0 0.0
+value opencascade z4 0 2.5
+value opencascade area5 0 100.0
+value opencascade x5 0 0.0
+value opencascade y5 0 -10.0
+value opencascade z5 0 2.5
+value opencascade area6 0 100.0
+value opencascade x6 0 0.0
+value opencascade y6 0 10.0
+value opencascade z6 0 2.5
+value opencascade area7 0 100.0
+value opencascade x7 0 10.0
+value opencascade y7 0 0.0
+value opencascade z7 0 2.5
+value opencascade area8 0 83.99999999999999
+value opencascade x8 0 6.5
+value opencascade y8 0 4.000000000000001
+value opencascade z8 0 5.0
+value opencascade area9 0 55.99999999999999
+value opencascade x9 0 6.5
+value opencascade y9 0 -6.0
+value opencascade z9 0 5.0
+value opencascade volume 0 2000.0
+value opencascade piece 0 55.99999999999999
+value openscad piece 0 56.0
+value formula count 0 9.0
+value formula total 0 1200.0
+value formula area1 0 400.0
+value formula area2 0 156.0
+value formula area3 0 104.0
+value formula area4 0 100.0
+value formula area5 0 100.0
+value formula area6 0 100.0
+value formula area7 0 100.0
+value formula area8 0 84.0
+value formula area9 0 56.0
+value formula length 0 220.0
+value formula volume 0 2000.0
+end
+case curve_crossing_circles
+why Two circles that cross: two crescents, their lens and the rest.
+param body 1 -10 -10 0 20 20 5
+param curves 1 -2 0 5 0 0 1 1 0 0 4 0 360
+param curves 1 2 0 5 0 0 1 1 0 0 4 0 360
+param knife curves
+param extra 0 0 0 0
+kind numbers
+how openscad exact
+value opencascade count 0 9.0
+value opencascade length 0 230.26548245743666
+value opencascade total 0 1200.0000000000005
+value opencascade area1 0 400.0
+value opencascade x1 0 2.220446049250313e-16
+value opencascade y1 0 2.220446049250313e-16
+value opencascade z1 0 0.0
+value opencascade area2 0 319.1229502628682
+value opencascade x2 0 -2.220446049250313e-14
+value opencascade y2 0 5.154613020770278e-16
+value opencascade z2 0 5.0
+value opencascade area3 0 100.0
+value opencascade x3 0 -10.0
+value opencascade y3 0 1.7763568394002506e-16
+value opencascade z3 0 2.5
+value opencascade area4 0 100.0
+value opencascade x4 0 2.220446049250313e-16
+value opencascade y4 0 -10.0
+value opencascade z4 0 2.5
+value opencascade area5 0 100.0
+value opencascade x5 0 2.220446049250313e-16
+value opencascade y5 0 10.0
+value opencascade z5 0 2.5
+value opencascade area6 0 100.0
+value opencascade x6 0 10.0
+value opencascade y6 0 1.7763568394002506e-16
+value opencascade z6 0 2.5
+value opencascade area7 0 30.611567279695052
+value opencascade x7 0 -3.284084215496929
+value opencascade y7 0 -1.933898371950756e-15
+value opencascade z7 0 5.000000000000001
+value opencascade area8 0 30.61156727969657
+value opencascade x8 0 3.2840842154969145
+value opencascade y8 0 -2.560946556002817e-16
+value opencascade z8 0 5.0
+value opencascade area9 0 19.653915177740622
+value opencascade x9 0 -2.575717417130363e-14
+value opencascade y9 0 7.557885730359835e-16
+value opencascade z9 0 5.0
+value opencascade volume 0 2000.0000000000002
+value openscad volume 0.000572 2000.0
+value openscad total 0 1200.0
+value formula count 0 9.0
+value formula total 0 1200.0
+value formula area1 0 400.0
+value formula area2 0 319.12295026286677
+value formula area3 0 100.0
+value formula area4 0 100.0
+value formula area5 0 100.0
+value formula area6 0 100.0
+value formula area7 0 30.611567279696583
+value formula area8 0 30.611567279696583
+value formula area9 0 19.653915177740107
+value formula length 0 230.2654824574367
+value formula volume 0 2000.0
+end
+case curve_arc_to_edge
+why Half a circle that ends on an edge of the face.
+param body 1 -10 -10 0 20 20 5
+param curves 1 10 0 5 0 0 1 1 0 0 4 90 270
+param knife curves
+param extra 0 0 0 0
+kind numbers
+how openscad exact
+value opencascade count 0 7.0
+value opencascade length 0 192.5663706143592
+value opencascade total 0 1200.0
+value opencascade area1 0 400.0
+value opencascade x1 0 2.220446049250313e-16
+value opencascade y1 0 2.220446049250313e-16
+value opencascade z1 0 0.0
+value opencascade area2 0 374.8672587712816
+value opencascade x2 0 -0.5566256874618842
+value opencascade y2 0 3.032722518745761e-16
+value opencascade z2 0 5.0
+value opencascade area3 0 100.0
+value opencascade x3 0 -10.0
+value opencascade y3 0 1.7763568394002506e-16
+value opencascade z3 0 2.5
+value opencascade area4 0 100.0
+value opencascade x4 0 2.220446049250313e-16
+value opencascade y4 0 -10.0
+value opencascade z4 0 2.5
+value opencascade area5 0 100.0
+value opencascade x5 0 2.220446049250313e-16
+value opencascade y5 0 10.0
+value opencascade z5 0 2.5
+value opencascade area6 0 100.0
+value opencascade x6 0 10.0
+value opencascade y6 0 5.684341886080802e-16
+value opencascade z6 0 2.5
+value opencascade area7 0 25.13274122871835
+value opencascade x7 0 8.30234727368645
+value opencascade y7 0 0.0
+value opencascade z7 0 5.0
+value opencascade volume 0 1999.9999999999998
+value openscad volume 0.000572 2000.0
+value openscad total 0 1200.0
+value formula count 0 7.0
+value formula total 0 1200.0
+value formula area1 0 400.0
+value formula area2 0 374.8672587712816
+value formula area3 0 100.0
+value formula area4 0 100.0
+value formula area5 0 100.0
+value formula area6 0 100.0
+value formula area7 0 25.132741228718345
+value formula length 0 192.5663706143592
+value formula volume 0 2000.0
+end
+case curve_circle_touches_edge
+why A circle that touches an edge of the face in one point.
+param body 1 -10 -10 0 20 20 5
+param curves 1 6 0 5 0 0 1 1 0 0 4 0 360
+param knife curves
+param extra 0 0 0 0
+kind numbers
+how openscad exact
+value opencascade count 0 7.0
+value opencascade length 0 205.13274122871834
+value opencascade total 0 1200.0
+value opencascade area1 0 400.0
+value opencascade x1 0 2.220446049250313e-16
+value opencascade y1 0 2.220446049250313e-16
+value opencascade z1 0 0.0
+value opencascade area2 0 349.73451754256337
+value opencascade x2 0 -0.8623480943882397
+value opencascade y2 0 3.25066105914982e-16
+value opencascade z2 0 5.0
+value opencascade area3 0 100.0
+value opencascade x3 0 -10.0
+value opencascade y3 0 1.7763568394002506e-16
+value opencascade z3 0 2.5
+value opencascade area4 0 100.0
+value opencascade x4 0 2.220446049250313e-16
+value opencascade y4 0 -10.0
+value opencascade z4 0 2.5
+value opencascade area5 0 100.0
+value opencascade x5 0 2.220446049250313e-16
+value opencascade y5 0 10.0
+value opencascade z5 0 2.5
+value opencascade area6 0 100.0
+value opencascade x6 0 10.0
+value opencascade y6 0 -2.842170943040401e-16
+value opencascade z6 0 2.5
+value opencascade area7 0 50.26548245743667
+value opencascade x7 0 6.000000000000002
+value opencascade y7 0 -1.4135798584282302e-16
+value opencascade z7 0 5.0
+value opencascade volume 0 1999.9999999999995
+value openscad volume 0.000572 2000.0
+value openscad total 0 1200.0
+value formula count 0 7.0
+value formula total 0 1200.0
+value formula area1 0 400.0
+value formula area2 0 349.7345175425633
+value formula area3 0 100.0
+value formula area4 0 100.0
+value formula area5 0 100.0
+value formula area6 0 100.0
+value formula area7 0 50.26548245743669
+value formula length 0 205.13274122871834
+value formula volume 0 2000.0
+end
+case curve_tiny_circle
+why A circle of radius 0.01 mm on a face of 20 mm.
+param body 1 -10 -10 0 20 20 5
+param curves 1 3 2 5 0 0 1 1 0 0 0.01 0 360
+param knife curves
+param extra 0 0 0 0
+kind numbers
+how openscad exact
+value opencascade count 0 7.0
+value opencascade length 0 180.0628318530718
+value opencascade total 0 1200.0
+value opencascade area1 0 400.0
+value opencascade x1 0 2.220446049250313e-16
+value opencascade y1 0 2.220446049250313e-16
+value opencascade z1 0 0.0
+value opencascade area2 0 399.99968584073457
+value opencascade x2 0 -2.3561963404805653e-06
+value opencascade y2 0 -1.570797560579429e-06
+value opencascade z2 0 5.0
+value opencascade area3 0 100.0
+value opencascade x3 0 -10.0
+value opencascade y3 0 1.7763568394002506e-16
+value opencascade z3 0 2.5
+value opencascade area4 0 100.0
+value opencascade x4 0 2.220446049250313e-16
+value opencascade y4 0 -10.0
+value opencascade z4 0 2.5
+value opencascade area5 0 100.0
+value opencascade x5 0 2.220446049250313e-16
+value opencascade y5 0 10.0
+value opencascade z5 0 2.5
+value opencascade area6 0 100.0
+value opencascade x6 0 10.0
+value opencascade y6 0 1.7763568394002506e-16
+value opencascade z6 0 2.5
+value opencascade area7 0 0.0003141592653589679
+value opencascade x7 0 3.0
+value opencascade y7 0 2.0
+value opencascade z7 0 5.0
+value opencascade volume 0 1999.9999999999998
+value openscad volume 0.000572 2000.0
+value openscad total 0 1200.0
+value formula count 0 7.0
+value formula total 0 1200.0
+value formula area1 0 400.0
+value formula area2 0 399.9996858407346
+value formula area3 0 100.0
+value formula area4 0 100.0
+value formula area5 0 100.0
+value formula area6 0 100.0
+value formula area7 0 0.0003141592653589793
+value formula length 0 180.0628318530718
+value formula volume 0 2000.0
+end
+case curve_ring_on_pin
+why A circle around the side of a pin.
+param body 2 5 20
+param curves 1 0 0 6 0 0 1 1 0 0 5 0 360
+param knife curves
+param extra 0 0 0 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade count 0 4.0
+value opencascade length 0 94.24777960769379
+value opencascade total 0 785.3981633974487
+value opencascade area1 0 439.82297150257136
+value opencascade x1 0 5.329070518200751e-15
+value opencascade y1 0 -1.4584204629236119e-16
+value opencascade z1 0 12.999999999999998
+value opencascade area2 0 188.49555921538771
+value opencascade x2 0 5.329070518200751e-15
+value opencascade y2 0 -1.4584204629236119e-16
+value opencascade z2 0 3.0
+value opencascade area3 0 78.53981633974482
+value opencascade x3 0 1.7763568394002505e-15
+value opencascade y3 0 2.2285897588315406e-16
+value opencascade z3 0 0.0
+value opencascade area4 0 78.53981633974482
+value opencascade x4 0 1.7763568394002505e-15
+value opencascade y4 0 2.2285897588315406e-16
+value opencascade z4 0 20.0
+value opencascade volume 0 1570.7963267948967
+value openscad volume 0.000274 1570.796014372071
+value openscad total 9.87e-05 785.3980699380354
+value formula count 0 4.0
+value formula total 0 785.3981633974482
+value formula area1 0 439.822971502571
+value formula area2 0 188.49555921538757
+value formula area3 0 78.53981633974483
+value formula area4 0 78.53981633974483
+value formula length 0 94.24777960769379
+value formula volume 0 1570.7963267948965
+end
+case curve_lines_on_pin
+why Two lines along the side of a pin.
+param body 2 5 20
+param curves 0 3.061616997868383e-16 5.0 0 3.061616997868383e-16 5.0 20
+param curves 0 -4.698463103929543 -1.7101007166283433 0 -4.698463103929543 -1.7101007166283433 20
+param knife curves
+param extra 0 0 0 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade count 0 4.0
+value opencascade length 0 102.83185307179585
+value opencascade total 0 785.3981633974482
+value opencascade area1 0 436.3323129985823
+value opencascade x1 0 1.5378418046804208
+value opencascade y1 0 -1.0768084242097202
+value opencascade z1 0 10.0
+value opencascade area2 0 191.98621771937624
+value opencascade x2 0 -3.495095010640993
+value opencascade y2 0 2.447291873209984
+value opencascade z2 0 10.0
+value opencascade area3 0 78.53981633974482
+value opencascade x3 0 8.326672684688674e-17
+value opencascade y3 0 6.661338147750939e-16
+value opencascade z3 0 0.0
+value opencascade area4 0 78.53981633974482
+value opencascade x4 0 8.326672684688674e-17
+value opencascade y4 0 6.661338147750939e-16
+value opencascade z4 0 20.0
+value opencascade volume 0 1570.796326794816
+value openscad volume 0.000274 1570.796014372071
+value openscad total 9.87e-05 785.3980699380354
+value formula count 0 4.0
+value formula total 0 785.3981633974482
+value formula area1 0 436.3323129985823
+value formula area2 0 191.9862177193762
+value formula area3 0 78.53981633974483
+value formula area4 0 78.53981633974483
+value formula length 0 102.83185307179586
+value formula volume 0 1570.7963267948965
+end
+case curve_window_on_pin
+why Two lines and two arcs make a window in the side of a pin.
+param body 2 5 20
+param curves 0 2.5000000000000004 4.330127018922193 5 2.5000000000000004 4.330127018922193 15
+param curves 0 -2.499999999999999 4.330127018922194 5 -2.499999999999999 4.330127018922194 15
+param curves 1 0 0 5 0 0 1 1 0 0 5 60 120
+param curves 1 0 0 15 0 0 1 1 0 0 5 60 120
+param knife curves
+param extra 0 0 0 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade count 0 4.0
+value opencascade length 0 93.30382858376184
+value opencascade total 0 785.3981633974486
+value opencascade area1 0 575.9586531581291
+value opencascade x1 0 5.981881656680343e-13
+value opencascade y1 0 -0.434058935704134
+value opencascade z1 0 10.0
+value opencascade area2 0 78.53981633974482
+value opencascade x2 0 1.7763568394002505e-15
+value opencascade y2 0 2.2285897588315406e-16
+value opencascade z2 0 0.0
+value opencascade area3 0 78.53981633974482
+value opencascade x3 0 1.7763568394002505e-15
+value opencascade y3 0 2.2285897588315406e-16
+value opencascade z3 0 20.0
+value opencascade area4 0 52.35987755982988
+value opencascade x4 0 9.992007221626403e-17
+value opencascade y4 0 4.774648292756859
+value opencascade z4 0 10.0
+value opencascade volume 0 1570.796326794749
+value openscad volume 0.000274 1570.796014372071
+value openscad total 9.87e-05 785.3980699380354
+value formula count 0 4.0
+value formula total 0 785.3981633974483
+value formula area1 0 575.9586531581288
+value formula area2 0 78.53981633974483
+value formula area3 0 78.53981633974483
+value formula area4 0 52.35987755982989
+value formula length 0 93.30382858376184
+value formula volume 0 1570.7963267948965
+end
+case curve_circle_on_ball
+why A circle on a ball cuts off a cap.
+param body 3 5
+param curves 1 0 4 0 0 1 0 1 0 0 3 0 360
+param knife curves
+param extra 0 0 0 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade count 0 2.0
+value opencascade length 0 18.84955592153876
+value opencascade total 0 314.15926535897927
+value opencascade area1 0 282.743338822781
+value opencascade x1 0 3.761990718942343e-12
+value opencascade y1 0 -0.5000000000038003
+value opencascade z1 0 -1.4966436956842067e-11
+value opencascade area2 0 31.41592653619822
+value opencascade x2 0 -2.8682833885795844e-11
+value opencascade y2 0 4.499999999995216
+value opencascade z2 0 1.346975315068632e-10
+value opencascade volume 0 523.5987755982633
+value openscad volume 0.000468 523.598892107169
+value openscad total 0.000111 314.15931236513137
+value formula count 0 2.0
+value formula total 0 314.1592653589793
+value formula area1 0 282.7433388230814
+value formula area2 0 31.41592653589793
+value formula length 0 18.84955592153876
+value formula volume 0 523.5987755982989
+end
+case curve_circle_on_cone
+why A circle around the side of a cone.
+param body 4 5 2 8
+param curves 1 0 0 4 0 0 1 1 0 0 3.5 0 360
+param knife curves
+param extra 0 0 0 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade count 0 4.0
+value opencascade length 0 65.97344572538566
+value opencascade total 0 278.9986427438366
+value opencascade area1 0 114.07756244376627
+value opencascade x1 0 8.881784197001252e-16
+value opencascade y1 0 -3.4623777916365695e-16
+value opencascade z1 0 1.8823529411764708
+value opencascade area2 0 78.53981633974482
+value opencascade x2 0 1.7763568394002505e-15
+value opencascade y2 0 2.2285897588315406e-16
+value opencascade z2 0 0.0
+value opencascade area3 0 73.81489334596635
+value opencascade x3 0 -8.881784197001252e-16
+value opencascade y3 0 -2.1922790785804828e-16
+value opencascade z3 0 5.818181818181818
+value opencascade area4 0 12.566370614359169
+value opencascade x4 0 6.661338147750938e-16
+value opencascade y4 0 -2.071427479732953e-16
+value opencascade z4 0 7.999999999999999
+value opencascade volume 0 326.7256359733384
+value openscad volume 5.32e-05 326.7255719182869
+value openscad total 3.85e-05 278.99860410964214
+value formula count 0 4.0
+value formula total 0 278.9986427438366
+value formula area1 0 114.07756244376624
+value formula area2 0 78.53981633974483
+value formula area3 0 73.81489334596638
+value formula area4 0 12.566370614359172
+value formula length 0 65.97344572538566
+value formula volume 0 326.72563597333846
+end
+case curve_meridians_on_ring
+why Two circles around the tube of a ring.
+param body 5 8 3
+param curves 1 4.898587196589413e-16 8.0 0 1.0 -6.123233995736766e-17 0 6.123233995736766e-17 1.0 0 3 0 360
+param curves 1 -7.517540966287267 -2.7361611466053493 0 -0.34202014332566866 0.9396926207859084 0 -0.9396926207859084 -0.34202014332566866 0 3 0 360
+param knife curves
+param extra 0 0 0 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade count 0 2.0
+value opencascade length 0 37.69911184307752
+value opencascade total 0 947.482022504578
+value opencascade area1 0 657.9736267392902
+value opencascade x1 0 2.633554090515222
+value opencascade y1 0 -1.8440344264591462
+value opencascade z1 0 -2.0713579464682494e-17
+value opencascade area2 0 289.5083957652878
+value opencascade x2 0 -5.985350205722702
+value opencascade y2 0 4.190987332872095
+value opencascade z2 0 -8.192337815890878e-17
+value opencascade volume 0 1421.2230337568176
+value openscad volume 0.000805 1421.2229407821396
+value openscad total 0.000241 947.4820283230735
+value formula count 0 2.0
+value formula total 0 947.4820225045783
+value formula area1 0 657.9736267392905
+value formula area2 0 289.50839576528784
+value formula length 0 37.69911184307752
+value formula volume 0 1421.2230337568676
+end
+case curve_circles_along_ring
+why Two circles around the axis of a ring, on top and below.
+param body 5 8 3
+param curves 1 0 0 3 0 0 1 1 0 0 8 0 360
+param curves 1 0 0 -3 0 0 1 1 0 0 8 0 360
+param knife curves
+param extra 0 0 0 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade count 0 2.0
+value opencascade length 0 100.53096491487338
+value opencascade total 0 947.4820225045787
+value opencascade area1 0 586.838346781522
+value opencascade x1 0 5.329070518200751e-15
+value opencascade y1 0 -7.670267465754806e-16
+value opencascade z1 0 -1.937276906751652e-16
+value opencascade area2 0 360.64367572305673
+value opencascade x2 0 7.993605777301127e-15
+value opencascade y2 0 -5.570629377667835e-16
+value opencascade z2 0 9.526163085074334e-17
+value opencascade volume 0 1421.223033756867
+value openscad volume 0.000805 1421.2229407821396
+value openscad total 0.000241 947.4820283230735
+value formula count 0 2.0
+value formula total 0 947.4820225045784
+value formula area1 0 586.8383467815218
+value formula area2 0 360.6436757230566
+value formula length 0 100.53096491487338
+value formula volume 0 1421.2230337568676
+end
+case curve_far_away
+why A circle on the top of a block 5000 mm from the origin.
+param body 1 -10 -10 0 20 20 5
+param at 5000 5000 5000
+param curves 1 5000 5000 5005 0 0 1 1 0 0 4 0 360
+param knife curves
+param extra 1 0 0 0
+kind numbers
+cannot openscad OpenSCAD has no faces, and moving this body would only repeat its own text
+value opencascade count 0 7.0
+value opencascade length 0 205.13274122871834
+value opencascade total 0 1200.0
+value opencascade area1 0 400.0
+value opencascade x1 0 5000.0
+value opencascade y1 0 5000.0
+value opencascade z1 0 5000.0
+value opencascade area2 0 349.73451754256337
+value opencascade x2 0 5000.0
+value opencascade y2 0 5000.0
+value opencascade z2 0 5005.0
+value opencascade area3 0 100.0
+value opencascade x3 0 4990.0
+value opencascade y3 0 5000.0
+value opencascade z3 0 5002.5
+value opencascade area4 0 100.0
+value opencascade x4 0 5000.0
+value opencascade y4 0 4990.0
+value opencascade z4 0 5002.5
+value opencascade area5 0 100.0
+value opencascade x5 0 5000.0
+value opencascade y5 0 5010.0
+value opencascade z5 0 5002.5
+value opencascade area6 0 100.0
+value opencascade x6 0 5010.0
+value opencascade y6 0 5000.0
+value opencascade z6 0 5002.5
+value opencascade area7 0 50.265482457436676
+value opencascade x7 0 5000.0
+value opencascade y7 0 5000.0
+value opencascade z7 0 5005.0
+value opencascade volume 0 1999.9999999999998
+value formula count 0 7.0
+value formula total 0 1200.0
+value formula area1 0 400.0
+value formula area2 0 349.7345175425633
+value formula area3 0 100.0
+value formula area4 0 100.0
+value formula area5 0 100.0
+value formula area6 0 100.0
+value formula area7 0 50.26548245743669
+value formula length 0 205.13274122871834
+value formula volume 0 2000.0
+end
+case curve_ends_inside
+why A line that ends inside the face divides nothing.
+param body 1 -10 -10 0 20 20 5
+param curves 0 -10 0 5 0 0 5
+param knife curves
+param extra 0 0 0 0
+kind refused
+refused split faces: nothing goes all the way through a face
+end
+case curve_beside_face
+why A circle 0.1 mm over the face.
+param body 1 -10 -10 0 20 20 5
+param curves 1 0 0 5.1 0 0 1 1 0 0 4 0 360
+param knife curves
+param extra 0 0 0 0
+kind refused
+refused split faces: nothing goes all the way through a face
+end
+case thrown_plane_on_block
+why A plane through all faces of a block.
+param body 1 0 0 0 10 6 4
+param plane 3 0 0 1 0 0
+param knife plane
+param extra 0 0 0 0
+kind numbers
+how openscad exact
+value opencascade count 0 10.0
+value opencascade length 0 100.0
+value opencascade total 0 247.99999999999997
+value opencascade area1 0 41.99999999999999
+value opencascade x1 0 6.5
+value opencascade y1 0 3.0
+value opencascade z1 0 0.0
+value opencascade area2 0 41.99999999999999
+value opencascade x2 0 6.5
+value opencascade y2 0 3.0
+value opencascade z2 0 4.0
+value opencascade area3 0 28.0
+value opencascade x3 0 6.5
+value opencascade y3 0 0.0
+value opencascade z3 0 2.0
+value opencascade area4 0 28.0
+value opencascade x4 0 6.5
+value opencascade y4 0 6.0
+value opencascade z4 0 2.0
+value opencascade area5 0 24.0
+value opencascade x5 0 0.0
+value opencascade y5 0 3.0
+value opencascade z5 0 2.0
+value opencascade area6 0 24.0
+value opencascade x6 0 10.0
+value opencascade y6 0 3.0
+value opencascade z6 0 2.0
+value opencascade area7 0 17.999999999999996
+value opencascade x7 0 1.5
+value opencascade y7 0 3.0
+value opencascade z7 0 0.0
+value opencascade area8 0 17.999999999999996
+value opencascade x8 0 1.5
+value opencascade y8 0 3.0
+value opencascade z8 0 4.0
+value opencascade area9 0 12.0
+value opencascade x9 0 1.5
+value opencascade y9 0 0.0
+value opencascade z9 0 2.0
+value opencascade area10 0 12.0
+value opencascade x10 0 1.5
+value opencascade y10 0 6.0
+value opencascade z10 0 2.0
+value opencascade volume 0 240.0
+value openscad volume 0.000118 240.0
+value openscad total 0 248.0
+value formula count 0 10.0
+value formula total 0 248.0
+value formula area1 0 42.0
+value formula area2 0 42.0
+value formula area3 0 28.0
+value formula area4 0 28.0
+value formula area5 0 24.0
+value formula area6 0 24.0
+value formula area7 0 18.0
+value formula area8 0 18.0
+value formula area9 0 12.0
+value formula area10 0 12.0
+value formula length 0 100.0
+value formula volume 0 240.0
+end
+case thrown_plane_one_face
+why A plane divides only the face that is chosen.
+param body 1 0 0 0 10 6 4
+param plane 3 0 0 1 0 0
+param chosen 5 3 4
+param pick 1.5 3 4
+param knife plane
+param extra 0 1 0 1
+kind numbers
+how openscad exact
+value opencascade count 0 7.0
+value opencascade length 0 86.0
+value opencascade total 0 248.0
+value opencascade area1 0 60.0
+value opencascade x1 0 5.0
+value opencascade y1 0 3.0
+value opencascade z1 0 0.0
+value opencascade area2 0 41.99999999999999
+value opencascade x2 0 6.5
+value opencascade y2 0 3.0
+value opencascade z2 0 4.0
+value opencascade area3 0 40.0
+value opencascade x3 0 5.0
+value opencascade y3 0 0.0
+value opencascade z3 0 2.0
+value opencascade area4 0 40.0
+value opencascade x4 0 5.0
+value opencascade y4 0 6.0
+value opencascade z4 0 2.0
+value opencascade area5 0 24.0
+value opencascade x5 0 0.0
+value opencascade y5 0 3.0
+value opencascade z5 0 2.0
+value opencascade area6 0 24.0
+value opencascade x6 0 10.0
+value opencascade y6 0 3.0
+value opencascade z6 0 2.0
+value opencascade area7 0 17.999999999999996
+value opencascade x7 0 1.5
+value opencascade y7 0 3.0
+value opencascade z7 0 4.0
+value opencascade volume 0 240.0
+value opencascade piece 0 17.999999999999996
+value openscad piece 0 18.0
+value formula count 0 7.0
+value formula total 0 248.0
+value formula area1 0 60.0
+value formula area2 0 42.0
+value formula area3 0 40.0
+value formula area4 0 40.0
+value formula area5 0 24.0
+value formula area6 0 24.0
+value formula area7 0 18.0
+value formula length 0 86.0
+value formula volume 0 240.0
+end
+case thrown_plane_beside
+why A plane beside the body divides nothing.
+param body 1 0 0 0 10 6 4
+param plane 30 0 0 1 0 0
+param knife plane
+param extra 0 0 0 0
+kind refused
+refused split faces: the knife meets no face
+end
+case thrown_plane_aslant_pin
+why A plane aslant through a pin: the edge is an ellipse.
+param body 2 5 20
+param plane 0 0 8 1 0 1
+param knife plane
+param extra 0 0 0 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade count 0 4.0
+value opencascade length 0 101.03383096207298
+value opencascade total 0 785.3981633974486
+value opencascade area1 0 376.9911184329123
+value opencascade x1 0 1.0416666666215377
+value opencascade y1 0 1.5284360946510574e-11
+value opencascade z1 0 13.479166666673988
+value opencascade area2 0 251.3274122850466
+value opencascade x2 0 -1.5624999999544409
+value opencascade y2 0 -2.2927275931246696e-11
+value opencascade z2 0 4.781249999915069
+value opencascade area3 0 78.53981633974482
+value opencascade x3 0 1.7763568394002505e-15
+value opencascade y3 0 2.2285897588315406e-16
+value opencascade z3 0 0.0
+value opencascade area4 0 78.53981633974482
+value opencascade x4 0 1.7763568394002505e-15
+value opencascade y4 0 2.2285897588315406e-16
+value opencascade z4 0 20.0
+value opencascade volume 0 1570.7963267948965
+value openscad volume 0.000274 1570.796014372071
+value openscad total 9.87e-05 785.3980699380354
+value formula count 0 4.0
+value formula total 0 785.3981633974482
+value formula area1 0 376.99111843077515
+value formula area2 0 251.32741228718345
+value formula area3 0 78.53981633974483
+value formula area4 0 78.53981633974483
+value formula length 0 101.03383096207298
+value formula volume 0 1570.7963267948965
+end
+case thrown_plane_ball
+why A plane through a ball, off its middle.
+param body 3 5
+param plane 2 0 0 1 0 0
+param knife plane
+param extra 0 0 0 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade count 0 2.0
+value opencascade length 0 28.793172275584816
+value opencascade total 0 314.15926535897944
+value opencascade area1 0 219.91148575453326
+value opencascade x1 0 -1.499999999947119
+value opencascade y1 0 -2.1814924267604827e-12
+value opencascade z1 0 5.634698645161479e-14
+value opencascade area2 0 94.2477796044462
+value opencascade x2 0 3.5000000000516835
+value opencascade y2 0 2.8075580762496644e-13
+value opencascade z2 0 -1.3128148603612293e-13
+value opencascade volume 0 523.5987755982758
+value openscad volume 0.000468 523.598892107169
+value openscad total 0.000111 314.15931236513137
+value formula count 0 2.0
+value formula total 0 314.15926535897927
+value formula area1 0 219.9114857512855
+value formula area2 0 94.24777960769379
+value formula length 0 28.793172275584816
+value formula volume 0 523.5987755982989
+end
+case thrown_plane_cone
+why A plane aslant through the side of a cone.
+param body 4 5 2 8
+param plane 0 0 4 1 0 4
+param knife plane
+param extra 0 0 0 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade count 0 4.0
+value opencascade length 0 66.46268348595015
+value opencascade total 0 278.9986427438366
+value opencascade area1 0 112.6165493670204
+value opencascade x1 0 -0.3264735691678897
+value opencascade y1 0 6.50842929864449e-11
+value opencascade z1 0 1.8961368622682104
+value opencascade area2 0 78.53981633974482
+value opencascade x2 0 1.7763568394002505e-15
+value opencascade y2 0 2.2285897588315406e-16
+value opencascade z2 0 0.0
+value opencascade area3 0 75.27590642271227
+value opencascade x3 0 0.4884209113705209
+value opencascade y3 0 -9.737037743552547e-11
+value opencascade z3 0 5.72117076332676
+value opencascade area4 0 12.566370614359169
+value opencascade x4 0 6.661338147750938e-16
+value opencascade y4 0 -2.071427479732953e-16
+value opencascade z4 0 7.999999999999999
+value opencascade volume 0 326.7256359733385
+value openscad volume 5.32e-05 326.7255719182869
+value openscad total 3.85e-05 278.99860410964214
+end
+case thrown_plane_ring
+why A plane square to the axis of a ring cuts two circles.
+param body 5 8 3
+param plane 0 0 1.5 0 0 1
+param knife plane
+param extra 0 0 0 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade count 0 2.0
+value opencascade length 0 100.53096491487338
+value opencascade total 0 947.4820225045785
+value opencascade area1 0 631.6546816697189
+value opencascade x1 0 -4.15583062272374e-15
+value opencascade y1 0 -1.0690149573690251e-15
+value opencascade z1 0 -1.2404900146990334
+value opencascade area2 0 315.8273408348595
+value opencascade x2 0 8.881784197001252e-16
+value opencascade y2 0 -9.817088098895734e-16
+value opencascade z2 0 2.4809800293980637
+value opencascade volume 0 1421.223033756868
+value openscad volume 0.000805 1421.2229407821396
+value openscad total 0.000241 947.4820283230735
+value formula length 0 100.53096491487338
+value formula volume 0 1421.2230337568676
+end
+case thrown_slot_on_flat
+why A sketch of a slot, thrown through a plate: on top and below.
+param body 1 -20 -20 0 40 40 5
+param place 0 0 0 1 0 0 0 0 1
+param sketch 0 0 -6 -4 10 -4
+param sketch 0 1 10 1 5 -90 90
+param sketch 0 0 10 6 -6 6
+param sketch 0 1 -6 1 5 90 270
+param pick 2 1 5
+param knife sketch
+param extra 0 0 0 1
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade count 0 8.0
+value opencascade length 0 466.8318530717959
+value opencascade total 0 4000.0000000000005
+value opencascade area1 0 1361.4601836602553
+value opencascade x1 0 -0.35041761661870363
+value opencascade y1 0 -0.17520880830935182
+value opencascade z1 0 0.0
+value opencascade area2 0 1361.4601836602553
+value opencascade x2 0 -0.35041761661870363
+value opencascade y2 0 -0.17520880830935182
+value opencascade z2 0 5.0
+value opencascade area3 0 238.53981633974485
+value opencascade x3 0 1.9999999999999998
+value opencascade y3 0 0.9999999999999996
+value opencascade z3 0 0.0
+value opencascade area4 0 238.53981633974485
+value opencascade x4 0 1.9999999999999998
+value opencascade y4 0 0.9999999999999996
+value opencascade z4 0 5.0
+value opencascade area5 0 200.0
+value opencascade x5 0 -20.0
+value opencascade y5 0 3.552713678800501e-16
+value opencascade z5 0 2.5
+value opencascade area6 0 200.0
+value opencascade x6 0 4.440892098500626e-16
+value opencascade y6 0 -20.0
+value opencascade z6 0 2.5
+value opencascade area7 0 200.0
+value opencascade x7 0 4.440892098500626e-16
+value opencascade y7 0 20.0
+value opencascade z7 0 2.5
+value opencascade area8 0 200.0
+value opencascade x8 0 20.0
+value opencascade y8 0 3.552713678800501e-16
+value opencascade z8 0 2.5
+value opencascade volume 0 8000.0
+value opencascade piece 0 238.53981633974485
+value openscad piece 3.32e-05 238.5396911612627
+value formula count 0 8.0
+value formula total 0 4000.0
+value formula area1 0 1361.460183660255
+value formula area2 0 1361.460183660255
+value formula area3 0 238.53981633974485
+value formula area4 0 238.53981633974485
+value formula area5 0 200.0
+value formula area6 0 200.0
+value formula area7 0 200.0
+value formula area8 0 200.0
+value formula length 0 466.8318530717959
+value formula volume 0 8000.0
+end
+case thrown_rectangle_on_round
+why A rectangle thrown onto the side of a pin from the front.
+param body 2 5 20
+param place 0 0 10 1 0 0 0 -1 0
+param sketch 0 0 -3 -4 3 -4
+param sketch 0 0 3 -4 3 4
+param sketch 0 0 3 4 -3 4
+param sketch 0 0 -3 4 -3 -4
+param knife sketch
+param extra 0 0 0 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade count 0 5.0
+value opencascade length 0 120.57189742352725
+value opencascade total 0 785.3981633974486
+value opencascade area1 0 525.3583533110334
+value opencascade x1 0 -3.6637359812630166e-14
+value opencascade y1 0 8.774852284258989e-13
+value opencascade z1 0 10.0
+value opencascade area2 0 78.53981633974482
+value opencascade x2 0 1.7763568394002505e-15
+value opencascade y2 0 2.2285897588315406e-16
+value opencascade z2 0 0.0
+value opencascade area3 0 78.53981633974482
+value opencascade x3 0 1.7763568394002505e-15
+value opencascade y3 0 2.2285897588315406e-16
+value opencascade z3 0 20.0
+value opencascade area4 0 51.480088703462734
+value opencascade x4 0 8.92835159710784e-16
+value opencascade y4 0 -4.661996629074502
+value opencascade z4 0 10.0
+value opencascade area5 0 51.48008870346275
+value opencascade x5 0 -3.019249332355308e-17
+value opencascade y5 0 4.661996629074503
+value opencascade z5 0 10.0
+value opencascade volume 0 1570.796326794898
+value openscad volume 0.000274 1570.796014372071
+value openscad total 9.87e-05 785.3980699380354
+value formula count 0 5.0
+value formula total 0 785.3981633974483
+value formula area1 0 525.3583533110332
+value formula area2 0 78.53981633974483
+value formula area3 0 78.53981633974483
+value formula area4 0 51.48008870346275
+value formula area5 0 51.48008870346275
+value formula length 0 120.57189742352723
+value formula volume 0 1570.7963267948965
+end
+case thrown_slot_on_round
+why A slot thrown onto the side of a pin: round walls cross a round face.
+param body 2 5 20
+param place 0 0 10 1 0 0 0 -1 0
+param sketch 0 0 -1.5 -2.0 1.5 -2.0
+param sketch 0 1 1.5 0.0 2 -90 90
+param sketch 0 0 1.5 2.0 -1.5 2.0
+param sketch 0 1 -1.5 0.0 2 90 270
+param knife sketch
+param extra 0 0 0 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+wider area4 0.0006 OpenCascade approximates the curves of two crossing round faces; the integral over the slot and the symmetry give the area and centre of its two pieces
+wider area5 0.0006 OpenCascade approximates the curves of two crossing round faces; the integral over the slot and the symmetry give the area and centre of its two pieces
+wider x4 0.0001 OpenCascade approximates the curves of two crossing round faces; the integral over the slot and the symmetry give the area and centre of its two pieces
+wider x5 0.0001 OpenCascade approximates the curves of two crossing round faces; the integral over the slot and the symmetry give the area and centre of its two pieces
+wider y4 0.0001 OpenCascade approximates the curves of two crossing round faces; the integral over the slot and the symmetry give the area and centre of its two pieces
+wider y5 0.0001 OpenCascade approximates the curves of two crossing round faces; the integral over the slot and the symmetry give the area and centre of its two pieces
+wider z4 0.0001 OpenCascade approximates the curves of two crossing round faces; the integral over the slot and the symmetry give the area and centre of its two pieces
+wider z5 0.0001 OpenCascade approximates the curves of two crossing round faces; the integral over the slot and the symmetry give the area and centre of its two pieces
+wider x1 1e-05 OpenCascade approximates the curves of two crossing round faces; the integral over the slot and the symmetry give the area and centre of its two pieces
+value opencascade count 0 5.0
+value opencascade length 0 102.11618280226274
+value opencascade total 0 785.3981633974515
+value opencascade area1 0 575.0581698540707
+value opencascade x1 0 -2.4018693125515966e-06
+value opencascade y1 0 2.6563564370738803e-14
+value opencascade z1 0 9.999995684744126
+value opencascade area2 0 78.53981633974482
+value opencascade x2 0 1.7763568394002505e-15
+value opencascade y2 0 2.2285897588315406e-16
+value opencascade z2 0 0.0
+value opencascade area3 0 78.53981633974482
+value opencascade x3 0 1.7763568394002505e-15
+value opencascade y3 0 2.2285897588315406e-16
+value opencascade z3 0 20.0
+value opencascade area4 0 26.630180431843474
+value opencascade x4 0 2.5932982951726302e-05
+value opencascade y4 0 -4.61240510364745
+value opencascade z4 0 10.000046592304479
+value opencascade area5 0 26.630180432047723
+value opencascade x5 0 2.5933470431227512e-05
+value opencascade y5 0 4.612405103619311
+value opencascade z5 0 10.000046592329321
+value opencascade volume 0 1570.7963267948999
+value openscad volume 0.000274 1570.796014372071
+value openscad total 9.87e-05 785.3980699380354
+value formula count 0 5.0
+value formula total 0 785.3981633974482
+value formula area1 0 575.0571172334522
+value formula area2 0 78.53981633974483
+value formula area3 0 78.53981633974483
+value formula area4 0 26.630706742253185
+value formula area5 0 26.630706742253185
+value formula volume 0 1570.7963267948965
+value formula x1 0 0.0
+value formula y1 0 0.0
+value formula z1 0 10.0
+value formula x4 0 0.0
+value formula y4 0 -4.612414317826071
+value formula z4 0 10.0
+value formula x5 0 0.0
+value formula y5 0 4.612414317826071
+value formula z5 0 10.0
+end
+case thrown_circle_on_ball
+why A circle thrown through a ball: a cap on each side.
+param body 3 5
+param place 0 0 0 0 1 0 1 0 0
+param sketch 0 1 0 0 3 0 360
+param knife sketch
+param extra 0 0 0 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade count 0 3.0
+value opencascade length 0 37.69911184307752
+value opencascade total 0 314.1592653589794
+value opencascade area1 0 251.3274122859272
+value opencascade x1 0 -1.0126788296815903e-11
+value opencascade y1 0 1.3350320848815045e-11
+value opencascade z1 0 -3.101179132603837e-11
+value opencascade area2 0 31.415926536186205
+value opencascade x2 0 -4.4999999999954
+value opencascade y2 0 -2.802202914153895e-11
+value opencascade z2 0 1.335672966632195e-10
+value opencascade area3 0 31.41592653686594
+value opencascade x3 0 4.499999999984594
+value opencascade y3 0 -8.882291237673864e-11
+value opencascade z3 0 1.145258036818131e-10
+value opencascade volume 0 523.5987755982916
+value openscad volume 0.000468 523.598892107169
+value openscad total 0.000111 314.15931236513137
+value formula count 0 3.0
+value formula total 0 314.1592653589793
+value formula area1 0 251.32741228718345
+value formula area2 0 31.41592653589793
+value formula area3 0 31.41592653589793
+value formula length 0 37.69911184307752
+value formula volume 0 523.5987755982989
+end
+case thrown_wall
+why A surface body of two walls through a block.
+param body 1 -10 -10 0 20 20 5
+param tool 0 -11 2 4 2 -1 6
+param tool 0 4 2 4 11 -1 6
+param knife tool
+param extra 0 0 0 0
+kind numbers
+how openscad exact
+value opencascade count 0 10.0
+value opencascade length 0 234.0
+value opencascade total 0 1200.0
+value opencascade area1 0 288.0
+value opencascade x1 0 1.1666666666666672
+value opencascade y1 0 -2.3333333333333335
+value opencascade z1 0 0.0
+value opencascade area2 0 288.0
+value opencascade x2 0 1.1666666666666672
+value opencascade y2 0 -2.3333333333333335
+value opencascade z2 0 5.0
+value opencascade area3 0 111.99999999999999
+value opencascade x3 0 -3.0
+value opencascade y3 0 6.0
+value opencascade z3 0 0.0
+value opencascade area4 0 111.99999999999999
+value opencascade x4 0 -3.0
+value opencascade y4 0 6.0
+value opencascade z4 0 5.0
+value opencascade area5 0 100.0
+value opencascade x5 0 2.220446049250313e-16
+value opencascade y5 0 -10.0
+value opencascade z5 0 2.5
+value opencascade area6 0 100.0
+value opencascade x6 0 10.0
+value opencascade y6 0 1.7763568394002506e-16
+value opencascade z6 0 2.5
+value opencascade area7 0 70.0
+value opencascade x7 0 -3.0
+value opencascade y7 0 10.0
+value opencascade z7 0 2.5
+value opencascade area8 0 60.0
+value opencascade x8 0 -10.0
+value opencascade y8 0 -4.0
+value opencascade z8 0 2.5
+value opencascade area9 0 40.0
+value opencascade x9 0 -10.0
+value opencascade y9 0 6.0
+value opencascade z9 0 2.5
+value opencascade area10 0 30.0
+value opencascade x10 0 7.0
+value opencascade y10 0 10.0
+value opencascade z10 0 2.5
+value opencascade volume 0 1999.9999999999995
+value openscad volume 0.000572 2000.0
+value openscad total 0 1200.0
+end
+case thrown_wall_ends_inside
+why A wall that ends inside the top divides only the side that it goes through.
+param body 1 -10 -10 0 20 20 5
+param tool 0 4 -11 4 0 -1 6
+param knife tool
+param extra 0 0 0 0
+kind numbers
+how openscad exact
+value opencascade count 0 7.0
+value opencascade length 0 185.0
+value opencascade total 0 1200.0
+value opencascade area1 0 400.0
+value opencascade x1 0 4.440892098500626e-16
+value opencascade y1 0 -4.440892098500626e-16
+value opencascade z1 0 0.0
+value opencascade area2 0 400.0
+value opencascade x2 0 4.440892098500626e-16
+value opencascade y2 0 -4.440892098500626e-16
+value opencascade z2 0 5.0
+value opencascade area3 0 100.0
+value opencascade x3 0 -10.0
+value opencascade y3 0 1.7763568394002506e-16
+value opencascade z3 0 2.5
+value opencascade area4 0 100.0
+value opencascade x4 0 2.220446049250313e-16
+value opencascade y4 0 10.0
+value opencascade z4 0 2.5
+value opencascade area5 0 100.0
+value opencascade x5 0 10.0
+value opencascade y5 0 1.7763568394002506e-16
+value opencascade z5 0 2.5
+value opencascade area6 0 70.0
+value opencascade x6 0 -3.0
+value opencascade y6 0 -10.0
+value opencascade z6 0 2.5
+value opencascade area7 0 30.0
+value opencascade x7 0 7.0
+value opencascade y7 0 -10.0
+value opencascade z7 0 2.5
+value opencascade volume 0 2000.0
+value openscad volume 0.000572 2000.0
+value openscad total 0 1200.0
+value formula count 0 7.0
+value formula total 0 1200.0
+value formula area1 0 400.0
+value formula area2 0 400.0
+value formula area3 0 100.0
+value formula area4 0 100.0
+value formula area5 0 100.0
+value formula area6 0 70.0
+value formula area7 0 30.0
+value formula length 0 185.0
+value formula volume 0 2000.0
+end
+case thrown_solid
+why A block over a corner divides the faces where its skin meets them.
+param body 1 -10 -10 0 20 20 5
+param tool 3 4 2 3 20 20 20
+param pick 7 6 5
+param knife tool
+param extra 0 0 0 1
+kind numbers
+how openscad exact
+value opencascade count 0 9.0
+value opencascade length 0 212.0
+value opencascade total 0 1200.0
+value opencascade area1 0 400.0
+value opencascade x1 0 2.220446049250313e-16
+value opencascade y1 0 2.220446049250313e-16
+value opencascade z1 0 0.0
+value opencascade area2 0 352.0
+value opencascade x2 0 -0.9545454545454544
+value opencascade y2 0 -0.8181818181818185
+value opencascade z2 0 5.0
+value opencascade area3 0 100.0
+value opencascade x3 0 -10.0
+value opencascade y3 0 1.7763568394002506e-16
+value opencascade z3 0 2.5
+value opencascade area4 0 100.0
+value opencascade x4 0 2.220446049250313e-16
+value opencascade y4 0 -10.0
+value opencascade z4 0 2.5
+value opencascade area5 0 88.0
+value opencascade x5 0 -0.9545454545454544
+value opencascade y5 0 10.0
+value opencascade z5 0 2.2954545454545454
+value opencascade area6 0 84.0
+value opencascade x6 0 10.0
+value opencascade y6 0 -1.1428571428571428
+value opencascade z6 0 2.2142857142857144
+value opencascade area7 0 47.99999999999999
+value opencascade x7 0 7.0
+value opencascade y7 0 6.0
+value opencascade z7 0 5.0
+value opencascade area8 0 16.0
+value opencascade x8 0 10.0
+value opencascade y8 0 6.0
+value opencascade z8 0 4.0
+value opencascade area9 0 12.0
+value opencascade x9 0 7.0
+value opencascade y9 0 10.0
+value opencascade z9 0 4.0
+value opencascade volume 0 1999.9999999999995
+value opencascade piece 0 47.99999999999999
+value openscad piece 0 48.0
+value formula volume 0 2000.0
+end
+case thrown_solid_pin
+why A round pin through a plate marks a circle on top and below.
+param body 1 -10 -10 0 20 20 5
+param tool 4 1 2 -3 3 20
+param knife tool
+param extra 0 0 0 0
+kind numbers
+how openscad exact
+value opencascade count 0 8.0
+value opencascade length 0 217.6991118430775
+value opencascade total 0 1200.0
+value opencascade area1 0 371.7256661176919
+value opencascade x1 0 -0.0760623665769592
+value opencascade y1 0 -0.1521247331539179
+value opencascade z1 0 0.0
+value opencascade area2 0 371.7256661176919
+value opencascade x2 0 -0.0760623665769592
+value opencascade y2 0 -0.1521247331539179
+value opencascade z2 0 5.0
+value opencascade area3 0 100.0
+value opencascade x3 0 -10.0
+value opencascade y3 0 1.7763568394002506e-16
+value opencascade z3 0 2.5
+value opencascade area4 0 100.0
+value opencascade x4 0 2.220446049250313e-16
+value opencascade y4 0 -10.0
+value opencascade z4 0 2.5
+value opencascade area5 0 100.0
+value opencascade x5 0 2.220446049250313e-16
+value opencascade y5 0 10.0
+value opencascade z5 0 2.5
+value opencascade area6 0 100.0
+value opencascade x6 0 10.0
+value opencascade y6 0 1.7763568394002506e-16
+value opencascade z6 0 2.5
+value opencascade area7 0 28.274333882308124
+value opencascade x7 0 0.9999999999999994
+value opencascade y7 0 2.0000000000000004
+value opencascade z7 0 0.0
+value opencascade area8 0 28.274333882308124
+value opencascade x8 0 0.9999999999999994
+value opencascade y8 0 2.0000000000000004
+value opencascade z8 0 5.0
+value opencascade volume 0 1999.9999999999995
+value openscad volume 0.000572 2000.0
+value openscad total 0 1200.0
+value formula count 0 8.0
+value formula total 0 1200.0
+value formula area1 0 371.72566611769184
+value formula area2 0 371.72566611769184
+value formula area3 0 100.0
+value formula area4 0 100.0
+value formula area5 0 100.0
+value formula area6 0 100.0
+value formula area7 0 28.274333882308138
+value formula area8 0 28.274333882308138
+value formula length 0 217.6991118430775
+value formula volume 0 2000.0
+end
+case thrown_twice
+why A circle from a sketch, then a plane across it.
+param body 1 -10 -10 0 20 20 5
+param place 0 0 0 1 0 0 0 0 1
+param sketch 0 1 0 0 4 0 360
+param plane2 0 0 0 1 0 0
+param knife sketch
+param extra 0 0 1 0
+kind numbers
+how openscad exact
+value opencascade count 0 14.0
+value opencascade length 0 280.2654824574367
+value opencascade total 0 1200.0
+value opencascade area1 0 174.86725877128166
+value opencascade x1 0 -5.474628813078619
+value opencascade y1 0 0.0
+value opencascade z1 0 0.0
+value opencascade area2 0 174.86725877128166
+value opencascade x2 0 -5.474628813078619
+value opencascade y2 0 0.0
+value opencascade z2 0 5.0
+value opencascade area3 0 174.86725877128166
+value opencascade x3 0 5.474628813078619
+value opencascade y3 0 2.2348294781655016e-16
+value opencascade z3 0 0.0
+value opencascade area4 0 174.86725877128166
+value opencascade x4 0 5.474628813078619
+value opencascade y4 0 2.2348294781655016e-16
+value opencascade z4 0 5.0
+value opencascade area5 0 100.0
+value opencascade x5 0 -10.0
+value opencascade y5 0 1.7763568394002506e-16
+value opencascade z5 0 2.5
+value opencascade area6 0 100.0
+value opencascade x6 0 10.0
+value opencascade y6 0 1.7763568394002506e-16
+value opencascade z6 0 2.5
+value opencascade area7 0 50.0
+value opencascade x7 0 -5.0
+value opencascade y7 0 -10.0
+value opencascade z7 0 2.5
+value opencascade area8 0 50.0
+value opencascade x8 0 -5.0
+value opencascade y8 0 10.0
+value opencascade z8 0 2.5
+value opencascade area9 0 50.0
+value opencascade x9 0 5.0
+value opencascade y9 0 -10.0
+value opencascade z9 0 2.5
+value opencascade area10 0 50.0
+value opencascade x10 0 5.0
+value opencascade y10 0 10.0
+value opencascade z10 0 2.5
+value opencascade area11 0 25.13274122871835
+value opencascade x11 0 -1.6976527263135504
+value opencascade y11 0 -2.827159716856459e-16
+value opencascade z11 0 0.0
+value opencascade area12 0 25.13274122871835
+value opencascade x12 0 -1.6976527263135504
+value opencascade y12 0 -2.827159716856459e-16
+value opencascade z12 0 5.0
+value opencascade area13 0 25.13274122871834
+value opencascade x13 0 1.6976527263135504
+value opencascade y13 0 -2.82715971685646e-16
+value opencascade z13 0 0.0
+value opencascade area14 0 25.13274122871834
+value opencascade x14 0 1.6976527263135504
+value opencascade y14 0 -2.82715971685646e-16
+value opencascade z14 0 5.0
+value opencascade volume 0 2000.0
+value openscad volume 0.000572 2000.0
+value openscad total 0 1200.0
+value formula count 0 14.0
+value formula total 0 1200.0
+value formula area1 0 174.86725877128166
+value formula area2 0 174.86725877128166
+value formula area3 0 174.86725877128166
+value formula area4 0 174.86725877128166
+value formula area5 0 100.0
+value formula area6 0 100.0
+value formula area7 0 50.0
+value formula area8 0 50.0
+value formula area9 0 50.0
+value formula area10 0 50.0
+value formula area11 0 25.132741228718345
+value formula area12 0 25.132741228718345
+value formula area13 0 25.132741228718345
+value formula area14 0 25.132741228718345
+value formula volume 0 2000.0
+end
+case thrown_far_away
+why A plane through a block 5000 mm from the origin.
+param body 1 0 0 0 10 6 4
+param at 5000 5000 5000
+param plane 5003 5000 5000 1 0 0
+param knife plane
+param extra 1 0 0 0
+kind numbers
+cannot openscad OpenSCAD has no faces, and moving this body would only repeat its own text
+value opencascade count 0 10.0
+value opencascade length 0 100.0
+value opencascade total 0 247.99999999999997
+value opencascade area1 0 41.99999999999999
+value opencascade x1 0 5006.5
+value opencascade y1 0 5003.0
+value opencascade z1 0 5000.0
+value opencascade area2 0 41.99999999999999
+value opencascade x2 0 5006.5
+value opencascade y2 0 5003.0
+value opencascade z2 0 5004.0
+value opencascade area3 0 28.0
+value opencascade x3 0 5006.5
+value opencascade y3 0 5000.0
+value opencascade z3 0 5002.0
+value opencascade area4 0 28.0
+value opencascade x4 0 5006.5
+value opencascade y4 0 5006.0
+value opencascade z4 0 5002.0
+value opencascade area5 0 24.0
+value opencascade x5 0 5000.0
+value opencascade y5 0 5003.0
+value opencascade z5 0 5002.0
+value opencascade area6 0 24.0
+value opencascade x6 0 5010.0
+value opencascade y6 0 5003.0
+value opencascade z6 0 5002.0
+value opencascade area7 0 17.999999999999996
+value opencascade x7 0 5001.5
+value opencascade y7 0 5003.0
+value opencascade z7 0 5000.0
+value opencascade area8 0 17.999999999999996
+value opencascade x8 0 5001.5
+value opencascade y8 0 5003.0
+value opencascade z8 0 5004.0
+value opencascade area9 0 12.0
+value opencascade x9 0 5001.5
+value opencascade y9 0 5000.0
+value opencascade z9 0 5002.0
+value opencascade area10 0 12.0
+value opencascade x10 0 5001.5
+value opencascade y10 0 5006.0
+value opencascade z10 0 5002.0
+value opencascade volume 0 240.0
+value formula count 0 10.0
+value formula total 0 248.0
+value formula area1 0 42.0
+value formula area2 0 42.0
+value formula area3 0 28.0
+value formula area4 0 28.0
+value formula area5 0 24.0
+value formula area6 0 24.0
+value formula area7 0 18.0
+value formula area8 0 18.0
+value formula area9 0 12.0
+value formula area10 0 12.0
+value formula length 0 100.0
+value formula volume 0 240.0
+end
+case thrown_plane_thin_slice
+why A plane 0.01 mm inside an end of a block: a face very narrow.
+param body 1 0 0 0 10 6 4
+param plane 0.015625 0 0 1 0 0
+param knife plane
+param extra 0 0 0 0
+kind numbers
+how openscad exact
+value opencascade count 0 10.0
+value opencascade length 0 100.0
+value opencascade total 0 248.0
+value opencascade area1 0 59.90625
+value opencascade x1 0 5.0078125
+value opencascade y1 0 3.0
+value opencascade z1 0 0.0
+value opencascade area2 0 59.90625
+value opencascade x2 0 5.0078125
+value opencascade y2 0 3.0
+value opencascade z2 0 4.0
+value opencascade area3 0 39.9375
+value opencascade x3 0 5.0078125
+value opencascade y3 0 0.0
+value opencascade z3 0 2.0
+value opencascade area4 0 39.9375
+value opencascade x4 0 5.0078125
+value opencascade y4 0 6.0
+value opencascade z4 0 2.0
+value opencascade area5 0 24.0
+value opencascade x5 0 0.0
+value opencascade y5 0 3.0
+value opencascade z5 0 2.0
+value opencascade area6 0 24.0
+value opencascade x6 0 10.0
+value opencascade y6 0 3.0
+value opencascade z6 0 2.0
+value opencascade area7 0 0.09375
+value opencascade x7 0 0.0078125
+value opencascade y7 0 3.0
+value opencascade z7 0 0.0
+value opencascade area8 0 0.09375
+value opencascade x8 0 0.0078125
+value opencascade y8 0 3.0
+value opencascade z8 0 4.0
+value opencascade area9 0 0.0625
+value opencascade x9 0 0.0078125
+value opencascade y9 0 0.0
+value opencascade z9 0 2.0
+value opencascade area10 0 0.0625
+value opencascade x10 0 0.0078125
+value opencascade y10 0 6.0
+value opencascade z10 0 2.0
+value opencascade volume 0 240.0
+value openscad volume 0.000118 240.0
+value openscad total 0 248.0
+value formula count 0 10.0
+value formula total 0 248.0
+value formula area1 0 59.90625
+value formula area2 0 59.90625
+value formula area3 0 39.9375
+value formula area4 0 39.9375
+value formula area5 0 24.0
+value formula area6 0 24.0
+value formula area7 0 0.09375
+value formula area8 0 0.09375
+value formula area9 0 0.0625
+value formula area10 0 0.0625
+value formula length 0 100.0
+value formula volume 0 240.0
+end

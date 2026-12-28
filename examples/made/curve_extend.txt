@@ -1,0 +1,66 @@
+OK    curve_extend_coat_rack | Board | result solid, 427500.000000 mm3, 59920.000000 mm2, 6 faces, 12 edges
+OK    curve_extend_coat_rack | Plates | result solid, 3515.442179 mm3, 3154.159024 mm2, 15 faces, 10 edges
+OK    curve_extend_coat_rack | Start wire 1 | result solid, 2558.694723 mm3, 1539.080344 mm2, 3 faces, 2 edges
+OK    curve_extend_coat_rack | Start wire 2 | result solid, 2558.694723 mm3, 1539.080344 mm2, 3 faces, 2 edges
+OK    curve_extend_coat_rack | Start wire 3 | result solid, 2558.694723 mm3, 1539.080344 mm2, 3 faces, 2 edges
+OK    curve_extend_coat_rack | Start wire 4 | result solid, 2558.694723 mm3, 1539.080344 mm2, 3 faces, 2 edges
+OK    curve_extend_coat_rack | Added straight | result solid, 2047.779171 mm3, 1161.511404 mm2, 3 faces, 2 edges
+OK    curve_extend_coat_rack | Circle of the bend | tool solid, 140.394310 mm3, 561.577238 mm2, 1 faces, 0 edges
+OK    curve_extend_coat_rack | Added round | result solid, 2047.626952 mm3, 1161.373283 mm2, 3 faces, 2 edges
+OK    curve_extend_coat_rack | Added as it bends | result solid, 2047.771940 mm3, 1161.504723 mm2, 3 faces, 2 edges
+OK    curve_extend_coat_rack | Added up to the pin | result solid, 3257.904166 mm3, 1938.628573 mm2, 3 faces, 2 edges
+NOTE  curve_extend_coat_rack | First hook: length of the straight piece 40.000000 mm, expected 40.000000
+NOTE  curve_extend_coat_rack | First hook: from the joint to the tip 40.000000 mm, expected 40.000000
+NOTE  curve_extend_coat_rack | Second hook: radius of the added arc 28.449835 mm, expected 28.449835
+NOTE  curve_extend_coat_rack | Second hook: from the joint to the tip 36.785809 mm, expected 36.785809
+NOTE  curve_extend_coat_rack | Third hook: tip on the curve of the start wire 0.000000 mm, expected 0.000000
+NOTE  curve_extend_coat_rack | Third hook: length of the added piece 40.000000 mm, expected 40.000000
+NOTE  curve_extend_coat_rack | Fourth hook: height of the end 40.000000 mm, expected 40.000000
+NOTE  curve_extend_coat_rack | Fourth hook: length of the added piece 84.654950 mm
+OK    curve_extend_iron_gate | Left post | result solid, 11780.972451 mm3, 4869.468613 mm2, 3 faces, 2 edges
+OK    curve_extend_iron_gate | Right post | result solid, 11780.972451 mm3, 4869.468613 mm2, 3 faces, 2 edges
+OK    curve_extend_iron_gate | Bottom rail | result solid, 18849.555922 mm3, 7696.902001 mm2, 3 faces, 2 edges
+OK    curve_extend_iron_gate | Arch | result solid, 22064.993621 mm3, 8983.077224 mm2, 3 faces, 2 edges
+OK    curve_extend_iron_gate | Post knobs | result solid, 6107.256119 mm3, 2035.752040 mm2, 2 faces, 0 edges
+OK    curve_extend_iron_gate | Stub 1 | result solid, 1286.796351 mm3, 868.587537 mm2, 3 faces, 2 edges
+OK    curve_extend_iron_gate | Stub 2 | result solid, 1286.796351 mm3, 868.587537 mm2, 3 faces, 2 edges
+OK    curve_extend_iron_gate | Stub 3 | result solid, 1286.796351 mm3, 868.587537 mm2, 3 faces, 2 edges
+OK    curve_extend_iron_gate | Stub 4 | result solid, 1286.796351 mm3, 868.587537 mm2, 3 faces, 2 edges
+OK    curve_extend_iron_gate | Stub 5 | result solid, 1286.796351 mm3, 868.587537 mm2, 3 faces, 2 edges
+OK    curve_extend_iron_gate | Stub 6 | result solid, 1286.796351 mm3, 868.587537 mm2, 3 faces, 2 edges
+OK    curve_extend_iron_gate | Stub 7 | result solid, 1286.796351 mm3, 868.587537 mm2, 3 faces, 2 edges
+OK    curve_extend_iron_gate | Bend 1 | result solid, 2492.598223 mm3, 1622.213717 mm2, 3 faces, 2 edges
+OK    curve_extend_iron_gate | Bend 2 | result solid, 2492.598223 mm3, 1622.213717 mm2, 3 faces, 2 edges
+OK    curve_extend_iron_gate | Bend 3 | result solid, 2492.598223 mm3, 1622.213717 mm2, 3 faces, 2 edges
+OK    curve_extend_iron_gate | Bend 4 | result solid, 2492.598223 mm3, 1622.213717 mm2, 3 faces, 2 edges
+OK    curve_extend_iron_gate | Collars | result solid, 3084.251375 mm3, 2467.401100 mm2, 2 faces, 0 edges
+OK    curve_extend_iron_gate | Added to the bars | result solid, 28089.245206 mm3, 18006.156976 mm2, 21 faces, 14 edges
+OK    curve_extend_iron_gate | Underside of the arch | tool solid, 882.599745 mm3, 1771.482703 mm2, 3 faces, 2 edges
+OK    curve_extend_iron_gate | Added curls | result solid, 7077.379930 mm3, 4680.721726 mm2, 12 faces, 8 edges
+OK    curve_extend_iron_gate | Beads on the ends | result solid, 1852.986745 mm3, 1158.116716 mm2, 4 faces, 0 edges
+NOTE  curve_extend_iron_gate | Bar 1: height under the arch 210.000000 mm, expected 210.000000
+NOTE  curve_extend_iron_gate | Bar 3: height under the arch 193.750000 mm, expected 193.750000
+NOTE  curve_extend_iron_gate | Bar 5: height under the arch 179.648611 mm, expected 179.648611
+NOTE  curve_extend_iron_gate | Bar 7: height under the arch 161.177778 mm, expected 161.177778
+NOTE  curve_extend_iron_gate | Length of a curl 55.000000 mm, expected 55.000000
+NOTE  curve_extend_iron_gate | Radius of a curl 14.328578 mm, expected 14.328578
+OK    curve_extend_road_ramp | Ground | result solid, 296400.000000 mm3, 152800.000000 mm2, 6 faces, 12 edges
+OK    curve_extend_road_ramp | Main road | result solid, 81400.000000 mm3, 36700.000000 mm2, 6 faces, 12 edges
+OK    curve_extend_road_ramp | Far kerb | result solid, 4440.000000 mm3, 5204.000000 mm2, 6 faces, 12 edges
+OK    curve_extend_road_ramp | Lane marks | result solid, 194.400000 mm3, 961.200000 mm2, 54 faces, 108 edges
+OK    curve_extend_road_ramp | Ramp | result solid, 19185.086460 mm3, 9492.993268 mm2, 6 faces, 12 edges
+OK    curve_extend_road_ramp | Ramp kerbs | result solid, 3541.862116 mm3, 4199.381499 mm2, 12 faces, 24 edges
+OK    curve_extend_road_ramp | Drawn centre line | tool solid, 168.714586 mm3, 564.643937 mm2, 3 faces, 2 edges
+OK    curve_extend_road_ramp | Added ramp | result solid, 16023.749878 mm3, 7945.601468 mm2, 6 faces, 12 edges
+OK    curve_extend_road_ramp | Added kerbs | result solid, 2958.230747 mm3, 3509.328559 mm2, 12 faces, 24 edges
+OK    curve_extend_road_ramp | Joining lane | result solid, 14258.220308 mm3, 7060.074301 mm2, 6 faces, 12 edges
+OK    curve_extend_road_ramp | Lane kerb | result solid, 1316.143413 mm3, 1559.500649 mm2, 6 faces, 12 edges
+OK    curve_extend_road_ramp | Pillars | result solid, 36891.505142 mm3, 13458.510465 mm2, 27 faces, 18 edges
+NOTE  curve_extend_road_ramp | Sideways part of the direction on arrival 0.000000 , expected 0.000000
+NOTE  curve_extend_road_ramp | Turn of direction at the joint 0.000000 , expected 0.000000
+NOTE  curve_extend_road_ramp | Bend where the added piece begins 0.001469 , expected 0.001469
+NOTE  curve_extend_road_ramp | Place along the road where the ramp arrives 80.321382 mm
+NOTE  curve_extend_road_ramp | Length of the added centre line 124.095220 mm
+EQUAL   curve_extend_coat_rack | 14 solids, 450651.300043 mm3, 74653.499510 mm2
+EQUAL   curve_extend_iron_gate | 34 solids, 129665.581358 mm3, 67336.032629 mm2
+EQUAL   curve_extend_road_ramp | 29 solids, 476609.197956 mm3, 242890.590969 mm2

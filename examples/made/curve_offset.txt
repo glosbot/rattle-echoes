@@ -1,0 +1,60 @@
+OK    curve_offset_model_railway | Board | result solid, 780800.000000 mm3, 205504.000000 mm2, 6 faces, 12 edges
+OK    curve_offset_model_railway | Ballast bed | result solid, 147523.682033 mm3, 81138.025118 mm2, 10 faces, 24 edges
+OK    curve_offset_model_railway | Sleepers | result solid, 17248.000000 mm3, 27104.000000 mm2, 462 faces, 924 edges
+OK    curve_offset_model_railway | Rails | result solid, 17702.841844 mm3, 23603.789125 mm2, 20 faces, 48 edges
+OK    curve_offset_model_railway | Platform | result solid, 20160.000000 mm3, 7288.000000 mm2, 6 faces, 12 edges
+OK    curve_offset_model_railway | Engine: wheels | result solid, 763.407015 mm3, 848.230016 mm2, 12 faces, 8 edges
+OK    curve_offset_model_railway | Engine | result solid, 11339.064110 mm3, 3359.674588 mm2, 12 faces, 22 edges
+OK    curve_offset_model_railway | First wagon: wheels | result solid, 763.407015 mm3, 848.230016 mm2, 12 faces, 8 edges
+OK    curve_offset_model_railway | First wagon | result solid, 8731.175877 mm3, 2664.528755 mm2, 6 faces, 8 edges
+OK    curve_offset_model_railway | Second wagon: wheels | result solid, 763.407015 mm3, 848.230016 mm2, 12 faces, 8 edges
+OK    curve_offset_model_railway | Second wagon | result solid, 8731.175877 mm3, 2664.528755 mm2, 6 faces, 8 edges
+OK    curve_offset_model_railway | Trees | result solid, 25849.024354 mm3, 9690.302314 mm2, 12 faces, 6 edges
+NOTE  curve_offset_model_railway | Volume of the ballast 147523.682033 mm³, expected 147523.682033
+NOTE  curve_offset_model_railway | Outer rail longer than the inner one 125.663706 mm, expected 125.663706
+OK    curve_offset_spiral_stair | Floor | result solid, 494185.090780 mm3, 79922.117107 mm2, 3 faces, 2 edges
+OK    curve_offset_spiral_stair | Column | result solid, 249888.562852 mm3, 29801.147912 mm2, 3 faces, 2 edges
+OK    curve_offset_spiral_stair | Inner beam | result solid, 12067.316019 mm3, 6972.578197 mm2, 3 faces, 2 edges
+OK    curve_offset_spiral_stair | Outer beam | result solid, 28728.585046 mm3, 16493.303400 mm2, 3 faces, 2 edges
+OK    curve_offset_spiral_stair | Step 1 | result solid, 6587.492538 mm3, 4080.849971 mm2, 6 faces, 12 edges
+OK    curve_offset_spiral_stair | Step 2 | result solid, 6587.492538 mm3, 4080.849971 mm2, 6 faces, 12 edges
+OK    curve_offset_spiral_stair | Step 3 | result solid, 6587.492538 mm3, 4080.849971 mm2, 6 faces, 12 edges
+OK    curve_offset_spiral_stair | Step 4 | result solid, 6587.492538 mm3, 4080.849971 mm2, 6 faces, 12 edges
+OK    curve_offset_spiral_stair | Step 5 | result solid, 6587.492538 mm3, 4080.849971 mm2, 6 faces, 12 edges
+OK    curve_offset_spiral_stair | Step 6 | result solid, 6587.492538 mm3, 4080.849971 mm2, 6 faces, 12 edges
+OK    curve_offset_spiral_stair | Step 7 | result solid, 6587.492538 mm3, 4080.849971 mm2, 6 faces, 12 edges
+OK    curve_offset_spiral_stair | Step 8 | result solid, 6587.492538 mm3, 4080.849971 mm2, 6 faces, 12 edges
+OK    curve_offset_spiral_stair | Step 9 | result solid, 6587.492538 mm3, 4080.849971 mm2, 6 faces, 12 edges
+OK    curve_offset_spiral_stair | Step 10 | result solid, 6587.492538 mm3, 4080.849971 mm2, 6 faces, 12 edges
+OK    curve_offset_spiral_stair | Step 11 | result solid, 6587.492538 mm3, 4080.849971 mm2, 6 faces, 12 edges
+OK    curve_offset_spiral_stair | Step 12 | result solid, 6587.492538 mm3, 4080.849971 mm2, 6 faces, 12 edges
+OK    curve_offset_spiral_stair | Step 13 | result solid, 6587.492538 mm3, 4080.849971 mm2, 6 faces, 12 edges
+OK    curve_offset_spiral_stair | Step 14 | result solid, 6587.492538 mm3, 4080.849971 mm2, 6 faces, 12 edges
+OK    curve_offset_spiral_stair | Step 15 | result solid, 6587.492538 mm3, 4080.849971 mm2, 6 faces, 12 edges
+OK    curve_offset_spiral_stair | Step 16 | result solid, 6587.492538 mm3, 4080.849971 mm2, 6 faces, 12 edges
+OK    curve_offset_spiral_stair | Step 17 | result solid, 6587.492538 mm3, 4080.849971 mm2, 6 faces, 12 edges
+OK    curve_offset_spiral_stair | Step 18 | result solid, 6587.492538 mm3, 4080.849971 mm2, 6 faces, 12 edges
+OK    curve_offset_spiral_stair | Handrail | result solid, 24771.075882 mm3, 15310.105212 mm2, 3 faces, 2 edges
+OK    curve_offset_spiral_stair | Posts | result solid, 4863.185428 mm3, 5089.380099 mm2, 27 faces, 18 edges
+OK    curve_offset_spiral_stair | Walking line | mark solid, 2561.371519 mm3, 4108.011924 mm2, 3 faces, 2 edges
+NOTE  curve_offset_spiral_stair | Length of the outer beam 746.497369 mm, expected 746.497370
+NOTE  curve_offset_spiral_stair | Length of the inner beam 313.562941 mm, expected 313.562941
+OK    curve_offset_neon_sign | Panel | result solid, 441207.185066 mm3, 153382.442149 mm2, 10 faces, 24 edges
+OK    curve_offset_neon_sign | Frame | result solid, 675819.467106 mm3, 177902.831250 mm2, 10 faces, 24 edges
+OK    curve_offset_neon_sign | Drawn curves | mark solid, 2651.552726 mm3, 5321.955016 mm2, 9 faces, 6 edges
+OK    curve_offset_neon_sign | Heart | result solid, 14688.293174 mm3, 9905.292378 mm2, 6 faces, 4 edges
+OK    curve_offset_neon_sign | Inner heart | result solid, 12251.829966 mm3, 8280.983863 mm2, 6 faces, 4 edges
+OK    curve_offset_neon_sign | Outer heart | result solid, 16785.463147 mm3, 11303.405833 mm2, 6 faces, 4 edges
+OK    curve_offset_neon_sign | Waves | result solid, 14958.445769 mm3, 10085.394344 mm2, 6 faces, 4 edges
+OK    curve_offset_neon_sign | Caps | result solid, 10423.050442 mm3, 7093.464884 mm2, 48 faces, 32 edges
+NOTE  curve_offset_neon_sign | Inner tube, right: smallest distance from the drawn curve 12.999999 mm, expected 13.000000
+NOTE  curve_offset_neon_sign | Inner tube, right: largest distance from the drawn curve 13.000005 mm, expected 13.000000
+NOTE  curve_offset_neon_sign | Outer tube, right: smallest distance from the drawn curve 12.999999 mm, expected 13.000000
+NOTE  curve_offset_neon_sign | Outer tube, right: largest distance from the drawn curve 13.000005 mm, expected 13.000000
+NOTE  curve_offset_neon_sign | Inner tube, left: smallest distance from the drawn curve 12.999999 mm, expected 13.000000
+NOTE  curve_offset_neon_sign | Inner tube, left: largest distance from the drawn curve 13.000005 mm, expected 13.000000
+NOTE  curve_offset_neon_sign | Outer tube, left: smallest distance from the drawn curve 12.999999 mm, expected 13.000000
+NOTE  curve_offset_neon_sign | Outer tube, left: largest distance from the drawn curve 13.000005 mm, expected 13.000000
+EQUAL   curve_offset_model_railway | 103 solids, 1040375.185157 mm3, 365561.538706 mm2
+EQUAL   curve_offset_neon_sign | 26 solids, 1186133.731760 mm3, 377953.790003 mm2
+EQUAL   curve_offset_spiral_stair | 32 solids, 933078.684084 mm3, 227043.933119 mm2

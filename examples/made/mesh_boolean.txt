@@ -1,0 +1,41 @@
+OK    mesh_boolean_mountain | Mountain before the tunnel | before solid, 103607.792388 mm3, 17099.983152 mm2, 202 faces, 341 edges
+OK    mesh_boolean_mountain | Tunnel tool | tool solid, 29802.500000 mm3, 8292.053973 mm2, 11 faces, 27 edges
+OK    mesh_boolean_mountain | Snow cloud | tool solid, 1159800.160244 mm3, 69536.506753 mm2, 29 faces, 56 edges
+OK    mesh_boolean_mountain | Rock | result solid, 79898.708885 mm3, 16859.892879 mm2, 208 faces, 423 edges
+OK    mesh_boolean_mountain | Snow | result solid, 10141.684366 mm3, 3586.628028 mm2, 89 faces, 174 edges
+OK    mesh_boolean_mountain | Board | result solid, 52166.400000 mm3, 25630.400000 mm2, 6 faces, 12 edges
+OK    mesh_boolean_mountain | Rails | result solid, 322.560000 mm3, 1080.960000 mm2, 12 faces, 24 edges
+OK    mesh_boolean_mountain | Sleepers | result solid, 696.960000 mm3, 1911.360000 mm2, 132 faces, 264 edges
+OK    mesh_boolean_mountain | Firs | result solid, 2284.648376 mm3, 2210.666875 mm2, 120 faces, 280 edges
+OK    mesh_boolean_mountain | Engine | result solid, 533.392784 mm3, 635.991059 mm2, 49 faces, 128 edges
+OK    mesh_boolean_mountain | Wheels | result solid, 56.899584 mm3, 171.733524 mm2, 84 faces, 216 edges
+NOTE  mesh_boolean_mountain | Snow and rock together 90040.393252 mm³, expected 90040.393252
+NOTE  mesh_boolean_mountain | Mountain with the tunnel 90040.393252 mm³, expected 90040.393252
+NOTE  mesh_boolean_mountain | Triangles of the mountain 344.000000 
+OK    mesh_boolean_gem | Mount before the seat | before solid, 1360.680651 mm3, 1432.940782 mm2, 351 faces, 830 edges
+OK    mesh_boolean_gem | Ring | result solid, 1200.320461 mm3, 1468.538386 mm2, 403 faces, 962 edges
+OK    mesh_boolean_gem | Facets of the first stone | result surface, 0.000000 mm3, 268.857506 mm2, 24 faces, 72 edges
+OK    mesh_boolean_gem | Facets of the second stone | result surface, 0.000000 mm3, 138.499114 mm2, 25 faces, 80 edges
+OK    mesh_boolean_gem | First stone | result solid, 684.487378 mm3, 418.647531 mm2, 25 faces, 48 edges
+OK    mesh_boolean_gem | Second stone | result solid, 733.296149 mm3, 445.370306 mm2, 25 faces, 48 edges
+NOTE  mesh_boolean_gem | Volume of the stone 653.670816 mm³, expected 653.670816
+NOTE  mesh_boolean_gem | Volume of the mount 1200.320461 mm³, expected 1200.320461
+NOTE  mesh_boolean_gem | Triangles of the stone 110.000000 
+OK    mesh_boolean_grip | Handle without flutes | before solid, 49399.326920 mm3, 8003.644781 mm2, 100 faces, 210 edges
+OK    mesh_boolean_grip | Tool 1 | tool solid, 3224.002109 mm3, 1503.342697 mm2, 32 faces, 70 edges
+OK    mesh_boolean_grip | Tool 2 | tool solid, 3224.002109 mm3, 1503.342697 mm2, 32 faces, 70 edges
+OK    mesh_boolean_grip | Tool 3 | tool solid, 3224.002109 mm3, 1503.342697 mm2, 32 faces, 70 edges
+OK    mesh_boolean_grip | Tool 4 | tool solid, 3224.002109 mm3, 1503.342697 mm2, 32 faces, 70 edges
+OK    mesh_boolean_grip | Tool 5 | tool solid, 3224.002109 mm3, 1503.342697 mm2, 32 faces, 70 edges
+OK    mesh_boolean_grip | Tool 6 | tool solid, 3224.002109 mm3, 1503.342697 mm2, 32 faces, 70 edges
+OK    mesh_boolean_grip | Tool 7 | tool solid, 3647.699001 mm3, 1761.495671 mm2, 8 faces, 18 edges
+OK    mesh_boolean_grip | Handle | result solid, 36398.340626 mm3, 9494.044510 mm2, 169 faces, 414 edges
+OK    mesh_boolean_grip | Soft rings | result solid, 9434.066067 mm3, 4144.607939 mm2, 66 faces, 158 edges
+OK    mesh_boolean_grip | Blade | result solid, 7288.550503 mm3, 3469.717929 mm2, 10 faces, 24 edges
+OK    mesh_boolean_grip | Handle cut in half | result solid, 22916.203347 mm3, 6498.705285 mm2, 91 faces, 217 edges
+NOTE  mesh_boolean_grip | Red and black together 45832.406693 mm³, expected 45832.406693
+NOTE  mesh_boolean_grip | Triangles of the handle 420.000000 
+NOTE  mesh_boolean_grip | Volume of the half 22916.203347 mm³, expected 22916.203347
+EQUAL   mesh_boolean_gem | 3 solids, 2618.103988 mm3, 2332.556223 mm2
+EQUAL   mesh_boolean_grip | 7 solids, 76037.160542 mm3, 23607.075664 mm2
+EQUAL   mesh_boolean_mountain | 40 solids, 146101.253996 mm3, 52087.632365 mm2

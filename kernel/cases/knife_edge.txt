@@ -1,0 +1,71 @@
+case knife_edge
+why A wedge that ends at 0.06 degrees.
+solid a 8 12
+v 0 0 0
+v 100 0 0
+v 0 20 0
+v 100 20 0
+v 0 0 10
+v 100 0 10
+v 0 20 10
+v 100 20 10
+t 0 2 3
+t 0 3 1
+t 4 5 7
+t 4 7 6
+t 0 1 5
+t 0 5 4
+t 1 3 7
+t 1 7 5
+t 3 2 6
+t 3 6 7
+t 2 0 4
+t 2 4 6
+solid b 6 8
+v 0 0 5
+v 100 0 5
+v 100 0 4.899999618530273
+v 0 20 5
+v 100 20 5
+v 100 20 4.899999618530273
+t 2 1 0
+t 3 4 5
+t 0 1 4
+t 0 4 3
+t 1 2 5
+t 1 5 4
+t 2 0 3
+t 2 3 5
+result cut a b
+volume 19899.999618530273
+area 10388.000954231013
+centre 49.91624758510329 10 5.000167505468774
+box 0 0 0 100 20 10
+bodies 2
+cavities 0
+faces 12
+body 9899.999618530273 49.83164918295796 10 2.475084080362193
+body 10000 50 10 7.5
+result cut b a
+volume 0
+area 0
+bodies 0
+cavities 0
+faces 0
+result join a b
+volume 20000
+area 6400
+centre 50 10 5
+box 0 0 0 100 20 10
+bodies 1
+cavities 0
+faces 6
+result common a b
+volume 100.00038146972656
+area 4012.0010457837466
+centre 66.66666666666667 10 4.966666539510091
+box 0 0 4.899999618530273 100 20 5
+bodies 1
+cavities 0
+faces 5
+end

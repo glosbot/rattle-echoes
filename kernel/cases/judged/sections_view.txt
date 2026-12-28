@@ -1,0 +1,383 @@
+# Written by judges/judge.py on 2026-12-25. Do not change it by hand.
+operation sections_view
+about Section view: the flat areas with holes that a plane cuts out of a body.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case block
+why A block cut level: a rectangle.
+param parts 1 40 30 20 0 0 0
+param origin 0 0 7
+param up 0 0 1
+param along 1 0 0
+kind numbers
+how openscad exact
+value opencascade area 0 1200.0
+value opencascade border 0 140.0
+value opencascade centre 0 20.0 15.0 0.0
+value opencascade box 0 0.0 0.0 0.0 40.0 30.0 0.0
+value opencascade areas 0 1.0
+value opencascade holes 0 0.0
+value openscad area 0.000542 1200.0
+value openscad border 0 140.0
+value openscad centre 1.91e-06 20.0 15.0 0.0
+value openscad box 4.77e-07 0.0 0.0 0.0 40.0 30.0 0.0
+value formula area 0 1200.0
+value formula border 0 140.0
+value formula centre 0 20.0 15.0 0.0
+end
+case block_through_corner_region
+why A cube cut square to its long diagonal through the middle: a regular hexagon.
+param parts 1 20 20 20 0 0 0
+param origin 10 10 10
+param up 1 1 1
+param along 1 -1 0
+kind numbers
+how openscad exact
+value opencascade area 0 519.6152422706634
+value opencascade border 0 84.85281374238565
+value opencascade centre 0 2.324648225317018e-16 1.1712211580586055e-15 0.0
+value opencascade box 0 -14.142135623730955 -12.247448713915894 0.0 14.142135623730955 12.2474487139159 0.0
+value opencascade areas 0 1.0
+value opencascade holes 0 0.0
+value openscad area 0.000335 519.6152104713838
+value openscad border 0 84.85281114598547
+value openscad centre 1.91e-06 0.0 0.0 0.0
+value openscad box 4.77e-07 -14.142135620117188 -12.247447967529297 0.0 14.142135620117188 12.247447967529297 0.0
+value formula area 0 519.6152422706632
+value formula border 0 84.8528137423857
+end
+case housing_upright
+why A housing with a post, a bore and a cross hole, cut along its axis: areas inside of areas.
+param parts 1 60 40 30 -30 -20 0
+param parts -1 52 32 26 -26 -16 4
+param parts 2 9 9 30 0 0 4 0 0 1
+param parts -2 5 5 40 0 0 -2 0 0 1
+param parts -2 4 4 80 -40 0 20 1 0 0
+param origin 0 0.5 0
+param up 0 -1 0
+param along 1 0 0
+kind numbers
+how openscad extrapolated from 96, 192 and 384 facets
+value opencascade area 0 521.6970210505865
+value opencascade border 0 308.6468724717761
+value opencascade centre 0 -4.031471166184709e-15 11.435107628552416 0.0
+value opencascade box 0 -30.0 0.0 0.0 30.0 34.0 0.0
+value opencascade areas 0 6.0
+value opencascade holes 0 0.0
+value openscad area 0.00733 521.7031447857779
+value openscad border 0.000725 308.6483973333333
+value openscad centre 7.49e-05 2.938948193644564e-16 11.435170951590441 0.0
+end
+case housing_level
+why The same level through the cross hole: arcs and lines in one border.
+param parts 1 60 40 30 -30 -20 0
+param parts -1 52 32 26 -26 -16 4
+param parts 2 9 9 30 0 0 4 0 0 1
+param parts -2 5 5 40 0 0 -2 0 0 1
+param parts -2 4 4 80 -40 0 20 1 0 0
+param origin 0 0 21
+param up 0 0 1
+param along 1 0 0
+kind numbers
+how openscad extrapolated from 96, 192 and 384 facets
+value opencascade area 0 783.7643627492835
+value opencascade border 0 427.09126913568855
+value opencascade centre 0 2.01816910027557e-15 3.5565377893916648e-12 0.0
+value opencascade box 0 -30.0 -20.0 0.0 30.0 20.0 0.0
+value opencascade areas 0 4.0
+value opencascade holes 0 0.0
+value openscad area 0.00108 783.7648581900594
+value openscad border 0.000304 427.09284576275496
+value openscad centre 6.4e-17 1.1918406756023986e-16 -4.200138848790755e-17 0.0
+end
+case cylinder_aslant
+why A cylinder cut aslant: a whole ellipse.
+param parts 2 10 10 60 0 0 -30 0 0 1
+param origin 0 0 3
+param up 0 1 2
+param along 1 0 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade area 0 351.2407365520364
+value opencascade border 0 66.59167221565352
+value opencascade centre 0 -1.7763568394002505e-15 -3.5933129554506776e-16 0.0
+value opencascade box 0 -10.0 -11.180339887498949 0.0 10.0 11.180339887498949 0.0
+value opencascade areas 0 1.0
+value opencascade holes 0 0.0
+value openscad area 5.24e-05 351.2406680348955
+value openscad border 1.09e-05 66.59167517980264
+value openscad centre 8.8e-07 -4.095817151752984e-17 4.026262530864379e-06 0.0
+value formula area 0 351.24073655203637
+value formula centre 0 0.0 0.0 0.0
+end
+case cone_parabola
+why A cone cut along one of its lines: a parabola and the line on the bottom.
+param parts 2 10 0 10 0 0 0 0 0 1
+param origin 5 0 0
+param up 1 0 1
+param along 0 1 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade area 0 122.47448713915892
+value opencascade border 0 45.99032107833264
+value opencascade centre 0 -1.3386226558068639e-16 4.242640687119287 0.0
+value opencascade box 0 -8.66025403784439 -7.105427357601002e-15 0.0 8.660254037844387 10.606601717798215 0.0
+value opencascade areas 0 1.0
+value opencascade holes 0 0.0
+value openscad area 6.25e-05 122.4745130054298
+value openscad border 5.93e-06 45.99031444812799
+value openscad centre 3.45e-06 2.79158505434947e-17 4.242641285528046 0.0
+value formula area 0 122.47448713915892
+end
+case cone_hyperbola
+why A cone cut beside its axis: a hyperbola.
+param parts 2 12 0 24 0 0 0 0 0 1
+param origin 0 3 0
+param up 0 -1 0
+param along 1 0 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade area 0 241.712933686814
+value opencascade border 0 66.80685123211305
+value opencascade centre 0 -2.9010975818407306e-15 6.6950839985928505 0.0
+value opencascade box 0 -11.61895003862225 -7.105427357601002e-15 0.0 11.618950038622254 18.000000000000004 0.0
+value opencascade areas 0 1.0
+value opencascade holes 0 0.0
+value openscad area 0.000373 241.71233723995334
+value formula area 0 241.71293368681393
+end
+case ball
+why A ball beside its middle: a circle.
+param parts 3 10 1 2 3
+param origin 1 2 9
+param up 1 2 3
+param along 3 0 -1
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade area 0 241.4538353759012
+value opencascade border 0 55.083558178389694
+value opencascade centre 0 1.8973665961010262 3.0425553170226585 0.0
+value opencascade box 0 -6.86945397107969 -5.724265250158059 0.0 10.664187163281744 11.809375884203376 0.0
+value opencascade areas 0 1.0
+value opencascade holes 0 0.0
+value openscad area 5.06e-05 241.45233127189107
+value openscad border 3.97e-05 55.083296283669874
+value openscad centre 3.14e-05 1.8973317112413741 3.042496605765926 0.0
+value formula area 0 241.45383537590126
+value formula border 0 55.0835581783897
+end
+case ring_across
+why A ring cut through its axis: two circles.
+param parts 4 20 5 0 0 0 0 0 1
+param origin 0 0 0
+param up 0 1 0
+param along 1 0 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade area 0 157.07963267948975
+value opencascade border 0 62.831853071795855
+value opencascade centre 0 -5.790023100122025e-15 4.85483569350668e-17 0.0
+value opencascade box 0 -25.0 -5.0 0.0 25.0 5.0 0.0
+value opencascade areas 0 2.0
+value opencascade holes 0 0.0
+value openscad area 2.45e-05 157.0793273662399
+value openscad border 8.33e-06 62.83179317346036
+value openscad centre 5.29e-17 -1.02128766050206e-17 -1.1887424339136105e-16 0.0
+value formula area 0 157.07963267948966
+value formula border 0 62.83185307179586
+value formula areas 0 2.0
+value formula holes 0 0.0
+end
+case ring_aslant
+why A ring cut by a plane that leans: a curve without a name.
+param parts 4 20 5 0 0 0 0 0 1
+param origin 2 0 1
+param up 1 0 6
+param along 0 1 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade area 0 1026.858994882678
+value opencascade border 0 250.2399281649859
+value opencascade centre 0 2.417959916749082e-09 -1.0958321519711163 0.0
+value opencascade box 0 -24.841865547441916 -22.51384583092156 0.0 24.84186554672021 23.48839725135087 0.0
+value opencascade areas 0 1.0
+value opencascade holes 0 1.0
+value openscad area 0.00237 1026.8607652661124
+value openscad border 0.00014 250.24009998196385
+value openscad centre 3.01e-05 -3.924930192110145e-06 -1.0959770518066512 0.0
+end
+case ring_level
+why A ring cut level above its middle: an area with a hole.
+param parts 4 20 5 0 0 0 0 0 1
+param origin 0 0 2.5
+param up 0 0 1
+param along 1 0 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade area 0 1088.279618540531
+value opencascade border 0 251.32741228718345
+value opencascade centre 0 -1.0658141036401503e-14 1.3692966699160946e-15 0.0
+value opencascade box 0 -24.330127018922195 -24.330127018922195 0.0 24.330127018922195 24.330127018922195 0.0
+value opencascade areas 0 1.0
+value opencascade holes 0 1.0
+value openscad area 0.000432 1088.2806493518576
+value openscad border 3.75e-05 251.32742418308035
+value openscad centre 4.47e-17 -2.0460328962598397e-16 -1.0273305166851737e-16 0.0
+value formula area 0 1088.2796185405307
+value formula areas 0 1.0
+value formula holes 0 1.0
+end
+case ring_just_below_top
+why A ring cut just below its top: a very thin band.
+param parts 4 20 5 0 0 0 0 0 1
+param origin 0 0 4.999
+param up 0 0 1
+param along 1 0 0
+kind numbers
+cannot openscad a strip of 0.2 mm needs far more facets than it can take
+value opencascade area 0 25.13148456024453
+value opencascade border 0 251.32741228718345
+value opencascade centre 0 -3.0553337637684303e-13 1.3985922837816688e-13 0.0
+value opencascade box 0 -20.099994999875015 -20.099994999875015 0.0 20.099994999875015 20.099994999875015 0.0
+value opencascade areas 0 1.0
+value opencascade holes 0 1.0
+value formula area 0 25.131484560244548
+end
+case oval_cylinder
+why A cylinder over an ellipse cut aslant: a spline surface whose cut is an ellipse.
+param parts 5 10 6 40 0 0 -20
+param origin 0 0 1
+param up 1 0 3
+param along 0 1 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade area 0 198.6917641064903
+value opencascade border 0 52.94863257992674
+value opencascade centre 0 -1.4586291334384903e-09 2.649183983294279e-09 0.0
+value opencascade box 0 -6.000000042691224 -10.540925633895752 0.0 6.000000076515427 10.540925741180201 0.0
+value opencascade areas 0 1.0
+value opencascade holes 0 0.0
+value openscad area 3.26e-05 198.6916709590437
+value openscad border 8.18e-06 52.948642455362204
+value openscad centre 1.76e-07 7.103726022056599e-19 -1.118592881237335e-06 0.0
+value formula area 0 198.691765315922
+end
+case free_profile_aslant
+why A free profile cut aslant.
+param parts 7 40 -20 12 -3 16 18 -8 22 -12 0
+param origin 0 0 2
+param up 1 1 4
+param along 1 0 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade area 0 336.6535384968229
+value opencascade border 0 71.71200676599902
+value opencascade centre 0 1.2704696697276736 5.663686610701573 0.0
+value opencascade box 0 -12.347898230260636 -2.3647224441043284 0.0 12.808784291178405 15.295694666776905 0.0
+value opencascade areas 0 1.0
+value opencascade holes 0 0.0
+value openscad area 4.84e-05 336.6530313008085
+value openscad border 9.03e-06 71.71198183830715
+value openscad centre 9.24e-07 1.2704733369154888 5.663683981657817 0.0
+end
+case vase_upright
+why A body turned from a free curve, cut beside its axis.
+param parts 8 3 10 0 22 8 4 16 9 30
+param origin 0 4 0
+param up 0 -1 0
+param along 1 0 0
+kind numbers
+cannot openscad a plane beside the axis meets its facets at other places for each number of them
+value opencascade area 0 605.9314030924972
+value opencascade border 0 100.99569322707185
+value opencascade centre 0 -9.183531480219534e-16 13.206026741083791 0.0
+value opencascade box 0 -13.632836941525412 -1e-07 0.0 13.632836941525408 30.0000001 0.0
+value opencascade areas 0 1.0
+value opencascade holes 0 0.0
+end
+case vase_through_axis
+why The same cut through its axis: the curve itself.
+param parts 8 3 10 0 22 8 4 16 9 30
+param origin 0 0 0
+param up 0 -1 0
+param along 1 0 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade area 0 474.0000000189253
+value opencascade border 0 151.77468163918536
+value opencascade centre 0 -5.767808171772711e-10 12.879204339906256 0.0
+value opencascade box 0 -14.20754177144739 -1e-07 0.0 14.207541771518537 30.000000100000076 0.0
+value opencascade areas 0 2.0
+value opencascade holes 0 0.0
+value openscad area 6.49e-05 473.9996900995377
+value openscad border 2.04e-05 151.77469410291667
+value openscad centre 2.01e-06 -2.929342239130024e-16 12.879199087687478 0.0
+end
+case vase_aslant
+why The same cut aslant.
+param parts 8 3 10 0 22 8 4 16 9 30
+param origin 0 0 14
+param up 1 0 3
+param along 0 1 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade area 0 424.1024140160412
+value opencascade border 0 94.9397131997871
+value opencascade centre 0 4.130684095322532e-10 -2.1187831982121903 0.0
+value opencascade box 0 -11.661055977271506 -14.318931509894083 0.0 11.6610559772565 10.44225825161759 0.0
+value opencascade areas 0 1.0
+value opencascade holes 0 1.0
+value openscad area 0.000397 424.1011033364496
+value openscad border 6e-05 94.93955536557117
+value openscad centre 1.71e-06 1.1542687033601874e-06 -2.1187936681462873 0.0
+end
+case above
+why A plane that passes above the body cuts nothing.
+param parts 1 40 30 20 0 0 0
+param origin 0 0 21
+param up 0 0 1
+param along 1 0 0
+kind nothing
+cannot openscad its projection() ends in an error where nothing is cut
+end
+case far_away
+why A drilled block ten metres from the origin: digits must not get lost.
+param parts 1 40 30 20 10000 -10000 5000
+param parts -2 6 6 30 10020 -9985 4995 0 0 1
+param origin 10000 -10000 5011
+param up 0 0 1
+param along 1 0 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade area 0 1086.9026644707676
+value opencascade border 0 177.6991118430775
+value opencascade centre 0 20.0 15.000000000000002 0.0
+value opencascade box 0 0.0 0.0 0.0 40.0 30.0 0.0
+value opencascade areas 0 1.0
+value opencascade holes 0 1.0
+value openscad area 0.000186 1086.9023696568668
+value openscad border 2.95e-05 177.69916246676945
+value openscad centre 2.42e-06 20.0 14.99999979336579 0.0
+value formula area 0 1086.9026644707674
+value formula border 0 177.6991118430775
+value formula centre 0 20.0 15.0 0.0
+end
+case tiny_hole_in_huge_plate
+why A hole of 0.02 mm in a plate of two metres: it must not be lost.
+param parts 1 2000 1000 10 0 0 0
+param parts -2 0.01 0.01 20 700 300 -5 0 0 1
+param origin 0 0 5
+param up 0 0 1
+param along 1 0 0
+kind numbers
+cannot openscad with facets the hole is right, but its share of the area is below what the limit sees
+value opencascade area 0 1999999.9996858411
+value opencascade border 0 6000.062831853072
+value opencascade centre 0 1000.0000000471239 500.00000003141594 0.0
+value opencascade box 0 0.0 0.0 0.0 2000.0 1000.0 0.0
+value opencascade areas 0 1.0
+value opencascade holes 0 1.0
+value formula area 0 1999999.9996858407
+value formula border 0 6000.062831853072
+value formula holes 0 1.0
+end

@@ -1,0 +1,42 @@
+OK    surface_offset_phone_case | Case without openings | before solid, 41400.832067 mm3, 34140.252686 mm2, 58 faces, 120 edges
+OK    surface_offset_phone_case | Phone | result solid, 84623.990105 mm3, 21761.286256 mm2, 26 faces, 56 edges
+OK    surface_offset_phone_case | Camera plate | result solid, 384.658401 mm3, 1338.414138 mm2, 10 faces, 24 edges
+OK    surface_offset_phone_case | Lens rings | result solid, 76.353268 mm3, 327.228291 mm2, 12 faces, 12 edges
+OK    surface_offset_phone_case | Lenses | result solid, 45.904952 mm3, 255.411483 mm2, 9 faces, 6 edges
+OK    surface_offset_phone_case | Keys | result solid, 31.200000 mm3, 184.160000 mm2, 12 faces, 24 edges
+OK    surface_offset_phone_case | Skin at the gap | result surface, 0.000000 mm3, 15182.647859 mm2, 25 faces, 56 edges
+OK    surface_offset_phone_case | Case, turned over | result solid, 37977.706246 mm3, 32201.067569 mm2, 95 faces, 234 edges
+OK    surface_offset_phone_case | Case, sliced | result solid, 40350.181467 mm3, 16452.572587 mm2, 18 faces, 48 edges
+OK    surface_offset_phone_case | Phone, sliced | result solid, 96484.375000 mm3, 17227.633476 mm2, 10 faces, 24 edges
+NOTE  surface_offset_phone_case | Area of the skin at the gap 15182.647859 mm², expected 15182.647859
+NOTE  surface_offset_phone_case | Plastic in the case before the openings 41400.832067 mm³, expected 41400.832067
+NOTE  surface_offset_phone_case | Outer length of the case 149.000000 mm
+OK    surface_offset_rowing_boat | Hull | result surface, 0.000000 mm3, 17413.873460 mm2, 1 faces, 4 edges
+OK    surface_offset_rowing_boat | Back part of the hull | tool surface, 0.000000 mm3, 8987.421065 mm2, 1 faces, 4 edges
+OK    surface_offset_rowing_boat | Lining | result surface, 0.000000 mm3, 7540.462559 mm2, 1 faces, 4 edges
+OK    surface_offset_rowing_boat | Frames | result solid, 6732.508995 mm3, 7998.593827 mm2, 36 faces, 72 edges
+OK    surface_offset_rowing_boat | Stern board | result solid, 4260.038528 mm3, 3297.227952 mm2, 4 faces, 6 edges
+OK    surface_offset_rowing_boat | Bow board | result solid, 3400.375134 mm3, 2660.135606 mm2, 4 faces, 6 edges
+OK    surface_offset_rowing_boat | Rails | result solid, 2770.328294 mm3, 3495.080269 mm2, 6 faces, 4 edges
+OK    surface_offset_rowing_boat | Seats | result solid, 2671.785850 mm3, 2771.785850 mm2, 12 faces, 24 edges
+NOTE  surface_offset_rowing_boat | Space between hull and lining 5.000000 mm, expected 5.000000
+NOTE  surface_offset_rowing_boat | Area of the hull 17413.873460 mm²
+OK    surface_offset_water_tank | Shape of the tank | before solid, 1558388.093777 mm3, 71739.938637 mm2, 4 faces, 3 edges
+OK    surface_offset_water_tank | Skin of the tank | tool surface, 0.000000 mm3, 71739.938637 mm2, 4 faces, 3 edges
+OK    surface_offset_water_tank | Skin at the jacket | tool surface, 0.000000 mm3, 121789.815053 mm2, 4 faces, 3 edges
+OK    surface_offset_water_tank | Tank wall | result solid, 159885.721949 mm3, 108162.701282 mm2, 10 faces, 24 edges
+OK    surface_offset_water_tank | Insulation | result solid, 925586.914764 mm3, 125883.453274 mm2, 10 faces, 24 edges
+OK    surface_offset_water_tank | Jacket | result solid, 124638.978357 mm3, 126003.136301 mm2, 9 faces, 18 edges
+OK    surface_offset_water_tank | Heating coil | result solid, 87938.175214 mm3, 39083.633428 mm2, 5 faces, 0 edges
+OK    surface_offset_water_tank | Outlet pipe | result solid, 5145.928767 mm3, 3826.459852 mm2, 4 faces, 4 edges
+OK    surface_offset_water_tank | Collar | result solid, 2733.185609 mm3, 2004.336113 mm2, 4 faces, 4 edges
+OK    surface_offset_water_tank | Base plate | result solid, 168992.552022 mm3, 46369.907567 mm2, 3 faces, 2 edges
+OK    surface_offset_water_tank | Feet | result solid, 15682.830527 mm3, 5127.079211 mm2, 9 faces, 6 edges
+NOTE  surface_offset_water_tank | Area of the skin 71739.938637 mm², expected 71739.938637
+NOTE  surface_offset_water_tank | Area of the moved skin 121789.815053 mm², expected 121789.815052
+NOTE  surface_offset_water_tank | Insulation 1448744.736152 mm³, expected 1448744.736152
+NOTE  surface_offset_water_tank | Metal of the jacket 249277.956714 mm³, expected 249277.956714
+NOTE  surface_offset_water_tank | Outer diameter 164.000000 mm
+EQUAL   surface_offset_phone_case | 13 solids, 259974.369440 mm3, 89747.773800 mm2
+EQUAL   surface_offset_rowing_boat | 12 solids, 19835.035468 mm3, 20222.823614 mm2
+EQUAL   surface_offset_water_tank | 14 solids, 1490604.287242 mm3, 456460.707028 mm2

@@ -1,0 +1,611 @@
+# Written by judges/judge.py on 2026-12-25. Do not change it by hand.
+operation curves_meet
+about All points where two curves, or a curve and a surface meet, and the pieces in which they lie on each other.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case line_and_circle
+why Through a circle.
+param a_kind line
+param a 3 -20 0 3 20 0
+param b_kind circle
+param b 0 0 0 0 0 1 1 0 0 5 0 360
+kind numbers
+how openscad exact
+value opencascade n 0 2.0
+value opencascade along 0 0.0
+value opencascade x0 0 3.0
+value opencascade y0 0 -4.000000000000021
+value opencascade z0 0 0.0
+value opencascade x1 0 3.0
+value opencascade y1 0 4.000000000000018
+value opencascade z1 0 0.0
+value openscad n 0 2.0
+value openscad x0 0 3.0
+value openscad y0 0 -4.0
+value openscad z0 0 0.0
+value openscad x1 0 3.0
+value openscad y1 0 4.0
+value openscad z1 0 0.0
+value formula n 0 2.0
+value formula along 0 0.0
+value formula x0 0 3.0
+value formula y0 0 -4.0
+value formula z0 0 0.0
+value formula x1 0 3.0
+value formula y1 0 4.0
+value formula z1 0 0.0
+end
+case line_touches_circle
+why A tangent.
+param a_kind line
+param a 5 -20 0 5 20 0
+param b_kind circle
+param b 0 0 0 0 0 1 1 0 0 5 0 360
+kind numbers
+how openscad exact
+value opencascade n 0 1.0
+value opencascade along 0 0.0
+value opencascade x0 0 5.0
+value opencascade y0 0 -4.850324231142622e-08
+value opencascade z0 0 0.0
+value openscad n 0 1.0
+value formula n 0 1.0
+value formula along 0 0.0
+value formula x0 0 5.0
+value formula y0 0 0.0
+value formula z0 0 0.0
+end
+case line_beside_circle
+why Past it by 0.001 mm.
+param a_kind line
+param a 5.001 -20 0 5.001 20 0
+param b_kind circle
+param b 0 0 0 0 0 1 1 0 0 5 0 360
+kind numbers
+how openscad exact
+value opencascade n 0 0.0
+value opencascade along 0 0.0
+value openscad n 0 0.0
+value formula n 0 0.0
+value formula along 0 0.0
+end
+case crossed_ellipses
+why Two ellipses at a right angle meet four times.
+param a_kind ellipse
+param a 0 0 0 0 0 1 1 0 0 10 4 0 360
+param b_kind ellipse
+param b 0 0 0 0 0 1 0 1 0 10 4 0 360
+kind numbers
+how openscad exact
+value opencascade n 0 4.0
+value opencascade along 0 0.0
+value opencascade x0 0 3.713906763540471
+value opencascade y0 0 3.713906763541128
+value opencascade z0 0 0.0
+value opencascade x1 0 -3.7139067635404697
+value opencascade y1 0 3.7139067635411283
+value opencascade z1 0 0.0
+value opencascade x2 0 -3.713906763541212
+value opencascade y2 0 -3.7139067635410092
+value opencascade z2 0 0.0
+value opencascade x3 0 3.713906763541217
+value opencascade y3 0 -3.7139067635410083
+value opencascade z3 0 0.0
+value openscad n 0 4.0
+value openscad x0 0 3.7139062881469727
+value openscad y0 0 3.7139062881469727
+value openscad z0 0 0.0
+value openscad x1 0 -3.713907241821289
+value openscad y1 0 3.7139062881469727
+value openscad z1 0 0.0
+value openscad x2 0 -3.713907241821289
+value openscad y2 0 -3.713907241821289
+value openscad z2 0 0.0
+value openscad x3 0 3.7139062881469727
+value openscad y3 0 -3.713907241821289
+value openscad z3 0 0.0
+value formula n 0 4.0
+value formula along 0 0.0
+value formula x0 0 3.7139067635410377
+value formula y0 0 3.7139067635410377
+value formula z0 0 0.0
+value formula x1 0 -3.7139067635410377
+value formula y1 0 3.7139067635410377
+value formula z1 0 0.0
+value formula x2 0 -3.7139067635410377
+value formula y2 0 -3.7139067635410377
+value formula z2 0 0.0
+value formula x3 0 3.7139067635410377
+value formula y3 0 -3.7139067635410377
+value formula z3 0 0.0
+end
+case circles_in_space
+why Two circles of one ball in tilted planes meet twice.
+param a_kind circle
+param a 0 0 0 0 0 1 1 0 0 5 0 360
+param b_kind circle
+param b 0 0 0 1 1 0 0 0 1 5 0 360
+kind numbers
+how openscad exact
+value opencascade n 0 2.0
+value opencascade along 0 0.0
+value opencascade x0 0 -3.5355339059325863
+value opencascade y0 0 3.5355339059328887
+value opencascade z0 0 0.0
+value opencascade x1 0 3.5355339059326614
+value opencascade y1 0 -3.535533905932814
+value opencascade z1 0 0.0
+value openscad n 0 2.0
+value openscad x0 0 -3.5355348587036133
+value openscad y0 0 3.535533905029297
+value openscad z0 0 0.0
+value openscad x1 0 3.535533905029297
+value openscad y1 0 -3.5355348587036133
+value openscad z1 0 0.0
+value formula n 0 2.0
+value formula along 0 0.0
+value formula x0 0 -3.5355339059327378
+value formula y0 0 3.5355339059327378
+value formula z0 0 0.0
+value formula x1 0 3.5355339059327378
+value formula y1 0 -3.5355339059327378
+value formula z1 0 0.0
+end
+case skew_lines
+why Lines that pass each other 0.01 mm apart.
+param a_kind line
+param a -5 0 0 5 0 0
+param b_kind line
+param b 0 -5 0.01 0 5 0.01
+kind numbers
+how openscad exact
+value opencascade n 0 0.0
+value opencascade along 0 0.0
+value openscad n 0 0.0
+value formula n 0 0.0
+value formula along 0 0.0
+end
+case end_to_end
+why Two lines with one end in common.
+param a_kind line
+param a 0 0 0 6 0 0
+param b_kind line
+param b 6 0 0 6 7 2
+kind numbers
+how openscad exact
+value opencascade n 0 1.0
+value opencascade along 0 0.0
+value opencascade x0 0 6.0
+value opencascade y0 0 0.0
+value opencascade z0 0 0.0
+value openscad n 0 1.0
+value openscad x0 0 6.0
+value openscad y0 0 0.0
+value openscad z0 0 0.0
+value formula n 0 1.0
+value formula along 0 0.0
+value formula x0 0 6.0
+value formula y0 0 0.0
+value formula z0 0 0.0
+end
+case arcs_that_miss
+why The circles cross, the arcs end before.
+param a_kind circle
+param a 0 0 0 0 0 1 1 0 0 5 80 280
+param b_kind circle
+param b 6 0 0 0 0 1 1 0 0 3 0 360
+kind numbers
+how openscad exact
+value opencascade n 0 0.0
+value opencascade along 0 0.0
+value openscad n 0 0.0
+value formula n 0 0.0
+value formula along 0 0.0
+end
+case two_splines
+why A wave and an arch.
+param a_kind spline
+param a 3 5 0 -6 0 6 14 0 12 -16 0 18 15 0 24 -5 0
+param b_kind spline
+param b 3 4 0 -3 0 8 6 0 16 6 0 24 -4 0
+kind numbers
+how openscad exact
+value opencascade n 0 4.0
+value opencascade along 0 0.0
+value opencascade x0 0 1.5770310434428145
+value opencascade y0 0 -1.3427031781099916
+value opencascade z0 0 0.0
+value opencascade x1 0 8.220299086926035
+value opencascade y1 0 3.0401554581556782
+value opencascade z1 0 0.0
+value opencascade x2 0 15.305504169972469
+value opencascade y2 0 2.9784632766092325
+value opencascade z2 0 0.0
+value opencascade x3 0 23.497296519835643
+value opencascade y3 0 -3.3847735225747417
+value opencascade z3 0 0.0
+value openscad n 0 4.0
+value openscad x0 0 1.5770301818847656
+value openscad y0 0 -1.3427038192749023
+value openscad z0 0 0.0
+value openscad x1 0 8.220298767089844
+value openscad y1 0 3.0401554107666016
+value openscad z1 0 0.0
+value openscad x2 0 15.305503845214844
+value openscad y2 0 2.9784631729125977
+value openscad z2 0 0.0
+value openscad x3 0 23.49729633331299
+value openscad y3 0 -3.3847742080688477
+value openscad z3 0 0.0
+end
+case wave_and_line
+why A wave crosses its middle line in space.
+param a_kind spline
+param a 3 5 0 -6 0 6 14 0 12 -16 0 18 15 0 24 -5 0
+param b_kind line
+param b -1 0 0 25 1 0
+kind numbers
+how openscad exact
+value opencascade n 0 4.0
+value opencascade along 0 0.0
+value opencascade x0 0 2.1885455829177176
+value opencascade y0 0 0.12263636857164673
+value opencascade z0 0 0.0
+value opencascade x1 0 10.254094567741523
+value opencascade y1 0 0.4328497910677278
+value opencascade z1 0 0.0
+value opencascade x2 0 13.630989903274033
+value opencascade y2 0 0.5627303808961202
+value opencascade z2 0 0.0
+value opencascade x3 0 21.908675779872695
+value opencascade y3 0 0.8811029146088923
+value opencascade z3 0 0.0
+value openscad n 0 4.0
+value openscad x0 0 2.1885452270507812
+value openscad y0 0 0.1226358413696289
+value openscad z0 0 0.0
+value openscad x1 0 10.254094123840332
+value openscad y1 0 0.4328489303588867
+value openscad z1 0 0.0
+value openscad x2 0 13.630989074707031
+value openscad y2 0 0.5627298355102539
+value openscad z2 0 0.0
+value openscad x3 0 21.90867519378662
+value openscad y3 0 0.8811025619506836
+value openscad z3 0 0.0
+end
+case small_on_large
+why A line of 200 mm through a circle of 0.02 mm.
+param a_kind line
+param a -100 0.005 0 100 0.005 0
+param b_kind circle
+param b 0 0 0 0 0 1 1 0 0 0.01 0 360
+kind numbers
+how openscad exact
+value opencascade n 0 2.0
+value opencascade along 0 0.0
+value opencascade x0 0 -0.008660254037849313
+value opencascade y0 0 0.005
+value opencascade z0 0 0.0
+value opencascade x1 0 0.008660254037849313
+value opencascade y1 0 0.005
+value opencascade z1 0 0.0
+value openscad n 0 2.0
+value openscad x0 0 -0.008660316467285156
+value openscad y0 0 0.0049991607666015625
+value openscad z0 0 0.0
+value openscad x1 0 0.00865936279296875
+value openscad y1 0 0.0049991607666015625
+value openscad z1 0 0.0
+value formula n 0 2.0
+value formula along 0 0.0
+value formula x0 0 -0.008660254037844387
+value formula y0 0 0.005
+value formula z0 0 0.0
+value formula x1 0 0.008660254037844387
+value formula y1 0 0.005
+value formula z1 0 0.0
+end
+case lines_on_each_other
+why Two lines with a common piece of 4 mm.
+param a_kind line
+param a 0 0 0 9 0 0
+param b_kind line
+param b 5 0 0 20 0 0
+kind numbers
+cannot openscad along each other: its search knows only single places
+value opencascade n 0 0.0
+value opencascade along 0 4.0
+value formula n 0 0.0
+value formula along 0 4.0
+end
+case line_and_ball
+why Through a ball.
+param a_kind line
+param a -20 3 0 20 3 0
+param b_kind sphere
+param b 0 0 0 0 0 1 1 0 0 5
+kind numbers
+how openscad exact
+value opencascade n 0 2.0
+value opencascade along 0 0.0
+value opencascade x0 0 -4.0
+value opencascade y0 0 3.0
+value opencascade z0 0 0.0
+value opencascade x1 0 4.0
+value opencascade y1 0 3.0
+value opencascade z1 0 0.0
+value openscad n 0 2.0
+value openscad x0 0 -4.0
+value openscad y0 0 3.0
+value openscad z0 0 0.0
+value openscad x1 0 4.0
+value openscad y1 0 3.0
+value openscad z1 0 0.0
+value formula n 0 2.0
+value formula along 0 0.0
+value formula x0 0 -4.0
+value formula y0 0 3.0
+value formula z0 0 0.0
+value formula x1 0 4.0
+value formula y1 0 3.0
+value formula z1 0 0.0
+end
+case line_touches_ball
+why A tangent.
+param a_kind line
+param a -20 3 4 20 3 4
+param b_kind sphere
+param b 0 0 0 0 0 1 1 0 0 5
+kind numbers
+how openscad exact
+value opencascade n 0 1.0
+value opencascade along 0 0.0
+value opencascade x0 0 0.0
+value opencascade y0 0 3.0
+value opencascade z0 0 4.0
+value openscad n 0 1.0
+value formula n 0 1.0
+value formula along 0 0.0
+value formula x0 0 0.0
+value formula y0 0 3.0
+value formula z0 0 4.0
+end
+case line_and_ring
+why Along a chord through both sides of a ring.
+param a_kind line
+param a -20 1 0.5 20 1 0.5
+param b_kind torus
+param b 0 0 0 0 0 1 1 0 0 8 2
+kind numbers
+how openscad exact
+value opencascade n 0 4.0
+value opencascade along 0 0.0
+value opencascade x0 0 -9.886044040447084
+value opencascade y0 0 1.0
+value opencascade z0 0 0.5
+value opencascade x1 0 -5.980479347873436
+value opencascade y1 0 1.0
+value opencascade z1 0 0.5
+value opencascade x2 0 5.980479347873434
+value opencascade y2 0 1.0
+value opencascade z2 0 0.5
+value opencascade x3 0 9.886044040447082
+value opencascade y3 0 1.0
+value opencascade z3 0 0.5
+value openscad n 0 4.0
+value openscad x0 0 -9.8860445022583
+value openscad y0 0 1.0
+value openscad z0 0 0.5
+value openscad x1 0 -5.980480194091797
+value openscad y1 0 1.0
+value openscad z1 0 0.5
+value openscad x2 0 5.9804792404174805
+value openscad y2 0 1.0
+value openscad z2 0 0.5
+value openscad x3 0 9.886043548583984
+value openscad y3 0 1.0
+value openscad z3 0 0.5
+value formula n 0 4.0
+value formula along 0 0.0
+value formula x0 0 -9.886044040447086
+value formula y0 0 1.0
+value formula z0 0 0.5
+value formula x1 0 -5.980479347873436
+value formula y1 0 1.0
+value formula z1 0 0.5
+value formula x2 0 5.980479347873436
+value formula y2 0 1.0
+value formula z2 0 0.5
+value formula x3 0 9.886044040447086
+value formula y3 0 1.0
+value formula z3 0 0.5
+end
+case circle_and_plane
+why A circle through a tilted plane.
+param a_kind circle
+param a 0 0 0 0 0 1 1 0 0 5 -90 270
+param b_kind plane
+param b 0 0 0 1 0 1 0 1 0 -50 50 -50 50
+kind numbers
+how openscad exact
+value opencascade n 0 2.0
+value opencascade along 0 0.0
+value opencascade x0 0 -9.184850993605148e-16
+value opencascade y0 0 -5.0
+value opencascade z0 0 0.0
+value opencascade x1 0 1.5308084989341915e-15
+value opencascade y1 0 5.0
+value opencascade z1 0 0.0
+value openscad n 0 2.0
+value openscad x0 0 0.0
+value openscad y0 0 -5.0
+value openscad z0 0 0.0
+value openscad x1 0 0.0
+value openscad y1 0 5.0
+value openscad z1 0 0.0
+value formula n 0 2.0
+value formula along 0 0.0
+value formula x0 0 0.0
+value formula y0 0 -5.0
+value formula z0 0 0.0
+value formula x1 0 0.0
+value formula y1 0 5.0
+value formula z1 0 0.0
+end
+case ellipse_and_cylinder
+why An ellipse around a thinner cylinder.
+param a_kind ellipse
+param a 0 0 0 0 0 1 1 0 0 10 4 0 360
+param b_kind cylinder
+param b 0 0 0 0 0 1 1 0 0 6 -9 9
+kind numbers
+how openscad exact
+value opencascade n 0 4.0
+value opencascade along 0 0.0
+value opencascade x0 0 4.879500364742665
+value opencascade y0 0 3.4914862437758782
+value opencascade z0 0 0.0
+value opencascade x1 0 -4.879500364742667
+value opencascade y1 0 3.491486243775878
+value opencascade z1 0 0.0
+value opencascade x2 0 -4.87950036474267
+value opencascade y2 0 -3.4914862437758774
+value opencascade z2 0 0.0
+value opencascade x3 0 4.8795003647426585
+value opencascade y3 0 -3.4914862437758796
+value opencascade z3 0 0.0
+value openscad n 0 4.0
+value openscad x0 0 4.879499435424805
+value openscad y0 0 3.491485595703125
+value openscad z0 0 0.0
+value openscad x1 0 -4.879500389099121
+value openscad y1 0 3.491485595703125
+value openscad z1 0 0.0
+value openscad x2 0 -4.879500389099121
+value openscad y2 0 -3.4914865493774414
+value openscad z2 0 0.0
+value openscad x3 0 4.879499435424805
+value openscad y3 0 -3.4914865493774414
+value openscad z3 0 0.0
+value formula n 0 4.0
+value formula along 0 0.0
+value formula x0 0 4.879500364742666
+value formula y0 0 3.491486243775878
+value formula z0 0 0.0
+value formula x1 0 -4.879500364742666
+value formula y1 0 3.491486243775878
+value formula z1 0 0.0
+value formula x2 0 -4.879500364742666
+value formula y2 0 -3.491486243775878
+value formula z2 0 0.0
+value formula x3 0 4.879500364742666
+value formula y3 0 -3.491486243775878
+value formula z3 0 0.0
+end
+case line_and_cone
+why Through the wall of a cone twice.
+param a_kind line
+param a -20 0 2 20 0 2
+param b_kind cone
+param b 0 0 0 0 0 1 1 0 0 3 45 0 9
+kind numbers
+how openscad exact
+value opencascade n 0 2.0
+value opencascade along 0 0.0
+value opencascade x0 0 -5.0
+value opencascade y0 0 0.0
+value opencascade z0 0 2.0
+value opencascade x1 0 5.0
+value opencascade y1 0 0.0
+value opencascade z1 0 2.0
+value openscad n 0 2.0
+value openscad x0 0 -5.0
+value openscad y0 0 0.0
+value openscad z0 0 2.0
+value openscad x1 0 5.0
+value openscad y1 0 0.0
+value openscad z1 0 2.0
+value formula n 0 2.0
+value formula along 0 0.0
+value formula x0 0 -5.0
+value formula y0 0 0.0
+value formula z0 0 2.0
+value formula x1 0 5.0
+value formula y1 0 0.0
+value formula z1 0 2.0
+end
+case wave_and_plane
+why A spline through a plane.
+param a_kind spline
+param a 3 5 0 -6 0 6 14 0 12 -16 0 18 15 0 24 -5 0
+param b_kind plane
+param b 0 0 0 0 1 0 1 0 0 -50 50 -50 50
+kind numbers
+how openscad exact
+value opencascade n 0 4.0
+value opencascade along 0 0.0
+value opencascade x0 0 2.133972538397316
+value opencascade y0 0 0.0
+value opencascade z0 0 0.0
+value opencascade x1 0 10.637265910180165
+value opencascade y1 0 4.440892098500626e-15
+value opencascade z1 0 0.0
+value opencascade x2 0 13.168233173143326
+value opencascade y2 0 -7.771561172376096e-16
+value opencascade z2 0 0.0
+value opencascade x3 0 22.281225161705255
+value opencascade y3 0 -1.1102230246251565e-16
+value opencascade z3 0 0.0
+value openscad n 0 4.0
+value openscad x0 0 2.13397216796875
+value openscad y0 0 0.0
+value openscad z0 0 0.0
+value openscad x1 0 10.6372652053833
+value openscad y1 0 0.0
+value openscad z1 0 0.0
+value openscad x2 0 13.168232917785645
+value openscad y2 0 0.0
+value openscad z2 0 0.0
+value openscad x3 0 22.281224250793457
+value openscad y3 0 0.0
+value openscad z3 0 0.0
+end
+case line_and_sheet
+why In and out of a bent sheet.
+param a_kind line
+param a -3 5 2.5 15 6 3.5
+param b_kind patch
+param b 2 2 3 3 0 0 0 0 6 3 0 12 0 6 0 3 6 6 8 6 12 3 12 0 0 12 6 3 12 12 0
+kind numbers
+how openscad exact
+value opencascade n 0 2.0
+value opencascade along 0 0.0
+value opencascade x0 0 2.5317892270869864
+value opencascade y0 0 5.307321623727055
+value opencascade z0 0 2.807321623727055
+value opencascade x1 0 8.520952848373819
+value opencascade y1 0 5.640052936020767
+value opencascade z1 0 3.140052936020768
+value openscad n 0 2.0
+value openscad x0 0 2.5317888259887695
+value openscad y0 0 5.307321548461914
+value openscad z0 0 2.807321548461914
+value openscad x1 0 8.520952224731445
+value openscad y1 0 5.640052795410156
+value openscad z1 0 3.1400527954101562
+end
+case line_above_sheet
+why Over the sheet.
+param a_kind line
+param a -3 6 9 15 6 9
+param b_kind patch
+param b 2 2 3 3 0 0 0 0 6 3 0 12 0 6 0 3 6 6 8 6 12 3 12 0 0 12 6 3 12 12 0
+kind numbers
+how openscad exact
+value opencascade n 0 0.0
+value opencascade along 0 0.0
+value openscad n 0 0.0
+value formula n 0 0.0
+value formula along 0 0.0
+end

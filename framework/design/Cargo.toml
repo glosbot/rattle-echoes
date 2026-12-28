@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: The RattleEchoes authors
+# SPDX-License-Identifier: MIT
+
+[package]
+name = "design"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+num = { path = "../../kernel/num" }
+geom = { path = "../../kernel/geom" }
+area2d = { path = "../../kernel/area2d" }
+body = { path = "../../kernel/body" }
+sketch = { path = "../../kernel/sketch" }
+feature = { path = "../../kernel/feature" }
+io = { path = "../../kernel/io" }
+material = { path = "../material" }
+
+[dev-dependencies]

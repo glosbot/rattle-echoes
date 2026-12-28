@@ -1,0 +1,42 @@
+OK    lip_sensor_shell | Lower half without lip | before solid, 13313.610356 mm3, 8803.504260 mm2, 19 faces, 48 edges
+OK    lip_sensor_shell | Upper half without groove | before solid, 10795.249351 mm3, 7783.335787 mm2, 51 faces, 144 edges
+OK    lip_sensor_shell | The lip alone | tool solid, 920.760219 mm3, 1572.960508 mm2, 18 faces, 48 edges
+OK    lip_sensor_shell | Lower half | result solid, 14234.370576 mm3, 9736.535579 mm2, 28 faces, 72 edges
+OK    lip_sensor_shell | Upper half, turned over | result solid, 9553.416020 mm3, 7801.974359 mm2, 60 faces, 168 edges
+OK    lip_sensor_shell | Board | result solid, 1165.570266 mm3, 1662.838934 mm2, 12 faces, 28 edges
+OK    lip_sensor_shell | Chip | result solid, 161.570796 mm3, 231.853982 mm2, 10 faces, 24 edges
+OK    lip_sensor_shell | Sensor and cell | result solid, 410.763239 mm3, 381.703507 mm2, 6 faces, 4 edges
+OK    lip_sensor_shell | Slice of the lower half | result solid, 3941.041248 mm3, 1730.552935 mm2, 8 faces, 18 edges
+OK    lip_sensor_shell | Slice of the upper half | result solid, 4067.389171 mm3, 1804.546633 mm2, 8 faces, 18 edges
+NOTE  lip_sensor_shell | Plastic in the lip 920.760219 mm³, expected 920.760219
+NOTE  lip_sensor_shell | Plastic taken by the groove 1241.833331 mm³, expected 1241.833331
+NOTE  lip_sensor_shell | Room that both halves want when closed 0.000000 mm³, expected 0.000000
+OK    lip_oval_tin | Pot without lip | before solid, 9820.243986 mm3, 9300.203100 mm2, 19 faces, 48 edges
+OK    lip_oval_tin | Lid without groove | before solid, 6632.491946 mm3, 7175.035074 mm2, 19 faces, 48 edges
+OK    lip_oval_tin | The lip alone | tool solid, 762.278171 mm3, 1602.277033 mm2, 18 faces, 48 edges
+OK    lip_oval_tin | Pot | result solid, 10582.522157 mm3, 10357.050960 mm2, 28 faces, 72 edges
+OK    lip_oval_tin | Lid, turned over | result solid, 5624.611573 mm3, 7100.909840 mm2, 28 faces, 72 edges
+OK    lip_oval_tin | Pastilles | result solid, 2881.720109 mm3, 2813.107726 mm2, 39 faces, 26 edges
+OK    lip_oval_tin | Slice of the pot | result solid, 2546.332337 mm3, 1299.143730 mm2, 8 faces, 18 edges
+OK    lip_oval_tin | Slice of the lid | result solid, 3859.583503 mm3, 1760.781690 mm2, 8 faces, 18 edges
+NOTE  lip_oval_tin | Metal in the lip 762.278171 mm³, expected 762.278171
+NOTE  lip_oval_tin | Metal taken by the groove 1007.880373 mm³, expected 1007.880373
+NOTE  lip_oval_tin | Room that pot and lid both want 0.000000 mm³, expected 0.000000
+OK    lip_sealed_case | Lower half without lip | before solid, 30590.548125 mm3, 14639.433388 mm2, 27 faces, 70 edges
+OK    lip_sealed_case | Lower half | result solid, 32039.468451 mm3, 15846.866994 mm2, 36 faces, 94 edges
+OK    lip_sealed_case | Foam | result solid, 15316.626495 mm3, 7229.862712 mm2, 14 faces, 28 edges
+OK    lip_sealed_case | Lenses | result solid, 7478.561312 mm3, 2962.521872 mm2, 6 faces, 4 edges
+OK    lip_sealed_case | Seal | result solid, 724.460163 mm3, 1569.663687 mm2, 18 faces, 48 edges
+OK    lip_sealed_case | Lid, turned over | result solid, 19206.999923 mm3, 11740.092741 mm2, 36 faces, 94 edges
+OK    lip_sealed_case | What the groove takes away | tool solid, 2456.504156 mm3, 2911.412333 mm2, 18 faces, 48 edges
+OK    lip_sealed_case | Slice of the lower half | result solid, 3499.200000 mm3, 1668.600000 mm2, 8 faces, 18 edges
+OK    lip_sealed_case | Slice of the seal | result solid, 656.100000 mm3, 461.700000 mm2, 6 faces, 12 edges
+OK    lip_sealed_case | Slice of the lid | result solid, 4893.412500 mm3, 2099.925000 mm2, 8 faces, 18 edges
+NOTE  lip_sealed_case | Plastic in the lip 1448.920326 mm³, expected 1448.920326
+NOTE  lip_sealed_case | Plastic taken by the groove 2456.504156 mm³, expected 2456.504156
+NOTE  lip_sealed_case | Rubber in the seal 724.460163 mm³, expected 724.460163
+NOTE  lip_sealed_case | Room that lid and lower half both want 0.000000 mm³, expected 0.000000
+NOTE  lip_sealed_case | Room that lid and seal both want 0.000000 mm³, expected 0.000000
+EQUAL   lip_oval_tin | 17 solids, 25494.769679 mm3, 23330.993945 mm2
+EQUAL   lip_sealed_case | 9 solids, 83814.828844 mm3, 43579.233006 mm2
+EQUAL   lip_sensor_shell | 8 solids, 33534.121317 mm3, 23350.005929 mm2

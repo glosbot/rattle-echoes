@@ -1,0 +1,39 @@
+OK    distance_gear_pump | Smallest distances | mark solid, 702.392515 mm3, 1197.147586 mm2, 12 faces, 6 edges
+OK    distance_gear_pump | Housing | result solid, 691881.598107 mm3, 112463.518181 mm2, 35 faces, 74 edges
+OK    distance_gear_pump | Hanging gear | result solid, 116559.589532 mm3, 24864.793170 mm2, 143 faces, 422 edges
+OK    distance_gear_pump | Other gear | result solid, 116559.589532 mm3, 24864.793170 mm2, 143 faces, 422 edges
+OK    distance_gear_pump | Shaft of the hanging gear | result solid, 11767.023780 mm3, 3004.870541 mm2, 3 faces, 2 edges
+OK    distance_gear_pump | Shaft of the other gear | result solid, 11767.023780 mm3, 3004.870541 mm2, 3 faces, 2 edges
+NOTE  distance_gear_pump | Blue gear to the wall 2.511903 mm, expected 2.511903
+NOTE  distance_gear_pump | Brass gear to the wall 4.000000 mm, expected 4.000000
+NOTE  distance_gear_pump | Gear to gear 1.428341 mm, expected 1.428341
+OK    distance_drone_cage | Smallest distance | mark solid, 775.784782 mm3, 637.998037 mm2, 5 faces, 2 edges
+OK    distance_drone_cage | Nearest rotor | result solid, 14526.724430 mm3, 8117.875417 mm2, 3 faces, 2 edges
+OK    distance_drone_cage | Nearest wire | result solid, 4219.787252 mm3, 4244.919994 mm2, 3 faces, 2 edges
+OK    distance_drone_cage | Upright wires | result solid, 37978.085271 mm3, 38204.279942 mm2, 27 faces, 18 edges
+OK    distance_drone_cage | Level rings | result solid, 41411.177573 mm3, 41411.177573 mm2, 5 faces, 0 edges
+OK    distance_drone_cage | Room of the other rotors | result solid, 43580.173291 mm3, 24353.626251 mm2, 9 faces, 6 edges
+OK    distance_drone_cage | Drone | result solid, 85176.151174 mm3, 19085.843280 mm2, 26 faces, 40 edges
+OK    distance_drone_cage | Blades | result solid, 3616.614489 mm3, 4737.917129 mm2, 40 faces, 96 edges
+OK    distance_drone_cage | Runners | result solid, 4407.108850 mm3, 3832.843012 mm2, 14 faces, 12 edges
+OK    distance_drone_cage | Camera | result solid, 2144.660585 mm3, 804.247719 mm2, 1 faces, 0 edges
+NOTE  distance_drone_cage | Smallest distance from a rotor to a wire 21.441892 mm, expected 21.441892
+OK    distance_desk_lamp | Angles | mark solid, 1037.542163 mm3, 1411.663884 mm2, 6 faces, 4 edges
+OK    distance_desk_lamp | Bulb to desk | mark solid, 1269.767479 mm3, 1699.824393 mm2, 3 faces, 2 edges
+OK    distance_desk_lamp | Rim to desk | mark solid, 1066.498333 mm3, 1387.102630 mm2, 3 faces, 2 edges
+OK    distance_desk_lamp | Desk | result solid, 957600.000000 mm3, 152480.000000 mm2, 6 faces, 12 edges
+OK    distance_desk_lamp | Lower arm | result solid, 24436.573394 mm3, 9724.293708 mm2, 8 faces, 16 edges
+OK    distance_desk_lamp | Upper arm | result solid, 25156.573394 mm3, 9984.293708 mm2, 8 faces, 16 edges
+OK    distance_desk_lamp | Shade | result solid, 44270.914087 mm3, 29663.582998 mm2, 11 faces, 17 edges
+OK    distance_desk_lamp | Bulb | result solid, 14137.166941 mm3, 2827.433388 mm2, 1 faces, 0 edges
+OK    distance_desk_lamp | Foot | result solid, 88396.877450 mm3, 18819.396632 mm2, 5 faces, 4 edges
+OK    distance_desk_lamp | Joints | result solid, 6361.725124 mm3, 3015.928947 mm2, 9 faces, 6 edges
+OK    distance_desk_lamp | Book 1 | result solid, 44907.292007 mm3, 10422.743339 mm2, 10 faces, 24 edges
+OK    distance_desk_lamp | Book 2 | result solid, 44907.292007 mm3, 10422.743339 mm2, 10 faces, 24 edges
+NOTE  distance_desk_lamp | Lower arm to the desk, from two faces 65.000000 deg, expected 65.000000
+NOTE  distance_desk_lamp | Arm to arm, from two edges 82.000000 deg, expected 82.000000
+NOTE  distance_desk_lamp | Middle of the bulb above the desk 178.259344 mm, expected 178.259344
+NOTE  distance_desk_lamp | Rim of the shade above the desk 139.973794 mm, expected 139.973794
+EQUAL   distance_desk_lamp | 11 solids, 1250174.414408 mm3, 247360.416059 mm2
+EQUAL   distance_drone_cage | 27 solids, 237060.482910 mm3, 144792.730319 mm2
+EQUAL   distance_gear_pump | 5 solids, 948534.824555 mm3, 168202.845612 mm2

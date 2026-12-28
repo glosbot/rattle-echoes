@@ -1,0 +1,42 @@
+OK    mesh_cut_globe | Globe before the cut | before solid, 118048.411110 mm3, 11706.366823 mm2, 1280 faces, 1920 edges
+OK    mesh_cut_globe | Cutting plane | tool solid, 2073.600000 mm3, 10483.200000 mm2, 6 faces, 12 edges
+OK    mesh_cut_globe | Sea, left | result surface, 0.000000 mm3, 3031.688602 mm2, 348 faces, 573 edges
+OK    mesh_cut_globe | Land, left | result surface, 0.000000 mm3, 2825.524521 mm2, 308 faces, 513 edges
+OK    mesh_cut_globe | Crust, cut, left | result surface, 0.000000 mm3, 5023.610302 mm2, 169 faces, 265 edges
+OK    mesh_cut_globe | Mantle, left | result solid, 31119.750067 mm3, 6770.235036 mm2, 337 faces, 528 edges
+OK    mesh_cut_globe | Core, left | result solid, 4445.678581 mm3, 1562.163541 mm2, 169 faces, 264 edges
+OK    mesh_cut_globe | Sea, right | result surface, 0.000000 mm3, 3122.761742 mm2, 360 faces, 584 edges
+OK    mesh_cut_globe | Land, right | result surface, 0.000000 mm3, 2726.391958 mm2, 296 faces, 489 edges
+OK    mesh_cut_globe | Crust, cut, right | result surface, 0.000000 mm3, 5023.610302 mm2, 169 faces, 265 edges
+OK    mesh_cut_globe | Mantle, right | result solid, 31119.750067 mm3, 6770.235036 mm2, 337 faces, 528 edges
+OK    mesh_cut_globe | Core, right | result solid, 4445.678581 mm3, 1562.163541 mm2, 169 faces, 264 edges
+OK    mesh_cut_globe | Foot, left | result solid, 6576.032102 mm3, 3126.052904 mm2, 50 faces, 112 edges
+OK    mesh_cut_globe | Foot, right | result solid, 6576.032102 mm3, 3126.052904 mm2, 50 faces, 112 edges
+NOTE  mesh_cut_globe | Both halves of the crust 46917.553815 mm³, expected 46917.553815
+NOTE  mesh_cut_globe | Both halves of the mantle 62239.500133 mm³, expected 62239.500133
+NOTE  mesh_cut_globe | Both halves of the core 8891.357162 mm³, expected 8891.357162
+NOTE  mesh_cut_globe | Triangles of the crust 1600.000000 
+OK    mesh_cut_geode | Lining with all crystals | before solid, 23458.631566 mm3, 15939.638082 mm2, 1077 faces, 2039 edges
+OK    mesh_cut_geode | Cutting plane | tool solid, 2310.400000 mm3, 11673.600000 mm2, 6 faces, 12 edges
+OK    mesh_cut_geode | Rock, left | result solid, 39072.914035 mm3, 11571.510431 mm2, 337 faces, 528 edges
+OK    mesh_cut_geode | Agate, left | result surface, 0.000000 mm3, 6520.627231 mm2, 419 faces, 878 edges
+OK    mesh_cut_geode | Crystals, left | result surface, 0.000000 mm3, 1764.188719 mm2, 214 faces, 439 edges
+OK    mesh_cut_geode | Rock, right | result solid, 37734.501612 mm3, 11400.803403 mm2, 337 faces, 528 edges
+OK    mesh_cut_geode | Agate, right | result surface, 0.000000 mm3, 6278.382089 mm2, 383 faces, 818 edges
+OK    mesh_cut_geode | Crystals, right | result surface, 0.000000 mm3, 2375.657007 mm2, 212 faces, 431 edges
+NOTE  mesh_cut_geode | Both halves of the rock 76807.415647 mm³, expected 76807.415647
+NOTE  mesh_cut_geode | Both halves of the lining 23458.631566 mm³, expected 23458.631566
+NOTE  mesh_cut_geode | Triangles of the rock 640.000000 
+NOTE  mesh_cut_geode | Triangles of the lining 1924.000000 
+OK    mesh_cut_print | Lighthouse in one piece | before solid, 41717.308682 mm3, 9850.802877 mm2, 167 faces, 364 edges
+OK    mesh_cut_print | Cutting plane | tool solid, 921.600000 mm3, 4684.800000 mm2, 6 faces, 12 edges
+OK    mesh_cut_print | Printer bed | result solid, 36408.000000 mm3, 19780.000000 mm2, 6 faces, 12 edges
+OK    mesh_cut_print | Lower piece | result solid, 29278.785181 mm3, 6644.068322 mm2, 88 faces, 204 edges
+OK    mesh_cut_print | Upper piece | result solid, 12373.724235 mm3, 4234.923282 mm2, 145 faces, 324 edges
+NOTE  mesh_cut_print | Both pieces together 41717.308682 mm³, expected 41717.308682
+NOTE  mesh_cut_print | Upper piece with its holes 12373.724235 mm³, expected 12373.724235
+NOTE  mesh_cut_print | Height of the lower piece with pins 51.000000 mm
+NOTE  mesh_cut_print | Height of the upper piece, lying 28.977775 mm
+EQUAL   mesh_cut_geode | 2 solids, 76807.415647 mm3, 22972.313834 mm2
+EQUAL   mesh_cut_globe | 6 solids, 84282.921499 mm3, 22916.902963 mm2
+EQUAL   mesh_cut_print | 3 solids, 78060.509416 mm3, 30658.991605 mm2

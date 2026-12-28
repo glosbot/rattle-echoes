@@ -1,0 +1,68 @@
+OK    nearest_painting_robot | Floor | result solid, 934500.000000 mm3, 200000.000000 mm2, 6 faces, 12 edges
+OK    nearest_painting_robot | Paintwork | result surface, 0.000000 mm3, 63472.593589 mm2, 21 faces, 84 edges
+OK    nearest_painting_robot | Windows | result surface, 0.000000 mm3, 7718.134790 mm2, 4 faces, 16 edges
+OK    nearest_painting_robot | Tyre 1 | result solid, 30378.642347 mm3, 6750.809410 mm2, 1 faces, 0 edges
+OK    nearest_painting_robot | Wheel 1 | result solid, 5428.672105 mm3, 1809.557368 mm2, 3 faces, 2 edges
+OK    nearest_painting_robot | Tyre 2 | result solid, 30378.642347 mm3, 6750.809410 mm2, 1 faces, 0 edges
+OK    nearest_painting_robot | Wheel 2 | result solid, 5428.672105 mm3, 1809.557368 mm2, 3 faces, 2 edges
+OK    nearest_painting_robot | Tyre 3 | result solid, 30378.642347 mm3, 6750.809410 mm2, 1 faces, 0 edges
+OK    nearest_painting_robot | Wheel 3 | result solid, 5428.672105 mm3, 1809.557368 mm2, 3 faces, 2 edges
+OK    nearest_painting_robot | Tyre 4 | result solid, 30378.642347 mm3, 6750.809410 mm2, 1 faces, 0 edges
+OK    nearest_painting_robot | Wheel 4 | result solid, 5428.672105 mm3, 1809.557368 mm2, 3 faces, 2 edges
+OK    nearest_painting_robot | Seam | result solid, 2903.623078 mm3, 2928.755243 mm2, 3 faces, 2 edges
+OK    nearest_painting_robot | Shortest line to the paint | mark solid, 752.242079 mm3, 700.468252 mm2, 3 faces, 2 edges
+OK    nearest_painting_robot | Shortest line to the seam | mark solid, 792.985393 mm3, 1071.451024 mm2, 3 faces, 2 edges
+OK    nearest_painting_robot | Nearest places | mark solid, 763.407015 mm3, 508.938010 mm2, 2 faces, 0 edges
+OK    nearest_painting_robot | Base | result solid, 222440.467835 mm3, 21581.898636 mm2, 3 faces, 2 edges
+OK    nearest_painting_robot | Upper arm | result solid, 92739.815134 mm3, 16361.414540 mm2, 3 faces, 2 edges
+OK    nearest_painting_robot | Forearm | result solid, 52166.146013 mm3, 12101.414902 mm2, 3 faces, 2 edges
+OK    nearest_painting_robot | Shoulder | result solid, 24429.024474 mm3, 4071.504079 mm2, 1 faces, 0 edges
+OK    nearest_painting_robot | Elbow | result solid, 17157.284679 mm3, 3216.990877 mm2, 1 faces, 0 edges
+OK    nearest_painting_robot | Wrist | result solid, 9202.772080 mm3, 2123.716634 mm2, 1 faces, 0 edges
+OK    nearest_painting_robot | Nozzle | result solid, 8168.140899 mm3, 2579.316638 mm2, 3 faces, 2 edges
+NOTE  nearest_painting_robot | Nozzle to paint 47.297993 mm, expected 47.297993
+NOTE  nearest_painting_robot | Line along the normal of the paint (cosine) 1.000000 , expected 1.000000
+NOTE  nearest_painting_robot | Line square to the seam (sine) 1.000000 , expected 1.000000
+NOTE  nearest_painting_robot | Nozzle to seam 112.184484 mm
+OK    nearest_pipe_spacers | Floor | result solid, 792000.000000 mm3, 170000.000000 mm2, 6 faces, 12 edges
+OK    nearest_pipe_spacers | Low pipe | result solid, 33175.218422 mm3, 33376.280352 mm2, 4 faces, 4 edges
+OK    nearest_pipe_spacers | High pipe | result solid, 21111.502632 mm3, 21312.564562 mm2, 4 faces, 4 edges
+OK    nearest_pipe_spacers | Bent pipe | result solid, 36646.164578 mm3, 36847.225229 mm2, 4 faces, 4 edges
+OK    nearest_pipe_spacers | Posts | result solid, 27017.696821 mm3, 11435.397259 mm2, 12 faces, 8 edges
+OK    nearest_pipe_spacers | Clamps, low and high | result solid, 12993.627215 mm3, 6349.158753 mm2, 8 faces, 8 edges
+OK    nearest_pipe_spacers | Shortest way, low and high | mark solid, 3282.650164 mm3, 1586.190131 mm2, 3 faces, 2 edges
+OK    nearest_pipe_spacers | Clamps, low and bent | result solid, 12993.627215 mm3, 6349.158753 mm2, 8 faces, 8 edges
+OK    nearest_pipe_spacers | Shortest way, low and bent | mark solid, 6017.519548 mm3, 2801.687635 mm2, 3 faces, 2 edges
+OK    nearest_pipe_spacers | Clamps, high and bent | result solid, 12993.627215 mm3, 6349.158753 mm2, 8 faces, 8 edges
+OK    nearest_pipe_spacers | Shortest way, high and bent | mark solid, 2458.765439 mm3, 1220.019142 mm2, 3 faces, 2 edges
+NOTE  nearest_pipe_spacers | Bar square to a pipe, low and high (sine) 1 1.000000 , expected 1.000000
+NOTE  nearest_pipe_spacers | Bar square to a pipe, low and high (sine) 2 1.000000 , expected 1.000000
+NOTE  nearest_pipe_spacers | Distance of the middles, low and high 80.000000 mm
+NOTE  nearest_pipe_spacers | The same by the formula for skew lines 80.000000 mm, expected 80.000000
+NOTE  nearest_pipe_spacers | Bar square to a pipe, low and bent (sine) 1 1.000000 , expected 1.000000
+NOTE  nearest_pipe_spacers | Bar square to a pipe, low and bent (sine) 2 1.000000 , expected 1.000000
+NOTE  nearest_pipe_spacers | Distance of the middles, low and bent 122.989430 mm
+NOTE  nearest_pipe_spacers | Bar square to a pipe, high and bent (sine) 1 1.000000 , expected 1.000000
+NOTE  nearest_pipe_spacers | Bar square to a pipe, high and bent (sine) 2 1.000000 , expected 1.000000
+NOTE  nearest_pipe_spacers | Distance of the middles, high and bent 67.049350 mm
+OK    nearest_tank_yard | Slab | result solid, 793500.000000 mm3, 170200.000000 mm2, 6 faces, 12 edges
+OK    nearest_tank_yard | Big tank | result solid, 817283.234436 mm3, 42273.270747 mm2, 1 faces, 0 edges
+OK    nearest_tank_yard | Big seam | result solid, 4579.496442 mm3, 4579.496442 mm2, 1 faces, 0 edges
+OK    nearest_tank_yard | Big legs | result solid, 15614.576229 mm3, 8410.473904 mm2, 18 faces, 12 edges
+OK    nearest_tank_yard | Small tank | result solid, 381703.507411 mm3, 25446.900494 mm2, 1 faces, 0 edges
+OK    nearest_tank_yard | Small seam | result solid, 3553.057584 mm3, 3553.057584 mm2, 1 faces, 0 edges
+OK    nearest_tank_yard | Small legs | result solid, 13336.728630 mm3, 7271.550105 mm2, 18 faces, 12 edges
+OK    nearest_tank_yard | Chimney | result solid, 188998.214040 mm3, 25233.272194 mm2, 3 faces, 2 edges
+OK    nearest_tank_yard | Stay wires | result solid, 4046.730979 mm3, 5423.915639 mm2, 6 faces, 4 edges
+OK    nearest_tank_yard | Shortest way, big tank to small tank | mark solid, 1248.850342 mm3, 941.296131 mm2, 3 faces, 2 edges
+OK    nearest_tank_yard | Shortest way, big tank to chimney | mark solid, 1052.349389 mm3, 800.938308 mm2, 3 faces, 2 edges
+OK    nearest_tank_yard | Shortest way, small tank to chimney | mark solid, 1813.491592 mm3, 1344.611310 mm2, 3 faces, 2 edges
+OK    nearest_tank_yard | Shortest way, wire to small tank | mark solid, 362.657667 mm3, 308.301363 mm2, 3 faces, 2 edges
+OK    nearest_tank_yard | Nearest places | mark solid, 4188.790205 mm3, 2513.274123 mm2, 8 faces, 0 edges
+NOTE  nearest_tank_yard | Big tank to small tank 50.704261 mm, expected 50.704261
+NOTE  nearest_tank_yard | Big tank to chimney 42.726175 mm, expected 42.726175
+NOTE  nearest_tank_yard | Small tank to chimney 73.629120 mm, expected 73.629120
+NOTE  nearest_tank_yard | Wire to small tank 14.724174 mm, expected 14.724174
+EQUAL   nearest_painting_robot | 17 solids, 1506936.532221 mm3, 299206.478672 mm2
+EQUAL   nearest_pipe_spacers | 14 solids, 948931.462680 mm3, 292018.942348 mm2
+EQUAL   nearest_tank_yard | 20 solids, 2222615.545752 mm3, 292391.937109 mm2

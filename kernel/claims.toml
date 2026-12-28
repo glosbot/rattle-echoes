@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: The RattleEchoes authors
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+# What we want to be proved about the kernel, the first steps first. tools/validation.py puts it into the report and finds
+# out by itself what holds: `by` names the crates or the contracts (crate: function) that show it. Never write here that
+# something is proved. What has no `by` is left to do, and `next` says how it could begin.
+
+[[claim]]
+says = "Whatever an operation is given, it has no undefined behaviour: it never reads or writes outside of its data"
+by = ["every crate"]
+
+[[claim]]
+says = "Two numbers added give the rounded sum and the exact rest, for numbers up to 2^1000 in size"
+by = ["num: add"]
+
+[[claim]]
+says = "The signs on which each decision rests are right: which side of a line, of a plane, of a circle"
+next = "contracts in `num`, built on `add`"
+
+[[claim]]
+says = "Every solid that an operation hands out is closed: each side of each triangle has its partner"
+next = "a type for solids that only a proved check can make, and that every operation returns"
+
+[[claim]]
+says = "No operation panics, and every operation comes to an end"
+next = "contracts for each function, beginning with the lowest crates"
+
+[[claim]]
+says = "An operation makes the right shape"
+next = "not in reach yet: it needs the mathematics of each operation together with its rounding errors. Until then, comparing is the check"

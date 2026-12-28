@@ -1,0 +1,39 @@
+# SPDX-FileCopyrightText: The RattleEchoes authors
+# SPDX-License-Identifier: MIT
+
+# What stands above the kernel: the framework, the example designs and the program that builds them. The kernel is a
+# workspace of its own, because it needs nothing from here.
+[workspace]
+exclude = ["kernel"]
+resolver = "2"
+# The lowest first: a crate uses only those before it.
+members = [
+    "framework/random",
+    "framework/material",
+    "framework/picture",
+    "framework/show",
+    "framework/design",
+    "framework/fusion",
+    "framework/cad",
+    "framework/echoes",
+    "designs/hello_box",
+    "designs/te_sign_v3",
+    "designs/icefinder_v0",
+    "designs/house",
+    "designs/electric_suv",
+    "examples",
+    "framework/maker",
+    "app",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "MIT"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[profile.dev]
+opt-level = 1

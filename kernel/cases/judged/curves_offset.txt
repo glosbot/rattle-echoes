@@ -1,0 +1,466 @@
+# Written by judges/judge.py on 2026-12-24. Do not change it by hand.
+operation curves_offset
+about The curve at one distance beside a curve.
+judge opencascade 7.8.1.1.post1
+judge openscad 2025.02.01
+case line_in_the_plane
+why A line moves to the right of the walk.
+param curve line
+param origin 1 2 0
+param direction 3 4 0
+param ends 0 10
+param normal 0 0 1
+param distance 2
+kind numbers
+how openscad exact
+value opencascade length 0 10.0
+value opencascade centre 0 5.6 4.8 0.0
+value opencascade box 0 2.5999999000000003 0.7999999000000001 -1e-07 8.600000099999999 8.8000001 1e-07
+value opencascade p0 0 2.6 0.8 0.0
+value opencascade p1 0 4.1 2.8 0.0
+value opencascade p2 0 5.6 4.8 0.0
+value opencascade p3 0 7.1 6.8 0.0
+value opencascade p4 0 8.6 8.8 0.0
+value openscad length 0 10.0
+value openscad centre 1.91e-06 5.59999942779541 4.799999237060547 0.0
+value formula length 0 10.0
+value formula centre 0 5.6 4.8 0.0
+end
+case line_in_space
+why An oblique line with an oblique normal, to the left.
+param curve line
+param origin 1 2 3
+param direction 2 -1 2
+param ends -4 8
+param normal 1 1 3
+param distance -5
+kind numbers
+how openscad exact
+value opencascade length 0 12.0
+value opencascade centre 0 5.868867239266067 4.161760458079518 2.2120129897736915
+value opencascade box 0 1.8688671392660712 2.161760358079524 -1.787987110226309 9.86886733926607 6.161760558079524 6.2120130897736905
+value opencascade p0 0 1.8688672392660712 6.161760458079524 -1.787987010226309
+value opencascade p1 0 3.8688672392660712 5.161760458079524 0.2120129897736911
+value opencascade p2 0 5.868867239266071 4.161760458079524 2.2120129897736907
+value opencascade p3 0 7.868867239266071 3.1617604580795238 4.21201298977369
+value opencascade p4 0 9.86886723926607 2.1617604580795238 6.21201298977369
+value openscad length 0 11.999999046325684
+value openscad centre 1.91e-06 5.86886739730835 4.161760330200195 2.21201229095459
+value formula length 0 12.0
+end
+case circle_outwards
+why A circle walked to the left grows.
+param curve circle
+param centre 0 0 0
+param z 0 0 1
+param x 1 0 0
+param sizes 5
+param ends 0 6.283185307179586
+param normal 0 0 1
+param distance 2
+kind numbers
+how openscad extrapolated from 192, 384 and 768 facets
+value opencascade length 0 43.98229715025707
+value opencascade centre 0 -3.8368596157337693e-16 8.683419130344847e-16 0.0
+value opencascade box 0 -7.0000001 -7.0000001 -1e-07 7.0000001 7.0000001 1e-07
+value opencascade p0 0 7.0 0.0 0.0
+value opencascade p1 0 4.286263797015736e-16 7.0 0.0
+value opencascade p2 0 -7.0 8.572527594031472e-16 0.0
+value opencascade p3 0 -1.2858791391047206e-15 -7.0 0.0
+value opencascade p4 0 7.0 -1.7145055188062944e-15 0.0
+value openscad length 5.24e-06 43.982297150257416
+value openscad centre 4.42e-16 0.0 2.7280646877317038e-15 0.0
+value formula length 0 43.982297150257104
+value formula centre 0 0.0 0.0 0.0
+value formula box 0 -7.0 -7.0 0.0 7.0 7.0 0.0
+end
+case circle_inwards_tilted
+why A tilted circle far from the origin shrinks to nearly nothing.
+param curve circle
+param centre 3 -2 7
+param z 1 2 2
+param x 2 1 -2
+param sizes 5
+param ends 0 6.283185307179586
+param normal 1 2 2
+param distance -4.9
+kind numbers
+how openscad extrapolated from 192, 384 and 768 facets
+value opencascade length 0 0.6283185307179555
+value opencascade centre 0 2.9999999999999973 -1.9999999999999996 7.000000000000002
+value opencascade box 0 2.905718995841793 -2.074535699249993 6.925464300750007 3.0942810041582063 -1.9254643007500063 7.074535699249993
+value opencascade p0 0 3.066666666666666 -1.966666666666667 6.933333333333334
+value opencascade p1 0 2.9333333333333336 -1.933333333333334 6.966666666666667
+value opencascade p2 0 2.933333333333334 -2.033333333333333 7.066666666666666
+value opencascade p3 0 3.066666666666666 -2.066666666666666 7.033333333333333
+value opencascade p4 0 3.066666666666666 -1.966666666666667 6.933333333333334
+value openscad length 7.49e-08 0.628318530717954
+value openscad centre 8.34e-07 2.9999999999999996 -1.9999999999999956 7.0
+value formula length 0 0.6283185307179586
+value formula centre 0 3.0 -2.0 7.0
+end
+case arc_walked_backwards
+why Walked against its direction, the right side is the inner one.
+param curve circle
+param centre 0 0 0
+param z 0 0 1
+param x 1 0 0
+param sizes 6
+param ends 2.5 0.5
+param normal 0 0 1
+param distance 1.5
+kind numbers
+how openscad extrapolated from 192, 384 and 768 facets
+value opencascade length 0 9.0
+value opencascade centre 0 0.2678548623744437 3.77713389923394 0.0
+value opencascade box 0 -3.605146369961201 2.1574148237189146 -1e-07 3.9491216285066764 4.5000001 1e-07
+value opencascade p0 0 -3.6051462699612014 2.693124648467803 0.0
+value opencascade p1 0 -1.8726607644621418 4.091838420715567 0.0
+value opencascade p2 0 0.31831740750466203 4.488727439718245 0.0
+value opencascade p3 0 2.431360376406628 3.7866194316355344 0.0
+value opencascade p4 0 3.9491215285066765 2.1574149237189144 0.0
+value openscad length 1.07e-06 8.999999999999996
+value openscad centre 4.5e-07 0.2678548623744461 3.7771338992339407 0.0
+value formula length 0 9.0
+end
+case circle_other_normal
+why The normal is not the axis of the circle: the result is no circle.
+param curve circle
+param centre 0 0 0
+param z 0 0 1
+param x 1 0 0
+param sizes 10
+param ends 0 4
+param normal 0 0.6 0.8
+param distance 3
+kind numbers
+how openscad extrapolated from 192, 384 and 768 facets
+value opencascade length 0 51.20307120747347
+value opencascade centre 0 -2.469968273584536 5.086005176082999 -0.7710866502475139
+value opencascade box 0 -13.0000001 -9.542537388012747 -1.8000000999999999 13.0000001 12.4000001 1.4808843512000986
+value opencascade p0 0 13.0 0.0 0.0
+value opencascade p1 0 6.878578367708168 10.486935911579145 -1.5938900033508572
+value opencascade p2 0 -5.40645760902188 11.254074543736143 -1.6801883142864646
+value opencascade p3 0 -12.8835568895326 1.6337816692359477 -0.28180712690067256
+value opencascade p4 0 -8.241805046671786 -9.542537288012747 1.4808842512000986
+value openscad length 6.1e-06 51.203071207473464
+value openscad centre 6.06e-07 -2.4699682735845365 5.086005176082993 -0.7710866502475134
+end
+case ellipse_outwards
+why Beside an ellipse lies no ellipse.
+param curve ellipse
+param centre 0 0 0
+param z 0 0 1
+param x 1 0 0
+param sizes 10 6
+param ends 0 6.283185307179586
+param normal 0 0 1
+param distance 3
+kind numbers
+how openscad extrapolated from 192, 384 and 768 facets
+value opencascade length 0 69.90355364833506
+value opencascade centre 0 5.082307684489397e-16 5.49524518385416e-16 0.0
+value opencascade box 0 -13.0000001 -9.0000001 -1e-07 13.0000001 9.0000001 1e-07
+value opencascade p0 0 13.0 0.0 0.0
+value opencascade p1 0 7.225416114969384e-16 9.0 0.0
+value opencascade p2 0 -13.0 1.3471114790620886e-15 0.0
+value opencascade p3 0 -2.167624834490815e-15 -9.0 0.0
+value opencascade p4 0 13.0 -2.6942229581241772e-15 0.0
+value openscad length 8.34e-06 69.90355364833458
+value openscad centre 2.13e-16 0.0 -4.021474511420011e-16 0.0
+value formula length 0 69.90355364833502
+value formula centre 0 0.0 0.0 0.0
+value formula box 0 -13.0 -9.0 0.0 13.0 9.0 0.0
+end
+case ellipse_inwards
+why Inwards by less than the smallest radius of bend.
+param curve ellipse
+param centre 0 0 0
+param z 0 0 1
+param x 1 0 0
+param sizes 10 6
+param ends 0 6.283185307179586
+param normal 0 0 1
+param distance -2
+kind numbers
+how openscad extrapolated from 192, 384 and 768 facets
+value opencascade length 0 38.487627112437075
+value opencascade centre 0 -1.1538492839600327e-16 3.1550566358282146e-16 0.0
+value opencascade box 0 -8.0000001 -4.0000001 -1e-07 8.0000001 4.0000001 1e-07
+value opencascade p0 0 8.0 0.0 0.0
+value opencascade p1 0 5.388445916248354e-16 4.0 0.0
+value opencascade p2 0 -8.0 3.2657247977262746e-16 0.0
+value opencascade p3 0 -1.616533774874506e-15 -4.0 0.0
+value opencascade p4 0 8.0 -6.531449595452549e-16 0.0
+value openscad length 4.59e-06 38.48762711243641
+value openscad centre 9.01e-17 0.0 -7.851743946376802e-16 0.0
+value formula length 0 38.48762711243708
+value formula centre 0 0.0 0.0 0.0
+value formula box 0 -8.0 -4.0 0.0 8.0 4.0 0.0
+end
+case ellipse_near_the_cusp
+why The smallest radius is 1.6, the distance 1.59.
+param curve ellipse
+param centre 0 0 0
+param z 0 0 1
+param x 1 0 0
+param sizes 10 4
+param ends 0 6.283185307179586
+param normal 0 0 1
+param distance -1.59
+kind numbers
+how openscad extrapolated from 192, 384 and 768 facets
+value opencascade length 0 36.03596055291415
+value opencascade centre 0 -9.358158865634019e-17 2.8821152611716457e-16 0.0
+value opencascade box 0 -8.4100001 -2.4100001 -1e-07 8.4100001 2.4100001 1e-07
+value opencascade p0 0 8.41 0.0 0.0
+value opencascade p1 0 5.733796313607908e-16 2.41 0.0
+value opencascade p2 0 -8.41 3.0616169978683393e-18 0.0
+value opencascade p3 0 -1.7201388940823721e-15 -2.41 0.0
+value opencascade p4 0 8.41 -6.1232339957366785e-18 0.0
+value openscad length 4.34e-06 36.03596055262857
+value openscad centre 6.04e-17 0.0 -2.46716227694479e-18 0.0
+value formula length 0 36.03596055291413
+value formula centre 0 0.0 0.0 0.0
+value formula box 0 -8.41 -2.41 0.0 8.41 2.41 0.0
+end
+case ellipse_far_away
+why A kilometre away.
+param curve ellipse
+param centre 1000000.0 -1000000.0 0
+param z 0 0 1
+param x 1 0 0
+param sizes 8 5
+param ends 0.5 4
+param normal 0 0 1
+param distance 1
+kind numbers
+how openscad extrapolated from 192, 384 and 768 facets
+value opencascade length 0 26.469826727025357
+value opencascade centre 0 999997.1443031766 -999997.122282624 0.0
+value opencascade box 0 999990.9999999 -1000004.6639889807 -1e-07 1000007.7735789795 -999993.9999999 1e-07
+value opencascade p0 0 1000007.7735788795 -999996.9447584061 0.0
+value opencascade p1 0 1000001.9280996876 -999994.136341468 0.0
+value opencascade p2 0 999995.4162102968 -999994.8207414876 0.0
+value opencascade p3 0 999991.0459393446 -999999.3852927246 0.0
+value opencascade p4 0 999994.2958336353 -1000004.6639888807 0.0
+value openscad length 3.16e-06 26.469826726995777
+end
+case parabola_piece
+why Inside of a parabola, over its tip.
+param curve parabola
+param centre 0 0 0
+param z 0 0 1
+param x 1 0 0
+param sizes 4
+param ends -10 6
+param normal 0 0 1
+param distance 3
+kind numbers
+how openscad extrapolated from 192, 384 and 768 facets
+value opencascade length 0 14.098196589533993
+value opencascade centre 0 4.544464733835314 -2.0913375263505065 0.0
+value opencascade box 0 2.9999999 -7.657393671670909 -1e-07 8.124085242663272 4.2000001000000005 1e-07
+value opencascade p0 0 8.124085142663272 -7.657393571670909 0.0
+value opencascade p1 0 5.537834238384597 -5.268146040001437 0.0
+value opencascade p2 0 3.5488546538740917 -2.3757638160220824 0.0
+value opencascade p3 0 3.111590071395131 1.0597734399029906 0.0
+value opencascade p4 0 4.65 4.2 0.0
+value openscad length 1.68e-06 14.098196589533984
+value openscad centre 5.42e-07 4.544464733835324 -2.091337526350516 0.0
+value formula length 0 14.098196589533991
+end
+case parabola_backwards
+why A tilted parabola walked backwards.
+param curve parabola
+param centre 1 2 3
+param z 1 2 2
+param x 2 1 -2
+param sizes 2
+param ends 7 -1
+param normal 1 2 2
+param distance 5
+kind numbers
+how openscad extrapolated from 192, 384 and 768 facets
+value opencascade length 0 17.199736568236435
+value opencascade centre 0 -4.038021813605968 4.893358313743586 2.625652593059398
+value opencascade box 0 -5.047378641243651 -1.05035635036333 -3.209942209017985 -0.67535615036333 10.77557900982014 6.888034475544996
+value opencascade p0 0 -4.13127360160431 10.77557890982014 -3.209942109017985
+value opencascade p1 0 -4.925971195013778 7.9956764093885875 -0.0326908118816992
+value opencascade p2 0 -4.900970901517134 4.957892600871639 2.992592849886927
+value opencascade p3 0 -3.5416410694839193 1.7760859967265583 5.494734538015402
+value opencascade p4 0 -0.6753562503633299 -1.05035625036333 6.888034375544995
+value openscad length 2.05e-06 17.19973656823644
+value openscad centre 5.83e-07 -4.0380218136059645 4.893358313743586 2.6256525930593972
+value formula length 0 17.199736568236432
+end
+case spline_with_inflection
+why A cubic spline that bends both ways.
+param curve spline
+param degree 3
+param knots 0 0 0 0 1 2 2 2 2
+param points 0 0 0
+param points 4 8 0
+param points 10 9 0
+param points 15 -5 0
+param points 22 1 0
+param weights 1 1 1 1 1
+param ends 0 2
+param normal 0 0 1
+param distance 1
+kind numbers
+how openscad extrapolated from 192, 384 and 768 facets
+value opencascade length 0 29.32224485375123
+value opencascade centre 0 10.86238755775349 1.4364220747144063 0.0
+value opencascade box 0 0.894427090999916 -2.350195714066061 -1e-07 22.65079147345597 6.127641529791251 1e-07
+value opencascade p0 0 0.894427190999916 -0.447213595499958 0.0
+value opencascade p1 0 5.065643223182068 5.514891954010447 0.0
+value opencascade p2 0 10.597424395474683 2.39809833651012 0.0
+value opencascade p3 0 16.026629864252115 -2.248266548073416 0.0
+value opencascade p4 0 22.65079137345597 0.24074339763470332 0.0
+value openscad length 3.5e-06 29.322244853751222
+value openscad centre 1.29e-06 10.862387557753491 1.4364220747144005 0.0
+end
+case spline_piece
+why A part of the spline, walked backwards, to the left.
+param curve spline
+param degree 3
+param knots 0 0 0 0 1 2 2 2 2
+param points 0 0 0
+param points 4 8 0
+param points 10 9 0
+param points 15 -5 0
+param points 22 1 0
+param weights 1 1 1 1 1
+param ends 1.7 0.3
+param normal 0 0 1
+param distance -1.2
+kind numbers
+how openscad extrapolated from 192, 384 and 768 facets
+value opencascade length 0 16.520453974091136
+value opencascade centre 0 10.381209597944535 2.0558140950642345 0.0
+value opencascade box 0 4.240614830498854 -2.539959785138611 -1e-07 16.712645375959166 5.9276415297912495 1e-07
+value opencascade p0 0 16.712645275959165 -2.5399596851386113 0.0
+value opencascade p1 0 13.027503565662444 -0.860565372730474 0.0
+value opencascade p2 0 10.407851312417185 2.320367170888601 0.0
+value opencascade p3 0 7.780077630248036 5.481342795997022 0.0
+value opencascade p4 0 4.240614930498843 4.471731329901045 0.0
+value openscad length 1.97e-06 16.52045397409114
+value openscad centre 1.24e-06 10.381209597944537 2.055814095064231 0.0
+end
+case rational_spline
+why A conic with a heavy middle point.
+param curve spline
+param degree 2
+param knots 0 0 0 1 1 1
+param points 0 0 0
+param points 6 9 0
+param points 12 0 0
+param weights 1 2.5 1
+param ends 0 1
+param normal 0 0 1
+param distance 1.5
+kind numbers
+how openscad extrapolated from 192, 384 and 768 facets
+value opencascade length 0 15.07274259216599
+value opencascade centre 0 5.999999999999999 2.211390582203897 0.0
+value opencascade box 0 1.2480753415067654 -0.8320503943378436 -1e-07 10.751924658493234 4.92857152857143 1e-07
+value opencascade p0 0 1.2480754415067654 -0.8320502943378436 0.0
+value opencascade p1 0 3.3997087023973 2.26098395765242 0.0
+value opencascade p2 0 6.0 4.928571428571428 0.0
+value opencascade p3 0 8.600291297602702 2.260983957652417 0.0
+value opencascade p4 0 10.751924558493235 -0.8320502943378436 0.0
+value openscad length 1.8e-06 15.072742592165957
+value openscad centre 7.15e-07 6.000000000000001 2.2113905822038835 0.0
+end
+case space_curve
+why A curve in space keeps the distance square to it and to the normal.
+param curve spline
+param degree 3
+param knots 0 0 0 0 1 1 1 1
+param points 0 0 0
+param points 8 1 6
+param points 9 10 -3
+param points 2 12 9
+param weights 1 1 1 1
+param ends 0 1
+param normal 0 0 1
+param distance 2
+kind numbers
+how openscad extrapolated from 192, 384 and 768 facets
+value opencascade length 0 26.38205024541051
+value opencascade centre 0 5.7895695217603995 6.027396175540002 3.2784141594409237
+value opencascade box 0 0.24806936917841693 -1.9845558534273355 -1e-07 8.681125720865465 13.923047995281646 9.0000001
+value opencascade p0 0 0.24806946917841693 -1.9845557534273355 0.0
+value opencascade p1 0 5.830413259545154 0.3697953815840709 2.2231589082851215
+value opencascade p2 0 8.675086469418945 6.110579496172742 2.2632168077800863
+value opencascade p3 0 6.475304705964292 11.689293331009033 4.277490268937858
+value opencascade p4 0 2.549442255794756 13.923047895281647 9.0
+value openscad length 3.14e-06 26.382050245410507
+value openscad centre 7.19e-07 5.789569521760408 6.027396175540003 3.278414159440925
+end
+case tiny_on_huge
+why A circle of 1 km radius moved by 0.01 mm.
+param curve circle
+param centre 0 0 0
+param z 0 0 1
+param x 1 0 0
+param sizes 1000000.0
+param ends 0 1
+param normal 0 0 1
+param distance 0.01
+kind numbers
+how openscad exact
+value opencascade length 0 1000000.0099999994
+value opencascade centre 0 841470.9932226064 459697.69872883736 0.0
+value opencascade box 0 540302.3112710628 -1e-07 -1e-07 1000000.0100001 841470.9932227064 1e-07
+value opencascade p0 0 1000000.01 0.0 0.0
+value opencascade p1 0 968912.4313997689 247403.96172856257 0.0
+value opencascade p2 0 877582.5706661984 479425.5433984584 0.0
+value opencascade p3 0 731688.8761907094 681638.7668397218 0.0
+value opencascade p4 0 540302.3112711628 841470.9932226064 0.0
+value openscad length 0 1000000.0095367432
+value formula length 0 1000000.01
+end
+case corner
+why A curve with a corner has no curve beside it there.
+param curve spline
+param degree 1
+param knots 0 0 1 2 2
+param points 0 0 0
+param points 5 0 0
+param points 5 5 0
+param weights 1 1 1
+param ends 0 2
+param normal 0 0 1
+param distance 1
+kind refused
+refused OpenCascade: Standard_ConstructionError
+cannot openscad only OpenCascade can refuse
+end
+case along_the_normal
+why A line along the normal has no side.
+param curve line
+param origin 0 0 0
+param direction 0 0 1
+param ends 0 5
+param normal 0 0 1
+param distance 1
+kind refused
+refused OpenCascade: Standard_NullValue
+cannot openscad only OpenCascade can refuse
+end
+case no_normal
+why A normal of length 0.
+param curve circle
+param centre 0 0 0
+param z 0 0 1
+param x 1 0 0
+param sizes 5
+param ends 0 1
+param normal 0 0 0
+param distance 1
+kind refused
+refused OpenCascade: Standard_ConstructionError
+cannot openscad only OpenCascade can refuse
+end

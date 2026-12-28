@@ -1,0 +1,32 @@
+OK    delete_face_enclosure | Housing: stays | result surface, 0.000000 mm3, 37975.179852 mm2, 19 faces, 84 edges
+OK    delete_face_enclosure | Housing: holes | result surface, 0.000000 mm3, 1064.161012 mm2, 61 faces, 178 edges
+OK    delete_face_enclosure | Housing: pockets | result surface, 0.000000 mm3, 2119.200000 mm2, 10 faces, 24 edges
+OK    delete_face_enclosure | Housing: bosses | result surface, 0.000000 mm3, 2956.238687 mm2, 16 faces, 16 edges
+OK    delete_face_enclosure | Housing with all shapes | before solid, 61040.633327 mm3, 44133.094204 mm2, 106 faces, 266 edges
+OK    delete_face_enclosure | Cleared housing | result solid, 60199.565979 mm3, 41365.539545 mm2, 19 faces, 48 edges
+NOTE  delete_face_enclosure | Volume of the cleared housing 60199.565979 mm³, expected 60199.565979
+NOTE  delete_face_enclosure | Faces before 106.000000 
+NOTE  delete_face_enclosure | Faces after 19.000000 
+OK    delete_face_knob | With all: other faces | result surface, 0.000000 mm3, 15235.066921 mm2, 30 faces, 126 edges
+OK    delete_face_knob | With all: roundings | result surface, 0.000000 mm3, 3352.583444 mm2, 101 faces, 302 edges
+OK    delete_face_knob | With all: bevels | result surface, 0.000000 mm3, 3064.191907 mm2, 26 faces, 102 edges
+OK    delete_face_knob | No roundings: other faces | result surface, 0.000000 mm3, 18454.483956 mm2, 30 faces, 155 edges
+OK    delete_face_knob | No roundings: bevels | result surface, 0.000000 mm3, 3919.721580 mm2, 26 faces, 102 edges
+OK    delete_face_knob | Knob with everything | before solid, 127397.133443 mm3, 21450.811819 mm2, 157 faces, 356 edges
+OK    delete_face_knob | Plain knob | result solid, 130490.816904 mm3, 23357.271889 mm2, 30 faces, 79 edges
+NOTE  delete_face_knob | Volume with bevels only 128265.532870 mm³, expected 128265.532870
+NOTE  delete_face_knob | Volume of the plain knob 130490.816904 mm³, expected 130490.816904
+NOTE  delete_face_knob | Rounded faces deleted 101.000000 
+NOTE  delete_face_knob | Bevels deleted 26.000000 
+OK    delete_face_shade | Bottom face, to delete | result surface, 0.000000 mm3, 16286.016316 mm2, 1 faces, 1 edges
+OK    delete_face_shade | Top face, to delete | result surface, 0.000000 mm3, 2827.433388 mm2, 1 faces, 1 edges
+OK    delete_face_shade | Skin of the blank | result surface, 0.000000 mm3, 30294.605319 mm2, 3 faces, 4 edges
+OK    delete_face_shade | Blank as turned | before solid, 632576.155725 mm3, 49408.055024 mm2, 5 faces, 4 edges
+OK    delete_face_shade | Shade | result surface, 0.000000 mm3, 30294.605319 mm2, 3 faces, 4 edges
+OK    delete_face_shade | Foot and stem | result solid, 129757.317728 mm3, 27399.915659 mm2, 9 faces, 8 edges
+OK    delete_face_shade | Bulb | result solid, 20579.526276 mm3, 3631.681108 mm2, 1 faces, 0 edges
+NOTE  delete_face_shade | Area of the shade 30294.605319 mm², expected 30294.605319
+NOTE  delete_face_shade | Area of the faces taken away 19113.449704 mm², expected 19113.449704
+EQUAL   delete_face_enclosure | 1 solids, 60199.565979 mm3, 41365.539545 mm2
+EQUAL   delete_face_knob | 1 solids, 130490.816904 mm3, 23357.271889 mm2
+EQUAL   delete_face_shade | 2 solids, 150336.844003 mm3, 31031.596766 mm2

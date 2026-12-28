@@ -1,0 +1,61 @@
+OK    gltf_chess | Light square | result solid, 307200.000000 mm3, 133120.000000 mm2, 192 faces, 384 edges
+OK    gltf_chess | Dark square | result solid, 307200.000000 mm3, 133120.000000 mm2, 192 faces, 384 edges
+OK    gltf_chess | Frame | result solid, 820144.000000 mm3, 263920.000000 mm2, 11 faces, 24 edges
+OK    gltf_chess | White pawn | result solid, 67217.516417 mm3, 23223.764347 mm2, 80 faces, 72 edges
+OK    gltf_chess | White rook | result solid, 26759.347036 mm3, 8268.693789 mm2, 46 faces, 106 edges
+OK    gltf_chess | White knight | result solid, 19831.411782 mm3, 7125.580418 mm2, 36 faces, 84 edges
+OK    gltf_chess | White bishop | result solid, 20604.801177 mm3, 7547.035512 mm2, 34 faces, 60 edges
+OK    gltf_chess | White queen | result solid, 13524.944840 mm3, 5019.379263 mm2, 35 faces, 81 edges
+OK    gltf_chess | White king | result solid, 14323.476099 mm3, 4848.622468 mm2, 23 faces, 43 edges
+OK    gltf_chess | Black pawn | result solid, 67217.516417 mm3, 23223.764347 mm2, 80 faces, 72 edges
+OK    gltf_chess | Black rook | result solid, 26759.347036 mm3, 8268.693789 mm2, 46 faces, 106 edges
+OK    gltf_chess | Black knight | result solid, 19831.411782 mm3, 7125.580418 mm2, 36 faces, 84 edges
+OK    gltf_chess | Black bishop | result solid, 20604.801177 mm3, 7547.035512 mm2, 34 faces, 60 edges
+OK    gltf_chess | Black queen | result solid, 13524.944840 mm3, 5019.379263 mm2, 35 faces, 81 edges
+OK    gltf_chess | Black king | result solid, 14323.476099 mm3, 4848.622468 mm2, 23 faces, 43 edges
+NOTE  gltf_chess | Size of the file 4067872.000000 bytes
+NOTE  gltf_chess | Places in the file (nodes) 97.000000 , expected 97.000000
+NOTE  gltf_chess | Bodies stored once (meshes) 15.000000 , expected 15.000000
+NOTE  gltf_chess | Looks (materials) 4.000000 , expected 4.000000
+NOTE  gltf_chess | Triangles that a viewer draws 219216.000000 , expected 219216.000000
+NOTE  gltf_chess | The file says millimetres, z up 1.000000 , expected 1.000000
+NOTE  gltf_chess | King's pawn in the file, along the files 20.000000 mm, expected 20.000000
+NOTE  gltf_chess | King's pawn in the file, along the ranks -20.000000 mm, expected -20.000000
+NOTE  gltf_chess | Width of everything in the file 348.000000 mm, expected 348.000000
+OK    gltf_dining_set | Table top | result solid, 44676389.342117 mm3, 2405699.111843 mm2, 10 faces, 24 edges
+OK    gltf_dining_set | Table leg | result solid, 7541497.884775 mm3, 532664.815392 mm2, 12 faces, 8 edges
+OK    gltf_dining_set | Chair leg | result solid, 9026675.339777 mm3, 1096101.119155 mm2, 72 faces, 48 edges
+OK    gltf_dining_set | Back post | result solid, 5338571.228098 mm3, 649857.289951 mm2, 36 faces, 24 edges
+OK    gltf_dining_set | Back slat | result solid, 6143040.000000 mm3, 926208.000000 mm2, 108 faces, 216 edges
+OK    gltf_dining_set | Seat | result solid, 42006371.578978 mm3, 2487037.157898 mm2, 60 faces, 144 edges
+OK    gltf_dining_set | Bowl | result solid, 506751.461397 mm3, 174813.207102 mm2, 5 faces, 4 edges
+NOTE  gltf_dining_set | Size of the file 1301828.000000 bytes
+NOTE  gltf_dining_set | Places in the file (nodes) 66.000000 , expected 66.000000
+NOTE  gltf_dining_set | Bodies stored once (meshes) 7.000000 , expected 7.000000
+NOTE  gltf_dining_set | Looks (materials) 3.000000 , expected 3.000000
+NOTE  gltf_dining_set | Triangles that a viewer draws 101512.000000 , expected 101512.000000
+NOTE  gltf_dining_set | The file says millimetres, z up 1.000000 , expected 1.000000
+NOTE  gltf_dining_set | Length of the whole set in the file 2120.000000 mm, expected 2120.000000
+NOTE  gltf_dining_set | Height of the whole set in the file 940.000000 mm, expected 940.000000
+OK    gltf_table_lamp | Foot | result solid, 562640.394704 mm3, 59479.964317 mm2, 7 faces, 6 edges
+OK    gltf_table_lamp | Stem | result solid, 26169.466804 mm3, 7784.866596 mm2, 3 faces, 2 edges
+OK    gltf_table_lamp | Socket | result solid, 30661.944301 mm3, 5483.831274 mm2, 3 faces, 2 edges
+OK    gltf_table_lamp | Bulb | result solid, 57905.835791 mm3, 7238.229474 mm2, 1 faces, 0 edges
+OK    gltf_table_lamp | Cap | result solid, 106952.380299 mm3, 18935.357331 mm2, 4 faces, 3 edges
+OK    gltf_table_lamp | Shade rod | result solid, 2403.318380 mm3, 1658.760921 mm2, 3 faces, 2 edges
+OK    gltf_table_lamp | Pane | result solid, 102128.014130 mm3, 72932.958475 mm2, 24 faces, 48 edges
+OK    gltf_table_lamp | Other pane | result solid, 102128.014130 mm3, 72932.958475 mm2, 24 faces, 48 edges
+OK    gltf_table_lamp | Strip | result solid, 23618.173408 mm3, 18507.620360 mm2, 24 faces, 16 edges
+OK    gltf_table_lamp | Rim | result solid, 22053.458465 mm3, 15154.694985 mm2, 24 faces, 16 edges
+NOTE  gltf_table_lamp | Size of the file 4406004.000000 bytes
+NOTE  gltf_table_lamp | Places in the file (nodes) 30.000000 , expected 30.000000
+NOTE  gltf_table_lamp | Bodies stored once (meshes) 10.000000 , expected 10.000000
+NOTE  gltf_table_lamp | Looks (materials) 5.000000 , expected 5.000000
+NOTE  gltf_table_lamp | Triangles that a viewer draws 160332.000000 , expected 160332.000000
+NOTE  gltf_table_lamp | The file says millimetres, z up 1.000000 , expected 1.000000
+NOTE  gltf_table_lamp | See-through looks in the file 2.000000 , expected 2.000000
+NOTE  gltf_table_lamp | Metal looks in the file 1.000000 , expected 1.000000
+NOTE  gltf_table_lamp | Volume of a pane in the file 25532.004272 mm³, expected 25532.003532
+EQUAL   gltf_chess | 97 solids, 1759066.994950 mm3, 642226.151649 mm2
+EQUAL   gltf_dining_set | 66 solids, 115239296.835142 mm3, 8272380.701275 mm2
+EQUAL   gltf_table_lamp | 30 solids, 1036661.000407 mm3, 280109.242206 mm2

@@ -1,0 +1,103 @@
+OK    revolve_carafe | Tray | result solid, 526484.912187 mm3, 115611.536166 mm2, 6 faces, 5 edges
+OK    revolve_carafe | Carafe | result solid, 76969.936007 mm3, 51601.212644 mm2, 13 faces, 33 edges
+OK    revolve_carafe | Wine | result solid, 227968.558032 mm3, 22763.732550 mm2, 5 faces, 9 edges
+OK    revolve_carafe | Collar | result solid, 3300.395712 mm3, 2242.738547 mm2, 2 faces, 2 edges
+OK    revolve_carafe | Stopper | result solid, 18332.214763 mm3, 4524.837402 mm2, 6 faces, 5 edges
+OK    revolve_carafe | Glass 1 | result solid, 15991.437940 mm3, 19441.981061 mm2, 9 faces, 8 edges
+OK    revolve_carafe | Glass 2 | result solid, 15991.437940 mm3, 19441.981061 mm2, 9 faces, 8 edges
+OK    revolve_carafe | Wine in the glass | result solid, 18321.768356 mm3, 4410.796085 mm2, 2 faces, 1 edges
+NOTE  revolve_carafe | Volume of the tray 526484.912187 mm³, expected 526484.912187
+NOTE  revolve_carafe | Volume of the glass 76969.936007 mm³, expected 76969.936007
+NOTE  revolve_carafe | Wine in a whole carafe 315648.772660 mm³
+NOTE  revolve_carafe | Volume of the wine shown 227968.558032 mm³, expected 227968.558032
+NOTE  revolve_carafe | Volume of the stopper 18332.214763 mm³, expected 18332.214763
+NOTE  revolve_carafe | Volume of bowl 1 9010.645542 mm³, expected 9010.645542
+NOTE  revolve_carafe | Volume of bowl 2 9010.645542 mm³, expected 9010.645542
+NOTE  revolve_carafe | Wine in the glass 18321.768356 mm³, expected 18321.768356
+OK    revolve_pulley | Pulley | result solid, 145726.265896 mm3, 40769.148269 mm2, 18 faces, 48 edges
+OK    revolve_pulley | Outline of the pulley | tool solid, 108.385979 mm3, 558.014850 mm2, 48 faces, 32 edges
+OK    revolve_pulley | Outer ring 1 | result solid, 5128.658518 mm3, 3486.045704 mm2, 8 faces, 18 edges
+OK    revolve_pulley | Outer ring 2 | result solid, 5128.658518 mm3, 3486.045704 mm2, 8 faces, 18 edges
+OK    revolve_pulley | Inner ring 1 | result solid, 2752.504555 mm3, 1968.862345 mm2, 8 faces, 18 edges
+OK    revolve_pulley | Inner ring 2 | result solid, 2752.504555 mm3, 1968.862345 mm2, 8 faces, 18 edges
+OK    revolve_pulley | Spacer | result solid, 2153.299965 mm3, 1673.340450 mm2, 6 faces, 12 edges
+OK    revolve_pulley | Balls 1 | result solid, 2068.625665 mm3, 1633.125525 mm2, 9 faces, 0 edges
+OK    revolve_pulley | Balls 2 | result solid, 2068.625665 mm3, 1633.125525 mm2, 9 faces, 0 edges
+OK    revolve_pulley | Axle | result solid, 17771.989641 mm3, 4756.047635 mm2, 7 faces, 6 edges
+OK    revolve_pulley | Base plate | result solid, 35245.527981 mm3, 10551.707364 mm2, 4 faces, 3 edges
+NOTE  revolve_pulley | Volume of the pulley 145726.265896 mm³, expected 145726.265895
+NOTE  revolve_pulley | Volume of Outer ring 1 5128.658518 mm³, expected 5128.658518
+NOTE  revolve_pulley | Volume of Outer ring 2 5128.658518 mm³, expected 5128.658518
+NOTE  revolve_pulley | Volume of Inner ring 1 2752.504555 mm³, expected 2752.504555
+NOTE  revolve_pulley | Volume of Inner ring 2 2752.504555 mm³, expected 2752.504555
+NOTE  revolve_pulley | Volume of Spacer 2153.299965 mm³, expected 2153.299965
+NOTE  revolve_pulley | Volume of a ball in bearing 1 229.847296 mm³, expected 229.847296
+NOTE  revolve_pulley | Volume of a ball in bearing 2 229.847296 mm³, expected 229.847296
+NOTE  revolve_pulley | Volume of the axle 17771.989641 mm³, expected 17771.989641
+OK    revolve_kettle | Stand | result solid, 374670.528657 mm3, 81297.759325 mm2, 4 faces, 3 edges
+OK    revolve_kettle | Kettle | result solid, 1581277.352901 mm3, 69886.415032 mm2, 6 faces, 5 edges
+OK    revolve_kettle | Lid | result solid, 20230.598272 mm3, 8552.691796 mm2, 4 faces, 3 edges
+OK    revolve_kettle | Spout | result solid, 8481.119926 mm3, 8710.561318 mm2, 4 faces, 4 edges
+OK    revolve_kettle | Seat | result solid, 5598.318109 mm3, 1753.008701 mm2, 3 faces, 2 edges
+OK    revolve_kettle | Handle | result solid, 21390.959313 mm3, 7367.035014 mm2, 3 faces, 2 edges
+OK    revolve_kettle | Post 1 | result solid, 2144.660585 mm3, 994.714367 mm2, 4 faces, 3 edges
+OK    revolve_kettle | Post 2 | result solid, 2144.660585 mm3, 994.714367 mm2, 4 faces, 3 edges
+OK    revolve_kettle | Rail | result solid, 4775.220833 mm3, 3260.718699 mm2, 6 faces, 12 edges
+OK    revolve_kettle | Wind shield | result solid, 48046.470846 mm3, 49507.830634 mm2, 6 faces, 12 edges
+OK    revolve_kettle | Point where the shield ends | tool solid, 179.594380 mm3, 153.938040 mm2, 1 faces, 0 edges
+OK    revolve_kettle | Reflector | result surface, 0.000000 mm3, 11785.209198 mm2, 1 faces, 4 edges
+OK    revolve_kettle | The plane | tool solid, 5120.000000 mm3, 10528.000000 mm2, 6 faces, 12 edges
+NOTE  revolve_kettle | Volume of the wind shield 48046.470846 mm³, expected 48046.470846
+NOTE  revolve_kettle | Area of the reflector 11785.209198 mm², expected 11785.209198
+OK    revolve_desk | Flat piece | before solid, 4620.000000 mm3, 3632.000000 mm2, 6 faces, 12 edges
+OK    revolve_desk | Stand | result solid, 46180.360965 mm3, 32526.346195 mm2, 15 faces, 39 edges
+OK    revolve_desk | Phone | result solid, 71034.291735 mm3, 18742.743158 mm2, 10 faces, 24 edges
+OK    revolve_desk | Lamp foot | result solid, 9757.397287 mm3, 4119.545335 mm2, 3 faces, 2 edges
+OK    revolve_desk | Post | result solid, 1201.219367 mm3, 1122.428223 mm2, 3 faces, 2 edges
+OK    revolve_desk | Bulb | result solid, 2144.660585 mm3, 804.247719 mm2, 1 faces, 0 edges
+OK    revolve_desk | Shade | result surface, 0.000000 mm3, 5142.767662 mm2, 1 faces, 2 edges
+NOTE  revolve_desk | Volume of the back bend 384.845100 mm³, expected 384.845100
+NOTE  revolve_desk | Volume of the top bend 780.685774 mm³, expected 780.685774
+NOTE  revolve_desk | Volume of the front bend 494.800843 mm³, expected 494.800843
+NOTE  revolve_desk | Volume of the stand 46180.360965 mm³, expected 46180.360965
+NOTE  revolve_desk | Area of the shade 5142.767662 mm², expected 5142.767661
+OK    revolve_fruit | Board | result solid, 658279.644737 mm3, 120581.238597 mm2, 10 faces, 24 edges
+OK    revolve_fruit | The arc of the lemon, a whole turn | before solid, 122668.958769 mm3, 12184.830670 mm2, 1 faces, 0 edges
+OK    revolve_fruit | Lemon, piece 1 | result solid, 24557.175964 mm3, 5846.140250 mm2, 6 faces, 12 edges
+OK    revolve_fruit | Lemon, piece 2 | result solid, 24557.175964 mm3, 5846.140250 mm2, 6 faces, 12 edges
+OK    revolve_fruit | Lemon, piece 3 | result solid, 24557.175964 mm3, 5846.140250 mm2, 6 faces, 12 edges
+OK    revolve_fruit | Lemon, piece 4 | result solid, 24557.175964 mm3, 5846.140250 mm2, 6 faces, 12 edges
+OK    revolve_fruit | Lemon, piece 5 | result solid, 24557.175964 mm3, 5846.140250 mm2, 6 faces, 12 edges
+OK    revolve_fruit | The arc of the apple, a whole turn | before solid, 215661.126893 mm3, 17883.941061 mm2, 1 faces, 0 edges
+OK    revolve_fruit | Apple, piece 1 | result solid, 43132.225379 mm3, 7308.220691 mm2, 3 faces, 3 edges
+OK    revolve_fruit | Apple, piece 2 | result solid, 43132.225379 mm3, 7308.220691 mm2, 3 faces, 3 edges
+OK    revolve_fruit | Apple, piece 3 | result solid, 43132.225379 mm3, 7308.220691 mm2, 3 faces, 3 edges
+OK    revolve_fruit | Apple, piece 4 | result solid, 43132.225379 mm3, 7308.220691 mm2, 3 faces, 3 edges
+OK    revolve_fruit | Apple, piece 5 | result solid, 43132.225379 mm3, 7308.220691 mm2, 3 faces, 3 edges
+OK    revolve_fruit | Stalk | result solid, 143.256625 mm3, 203.283017 mm2, 3 faces, 2 edges
+OK    revolve_fruit | Quarter of the lemon | result solid, 30696.469955 mm3, 6459.027864 mm2, 6 faces, 12 edges
+OK    revolve_fruit | Lemon: its circle and the axis | mark solid, 198.083200 mm3, 991.421311 mm2, 4 faces, 2 edges
+OK    revolve_fruit | Lemon: centre of the circle | mark solid, 33.510322 mm3, 50.265482 mm2, 1 faces, 0 edges
+OK    revolve_fruit | Quarter of the apple | result solid, 53915.281723 mm3, 8202.417744 mm2, 3 faces, 3 edges
+OK    revolve_fruit | Apple: its circle and the axis | mark solid, 122.557093 mm3, 613.790774 mm2, 4 faces, 2 edges
+OK    revolve_fruit | Apple: centre of the circle | mark solid, 33.510322 mm3, 50.265482 mm2, 1 faces, 0 edges
+NOTE  revolve_fruit | The arc of the lemon, a whole turn 122668.958769 mm³, expected 122668.958769
+NOTE  revolve_fruit | All pieces of the lemon 122785.879819 mm³, expected 122785.879819
+NOTE  revolve_fruit | Width of the lemon 56.000000 mm
+NOTE  revolve_fruit | Length of the lemon 84.598995 mm
+NOTE  revolve_fruit | The arc of the apple, a whole turn 215661.126893 mm³, expected 215661.126893
+NOTE  revolve_fruit | All pieces of the apple 215661.126893 mm³, expected 215661.126893
+NOTE  revolve_fruit | Depth of its hollow 3.913207 mm
+NOTE  revolve_fruit | Volume of the quarter of the lemon 30696.469955 mm³, expected 30696.469955
+NOTE  revolve_fruit | Volume of the quarter of the apple 53915.281723 mm³, expected 53915.281723
+STEP  revolve_fruit | Apple, piece 1: other programs read 1 faces as another part of their surface, the first at 85.4689, 109.4344, 39.0000: the body has 3731.4325 mm² for them instead of 7308.2207 mm²
+STEP  revolve_fruit | Apple, piece 2: no place for a seam on 1 faces, the first at 38.3238, 119.4554, 39.0000; other programs can take them for another part of their surface
+STEP  revolve_fruit | Apple, piece 3: other programs read 1 faces as another part of their surface, the first at 14.2246, 77.7143, 39.0000: the body has 3731.4325 mm² for them instead of 7308.2207 mm²
+STEP  revolve_fruit | Apple, piece 4: no place for a seam on 1 faces, the first at 46.4756, 41.8959, 39.0000; other programs can take them for another part of their surface
+STEP  revolve_fruit | Apple, piece 5: other programs read 1 faces as another part of their surface, the first at 97.8283, 45.0562, 39.0000: the body has 3731.4325 mm² for them instead of 7308.2207 mm²
+STEP  revolve_fruit | Quarter of the apple: no place for a seam on 1 faces, the first at 55.0000, -48.0000, 12.0000; other programs can take them for another part of their surface
+EQUAL   revolve_carafe | 8 solids, 903360.540934 mm3, 240038.834298 mm2
+EQUAL   revolve_desk | 5 solids, 130317.929940 mm3, 57315.310630 mm2
+EQUAL   revolve_fruit | 14 solids, 1081481.659754 mm3, 201217.771921 mm2
+EQUAL   revolve_kettle | 10 solids, 2068759.790527 mm3, 232325.514793 mm2
+EQUAL   revolve_pulley | 26 solids, 220796.660966 mm3, 71926.310868 mm2

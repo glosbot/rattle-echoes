@@ -1,0 +1,75 @@
+case tilted_hole_ends_at_both_faces
+why A hole in a tilted box, exactly as long as the box is thick.
+solid a 8 12
+v -19 -8 5
+v -9 12 -15
+v -3 0 21
+v 7 20 1
+v -7 -20 -1
+v 3 0 -21
+v 9 -12 15
+v 19 8 -5
+t 0 2 3
+t 0 3 1
+t 4 5 7
+t 4 7 6
+t 0 1 5
+t 0 5 4
+t 1 3 7
+t 1 7 5
+t 3 2 6
+t 3 6 7
+t 2 0 4
+t 2 4 6
+solid b 8 12
+v -9 3 3
+v -5 11 -5
+v -1 7 11
+v 3 15 3
+v 3 -9 -3
+v 7 -1 -11
+v 11 -5 5
+v 15 3 -3
+t 0 2 3
+t 0 3 1
+t 4 5 7
+t 4 7 6
+t 0 1 5
+t 0 5 4
+t 1 3 7
+t 1 7 5
+t 3 2 6
+t 3 6 7
+t 2 0 4
+t 2 4 6
+result cut a b
+volume 10368
+area 3960
+centre -0.75 -0.75 0
+box -19 -20 -21 19 20 21
+bodies 1
+cavities 0
+faces 10
+result cut b a
+volume 0
+area 0
+bodies 0
+cavities 0
+faces 0
+result join a b
+volume 12960
+area 3384
+centre 0 0 0
+box -19 -20 -21 19 20 21
+bodies 1
+cavities 0
+faces 6
+result common a b
+volume 2592
+area 1152
+centre 3 3 0
+box -9 -9 -11 15 15 11
+bodies 1
+cavities 0
+faces 6
+end

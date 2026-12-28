@@ -1,0 +1,679 @@
+# Written by judges/judge.py on 2026-12-25. Do not change it by hand.
+operation curves_bend
+about How a curve bends at a place: curvature, twist, tangent, normal, centre of the bend and all derivatives.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case line_tilted
+why A straight line has no normal and no twist.
+param what line
+param t 7.5
+param order 2
+param origin 1 -2 3
+param z 2 3 6
+param x 3 -2 0
+kind numbers
+how openscad exact
+value opencascade point 0 3.142857142857143 1.214285714285714 9.428571428571427
+value opencascade tangent 0 0.28571428571428575 0.4285714285714286 0.8571428571428572
+value opencascade curvature 0 0.0
+value opencascade bent 0 0.0
+value opencascade d1 0 0.2857142857142857 0.42857142857142855 0.8571428571428571
+value opencascade d2 0 0.0 0.0 0.0
+value openscad point 0 3.142857141494751 1.214285707473755 9.428571424484254
+value openscad tangent 0 0.2857142848968506 0.4285714282989502 0.8571428565979003
+value openscad curvature 0 2.86102294921875e-10
+value openscad d1 0 0.2857142448425293 0.4285714149475098 0.8571428298950196
+value openscad d2 0 0.0 0.0 0.0
+value formula curvature 0 0.0
+value formula bent 0 0.0
+end
+case circle_tilted
+why A circle out of the planes of the axes.
+param what circle
+param t 2.3
+param order 3
+param radius 7
+param origin 1 2 3
+param z 1 2 2
+param x 2 1 -2
+kind numbers
+how openscad exact
+value opencascade point 0 -5.58924575613054 3.925313607171772 4.369309270893498
+value opencascade tangent 0 -0.05295279393126417 -0.6927524182454561 0.7192288152110882
+value opencascade curvature 0 0.14285714285714285
+value opencascade bent 0 1.0
+value opencascade d1 0 -0.3706695575188492 -4.849266927718193 5.034601706477618
+value opencascade d2 0 6.58924575613054 -1.925313607171772 -1.3693092708934982
+value opencascade d3 0 0.3706695575188492 4.849266927718193 -5.034601706477618
+value opencascade normal 0 0.9413208223043629 -0.2750448010245389 -0.19561561012764256
+value opencascade bend_centre 0 1.0 1.9999999999999998 3.0
+value opencascade radius 0 7.0
+value opencascade twist 0 -5.918723329946689e-18
+value openscad point 0 -5.589245748519898 3.925313606262207 4.36930926322937
+value openscad tangent 0 -0.05295279312133789 -0.6927524175643921 0.7192288150787354
+value openscad curvature 0 0.142857142829895
+value openscad normal 0 0.941320821762085 -0.2750448007583618 -0.19561561012268067
+value openscad bend_centre 0 1.0 1.9999999904632568 2.999999990463257
+value openscad twist 0 0.0
+value openscad d1 0 -0.3706695556640625 -4.849266910552979 5.03460168838501
+value openscad d2 0 6.589245700836182 -1.9253135681152345 -1.3693092346191407
+value openscad d3 0 0.3706695556640625 4.849266815185547 -5.0346015930175785
+value formula curvature 0 0.14285714285714285
+value formula twist 0 0.0
+value formula bend_centre 0 1.0 2.0 3.0
+end
+case tiny_circle_far_away
+why A circle of 0.02 mm, 100 m away: the differences of the places are small.
+param what circle
+param t -1.1
+param order 2
+param radius 0.02
+param origin 100000.0 -200000.0 50000.0
+param z 0 1 1
+param x 1 0 0
+kind numbers
+how openscad exact
+value opencascade point 0 100000.00907192242 -200000.01260357536 50000.01260357536
+value opencascade tangent 0 0.8912073600614354 0.3207408933799424 -0.3207408933799424
+value opencascade curvature 0 50.0
+value opencascade bent 0 1.0
+value opencascade d1 0 0.01782414720122871 0.0064148178675988475 -0.0064148178675988475
+value opencascade d2 0 -0.009071922428511547 0.012603575354856043 -0.012603575354856043
+value opencascade normal 0 -0.4535961214255773 0.630178767742802 -0.630178767742802
+value opencascade bend_centre 0 100000.0 -200000.0 50000.0
+value opencascade radius 0 0.02
+value opencascade twist 0 0.0
+value openscad point 0 100000.009059906 -200000.01258850098 50000.01258850098
+value openscad tangent 0 0.8912073593139649 0.3207408933639526 -0.3207408933639526
+value openscad curvature 0 50.0
+value openscad normal 0 -0.4535961208343506 0.6301787672042847 -0.6301787672042847
+value openscad bend_centre 0 100000.0 -200000.0 50000.0
+value openscad twist 0 0.0
+value openscad d1 0 0.017824077606201173 0.006414794921875 -0.006414794921875
+value openscad d2 0 -0.009071922302246094 0.012603569030761718 -0.012603569030761718
+value formula curvature 0 50.0
+value formula bend_centre 0 100000.0 -200000.0 50000.0
+end
+case circle_of_a_kilometre
+why So large that it is nearly straight.
+param what circle
+param t 0.4
+param order 2
+param radius 1000000.0
+param origin 0 0 0
+param z 0 0 1
+param x 1 0 0
+kind numbers
+how openscad exact
+value opencascade point 0 921060.9940028851 389418.34230865055 0.0
+value opencascade tangent 0 -0.3894183423086505 0.9210609940028851 0.0
+value opencascade curvature 0 1e-06
+value opencascade bent 0 1.0
+value opencascade d1 0 -389418.34230865055 921060.9940028851 0.0
+value opencascade d2 0 -921060.9940028851 -389418.34230865055 0.0
+value opencascade normal 0 -0.921060994002885 -0.3894183423086505 0.0
+value opencascade bend_centre 0 0.0 0.0 0.0
+value opencascade radius 0 1000000.0
+value opencascade twist 0 0.0
+value openscad point 0 921060.9939575195 389418.34230422974 0.0
+value openscad tangent 0 -0.3894183416366577 0.9210609931945801 0.0
+value openscad curvature 0 9.999999990463258e-07
+value openscad normal 0 -0.9210609931945801 -0.3894183416366577 0.0
+value openscad bend_centre 0 0.0 0.0 0.0
+value openscad twist 0 0.0
+value openscad d1 0 -389418.34230422974 921060.9939575195 0.0
+value openscad d2 0 -921060.9938621521 -389418.3422088623 0.0
+value formula curvature 0 1e-06
+value formula radius 0 1000000.0
+value formula bent 0 1.0
+end
+case ellipse_at_the_long_end
+why Where an ellipse bends most: major / minor^2.
+param what ellipse
+param t 0.0
+param order 3
+param major 10
+param minor 4
+param origin 0 0 0
+param z 0 0 1
+param x 1 0 0
+kind numbers
+how openscad exact
+value opencascade point 0 10.0 0.0 0.0
+value opencascade tangent 0 -0.0 1.0 0.0
+value opencascade curvature 0 0.625
+value opencascade bent 0 1.0
+value opencascade d1 0 -0.0 4.0 0.0
+value opencascade d2 0 -10.0 -0.0 0.0
+value opencascade d3 0 0.0 -4.0 -0.0
+value opencascade normal 0 -1.0 -0.0 0.0
+value opencascade bend_centre 0 8.4 0.0 0.0
+value opencascade radius 0 1.6
+value opencascade twist 0 0.0
+value openscad point 0 10.0 0.0 0.0
+value openscad tangent 0 0.0 1.0 0.0
+value openscad curvature 0 0.6249999998092651
+value openscad normal 0 -1.0 0.0 0.0
+value openscad bend_centre 0 8.399999990463257 0.0 0.0
+value openscad twist 0 0.0
+value openscad d1 0 0.0 4.0 0.0
+value openscad d2 0 -9.999999904632569 0.0 0.0
+value openscad d3 0 0.0 -3.9999999046325683 0.0
+value formula curvature 0 0.625
+value formula bend_centre 0 8.4 0.0 0.0
+end
+case thin_ellipse_oblique
+why A hundred times as long as wide, between the axes.
+param what ellipse
+param t 1.4
+param order 4
+param major 100
+param minor 1
+param origin 1 2 3
+param z 1 2 2
+param x 2 1 -2
+kind numbers
+how openscad exact
+value opencascade point 0 11.674176373357096 8.322537916667008 -8.659626103345555
+value opencascade tangent 0 -0.6678155181901045 -0.3321829944021664 0.6660907534972187
+value opencascade curvature 0 0.00010449479000883804
+value opencascade bent 0 1.0
+value opencascade d1 0 -65.8099600944975 -32.73501290434851 65.63999295159726
+value opencascade d2 0 -10.674176373357096 -6.322537916667008 11.659626103345555
+value opencascade d3 0 65.8099600944975 32.73501290434851 -65.63999295159726
+value opencascade d4 0 10.674176373357096 6.322537916667008 -11.659626103345555
+value opencascade normal 0 0.665515831932924 -0.6672405966258087 0.33448268065934744
+value opencascade bend_centre 0 6380.564260526217 -6377.073294443724 3192.2911641806227
+value opencascade radius 0 9569.855108713278
+value opencascade twist 0 -4.547473508864651e-17
+value openscad point 0 11.674176368713379 8.322537908554077 -8.65962610244751
+value openscad tangent 0 -0.6678155174255371 -0.33218299388885497 0.6660907526016235
+value openscad curvature 0 0.0001044947624206543
+value openscad normal 0 0.6655158309936523 -0.6672405958175659 0.33448268032073974
+value openscad bend_centre 0 6380.56426525116 -6377.073299407959 3192.291166305542
+value openscad twist 0 -9.5367431640625e-11
+value openscad d1 0 -65.80996007919312 -32.73501281738281 65.63999290466309
+value openscad d2 0 -10.67417631149292 -6.322537899017334 11.65962610244751
+value openscad d3 0 65.80996026992798 32.735013008117676 -65.63999319076538
+end
+case parabola_vertex
+why At the vertex the radius is twice the focal length.
+param what parabola
+param t 0.0
+param order 2
+param focal 3
+param origin 0 0 0
+param z 0 0 1
+param x 1 0 0
+kind numbers
+how openscad exact
+value opencascade point 0 0.0 0.0 0.0
+value opencascade tangent 0 0.0 1.0 0.0
+value opencascade curvature 0 0.16666666666666666
+value opencascade bent 0 1.0
+value opencascade d1 0 0.0 1.0 0.0
+value opencascade d2 0 0.16666666666666666 0.0 -0.0
+value opencascade normal 0 1.0 0.0 -0.0
+value opencascade bend_centre 0 6.0 0.0 0.0
+value opencascade radius 0 6.0
+value opencascade twist 0 0.0
+value openscad point 0 0.0 0.0 0.0
+value openscad tangent 0 0.0 1.0 0.0
+value openscad curvature 0 0.16666666660308838
+value openscad normal 0 1.0 0.0 0.0
+value openscad bend_centre 0 6.0 0.0 0.0
+value openscad twist 0 0.0
+value openscad d1 0 0.0 1.0 0.0
+value openscad d2 0 0.1666666030883789 0.0 0.0
+value formula curvature 0 0.16666666666666666
+value formula bend_centre 0 6.0 0.0 0.0
+end
+case parabola_arm
+why Far out on an arm, in a tilted plane.
+param what parabola
+param t -17.0
+param order 3
+param focal 2.5
+param origin 1 2 3
+param z 1 2 2
+param x 2 1 -2
+kind numbers
+how openscad exact
+value opencascade point 0 31.599999999999998 0.3000000000000007 -10.6
+value opencascade tangent 0 -0.8276878837085471 -0.13167761786272342 0.545521559716997
+value opencascade curvature 0 0.004493094331075639
+value opencascade bent 0 1.0
+value opencascade d1 0 -2.933333333333333 -0.4666666666666667 1.9333333333333333
+value opencascade d2 0 0.13333333333333333 0.06666666666666667 -0.13333333333333333
+value opencascade d3 0 0.0 0.0 0.0
+value opencascade normal 0 -0.4514661183864801 0.7336324423780306 -0.5078993831847902
+value opencascade bend_centre 0 -68.88 163.58000000000007 -123.64
+value opencascade radius 0 222.5637670421671
+value opencascade twist 0 0.0
+value openscad point 0 31.6 0.3 -10.6
+value openscad tangent 0 -0.8276878833770752 -0.13167761707305908 0.5455215597152709
+value openscad curvature 0 0.004493094158172607
+value openscad normal 0 -0.45146611785888674 0.733632441520691 -0.5078993825912476
+value openscad bend_centre 0 -68.88000285148621 163.58000463485718 -123.6400032043457
+value openscad twist 0 0.0
+value openscad d1 0 -2.9333333015441894 -0.46666660308837893 1.9333333015441894
+value openscad d2 0 0.13333330154418946 0.0666666030883789 -0.13333330154418946
+value openscad d3 0 2.86102294921875e-07 0.0 -1.9073486328125e-07
+end
+case hyperbola_tip
+why At the tip the curvature is major / minor^2.
+param what hyperbola
+param t 0.0
+param order 0
+param major 4
+param minor 3
+param origin 0 0 0
+param z 0 0 1
+param x 1 0 0
+kind numbers
+how openscad exact
+value opencascade point 0 4.0 0.0 0.0
+value opencascade tangent 0 0.0 1.0 0.0
+value opencascade curvature 0 0.4444444444444444
+value opencascade bent 0 1.0
+value opencascade normal 0 1.0 0.0 0.0
+value opencascade bend_centre 0 6.25 0.0 0.0
+value opencascade radius 0 2.25
+value opencascade twist 0 0.0
+value openscad point 0 4.0 0.0 0.0
+value openscad tangent 0 0.0 1.0 0.0
+value openscad curvature 0 0.4444444445610046
+value openscad normal 0 1.0 0.0 0.0
+value openscad bend_centre 0 6.249999990463257 0.0 0.0
+value openscad twist 0 0.0
+value formula curvature 0 0.4444444444444444
+end
+case hyperbola_arm
+why On the lower arm, in a tilted plane.
+param what hyperbola
+param t -1.3
+param order 0
+param major 5
+param minor 2
+param origin 1 2 3
+param z 1 2 2
+param x 2 1 -2
+kind numbers
+how openscad exact
+value opencascade point 0 9.834224017478915 3.020347134154226 -2.437459142893683
+value opencascade tangent 0 -0.885386993234244 -0.021656447388613012 0.464349944005735
+value opencascade curvature 0 0.012186185295457922
+value opencascade bent 0 1.0
+value opencascade normal 0 -0.3240042609295665 0.7450413101580744 -0.5830391796932908
+value opencascade bend_centre 0 -16.753609096328283 64.1585369855566 -50.281732437392435
+value opencascade radius 0 82.06013413998583
+value opencascade twist 0 6.6613381477509405e-18
+value openscad point 0 9.834224014282226 3.0203471279144285 -2.437459135055542
+value openscad tangent 0 -0.8853869924545288 -0.02165644645690918 0.46434994316101075
+value openscad curvature 0 0.012186185264587403
+value openscad normal 0 -0.3240042610168457 0.7450413084030152 -0.5830391798019409
+value openscad bend_centre 0 -16.75360906600952 64.15853673934936 -50.281732387542725
+value openscad twist 0 -8.58306884765625e-10
+end
+case helix_right
+why A right-handed helix: curvature r/(r^2+c^2), twist c/(r^2+c^2).
+param what helix
+param t 4.0
+param order 3
+param radius 5
+param pitch 12
+param turns 2
+param left 0
+param origin 0 0 0
+param z 0 0 1
+param x 1 0 0
+kind numbers
+how openscad exact
+value opencascade point 0 -3.2682181043178877 -3.7840124765396386 7.639437268410975
+value opencascade tangent 0 0.7069825931737359 -0.6106146120750091 0.3568268606338739
+value opencascade curvature 0 0.17453491830572992
+value opencascade bent 0 1.0
+value opencascade d1 0 3.7840124765376517 -3.2682181043179197 1.9098593171027767
+value opencascade d2 0 3.2682181043003107 3.784012476539209 -9.549517139494535e-14
+value opencascade d3 0 -3.784012476294379 3.2682181042993097 -3.611824702935633e-12
+value opencascade normal 0 0.6536436208635209 0.7568024953080069 9.395640300369505e-13
+value opencascade bend_centre 0 0.47684120649889783 0.5520968971865319 7.6394372684163585
+value opencascade radius 0 5.72951252223533
+value opencascade twist 0 0.06666742797474776
+value openscad point 0 -3.2682180976867676 -3.7840124702453615 7.6394372653961184
+value openscad tangent 0 0.7069825925827027 -0.6106146116256714 0.35682686042785644
+value openscad curvature 0 0.17453491830825807
+value openscad normal 0 0.6536436204910279 0.7568024950027465 0.0
+value openscad bend_centre 0 0.47684120178222655 0.5520968914031983 7.6394372653961184
+value openscad twist 0 0.0666674283027649
+value openscad d1 0 3.7840124130249024 -3.2682180404663086 1.9098592758178712
+value openscad d2 0 3.2682180404663086 3.7840124130249024 0.0
+value openscad d3 0 -3.7840124130249024 3.2682180404663086 0.0
+value formula curvature 0 0.17453491830604975
+value formula twist 0 0.06666742797731508
+end
+case helix_left_tilted
+why A left-handed one in a tilted place: the twist is below 0.
+param what helix
+param t 7.7
+param order 2
+param radius 3
+param pitch 2
+param turns 3
+param left 1
+param origin 1 2 3
+param z 1 2 2
+param x 2 1 -2
+kind numbers
+how openscad exact
+value opencascade point 0 4.100079566368106 1.8110281433606932 5.315411258878026
+value opencascade tangent 0 -0.5182527593760272 -0.3588886086215951 0.7762815494398854
+value opencascade curvature 0 0.3296224734255055
+value opencascade bent 0 1.0
+value opencascade d1 0 -1.5634854482837701 -1.0827093671633405 2.3419169205808603
+value opencascade d2 0 -2.2830841918258216 1.8229626057098485 -0.681420509795026
+value opencascade normal 0 -0.7610280639431061 0.6076542019055824 -0.2271401699336724
+value opencascade bend_centre 0 1.7912926197914856 3.6545134967430437 4.626319378785069
+value opencascade radius 0 3.033773727888731
+value opencascade twist 0 -0.03497403066617331
+value openscad point 0 4.100079565048218 1.8110281372070312 5.315411252975464
+value openscad tangent 0 -0.5182527589797974 -0.35888860797882083 0.776281548500061
+value openscad curvature 0 0.32962247343063356
+value openscad normal 0 -0.7610280637741089 0.6076542015075683 -0.22714016914367677
+value openscad bend_centre 0 1.7912926197052002 3.6545134925842286 4.626319370269775
+value openscad twist 0 -0.0349740309715271
+value openscad d1 0 -1.5634854316711426 -1.0827093124389648 2.3419168472290037
+value openscad d2 0 -2.2830841064453127 1.8229625701904297 -0.6814204216003418
+value formula curvature 0 0.32962247342636947
+value formula twist 0 -0.03497403066665575
+end
+case spline_cubic
+why A cubic spline in space, between its knots.
+param what spline
+param t 0.6
+param order 4
+param degree 3
+param knots 0 0 0 0 1 2 2 2 2
+param points 0 0 0
+param points 10 20 0
+param points 30 25 10
+param points 40 0 15
+param points 55 -5 0
+param weights 1 1 1 1 1
+kind numbers
+how openscad exact
+value opencascade point 0 17.46 19.259999999999998 4.05
+value opencascade tangent 0 0.8939091954306859 0.25540262726591034 0.36836917394121677
+value opencascade curvature 0 0.07090569966157165
+value opencascade bent 0 1.0
+value opencascade d1 0 27.299999999999997 7.800000000000002 11.25
+value opencascade d2 0 -9.0 -69.0 7.5
+value opencascade d3 0 -15.0 60.0 -37.5
+value opencascade d4 0 0.0 0.0 0.0
+value opencascade normal 0 0.1735159067792139 -0.9548901205659706 0.24099188314151412
+value opencascade bend_centre 0 19.90713623315748 5.792956798626909 7.448766027156532
+value opencascade radius 0 14.10323859397673
+value opencascade twist 0 0.009100991635775003
+value openscad point 0 17.459999990463256 19.259999990463257 4.049999990463257
+value openscad tangent 0 0.8939091949462891 0.255402626991272 0.3683691730499268
+value openscad curvature 0 0.070905699634552
+value openscad normal 0 0.17351590633392333 -0.9548901205062866 0.24099188232421875
+value openscad bend_centre 0 19.90713623046875 5.792956790924072 7.448766021728516
+value openscad twist 0 0.009100991535186767
+value openscad d1 0 27.299999904632568 7.7999999046325685 11.249999904632569
+value openscad d2 0 -8.999999904632569 -68.99999990463257 7.5
+value openscad d3 0 -15.0 59.99999990463257 -37.49999990463257
+end
+case spline_with_weights
+why Unlike weights: the derivatives of a quotient.
+param what spline
+param t 1.3
+param order 4
+param degree 3
+param knots 0 0 0 0 1 2 2 2 2
+param points 0 0 0
+param points 10 20 0
+param points 30 25 10
+param points 40 0 15
+param points 55 -5 0
+param weights 1 0.4 2.5 0.8 1
+kind numbers
+how openscad exact
+value opencascade point 0 32.74852173913041 17.426782608695646 10.95165217391304
+value opencascade tangent 0 0.5303733792372396 -0.8445015685531289 0.07430463853472648
+value opencascade curvature 0 0.038602330127897884
+value opencascade bent 0 1.0
+value opencascade d1 0 12.453018374291076 -19.82866026465028 1.7446520982986684
+value opencascade d2 0 35.3670592163063 -51.1343480919865 -16.53275532782117
+value opencascade d3 0 150.10767265601964 -93.5670257333768 -97.09844123359167
+value opencascade d4 0 257.56853217560746 -12.612412388151306 -438.23206493341314
+value opencascade normal 0 0.14880906637155022 0.006451858433964251 -0.9888448995107249
+value opencascade bend_centre 0 36.60344619261582 17.593919110885743 -14.664544989171869
+value opencascade radius 0 25.905171959484914
+value opencascade twist 0 0.12535828470462704
+value openscad point 0 32.74852173805237 17.426782608032227 10.951652164459228
+value openscad tangent 0 0.5303733787536621 -0.8445015678405762 0.07430463790893554
+value openscad curvature 0 0.03860233011245728
+value openscad normal 0 0.1488090658187866 0.006451858520507813 -0.9888448991775513
+value openscad bend_centre 0 36.60344618797302 17.593919105529785 -14.664544982910156
+value openscad twist 0 0.12535828495025636
+value openscad d1 0 12.453018283843994 -19.828660202026366 1.7446520805358887
+value openscad d2 0 35.36705913543701 -51.13434801101685 -16.532755279541014
+value openscad d3 0 150.10767650604248 -93.56703090667725 -97.09844360351562
+end
+case spline_quarter_circle
+why A quarter circle of radius 8 as a spline with weights.
+param what spline
+param t 0.3
+param order 3
+param degree 2
+param knots 0 0 0 1 1 1
+param points 8 0 0
+param points 8 8 0
+param points 0 8 0
+param weights 1 0.7071067811865476 1
+kind numbers
+how openscad exact
+value opencascade point 0 7.1790051999629805 3.5301394220206763 0.0
+value opencascade tangent 0 -0.4412674277525845 0.8973756499953726 0.0
+value opencascade curvature 0 0.125
+value opencascade bent 0 1.0
+value opencascade d1 0 -5.6926537083451265 11.576763886114538 0.0
+value opencascade d2 0 -20.189503010353757 -6.086791101775798 0.0
+value opencascade d3 0 6.631803931699043 -51.275389039369315 0.0
+value opencascade normal 0 -0.8973756499953727 -0.44126742775258454 0.0
+value opencascade bend_centre 0 -8.881784197001252e-16 0.0 0.0
+value opencascade radius 0 8.0
+value opencascade twist 0 0.0
+value openscad point 0 7.179005193710327 3.5301394176483156 0.0
+value openscad tangent 0 -0.441267427444458 0.8973756494522095 0.0
+value openscad curvature 0 0.12499999990463256
+value openscad normal 0 -0.8973756494522095 -0.441267427444458 0.0
+value openscad bend_centre 0 0.0 0.0 0.0
+value openscad twist 0 0.0
+value openscad d1 0 -5.692653656005859 11.576763820648193 0.0
+value openscad d2 0 -20.18950300216675 -6.086791038513184 0.0
+value openscad d3 0 6.631804180145264 -51.2753885269165 0.0
+value formula curvature 0 0.125
+value formula bend_centre 0 0.0 0.0 0.0
+value formula twist 0 0.0
+end
+case spline_quintic_derivatives
+why All derivatives up to the sixth of a curve of degree 5: the sixth is 0.
+param what spline
+param t 0.35
+param order 6
+param degree 5
+param knots 0 0 0 0 0 0 1 1 1 1 1 1
+param points 0 0 0
+param points 10 20 0
+param points 30 25 10
+param points 40 0 15
+param points 55 -5 0
+param points 60 10 5
+param weights 1 1 1 1 1 1
+kind numbers
+how openscad exact
+value opencascade point 0 23.459701562499998 14.466779687499999 6.107620312499999
+value opencascade tangent 0 0.9520031904552838 -0.1729780371858749 0.2525243038091237
+value opencascade curvature 0 0.043454490399008325
+value opencascade bent 0 1.0
+value opencascade d1 0 71.63546875 -13.01609375 19.00171875
+value opencascade d2 0 -18.487499999999997 -235.86250000000004 -67.83749999999999
+value opencascade d3 0 -207.75000000000003 984.7500000000001 -495.74999999999994
+value opencascade d4 0 1470.0 2970.0 2310.0
+value opencascade d5 0 -7800.0 -13800.0 6600.0
+value opencascade d6 0 0.0 0.0 0.0
+value opencascade normal 0 -0.09861824277368955 -0.9543501495053126 -0.2819401254369748
+value opencascade bend_centre 0 21.190241217477976 -7.495280866939085 -0.38054979024751656
+value opencascade radius 0 23.012581457469377
+value opencascade twist 0 0.03448496642551946
+value openscad point 0 23.459701557159423 14.466779680252076 6.107620306015015
+value openscad tangent 0 0.9520031900405884 -0.17297803688049315 0.2525243034362793
+value openscad curvature 0 0.0434544903755188
+value openscad normal 0 -0.09861824226379394 -0.9543501491546631 -0.28194012451171874
+value openscad bend_centre 0 21.19024121284485 -7.495280866622925 -0.38054978370666503
+value openscad twist 0 0.0344849663734436
+value openscad d1 0 71.63546867370606 -13.016093730926514 19.001718711853027
+value openscad d2 0 -18.487499904632568 -235.86249990463256 -67.83749990463257
+value openscad d3 0 -207.74999990463257 984.7499999046325 -495.75
+end
+case spline_at_its_end
+why At the last parameter.
+param what spline
+param t 2.0
+param order 2
+param degree 3
+param knots 0 0 0 0 1 2 2 2 2
+param points 0 0 0
+param points 10 20 0
+param points 30 25 10
+param points 40 0 15
+param points 55 -5 0
+param weights 1 1 1 1 1
+kind numbers
+how openscad exact
+value opencascade point 0 55.0 -5.0 0.0
+value opencascade tangent 0 0.6882472016116853 -0.22941573387056177 -0.6882472016116853
+value opencascade curvature 0 0.01810729586962922
+value opencascade bent 0 1.0
+value opencascade d1 0 45.0 -15.0 -45.0
+value opencascade d2 0 60.0 45.0 -105.0
+value opencascade normal 0 -0.14278282711426993 0.8872932827815346 -0.4385472547081148
+value opencascade bend_centre 0 47.11462450592885 44.001976284584984 -24.21936758893281
+value opencascade radius 0 55.22635777312656
+value opencascade twist 0 0.006521739130434782
+value openscad point 0 55.0 -5.0 0.0
+value openscad tangent 0 0.6882472009658813 -0.22941573333740234 -0.6882472009658813
+value openscad curvature 0 0.018107295799255373
+value openscad normal 0 -0.142782826423645 0.8872932825088501 -0.4385472545623779
+value openscad bend_centre 0 47.11462450027466 44.0019762802124 -24.219367580413817
+value openscad twist 0 0.006521739101409912
+value openscad d1 0 45.0 -15.0 -45.0
+value openscad d2 0 60.0 44.99999990463257 -105.0
+end
+case point_without_curvature
+why Where an S-shaped spline turns over: curvature 0, no normal.
+param what spline
+param t 0.5
+param order 2
+param degree 3
+param knots 0 0 0 0 1 1 1 1
+param points 0 0 0
+param points 10 10 0
+param points 20 -10 0
+param points 30 0 0
+param weights 1 1 1 1
+kind numbers
+how openscad exact
+value opencascade point 0 15.0 0.0 0.0
+value opencascade tangent 0 0.894427190999916 -0.447213595499958 0.0
+value opencascade curvature 0 0.0
+value opencascade bent 0 0.0
+value opencascade d1 0 30.0 -15.0 0.0
+value opencascade d2 0 0.0 0.0 0.0
+value openscad point 0 15.0 0.0 0.0
+value openscad tangent 0 0.8944271907806397 -0.44721359539031985 0.0
+value openscad curvature 0 0.0
+value openscad d1 0 29.999999904632567 -14.999999904632569 0.0
+value openscad d2 0 0.0 0.0 0.0
+value formula curvature 0 0.0
+value formula bent 0 0.0
+end
+case spline_that_is_straight
+why A cubic with all points on a tilted line, unevenly spaced.
+param what spline
+param t 0.3
+param order 2
+param degree 3
+param knots 0 0 0 0 1 1 1 1
+param points 1 1 1
+param points 3 5 7
+param points 4 7 10
+param points 13 25 37
+param weights 1 1 1 1
+kind numbers
+how openscad exact
+value opencascade point 0 2.773 4.546 6.319
+value opencascade tangent 0 0.2672612419124244 0.5345224838248488 0.8017837257372731
+value opencascade curvature 0 0.0
+value opencascade bent 0 0.0
+value opencascade d1 0 6.63 13.26 19.889999999999997
+value opencascade d2 0 10.2 20.4 30.599999999999998
+value openscad point 0 2.7729999923706057 4.545999994277954 6.318999996185303
+value openscad tangent 0 0.2672612409591675 0.5345224828720093 0.801783724784851
+value openscad curvature 0 0.0
+value openscad d1 0 6.6299999237060545 13.25999994277954 19.88999996185303
+value openscad d2 0 10.199999904632568 20.39999990463257 30.59999990463257
+value formula curvature 0 0.0
+value formula bent 0 0.0
+end
+case kink_of_a_spline
+why At a knot with a corner: the piece behind it.
+param what spline
+param t 1.0
+param order 2
+param degree 2
+param knots 0 0 0 1 1 2 2 2
+param points 0 0 0
+param points 5 8 0
+param points 10 0 0
+param points 12 6 3
+param points 20 4 0
+param weights 1 1 1 1 1
+kind numbers
+how openscad exact
+value opencascade point 0 10.0 0.0 0.0
+value opencascade tangent 0 0.2857142857142857 0.8571428571428571 0.42857142857142855
+value opencascade curvature 0 0.08924331116626219
+value opencascade bent 0 1.0
+value opencascade d1 0 4.0 12.0 6.0
+value opencascade d2 0 12.0 -16.0 -12.0
+value opencascade normal 0 0.9380548256953216 -0.15867594066488028 -0.3080180024671205
+value opencascade bend_centre 0 20.511205976520813 -1.7780149413020279 -3.4514407684098187
+value opencascade radius 0 11.20532157459934
+value opencascade twist 0 0.0
+value openscad point 0 10.0 0.0 0.0
+value openscad tangent 0 0.2857142848968506 0.8571428565979003 0.4285714282989502
+value openscad curvature 0 0.08924331111907959
+value openscad normal 0 0.9380548248291015 -0.15867594051361084 -0.30801800155639647
+value openscad bend_centre 0 20.51120596885681 -1.7780149364471436 -3.451440763473511
+value openscad twist 0 0.0
+value openscad d1 0 3.9999999046325683 11.999999904632569 5.999999904632569
+value openscad d2 0 11.999999904632569 -16.0 -12.0
+end
+case stands_still
+why All points are one: there is no direction.
+param what spline
+param t 0.5
+param order 1
+param degree 2
+param knots 0 0 0 1 1 1
+param points 1 2 3
+param points 1 2 3
+param points 1 2 3
+param weights 1 1 1
+kind refused
+refused OpenCascade: no tangent here
+cannot openscad only OpenCascade can refuse
+end

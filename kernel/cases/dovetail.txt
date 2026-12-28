@@ -1,0 +1,99 @@
+case dovetail
+why A dovetail in its groove, all slanted faces in common planes.
+solid a 16 28
+v 0 0 0
+v 40 0 0
+v 40 12 0
+v 24 12 0
+v 28 6 0
+v 12 6 0
+v 16 12 0
+v 0 12 0
+v 0 0 20
+v 40 0 20
+v 40 12 20
+v 24 12 20
+v 28 6 20
+v 12 6 20
+v 16 12 20
+v 0 12 20
+t 3 2 1
+t 4 3 1
+t 4 1 0
+t 5 4 0
+t 5 0 7
+t 7 6 5
+t 9 10 11
+t 9 11 12
+t 8 9 12
+t 8 12 13
+t 15 8 13
+t 13 14 15
+t 0 1 9
+t 0 9 8
+t 1 2 10
+t 1 10 9
+t 2 3 11
+t 2 11 10
+t 3 4 12
+t 3 12 11
+t 4 5 13
+t 4 13 12
+t 5 6 14
+t 5 14 13
+t 6 7 15
+t 6 15 14
+t 7 0 8
+t 7 8 15
+solid b 8 12
+v 12 6 0
+v 28 6 0
+v 24 12 0
+v 16 12 0
+v 12 6 20
+v 28 6 20
+v 24 12 20
+v 16 12 20
+t 1 0 3
+t 3 2 1
+t 7 4 5
+t 5 6 7
+t 0 1 5
+t 0 5 4
+t 1 2 6
+t 1 6 5
+t 2 3 7
+t 2 7 6
+t 3 0 4
+t 3 4 7
+result cut a b
+volume 8160
+area 3344.444102037119
+centre 20 5.529411764705882 10
+box 0 0 0 40 12 20
+bodies 1
+cavities 0
+faces 10
+result cut b a
+volume 1440
+area 912.4441020371191
+centre 20 8.666666666666666 10
+box 12 6 0 28 12 20
+bodies 1
+cavities 0
+faces 6
+result join a b
+volume 9600
+area 3040
+centre 20 6 10
+box 0 0 0 40 12 20
+bodies 1
+cavities 0
+faces 6
+result common a b
+volume 0
+area 0
+bodies 0
+cavities 0
+faces 0
+end

@@ -1,0 +1,39 @@
+OK    line_truss_bridge | Lines of the sketch | mark solid, 4155.717450 mm3, 9362.162169 mm2, 75 faces, 50 edges
+OK    line_truss_bridge | Near wall | result solid, 31184.308751 mm3, 20205.455371 mm2, 48 faces, 138 edges
+OK    line_truss_bridge | Far wall | result solid, 31184.308751 mm3, 20205.455371 mm2, 48 faces, 138 edges
+OK    line_truss_bridge | Cross beams | result solid, 9450.000000 mm3, 7230.000000 mm2, 30 faces, 60 edges
+OK    line_truss_bridge | Road | result solid, 25704.000000 mm3, 34080.000000 mm2, 180 faces, 360 edges
+OK    line_truss_bridge | Bracing | result solid, 6203.671931 mm3, 6568.377371 mm2, 15 faces, 22 edges
+OK    line_truss_bridge | Piers | result solid, 119392.000000 mm3, 20624.000000 mm2, 12 faces, 24 edges
+NOTE  line_truss_bridge | Volume of a side wall 31184.308751 mm³, expected 31184.308751
+NOTE  line_truss_bridge | Length of beam 1 63.000000 mm, expected 63.000000
+NOTE  line_truss_bridge | Length of beam 2 63.000000 mm, expected 63.000000
+NOTE  line_truss_bridge | Length of beam 3 63.000000 mm, expected 63.000000
+NOTE  line_truss_bridge | Length of beam 4 63.000000 mm, expected 63.000000
+NOTE  line_truss_bridge | Length of beam 5 63.000000 mm, expected 63.000000
+NOTE  line_truss_bridge | Length of diagonal 1 90.686272 mm, expected 90.686272
+NOTE  line_truss_bridge | Length of diagonal 2 90.686272 mm, expected 90.686272
+NOTE  line_truss_bridge | Length of diagonal 3 90.686272 mm, expected 90.686272
+OK    line_set_square | Blank | before solid, 34781.525958 mm3, 20023.096378 mm2, 8 faces, 18 edges
+OK    line_set_square | Black marks | result solid, 251.440000 mm3, 1429.880000 mm2, 444 faces, 888 edges
+OK    line_set_square | Set square | result solid, 34254.729433 mm3, 20521.941207 mm2, 321 faces, 911 edges
+OK    line_set_square | Board | result solid, 142008.000000 mm3, 30940.000000 mm2, 11 faces, 24 edges
+OK    line_set_square | Pins | result solid, 235.619449 mm3, 267.035376 mm2, 6 faces, 4 edges
+OK    line_set_square | Lines of the sketch | mark solid, 556.480788 mm3, 2862.828711 mm2, 240 faces, 160 edges
+NOTE  line_set_square | Volume of the blank 34781.525958 mm³, expected 34781.525958
+NOTE  line_set_square | Volume of the grooves 251.440000 mm³, expected 251.440000
+OK    line_ruled_lamp | Lines of the sketch | mark solid, 3171.293609 mm3, 12732.298325 mm2, 90 faces, 60 edges
+OK    line_ruled_lamp | Outer rods | result solid, 14760.128668 mm3, 19589.315129 mm2, 42 faces, 28 edges
+OK    line_ruled_lamp | Inner rods | result solid, 14278.109087 mm3, 18900.715728 mm2, 42 faces, 28 edges
+OK    line_ruled_lamp | Foot | result solid, 141026.094220 mm3, 32414.953000 mm2, 3 faces, 2 edges
+OK    line_ruled_lamp | Upper ring | result solid, 28500.528553 mm3, 12666.901579 mm2, 4 faces, 4 edges
+OK    line_ruled_lamp | Cross and knob | result solid, 4775.421954 mm3, 3581.222993 mm2, 18 faces, 48 edges
+OK    line_ruled_lamp | Socket | result solid, 7564.955110 mm3, 2147.793119 mm2, 3 faces, 2 edges
+OK    line_ruled_lamp | Bulb | result solid, 15499.369584 mm3, 3246.094550 mm2, 3 faces, 2 edges
+NOTE  line_ruled_lamp | Length of an outer line 140.146352 mm, expected 140.146352
+NOTE  line_ruled_lamp | Length of an inner line 134.554822 mm, expected 134.554822
+NOTE  line_ruled_lamp | Length of cross line 1 96.000000 mm, expected 96.000000
+NOTE  line_ruled_lamp | Length of cross line 2 96.000000 mm, expected 96.000000
+EQUAL   line_ruled_lamp | 33 solids, 226404.607175 mm3, 92546.996079 mm2
+EQUAL   line_set_square | 78 solids, 176749.788882 mm3, 53158.856583 mm2
+EQUAL   line_truss_bridge | 40 solids, 223118.290884 mm3, 108913.288089 mm2

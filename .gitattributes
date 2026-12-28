@@ -1,0 +1,12 @@
+* text=auto eol=lf
+# Tests compare these byte by byte.
+*.step -text
+*.bin binary
+*.png binary
+*.webp binary
+*.mp4 binary
+*.zip binary
+*.xz binary
+*.ttf binary
+*.ttc binary
+*.otf binary

@@ -1,0 +1,350 @@
+# Written by judges/judge.py on 2026-12-25. Do not change it by hand.
+operation sketch-solver-copies
+about Sketch, copies: rows, grids and rings of holes, polygons, offsets and mirrored outlines, as plates of 1 mm.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case row_of_holes
+why Five holes in a row whose step is a dimension.
+param how grid
+param size 90 20
+param first 10 9
+param count 5 1
+param step 16 0
+param angle 0
+param r 3
+param out -1
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade area 0 1658.6283305884601
+value opencascade x 0 45.25570225734908
+value opencascade y 0 10.08523408578303
+value opencascade turn 0 1200447.319204846
+value openscad area 0.000241 1658.6285943764267
+value openscad x 5.44e-06 45.25570282027979
+value openscad y 1.21e-06 10.085234015331988
+value openscad turn 0.167 1200447.4744113924
+end
+case row_with_a_gap
+why The third hole is left out: the fourth stays where it is.
+param how grid
+param size 90 20
+param first 10 9
+param count 5 1
+param step 16 0
+param angle 0
+param r 3
+param out 2
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade area 0 1686.9026644707678
+value opencascade x 0 45.20113312625192
+value opencascade y 0 10.067044375417302
+value opencascade turn 0 1200901.9684938965
+value openscad area 0.000237 1686.9028831026046
+value openscad x 5.45e-06 45.20113376779726
+value openscad y 1.21e-06 10.067044317473272
+value openscad turn 0.167 1200902.1230174499
+end
+case slanted_row
+why A row along a line at 20 degrees.
+param how grid
+param size 90 50
+param first 10 9
+param count 4 1
+param step 18 0
+param angle 20
+param r 4
+param out -1
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade area 0 4298.938070170253
+value opencascade x 0 45.450316890899266
+value opencascade y 0 25.31642132161816
+value opencascade turn 0 3862817.0814146437
+value openscad area 0.000526 4298.938195557509
+value openscad x 5.49e-06 45.450316510352316
+value openscad y 3.05e-06 25.31642114175253
+value openscad turn 0.476 3862817.108201308
+end
+case grid_of_holes
+why Two rows make a grid.
+param how grid
+param size 80 60
+param first 12 11
+param count 4 3
+param step 17 16
+param angle 0
+param r 5
+param out -1
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade area 0 3857.52220392306
+value opencascade x 0 40.61080516601985
+value opencascade y 0 30.732966199223792
+value opencascade turn 0 3469015.0045913775
+value openscad area 0.000583 3857.5252223028338
+value openscad x 4.96e-06 40.61080519649478
+value openscad y 3.71e-06 30.73296532772962
+value openscad turn 0.487 3469016.4661535127
+end
+case grid_with_gaps
+why A turned grid without its middle.
+param how grid
+param size 90 80
+param first 24 8
+param count 4 3
+param step 17 18
+param angle 12
+param r 5
+param out 5 6
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade area 0 6414.60183660255
+value opencascade x 0 44.975468909243894
+value opencascade y 0 41.11316684230094
+value opencascade turn 0 8084583.503774986
+value openscad area 0.000815 6414.601849936123
+value openscad x 5.4e-06 44.97546891496174
+value openscad y 4.98e-06 41.11316691537782
+value openscad turn 1.03 8084583.476722045
+end
+case ring_of_holes
+why Six holes on a full circle.
+param how ring
+param size 70 60
+param centre 33 29
+param ring 21
+param count 6
+param step 60
+param first 10
+param r 4
+param out -1
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade area 0 3898.407105255379
+value opencascade x 0 35.154726218479375
+value opencascade y 0 30.077363109239695
+value opencascade turn 0 2837960.1649656296
+value openscad area 0.000488 3898.4071476437884
+value openscad x 4.22e-06 35.15472622236352
+value openscad y 3.61e-06 30.07736311171158
+value openscad turn 0.348 2837960.1615097467
+end
+case part_of_a_ring
+why Five holes over 140 degrees.
+param how ring
+param size 70 60
+param centre 33 9
+param ring 24
+param count 5
+param step 35
+param first 15
+param r 3
+param out -1
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade area 0 4058.628330588458
+value opencascade x 0 35.02125141810638
+value opencascade y 0 30.178112956823277
+value opencascade turn 0 2925006.982265936
+value openscad area 0.000485 4058.6283427132776
+value openscad x 4.19e-06 35.02125097722073
+value openscad y 3.62e-06 30.178113119821667
+value openscad turn 0.354 2925006.970774905
+end
+case ring_with_a_gap
+why One of nine holes is left out.
+param how ring
+param size 70 60
+param centre 33 29
+param ring 21
+param count 9
+param step 40
+param first 0
+param r 4
+param out 4
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade area 0 3797.8761403405056
+value opencascade x 0 34.95058594972516
+value opencascade y 0 30.20094173408037
+value opencascade turn 0 2795518.753938984
+value openscad area 0.000542 3797.875875444144
+value openscad x 4.19e-06 34.95058560176796
+value openscad y 3.69e-06 30.200942103285023
+value openscad turn 0.374 2795518.6147569423
+end
+case tiny_ring
+why A plate and its ring of holes smaller than a millimetre.
+param how ring
+param size 0.7 0.6
+param centre 0.33 0.09
+param ring 0.24
+param count 5
+param step 35
+param first 15
+param r 0.05
+param out -1
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade area 0 0.38073009183012757
+value opencascade x 0 0.3506292851655466
+value opencascade y 0 0.30527418174916515
+value opencascade turn 0 0.02832277509570462
+value openscad area 5.2e-08 0.3807293517626755
+value openscad x 4.24e-08 0.3506293350362983
+value openscad y 3.73e-08 0.305273692097657
+value openscad turn 3.5e-09 0.02832268268677203
+end
+case triangle
+why The smallest polygon.
+param how polygon
+param centre 5 3
+param r 14
+param count 3
+param first 20
+kind numbers
+how openscad exact
+value opencascade area 0 254.6114687126249
+value opencascade x 0 5.0
+value opencascade y 0 3.000000000000001
+value opencascade turn 0 12475.961966918621
+value openscad area 0.000283 254.61144337267797
+value openscad x 0 4.9999996821085615
+value openscad y 0 3.0
+value openscad turn 0 12475.959483603941
+value formula area 0 254.61146871262497
+value formula x 0 5.0
+value formula y 0 3.0
+value formula turn 0 12475.961966918627
+end
+case hexagon
+why Six corners.
+param how polygon
+param centre 5 3
+param r 14
+param count 6
+param first 0
+kind numbers
+how openscad exact
+value opencascade area 0 509.2229374252498
+value opencascade x 0 5.000000000000001
+value opencascade y 0 3.000000000000001
+value opencascade turn 0 41586.53988972875
+value openscad area 0.000332 509.2229232788086
+value openscad x 0 5.0
+value openscad y 0 3.0
+value openscad turn 0 41586.537579143376
+value formula area 0 509.2229374252499
+value formula x 0 5.0
+value formula y 0 3.0
+value formula turn 0 41586.539889728745
+end
+case polygon_of_many
+why Forty corners are almost a circle.
+param how polygon
+param centre 5 3
+param r 14
+param count 40
+param first 3
+kind numbers
+how openscad exact
+value opencascade area 0 613.2231029577051
+value opencascade x 0 4.999999999999999
+value opencascade y 0 2.999999999999999
+value opencascade turn 0 59849.23748641669
+value openscad area 0.000412 613.2230498325316
+value openscad x 0 5.000000018682491
+value openscad y 0 2.9999999836129936
+value openscad turn 0 59849.22711661509
+value formula area 0 613.223102957705
+value formula x 0 5.0
+value formula y 0 3.0
+value formula turn 0 59849.237486416685
+end
+case far_hexagon
+why Six corners a metre from the origin.
+param how polygon
+param centre 1000 -700
+param r 14
+param count 6
+param first 11
+kind numbers
+how openscad exact
+value opencascade area 0 509.222937425251
+value opencascade x 0 1000.0
+value opencascade y 0 -700.0
+value opencascade turn 0 41586.53988957405
+value openscad area 0.000332 509.2229294065073
+value openscad x 0 999.9999995231628
+value openscad y 0 -699.9999995231628
+value openscad turn 0 41586.538580000844
+value formula area 0 509.2229374252499
+value formula x 0 1000.0
+value formula y 0 -700.0
+value formula turn 0 41586.539889728745
+end
+case triangle_beside
+why All sides of a triangle go outwards, its corners stay sharp.
+param how beside_triangle
+param size 40 25
+param d 3
+kind numbers
+how openscad exact
+value opencascade area 0 893.1291117921146
+value opencascade x 0 14.820129559744652
+value opencascade y 0 8.137580974840409
+value opencascade turn 0 197204.12588728016
+value openscad area 0.000578 893.1292991666123
+value openscad x 0 14.82012939453125
+value openscad y 0 8.137583414713541
+value openscad turn 0 197204.1889004936
+end
+case slot_beside
+why Lines and arcs go outwards together.
+param how beside_slot
+param length 30
+param r 6
+param d 2.5
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade area 0 736.9800692217416
+value opencascade x 0 15.000000001956533
+value opencascade y 0 -2.5308346307653966e-16
+value opencascade turn 0 134367.67054096088
+value openscad area 9.99e-05 736.9799958430813
+value openscad x 1.84e-06 14.999998815426661
+value openscad y 3.69e-17 -2.2074208991992927e-16
+value openscad turn 0.0259 134367.63959492292
+end
+case mirrored_half
+why Outline and hole of one half, mirrored at a slanted line.
+param how mirrored
+param outline 0 0
+param outline 40 14.558809370648
+param outline 31 34
+param outline -4 22
+param hole 18 18
+param r 5
+param angle 20
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade area 0 1569.5972768304227
+value opencascade x 0 20.20879307137502
+value opencascade y 0 7.355399148425574
+value opencascade turn 0 469955.57808070595
+value openscad area 0.000211 1569.5975927881577
+value openscad x 2.49e-06 20.20879742155229
+value openscad y 9.91e-07 7.3554034680579985
+value openscad turn 0.0619 469955.7173091554
+end
+case polygon_of_two
+why Two corners are no polygon.
+param how polygon
+param centre 5 3
+param r 14
+param count 2
+param first 0
+kind refused
+refused a polygon needs three corners
+end

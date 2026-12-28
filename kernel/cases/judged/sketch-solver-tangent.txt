@@ -1,0 +1,345 @@
+# Written by judges/judge.py on 2026-12-25. Do not change it by hand.
+operation sketch-solver-tangent
+about Sketch, curves that touch an ellipse or a spline between its ends. That curve is held; what touches it moves.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case free_at_an_ellipse
+why A circle beside an ellipse: centre and radius share the way.
+param how free
+param what ellipse
+param middle 3 4
+param angle 25
+param radii 15 6
+param at 12 24
+param r 7
+kind numbers
+cannot openscad OpenSCAD has neither splines nor circles that touch something
+value opencascade x 0 11.969409081595408
+value opencascade y 0 21.67513146276905
+value opencascade r 0 9.325069788134375
+end
+case free_at_a_spline
+why A circle beside an open spline touches it between its ends.
+param how free
+param what spline
+param poles 0 0
+param poles 8 12
+param poles 17 -9
+param poles 26 14
+param poles 35 1
+param closed 0
+param at 14 14
+param r 6
+kind numbers
+cannot openscad OpenSCAD has neither splines nor circles that touch something
+value opencascade x 0 13.268899513998107
+value opencascade y 0 12.337675292952147
+value opencascade r 0 7.815993213724637
+end
+case free_at_a_ring
+why The same outside a closed spline.
+param how free
+param what spline
+param poles 20 0
+param poles 11 14
+param poles -9 13
+param poles -21 1
+param poles -10 -12
+param poles 12 -13
+param closed 1
+param at -24 14
+param r 8
+kind numbers
+cannot openscad OpenSCAD has neither splines nor circles that touch something
+value opencascade x 0 -22.464370006809098
+value opencascade y 0 12.69763783875831
+value opencascade r 0 10.013530897458894
+end
+case free_inside_a_ring
+why A circle inside a closed spline touches it from inside.
+param how free
+param what spline
+param poles 20 0
+param poles 11 14
+param poles -9 13
+param poles -21 1
+param poles -10 -12
+param poles 12 -13
+param closed 1
+param at 4 2
+param r 6
+kind numbers
+cannot openscad OpenSCAD has neither splines nor circles that touch something
+value opencascade x 0 4.577689107902068
+value opencascade y 0 4.278767537234149
+value opencascade r 0 8.350852227202058
+end
+case through_a_spline
+why A circle that crosses the spline draws back until it only touches.
+param how free
+param what spline
+param poles 0 0
+param poles 8 12
+param poles 17 -9
+param poles 26 14
+param poles 35 1
+param closed 0
+param at 15 8
+param r 8
+kind numbers
+cannot openscad OpenSCAD has neither splines nor circles that touch something
+value opencascade x 0 15.010955395020924
+value opencascade y 0 8.872889813488552
+value opencascade r 0 7.246215193776174
+end
+case pinned_on_the_axis
+why The centre is held on the first axis of an upright ellipse: the radius is known.
+param how pinned
+param what ellipse
+param middle 0 0
+param angle 0
+param radii 15 6
+param at 25 0
+param r 8
+kind numbers
+cannot openscad OpenSCAD has neither splines nor circles that touch something
+value opencascade x 0 25.0
+value opencascade y 0 0.0
+value opencascade r 0 10.0
+value formula x 0 25.0
+value formula y 0 0.0
+value formula r 0 10.0
+end
+case pinned_at_a_spline
+why The centre is held and the radius goes to the nearest of several values.
+param how pinned
+param what spline
+param poles 0 0
+param poles 8 12
+param poles 17 -9
+param poles 26 14
+param poles 35 1
+param closed 0
+param at 18 16
+param r 11
+kind numbers
+cannot openscad OpenSCAD has neither splines nor circles that touch something
+value opencascade x 0 18.0
+value opencascade y 0 16.0
+value opencascade r 0 11.29592904440031
+end
+case pinned_far_side
+why The circle was drawn around the ellipse: it touches the far side from outside.
+param how pinned
+param what ellipse
+param middle 3 4
+param angle 25
+param radii 15 6
+param at 6 5
+param r 17
+kind numbers
+cannot openscad OpenSCAD has neither splines nor circles that touch something
+value opencascade x 0 6.0
+value opencascade y 0 5.0
+value opencascade r 0 18.145693096940814
+end
+case rolls_on_a_spline
+why A circle of fixed radius sinks along a line until it touches the spline.
+param how rolls
+param what spline
+param poles 0 0
+param poles 8 12
+param poles 17 -9
+param poles 26 14
+param poles 35 1
+param closed 0
+param at 17 14
+param r 4
+param rail 17 0
+param rail 17 30
+kind numbers
+cannot openscad OpenSCAD has neither splines nor circles that touch something
+value opencascade x 0 17.0
+value opencascade y 0 6.295239945668598
+value opencascade r 0 4.0
+end
+case rolls_in_an_ellipse
+why The same inside an ellipse, on a slanted line through its centre.
+param how rolls
+param what ellipse
+param middle 3 4
+param angle 25
+param radii 15 6
+param at 9 7.5
+param r 3
+param rail 3 4
+param rail 11 9
+kind numbers
+cannot openscad OpenSCAD has neither splines nor circles that touch something
+value opencascade x 0 11.562464668974998
+value opencascade y 0 9.351540418109373
+value opencascade r 0 3.0
+end
+case tiny_on_huge
+why A circle of a hundredth of a millimetre on an ellipse of fifteen metres.
+param how rolls
+param what ellipse
+param middle 0 0
+param angle 0
+param radii 15000 6000
+param at 0 6000.02
+param r 0.01
+param rail 0 0
+param rail 0 9000
+kind numbers
+cannot openscad OpenSCAD has neither splines nor circles that touch something
+value opencascade x 0 0.0
+value opencascade y 0 6000.01
+value opencascade r 0 0.01
+value formula x 0 0.0
+value formula y 0 6000.01
+value formula r 0 0.01
+end
+case far_away
+why Ten metres from the origin.
+param how free
+param what spline
+param poles 10000 -7000
+param poles 10008 -6988
+param poles 10017 -7009
+param poles 10026 -6986
+param poles 10035 -6999
+param closed 0
+param at 10014 -6986
+param r 6
+kind numbers
+cannot openscad OpenSCAD has neither splines nor circles that touch something
+value opencascade x 0 10013.268899512932
+value opencascade y 0 -6987.662324706579
+value opencascade r 0 7.8159932137246795
+end
+case between_spline_and_line
+why A circle of fixed radius touches a spline and a line.
+param how between
+param what spline
+param poles 0 0
+param poles 8 12
+param poles 17 -9
+param poles 26 14
+param poles 35 1
+param closed 0
+param at 15 9
+param r 4
+param rail 0 12
+param rail 30 13
+kind numbers
+cannot openscad OpenSCAD has neither splines nor circles that touch something
+value opencascade x 0 12.618064227872924
+value opencascade y 0 8.418380535648128
+value opencascade r 0 4.0
+end
+case between_ellipse_and_line
+why The same between an ellipse and a line.
+param how between
+param what ellipse
+param middle 3 4
+param angle 25
+param radii 15 6
+param at 14 20
+param r 5
+param rail 25 -10
+param rail 24 30
+kind numbers
+cannot openscad OpenSCAD has neither splines nor circles that touch something
+value opencascade x 0 19.37776407041554
+value opencascade y 0 14.826946945952841
+value opencascade r 0 5.0
+end
+case three_touches
+why A circle that touches a spline and two lines.
+param how three
+param what spline
+param poles 0 0
+param poles 8 12
+param poles 17 -9
+param poles 26 14
+param poles 35 1
+param closed 0
+param at 17 9
+param r 5
+param rail 0 15
+param rail 30 15.5
+param wall 24 0
+param wall 23 20
+kind numbers
+cannot openscad OpenSCAD has neither splines nor circles that touch something
+value opencascade x 0 17.49001562858551
+value opencascade y 0 9.250760248266838
+value opencascade r 0 6.039901195290705
+end
+case line_at_a_spline
+why A line through a point turns until it touches the spline.
+param how tangent_line
+param what spline
+param poles 0 0
+param poles 8 12
+param poles 17 -9
+param poles 26 14
+param poles 35 1
+param closed 0
+param pivot -5 14
+param at 30 9
+kind numbers
+cannot openscad OpenSCAD has neither splines nor circles that touch something
+value opencascade x 0 29.51974222328507
+value opencascade y 0 6.7220951607501105
+value opencascade way 0 2.32798152672508
+end
+case line_at_an_ellipse
+why The same at an ellipse.
+param how tangent_line
+param what ellipse
+param middle 3 4
+param angle 25
+param radii 15 6
+param pivot -20 14
+param at 20 19
+kind numbers
+cannot openscad OpenSCAD has neither splines nor circles that touch something
+value opencascade x 0 19.63748380987002
+value opencascade y 0 11.959159811544444
+value opencascade way 0 7.0501665616832945
+end
+case line_at_a_ring
+why The same at a closed spline.
+param how tangent_line
+param what spline
+param poles 20 0
+param poles 11 14
+param poles -9 13
+param poles -21 1
+param poles -10 -12
+param poles 12 -13
+param closed 1
+param pivot -30 20
+param at 25 18
+kind numbers
+cannot openscad OpenSCAD has neither splines nor circles that touch something
+value opencascade x 0 23.122954935813638
+value opencascade y 0 8.96435451217695
+value opencascade way 0 9.22855284183839
+end
+case no_place
+why Everything is held and nothing touches: that is a contradiction.
+param how rolls
+param what ellipse
+param middle 3 4
+param angle 25
+param radii 15 6
+param at 3 40
+param r 5
+param rail -9 40
+param rail 20 41
+kind refused
+refused there is no such circle
+end

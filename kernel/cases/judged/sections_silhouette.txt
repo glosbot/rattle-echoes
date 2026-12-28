@@ -1,0 +1,259 @@
+# Written by judges/judge.py on 2026-12-25. Do not change it by hand.
+operation sections_silhouette
+about Silhouette: the curves on round and free faces where the look only touches them.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case cylinder
+why A cylinder from the side: two lines.
+param parts 2 5 5 20 1 2 0 0 0 1
+param look 1 0 0
+param from_point 0
+param eye 0 0 0
+kind numbers
+cannot openscad OpenSCAD has facets and no curves on round faces
+value opencascade length 0 40.0
+value opencascade centre 0 0.9999999999999947 2.0000000000000595 9.999999999999996
+value opencascade box 0 1.0 -3.0 0.0 1.0 7.0 20.0
+value opencascade chains 0 2.0
+value formula length 0 40.0
+value formula centre 0 1.0 2.0 10.0
+value formula chains 0 2.0
+end
+case cylinder_aslant
+why A cylinder from aslant above: still two lines, turned with the look.
+param parts 2 5 5 20 0 0 0 0 0 1
+param look 1 2 -3
+param from_point 0
+param eye 0 0 0
+kind numbers
+cannot openscad OpenSCAD has facets and no curves on round faces
+value opencascade length 0 40.0
+value opencascade centre 0 0.0 0.0 9.999999999999996
+value opencascade box 0 -4.47213595499958 -2.23606797749979 0.0 4.47213595499958 2.23606797749979 20.0
+value opencascade chains 0 2.0
+value formula length 0 40.0
+value formula chains 0 2.0
+end
+case cylinder_along_axis
+why A cylinder seen along its axis: the look runs along the whole face and touches it nowhere alone.
+param parts 2 5 5 20 0 0 0 0 0 1
+param look 0 0 -1
+param from_point 0
+param eye 0 0 0
+kind nothing
+cannot openscad OpenSCAD has facets and no curves on round faces
+end
+case cone
+why A blunt cone from the side.
+param parts 2 10 4 15 0 0 0 0 0 1
+param look 0 1 0
+param from_point 0
+param eye 0 0 0
+kind numbers
+cannot openscad OpenSCAD has facets and no curves on round faces
+value opencascade length 0 32.31098884280702
+value opencascade centre 0 1.3194447360621942e-15 -8.572527594031474e-16 7.5000000000000036
+value opencascade box 0 -10.0 -2.4492935982947065e-15 -3.552713678800501e-15 10.0 0.0 14.999999999999998
+value opencascade chains 0 2.0
+value formula length 0 32.31098884280702
+value formula chains 0 2.0
+end
+case cone_from_above
+why A cone seen from so steep that its whole side looks up: no curve.
+param parts 2 10 4 5 0 0 0 0 0 1
+param look 1 0 -4
+param from_point 0
+param eye 0 0 0
+kind nothing
+cannot openscad OpenSCAD has facets and no curves on round faces
+end
+case ball
+why A ball: a great circle.
+param parts 3 10 1 2 3
+param look 1 2 3
+param from_point 0
+param eye 0 0 0
+kind numbers
+cannot openscad OpenSCAD has facets and no curves on round faces
+value opencascade length 0 62.83185307179585
+value opencascade centre 0 0.9999999999999979 1.9999999999999998 2.999999999999996
+value opencascade box 0 -8.636241116594315 -6.451542547285166 -2.976143046671969 10.636241116594315 10.451542547285165 8.976143046671968
+value opencascade chains 0 1.0
+value formula length 0 62.83185307179586
+value formula centre 0 1.0 2.0 3.0
+value formula chains 0 1.0
+end
+case ball_from_point
+why A ball from near by: a smaller circle, nearer to the eye.
+param parts 3 10 0 0 0
+param look 0 0 -1
+param from_point 1
+param eye 0 0 26
+kind numbers
+cannot openscad OpenSCAD has facets and no curves on round faces
+value opencascade length 0 57.99863360473465
+value opencascade centre 0 -3.0507924678968623e-16 9.672803201991207e-16 3.846153846153829
+value opencascade box 0 -9.230769230769232 -9.230769230769232 3.8461538461538467 9.230769230769232 9.230769230769232 3.8461538461538467
+value opencascade chains 0 1.0
+value formula length 0 57.998633604734636
+value formula centre 0 0.0 0.0 3.8461538461538463
+end
+case cylinder_from_point
+why A cylinder from near by: two lines, closer together.
+param parts 2 5 5 20 0 0 -10 0 0 1
+param look -1 0 0
+param from_point 1
+param eye 13 0 2
+kind numbers
+cannot openscad OpenSCAD has facets and no curves on round faces
+value opencascade length 0 40.0
+value opencascade centre 0 1.9230769230769293 0.0 -7.490535969267853e-16
+value opencascade box 0 1.9230769230769198 -4.615384615384616 -10.0 1.9230769230769198 4.615384615384616 10.0
+value opencascade chains 0 2.0
+value formula length 0 40.0
+value formula centre 0 1.9230769230769231 0.0 0.0
+value formula chains 0 2.0
+end
+case cone_from_point
+why A cone from near by.
+param parts 2 10 4 15 0 0 0 0 0 1
+param look -1 0 0
+param from_point 1
+param eye 40 0 5
+kind numbers
+cannot openscad OpenSCAD has facets and no curves on round faces
+value opencascade length 0 32.31098884280702
+value opencascade centre 0 1.3999999999999995 0.0 7.500000000000003
+value opencascade box 0 0.7999999999999995 -9.797958971132713 -3.552713678800501e-15 1.9999999999999996 9.797958971132713 14.999999999999996
+value opencascade chains 0 2.0
+end
+case ring
+why A ring from aslant: an outer and an inner curve.
+param parts 4 20 5 0 0 0 0 0 1
+param look 1 0 2
+param from_point 0
+param eye 0 0 0
+kind numbers
+cannot openscad OpenSCAD has facets and no curves on round faces
+value opencascade length 0 252.25744424100586
+value opencascade centre 0 3.187319807750323e-10 -6.238478027116808e-11 2.4006368671685566e-11
+value opencascade box 0 -24.472136054999314 -25.000000100006194 -2.236068079347449 24.472136054999602 25.000000100006197 2.2360680775145236
+value opencascade chains 0 2.0
+value formula length 0 252.25744430789052
+value formula centre 0 0.0 0.0 0.0
+value formula chains 0 2.0
+end
+case ring_flat
+why A ring seen nearly in its plane.
+param parts 4 20 5 0 0 0 0 0 1
+param look 5 0 1
+param from_point 0
+param eye 0 0 0
+kind numbers
+cannot openscad OpenSCAD has facets and no curves on round faces
+value opencascade length 0 267.82198961977707
+value opencascade centre 0 1.6137287809202253e-09 2.997402502044175e-09 3.059520593225884e-09
+value opencascade box 0 -20.980580768566394 -25.000000100074494 -4.902903478458662 20.980580775691013 25.000000100483344 4.902903478881085
+value opencascade chains 0 2.0
+value formula length 0 267.82198962208133
+value formula centre 0 0.0 0.0 0.0
+end
+case ring_along_axis
+why A ring seen along its axis: two circles.
+param parts 4 20 5 0 0 0 0 0 1
+param look 0 0 -1
+param from_point 0
+param eye 0 0 0
+kind numbers
+cannot openscad OpenSCAD has facets and no curves on round faces
+value opencascade length 0 251.32741206484843
+value opencascade centre 0 1.7968799410058807e-08 1.6474094363185053e-09 7.790889696769189e-15
+value opencascade box 0 -25.0 -25.0 -9.99999771832161e-08 25.0 25.0 1.0000002281678389e-07
+value opencascade chains 0 2.0
+value formula length 0 251.32741228718345
+value formula centre 0 0.0 0.0 0.0
+value formula chains 0 2.0
+end
+case vase
+why A body turned from a free curve, from aslant.
+param parts 8 3 10 0 22 8 4 16 9 30
+param look 2 0 -1
+param from_point 0
+param eye 0 0 0
+kind numbers
+cannot openscad OpenSCAD has facets and no curves on round faces
+value opencascade length 0 139.42669267417338
+value opencascade centre 0 -0.35684912538109015 -1.6307757939477359e-15 13.724320328419607
+value opencascade box 0 -7.5000001 -14.207541768043596 -1e-07 3.037064252348661 14.2075417680436 30.000000100000232
+value opencascade chains 0 4.0
+end
+case oval
+why A cylinder over an ellipse: two lines on a spline surface.
+param parts 5 12 8 20 0 0 0
+param look 1 1 0.5
+param from_point 0
+param eye 0 0 0
+kind numbers
+cannot openscad OpenSCAD has facets and no curves on round faces
+value opencascade length 0 40.0
+value opencascade centre 0 0.0 1.0658141036401502e-15 9.999999999999996
+value opencascade box 0 -9.984603632054128 -4.437601669801833 -1e-07 9.984603632054128 4.437601669801834 20.000000100000108
+value opencascade chains 0 2.0
+value formula length 0 40.0
+value formula centre 0 0.0 0.0 10.0
+value formula chains 0 2.0
+end
+case free_profile
+why A free profile: lines wherever its border runs along the look.
+param parts 7 40 -20 12 -3 16 18 -8 22 -12 0
+param look 0 1 0.2
+param from_point 0
+param eye 0 0 0
+kind numbers
+cannot openscad OpenSCAD has facets and no curves on round faces
+value opencascade length 0 40.0
+value opencascade centre 0 12.44790075672405 1.5135083535321454 2.2724877535296173e-15
+value opencascade box 0 12.447900656724116 1.5135082535321465 -20.0000001 12.447900856724122 1.5135084535321475 20.000000100000214
+value opencascade chains 0 1.0
+end
+case drilled
+why A block with a bore, seen across the bore: lines inside of the hole.
+param parts 1 40 30 20 -20 -15 0
+param parts -2 6 6 30 0 0 -5 0 0 1
+param look 1 0 0
+param from_point 0
+param eye 0 0 0
+kind numbers
+cannot openscad OpenSCAD has facets and no curves on round faces
+value opencascade length 0 40.0
+value opencascade centre 0 0.0 0.0 9.999999999999993
+value opencascade box 0 0.0 -6.0 0.0 0.0 6.0 20.0
+value opencascade chains 0 2.0
+value formula length 0 40.0
+value formula centre 0 0.0 0.0 10.0
+value formula chains 0 2.0
+end
+case block
+why A block has only flat faces: no curve.
+param parts 1 40 30 20 0 0 0
+param look 1 2 3
+param from_point 0
+param eye 0 0 0
+kind nothing
+cannot openscad OpenSCAD has facets and no curves on round faces
+end
+case far_away
+why A ball ten metres from the origin.
+param parts 3 10 10000 -10000 5000
+param look 1 0 0
+param from_point 0
+param eye 0 0 0
+kind numbers
+cannot openscad OpenSCAD has facets and no curves on round faces
+value opencascade length 0 62.831853071795855
+value opencascade centre 0 9999.999999999984 -10000.000000000002 4999.999999999999
+value opencascade box 0 10000.0 -10010.0 4990.0 10000.0 -9990.0 5010.0
+value opencascade chains 0 1.0
+value formula length 0 62.83185307179586
+value formula centre 0 10000.0 -10000.0 5000.0
+end

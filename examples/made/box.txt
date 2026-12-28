@@ -1,0 +1,58 @@
+OK    box_drawer_chest | Case as a solid block | before solid, 234360000.000000 mm3, 2392800.000000 mm2, 6 faces, 12 edges
+OK    box_drawer_chest | Case | result solid, 52920000.000000 mm3, 5272800.000000 mm2, 36 faces, 84 edges
+OK    box_drawer_chest | Boxes that make the rooms | tool solid, 183708000.000000 mm3, 3823200.000000 mm2, 36 faces, 72 edges
+OK    box_drawer_chest | Top board | result solid, 10377600.000000 mm3, 932000.000000 mm2, 6 faces, 12 edges
+OK    box_drawer_chest | Legs | result solid, 1300000.000000 mm3, 124000.000000 mm2, 24 faces, 48 edges
+OK    box_drawer_chest | Drawer 1 | result solid, 4949356.000000 mm3, 789040.400000 mm2, 13 faces, 30 edges
+OK    box_drawer_chest | Handle 1 | result solid, 25632.000000 mm3, 9638.400000 mm2, 14 faces, 36 edges
+OK    box_drawer_chest | Drawer 2 | result solid, 4949356.000000 mm3, 789040.400000 mm2, 13 faces, 30 edges
+OK    box_drawer_chest | Handle 2 | result solid, 25632.000000 mm3, 9638.400000 mm2, 14 faces, 36 edges
+OK    box_drawer_chest | Drawer 3 | result solid, 4949356.000000 mm3, 789040.400000 mm2, 13 faces, 30 edges
+OK    box_drawer_chest | Handle 3 | result solid, 25632.000000 mm3, 9638.400000 mm2, 14 faces, 36 edges
+OK    box_drawer_chest | Drawer 4 | result solid, 4949356.000000 mm3, 789040.400000 mm2, 13 faces, 30 edges
+OK    box_drawer_chest | Handle 4 | result solid, 25632.000000 mm3, 9638.400000 mm2, 14 faces, 36 edges
+OK    box_drawer_chest | Drawer 5 | result solid, 4949356.000000 mm3, 789040.400000 mm2, 13 faces, 30 edges
+OK    box_drawer_chest | Handle 5 | result solid, 25632.000000 mm3, 9638.400000 mm2, 14 faces, 36 edges
+OK    box_drawer_chest | Drawer 6 | result solid, 4949356.000000 mm3, 789040.400000 mm2, 13 faces, 30 edges
+OK    box_drawer_chest | Handle 6 | result solid, 25632.000000 mm3, 9638.400000 mm2, 14 faces, 36 edges
+NOTE  box_drawer_chest | Wood in the case 52920000.000000 mm³, expected 52920000.000000
+NOTE  box_drawer_chest | Wood in one drawer 4949356.000000 mm³, expected 4949356.000000
+OK    box_spiral_stair | Floor | result solid, 249285.377062 mm3, 87430.523549 mm2, 3 faces, 2 edges
+OK    box_spiral_stair | Column | result solid, 139392.000000 mm3, 28316.280471 mm2, 186 faces, 432 edges
+OK    box_spiral_stair | Steps | result solid, 172800.000000 mm3, 101760.000000 mm2, 96 faces, 192 edges
+OK    box_spiral_stair | Posts | result solid, 16072.000000 mm3, 18760.000000 mm2, 96 faces, 192 edges
+OK    box_spiral_stair | Handrail | result solid, 38717.808368 mm3, 22582.524078 mm2, 156 faces, 372 edges
+NOTE  box_spiral_stair | Volume of the column 139392.000000 mm³, expected 139392.000000
+NOTE  box_spiral_stair | Volume of one step 10800.000000 mm³, expected 10800.000000
+NOTE  box_spiral_stair | Slope of the handrail 24.496811 deg
+OK    box_burr_puzzle | Key piece | result solid, 32000.000000 mm3, 7200.000000 mm2, 6 faces, 12 edges
+OK    box_burr_puzzle | Key piece without notches | before solid, 32000.000000 mm3, 7200.000000 mm2, 6 faces, 12 edges
+OK    box_burr_puzzle | Second piece | result solid, 22000.000000 mm3, 6600.000000 mm2, 14 faces, 36 edges
+OK    box_burr_puzzle | Second piece without notches | before solid, 32000.000000 mm3, 7200.000000 mm2, 6 faces, 12 edges
+OK    box_burr_puzzle | Second piece, box 1 | tool solid, 8000.000000 mm3, 2800.000000 mm2, 6 faces, 12 edges
+OK    box_burr_puzzle | Second piece, box 2 | tool solid, 2000.000000 mm3, 1000.000000 mm2, 6 faces, 12 edges
+OK    box_burr_puzzle | Third piece | result solid, 23000.000000 mm3, 6800.000000 mm2, 17 faces, 42 edges
+OK    box_burr_puzzle | Third piece without notches | before solid, 32000.000000 mm3, 7200.000000 mm2, 6 faces, 12 edges
+OK    box_burr_puzzle | Third piece, box 1 | tool solid, 6000.000000 mm3, 2200.000000 mm2, 6 faces, 12 edges
+OK    box_burr_puzzle | Third piece, box 2 | tool solid, 2000.000000 mm3, 1000.000000 mm2, 6 faces, 12 edges
+OK    box_burr_puzzle | Third piece, box 3 | tool solid, 1000.000000 mm3, 600.000000 mm2, 6 faces, 12 edges
+OK    box_burr_puzzle | Fourth piece | result solid, 23000.000000 mm3, 6800.000000 mm2, 14 faces, 36 edges
+OK    box_burr_puzzle | Fourth piece without notches | before solid, 32000.000000 mm3, 7200.000000 mm2, 6 faces, 12 edges
+OK    box_burr_puzzle | Fourth piece, box 1 | tool solid, 8000.000000 mm3, 2800.000000 mm2, 6 faces, 12 edges
+OK    box_burr_puzzle | Fourth piece, box 2 | tool solid, 1000.000000 mm3, 600.000000 mm2, 6 faces, 12 edges
+OK    box_burr_puzzle | Fifth piece | result solid, 26000.000000 mm3, 7800.000000 mm2, 21 faces, 54 edges
+OK    box_burr_puzzle | Fifth piece without notches | before solid, 32000.000000 mm3, 7200.000000 mm2, 6 faces, 12 edges
+OK    box_burr_puzzle | Fifth piece, box 1 | tool solid, 2000.000000 mm3, 1000.000000 mm2, 6 faces, 12 edges
+OK    box_burr_puzzle | Fifth piece, box 2 | tool solid, 2000.000000 mm3, 1000.000000 mm2, 6 faces, 12 edges
+OK    box_burr_puzzle | Fifth piece, box 3 | tool solid, 1000.000000 mm3, 600.000000 mm2, 6 faces, 12 edges
+OK    box_burr_puzzle | Fifth piece, box 4 | tool solid, 1000.000000 mm3, 600.000000 mm2, 6 faces, 12 edges
+OK    box_burr_puzzle | Last piece | result solid, 26000.000000 mm3, 7400.000000 mm2, 18 faces, 45 edges
+OK    box_burr_puzzle | Last piece without notches | before solid, 32000.000000 mm3, 7200.000000 mm2, 6 faces, 12 edges
+OK    box_burr_puzzle | Last piece, box 1 | tool solid, 4000.000000 mm3, 1600.000000 mm2, 6 faces, 12 edges
+OK    box_burr_puzzle | Last piece, box 2 | tool solid, 1000.000000 mm3, 600.000000 mm2, 6 faces, 12 edges
+OK    box_burr_puzzle | Last piece, box 3 | tool solid, 1000.000000 mm3, 600.000000 mm2, 6 faces, 12 edges
+NOTE  box_burr_puzzle | Room that two pieces both want 0.000000 mm³, expected 0.000000
+NOTE  box_burr_puzzle | Wood, as much as the closed star holds 152000.000000 mm³, expected 152000.000000
+EQUAL   box_burr_puzzle | 6 solids, 152000.000000 mm3, 42600.000000 mm2
+EQUAL   box_drawer_chest | 18 solids, 94447528.000000 mm3, 11120872.800000 mm2
+EQUAL   box_spiral_stair | 35 solids, 616267.185430 mm3, 258849.328099 mm2

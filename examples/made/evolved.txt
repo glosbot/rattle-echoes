@@ -1,0 +1,29 @@
+OK    evolved_picture_frame | Frame | result solid, 519709.534769 mm3, 98116.776634 mm2, 33 faces, 76 edges
+OK    evolved_picture_frame | Cross-section | result solid, 5435.539846 mm3, 5965.769923 mm2, 14 faces, 36 edges
+OK    evolved_picture_frame | Sky | result solid, 109056.000000 mm3, 57200.000000 mm2, 6 faces, 12 edges
+OK    evolved_picture_frame | Sun | result solid, 385.454569 mm3, 1338.758293 mm2, 3 faces, 2 edges
+OK    evolved_picture_frame | Hills | result solid, 7854.912000 mm3, 20132.548684 mm2, 16 faces, 42 edges
+OK    evolved_picture_frame | House | result solid, 943.488000 mm3, 1341.280000 mm2, 6 faces, 12 edges
+OK    evolved_picture_frame | Roof | result solid, 572.832000 mm3, 837.950702 mm2, 5 faces, 9 edges
+NOTE  evolved_picture_frame | Volume of the frame 519709.534769 mm³, expected 519709.534769
+NOTE  evolved_picture_frame | Area of the profile 679.442481 mm²
+OK    evolved_house | Window panes | result solid, 2592.000000 mm3, 5688.000000 mm2, 36 faces, 72 edges
+OK    evolved_house | Door | result solid, 920.000000 mm3, 1972.000000 mm2, 6 faces, 12 edges
+OK    evolved_house | Walls | result solid, 149840.000000 mm3, 68316.000000 mm2, 41 faces, 120 edges
+OK    evolved_house | Plinth | result solid, 49649.121984 mm3, 23424.884540 mm2, 20 faces, 48 edges
+OK    evolved_house | Cornice | result solid, 70189.481179 mm3, 28877.557891 mm2, 33 faces, 78 edges
+OK    evolved_house | Roof | result solid, 170533.587768 mm3, 33028.335985 mm2, 8 faces, 18 edges
+OK    evolved_house | Cross-section 1 | result solid, 1518.570826 mm3, 1757.694716 mm2, 7 faces, 15 edges
+OK    evolved_house | Cross-section 2 | result solid, 2104.765498 mm3, 2394.670539 mm2, 10 faces, 24 edges
+NOTE  evolved_house | Volume of the plinth 49649.121984 mm³, expected 49649.121984
+NOTE  evolved_house | Volume of the cornice 70189.481179 mm³, expected 70189.481179
+OK    evolved_baking_tin | Floor alone | before solid, 24808.891790 mm3, 31777.189053 mm2, 10 faces, 24 edges
+OK    evolved_baking_tin | Tin | result solid, 68673.463833 mm3, 80801.490198 mm2, 52 faces, 120 edges
+OK    evolved_baking_tin | Cross-section | result solid, 168.330305 mm3, 363.668986 mm2, 13 faces, 33 edges
+OK    evolved_baking_tin | Cake | result solid, 395806.735651 mm3, 40939.212774 mm2, 11 faces, 27 edges
+OK    evolved_baking_tin | Icing | result solid, 50601.592533 mm3, 27203.486497 mm2, 11 faces, 27 edges
+NOTE  evolved_baking_tin | Volume of wall and rim 43864.572043 mm³, expected 43864.572043
+NOTE  evolved_baking_tin | Volume of the tin 68673.463833 mm³, expected 68673.463833
+EQUAL   evolved_baking_tin | 4 solids, 515250.122324 mm3, 149307.858455 mm2
+EQUAL   evolved_house | 13 solids, 447347.527204 mm3, 165459.143668 mm2
+EQUAL   evolved_picture_frame | 7 solids, 643957.761081 mm3, 184933.084248 mm2

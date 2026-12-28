@@ -1,0 +1,32 @@
+OK    sketch_fillet_phone_stand | Stand with sharp corners | before solid, 127726.200000 mm3, 28125.954185 mm2, 12 faces, 30 edges
+OK    sketch_fillet_phone_stand | Stand | result solid, 133891.080451 mm3, 26745.921806 mm2, 22 faces, 60 edges
+OK    sketch_fillet_phone_stand | Sharp corners cut off | mark solid, 65.073513 mm3, 314.662515 mm2, 60 faces, 40 edges
+OK    sketch_fillet_phone_stand | New arcs | result solid, 125.114028 mm3, 380.111000 mm2, 30 faces, 20 edges
+OK    sketch_fillet_phone_stand | Front foot | result solid, 1004.400000 mm3, 1500.600000 mm2, 6 faces, 12 edges
+OK    sketch_fillet_phone_stand | Back foot | result solid, 1004.400000 mm3, 1500.600000 mm2, 6 faces, 12 edges
+OK    sketch_fillet_phone_stand | Phone | result solid, 41597.887136 mm3, 12863.631058 mm2, 6 faces, 12 edges
+OK    sketch_fillet_phone_stand | Screen | result solid, 1648.906193 mm3, 8352.184061 mm2, 10 faces, 24 edges
+NOTE  sketch_fillet_phone_stand | Area of the side view 2159.533556 mm², expected 2159.533556
+NOTE  sketch_fillet_phone_stand | Radius of the bend 16.000000 mm
+OK    sketch_fillet_pump_gasket | Cover | result solid, 30284.641044 mm3, 12634.318785 mm2, 31 faces, 74 edges
+OK    sketch_fillet_pump_gasket | Gasket | result solid, 4266.432353 mm3, 6462.067265 mm2, 27 faces, 70 edges
+OK    sketch_fillet_pump_gasket | Sharp notches cut off | mark solid, 55.324761 mm3, 296.730000 mm2, 60 faces, 40 edges
+OK    sketch_fillet_pump_gasket | New arcs | result solid, 129.346065 mm3, 400.347793 mm2, 30 faces, 20 edges
+OK    sketch_fillet_pump_gasket | Screw 1 | result solid, 806.258339 mm3, 598.159241 mm2, 5 faces, 4 edges
+OK    sketch_fillet_pump_gasket | Screw 2 | result solid, 632.057026 mm3, 514.907036 mm2, 5 faces, 4 edges
+OK    sketch_fillet_pump_gasket | Screw 3 | result solid, 806.258339 mm3, 598.159241 mm2, 5 faces, 4 edges
+OK    sketch_fillet_pump_gasket | Screw 4 | result solid, 481.417658 mm3, 434.796423 mm2, 5 faces, 4 edges
+NOTE  sketch_fillet_pump_gasket | Centre of an arc from the middle, both radii together 37.000000 mm, expected 37.000000
+NOTE  sketch_fillet_pump_gasket | Centre of an arc beside the tab from its line 7.000000 mm, expected 7.000000
+OK    sketch_fillet_serving_board | Board | result solid, 96330.665982 mm3, 22546.051069 mm2, 11 faces, 26 edges
+OK    sketch_fillet_serving_board | Sharp corners cut off | mark solid, 82.494143 mm3, 275.065298 mm2, 24 faces, 16 edges
+OK    sketch_fillet_serving_board | New arcs | result solid, 161.887191 mm3, 348.907123 mm2, 12 faces, 8 edges
+OK    sketch_fillet_serving_board | Wedge of cheese | result solid, 5568.829596 mm3, 2580.588041 mm2, 11 faces, 15 edges
+OK    sketch_fillet_serving_board | Round cheese | result solid, 6371.149901 mm3, 2042.035225 mm2, 3 faces, 2 edges
+OK    sketch_fillet_serving_board | Blade | result solid, 306.000000 mm3, 528.000000 mm2, 6 faces, 12 edges
+OK    sketch_fillet_serving_board | Grip | result solid, 757.371669 mm3, 556.196447 mm2, 10 faces, 24 edges
+NOTE  sketch_fillet_serving_board | Distance of an arc's centre from the oval 20.000000 mm, expected 20.000000
+NOTE  sketch_fillet_serving_board | Area of the outline 8757.333271 mm²
+EQUAL   sketch_fillet_phone_stand | 15 solids, 179271.787809 mm3, 51343.047925 mm2
+EQUAL   sketch_fillet_pump_gasket | 17 solids, 37406.410827 mm3, 21642.755785 mm2
+EQUAL   sketch_fillet_serving_board | 9 solids, 109495.954024 mm3, 28601.780421 mm2

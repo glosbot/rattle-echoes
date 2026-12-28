@@ -1,0 +1,27 @@
+OK    hole_manifold | Raw block | before solid, 290400.000000 mm3, 30272.000000 mm2, 6 faces, 12 edges
+OK    hole_manifold | Manifold | result solid, 259239.768781 mm3, 39606.584493 mm2, 23 faces, 34 edges
+OK    hole_manifold | Manifold, cut open | result solid, 129619.884390 mm3, 23133.400349 mm2, 28 faces, 80 edges
+OK    hole_gear_cover | Cover without holes | before solid, 175300.870070 mm3, 29782.298356 mm2, 5 faces, 4 edges
+OK    hole_gear_cover | Cover | result solid, 155697.206248 mm3, 32637.754751 mm2, 26 faces, 32 edges
+OK    hole_gear_cover | Housing | result solid, 305160.874110 mm3, 46961.308464 mm2, 17 faces, 16 edges
+OK    hole_gear_cover | Screw 1 | result solid, 1075.178670 mm3, 742.923831 mm2, 5 faces, 4 edges
+OK    hole_gear_cover | Screw 2 | result solid, 1075.178670 mm3, 742.923831 mm2, 5 faces, 4 edges
+OK    hole_gear_cover | Screw 3 | result solid, 1075.178670 mm3, 742.923831 mm2, 5 faces, 4 edges
+OK    hole_gear_cover | Screw 4 | result solid, 1075.178670 mm3, 742.923831 mm2, 5 faces, 4 edges
+OK    hole_gear_cover | Screw 5 | result solid, 1075.178670 mm3, 742.923831 mm2, 5 faces, 4 edges
+OK    hole_gear_cover | Screw 6 | result solid, 1075.178670 mm3, 742.923831 mm2, 5 faces, 4 edges
+OK    hole_spray_pipe | Pipe without holes | before solid, 91556.557913 mm3, 34239.485695 mm2, 10 faces, 16 edges
+OK    hole_spray_pipe | Spray pipe | result solid, 87950.923300 mm3, 35297.881963 mm2, 35 faces, 54 edges
+OK    hole_spray_pipe | Spray pipe, cut open | result solid, 43975.461650 mm3, 19926.007195 mm2, 24 faces, 48 edges
+OK    hole_pipe_tee | Casting | before solid, 72126.954353 mm3, 12711.129731 mm2, 11 faces, 11 edges
+OK    hole_pipe_tee | What the reamer takes away | tool solid, 11880.718018 mm3, 4163.818724 mm2, 9 faces, 6 edges
+OK    hole_pipe_tee | Tee | result solid, 52537.493456 mm3, 17258.440048 mm2, 19 faces, 21 edges
+OK    hole_pipe_tee | Plug | result solid, 6361.205338 mm3, 1991.361017 mm2, 10 faces, 20 edges
+OK    hole_pipe_tee | Tee, cut open | result solid, 26268.746728 mm3, 10010.595024 mm2, 22 faces, 61 edges
+OK    hole_pipe_tee | Straight pin | mark solid, 2570.755451 mm3, 1209.322247 mm2, 4 faces, 6 edges
+NOTE  hole_pipe_tee | Cut out by the three holes 11880.718018 mm³, expected 11880.718018
+NOTE  hole_pipe_tee | Lean of the wall 1.789911 deg
+EQUAL   hole_gear_cover | 8 solids, 467309.152377 mm3, 84056.606200 mm2
+EQUAL   hole_manifold | 2 solids, 388859.653157 mm3, 62739.984844 mm2
+EQUAL   hole_pipe_tee | 3 solids, 85167.447560 mm3, 29260.396670 mm2
+EQUAL   hole_spray_pipe | 2 solids, 131926.369591 mm3, 55223.889156 mm2

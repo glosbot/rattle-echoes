@@ -1,0 +1,38 @@
+OK    elliptical_oval_tin | Tin before it is hollowed | before solid, 257296.438331 mm3, 27354.437155 mm2, 3 faces, 2 edges
+OK    elliptical_oval_tin | Oval that hollows the tin | tool solid, 236574.442922 mm3, 25798.804347 mm2, 3 faces, 2 edges
+OK    elliptical_oval_tin | Tin | result solid, 28768.745168 mm3, 36729.629574 mm2, 5 faces, 4 edges
+OK    elliptical_oval_tin | Lid | result solid, 19217.499253 mm3, 24646.773236 mm2, 5 faces, 4 edges
+OK    elliptical_oval_tin | Oval band | result solid, 1058.088406 mm3, 2653.499664 mm2, 4 faces, 4 edges
+OK    elliptical_oval_tin | Medallion | result solid, 2470.045808 mm3, 2732.952467 mm2, 3 faces, 2 edges
+OK    elliptical_oval_tin | White pastilles | result solid, 20508.316844 mm3, 11001.288603 mm2, 48 faces, 32 edges
+OK    elliptical_oval_tin | Green pastilles | result solid, 8972.388619 mm3, 4813.063764 mm2, 21 faces, 14 edges
+NOTE  elliptical_oval_tin | Volume of the full oval 257296.438331 mm³, expected 257296.438329
+NOTE  elliptical_oval_tin | Sheet metal in the tin 28768.745168 mm³, expected 28768.745168
+NOTE  elliptical_oval_tin | Pastilles 23.000000 
+OK    elliptical_stool | Seat | result solid, 2915397.982532 mm3, 217116.275876 mm2, 3 faces, 2 edges
+OK    elliptical_stool | Cushion | result solid, 2143345.304727 mm3, 181191.119859 mm2, 3 faces, 2 edges
+OK    elliptical_stool | Top of the cushion | result solid, 578869.862351 mm3, 124562.167592 mm2, 3 faces, 2 edges
+OK    elliptical_stool | A leg before it is cut to length | before solid, 971712.676192 mm3, 94475.527572 mm2, 3 faces, 2 edges
+OK    elliptical_stool | Leg 1 | result solid, 843535.695924 mm3, 82476.053855 mm2, 3 faces, 2 edges
+OK    elliptical_stool | Leg 2 | result solid, 843535.695924 mm3, 82476.053855 mm2, 3 faces, 2 edges
+OK    elliptical_stool | Leg 3 | result solid, 843535.695924 mm3, 82476.053855 mm2, 3 faces, 2 edges
+OK    elliptical_stool | Leg 4 | result solid, 843535.695924 mm3, 82476.053855 mm2, 3 faces, 2 edges
+OK    elliptical_stool | Foot rails | result solid, 380555.251559 mm3, 72881.162915 mm2, 12 faces, 8 edges
+NOTE  elliptical_stool | Wood in the seat 2915397.982532 mm³, expected 2915397.982531
+NOTE  elliptical_stool | Wood in one leg 843535.695924 mm³, expected 843535.695916
+OK    elliptical_oval_wheels | Base with pins | result solid, 215676.618854 mm3, 76090.471375 mm2, 7 faces, 6 edges
+OK    elliptical_oval_wheels | First wheel without bore and opening | before solid, 110835.388819 mm3, 20354.816919 mm2, 3 faces, 2 edges
+OK    elliptical_oval_wheels | First wheel | result solid, 94681.130898 mm3, 20219.767200 mm2, 5 faces, 6 edges
+OK    elliptical_oval_wheels | Second wheel without bore and opening | before solid, 110835.388819 mm3, 20354.816919 mm2, 3 faces, 2 edges
+OK    elliptical_oval_wheels | Second wheel | result solid, 94681.130898 mm3, 20219.767200 mm2, 5 faces, 6 edges
+OK    elliptical_oval_wheels | Handle | result solid, 3066.194430 mm3, 1357.168026 mm2, 5 faces, 4 edges
+OK    elliptical_oval_wheels | Caps on the pins | result solid, 1884.955592 mm3, 1633.628180 mm2, 6 faces, 4 edges
+OK    elliptical_oval_wheels | Line between the pins | mark solid, 76.969020 mm3, 309.446876 mm2, 3 faces, 2 edges
+OK    elliptical_oval_wheels | Point of contact | mark solid, 113.097336 mm3, 113.097336 mm2, 1 faces, 0 edges
+NOTE  elliptical_oval_wheels | Volume of the first wheel 110835.388819 mm³, expected 110835.388819
+NOTE  elliptical_oval_wheels | Volume of the second wheel 110835.388819 mm³, expected 110835.388819
+NOTE  elliptical_oval_wheels | Distance of the contact from the first pin 42.108870 mm
+NOTE  elliptical_oval_wheels | Speed of the second wheel, in that of the first 0.540612 
+EQUAL   elliptical_oval_tin | 27 solids, 80995.092086 mm3, 82577.235913 mm2
+EQUAL   elliptical_oval_wheels | 6 solids, 409990.070485 mm3, 119520.815191 mm2
+EQUAL   elliptical_stool | 11 solids, 9392312.120820 mm3, 925654.423987 mm2

@@ -1,0 +1,95 @@
+OK    ruled_cooling_tower | The two circles | tool solid, 589.807559 mm3, 1966.025197 mm2, 2 faces, 0 edges
+OK    ruled_cooling_tower | Wall without thickness | before surface, 0.000000 mm3, 24144.120833 mm2, 1 faces, 2 edges
+OK    ruled_cooling_tower | Wall of the tower | result solid, 24470.862534 mm3, 48144.707931 mm2, 4 faces, 4 edges
+OK    ruled_cooling_tower | Rim at the top | result solid, 1087.511970 mm3, 1673.095338 mm2, 1 faces, 0 edges
+OK    ruled_cooling_tower | Legs | result solid, 1541.901238 mm3, 3609.664878 mm2, 108 faces, 72 edges
+OK    ruled_cooling_tower | Floor of the basin | result solid, 23379.732528 mm3, 24146.281135 mm2, 3 faces, 2 edges
+OK    ruled_cooling_tower | Edge of the basin | result solid, 3364.645732 mm3, 4486.194309 mm2, 4 faces, 4 edges
+OK    ruled_cooling_tower | Water | result solid, 700.213879 mm3, 2010.870626 mm2, 4 faces, 4 edges
+OK    ruled_cooling_tower | Lower ring | result solid, 4776.888530 mm3, 4342.625936 mm2, 1 faces, 0 edges
+OK    ruled_cooling_tower | Upper ring | result solid, 3152.746430 mm3, 2866.133118 mm2, 1 faces, 0 edges
+OK    ruled_cooling_tower | Straight rods | result solid, 6237.030010 mm3, 15689.084751 mm2, 72 faces, 48 edges
+OK    ruled_cooling_tower | One of the lines | mark solid, 686.235724 mm3, 1066.365850 mm2, 3 faces, 2 edges
+OK    ruled_cooling_tower | Stand of the model | result solid, 21136.635373 mm3, 21865.484869 mm2, 3 faces, 2 edges
+OK    ruled_cooling_tower | Props of the lower ring | result solid, 565.486678 mm3, 640.884901 mm2, 9 faces, 6 edges
+OK    ruled_cooling_tower | Posts of the upper ring | result solid, 818.303539 mm3, 1649.173448 mm2, 6 faces, 4 edges
+NOTE  ruled_cooling_tower | Radius at the waist 25.187342 mm, expected 25.187342
+NOTE  ruled_cooling_tower | Height of the waist over the lower circle 74.984925 mm
+NOTE  ruled_cooling_tower | Volume of the concrete 24470.862534 mm³, expected 24470.862535
+OK    ruled_bus_stop | The two lines | tool solid, 1466.193442 mm3, 2365.544461 mm2, 6 faces, 4 edges
+OK    ruled_bus_stop | Roof without thickness | before surface, 0.000000 mm3, 12723.948191 mm2, 1 faces, 4 edges
+OK    ruled_bus_stop | Roof of clear plates | result solid, 25445.930297 mm3, 26437.528912 mm2, 6 faces, 12 edges
+OK    ruled_bus_stop | Timbers front to back | result solid, 5560.605816 mm3, 6668.998034 mm2, 21 faces, 14 edges
+OK    ruled_bus_stop | Timbers left to right | result solid, 8868.834383 mm3, 10561.031642 mm2, 21 faces, 14 edges
+OK    ruled_bus_stop | Posts | result solid, 6191.346439 mm3, 5304.219956 mm2, 12 faces, 8 edges
+OK    ruled_bus_stop | Pavement | result solid, 59808.000000 mm3, 41612.000000 mm2, 6 faces, 12 edges
+OK    ruled_bus_stop | Kerb | result solid, 6247.800000 mm3, 4449.000000 mm2, 6 faces, 12 edges
+OK    ruled_bus_stop | Glass wall | result solid, 8087.040000 mm3, 10586.240000 mm2, 6 faces, 12 edges
+OK    ruled_bus_stop | Seat | result solid, 2981.160000 mm3, 2524.080000 mm2, 6 faces, 12 edges
+OK    ruled_bus_stop | Legs of the seat | result solid, 1195.200000 mm3, 1007.200000 mm2, 12 faces, 24 edges
+OK    ruled_bus_stop | Pole of the sign | result solid, 456.812705 mm3, 587.100835 mm2, 3 faces, 2 edges
+OK    ruled_bus_stop | Stop sign | result solid, 942.477796 mm3, 816.814090 mm2, 3 faces, 2 edges
+NOTE  ruled_bus_stop | Area of the roof surface 12723.948191 mm², expected 12723.948191
+NOTE  ruled_bus_stop | A crosswise straight line stays on the roof 1.000000 mm, expected 1.000000
+NOTE  ruled_bus_stop | Volume of the skin, and from three areas 25445.930297 mm³, expected 25445.930394
+OK    ruled_herb_box | Bottom | result solid, 12600.000000 mm3, 21528.000000 mm2, 6 faces, 12 edges
+OK    ruled_herb_box | Strips without thickness 1 | tool surface, 0.000000 mm3, 18432.000000 mm2, 4 faces, 12 edges
+OK    ruled_herb_box | Left strip | result solid, 3801.600000 mm3, 6643.798137 mm2, 6 faces, 12 edges
+OK    ruled_herb_box | Front strip | result solid, 7257.600000 mm3, 12595.798137 mm2, 6 faces, 12 edges
+OK    ruled_herb_box | Right strip | result solid, 3801.600000 mm3, 6643.798137 mm2, 6 faces, 12 edges
+OK    ruled_herb_box | Back strip | result solid, 7257.600000 mm3, 12595.798137 mm2, 6 faces, 12 edges
+OK    ruled_herb_box | Pots | result solid, 20753.361070 mm3, 6179.449504 mm2, 9 faces, 6 edges
+OK    ruled_herb_box | Soil | result solid, 1221.451224 mm3, 2917.911257 mm2, 9 faces, 6 edges
+OK    ruled_herb_box | Sprig 1 | result solid, 20.011945 mm3, 60.255747 mm2, 3 faces, 2 edges
+OK    ruled_herb_box | Sprig 2 | result solid, 179.594380 mm3, 153.938040 mm2, 1 faces, 0 edges
+OK    ruled_herb_box | Sprig 3 | result solid, 18.945014 mm3, 57.207372 mm2, 3 faces, 2 edges
+OK    ruled_herb_box | Sprig 4 | result solid, 179.594380 mm3, 153.938040 mm2, 1 faces, 0 edges
+OK    ruled_herb_box | Sprig 5 | result solid, 20.086407 mm3, 60.468496 mm2, 3 faces, 2 edges
+OK    ruled_herb_box | Sprig 6 | result solid, 179.594380 mm3, 153.938040 mm2, 1 faces, 0 edges
+OK    ruled_herb_box | Sprig 7 | result solid, 17.863447 mm3, 54.117180 mm2, 3 faces, 2 edges
+OK    ruled_herb_box | Sprig 8 | result solid, 179.594380 mm3, 153.938040 mm2, 1 faces, 0 edges
+OK    ruled_herb_box | Sprig 9 | result solid, 18.945014 mm3, 57.207372 mm2, 3 faces, 2 edges
+OK    ruled_herb_box | Sprig 10 | result solid, 179.594380 mm3, 153.938040 mm2, 1 faces, 0 edges
+OK    ruled_herb_box | Sprig 11 | result solid, 20.086407 mm3, 60.468496 mm2, 3 faces, 2 edges
+OK    ruled_herb_box | Sprig 12 | result solid, 179.594380 mm3, 153.938040 mm2, 1 faces, 0 edges
+OK    ruled_herb_box | Sprig 13 | result solid, 17.863447 mm3, 54.117180 mm2, 3 faces, 2 edges
+OK    ruled_herb_box | Sprig 14 | result solid, 179.594380 mm3, 153.938040 mm2, 1 faces, 0 edges
+OK    ruled_herb_box | Sprig 15 | result solid, 20.011945 mm3, 60.255747 mm2, 3 faces, 2 edges
+OK    ruled_herb_box | Sprig 16 | result solid, 179.594380 mm3, 153.938040 mm2, 1 faces, 0 edges
+OK    ruled_herb_box | Sprig 17 | result solid, 18.945014 mm3, 57.207372 mm2, 3 faces, 2 edges
+OK    ruled_herb_box | Sprig 18 | result solid, 179.594380 mm3, 153.938040 mm2, 1 faces, 0 edges
+OK    ruled_herb_box | Sprig 19 | result solid, 20.086407 mm3, 60.468496 mm2, 3 faces, 2 edges
+OK    ruled_herb_box | Sprig 20 | result solid, 179.594380 mm3, 153.938040 mm2, 1 faces, 0 edges
+OK    ruled_herb_box | Sprig 21 | result solid, 17.863447 mm3, 54.117180 mm2, 3 faces, 2 edges
+OK    ruled_herb_box | Sprig 22 | result solid, 179.594380 mm3, 153.938040 mm2, 1 faces, 0 edges
+OK    ruled_herb_box | Sprig 23 | result solid, 18.945014 mm3, 57.207372 mm2, 3 faces, 2 edges
+OK    ruled_herb_box | Sprig 24 | result solid, 179.594380 mm3, 153.938040 mm2, 1 faces, 0 edges
+OK    ruled_herb_box | Sprig 25 | result solid, 20.086407 mm3, 60.468496 mm2, 3 faces, 2 edges
+OK    ruled_herb_box | Sprig 26 | result solid, 179.594380 mm3, 153.938040 mm2, 1 faces, 0 edges
+OK    ruled_herb_box | Sprig 27 | result solid, 17.863447 mm3, 54.117180 mm2, 3 faces, 2 edges
+OK    ruled_herb_box | Sprig 28 | result solid, 179.594380 mm3, 153.938040 mm2, 1 faces, 0 edges
+OK    ruled_herb_box | Sprig 29 | result solid, 20.011945 mm3, 60.255747 mm2, 3 faces, 2 edges
+OK    ruled_herb_box | Sprig 30 | result solid, 179.594380 mm3, 153.938040 mm2, 1 faces, 0 edges
+OK    ruled_herb_box | Sprig 31 | result solid, 18.945014 mm3, 57.207372 mm2, 3 faces, 2 edges
+OK    ruled_herb_box | Sprig 32 | result solid, 179.594380 mm3, 153.938040 mm2, 1 faces, 0 edges
+OK    ruled_herb_box | Sprig 33 | result solid, 20.086407 mm3, 60.468496 mm2, 3 faces, 2 edges
+OK    ruled_herb_box | Sprig 34 | result solid, 179.594380 mm3, 153.938040 mm2, 1 faces, 0 edges
+OK    ruled_herb_box | Sprig 35 | result solid, 17.863447 mm3, 54.117180 mm2, 3 faces, 2 edges
+OK    ruled_herb_box | Sprig 36 | result solid, 179.594380 mm3, 153.938040 mm2, 1 faces, 0 edges
+OK    ruled_herb_box | Sprig 37 | result solid, 18.945014 mm3, 57.207372 mm2, 3 faces, 2 edges
+OK    ruled_herb_box | Sprig 38 | result solid, 179.594380 mm3, 153.938040 mm2, 1 faces, 0 edges
+OK    ruled_herb_box | Sprig 39 | result solid, 20.086407 mm3, 60.468496 mm2, 3 faces, 2 edges
+OK    ruled_herb_box | Sprig 40 | result solid, 179.594380 mm3, 153.938040 mm2, 1 faces, 0 edges
+OK    ruled_herb_box | Sprig 41 | result solid, 17.863447 mm3, 54.117180 mm2, 3 faces, 2 edges
+OK    ruled_herb_box | Sprig 42 | result solid, 179.594380 mm3, 153.938040 mm2, 1 faces, 0 edges
+OK    ruled_herb_box | Window sill | result solid, 204120.000000 mm3, 72792.000000 mm2, 6 faces, 12 edges
+OK    ruled_herb_box | Window frame | result solid, 32812.800000 mm3, 17016.000000 mm2, 24 faces, 48 edges
+OK    ruled_herb_box | Window pane | result solid, 29332.800000 mm3, 49725.600000 mm2, 6 faces, 12 edges
+NOTE  ruled_herb_box | Area of all strips 18432.000000 mm², expected 18432.000000
+NOTE  ruled_herb_box | Volume of the Left strip 3801.600000 mm³, expected 3801.600000
+NOTE  ruled_herb_box | Volume of the Front strip 7257.600000 mm³, expected 7257.600000
+NOTE  ruled_herb_box | Volume of the Right strip 3801.600000 mm³, expected 3801.600000
+NOTE  ruled_herb_box | Volume of the Back strip 7257.600000 mm³, expected 7257.600000
+EQUAL   ruled_bus_stop | 27 solids, 125785.204879 mm3, 110554.242964 mm2
+EQUAL   ruled_cooling_tower | 73 solids, 91231.960078 mm3, 131124.208237 mm2
+EQUAL   ruled_herb_box | 59 solids, 327131.699318 mm3, 213082.377678 mm2

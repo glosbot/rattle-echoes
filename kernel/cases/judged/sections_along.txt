@@ -1,0 +1,328 @@
+# Written by judges/judge.py on 2026-12-25. Do not change it by hand.
+operation sections_along
+about Wire projection: curves thrown along a direction or from a point, onto all faces that are met.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case circle_on_block
+why A circle above a block: once on its top and once on its bottom.
+param parts 1 40 32 20 -20 -16 0
+param curves 2 6 1 2 40 0 0 1 1 0 0 0 360
+param look 0 0 -1
+param from_point 0
+kind numbers
+cannot openscad OpenSCAD has no curves on a body
+value opencascade length 0 75.39822368615503
+value opencascade centre 0 1.000000000000001 1.9999999999999936 9.999999999999929
+value opencascade box 0 -5.0 -4.0 0.0 7.0 8.0 20.0
+value opencascade chains 0 2.0
+value formula length 0 75.39822368615503
+value formula centre 0 1.0 2.0 10.0
+value formula chains 0 2.0
+end
+case circle_aslant_on_block
+why The same in a direction that leans: two circles beside each other.
+param parts 1 40 32 20 -20 -16 0
+param curves 2 6 1 2 40 0 0 1 1 0 0 0 360
+param look 1 0 -4
+param from_point 0
+kind numbers
+cannot openscad OpenSCAD has no curves on a body
+value opencascade length 0 75.39822367640225
+value opencascade centre 0 8.499999999024341 1.9999999999654132 10.000000003165063
+value opencascade box 0 -9.769943504444869e-08 -4.000000100627169 -1e-07 17.0000001 8.000000099338564 20.0000001
+value opencascade chains 0 2.0
+value formula length 0 75.39822368615503
+value formula centre 0 8.5 2.0 10.0
+end
+case over_the_edge
+why A circle that reaches beyond the block: the arc ends at its border, and two lines run down its side.
+param parts 1 40 32 20 -20 -16 0
+param curves 2 6 17 0 40 0 0 1 1 0 0 0 360
+param look 0 0 -1
+param from_point 0
+kind numbers
+cannot openscad OpenSCAD has no curves on a body
+value opencascade length 0 90.26548245743668
+value opencascade centre 0 16.94784652984958 1.298945693848807e-15 10.00000000000003
+value opencascade box 0 11.0 -6.0 0.0 20.0 6.0 20.0
+value opencascade chains 0 1.0
+value formula length 0 90.26548245743669
+value formula chains 0 1.0
+end
+case line_on_steps
+why A line above two steps: a piece on each and lines on the upright faces between.
+param parts 1 40 32 20 -20 -16 0
+param parts 1 20 30 20 0 -15 10
+param curves 1 -30 -3 60 30 5 60
+param look 0 0 -1
+param from_point 0
+kind numbers
+cannot openscad OpenSCAD has no curves on a body
+value opencascade length 0 140.7079784022483
+value opencascade centre 0 1.4213835083910715 1.1895178011187988 13.566037631293307
+value opencascade box 0 -20.0 -1.666666666666667 0.0 20.000000000000004 3.6666666666666674 30.0
+value opencascade chains 0 1.0
+end
+case line_on_cylinder
+why A line across a lying cylinder: an ellipse where the plane of the line cuts it.
+param parts 2 10 10 40 -20 0 0 1 0 0
+param curves 1 -10 -8 30 10 8 30
+param look 0 0 -1
+param from_point 0
+kind numbers
+cannot openscad OpenSCAD has no curves on a body
+value opencascade length 0 54.69035247832564
+value opencascade centre 0 -4.165339525934768e-15 -3.1871254612086925e-15 -2.0787366065463064e-15
+value opencascade box 0 -10.000000000000002 -8.000000000000002 -10.0 10.0 8.0 10.0
+value opencascade chains 0 2.0
+end
+case circle_on_cylinder
+why A circle on a lying cylinder: the curve in which two cylinders cross.
+param parts 2 10 10 40 -20 0 0 1 0 0
+param curves 2 4 0 0 30 0 0 1 1 0 0 0 360
+param look 0 0 -1
+param from_point 0
+kind numbers
+cannot openscad OpenSCAD has no curves on a body
+value opencascade length 0 50.808491478980464
+value opencascade centre 0 1.3275127928242538e-08 2.4130228901807765e-09 -2.1053641061473577e-08
+value opencascade box 0 -4.0000001014426845 -4.0000001 -10.000000100057473 4.0000001 4.0000001 10.0000001
+value opencascade chains 0 2.0
+end
+case circle_beside_cylinder
+why A circle that only half meets the cylinder.
+param parts 2 10 10 40 -20 0 0 1 0 0
+param curves 2 4 0 9 30 0 0 1 1 0 0 0 360
+param look 0 0 -1
+param from_point 0
+kind numbers
+cannot openscad OpenSCAD has no curves on a body
+value opencascade length 0 50.28728249065734
+value opencascade centre 0 4.8131266048436765e-09 7.798432434488942 -2.4340282267173067e-09
+value opencascade box 0 -4.000000124390523 4.9999999 -8.660254137844383 4.0000001 10.0000001 8.66025413784438
+value opencascade chains 0 1.0
+end
+case circle_on_ball
+why A circle about the axis of a ball: two circles.
+param parts 3 10 0 0 0
+param curves 2 4 0 0 30 0 0 1 1 0 0 0 360
+param look 0 0 -1
+param from_point 0
+kind numbers
+cannot openscad OpenSCAD has no curves on a body
+value opencascade length 0 50.26548245743669
+value opencascade centre 0 5.1739231537002e-16 -5.478192195511978e-17 0.0
+value opencascade box 0 -4.0 -4.0 -9.16515138991168 4.0 4.0 9.16515138991168
+value opencascade chains 0 2.0
+value formula length 0 50.26548245743669
+value formula centre 0 0.0 0.0 0.0
+value formula chains 0 2.0
+end
+case line_on_cone
+why A line above a cone, beside its axis: hyperbola and bottom.
+param parts 2 12 4 20 0 0 0 0 0 1
+param curves 1 -20 3 40 20 3 40
+param look 0 0 -1
+param from_point 0
+kind numbers
+cannot openscad OpenSCAD has no curves on a body
+value opencascade length 0 72.39683370988016
+value opencascade centre 0 -6.059337820807871e-16 3.0000000000000107 7.569805596654569
+value opencascade box 0 -11.61895003862225 3.0 -7.105427357601002e-15 11.618950038622254 3.0 20.0
+value opencascade chains 0 1.0
+end
+case line_on_ring
+why A line above a ring: two curves above and two below.
+param parts 4 20 5 0 0 0 0 0 1
+param curves 1 -30 2 40 30 6 40
+param look 0 0 -1
+param from_point 0
+kind numbers
+cannot openscad OpenSCAD has no curves on a body
+value opencascade length 0 63.513464936043945
+value opencascade centre 0 -0.26548672566369663 3.982300884955751 -3.406026963595496e-12
+value opencascade box 0 -24.890185665162587 2.3406541956558278 -5.000000044013372 24.35921221383515 5.623947574255676 5.000000044024909
+value opencascade chains 0 2.0
+end
+case free_curve_on_block
+why A free curve of space comes flat onto a slanted top.
+param parts 6 30 -10 -20 -15 20 -15 20 15 -20 15
+param curves 3 -10 -10 40 0 15 44 8 -20 47 14 9 41
+param look 0 0 -1
+param from_point 0
+kind numbers
+cannot openscad OpenSCAD has no curves on a body
+value opencascade length 0 75.52224276783693
+value opencascade centre 0 2.942733883648258 -1.1646328480417845 4.99999999999999
+value opencascade box 0 -10.000000100000063 -10.000000100000157 -10.0000001 14.0000001 9.0000001 20.0000001
+value opencascade chains 0 2.0
+end
+case free_curve_on_cylinder
+why A free curve on a lying cylinder.
+param parts 2 10 10 60 -30 0 0 1 0 0
+param curves 3 -14 -7 30 0 12 34 8 -16 37 14 6 31
+param look 0 0 1
+param from_point 0
+kind numbers
+cannot openscad OpenSCAD has no curves on a body
+value opencascade length 0 74.94281583189763
+value opencascade centre 0 0.9952228106001829 -1.1338973912382404 -4.422404280140476e-09
+value opencascade box 0 -14.000000100000042 -7.000000100000058 -10.000000091022294 14.0000001 6.0000001 10.0000001
+value opencascade chains 0 2.0
+end
+case free_curve_on_vase
+why A free curve on a free surface.
+param parts 8 3 10 0 22 8 4 16 9 30
+param curves 3 40 -4 6 42 6 12 40 -5 18 41 5 25
+param look -1 0 0
+param from_point 0
+kind numbers
+cannot openscad OpenSCAD has no curves on a body
+value opencascade length 0 91.60044381615559
+value opencascade centre 0 3.2483867299607837e-09 0.4275161960885198 15.168352064796302
+value opencascade box 0 -13.979653749654483 -4.0000000999999985 5.9999999 13.979653758304961 5.000000100000019 25.000000100000012
+value opencascade chains 0 3.0
+end
+case lamp_on_block
+why A circle before a lamp: its shadow on top and bottom, larger and larger.
+param parts 1 40 32 20 -20 -16 0
+param curves 2 3 0 0 40 0 0 1 1 0 0 0 360
+param look 0 0 50
+param from_point 1
+kind numbers
+cannot openscad OpenSCAD has no curves on a body
+value opencascade length 0 150.79644737231
+value opencascade centre 0 3.7585026964979766e-16 3.060640480194621e-15 7.499999999999964
+value opencascade box 0 -14.999999999999995 -14.999999999999995 0.0 14.999999999999995 14.999999999999995 20.0
+value opencascade chains 0 2.0
+value formula length 0 150.79644737231007
+value formula centre 0 0.0 0.0 7.5
+value formula chains 0 2.0
+end
+case lamp_on_ball
+why A circle before a lamp that stands on its axis: two circles on the ball.
+param parts 3 10 0 0 0
+param curves 2 4 0 0 14 0 0 1 1 0 0 0 360
+param look 0 0 30
+param from_point 1
+kind numbers
+cannot openscad OpenSCAD has no curves on a body
+value opencascade length 0 88.7037925719471
+value opencascade centre 0 -4.479971400934701e-16 2.3001773179209314e-15 0.19607843137257241
+value opencascade box 0 -8.72260419102717 -8.72260419102717 -4.890416764108679 8.72260419102717 8.72260419102717 8.419828528814563
+value opencascade chains 0 2.0
+end
+case lamp_on_cylinder
+why A line before a lamp beside a cylinder: a part of an ellipse.
+param parts 2 10 10 40 0 0 -20 0 0 1
+param curves 1 20 -3 -2 20 3 4
+param look 30 0 0
+param from_point 1
+kind numbers
+cannot openscad OpenSCAD has no curves on a body
+value opencascade length 0 53.63432316232987
+value opencascade centre 0 -1.2445731304223038 -0.06617841558278538 3.0582788974594393
+value opencascade box 0 -10.000000000000002 -9.713257602420875 -6.475505068280583 10.000000000000002 9.713257602420875 12.951010136561166
+value opencascade chains 0 2.0
+end
+case lamp_and_free_curve
+why A free curve before a lamp, on a ball.
+param parts 3 10 0 0 0
+param curves 3 3 -3 16 1 4 17 -2 -5 18 -3 2 16
+param look 1 0 30
+param from_point 1
+kind numbers
+cannot openscad OpenSCAD has no curves on a body
+value opencascade length 0 45.315335504343736
+value opencascade centre 0 -1.3774227178875724 -1.332830990396701 -1.357192903436731
+value opencascade box 0 -8.603047136802905 -7.2276714866066145 -9.988670095138604 5.818447691071126 4.687215092262759 9.994594110895404
+value opencascade chains 0 2.0
+end
+case lamp_in_a_tube
+why A circle around a lamp in its own plane, inside a tube: a circle on each wall.
+param parts 2 15 15 40 0 0 -20 0 0 1
+param parts -2 10 10 60 0 0 -30 0 0 1
+param curves 2 5 0 0 3 0 0 1 1 0 0 0 360
+param look 0 0 3
+param from_point 1
+kind numbers
+cannot openscad OpenSCAD has no curves on a body
+value opencascade length 0 157.07963256363405
+value opencascade centre 0 -5.531813274531555e-09 -4.151592290523338e-09 3.0
+value opencascade box 0 -15.000000097870146 -15.00000006061902 2.9999998999999966 15.000000100000001 15.000000095937173 3.0000001000000074
+value opencascade chains 0 2.0
+value formula length 0 157.07963267948966
+value formula centre 0 0.0 0.0 3.0
+value formula chains 0 2.0
+end
+case lamp_in_a_box
+why Three quarters of a circle around a lamp in its own plane, inside a square frame: a part of a square on each wall.
+param parts 1 40 40 20 -20 -20 -10
+param parts -1 24 24 40 -12 -12 -20
+param curves 2 5 0 0 2 0 0 1 1 0 0 0 270
+param look 0 0 2
+param from_point 1
+kind numbers
+cannot openscad OpenSCAD has no curves on a body
+value opencascade length 0 192.0000000003788
+value opencascade centre 0 -4.250000000008865 4.2500000000039355 2.000000000000002
+value opencascade box 0 -20.0000001 -20.0000001 1.999999899999996 20.0000001 20.0000001 2.0000001000000016
+value opencascade chains 0 2.0
+value formula length 0 192.0
+value formula chains 0 2.0
+end
+case lamp_beside_the_middle
+why The same tube with the lamp and the circle at other places, and the circle aslant.
+param parts 2 15 15 40 0 0 -20 0 0 1
+param parts -2 10 10 60 0 0 -30 0 0 1
+param curves 2 5 1 2 0 0.6 0 0.8 0.8 0 -0.6 0 360
+param look 2.6 0 -1.2
+param from_point 1
+kind numbers
+cannot openscad OpenSCAD has no curves on a body
+value opencascade length 0 177.2604242916266
+value opencascade centre 0 -8.202517775791945e-09 3.505848248621201e-09 0.7500000061518826
+value opencascade box 0 -15.000000099676873 -15.000000099934015 -10.500000100000014 15.0000001 15.000000100090778 12.000000099757655
+value opencascade chains 0 2.0
+end
+case beside
+why A curve that flies past the body leaves nothing.
+param parts 1 40 32 20 -20 -16 0
+param curves 2 3 60 0 40 0 0 1 1 0 0 0 360
+param look 0 0 -1
+param from_point 0
+kind nothing
+cannot openscad OpenSCAD has no curves on a body
+end
+case tiny_on_huge
+why A circle of 0.1 mm on a plate of a metre.
+param parts 1 1000 1000 10 0 0 0
+param curves 2 0.05 500 500 40 0 0 1 1 0 0 0 360
+param look 0 0 -1
+param from_point 0
+kind numbers
+cannot openscad OpenSCAD has no curves on a body
+value opencascade length 0 0.6283185307179586
+value opencascade centre 0 499.99999999999983 499.99999999999994 4.999999999999918
+value opencascade box 0 499.95 499.95 0.0 500.05 500.05 10.0
+value opencascade chains 0 2.0
+value formula length 0 0.6283185307179586
+value formula centre 0 500.0 500.0 5.0
+value formula chains 0 2.0
+end
+case far_away
+why Ten metres from the origin.
+param parts 1 40 30 20 10000 10000 0
+param curves 2 6 10020 10015 40 0 0 1 1 0 0 0 360
+param look 0 0 -1
+param from_point 0
+kind numbers
+cannot openscad OpenSCAD has no curves on a body
+value opencascade length 0 75.39822368615503
+value opencascade centre 0 10020.000000000005 10015.000000000005 9.999999999999929
+value opencascade box 0 10014.0 10009.0 0.0 10026.0 10021.0 20.0
+value opencascade chains 0 2.0
+value formula length 0 75.39822368615503
+value formula centre 0 10020.0 10015.0 10.0
+value formula chains 0 2.0
+end

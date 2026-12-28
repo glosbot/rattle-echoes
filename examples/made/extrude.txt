@@ -1,0 +1,57 @@
+OK    extrude_machine_frame | Outline | mark solid, 626.626518 mm3, 1987.402172 mm2, 193 faces, 128 edges
+OK    extrude_machine_frame | Direction | mark solid, 147.361639 mm3, 262.550358 mm2, 4 faces, 3 edges
+OK    extrude_machine_frame | Long rail | result solid, 235745.627987 mm3, 116010.595756 mm2, 67 faces, 194 edges
+OK    extrude_machine_frame | Short rail | result solid, 159970.247563 mm3, 79374.825517 mm2, 67 faces, 194 edges
+OK    extrude_machine_frame | Post without holes | before solid, 193648.194418 mm3, 95308.643509 mm2, 67 faces, 194 edges
+OK    extrude_machine_frame | What the circles take away | tool solid, 6333.450790 mm3, 3468.318290 mm2, 9 faces, 6 edges
+OK    extrude_machine_frame | Post | result solid, 192018.764912 mm3, 95565.808772 mm2, 73 faces, 206 edges
+OK    extrude_machine_frame | Brace | result solid, 142883.427587 mm3, 71462.461313 mm2, 67 faces, 194 edges
+NOTE  extrude_machine_frame | Volume of the long rail 235745.627987 mm³, expected 235745.627987
+NOTE  extrude_machine_frame | Volume of the short rail 159970.247563 mm³, expected 159970.247563
+NOTE  extrude_machine_frame | Volume of the brace 142883.427587 mm³, expected 142883.427587
+OK    extrude_sandcastle | Hill | tool solid, 155408.832969 mm3, 43729.550679 mm2, 3 faces, 2 edges
+OK    extrude_sandcastle | Wall | tool solid, 85538.350731 mm3, 24474.202687 mm2, 10 faces, 24 edges
+OK    extrude_sandcastle | Teeth | tool solid, 2633.092342 mm3, 2908.468597 mm2, 96 faces, 192 edges
+OK    extrude_sandcastle | Towers | tool solid, 78670.628799 mm3, 16690.503512 mm2, 12 faces, 8 edges
+OK    extrude_sandcastle | Keep and gate | tool solid, 78922.881099 mm3, 13481.527083 mm2, 12 faces, 24 edges
+OK    extrude_sandcastle | Pointed roofs | tool solid, 5902.133603 mm3, 3515.915502 mm2, 8 faces, 4 edges
+OK    extrude_sandcastle | Roof of the keep | tool solid, 8104.864428 mm3, 3022.008990 mm2, 5 faces, 9 edges
+OK    extrude_sandcastle | Roof of the gate | tool solid, 1654.248814 mm3, 1010.618104 mm2, 5 faces, 9 edges
+OK    extrude_sandcastle | Castle | result solid, 386118.706982 mm3, 76490.023625 mm2, 128 faces, 305 edges
+OK    extrude_sandcastle | Mould, cut open | result solid, 1656849.442041 mm3, 122303.158471 mm2, 124 faces, 317 edges
+NOTE  extrude_sandcastle | Volume of the towers 78670.628799 mm³, expected 78670.628799
+NOTE  extrude_sandcastle | Volume of the pointed roofs 5902.133603 mm³, expected 5902.133603
+NOTE  extrude_sandcastle | Volume of the hollow 386118.706982 mm³, expected 386118.706982
+OK    extrude_cafe_sign | Board | result solid, 155055.675801 mm3, 43267.322012 mm2, 14 faces, 36 edges
+OK    extrude_cafe_sign | Rim | result solid, 41890.514237 mm3, 22523.182157 mm2, 16 faces, 40 edges
+OK    extrude_cafe_sign | Letters | result solid, 5816.089985 mm3, 4697.314643 mm2, 51 faces, 123 edges
+OK    extrude_cafe_sign | Cup after one push | before solid, 2668.910465 mm3, 2279.137185 mm2, 12 faces, 24 edges
+OK    extrude_cafe_sign | Saucer | result solid, 777.544182 mm3, 920.709329 mm2, 4 faces, 6 edges
+OK    extrude_cafe_sign | Cup | result solid, 6604.450311 mm3, 2780.144473 mm2, 16 faces, 32 edges
+OK    extrude_cafe_sign | Steam | result solid, 458.415662 mm3, 730.823494 mm2, 18 faces, 36 edges
+OK    extrude_cafe_sign | Arm | result solid, 22627.041487 mm3, 15789.311350 mm2, 26 faces, 72 edges
+NOTE  extrude_cafe_sign | Volume of the board 155822.995619 mm³, expected 155822.995618
+NOTE  extrude_cafe_sign | Volume of the rim 42533.687684 mm³, expected 42533.687663
+OK    extrude_pavilion | Floor | result solid, 318981.592654 mm3, 76872.637061 mm2, 19 faces, 48 edges
+OK    extrude_pavilion | Columns | result solid, 47086.961074 mm3, 16648.036534 mm2, 12 faces, 8 edges
+OK    extrude_pavilion | Struts | result solid, 30690.848978 mm3, 14816.036736 mm2, 18 faces, 12 edges
+OK    extrude_pavilion | Back wall | result solid, 54267.351586 mm3, 28963.643313 mm2, 12 faces, 30 edges
+OK    extrude_pavilion | Curtain | result surface, 0.000000 mm3, 10193.642432 mm2, 1 faces, 4 edges
+OK    extrude_pavilion | Roof without sockets | before solid, 185042.693662 mm3, 66068.575064 mm2, 10 faces, 24 edges
+OK    extrude_pavilion | Roof | result solid, 183011.035194 mm3, 66857.863477 mm2, 30 faces, 44 edges
+NOTE  extrude_pavilion | Volume of the roof 185042.693662 mm³, expected 185042.693662
+OK    extrude_wall_lamp | Outline of the shade | mark solid, 285.367421 mm3, 1172.885610 mm2, 60 faces, 40 edges
+OK    extrude_wall_lamp | Shade | result surface, 0.000000 mm3, 52228.745275 mm2, 20 faces, 61 edges
+OK    extrude_wall_lamp | Outline of the reflector | mark solid, 83.424416 mm3, 338.410052 mm2, 9 faces, 6 edges
+OK    extrude_wall_lamp | Reflector | result surface, 0.000000 mm3, 13489.846661 mm2, 3 faces, 10 edges
+OK    extrude_wall_lamp | Board | result solid, 425000.000000 mm3, 93400.000000 mm2, 6 faces, 12 edges
+OK    extrude_wall_lamp | Arm and socket | result solid, 24214.294385 mm3, 6400.277692 mm2, 5 faces, 4 edges
+OK    extrude_wall_lamp | Bulb | result solid, 43571.101501 mm3, 6244.359349 mm2, 3 faces, 2 edges
+OK    extrude_wall_lamp | Pins | result solid, 175.929189 mm3, 226.194671 mm2, 6 faces, 4 edges
+NOTE  extrude_wall_lamp | Paper for the shade 52228.745275 mm², expected 52228.745275
+NOTE  extrude_wall_lamp | Steel for the reflector 13489.846661 mm², expected 13489.846661
+EQUAL   extrude_cafe_sign | 14 solids, 233229.745873 mm3, 90708.813947 mm2
+EQUAL   extrude_machine_frame | 4 solids, 730618.067555 mm3, 362413.691801 mm2
+EQUAL   extrude_pavilion | 13 solids, 634037.792590 mm3, 204158.216650 mm2
+EQUAL   extrude_sandcastle | 2 solids, 2042968.210229 mm3, 198793.170758 mm2
+EQUAL   extrude_wall_lamp | 5 solids, 492961.325075 mm3, 106270.831713 mm2

@@ -1,0 +1,39 @@
+OK    grille_loudspeaker | Box | result solid, 6817892.983369 mm3, 266697.342764 mm2, 12 faces, 18 edges
+OK    grille_loudspeaker | Feet | result solid, 12733.922223 mm3, 5320.684159 mm2, 12 faces, 8 edges
+OK    grille_loudspeaker | Bass cone | result solid, 31025.757578 mm3, 28193.489683 mm2, 5 faces, 4 edges
+OK    grille_loudspeaker | Soft ring | result solid, 18242.187207 mm3, 9601.151161 mm2, 1 faces, 0 edges
+OK    grille_loudspeaker | Cap | result solid, 3562.566069 mm3, 1668.185699 mm2, 2 faces, 1 edges
+OK    grille_loudspeaker | Treble ring | result solid, 12139.114013 mm3, 5491.503958 mm2, 4 faces, 4 edges
+OK    grille_loudspeaker | Treble dome | result solid, 2799.159054 mm3, 1328.893692 mm2, 2 faces, 1 edges
+OK    grille_loudspeaker | Cover without holes | before solid, 150695.256480 mm3, 103151.398103 mm2, 10 faces, 24 edges
+OK    grille_loudspeaker | Cover | result solid, 107400.182723 mm3, 99028.057745 mm2, 385 faces, 774 edges
+NOTE  grille_loudspeaker | Holes 375.000000 
+NOTE  grille_loudspeaker | Material cut out 43295.073757 mm³, expected 43295.073757
+NOTE  grille_loudspeaker | Open share of the front 0.286343 
+OK    grille_fan_guard | Fan frame | result solid, 126330.154114 mm3, 32498.889221 mm2, 15 faces, 34 edges
+OK    grille_fan_guard | Fan wheel | result solid, 32494.385369 mm3, 16607.979881 mm2, 66 faces, 170 edges
+OK    grille_fan_guard | Plate without holes | before solid, 38150.601740 mm3, 31864.375175 mm2, 14 faces, 32 edges
+OK    grille_fan_guard | Guard | result solid, 25523.951353 mm3, 27374.899482 mm2, 446 faces, 1328 edges
+OK    grille_fan_guard | Badge | result solid, 944.048592 mm3, 1138.827337 mm2, 3 faces, 2 edges
+NOTE  grille_fan_guard | Holes 72.000000 
+NOTE  grille_fan_guard | Material cut out 12626.650387 mm³, expected 12626.650387
+NOTE  grille_fan_guard | Open share of the ring 0.552276 
+OK    grille_air_cleaner | Housing | result solid, 926626.185990 mm3, 315046.368685 mm2, 19 faces, 48 edges
+OK    grille_air_cleaner | Filter paper | result solid, 119808.000000 mm3, 339745.952128 mm2, 36 faces, 102 edges
+OK    grille_air_cleaner | Lower filter frame | result solid, 10704.000000 mm3, 8632.000000 mm2, 10 faces, 24 edges
+OK    grille_air_cleaner | Upper filter frame | result solid, 10704.000000 mm3, 8632.000000 mm2, 10 faces, 24 edges
+OK    grille_air_cleaner | Front without slots | before solid, 208882.300165 mm3, 142340.353454 mm2, 10 faces, 24 edges
+OK    grille_air_cleaner | Front plate | result solid, 154121.761012 mm3, 126716.353454 mm2, 382 faces, 1140 edges
+NOTE  grille_air_cleaner | Slots 93.000000 
+NOTE  grille_air_cleaner | Material cut out 54760.539153 mm³, expected 54760.539153
+NOTE  grille_air_cleaner | Free way for the air 18253.513051 mm²
+OK    grille_floor_drain | Drain pot | result solid, 148187.993288 mm3, 55839.432412 mm2, 14 faces, 35 edges
+OK    grille_floor_drain | Grate without holes | before solid, 84500.000000 mm3, 36400.000000 mm2, 6 faces, 12 edges
+OK    grille_floor_drain | Grate | result solid, 57300.000000 mm3, 39120.000000 mm2, 346 faces, 1032 edges
+NOTE  grille_floor_drain | Holes 85.000000 
+NOTE  grille_floor_drain | Material cut out 27200.000000 mm³, expected 27200.000000
+NOTE  grille_floor_drain | Open share of the grate 0.321893 
+EQUAL   grille_air_cleaner | 5 solids, 1221963.946999 mm3, 798772.674267 mm2
+EQUAL   grille_fan_guard | 4 solids, 185292.539429 mm3, 77620.595920 mm2
+EQUAL   grille_floor_drain | 2 solids, 205487.993286 mm3, 94959.432412 mm2
+EQUAL   grille_loudspeaker | 11 solids, 7005795.872236 mm3, 417329.308862 mm2

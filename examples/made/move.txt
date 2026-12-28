@@ -1,0 +1,61 @@
+OK    move_robot_arm | Foot | result solid, 863795.928712 mm3, 85487.769559 mm2, 7 faces, 10 edges
+OK    move_robot_arm | The straight arm | before solid, 1356088.295087 mm3, 212454.254870 mm2, 74 faces, 152 edges
+OK    move_robot_arm | Turret | result solid, 441644.966504 mm3, 57768.882243 mm2, 17 faces, 38 edges
+OK    move_robot_arm | Shoulder pin | result solid, 145769.899127 mm3, 17090.264036 mm2, 3 faces, 2 edges
+OK    move_robot_arm | Upper arm | result solid, 273829.376843 mm3, 58857.344211 mm2, 12 faces, 24 edges
+OK    move_robot_arm | Elbow pin | result solid, 64339.817546 mm3, 9650.972632 mm2, 3 faces, 2 edges
+OK    move_robot_arm | Forearm | result solid, 214013.448860 mm3, 27673.893361 mm2, 6 faces, 12 edges
+OK    move_robot_arm | Wrist pin | result solid, 28890.086042 mm3, 6013.008339 mm2, 3 faces, 2 edges
+OK    move_robot_arm | Gripper | result solid, 148296.700165 mm3, 28463.890049 mm2, 24 faces, 60 edges
+OK    move_robot_arm | Cube | result solid, 39304.000000 mm3, 6936.000000 mm2, 6 faces, 12 edges
+NOTE  move_robot_arm | Cube, sideways 326.270869 mm, expected 326.270869
+NOTE  move_robot_arm | Cube, to the back 87.424016 mm, expected 87.424016
+NOTE  move_robot_arm | Cube, height 226.117889 mm, expected 226.117889
+NOTE  move_robot_arm | Volume of the cube after all turns 39304.000000 mm³, expected 39304.000000
+OK    move_scissor_lift | The bar that is drawn | result solid, 53539.114737 mm3, 18147.964474 mm2, 6 faces, 12 edges
+OK    move_scissor_lift | Rising bars | result solid, 321234.688422 mm3, 108887.786842 mm2, 36 faces, 72 edges
+OK    move_scissor_lift | Falling bars | result solid, 321234.688422 mm3, 108887.786842 mm2, 36 faces, 72 edges
+OK    move_scissor_lift | Pins | result solid, 192944.054413 mm3, 66802.826186 mm2, 33 faces, 22 edges
+OK    move_scissor_lift | Rollers | result solid, 28274.333882 mm3, 9424.777961 mm2, 12 faces, 8 edges
+OK    move_scissor_lift | Base | result solid, 1938013.531004 mm3, 159519.537310 mm2, 16 faces, 36 edges
+OK    move_scissor_lift | Table | result solid, 993576.016002 mm3, 140532.762160 mm2, 6 faces, 12 edges
+OK    move_scissor_lift | Load | result solid, 697184.000000 mm3, 65582.400000 mm2, 18 faces, 36 edges
+OK    move_scissor_lift | Ram barrel | result solid, 34703.138876 mm3, 6400.802759 mm2, 3 faces, 2 edges
+OK    move_scissor_lift | Ram rod | result solid, 7546.392626 mm3, 2463.988259 mm2, 3 faces, 2 edges
+NOTE  move_scissor_lift | Height of the middle of the highest bar 390.447522 mm, expected 390.447522
+NOTE  move_scissor_lift | Height of the table 490.437026 mm
+NOTE  move_scissor_lift | Length of the ram 108.938384 mm
+OK    move_dominoes | The first domino | result solid, 22213.380461 mm3, 6254.513202 mm2, 10 faces, 24 edges
+OK    move_dominoes | Dominoes | result solid, 288773.945987 mm3, 81308.671623 mm2, 130 faces, 312 edges
+OK    move_dominoes | Dots | result solid, 5232.282840 mm3, 16727.744066 mm2, 588 faces, 616 edges
+OK    move_dominoes | Board | result solid, 700756.672105 mm3, 131953.557368 mm2, 10 faces, 24 edges
+NOTE  move_dominoes | Height of the middle of the first domino 14.850466 mm, expected 14.850466
+NOTE  move_dominoes | Lean of the first domino 72.196408 deg
+NOTE  move_dominoes | Volume of all dominoes 310987.326448 mm³, expected 310987.326448
+OK    move_camp | Meadow | result solid, 1876000.000000 mm3, 485320.000000 mm2, 6 faces, 12 edges
+OK    move_camp | Roof that is made | result surface, 0.000000 mm3, 32494.999615 mm2, 1 faces, 4 edges
+OK    move_camp | Front that is made | result surface, 0.000000 mm3, 5761.500000 mm2, 1 faces, 4 edges
+OK    move_camp | Mirrored roof | result surface, 0.000000 mm3, 32494.999615 mm2, 1 faces, 4 edges
+OK    move_camp | Mirrored front | result surface, 0.000000 mm3, 5761.500000 mm2, 1 faces, 4 edges
+OK    move_camp | Back | result surface, 0.000000 mm3, 11523.000000 mm2, 2 faces, 8 edges
+OK    move_camp | Small tent | result surface, 0.000000 mm3, 23396.399723 mm2, 2 faces, 8 edges
+OK    move_camp | Small tent, ends | result surface, 0.000000 mm3, 8296.560000 mm2, 4 faces, 16 edges
+OK    move_camp | Red gores | result surface, 0.000000 mm3, 23803.498852 mm2, 8 faces, 28 edges
+OK    move_camp | White gores | result surface, 0.000000 mm3, 23803.498852 mm2, 8 faces, 28 edges
+OK    move_camp | Pole | result solid, 11158.937106 mm3, 5679.999518 mm2, 3 faces, 2 edges
+OK    move_camp | Weight | result solid, 24630.086404 mm3, 6685.309167 mm2, 3 faces, 2 edges
+OK    move_camp | Yellow flags | result surface, 0.000000 mm3, 3350.769231 mm2, 5 faces, 15 edges
+OK    move_camp | Blue flags | result surface, 0.000000 mm3, 2680.615385 mm2, 4 faces, 12 edges
+OK    move_camp | Red flags | result surface, 0.000000 mm3, 2680.615385 mm2, 4 faces, 12 edges
+OK    move_camp | Posts | result solid, 23122.121930 mm3, 11762.122895 mm2, 6 faces, 4 edges
+OK    move_camp | String | result solid, 1900.663555 mm3, 3807.610296 mm2, 3 faces, 2 edges
+OK    move_camp | Logs | result solid, 10687.698208 mm3, 5513.495107 mm2, 18 faces, 12 edges
+OK    move_camp | Flame | result solid, 8210.028801 mm3, 2479.688496 mm2, 2 faces, 1 edges
+OK    move_camp | Ashes | result solid, 14576.989913 mm3, 10781.945987 mm2, 3 faces, 2 edges
+NOTE  move_camp | Area of the mirrored roof 32494.999615 mm², expected 32494.999615
+NOTE  move_camp | Area of the small tent 31692.959723 mm², expected 31692.959723
+NOTE  move_camp | Area of the canopy 47606.997704 mm², expected 47606.997704
+EQUAL   move_camp | 14 solids, 1970286.525917 mm3, 532030.171466 mm2
+EQUAL   move_dominoes | 183 solids, 1016976.281396 mm3, 236244.486259 mm2
+EQUAL   move_robot_arm | 10 solids, 2219884.223969 mm3, 297942.024437 mm2
+EQUAL   move_scissor_lift | 35 solids, 4588249.958459 mm3, 686650.632794 mm2

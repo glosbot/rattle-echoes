@@ -1,0 +1,75 @@
+case part_inside_the_tool
+why Cutting leaves nothing.
+solid a 8 12
+v 5 5 5
+v 9 5 5
+v 5 9 5
+v 9 9 5
+v 5 5 9
+v 9 5 9
+v 5 9 9
+v 9 9 9
+t 0 2 3
+t 0 3 1
+t 4 5 7
+t 4 7 6
+t 0 1 5
+t 0 5 4
+t 1 3 7
+t 1 7 5
+t 3 2 6
+t 3 6 7
+t 2 0 4
+t 2 4 6
+solid b 8 12
+v 0 0 0
+v 40 0 0
+v 0 40 0
+v 40 40 0
+v 0 0 40
+v 40 0 40
+v 0 40 40
+v 40 40 40
+t 0 2 3
+t 0 3 1
+t 4 5 7
+t 4 7 6
+t 0 1 5
+t 0 5 4
+t 1 3 7
+t 1 7 5
+t 3 2 6
+t 3 6 7
+t 2 0 4
+t 2 4 6
+result cut a b
+volume 0
+area 0
+bodies 0
+cavities 0
+faces 0
+result cut b a
+volume 63936
+area 9696
+centre 20.013013013013012 20.013013013013012 20.013013013013012
+box 0 0 0 40 40 40
+bodies 1
+cavities 1
+faces 12
+result join a b
+volume 64000
+area 9600
+centre 20 20 20
+box 0 0 0 40 40 40
+bodies 1
+cavities 0
+faces 6
+result common a b
+volume 64
+area 96
+centre 7 7 7
+box 5 5 5 9 9 9
+bodies 1
+cavities 0
+faces 6
+end

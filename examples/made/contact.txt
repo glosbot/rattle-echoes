@@ -1,0 +1,27 @@
+OK    contact_gear_foot | Base plate | result solid, 158517.055099 mm3, 30378.831774 mm2, 22 faces, 36 edges
+OK    contact_gear_foot | Foot on the plate | before solid, 100801.170556 mm3, 24397.016293 mm2, 24 faces, 54 edges
+OK    contact_gear_foot | Contact surface | result surface, 0.000000 mm3, 4717.796538 mm2, 2 faces, 14 edges
+OK    contact_gear_foot | Gearbox foot | result solid, 100801.170556 mm3, 24397.016293 mm2, 24 faces, 54 edges
+OK    contact_gear_foot | Screw 1 | result solid, 1063.114954 mm3, 834.407009 mm2, 7 faces, 6 edges
+OK    contact_gear_foot | Screw 2 | result solid, 1063.114954 mm3, 834.407009 mm2, 7 faces, 6 edges
+OK    contact_gear_foot | Screw 3 | result solid, 1063.114954 mm3, 834.407009 mm2, 7 faces, 6 edges
+OK    contact_gear_foot | Screw 4 | result solid, 1063.114954 mm3, 834.407009 mm2, 7 faces, 6 edges
+NOTE  contact_gear_foot | Area that touches 4717.796538 mm², expected 4717.796538
+OK    contact_bearing | Housing | result solid, 82475.756621 mm3, 20393.238717 mm2, 14 faces, 34 edges
+OK    contact_bearing | Assembled shell | before solid, 14699.512026 mm3, 8951.067860 mm2, 10 faces, 24 edges
+OK    contact_bearing | Assembled shaft | before solid, 125663.706144 mm3, 15079.644737 mm2, 3 faces, 2 edges
+OK    contact_bearing | Shell to housing | result surface, 0.000000 mm3, 4222.300526 mm2, 1 faces, 4 edges
+OK    contact_bearing | Bearing shell | result solid, 14699.512026 mm3, 8951.067860 mm2, 10 faces, 24 edges
+OK    contact_bearing | Shaft to shell | result surface, 0.000000 mm3, 3015.928947 mm2, 2 faces, 8 edges
+OK    contact_bearing | Shaft | result solid, 125663.706144 mm3, 15079.644737 mm2, 3 faces, 2 edges
+NOTE  contact_bearing | Area that carries the shaft 3015.928947 mm², expected 3015.928947
+NOTE  contact_bearing | Area in which the shell sits 4222.300526 mm², expected 4222.300526
+OK    contact_dovetail | Rail | result solid, 230214.295558 mm3, 43917.266312 mm2, 14 faces, 36 edges
+OK    contact_dovetail | Carriage on the rail | before solid, 137992.720316 mm3, 24214.923963 mm2, 18 faces, 32 edges
+OK    contact_dovetail | Contact surface | result surface, 0.000000 mm3, 4201.332840 mm2, 4 faces, 14 edges
+OK    contact_dovetail | Carriage | result solid, 137992.720316 mm3, 24214.923963 mm2, 18 faces, 32 edges
+NOTE  contact_dovetail | Area that glides 4201.332840 mm², expected 4201.332840
+NOTE  contact_dovetail | Length that still carries 60.000000 mm
+EQUAL   contact_bearing | 3 solids, 222838.974800 mm3, 44423.951314 mm2
+EQUAL   contact_dovetail | 2 solids, 368207.015874 mm3, 68132.190276 mm2
+EQUAL   contact_gear_foot | 6 solids, 263570.685477 mm3, 58113.476102 mm2

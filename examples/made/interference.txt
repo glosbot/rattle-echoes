@@ -1,0 +1,36 @@
+OK    interference_tight_bearing | Shaft in its place | tool solid, 114730.963709 mm3, 16939.467588 mm2, 7 faces, 6 edges
+OK    interference_tight_bearing | Bearing block, cut open | result solid, 74894.946620 mm3, 15711.282733 mm2, 11 faces, 26 edges
+OK    interference_tight_bearing | Bush, cut open | result solid, 16964.600329 mm3, 6933.450790 mm2, 6 faces, 12 edges
+OK    interference_tight_bearing | Shaft beside its place | result solid, 114730.963709 mm3, 16939.467588 mm2, 7 faces, 6 edges
+OK    interference_tight_bearing | Rests for the shaft | result solid, 6440.000000 mm3, 2868.000000 mm2, 12 faces, 24 edges
+OK    interference_tight_bearing | In the way | result solid, 4869.468613 mm3, 9933.715971 mm2, 4 faces, 4 edges
+NOTE  interference_tight_bearing | Common room, beside what is lost when both are joined 4869.468613 mm³, expected 4869.468613
+NOTE  interference_tight_bearing | Common room of a straight shaft, as a tube 4869.468613 mm³, expected 4869.468613
+OK    interference_gears | Small gear | result solid, 44154.540932 mm3, 16157.314866 mm2, 164 faces, 480 edges
+OK    interference_gears | Large gear | result solid, 93963.638473 mm3, 28903.881952 mm2, 236 faces, 696 edges
+OK    interference_gears | Collisions, drawn before the gears | result solid, 494.106019 mm3, 1148.070970 mm2, 50 faces, 120 edges
+OK    interference_gears | Collisions in their place | tool solid, 494.106019 mm3, 1148.070970 mm2, 50 faces, 120 edges
+OK    interference_gears | Plate | result solid, 261763.114737 mm3, 71291.964474 mm2, 10 faces, 24 edges
+OK    interference_gears | Foot | result solid, 152320.000000 mm3, 36504.000000 mm2, 6 faces, 12 edges
+OK    interference_gears | Shaft of the small gear | result solid, 7888.196720 mm3, 2706.733398 mm2, 5 faces, 4 edges
+OK    interference_gears | Shaft of the large gear | result solid, 12964.193634 mm3, 3724.609418 mm2, 5 faces, 4 edges
+OK    interference_gears | How far the gears are turned | mark solid, 67.020643 mm3, 100.530965 mm2, 2 faces, 0 edges
+NOTE  interference_gears | Common room, beside what is lost when both are joined 494.106019 mm³, expected 494.106019
+OK    interference_plant_room | Cellar | result solid, 429576.000000 mm3, 148856.000000 mm2, 9 faces, 21 edges
+OK    interference_plant_room | Cold water | result solid, 22506.369770 mm3, 7728.317928 mm2, 3 faces, 2 edges
+OK    interference_plant_room | Warm water | result solid, 22506.369770 mm3, 7728.317928 mm2, 3 faces, 2 edges
+OK    interference_plant_room | Riser | result solid, 15720.529639 mm3, 5466.371217 mm2, 3 faces, 2 edges
+OK    interference_plant_room | Drain | result solid, 63180.569856 mm3, 10781.945987 mm2, 3 faces, 2 edges
+OK    interference_plant_room | Air duct | result solid, 175916.000000 mm3, 25648.000000 mm2, 6 faces, 12 edges
+OK    interference_plant_room | Beam | result solid, 32368.000000 mm3, 17680.000000 mm2, 14 faces, 36 edges
+OK    interference_plant_room | Riser in cold water | result solid, 1152.000000 mm3, 575.999998 mm2, 4 faces, 4 edges
+OK    interference_plant_room | Riser in warm water | result solid, 1152.000000 mm3, 575.999998 mm2, 4 faces, 4 edges
+OK    interference_plant_room | Air duct in drain | result solid, 2429.752095 mm3, 1642.322739 mm2, 4 faces, 6 edges
+OK    interference_plant_room | Beam in air duct | result solid, 4624.000000 mm3, 2856.000000 mm2, 10 faces, 24 edges
+NOTE  interference_plant_room | Riser in the cold water pipe 1152.000000 mm³, expected 1152.000000
+NOTE  interference_plant_room | Clashes 4.000000 
+NOTE  interference_plant_room | All common rooms, beside what is lost when the pairs are joined 9357.752095 mm³, expected 9357.752095
+NOTE  interference_plant_room | Volume of a water pipe 22506.369770 mm³, expected 22506.369770
+EQUAL   interference_gears | 11 solids, 573547.790514 mm3, 160436.575079 mm2
+EQUAL   interference_plant_room | 11 solids, 771131.590284 mm3, 229539.275375 mm2
+EQUAL   interference_tight_bearing | 6 solids, 217899.979272 mm3, 52385.917082 mm2

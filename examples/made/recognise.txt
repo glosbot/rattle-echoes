@@ -1,0 +1,57 @@
+OK    recognise_pipeline | Piece 1 | result solid, 5805.663224 mm3, 6082.123377 mm2, 4 faces, 4 edges
+OK    recognise_pipeline | Piece 2 | result solid, 5805.663224 mm3, 6082.123377 mm2, 4 faces, 4 edges
+OK    recognise_pipeline | Piece 3 | result solid, 5805.663224 mm3, 6082.123377 mm2, 4 faces, 4 edges
+OK    recognise_pipeline | Piece 4 | result solid, 5805.663224 mm3, 6082.123377 mm2, 4 faces, 4 edges
+OK    recognise_pipeline | Piece 5 | result solid, 6861.238355 mm3, 7187.963991 mm2, 4 faces, 4 edges
+OK    recognise_pipeline | Piece 6 | result solid, 5805.663224 mm3, 6082.123377 mm2, 4 faces, 4 edges
+OK    recognise_pipeline | Directions of the descriptions | mark solid, 1234.697184 mm3, 1779.854601 mm2, 24 faces, 18 edges
+OK    recognise_pipeline | Base plate | result solid, 104400.000000 mm3, 39000.000000 mm2, 6 faces, 12 edges
+OK    recognise_pipeline | Saddles | result solid, 40992.000000 mm3, 14486.400000 mm2, 36 faces, 72 edges
+NOTE  recognise_pipeline | Different cylinders among the six 4.000000 , expected 4.000000
+NOTE  recognise_pipeline | Wall of piece 4 off the first cylinder 4.000000 mm, expected 4.000000
+NOTE  recognise_pipeline | Wall of piece 2 off the first cylinder 1.494117 mm, expected 1.494117
+NOTE  recognise_pipeline | Wall of piece 5 off the first cylinder 2.000000 mm, expected 2.000000
+NOTE  recognise_pipeline | Wall of piece 6, pointing backwards, off the first 0.000000 mm, expected 0.000000
+OK    recognise_milling | Housing | result solid, 280616.815082 mm3, 77297.503851 mm2, 116 faces, 268 edges
+OK    recognise_milling | Face 1 | result solid, 271.534136 mm3, 752.222945 mm2, 4 faces, 4 edges
+OK    recognise_milling | Face 2 | result solid, 271.534136 mm3, 752.222945 mm2, 4 faces, 4 edges
+OK    recognise_milling | Face 3 | result solid, 528.000000 mm3, 1403.200000 mm2, 6 faces, 12 edges
+OK    recognise_milling | Face 4 | result solid, 171.003171 mm3, 490.842436 mm2, 4 faces, 4 edges
+OK    recognise_milling | Face 5 | result solid, 171.003171 mm3, 490.842436 mm2, 4 faces, 4 edges
+OK    recognise_milling | Face 6 | result solid, 271.534136 mm3, 752.222945 mm2, 4 faces, 4 edges
+OK    recognise_milling | Face 7 | result solid, 271.534136 mm3, 752.222945 mm2, 4 faces, 4 edges
+OK    recognise_milling | Face 8 | result solid, 171.003171 mm3, 490.842436 mm2, 4 faces, 4 edges
+OK    recognise_milling | Face 9 | result solid, 528.000000 mm3, 1413.112970 mm2, 6 faces, 12 edges
+OK    recognise_milling | Face 10 | result solid, 171.003171 mm3, 490.842436 mm2, 4 faces, 4 edges
+OK    recognise_milling | Cutter 1 | result solid, 628.318531 mm3, 408.407045 mm2, 3 faces, 2 edges
+OK    recognise_milling | Shank 1 | result solid, 293.098028 mm3, 258.615907 mm2, 3 faces, 2 edges
+OK    recognise_milling | Cutter 2 | result solid, 628.318531 mm3, 408.407045 mm2, 3 faces, 2 edges
+OK    recognise_milling | Shank 2 | result solid, 293.098028 mm3, 258.615907 mm2, 3 faces, 2 edges
+OK    recognise_milling | Cutter 3 | result solid, 628.318531 mm3, 408.407045 mm2, 3 faces, 2 edges
+OK    recognise_milling | Shank 3 | result solid, 293.098028 mm3, 258.615907 mm2, 3 faces, 2 edges
+OK    recognise_milling | Cutter 4 | result solid, 628.318531 mm3, 408.407045 mm2, 3 faces, 2 edges
+OK    recognise_milling | Shank 4 | result solid, 293.098028 mm3, 258.615907 mm2, 3 faces, 2 edges
+OK    recognise_milling | Cutter 5 | result solid, 628.318531 mm3, 408.407045 mm2, 3 faces, 2 edges
+OK    recognise_milling | Shank 5 | result solid, 293.098028 mm3, 258.615907 mm2, 3 faces, 2 edges
+NOTE  recognise_milling | Different planes among the ten 5.000000 , expected 5.000000
+NOTE  recognise_milling | Too high boss off the plane of its level 3.000000 mm, expected 3.000000
+NOTE  recognise_milling | Tilted pad's far corner off the plane of its level 3.683537 mm, expected 3.683537
+OK    recognise_tapers | Spindle 1 | result solid, 83868.539256 mm3, 15453.222001 mm2, 6 faces, 12 edges
+OK    recognise_tapers | Spindle 2 | result solid, 83868.539256 mm3, 15453.222001 mm2, 6 faces, 12 edges
+OK    recognise_tapers | Spindle 3 | result solid, 83868.539256 mm3, 15453.222001 mm2, 6 faces, 12 edges
+OK    recognise_tapers | Taper 1 | result solid, 57452.282897 mm3, 8492.522181 mm2, 3 faces, 2 edges
+OK    recognise_tapers | Collar 1 | result solid, 20153.945191 mm3, 6073.326918 mm2, 3 faces, 2 edges
+OK    recognise_tapers | Cutter 1 | result solid, 6192.707439 mm3, 1950.300719 mm2, 3 faces, 2 edges
+OK    recognise_tapers | Taper 2 | result solid, 49190.203828 mm3, 7774.673432 mm2, 3 faces, 2 edges
+OK    recognise_tapers | Collar 2 | result solid, 20153.945191 mm3, 6073.326918 mm2, 3 faces, 2 edges
+OK    recognise_tapers | Cutter 2 | result solid, 6192.707439 mm3, 1950.300719 mm2, 3 faces, 2 edges
+OK    recognise_tapers | Taper 3 | result solid, 57452.282897 mm3, 8492.522181 mm2, 3 faces, 2 edges
+OK    recognise_tapers | Collar 3 | result solid, 20153.945191 mm3, 6073.326918 mm2, 3 faces, 2 edges
+OK    recognise_tapers | Cutter 3 | result solid, 6192.707439 mm3, 1950.300719 mm2, 3 faces, 2 edges
+NOTE  recognise_tapers | Tapers that are the surface of their bore 1.000000 , expected 1.000000
+NOTE  recognise_tapers | Left taper off its bore 0.000000 mm, expected 0.000000
+NOTE  recognise_tapers | Middle taper off its bore 2.988722 mm, expected 2.988722
+NOTE  recognise_tapers | Right taper off its bore 1.298762 mm, expected 1.298762
+EQUAL   recognise_milling | 21 solids, 288050.047115 mm3, 88421.193107 mm2
+EQUAL   recognise_pipeline | 13 solids, 181281.554475 mm3, 91084.980878 mm2
+EQUAL   recognise_tapers | 12 solids, 494740.345280 mm3, 95190.266705 mm2

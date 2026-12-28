@@ -1,0 +1,51 @@
+OK    rectangle_window | Wall | result solid, 919440.000000 mm3, 106356.000000 mm2, 10 faces, 24 edges
+OK    rectangle_window | Sill | result solid, 13944.000000 mm3, 6476.000000 mm2, 6 faces, 12 edges
+OK    rectangle_window | Window frame | result solid, 68544.000000 mm3, 25024.000000 mm2, 10 faces, 24 edges
+OK    rectangle_window | Left sash | result solid, 24889.600000 mm3, 13102.400000 mm2, 18 faces, 48 edges
+OK    rectangle_window | Left glass | result solid, 9505.760000 mm3, 10482.160000 mm2, 18 faces, 36 edges
+OK    rectangle_window | Right sash | result solid, 24889.600000 mm3, 13102.400000 mm2, 18 faces, 48 edges
+OK    rectangle_window | Right glass | result solid, 9505.760000 mm3, 10482.160000 mm2, 18 faces, 36 edges
+OK    rectangle_window | Shutter frame | result solid, 38208.000000 mm3, 15920.000000 mm2, 10 faces, 24 edges
+OK    rectangle_window | Slats | result solid, 16284.000000 mm3, 16954.000000 mm2, 60 faces, 120 edges
+OK    rectangle_window | Lines of the sketches | mark solid, 1709.020120 mm3, 4969.119932 mm2, 84 faces, 56 edges
+NOTE  rectangle_window | Volume of the frame 68544.000000 mm³, expected 68544.000000
+NOTE  rectangle_window | Volume of a sash 24889.600000 mm³, expected 24889.600000
+NOTE  rectangle_window | Volume of the slats 16284.000000 mm³, expected 16284.000000
+OK    rectangle_split_keyboard | Left case | result solid, 56794.326483 mm3, 39867.444186 mm2, 11 faces, 24 edges
+OK    rectangle_split_keyboard | Left plate | result solid, 20666.087646 mm3, 23625.812169 mm2, 78 faces, 228 edges
+OK    rectangle_split_keyboard | Left switches | result solid, 34279.200000 mm3, 16791.840000 mm2, 108 faces, 216 edges
+OK    rectangle_split_keyboard | Left keys | result solid, 25561.162932 mm3, 14020.589498 mm2, 90 faces, 180 edges
+OK    rectangle_split_keyboard | Left thumb keys | result solid, 5112.232586 mm3, 2804.117900 mm2, 18 faces, 36 edges
+OK    rectangle_split_keyboard | Right case | result solid, 56794.326483 mm3, 39867.444186 mm2, 11 faces, 24 edges
+OK    rectangle_split_keyboard | Right plate | result solid, 20666.087646 mm3, 23625.812169 mm2, 78 faces, 228 edges
+OK    rectangle_split_keyboard | Right switches | result solid, 34279.200000 mm3, 16791.840000 mm2, 108 faces, 216 edges
+OK    rectangle_split_keyboard | Right keys | result solid, 25561.162932 mm3, 14020.589498 mm2, 90 faces, 180 edges
+OK    rectangle_split_keyboard | Right thumb keys | result solid, 5112.232586 mm3, 2804.117900 mm2, 18 faces, 36 edges
+OK    rectangle_split_keyboard | Lines of the sketch | mark solid, 1406.360134 mm3, 5258.487281 mm2, 228 faces, 152 edges
+NOTE  rectangle_split_keyboard | Volume of the Left plate 20666.087646 mm³, expected 20666.087646
+NOTE  rectangle_split_keyboard | Volume of the Right plate 20666.087646 mm³, expected 20666.087646
+NOTE  rectangle_split_keyboard | Width of one half 131.370348 mm
+OK    rectangle_fuse_cabinet | Back plate | result solid, 61440.000000 mm3, 62848.000000 mm2, 6 faces, 12 edges
+OK    rectangle_fuse_cabinet | Wall | result solid, 66816.000000 mm3, 69600.000000 mm2, 10 faces, 24 edges
+OK    rectangle_fuse_cabinet | Rails | result solid, 31584.000000 mm3, 20336.000000 mm2, 60 faces, 168 edges
+OK    rectangle_fuse_cabinet | Breakers | result solid, 237772.800000 mm3, 57369.600000 mm2, 72 faces, 144 edges
+OK    rectangle_fuse_cabinet | Breaker fronts | result solid, 38937.600000 mm3, 17721.600000 mm2, 72 faces, 144 edges
+OK    rectangle_fuse_cabinet | Levers | result solid, 5929.000000 mm3, 4466.000000 mm2, 66 faces, 132 edges
+OK    rectangle_fuse_cabinet | Main lever | result solid, 539.000000 mm3, 406.000000 mm2, 6 faces, 12 edges
+OK    rectangle_fuse_cabinet | Terminals | result solid, 26265.600000 mm3, 13113.600000 mm2, 72 faces, 144 edges
+OK    rectangle_fuse_cabinet | Door | result solid, 77469.696000 mm3, 55148.544000 mm2, 22 faces, 60 edges
+OK    rectangle_fuse_cabinet | Meter | result solid, 52970.528000 mm3, 11656.192000 mm2, 6 faces, 12 edges
+OK    rectangle_fuse_cabinet | Screen | result solid, 2425.248000 mm3, 5065.856000 mm2, 6 faces, 12 edges
+OK    rectangle_fuse_cabinet | Red button | result solid, 2920.320000 mm3, 1235.520000 mm2, 6 faces, 12 edges
+OK    rectangle_fuse_cabinet | Yellow button | result solid, 2920.320000 mm3, 1235.520000 mm2, 6 faces, 12 edges
+OK    rectangle_fuse_cabinet | White button | result solid, 2920.320000 mm3, 1235.520000 mm2, 6 faces, 12 edges
+OK    rectangle_fuse_cabinet | Lock | result solid, 678.584013 mm3, 452.389342 mm2, 3 faces, 2 edges
+OK    rectangle_fuse_cabinet | Lines of one breaker | mark solid, 1505.551731 mm3, 3812.134190 mm2, 36 faces, 24 edges
+OK    rectangle_fuse_cabinet | Middle of the three | mark solid, 113.097336 mm3, 113.097336 mm2, 1 faces, 0 edges
+NOTE  rectangle_fuse_cabinet | Volume of the wall 66816.000000 mm³, expected 66816.000000
+NOTE  rectangle_fuse_cabinet | Volume of rail 1 15792.000000 mm³, expected 15792.000000
+NOTE  rectangle_fuse_cabinet | Volume of rail 2 15792.000000 mm³, expected 15792.000000
+NOTE  rectangle_fuse_cabinet | Volume of the door 77469.696000 mm³, expected 77469.696000
+EQUAL   rectangle_fuse_cabinet | 59 solids, 611589.016013 mm3, 321890.341342 mm2
+EQUAL   rectangle_split_keyboard | 76 solids, 284826.019294 mm3, 194219.607506 mm2
+EQUAL   rectangle_window | 22 solids, 1125210.720000 mm3, 217899.120000 mm2

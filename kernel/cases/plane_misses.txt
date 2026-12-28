@@ -1,0 +1,39 @@
+case plane_misses
+why The plane does not meet the part.
+solid a 8 12
+v 0 0 0
+v 40 0 0
+v 0 30 0
+v 40 30 0
+v 0 0 6
+v 40 0 6
+v 0 30 6
+v 40 30 6
+t 0 2 3
+t 0 3 1
+t 4 5 7
+t 4 7 6
+t 0 1 5
+t 0 5 4
+t 1 3 7
+t 1 7 5
+t 3 2 6
+t 3 6 7
+t 2 0 4
+t 2 4 6
+plane b 0 0 9 0 0 1
+result front a b
+volume 0
+area 0
+bodies 0
+cavities 0
+faces 0
+result behind a b
+volume 7200
+area 3240
+centre 20 15 3
+box 0 0 0 40 30 6
+bodies 1
+cavities 0
+faces 6
+end

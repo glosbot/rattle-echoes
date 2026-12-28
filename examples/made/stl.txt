@@ -1,0 +1,30 @@
+OK    stl_coat_hook | Print bed | result solid, 109544.400000 mm3, 47652.000000 mm2, 6 faces, 12 edges
+OK    stl_coat_hook | Lines on the bed | result solid, 32.760000 mm3, 1201.704000 mm2, 42 faces, 84 edges
+OK    stl_coat_hook | Hook as drawn | result solid, 28168.120008 mm3, 11418.034970 mm2, 22 faces, 58 edges
+OK    stl_coat_hook | Hook from the triangles | result solid, 28168.120008 mm3, 11418.034970 mm2, 22 faces, 58 edges
+OK    stl_coat_hook | Screws | result solid, 993.999916 mm3, 944.731028 mm2, 10 faces, 8 edges
+NOTE  stl_coat_hook | Size of the file 272084.000000 bytes
+NOTE  stl_coat_hook | Triangles in the file 5440.000000 , expected 5440.000000
+NOTE  stl_coat_hook | Bytes: header and 50 per triangle 272084.000000 bytes, expected 272084.000000
+NOTE  stl_coat_hook | Volume inside the triangles of the file 28167.661558 mm³, expected 28167.661501
+NOTE  stl_coat_hook | Volume of the exact body 28168.120008 mm³
+OK    stl_planter | Pot from the triangles | result solid, 76720.810091 mm3, 39541.579970 mm2, 67 faces, 112 edges
+OK    stl_planter | Sides of the triangles | mark solid, 2899.407926 mm3, 13061.841064 mm2, 414 faces, 276 edges
+OK    stl_planter | Soil | result solid, 21155.484929 mm3, 8333.216167 mm2, 3 faces, 2 edges
+OK    stl_planter | Leaves | result solid, 17882.218552 mm3, 11080.821324 mm2, 79 faces, 152 edges
+NOTE  stl_planter | Size of the file 4684.000000 bytes
+NOTE  stl_planter | Triangles in the file 92.000000 , expected 92.000000
+NOTE  stl_planter | Volume read from the file 76720.810091 mm³, expected 76720.826963
+NOTE  stl_planter | Volume of the body 76720.826963 mm³, expected 76720.826963
+OK    stl_gear_units | Gear from the file | result solid, 28079.229901 mm3, 12419.686031 mm2, 142 faces, 410 edges
+OK    stl_gear_units | The numbers as millimetres | result solid, 28079.229901 mm3, 12419.686031 mm2, 142 faces, 410 edges
+OK    stl_gear_units | Small wheel | result solid, 8407.338810 mm3, 5365.068156 mm2, 82 faces, 230 edges
+NOTE  stl_gear_units | Size of the file 334684.000000 bytes
+NOTE  stl_gear_units | Header names the unit 1.000000 , expected 1.000000
+NOTE  stl_gear_units | Bytes: header and 50 per triangle 334684.000000 bytes, expected 334684.000000
+NOTE  stl_gear_units | Volume in the numbers of the file 28080.327866 
+NOTE  stl_gear_units | Times the size of the unit cubed 28080.327866 mm³, expected 28080.327173
+NOTE  stl_gear_units | Volume of the exact gear 28079.229171 mm³
+EQUAL   stl_coat_hook | 12 solids, 166907.399937 mm3, 72634.504968 mm2
+EQUAL   stl_gear_units | 3 solids, 64565.797006 mm3, 30204.440218 mm2
+EQUAL   stl_planter | 8 solids, 115758.530404 mm3, 58955.617402 mm2

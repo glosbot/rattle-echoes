@@ -1,0 +1,36 @@
+OK    fillet_bracket | Bracket with sharp edges | before solid, 27906.932112 mm3, 10206.517114 mm2, 20 faces, 46 edges
+OK    fillet_bracket | Bracket | result solid, 27404.938338 mm3, 9388.404824 mm2, 68 faces, 148 edges
+OK    fillet_bracket | Bracket with sharp edges, beside it | result solid, 27906.932112 mm3, 10206.517114 mm2, 20 faces, 46 edges
+NOTE  fillet_bracket | Material that the foot alone loses 456.823250 mm³, expected 456.823250
+OK    fillet_controller | Housing with sharp edges | before solid, 204018.064082 mm3, 26966.269361 mm2, 3 faces, 2 edges
+OK    fillet_controller | Housing | result solid, 191659.356313 mm3, 26106.000124 mm2, 11 faces, 10 edges
+OK    fillet_controller | Left stick | result solid, 1293.645853 mm3, 846.880515 mm2, 6 faces, 5 edges
+OK    fillet_controller | Right stick | result solid, 1293.645853 mm3, 846.880515 mm2, 6 faces, 5 edges
+OK    fillet_controller | Button 1 | result solid, 90.816826 mm3, 113.662264 mm2, 4 faces, 3 edges
+OK    fillet_controller | Button 2 | result solid, 90.816826 mm3, 113.662264 mm2, 4 faces, 3 edges
+OK    fillet_controller | Button 3 | result solid, 90.816826 mm3, 113.662264 mm2, 4 faces, 3 edges
+OK    fillet_controller | Button 4 | result solid, 90.816826 mm3, 113.662264 mm2, 4 faces, 3 edges
+OK    fillet_controller | Cross | result solid, 836.100524 mm3, 708.060873 mm2, 26 faces, 60 edges
+NOTE  fillet_controller | Material that the cross loses 24.059476 mm³, expected 24.059476
+OK    fillet_soap_dish | Block with sharp edges | before solid, 324784.777961 mm3, 33857.274123 mm2, 10 faces, 24 edges
+OK    fillet_soap_dish | Dish with a sharp bowl | before solid, 152707.913856 mm3, 38039.315004 mm2, 31 faces, 64 edges
+OK    fillet_soap_dish | Dish | result solid, 160751.992564 mm3, 36238.107641 mm2, 36 faces, 69 edges
+OK    fillet_soap_dish | Dish, cut open | result solid, 80375.996282 mm3, 19009.567086 mm2, 31 faces, 79 edges
+NOTE  fillet_soap_dish | Material that the ball leaves in the bowl 8304.669444 mm³
+NOTE  fillet_soap_dish | Water that the bowl holds 144376.733520 mm³
+STEP  fillet_soap_dish | Dish: no place for a seam on 4 faces, the first at 52.0000, 41.2474, 6.3397; other programs can take them for another part of their surface
+STEP  fillet_soap_dish | Dish, cut open: no place for a seam on 2 faces, the first at -59.0711, -58.9289, 15.0000; other programs can take them for another part of their surface; an edge lies 0.0008 mm beside a face at -41.9992, -100.0000, 5.0000
+OK    fillet_cross_handle | Handle with sharp edges at the arms | before solid, 59156.378591 mm3, 12530.968900 mm2, 21 faces, 35 edges
+OK    fillet_cross_handle | Handle | result solid, 56993.179324 mm3, 13281.841852 mm2, 27 faces, 41 edges
+OK    fillet_dial | Dial with sharp edges | before solid, 54318.691349 mm3, 9651.582645 mm2, 8 faces, 14 edges
+OK    fillet_dial | Dial | result solid, 63974.475773 mm3, 12088.227377 mm2, 29 faces, 64 edges
+OK    fillet_dial | Dial with sharp edges, beside it | result solid, 64271.841074 mm3, 12213.649707 mm2, 27 faces, 56 edges
+OK    fillet_tab_lid | Lid | result solid, 89774.501606 mm3, 18354.291562 mm2, 55 faces, 130 edges
+OK    fillet_tab_lid | Lid with a sharp edge around the grip | result solid, 89742.932167 mm3, 18444.315401 mm2, 37 faces, 89 edges
+NOTE  fillet_tab_lid | Material added at the inner part less that taken at the outer 31.569438 mm³, expected 31.569438
+EQUAL   fillet_bracket | 2 solids, 55311.870483 mm3, 19594.921949 mm2
+EQUAL   fillet_controller | 8 solids, 195446.015901 mm3, 28962.471232 mm2 | measured in pieces; whole faces gave 195439.965398 mm3, 28962.032747 mm2
+EQUAL   fillet_cross_handle | 1 solids, 56993.179153 mm3, 13281.841868 mm2
+EQUAL   fillet_dial | 2 solids, 128246.316946 mm3, 24301.877061 mm2
+EQUAL   fillet_soap_dish | 2 solids, 241127.628561 mm3, 55247.647414 mm2
+EQUAL   fillet_tab_lid | 2 solids, 179517.433774 mm3, 36798.606963 mm2

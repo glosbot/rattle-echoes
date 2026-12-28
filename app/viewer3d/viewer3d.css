@@ -1,0 +1,122 @@
+/* SPDX-FileCopyrightText: The RattleEchoes authors */
+/* SPDX-License-Identifier: MIT */
+
+.v3d {
+  --panel: rgb(255 255 255 / 88%); --ink: #27303a; --soft: #64717f; --line: rgb(39 48 58 / 14%); --press: #dcebfd; --accent: #0a6fe0; --hint: #fff;
+  --x: #d23c3c; --y: #2f9446; --z: #2f6fd6; --cube-low: #aeb7c1; --cube-high: #fbfcfd; --cube-line: #8d98a4;
+  position: relative; container-type: inline-size; width: 100%; height: 100%; min-width: 0; overflow: hidden; background: #dfe5eb; color: var(--ink);
+  font: 12px/1.35 "Segoe UI", system-ui, sans-serif; user-select: none;
+}
+.v3d[data-theme="dark"] {
+  --panel: rgb(38 43 49 / 90%); --ink: #e3e8ee; --soft: #9aa7b4; --line: rgb(255 255 255 / 13%); --press: #1d4368; --accent: #4da3ff; --hint: #1b2026;
+  --x: #ff7b74; --y: #6fd085; --z: #7db0ff; --cube-low: #3a424b; --cube-high: #8b96a2; --cube-line: #20252a; background: #2c3238;
+}
+.v3d button { font: inherit; color: inherit; }
+.v3d [hidden] { display: none; }
+.v3d-surface { position: absolute; inset: 0; outline: none; touch-action: none; }
+.v3d-surface canvas { display: block; width: 100%; height: 100%; }
+.v3d-surface[data-tool^="measure"] { cursor: crosshair !important; }
+.v3d-overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.v3d-surface[data-drag="pan"] { cursor: grabbing; }
+.v3d-surface[data-drag="orbit"] { cursor: move; }
+
+.v3d-scale { position: absolute; left: 14px; bottom: 14px; padding: 2px 6px; border-radius: 4px; background: var(--panel); color: var(--ink); font-variant-numeric: tabular-nums; pointer-events: none; }
+.v3d-scale:empty { display: none; }
+.v3d-pivot { position: absolute; width: 10px; height: 10px; margin: -5px; border-radius: 50%; border: 2px solid #fff; background: var(--accent); box-shadow: 0 0 3px rgb(0 0 0 / 50%); pointer-events: none; }
+
+.v3d-dock { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 6px; pointer-events: none; }
+.v3d-panels { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.v3d-toolbar, .v3d-panel {
+  display: flex; padding: 3px; border-radius: 8px; pointer-events: auto;
+  background: var(--panel); border: 1px solid var(--line); box-shadow: 0 2px 10px rgb(20 30 40 / 14%); backdrop-filter: blur(8px);
+}
+.v3d-group { display: flex; gap: 1px; padding: 0 4px; }
+.v3d-group + .v3d-group { border-left: 1px solid var(--line); }
+.v3d-button { position: relative; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 6px; background: none; cursor: pointer; }
+.v3d-button:hover, .v3d-item:hover { background: var(--line); }
+.v3d-button[aria-pressed="true"], .v3d-item[aria-pressed="true"], .v3d-button[aria-expanded="true"] { background: var(--press); color: var(--accent); }
+.v3d[data-theme="dark"] :is(.v3d-button, .v3d-item)[aria-pressed="true"] { color: #cfe5ff; }
+.v3d :is(.v3d-button, .v3d-item, .v3d-cube-home):focus-visible { outline: 2px solid var(--accent); outline-offset: -1px; }
+.v3d .v3d-button[aria-disabled="true"] { opacity: .4; background: none; cursor: default; }
+.v3d-named { display: flex; gap: 5px; width: auto; padding: 0 9px 0 6px; white-space: nowrap; }
+@container (max-width: 640px) { .v3d-word { display: none; } .v3d-named { width: 32px; padding: 0 6px; } }
+.v3d-hint {
+  position: absolute; z-index: 5; padding: 3px 8px; border-radius: 5px; white-space: nowrap; pointer-events: none;
+  background: var(--ink); color: var(--hint); box-shadow: 0 2px 8px rgb(20 30 40 / 24%);
+}
+.v3d-more { width: 38px; padding-right: 7px; }
+.v3d-more::after { content: ""; position: absolute; right: 5px; top: 14px; border: 3px solid transparent; border-bottom-color: currentcolor; border-top: 0; opacity: .6; }
+.v3d-icon { flex: none; width: 20px; height: 20px; fill: none; stroke: currentcolor; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.v3d-icon path + path { fill: currentcolor; stroke: none; opacity: .3; }
+.v3d-switch { padding-right: 28px; }
+.v3d .v3d-switch[aria-pressed="true"] { position: relative; background: none; color: inherit; }
+.v3d .v3d-switch[aria-pressed="true"]:hover { background: var(--line); }
+.v3d-switch[aria-pressed="true"]::after { content: ""; position: absolute; right: 12px; top: 8px; width: 4px; height: 8px; border: solid var(--accent); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.v3d-rule { height: 1px; margin: 4px 6px; border: 0; background: var(--line); }
+.v3d-menu-wrap { position: relative; }
+.v3d-menu {
+  position: absolute; bottom: 42px; left: 50%; transform: translateX(-50%); min-width: 150px; padding: 4px; border-radius: 8px;
+  background: var(--panel); border: 1px solid var(--line); box-shadow: 0 6px 22px rgb(20 30 40 / 22%); backdrop-filter: blur(8px);
+}
+.v3d-item { display: block; width: 100%; padding: 6px 10px; border: 0; border-radius: 5px; background: none; text-align: left; white-space: nowrap; cursor: pointer; }
+/* A phone: all tools in one line over the whole width, so that the design keeps its room; taller for a finger. A menu opens to the right, because its button is at the left edge. */
+@container (max-width: 480px) {
+  .v3d-dock { width: 100%; bottom: 8px; }
+  .v3d-toolbar { --tool: calc((100cqw - 44px) / 12.5); } /* ten tools, and two that are a quarter wider for their arrow */
+  .v3d-group { gap: 0; padding: 0 2px; }
+  .v3d-button { width: var(--tool); height: 36px; padding: 0; }
+  .v3d-named { justify-content: center; }
+  .v3d-more { width: calc(1.25 * var(--tool)); padding-right: 7px; }
+  .v3d-more::after { right: 2px; top: 16px; }
+  .v3d-menu { bottom: 46px; left: 0; transform: none; }
+}
+
+.v3d-cube { position: absolute; top: 16px; right: 18px; width: 124px; height: 124px; }
+.v3d-cube svg:not(.v3d-icon) { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
+.v3d-cube line { stroke: var(--c); stroke-width: 1.6; stroke-linecap: round; }
+.v3d-cube text { fill: var(--c); font-size: 10px; font-weight: 600; text-anchor: middle; dominant-baseline: central; }
+.v3d-axis-x { --c: var(--x); } .v3d-axis-y { --c: var(--y); } .v3d-axis-z { --c: var(--z); }
+.v3d-cube-body { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; z-index: 1; cursor: pointer; }
+.v3d-cube-face {
+  position: absolute; left: -34px; top: -34px; width: 68px; height: 68px; box-sizing: border-box; display: grid; grid-template: 14px 1fr 14px / 14px 1fr 14px;
+  border: 1px solid var(--cube-line); border-radius: 3px; background: color-mix(in srgb, var(--cube-high) calc(var(--light) * 100%), var(--cube-low));
+}
+.v3d-cube-cell { padding: 0; border: 0; background: none; cursor: pointer; }
+.v3d-cube-cell.hot { background: color-mix(in srgb, var(--accent) 55%, transparent); }
+.v3d-cube-label { position: absolute; inset: 0; display: grid; place-items: center; font-size: 15px; font-weight: 700; pointer-events: none; }
+.v3d-cube-home { position: absolute; left: -20px; top: 0; z-index: 3; width: 24px; height: 24px; padding: 3px; border: 0; border-radius: 5px; background: none; opacity: 0; cursor: pointer; transition: opacity .15s; }
+.v3d-cube-home .v3d-icon { width: 18px; height: 18px; }
+.v3d-cube:hover .v3d-cube-home, .v3d-cube-home:focus-visible { opacity: .8; }
+.v3d-cube-home:hover { background: var(--line); }
+
+.v3d-panel { align-items: center; gap: 8px; height: 26px; padding: 3px 10px; white-space: nowrap; }
+.v3d-panel-title { font-weight: 600; }
+.v3d-choice { display: flex; gap: 1px; }
+.v3d-text { min-width: 24px; height: 22px; padding: 0 7px; border: 0; border-radius: 5px; background: none; cursor: pointer; }
+.v3d-text:hover { background: var(--line); }
+.v3d-text[aria-pressed="true"] { background: var(--press); color: var(--accent); }
+.v3d[data-theme="dark"] .v3d-text[aria-pressed="true"] { color: #cfe5ff; }
+.v3d-slider { width: 190px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.v3d-field { width: 62px; height: 20px; padding: 0 4px; border: 1px solid var(--line); border-radius: 4px; background: none; color: inherit; font: inherit; font-variant-numeric: tabular-nums; text-align: right; }
+.v3d-unit { min-width: 30px; color: var(--soft); font-variant-numeric: tabular-nums; }
+.v3d :is(.v3d-text, .v3d-slider, .v3d-field):focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+/* A phone: a panel is no wider than the picture; its slider gives way, and what has no room goes into a second line. */
+@container (max-width: 480px) {
+  .v3d-panels { max-width: calc(100cqw - 16px); }
+  .v3d-panel { box-sizing: border-box; max-width: 100%; height: auto; flex-wrap: wrap; gap: 2px 6px; }
+  .v3d-panel-title:has(+ .v3d-choice) { display: none; } /* X, Y and Z say it */
+  .v3d-slider { width: clamp(60px, 100cqw - 300px, 150px); }
+  .v3d-text, .v3d-field { height: 28px; }
+  .v3d-unit { min-width: 0; }
+}
+
+.v3d-names { position: absolute; inset: 0; pointer-events: none; }
+.v3d-names svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.v3d-names path { fill: var(--ink); stroke: var(--ink); stroke-width: 1; opacity: .38; }
+.v3d-names path.hot { stroke: var(--accent); fill: var(--accent); opacity: 1; }
+.v3d .v3d-name {
+  position: absolute; left: 0; top: 0; height: 17px; padding: 0 5px; border: 0; border-radius: 4px; white-space: nowrap;
+  background: var(--panel); font-size: 11px; line-height: 17px; cursor: pointer; pointer-events: auto;
+}
+.v3d .v3d-name.hot { background: var(--press); color: var(--accent); }
+.v3d[data-theme="dark"] .v3d-name.hot { color: #cfe5ff; }

@@ -1,0 +1,111 @@
+OK    area_boolean_door_key | Key | result solid, 23393.387942 mm3, 11469.378565 mm2, 58 faces, 164 edges
+OK    area_boolean_door_key | Ingredient 1 | result solid, 1146.053000 mm3, 2973.568898 mm2, 3 faces, 2 edges
+OK    area_boolean_door_key | Ingredient 2 | result solid, 304.106169 mm3, 815.557453 mm2, 3 faces, 2 edges
+OK    area_boolean_door_key | Ingredient 3 | result solid, 304.106169 mm3, 815.557453 mm2, 3 faces, 2 edges
+OK    area_boolean_door_key | Ingredient 4 | result solid, 304.106169 mm3, 815.557453 mm2, 3 faces, 2 edges
+OK    area_boolean_door_key | Ingredient 5 | result solid, 896.000000 mm3, 2435.200000 mm2, 6 faces, 12 edges
+OK    area_boolean_door_key | Ingredient 6 | result solid, 76.044459 mm3, 226.814863 mm2, 10 faces, 24 edges
+OK    area_boolean_door_key | Ingredient 7 | result solid, 76.044459 mm3, 226.814863 mm2, 10 faces, 24 edges
+OK    area_boolean_door_key | Ingredient 8 | result solid, 62.831853 mm3, 182.212374 mm2, 3 faces, 2 edges
+OK    area_boolean_door_key | Ingredient 9 | result solid, 40.212386 mm3, 120.637158 mm2, 3 faces, 2 edges
+OK    area_boolean_door_key | Ingredient 10 | result solid, 648.000000 mm3, 1711.200000 mm2, 6 faces, 12 edges
+OK    area_boolean_door_key | Ingredient 11 | result solid, 1198.794683 mm3, 3116.263257 mm2, 6 faces, 12 edges
+OK    area_boolean_door_key | Ingredient 12 | result solid, 124.285840 mm3, 368.528340 mm2, 3 faces, 2 edges
+OK    area_boolean_door_key | Ingredient 13 | result solid, 62.831853 mm3, 182.212374 mm2, 3 faces, 2 edges
+OK    area_boolean_door_key | Ingredient 14 | result solid, 62.831853 mm3, 182.212374 mm2, 3 faces, 2 edges
+OK    area_boolean_door_key | Ingredient 15 | result solid, 62.831853 mm3, 182.212374 mm2, 3 faces, 2 edges
+OK    area_boolean_door_key | Ingredient 16 | result solid, 68.000000 mm3, 205.200000 mm2, 6 faces, 12 edges
+OK    area_boolean_door_key | Ingredient 17 | result solid, 53.856000 mm3, 166.160000 mm2, 6 faces, 12 edges
+OK    area_boolean_door_key | Ingredient 18 | result solid, 64.094773 mm3, 185.621002 mm2, 3 faces, 2 edges
+OK    area_boolean_door_key | Lock plate | result solid, 22485.987662 mm3, 16626.497648 mm2, 20 faces, 52 edges
+OK    area_boolean_door_key | Door | result solid, 176417.920992 mm3, 45771.996502 mm2, 14 faces, 36 edges
+NOTE  area_boolean_door_key | Area of the bit 801.056508 mm², expected 801.056508
+NOTE  area_boolean_door_key | Area of the key 3341.912563 mm²
+NOTE  area_boolean_door_key | Area of the shield 7193.623996 mm², expected 7193.623996
+NOTE  area_boolean_door_key | Area of the keyhole 306.859022 mm², expected 306.859022
+OK    area_boolean_jigsaw | Piece 1 near hills 1 | result solid, 24688.167186 mm3, 9148.351923 mm2, 14 faces, 36 edges
+OK    area_boolean_jigsaw | Piece 1 lake 1 | result solid, 217.399095 mm3, 225.383823 mm2, 5 faces, 9 edges
+OK    area_boolean_jigsaw | Piece 2 far hills 1 | result solid, 4643.912619 mm3, 2449.066019 mm2, 9 faces, 21 edges
+OK    area_boolean_jigsaw | Piece 2 near hills 1 | result solid, 8.480670 mm3, 60.846983 mm2, 5 faces, 9 edges
+OK    area_boolean_jigsaw | Piece 2 near hills 2 | result solid, 4185.565781 mm3, 2104.672216 mm2, 7 faces, 15 edges
+OK    area_boolean_jigsaw | Piece 2 near hills 3 | result solid, 6321.865675 mm3, 2925.383751 mm2, 7 faces, 15 edges
+OK    area_boolean_jigsaw | Piece 2 lake 1 | result solid, 9163.950026 mm3, 3881.858535 mm2, 8 faces, 18 edges
+OK    area_boolean_jigsaw | Piece 3 far hills 1 | result solid, 428.972390 mm3, 425.283005 mm2, 5 faces, 9 edges
+OK    area_boolean_jigsaw | Piece 3 far hills 2 | result solid, 2397.582589 mm3, 1248.938317 mm2, 6 faces, 12 edges
+OK    area_boolean_jigsaw | Piece 3 near hills 1 | result solid, 4085.231856 mm3, 2168.700798 mm2, 6 faces, 12 edges
+OK    area_boolean_jigsaw | Piece 3 near hills 2 | result solid, 4267.856926 mm3, 2243.875793 mm2, 9 faces, 21 edges
+OK    area_boolean_jigsaw | Piece 3 lake 1 | result solid, 14896.581467 mm3, 5966.975080 mm2, 10 faces, 24 edges
+OK    area_boolean_jigsaw | Piece 4 far hills 1 | result solid, 473.575196 mm3, 383.173702 mm2, 4 faces, 6 edges
+OK    area_boolean_jigsaw | Piece 4 near hills 1 | result solid, 22245.690980 mm3, 8398.291488 mm2, 15 faces, 39 edges
+OK    area_boolean_jigsaw | Piece 4 lake 1 | result solid, 2185.611858 mm3, 1448.109436 mm2, 7 faces, 15 edges
+OK    area_boolean_jigsaw | Piece 5 sky 1 | result solid, 14957.055488 mm3, 5837.011283 mm2, 9 faces, 21 edges
+OK    area_boolean_jigsaw | Piece 5 far hills 1 | result solid, 8104.637980 mm3, 3575.897215 mm2, 7 faces, 15 edges
+OK    area_boolean_jigsaw | Piece 5 near hills 1 | result solid, 3014.531761 mm3, 1952.210475 mm2, 8 faces, 18 edges
+OK    area_boolean_jigsaw | Piece 6 sky 1 | result solid, 247.054265 mm3, 257.598334 mm2, 4 faces, 6 edges
+OK    area_boolean_jigsaw | Piece 6 sky 2 | result solid, 956.705576 mm3, 694.726125 mm2, 5 faces, 9 edges
+OK    area_boolean_jigsaw | Piece 6 sky 3 | result solid, 3509.892465 mm3, 1919.046723 mm2, 7 faces, 15 edges
+OK    area_boolean_jigsaw | Piece 6 far hills 1 | result solid, 20463.762122 mm3, 8068.260279 mm2, 17 faces, 45 edges
+OK    area_boolean_jigsaw | Piece 6 near hills 1 | result solid, 22.585573 mm3, 80.450677 mm2, 5 faces, 9 edges
+OK    area_boolean_jigsaw | Piece 7 sky 1 | result solid, 14760.131733 mm3, 5912.774818 mm2, 14 faces, 36 edges
+OK    area_boolean_jigsaw | Piece 7 sun 1 | result solid, 179.153370 mm3, 197.728728 mm2, 4 faces, 6 edges
+OK    area_boolean_jigsaw | Piece 7 sun 2 | result solid, 1232.796948 mm3, 771.723248 mm2, 5 faces, 9 edges
+OK    area_boolean_jigsaw | Piece 7 far hills 1 | result solid, 187.936575 mm3, 216.360604 mm2, 5 faces, 9 edges
+OK    area_boolean_jigsaw | Piece 7 far hills 2 | result solid, 8478.720992 mm3, 3904.784409 mm2, 13 faces, 33 edges
+OK    area_boolean_jigsaw | Piece 7 near hills 1 | result solid, 67.252235 mm3, 145.364449 mm2, 5 faces, 9 edges
+OK    area_boolean_jigsaw | Piece 7 near hills 2 | result solid, 294.008146 mm3, 295.682609 mm2, 4 faces, 6 edges
+OK    area_boolean_jigsaw | Piece 8 sky 1 | result solid, 1835.926582 mm3, 1074.358219 mm2, 6 faces, 12 edges
+OK    area_boolean_jigsaw | Piece 8 sky 2 | result solid, 3799.371413 mm3, 2002.427567 mm2, 8 faces, 18 edges
+OK    area_boolean_jigsaw | Piece 8 sun 1 | result solid, 679.045357 mm3, 501.245953 mm2, 5 faces, 9 edges
+OK    area_boolean_jigsaw | Piece 8 far hills 1 | result solid, 16388.765909 mm3, 6158.750401 mm2, 12 faces, 30 edges
+OK    area_boolean_jigsaw | Piece 8 near hills 1 | result solid, 690.136803 mm3, 596.315531 mm2, 5 faces, 9 edges
+OK    area_boolean_jigsaw | Piece 8 near hills 2 | result solid, 930.528707 mm3, 690.728163 mm2, 6 faces, 12 edges
+OK    area_boolean_jigsaw | Piece 9 sky 1 | result solid, 24905.566280 mm3, 9182.428377 mm2, 11 faces, 27 edges
+OK    area_boolean_jigsaw | Piece 10 sky 1 | result solid, 23336.553518 mm3, 8791.528832 mm2, 13 faces, 33 edges
+OK    area_boolean_jigsaw | Piece 10 far hills 1 | result solid, 987.221252 mm3, 716.393633 mm2, 5 faces, 9 edges
+OK    area_boolean_jigsaw | Piece 11 sky 1 | result solid, 53.888848 mm3, 98.919351 mm2, 5 faces, 9 edges
+OK    area_boolean_jigsaw | Piece 11 sky 2 | result solid, 92.745001 mm3, 158.045869 mm2, 4 faces, 6 edges
+OK    area_boolean_jigsaw | Piece 11 sky 3 | result solid, 18886.859090 mm3, 7243.349694 mm2, 10 faces, 24 edges
+OK    area_boolean_jigsaw | Piece 11 sun 1 | result solid, 7042.732290 mm3, 3063.387147 mm2, 11 faces, 27 edges
+OK    area_boolean_jigsaw | Piece 12 sky 1 | result solid, 21116.113733 mm3, 7853.512336 mm2, 14 faces, 36 edges
+OK    area_boolean_jigsaw | Piece 12 sun 1 | result solid, 118.274731 mm3, 148.004509 mm2, 5 faces, 9 edges
+OK    area_boolean_jigsaw | Piece 12 sun 2 | result solid, 3414.898882 mm3, 1656.736224 mm2, 6 faces, 12 edges
+OK    area_boolean_jigsaw | Piece 12 far hills 1 | result solid, 256.278934 mm3, 268.527293 mm2, 4 faces, 6 edges
+NOTE  area_boolean_jigsaw | All pieces together 43031.752160 mm², expected 43031.752160
+NOTE  area_boolean_jigsaw | Number of pieces 12.000000 
+NOTE  area_boolean_jigsaw | All coloured parts together 43031.653839 mm²
+OK    area_boolean_head_gasket | Gasket | result solid, 45703.246042 mm3, 51993.658706 mm2, 111 faces, 310 edges
+OK    area_boolean_head_gasket | Fire ring 1 | result solid, 1244.070691 mm3, 1866.106036 mm2, 4 faces, 4 edges
+OK    area_boolean_head_gasket | Fire ring 2 | result solid, 1244.070691 mm3, 1866.106036 mm2, 4 faces, 4 edges
+OK    area_boolean_head_gasket | Fire ring 3 | result solid, 1244.070691 mm3, 1866.106036 mm2, 4 faces, 4 edges
+OK    area_boolean_head_gasket | Fire ring 4 | result solid, 1244.070691 mm3, 1866.106036 mm2, 4 faces, 4 edges
+OK    area_boolean_head_gasket | Ring 1 | tool solid, 841.946831 mm3, 2104.867078 mm2, 4 faces, 4 edges
+OK    area_boolean_head_gasket | Wedge 1.1 | tool solid, 595.490814 mm3, 1310.267536 mm2, 5 faces, 9 edges
+OK    area_boolean_head_gasket | Wedge 1.2 | tool solid, 595.490814 mm3, 1310.267536 mm2, 5 faces, 9 edges
+OK    area_boolean_head_gasket | Wedge 1.3 | tool solid, 595.490814 mm3, 1310.267536 mm2, 5 faces, 9 edges
+OK    area_boolean_head_gasket | Wedge 1.4 | tool solid, 595.490814 mm3, 1310.267536 mm2, 5 faces, 9 edges
+OK    area_boolean_head_gasket | Ring 2 | tool solid, 841.946831 mm3, 2104.867078 mm2, 4 faces, 4 edges
+OK    area_boolean_head_gasket | Wedge 2.1 | tool solid, 595.490814 mm3, 1310.267536 mm2, 5 faces, 9 edges
+OK    area_boolean_head_gasket | Wedge 2.2 | tool solid, 595.490814 mm3, 1310.267536 mm2, 5 faces, 9 edges
+OK    area_boolean_head_gasket | Wedge 2.3 | tool solid, 595.490814 mm3, 1310.267536 mm2, 5 faces, 9 edges
+OK    area_boolean_head_gasket | Wedge 2.4 | tool solid, 595.490814 mm3, 1310.267536 mm2, 5 faces, 9 edges
+OK    area_boolean_head_gasket | Ring 3 | tool solid, 841.946831 mm3, 2104.867078 mm2, 4 faces, 4 edges
+OK    area_boolean_head_gasket | Wedge 3.1 | tool solid, 595.490814 mm3, 1310.267536 mm2, 5 faces, 9 edges
+OK    area_boolean_head_gasket | Wedge 3.2 | tool solid, 595.490814 mm3, 1310.267536 mm2, 5 faces, 9 edges
+OK    area_boolean_head_gasket | Wedge 3.3 | tool solid, 595.490814 mm3, 1310.267536 mm2, 5 faces, 9 edges
+OK    area_boolean_head_gasket | Wedge 3.4 | tool solid, 595.490814 mm3, 1310.267536 mm2, 5 faces, 9 edges
+OK    area_boolean_head_gasket | Ring 4 | tool solid, 841.946831 mm3, 2104.867078 mm2, 4 faces, 4 edges
+OK    area_boolean_head_gasket | Wedge 4.1 | tool solid, 595.490814 mm3, 1310.267536 mm2, 5 faces, 9 edges
+OK    area_boolean_head_gasket | Wedge 4.2 | tool solid, 595.490814 mm3, 1310.267536 mm2, 5 faces, 9 edges
+OK    area_boolean_head_gasket | Wedge 4.3 | tool solid, 595.490814 mm3, 1310.267536 mm2, 5 faces, 9 edges
+OK    area_boolean_head_gasket | Wedge 4.4 | tool solid, 595.490814 mm3, 1310.267536 mm2, 5 faces, 9 edges
+OK    area_boolean_head_gasket | Block | result solid, 1327146.228797 mm3, 163164.500435 mm2, 45 faces, 114 edges
+OK    area_boolean_head_gasket | Piston 1 | result solid, 91207.346238 mm3, 11235.340639 mm2, 3 faces, 2 edges
+OK    area_boolean_head_gasket | Piston 2 | result solid, 52697.577826 mm3, 8203.075410 mm2, 3 faces, 2 edges
+OK    area_boolean_head_gasket | Piston 3 | result solid, 72965.876990 mm3, 9799.004478 mm2, 3 faces, 2 edges
+OK    area_boolean_head_gasket | Piston 4 | result solid, 91207.346238 mm3, 11235.340639 mm2, 3 faces, 2 edges
+NOTE  area_boolean_head_gasket | Area of the outline 37283.035134 mm², expected 37283.035134
+NOTE  area_boolean_head_gasket | Area of the water passages 1272.275212 mm², expected 1272.275212
+NOTE  area_boolean_head_gasket | Outline less the gasket 14431.412113 mm², expected 14431.412113
+EQUAL   area_boolean_door_key | 21 solids, 227852.328234 mm3, 88779.423113 mm2
+EQUAL   area_boolean_head_gasket | 10 solids, 1685903.904964 mm3, 263095.341865 mm2
+EQUAL   area_boolean_jigsaw | 47 solids, 301221.576875 mm3, 127113.189122 mm2

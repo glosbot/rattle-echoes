@@ -1,0 +1,215 @@
+# Written by judges/judge.py on 2026-12-25. Do not change it by hand.
+operation sections_curve
+about Section curve: the curves in which two bodies cross.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case blocks
+why Two blocks that overlap at a corner: six lines around.
+param one 1 20 20 20 0 0 0
+param two 1 20 20 20 10 12 14
+kind numbers
+cannot openscad OpenSCAD has no curves where bodies cross
+value opencascade length 0 48.0
+value opencascade centre 0 14.999999999999952 15.9999999999999 17.00000000000006
+value opencascade box 0 10.0 12.0 14.0 20.0 20.0 20.0
+value opencascade chains 0 1.0
+value formula length 0 48.0
+value formula chains 0 1.0
+end
+case post_through_plate
+why A post right through a plate: two circles.
+param one 1 40 30 10 0 0 0
+param two 2 6 6 30 20 15 -10 0 0 1
+kind numbers
+cannot openscad OpenSCAD has no curves where bodies cross
+value opencascade length 0 75.39822368615503
+value opencascade centre 0 20.0 15.0 4.9999999999999645
+value opencascade box 0 14.0 9.0 0.0 26.0 21.0 10.0
+value opencascade chains 0 2.0
+value formula length 0 75.39822368615503
+value formula centre 0 20.0 15.0 5.0
+value formula chains 0 2.0
+end
+case post_aslant
+why A slanted post through a plate: two ellipses.
+param one 1 80 60 10 -40 -30 0
+param two 2 6 6 60 -15 0 -25 1 0 2
+kind numbers
+cannot openscad OpenSCAD has no curves where bodies cross
+value opencascade length 0 79.91000665878423
+value opencascade centre 0 -3.3788789524416495e-15 1.198339417777447e-15 5.0000000000000036
+value opencascade box 0 -9.20820393249937 -6.0 0.0 9.20820393249937 6.0 10.0
+value opencascade chains 0 2.0
+end
+case two_cylinders
+why A thin cylinder across a thick one: two curves of degree four.
+param one 2 10 10 40 0 0 -20 0 0 1
+param two 2 6 6 40 -20 0 0 1 0 0
+kind numbers
+cannot openscad OpenSCAD has no curves where bodies cross
+value opencascade length 0 77.45089030755696
+value opencascade centre 0 3.214291636993156e-08 -1.4771547964231994e-08 -2.7865125630638782e-08
+value opencascade box 0 -10.0000001 -6.0000001 -6.0000001 10.0000001 6.0000001 6.0000001
+value opencascade chains 0 2.0
+end
+case equal_cylinders
+why Two equal cylinders that cross at right angles: two ellipses that cross each other.
+param one 2 10 10 40 0 0 -20 0 0 1
+param two 2 10 10 40 -20 0 0 1 0 0
+kind numbers
+cannot openscad OpenSCAD has no curves where bodies cross
+value opencascade length 0 152.80791156110848
+value opencascade centre 0 1.3019742497643284e-15 -3.719926427898081e-16 -2.696946660226109e-15
+value opencascade box 0 -10.0 -10.0 -10.0 10.0 10.0 10.0
+value opencascade chains 0 1.0
+value formula centre 0 0.0 0.0 0.0
+value formula chains 0 1.0
+end
+case cylinder_and_cone
+why A cylinder across a cone beside its axis.
+param one 2 14 4 30 0 0 0 0 0 1
+param two 2 3 3 40 -20 2 12 1 0 0
+kind numbers
+cannot openscad OpenSCAD has no curves where bodies cross
+value opencascade length 0 39.43432602498257
+value opencascade centre 0 -2.954459621665273e-10 2.0288890287096097 11.967077263449585
+value opencascade box 0 -10.898612869036041 -1.0000001001961345 8.999999936880814 10.898612868716084 5.000000096346692 15.0000001
+value opencascade chains 0 2.0
+end
+case two_balls
+why Two balls: one circle.
+param one 3 10 0 0 0
+param two 3 8 9 0 0
+kind numbers
+cannot openscad OpenSCAD has no curves where bodies cross
+value opencascade length 0 47.748074481089205
+value opencascade centre 0 6.500000000000069 -2.9762152442043006e-15 -9.616023569775322e-16
+value opencascade box 0 6.5 -7.599342076785332 -7.599342076785332 6.5 7.599342076785332 7.599342076785332
+value opencascade chains 0 1.0
+value formula length 0 47.7480744810892
+value formula centre 0 6.5 0.0 0.0
+value formula chains 0 1.0
+end
+case ball_and_ring
+why A ball that bites into a ring.
+param one 4 20 5 0 0 0 0 0 1
+param two 3 7 20 3 4
+kind numbers
+cannot openscad OpenSCAD has no curves where bodies cross
+value opencascade length 0 48.8621566121753
+value opencascade centre 0 19.572668349579065 2.9359002494351873 2.0598516045684203
+value opencascade box 0 14.086340198605171 -3.9307909391758096 -1.2643381739426778 24.9995801294698 9.990377311985503 5.0000001010100785
+value opencascade chains 0 1.0
+end
+case ring_and_block
+why A block that cuts a ring aslant and leaves through its hole.
+param one 4 20 5 0 0 0 0 0 1
+param two 1 60 18 6 4 -9 -2
+kind numbers
+cannot openscad OpenSCAD has no curves where bodies cross
+value opencascade length 0 102.63319701730303
+value opencascade centre 0 18.76211525286485 -2.0769383291460045e-15 1.0535404206454173
+value opencascade box 0 11.999999900437215 -9.0000001 -2.0000001035757884 24.58257569495584 9.0000001 4.000000110343279
+value opencascade chains 0 2.0
+end
+case oval_and_cylinder
+why A cylinder across one over an ellipse: a spline surface.
+param one 5 12 8 40 0 0 -20
+param two 2 5 5 60 0 -30 1 0 1 0
+kind numbers
+cannot openscad OpenSCAD has no curves where bodies cross
+value opencascade length 0 63.16310894252961
+value opencascade centre 0 8.595763353267924e-10 3.1808933044985498e-09 1.0000000003602554
+value opencascade box 0 -5.000000099802497 -8.0000001 -4.000000099916581 5.000000099948292 8.0000001 6.0000001
+value opencascade chains 0 2.0
+end
+case vase_and_post
+why A post across a body turned from a free curve.
+param one 8 3 10 0 22 8 4 16 9 30
+param two 2 4 4 60 -30 1 14 1 0 0
+kind numbers
+cannot openscad OpenSCAD has no curves where bodies cross
+value opencascade length 0 97.48721147290526
+value opencascade centre 0 7.0290704052182024e-09 0.42175351449506054 13.962080381413209
+value opencascade box 0 -13.364408380281866 -3.0000001000000194 9.99999990070535 13.364408394089788 5.0000000995074085 18.0000001
+value opencascade chains 0 3.0
+end
+case free_and_block
+why A free profile and a block.
+param one 7 40 -20 12 -3 16 18 -8 22 -12 0
+param two 1 30 30 10 0 0 -5
+kind numbers
+cannot openscad OpenSCAD has no curves where bodies cross
+value opencascade length 0 64.42635777154605
+value opencascade centre 0 7.768347836840132 8.794211132638583 -3.295703199806477e-17
+value opencascade box 0 -1e-07 -1.0000003019806627e-07 -5.000000100000002 12.447900853104262 14.73123244934764 5.0000001
+value opencascade chains 0 1.0
+end
+case drilled_and_ball
+why A ball over the edge of a bored hole: the curve goes over several faces.
+param one 1 40 40 20 -20 -20 0
+param one -2 6 6 30 0 0 -5 0 0 1
+param two 3 9 5 1 19
+kind numbers
+cannot openscad OpenSCAD has no curves where bodies cross
+value opencascade length 0 77.07501166514915
+value opencascade centre 0 4.936450725034901 0.9872901454519838 17.23851653184851
+value opencascade box 0 -2.9454532245550644 -7.944271909999159 10.045211562852684 13.94427190999916 9.94427190999916 20.000000099999998
+value opencascade chains 0 1.0
+end
+case apart
+why Two bodies that do not touch have no curve in common.
+param one 1 10 10 10 0 0 0
+param two 3 4 20 20 20
+kind nothing
+cannot openscad OpenSCAD has no curves where bodies cross
+end
+case one_inside
+why A body wholly inside another one: the skins do not cross.
+param one 1 30 30 30 0 0 0
+param two 3 4 15 15 15
+kind nothing
+cannot openscad OpenSCAD has no curves where bodies cross
+end
+case tiny_on_huge
+why A pin of 0.1 mm on a plate of a metre.
+param one 1 1000 1000 10 0 0 0
+param two 2 0.05 0.05 1 500 500 9.5 0 0 1
+kind numbers
+cannot openscad OpenSCAD has no curves where bodies cross
+value opencascade length 0 0.3141592653589793
+value opencascade centre 0 499.99999999999983 499.99999999999994 9.999999999999837
+value opencascade box 0 499.95 499.95 10.0 500.05 500.05 10.0
+value opencascade chains 0 1.0
+value formula length 0 0.3141592653589793
+value formula centre 0 500.0 500.0 10.0
+value formula chains 0 1.0
+end
+case far_away
+why Two balls ten metres from the origin.
+param one 3 10 10000 10000 0
+param two 3 8 10009 10000 0
+kind numbers
+cannot openscad OpenSCAD has no curves where bodies cross
+value opencascade length 0 47.748074481089205
+value opencascade centre 0 10006.500000000047 10000.00000000002 -9.616023569775322e-16
+value opencascade box 0 10006.5 9992.400657923215 -7.599342076785332 10006.5 10007.599342076785 7.599342076785332
+value opencascade chains 0 1.0
+value formula length 0 47.7480744810892
+value formula centre 0 10006.5 10000.0 0.0
+value formula chains 0 1.0
+end
+case block_on_block
+why A block stands on another one: the border of the area that they share.
+param one 1 40 40 10 0 0 0
+param two 1 10 12 10 5 6 10
+kind numbers
+cannot openscad OpenSCAD has no curves where bodies cross
+value opencascade length 0 44.0
+value opencascade centre 0 9.999999999999913 11.999999999999915 9.999999999999936
+value opencascade box 0 5.0 6.0 10.0 15.0 18.0 10.0
+value opencascade chains 0 1.0
+value formula length 0 44.0
+value formula centre 0 10.0 12.0 10.0
+value formula chains 0 1.0
+end

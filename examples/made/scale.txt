@@ -1,0 +1,60 @@
+OK    scale_dolls | First doll, plain | before solid, 36798.797741 mm3, 5844.767318 mm2, 4 faces, 3 edges
+OK    scale_dolls | Family: dress | result solid, 41146.917242 mm3, 8467.203515 mm2, 16 faces, 12 edges
+OK    scale_dolls | Family: shawl | result solid, 6010.064058 mm3, 3369.079966 mm2, 16 faces, 12 edges
+OK    scale_dolls | Family: hood | result solid, 10416.973931 mm3, 3601.017010 mm2, 8 faces, 4 edges
+OK    scale_dolls | Family: face | result solid, 175.561935 mm3, 927.776210 mm2, 80 faces, 216 edges
+OK    scale_dolls | Family: eyes | result solid, 40.442369 mm3, 119.832163 mm2, 24 faces, 16 edges
+OK    scale_dolls | Family: mouth | result solid, 26.188253 mm3, 71.173042 mm2, 12 faces, 8 edges
+OK    scale_dolls | Family: apron | result solid, 317.463046 mm3, 1643.765117 mm2, 72 faces, 192 edges
+OK    scale_dolls | Family: flower on the apron | result solid, 34.900482 mm3, 195.167582 mm2, 72 faces, 192 edges
+OK    scale_dolls | Hollow of the largest doll | tool solid, 26826.323553 mm3, 4734.261528 mm2, 4 faces, 3 edges
+OK    scale_dolls | Point that stays | mark solid, 14.137167 mm3, 28.274334 mm2, 1 faces, 0 edges
+OK    scale_dolls | Nest: dress | result solid, 8668.000983 mm3, 9950.596946 mm2, 33 faces, 75 edges
+OK    scale_dolls | Nest: shawl | result solid, 950.314503 mm3, 2118.000435 mm2, 30 faces, 66 edges
+OK    scale_dolls | Nest: hood | result solid, 2657.639229 mm3, 3646.357200 mm2, 19 faces, 33 edges
+NOTE  scale_dolls | Volume of the largest doll 36798.797741 mm³, expected 36798.797741
+NOTE  scale_dolls | Volume of doll 2 13735.077659 mm³, expected 13735.077659
+NOTE  scale_dolls | Part of the second doll outside the hollow of the first 0.000000 mm³, expected 0.000000
+STEP  scale_dolls | Nest: shawl: other programs read 4 faces as another part of their surface, the first at -36.7759, -7.7399, 32.7068: the body has 2117.9476 mm² for them instead of 2118.0004 mm²
+OK    scale_spanners | Spanner as drawn | before solid, 20138.386655 mm3, 9714.031163 mm2, 29 faces, 71 edges
+OK    scale_spanners | Spanners | result solid, 82304.583419 mm3, 40483.911252 mm2, 145 faces, 355 edges
+OK    scale_spanners | Colour of size 1 | result solid, 945.789875 mm3, 1601.124013 mm2, 10 faces, 24 edges
+OK    scale_spanners | Colour of size 2 | result solid, 580.833207 mm3, 1156.812099 mm2, 10 faces, 24 edges
+OK    scale_spanners | Colour of size 3 | result solid, 356.704193 mm3, 835.796742 mm2, 10 faces, 24 edges
+OK    scale_spanners | Colour of size 4 | result solid, 219.060963 mm3, 603.863146 mm2, 10 faces, 24 edges
+OK    scale_spanners | Colour of size 5 | result solid, 134.530814 mm3, 436.291123 mm2, 10 faces, 24 edges
+OK    scale_spanners | Nuts | result solid, 13490.388950 mm3, 8094.594724 mm2, 45 faces, 100 edges
+OK    scale_spanners | Rail | result solid, 167450.410400 mm3, 31817.887600 mm2, 6 faces, 12 edges
+OK    scale_spanners | Pegs | result solid, 15209.263617 mm3, 5881.934081 mm2, 15 faces, 10 edges
+NOTE  scale_spanners | Volume of spanner 1 34799.132140 mm³, expected 34799.132140
+NOTE  scale_spanners | Its centre below the ring, 1 -70.693102 mm, expected -70.693102
+NOTE  scale_spanners | Volume of spanner 2 21371.017026 mm³, expected 21371.017026
+NOTE  scale_spanners | Its centre below the ring, 2 -60.089137 mm, expected -60.089137
+NOTE  scale_spanners | Volume of spanner 3 13124.475831 mm³, expected 13124.475831
+NOTE  scale_spanners | Its centre below the ring, 3 -51.075766 mm, expected -51.075766
+NOTE  scale_spanners | Volume of spanner 4 8060.068720 mm³, expected 8060.068720
+NOTE  scale_spanners | Its centre below the ring, 4 -43.414401 mm, expected -43.414401
+NOTE  scale_spanners | Volume of spanner 5 4949.889702 mm³, expected 4949.889702
+NOTE  scale_spanners | Its centre below the ring, 5 -36.902241 mm, expected -36.902241
+OK    scale_pagoda | Lowest roof | before solid, 67680.000000 mm3, 19622.115775 mm2, 14 faces, 28 edges
+OK    scale_pagoda | Storeys: walls | result solid, 130130.099930 mm3, 26131.559135 mm2, 130 faces, 360 edges
+OK    scale_pagoda | Storeys: doors | result solid, 2457.524958 mm3, 6867.880615 mm2, 120 faces, 240 edges
+OK    scale_pagoda | Storeys: posts | result solid, 7355.961186 mm3, 5976.791915 mm2, 60 faces, 40 edges
+OK    scale_pagoda | Storeys: roof | result solid, 115503.673010 mm3, 42324.858217 mm2, 70 faces, 140 edges
+OK    scale_pagoda | Storeys: hooks | result solid, 533.567885 mm3, 1110.116927 mm2, 200 faces, 420 edges
+OK    scale_pagoda | Spire | result solid, 280.868863 mm3, 339.997993 mm2, 2 faces, 1 edges
+OK    scale_pagoda | Stone floor | result solid, 107648.000000 mm3, 30624.000000 mm2, 6 faces, 12 edges
+OK    scale_pagoda | Lines to the point | mark solid, 298.439847 mm3, 1496.220474 mm2, 12 faces, 8 edges
+OK    scale_pagoda | Point that stays | mark solid, 113.097336 mm3, 113.097336 mm2, 1 faces, 0 edges
+NOTE  scale_pagoda | Volume of roof 2 28552.500000 mm³, expected 28552.500000
+NOTE  scale_pagoda | Half width of roof 2 36.000000 mm, expected 36.000000
+NOTE  scale_pagoda | Volume of roof 3 12045.585938 mm³, expected 12045.585938
+NOTE  scale_pagoda | Half width of roof 3 27.000000 mm, expected 27.000000
+NOTE  scale_pagoda | Volume of roof 4 5081.731567 mm³, expected 5081.731567
+NOTE  scale_pagoda | Half width of roof 4 20.250000 mm, expected 20.250000
+NOTE  scale_pagoda | Volume of roof 5 2143.855505 mm³, expected 2143.855505
+NOTE  scale_pagoda | Half width of roof 5 15.187500 mm, expected 15.187500
+NOTE  scale_pagoda | Top of the highest roof 122.031250 mm, expected 122.031250
+EQUAL   scale_dolls | 48 solids, 70444.458571 mm3, 34109.964989 mm2
+EQUAL   scale_pagoda | 72 solids, 363909.695832 mm3, 113375.204801 mm2
+EQUAL   scale_spanners | 21 solids, 280691.565434 mm3, 90912.214779 mm2

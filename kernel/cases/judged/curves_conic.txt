@@ -1,0 +1,573 @@
+# Written by judges/judge.py on 2026-12-25. Do not change it by hand.
+operation curves_conic
+about Parabola and hyperbola as curves of their own, and conic arcs from their fullness rho.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case parabola
+why From one side of the tip to the other.
+param what parabola
+param focal 2.5
+param at -7
+param to 12
+param origin 0 0 0
+param z 0 0 1
+param x 1 0 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade length 0 28.490177583748512
+value opencascade centre 0 4.783882481994174 3.6513822483833915 0.0
+value opencascade box 0 -9.999999911182158e-08 -7.0000001 -1e-07 14.4000001 12.0000001 1e-07
+value opencascade p0 0 4.9 -7.0 0.0
+value opencascade p1 0 0.2928196044463502 -1.7111972546914345 0.0
+value opencascade p2 0 2.248477281403016 4.741811132260558 0.0
+value opencascade p3 0 7.976751795969872 8.931266313334225 0.0
+value opencascade p4 0 14.4 12.0 0.0
+value opencascade focus 0 2.5 0.0 0.0
+value openscad length 7.4e-06 28.490171333333333
+value openscad centre 3.01e-06 4.783878777777778 3.6513800000000005 0.0
+value formula length 0 28.49017758374851
+end
+case parabola_turned
+why In a tilted plane, walked backwards.
+param what parabola
+param focal 2.5
+param at 12
+param to -7
+param origin 3 -2 7
+param z 1 2 2
+param x 2 1 -2
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade length 0 28.490177583748505
+value opencascade centre 0 3.755000155740522 2.0288823262536475 2.593617595876087
+value opencascade box 0 1.3333332333333339 -5.0333334333333335 -6.6000001 10.933333433333333 10.8000001 7.416666766666668
+value opencascade p0 0 4.6 10.8 -6.6
+value opencascade p1 0 2.363656988423765 6.613094807546107 -1.29492330175799
+value opencascade p2 0 1.3377774327616383 1.9106998486413764 3.9204114349778045
+value opencascade p3 0 4.336011239425188 -3.0431916349788386 7.3751860152662445
+value opencascade p4 0 10.933333333333334 -5.033333333333333 6.066666666666666
+value opencascade focus 0 4.666666666666666 -1.1666666666666667 5.333333333333334
+value openscad length 7.84e-06 28.490131111111126
+value openscad centre 2.67e-06 3.7550344444444437 2.028887333333334 2.5936197777777776
+value formula length 0 28.49017758374851
+end
+case parabola_sharp
+why A focal length of 0.01 mm: nearly a needle.
+param what parabola
+param focal 0.01
+param at -3
+param to 3
+param origin 0 0 0
+param z 0 0 1
+param x 1 0 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade length 0 450.1240887173346
+value opencascade centre 0 112.47398438818868 3.157097136413427e-16 0.0
+value opencascade box 0 -1e-07 -3.0000001 -1e-07 225.0000001 3.0000001 1e-07
+value opencascade p0 0 225.0 -3.0 0.0
+value opencascade p1 0 112.47244796485596 -2.121060564574769 0.0
+value opencascade p2 0 3.2311742677852644e-25 -1.1368683772161603e-13 0.0
+value opencascade p3 0 112.47244796485596 2.121060564574769 0.0
+value opencascade p4 0 225.0 3.0 0.0
+value opencascade focus 0 0.01 0.0 0.0
+value openscad length 0.000765 450.12268888888894
+value openscad centre 0.000147 112.47443333333337 0.0 0.0
+value formula length 0 450.1240757606029
+end
+case parabola_flat
+why A focal length of 10 m: nearly a line.
+param what parabola
+param focal 10000
+param at -50
+param to 80
+param origin 0 0 0
+param z 0 0 1
+param x 1 0 0
+kind numbers
+how openscad exact
+value opencascade length 0 130.00026541610586
+value opencascade centre 0 0.04083342252730494 15.00005281220998 0.0
+value opencascade box 0 -9.99999999930611e-08 -50.0000001 -1e-07 0.1600001 80.0000001 1e-07
+value opencascade p0 0 0.0625 -50.0 0.0
+value opencascade p1 0 0.00765623555917455 -17.499983496191703 0.0
+value opencascade p2 0 0.0056250594140290705 15.000079218496241 0.0
+value opencascade p3 0 0.056406493018802635 47.50010232359616 0.0
+value opencascade p4 0 0.16 80.0 0.0
+value opencascade focus 0 10000.0 0.0 0.0
+value openscad length 0 130.00026512145996
+value openscad centre 1.91e-06 0.040833473205566406 15.000052452087402 0.0
+value formula length 0 130.00026541610583
+end
+case parabola_beside_the_tip
+why A short piece far out.
+param what parabola
+param focal 1
+param at 200
+param to 201
+param origin 0 0 0
+param z 0 0 1
+param x 1 0 0
+kind numbers
+how openscad exact
+value opencascade length 0 100.2549874174485
+value opencascade centre 0 10050.124995854481 200.50041558624596 0.0
+value opencascade box 0 9999.9999999 199.9999999 -1e-07 10100.250000099995 201.00000009999994 1e-07
+value opencascade p0 0 10000.0 200.0 0.0
+value opencascade p1 0 10025.062495328548 200.25046811759066 0.0
+value opencascade p2 0 10050.12499378175 200.5006233784 0.0
+value opencascade p3 0 10075.187495344053 200.75046695182607 0.0
+value opencascade p4 0 10100.25 201.0 0.0
+value opencascade focus 0 1.0 0.0 0.0
+value openscad length 0 100.2549877166748
+value openscad centre 1.91e-06 10050.124995231628 200.50040817260742 0.0
+value formula length 0 100.25498741744741
+end
+case parabola_far_away
+why A kilometre from the origin.
+param what parabola
+param focal 2
+param at -5
+param to 5
+param origin 1000000.0 -1000000.0 0
+param z 0 0 1
+param x 1 0 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade length 0 12.194277347388098
+value opencascade centre 0 1000001.1819370869 -1000000.0000000001 0.0
+value opencascade box 0 999999.9999999 -1000005.0000001 -1e-07 1000003.1250001 -999994.9999999 1e-07
+value opencascade p0 0 1000003.125 -1000005.0 0.0
+value opencascade p1 0 1000000.9997463417 -1000002.828068375 0.0
+value opencascade p2 0 1000000.0 -1000000.0 0.0
+value opencascade p3 0 1000000.9997463417 -999997.171931625 0.0
+value opencascade p4 0 1000003.125 -999995.0 0.0
+value opencascade focus 0 1000002.0 -1000000.0 0.0
+value openscad length 1.9e-06 12.19427311111111
+value formula length 0 12.194277347388095
+end
+case hyperbola
+why Around the tip.
+param what hyperbola
+param major 3
+param minor 4
+param at -1
+param to 1.5
+param origin 0 0 0
+param z 0 0 1
+param x 1 0 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade length 0 14.58731796120615
+value opencascade centre 0 4.297826259160178 2.0544104357526716 0.0
+value opencascade box 0 2.9999998999999997 -4.700804874575206 -1e-07 7.057228945729742 8.517117920379269 1e-07
+value opencascade p0 0 4.629241904445731 -4.7008047745752055 0.0
+value opencascade p1 0 3.1712532442663304 -1.3707076124038042 0.0
+value opencascade p2 0 3.427260206756705 2.2095198170414068 0.0
+value opencascade p3 0 5.074441034697419 5.4568939988680185 0.0
+value opencascade p4 0 7.057228845729742 8.51711782037927 0.0
+value opencascade eccentricity 0 1.6666666666666667
+value opencascade focus 0 5.0 0.0 0.0
+value openscad length 1.11e-05 14.58728866666666
+value openscad centre 4.73e-06 4.29781788888889 2.0544097777777774 0.0
+value formula eccentricity 0 1.6666666666666667
+end
+case hyperbola_turned
+why In a tilted plane, walked backwards.
+param what hyperbola
+param major 3
+param minor 4
+param at 1.5
+param to -1
+param origin 3 -2 7
+param z 1 2 2
+param x 2 1 -2
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade length 0 14.587317961206157
+value opencascade centre 0 4.495610548938335 0.8022157102218396 3.4499790153089887
+value opencascade box 0 2.026740583566982 -3.5907893149015595 -0.5438586039462502 9.22003121934729 6.03048826216276 5.509288115000141
+value opencascade p0 0 2.026740683566982 6.03048816216276 -0.5438585039462502
+value opencascade p1 0 2.745031357219599 3.3294096774778206 1.79807464391238
+value opencascade p2 0 3.811826926476866 0.6154332802798392 3.978653256481728
+value opencascade p3 0 6.027973904446757 -1.8567206601804265 5.3427337079570485
+value opencascade p4 0 9.22003111934729 -3.5907892149015597 5.480773655227914
+value opencascade eccentricity 0 1.6666666666666667
+value opencascade focus 0 6.333333333333333 -0.3333333333333335 3.666666666666667
+value openscad length 5.28e-06 14.587255843914667
+value openscad centre 2.54e-06 4.495626 0.8022130888888889 3.449976
+value formula eccentricity 0 1.6666666666666667
+end
+case hyperbola_right_angle
+why Equal half axes: its asymptotes are at right angles.
+param what hyperbola
+param major 5
+param minor 5
+param at -2
+param to 2
+param origin 0 0 0
+param z 0 0 1
+param x 1 0 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade length 0 46.25489443506897
+value opencascade centre 0 11.137101644213908 -3.840365135615733e-16 0.0
+value opencascade box 0 4.9999999 -18.134302139235096 -1e-07 18.81097855541816 18.134302139235096 1e-07
+value opencascade p0 0 18.81097845541816 -18.134302039235095 0.0
+value opencascade p1 0 10.907524982371106 -9.69402399631081 0.0
+value opencascade p2 0 5.0 0.0 0.0
+value opencascade p3 0 10.907524982371104 9.694023996310806 0.0
+value opencascade p4 0 18.81097845541816 18.134302039235095 0.0
+value opencascade eccentricity 0 1.4142135623730951
+value opencascade focus 0 7.0710678118654755 0.0 0.0
+value openscad length 1.88e-05 46.25494000000002
+value openscad centre 7.99e-06 11.137136666666667 0.0 0.0
+value formula eccentricity 0 1.4142135623730951
+end
+case hyperbola_narrow
+why The branch hardly opens.
+param what hyperbola
+param major 10
+param minor 0.1
+param at -2
+param to 2
+param origin 0 0 0
+param z 0 0 1
+param x 1 0 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade length 0 55.25289487640424
+value opencascade centre 0 23.809580973050462 -6.028044469571914e-18 0.0
+value opencascade box 0 9.9999999 -0.3626861407847019 -1e-07 37.62195701083632 0.3626861407847019 1e-07
+value opencascade p0 0 37.62195691083632 -0.3626860407847019 0.0
+value opencascade p1 0 23.809511467532403 -0.21607703170919326 0.0
+value opencascade p2 0 10.0 0.0 0.0
+value opencascade p3 0 23.809511467532435 0.21607703170919357 0.0
+value opencascade p4 0 37.62195691083632 0.3626860407847019 0.0
+value opencascade eccentricity 0 1.0000499987500624
+value opencascade focus 0 10.000499987500625 0.0 0.0
+value openscad length 7.77e-05 55.25284555555556
+value openscad centre 7.28e-06 23.809659444444446 0.0 0.0
+value formula eccentricity 0 1.0000499987500624
+end
+case hyperbola_wide
+why The branch is nearly a line.
+param what hyperbola
+param major 0.1
+param minor 10
+param at -2
+param to 2
+param origin 0 0 0
+param z 0 0 1
+param x 1 0 0
+kind numbers
+how openscad exact
+value opencascade length 0 72.53953321195551
+value opencascade centre 0 0.21568295440794824 7.836198600108917e-16 0.0
+value opencascade box 0 0.0999999 -36.26860417847019 -1e-07 0.3762196691083632 36.26860417847019 1e-07
+value opencascade p0 0 0.3762195691083632 -36.26860407847019 0.0
+value opencascade p1 0 0.20708946213239213 -18.134510008898353 0.0
+value opencascade p2 0 0.1 0.0 0.0
+value opencascade p3 0 0.207089462132392 18.134510008898342 0.0
+value opencascade p4 0 0.3762195691083632 36.26860407847019 0.0
+value opencascade eccentricity 0 100.00499987500625
+value opencascade focus 0 10.000499987500625 0.0 0.0
+value openscad length 0 72.53946252867536
+value openscad centre 1.91e-06 0.2156829833984375 -4.76837158203125e-07 0.0
+value formula eccentricity 0 100.00499987500625
+end
+case hyperbola_long
+why Far out along both asymptotes, a hundred metres and more.
+param what hyperbola
+param major 3
+param minor 4
+param at -11
+param to 11
+param origin 0 0 0
+param z 0 0 1
+param x 1 0 0
+kind numbers
+how openscad exact
+value opencascade length 0 299367.7325430008
+value opencascade centre 0 44906.05304666445 -9.556884855009537e-12 0.0
+value opencascade box 0 2.9999999 -119748.28339709224 -1e-07 89811.21259794927 119748.28339709227 1e-07
+value opencascade p0 0 89811.21259784927 -119748.28339699224 0.0
+value opencascade p1 0 44906.05274846581 -59874.73686434213 0.0
+value opencascade p2 0 3.0 6.447617824261005e-10 0.0
+value opencascade p3 0 44906.05274846581 59874.73686434213 0.0
+value opencascade p4 0 89811.21259784927 119748.28339699224 0.0
+value opencascade eccentricity 0 1.6666666666666667
+value opencascade focus 0 5.0 0.0 0.0
+value openscad length 0 299367.24281311035
+value formula eccentricity 0 1.6666666666666667
+end
+case hyperbola_through
+why From its centre, its tip and a point.
+param what through
+param centre 0 0 0
+param tip 3 0 0
+param point 6 5 0
+param at -1
+param to 1.5
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade length 0 11.337797821796997
+value opencascade centre 0 4.340837020896954 1.5503219975150848 0.0
+value opencascade box 0 2.9999998999999997 -3.3925137275110915 -1e-07 7.057228945729742 6.146700432894663 1e-07
+value opencascade p0 0 4.629241904445731 -3.3925136275110916 0.0
+value opencascade p1 0 3.1679707776983057 -0.979436179622787 0.0
+value opencascade p2 0 3.5057552918643626 1.7454491532837777 0.0
+value opencascade p3 0 5.160707442511489 4.040638621508188 0.0
+value opencascade p4 0 7.057228845729742 6.146700332894663 0.0
+value openscad length 1.56e-05 11.337716222222229
+value openscad centre 6.74e-06 4.3408018888888895 1.5503197777777775 0.0
+end
+case hyperbola_through_in_space
+why The same in a tilted plane.
+param what through
+param centre 1 2 3
+param tip 4 3 1
+param point 8 3 -1
+param at -1
+param to 1.5
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade length 0 7.587220499764123
+value opencascade centre 0 5.82106762166607 3.128623461212805 0.025154458560565005
+value opencascade box 0 3.984809928978545 2.797723935217465 -1.3838183747427724 8.699230857217186 4.251753718905114 1.0056900119563361
+value opencascade p0 0 5.274905412400795 4.251753618905114 -0.2633295156529547
+value opencascade p1 0 4.075067237724613 3.2734411507419456 0.8257458057667204
+value opencascade p2 0 5.3692441417599195 2.8045382100263785 0.41310882410685057
+value opencascade p3 0 7.040553016711862 2.9132295663508185 -0.47689129153134147
+value opencascade p4 0 8.699230757217187 3.0684057922683543 -1.3838182747427723
+value openscad length 9.04e-07 7.587220000000001
+value openscad centre 1.14e-06 5.821069777777778 3.1286268888888893 0.02515433333333331
+end
+case rho_ellipse
+why Below one half it is a piece of an ellipse.
+param what conic
+param start 0 0 0
+param apex 10 0 0
+param end 10 8 0
+param rho 0.3
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade length 0 13.635247903577723
+value opencascade centre 0 5.850906239076278 3.010748851622364 0.0
+value opencascade box 0 -1e-07 -1e-07 -1e-07 10.0000001 8.0000001 1e-07
+value opencascade p0 0 0.0 0.0 0.0
+value opencascade p1 0 3.2835789268399442 0.8236669494784215 0.0
+value opencascade p2 0 6.2033245614628045 2.5685503183671767 0.0
+value opencascade p3 0 8.645231753351242 4.934053181225048 0.0
+value opencascade p4 0 10.0 8.0 0.0
+value opencascade shoulder 0 6.5 2.8 0.0
+value openscad length 1.48e-05 13.635290266666667
+value openscad centre 7.43e-06 5.8509282 3.01075 0.0
+end
+case rho_parabola
+why At one half it is a parabola.
+param what conic
+param start 0 0 0
+param apex 10 0 0
+param end 10 8 0
+param rho 0.5
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade length 0 14.644489745885444
+value opencascade centre 0 6.329339514974695 2.525268946523871 0.0
+value opencascade box 0 -1e-07 -1e-07 -1e-07 10.0000001 8.0000001 1e-07
+value opencascade p0 0 0.0 0.0 0.0
+value opencascade p1 0 3.6403053819757414 0.328124734966817 0.0
+value opencascade p2 0 7.02794479892687 1.6549947269151613 0.0
+value opencascade p3 0 9.342788186159696 4.42398661499818 0.0
+value opencascade p4 0 10.0 8.0 0.0
+value opencascade shoulder 0 7.5 2.0 0.0
+value openscad length 1.06e-05 14.644434555555554
+value openscad centre 5.2e-06 6.329311611111111 2.5252662222222226 0.0
+end
+case rho_hyperbola
+why Above one half it is a hyperbola.
+param what conic
+param start 0 0 0
+param apex 10 0 0
+param end 10 8 0
+param rho 0.75
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade length 0 16.20300115814901
+value opencascade centre 0 6.832273429595198 2.074966897931351 0.0
+value opencascade box 0 -1e-07 -1e-07 -1e-07 10.000000100000001 8.0000001 1e-07
+value opencascade p0 0 0.0 0.0 0.0
+value opencascade p1 0 4.050087417131087 0.05905128564209662 0.0
+value opencascade p2 0 8.047628739312753 0.6051027133770233 0.0
+value opencascade p3 0 9.863781277382174 3.953002533277908 0.0
+value opencascade p4 0 10.0 8.0 0.0
+value opencascade shoulder 0 8.75 1.0 0.0
+value openscad length 2.38e-06 16.20296688888889
+value openscad centre 1.7e-06 6.832249888888888 2.0749662222222223 0.0
+end
+case rho_circle
+why With the root of 2 less 1 and equal sides at a right angle it is a quarter of a circle.
+param what conic
+param start 0 0 0
+param apex 10 0 0
+param end 10 10 0
+param rho 0.41421356237309515
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade length 0 15.70796326794897
+value opencascade centre 0 6.366197723675813 3.633802276324186 0.0
+value opencascade box 0 -1e-07 -1e-07 -1e-07 10.0000001 10.0000001 1e-07
+value opencascade p0 0 0.0 0.0 0.0
+value opencascade p1 0 3.8268343236508984 0.7612046748871321 0.0
+value opencascade p2 0 7.0710678118654755 2.928932188134524 0.0
+value opencascade p3 0 9.23879532511287 6.17316567634911 0.0
+value opencascade p4 0 10.0 10.0 0.0
+value opencascade shoulder 0 7.0710678118654755 2.9289321881345245 0.0
+value openscad length 6.76e-06 15.707955777777782
+value openscad centre 2.76e-06 6.366191000000001 3.6338031111111113 0.0
+value formula length 0 15.707963267948966
+end
+case rho_in_space
+why No side along an axis.
+param what conic
+param start 1 2 3
+param apex 9 4 1
+param end 6 11 2
+param rho 0.6
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade length 0 13.119578586081785
+value opencascade centre 0 5.400767301910006 5.48838641668477 1.9768467097227334
+value opencascade box 0 0.9999999 1.9999999 1.5435594774162693 7.190330221495992 11.0000001 3.0000001
+value opencascade p0 0 1.0 2.0 3.0
+value opencascade p1 0 4.044582782335684 2.9495111630383883 2.2449306098178354
+value opencascade p2 0 6.6525237172384095 4.761793195468561 1.6303743050826218
+value opencascade p3 0 7.043790528291454 7.918289945811467 1.6312247006283822
+value opencascade p4 0 6.0 11.0 2.0
+value opencascade shoulder 0 6.8 5.0 1.6
+value openscad length 9.56e-06 13.119587333333332
+value openscad centre 5.54e-06 5.4007774444444445 5.488383333333334 1.976854
+end
+case rho_nearly_flat
+why It hardly leaves the chord.
+param what conic
+param start 0 0 0
+param apex 5 5 0
+param end 10 0 0
+param rho 0.001
+kind numbers
+how openscad exact
+value opencascade length 0 10.000032219623822
+value opencascade centre 0 5.000000000000002 0.003925906926368276 0.0
+value opencascade box 0 -1e-07 -1e-07 -1e-07 10.0000001 0.0050000999999999995 1e-07
+value opencascade p0 0 0.0 0.0 0.0
+value opencascade p1 0 2.4999919854023998 0.004329451895497124 0.0
+value opencascade p2 0 4.999999999999991 0.004999999999999999 0.0
+value opencascade p3 0 7.500008014597516 0.004329451895497172 0.0
+value opencascade p4 0 10.0 0.0 0.0
+value opencascade shoulder 0 5.0 0.005 0.0
+value openscad length 0 10.000003814684533
+value openscad centre 1.91e-06 5.0 0.003814220428466797 0.0
+end
+case rho_nearly_sharp
+why It nearly reaches the apex.
+param what conic
+param start 0 0 0
+param apex 5 5 0
+param end 10 0 0
+param rho 0.95
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade length 0 13.84535008210603
+value opencascade centre 0 5.0000000000000036 2.439067256495729 0.0
+value opencascade box 0 -1e-07 -1e-07 -1e-07 10.0000001 4.750000100000001 1e-07
+value opencascade p0 0 0.0 0.0 0.0
+value opencascade p1 0 2.449157482698097 2.4459112154291565 0.0
+value opencascade p2 0 4.999999999999889 4.75 0.0
+value opencascade p3 0 7.550842517301759 2.4459112154293003 0.0
+value opencascade p4 0 10.0 0.0 0.0
+value opencascade shoulder 0 5.0 4.75 0.0
+value openscad length 6.09e-06 13.845371111111112
+value openscad centre 2.82e-06 5.000012222222224 2.439063333333333 0.0
+end
+case near_parabola
+why From inside, where three normals meet.
+param what near_parabola
+param sizes 1.5
+param to 5 1 0
+kind numbers
+how openscad exact
+value opencascade distance 0 3.799782364462681
+value openscad distance 0 3.7997817993164062
+end
+case near_parabola_on_the_axis
+why On the axis inside: two places are nearest.
+param what near_parabola
+param sizes 1.5
+param to 5 0 0
+kind numbers
+how openscad exact
+value opencascade distance 0 4.58257569495584
+value openscad distance 0 4.582574844360352
+end
+case near_hyperbola
+why Beside the branch.
+param what near_hyperbola
+param sizes 3.0 1.0
+param to 5 3 0
+kind numbers
+how openscad exact
+value opencascade distance 0 1.5446581976939757
+value openscad distance 0 1.5446577072143555
+end
+case near_hyperbola_behind
+why From the side of the other branch.
+param what near_hyperbola
+param sizes 3.0 1.0
+param to -4 2 0.5
+kind numbers
+how openscad exact
+value opencascade distance 0 7.284777061654261
+value openscad distance 0 7.28477668762207
+end
+case negative_focal
+why A focal length below 0.
+param what parabola
+param focal -1.0
+param at 0
+param to 1
+param origin 0 0 0
+param z 0 0 1
+param x 1 0 0
+kind refused
+refused OpenCascade: Standard_ConstructionError
+cannot openscad only OpenCascade can refuse
+end
+case negative_axis
+why A half axis below 0.
+param what hyperbola
+param major 3.0
+param minor -1.0
+param at 0
+param to 1
+param origin 0 0 0
+param z 0 0 1
+param x 1 0 0
+kind refused
+refused OpenCascade: Standard_ConstructionError
+cannot openscad only OpenCascade can refuse
+end
+case nothing_of_it
+why A piece without a length.
+param what parabola
+param focal 2.0
+param at 1
+param to 1
+param origin 0 0 0
+param z 0 0 1
+param x 1 0 0
+kind refused
+refused OpenCascade: Standard_ConstructionError
+cannot openscad only OpenCascade can refuse
+end

@@ -1,0 +1,308 @@
+# Written by judges/judge.py on 2026-12-25. Do not change it by hand.
+operation curves
+about Circles, ellipses and arcs through given points. The other files `curves_*.py` take their helpers from here.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case half_a_circle
+why The middle point lies at the top.
+param what arc
+param a 5 0 0
+param b 0 5 0
+param c -5 0 0
+kind numbers
+how openscad extrapolated from 192, 384 and 768 facets
+value opencascade length 0 15.707963267948962
+value opencascade centre 0 -2.261727773485168e-16 3.183098861837908 0.0
+value opencascade box 0 -5.0 0.0 0.0 5.0 5.0 0.0
+value opencascade p0 0 5.0 0.0 0.0
+value opencascade p1 0 3.5355339059327373 3.5355339059327373 0.0
+value opencascade p2 0 -1.379275100632243e-16 5.0 0.0
+value opencascade p3 0 -3.5355339059327378 3.5355339059327378 0.0
+value opencascade p4 0 -5.0 6.123233995736766e-16 0.0
+value openscad length 2.76e-06 15.707973777777777
+value openscad centre 8.24e-07 0.0 3.1830931111111114 0.0
+value formula length 0 15.707963267948966
+end
+case long_way_round
+why The middle point leads the long way: more than half a turn.
+param what arc
+param a 5 0 0
+param b -4 -3 0
+param c 0 -5 0
+kind numbers
+how openscad extrapolated from 192, 384 and 768 facets
+value opencascade length 0 23.56194490192346
+value opencascade centre 0 -1.0610329539459689 1.061032953945971 0.0
+value opencascade box 0 -5.000000000000001 -5.0 0.0 5.000000000000001 5.000000000000002 0.0
+value opencascade p0 0 5.000000000000001 -1.9721522630525295e-31 0.0
+value opencascade p1 0 1.9134171618254507 4.619397662556436 0.0
+value opencascade p2 0 -3.535533905932737 3.535533905932741 0.0
+value opencascade p3 0 -4.619397662556436 -1.913417161825446 0.0
+value opencascade p4 0 -2.3617750313732187e-15 -5.0 0.0
+value openscad length 2.81e-06 23.56193333333333
+value openscad centre 9.02e-06 -1.0610711111111109 1.0610333333333333 0.0
+value formula length 0 23.561944901923447
+end
+case in_space
+why A tilted plane, unlike distances.
+param what arc
+param a 1 2 3
+param b 9 4 1
+param c 6 11 2
+kind numbers
+how openscad extrapolated from 192, 384 and 768 facets
+value opencascade length 0 18.479787619226823
+value opencascade centre 0 6.7841606134872645 4.574395035976889 1.5903583912283465
+value opencascade box 0 1.0000000000000004 0.7639612776196163 0.9504102010740119 9.408101760248245 11.0 2.9999999999999996
+value opencascade p0 0 1.0000000000000004 2.0 2.9999999999999996
+value opencascade p1 0 5.175647464813084 0.8472546742951259 1.885228224380337
+value opencascade p2 0 8.72785522887962 3.4347467542900088 1.0519969330081627
+value opencascade p3 0 9.089824925715774 7.892774103919972 1.102392732199799
+value opencascade p4 0 6.000000000000001 11.0 1.9999999999999996
+value openscad length 7.09e-06 18.4797308888889
+value openscad centre 2.81e-06 6.784132333333333 4.574396444444444 1.5903604444444441
+end
+case nearly_straight
+why The middle lies 0.001 mm beside the chord of 100 mm: the radius is over a kilometre.
+param what arc
+param a 0 0 0
+param b 50 0.001 0
+param c 100 0 0
+kind numbers
+how openscad exact
+value opencascade length 0 100.00000002666661
+value opencascade centre 0 50.000000000000014 0.0006666667238084654 0.0
+value opencascade box 0 7.105427357601002e-15 0.0 0.0 100.0 0.0009999999310821295 0.0
+value opencascade p0 0 7.105427357601002e-15 0.0 0.0
+value opencascade p1 0 24.999999995000003 0.0007500001229345798 0.0
+value opencascade p2 0 49.99999999999999 0.0009999999310821295 0.0
+value opencascade p3 0 75.00000000499999 0.0007500001229345798 0.0
+value opencascade p4 0 100.0 2.3283064365386963e-10 0.0
+value openscad length 0 99.99990463256836
+value openscad centre 1.91e-06 50.0 0.0006566047668457031 0.0
+end
+case middle_near_the_start
+why The middle point lies very near to the start.
+param what arc
+param a 5 0 0
+param b 4.9999 0.031622618487 0
+param c 0 5 0
+kind numbers
+how openscad extrapolated from 192, 384 and 768 facets
+value opencascade length 0 7.853981633974327
+value opencascade centre 0 3.1830988618378355 3.183098861837836 0.0
+value opencascade box 0 3.582034041210342e-16 0.0 0.0 5.0 5.000000000000001 0.0
+value opencascade p0 0 5.0 0.0 0.0
+value opencascade p1 0 4.619397662556335 1.9134171618253912 0.0
+value opencascade p2 0 3.5355339059326294 3.5355339059326294 0.0
+value opencascade p3 0 1.9134171618253923 4.619397662556335 0.0
+value opencascade p4 0 3.582034041210342e-16 5.000000000000001 0.0
+value openscad length 1.69e-06 7.8539850444444435
+value openscad centre 1.71e-06 3.183101255555556 3.183104 0.0
+value formula length 0 7.853981633974483
+end
+case far_away
+why A small arc a kilometre away.
+param what arc
+param a 1000000.0 1000000.0 0
+param b 1000003 1000001 0
+param c 1000004 1000004 0
+kind numbers
+how openscad extrapolated from 192, 384 and 768 facets
+value opencascade length 0 6.556967368107977
+value opencascade centre 0 1000002.6568104328 1000001.3431895681 0.0
+value opencascade box 0 1000000.0 999999.964466094 0.0 1000004.035533906 1000004.0 0.0
+value opencascade p0 0 1000000.0 1000000.0 0.0
+value opencascade p1 0 1000001.6180339888 1000000.1458980337 0.0
+value opencascade p2 0 1000003.0 1000001.0 0.0
+value opencascade p3 0 1000003.8541019663 1000002.3819660112 0.0
+value opencascade p4 0 1000004.0 1000004.0 0.0
+value openscad length 5.41e-06 6.556966314203823
+end
+case through_three
+why A whole circle in a tilted plane.
+param what circle
+param a 1 2 3
+param b 9 4 1
+param c 6 11 2
+kind numbers
+how openscad extrapolated from 192, 384 and 768 facets
+value opencascade length 0 33.06209272201696
+value opencascade centre 0 4.312865497076026 6.023391812865498 2.274853801169591
+value opencascade box 0 -0.7823707660961983 0.7639612776196163 0.9504102010740119 9.408101760248245 11.28282234811138 3.599297401265169
+value opencascade p0 0 1.0000000000000004 2.0 2.9999999999999996
+value opencascade p1 0 8.184086851613692 2.636073127645038 1.166560590797919
+value opencascade p2 0 7.625730994152047 10.046783625730995 1.5497076023391811
+value opencascade p3 0 0.4416441425383546 9.410710498085958 3.3831470115412614
+value opencascade p4 0 0.9999999999999996 2.000000000000001 3.0
+value openscad length 8.39e-06 33.06210222222221
+value openscad centre 1.18e-05 4.312922222222224 6.02339 2.27485
+value formula length 0 33.06209272201697
+end
+case large
+why A circle of 5 km.
+param what circle
+param a 0 0 0
+param b 3000000.0 1000000.0 0
+param c 0 8000000.0 0
+kind numbers
+how openscad extrapolated from 192, 384 and 768 facets
+value opencascade length 0 25219856.710827027
+value opencascade centre 0 333333.3333333337 4000000.0000000033 0.0
+value opencascade box 0 -3680531.5262640985 -13864.859597431961 0.0 4347198.192930765 8013864.8595974315 0.0
+value opencascade p0 0 0.0 0.0 0.0
+value opencascade p1 0 4333333.333333333 3666666.6666666665 0.0
+value opencascade p2 0 666666.6666666672 8000000.0 0.0
+value opencascade p3 0 -3666666.6666666665 4333333.333333334 0.0
+value opencascade p4 0 -9.89530235528946e-10 0.0 0.0
+value openscad length 7.45 25219864.444444437
+value formula length 0 25219856.710827038
+end
+case leaves_across
+why The arc leaves at a right angle to the chord: half a circle.
+param what from
+param a 0 0 0
+param way 0 2 0
+param c 8 0 0
+kind numbers
+how openscad extrapolated from 192, 384 and 768 facets
+value opencascade length 0 12.566370614359172
+value opencascade centre 0 4.000000000000001 2.5464790894703264 0.0
+value opencascade box 0 0.0 0.0 0.0 8.0 4.0 0.0
+value opencascade p0 0 0.0 0.0 0.0
+value opencascade p1 0 1.1715728752538097 2.82842712474619 0.0
+value opencascade p2 0 3.9999999999999996 4.0 0.0
+value opencascade p3 0 6.82842712474619 2.8284271247461903 0.0
+value opencascade p4 0 8.0 4.898587196589413e-16 0.0
+value openscad length 6.39e-06 12.566380888888892
+value openscad centre 2.48e-06 4.000007333333333 2.5464875555555557 0.0
+value formula length 0 12.566370614359172
+end
+case leaves_backwards
+why It leaves away from its end, so it is longer than half a circle.
+param what from
+param a 0 0 0
+param way -1 1 0
+param c 6 0 0
+kind numbers
+how openscad extrapolated from 192, 384 and 768 facets
+value opencascade length 0 19.99297322171266
+value opencascade centre 0 3.0 4.273239544735164 0.0
+value opencascade box 0 -1.2426406871192848 8.881784197001252e-16 0.0 7.2426406871192865 7.242640687119287 0.0
+value opencascade p0 0 4.440892098500626e-16 8.881784197001252e-16 0.0
+value opencascade p1 0 -0.9196888946291297 4.623588300438593 0.0
+value opencascade p2 0 3.000000000000001 7.242640687119287 0.0
+value opencascade p3 0 6.9196888946291315 4.623588300438593 0.0
+value opencascade p4 0 6.000000000000002 1.3322676295501878e-15 0.0
+value openscad length 1.22e-05 19.993024888888893
+value openscad centre 4.51e-06 3.0000253333333324 4.273247555555556 0.0
+value formula length 0 19.99297322171265
+end
+case leaves_in_space
+why With all directions oblique.
+param what from
+param a 1 2 3
+param way 1 3 -2
+param c 7 5 9
+kind numbers
+how openscad extrapolated from 192, 384 and 768 facets
+value opencascade length 0 13.387549874648895
+value opencascade centre 0 4.54987841932696 5.542405557500144 4.428918801922966
+value opencascade box 0 1.0 2.0 2.1990100222841438 7.072114066379731 7.000262320460123 9.0
+value opencascade p0 0 1.0 2.0 2.9999999999999996
+value opencascade p1 0 2.579086495090678 4.756024911955698 2.219308497798246
+value opencascade p2 0 4.858897661467034 6.690191314020409 3.546006681522763
+value opencascade p3 0 6.644502096097991 6.788732712459355 6.284724098805559
+value opencascade p4 0 7.0 5.0 9.0
+value openscad length 1.6e-06 13.387493333333323
+value openscad centre 1.55e-06 4.549853333333333 5.542403555555555 4.428916222222222
+end
+case ellipse
+why The point lies between the axes.
+param what ellipse
+param centre 0 0 0
+param tip 10 0 0
+param point 6 4 0
+kind numbers
+how openscad extrapolated from 192, 384 and 768 facets
+value opencascade length 0 48.44224110273835
+value opencascade centre 0 3.8503063419682043e-16 -6.405717991548293e-16 0.0
+value opencascade box 0 -10.0 -5.0 0.0 10.0 5.0 0.0
+value opencascade p0 0 10.0 0.0 0.0
+value opencascade p1 0 6.123233995736766e-16 5.0 0.0
+value opencascade p2 0 -10.0 5.053215498074303e-15 0.0
+value opencascade p3 0 -1.8369701987210296e-15 -5.0 0.0
+value opencascade p4 0 10.0 -1.2246467991473533e-15 0.0
+value openscad length 4.13e-05 48.44241777777777
+value openscad centre 0 0.0 0.0 0.0
+end
+case tilted_ellipse
+why In a tilted plane.
+param what ellipse
+param centre 1 2 3
+param tip 9 6 11
+param point 3 6 2
+kind numbers
+how openscad extrapolated from 192, 384 and 768 facets
+value opencascade length 0 53.84896399189584
+value opencascade centre 0 1.0000000000000004 2.000000000000001 3.0000000000000018
+value opencascade box 0 -7.028520589569592 -3.2372293656638167 -5.342661445845684 9.028520589569592 7.237229365663816 11.342661445845685
+value opencascade p0 0 9.0 6.0 11.0
+value opencascade p1 0 1.6761234037828086 5.380617018914062 0.6335680867601488
+value opencascade p2 0 -7.000000000000002 -2.0000000000000115 -4.999999999999992
+value opencascade p3 0 0.3238765962171921 -1.3806170189140623 5.366431913239852
+value opencascade p4 0 9.0 5.999999999999999 11.0
+value openscad length 1.53e-05 53.84892888888889
+value openscad centre 3.58e-07 1.0 2.0 3.0
+end
+case thin_ellipse
+why A hundred times as long as it is wide.
+param what ellipse
+param centre 0 0 0
+param tip 100 0 0
+param point 0 1 0
+kind numbers
+how openscad extrapolated from 192, 384 and 768 facets
+value opencascade length 0 400.1098322014757
+value opencascade centre 0 -8.06244626032201e-15 -5.797588675371799e-17 0.0
+value opencascade box 0 -100.0 -1.0 0.0 100.0 1.0 0.0
+value opencascade p0 0 100.0 0.0 0.0
+value opencascade p1 0 6.123233995736766e-15 1.0 0.0
+value opencascade p2 0 -100.0 1.2246467991473532e-16 0.0
+value opencascade p3 0 -1.0718754395722282e-13 -1.0 0.0
+value opencascade p4 0 100.0 -2.4492935982947064e-16 0.0
+value openscad length 4.77e-05 400.1086666666667
+value openscad centre 0 0.0 0.0 0.0
+value formula centre 0 0.0 0.0 0.0
+value formula box 0 -100.0 -1.0 0.0 100.0 1.0 0.0
+end
+case on_a_line
+why Three points on a line have no circle.
+param what arc
+param a 0 0 0
+param b 1 2 3
+param c 3 6 9
+kind refused
+refused OpenCascade: gce_ErrorType.gce_ColinearPoints
+cannot openscad only OpenCascade can refuse
+end
+case twice_the_same
+why Two of the points are one.
+param what circle
+param a 0 0 0
+param b 1 2 3
+param c 1 2 3
+kind refused
+refused OpenCascade: gce_ErrorType.gce_ColinearPoints
+cannot openscad only OpenCascade can refuse
+end
+case axis_too_small
+why The axis to the given end would be the smaller one.
+param what ellipse
+param centre 0 0 0
+param tip 5 0 0
+param point 1 7 0
+kind refused
+refused OpenCascade: gce_ErrorType.gce_InvertAxis
+cannot openscad only OpenCascade can refuse
+end

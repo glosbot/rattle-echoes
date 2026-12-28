@@ -1,0 +1,410 @@
+# Written by judges/judge.py on 2026-12-25. Do not change it by hand.
+operation sketch-solver-rule
+about Sketch, rules on curves: middle, smooth, mirrored, equal, at a distance, perpendicular and parallel.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case middle_of_a_spline
+why The middle by length, which is not that of the parameter.
+param how middle
+param one open
+param two none
+param open 0 0
+param open 8 12
+param open 17 -9
+param open 26 14
+param open 35 1
+param at 20 9
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade x 0 17.820900050683488
+value opencascade y 0 2.2048661058899737
+end
+case middle_of_a_piece
+why The middle of a piece of an ellipse.
+param how middle
+param one piece
+param two none
+param piece 3 4 25 15 6 -40 130
+param at 14 14
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade x 0 6.550630633013369
+value opencascade y 0 11.633877673617114
+end
+case middle_of_an_arc
+why The middle of an arc of more than half a turn.
+param how middle
+param one arc
+param two none
+param arc 2 -1 12 30 250
+param at -3 9
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade x 0 -7.192533317427735
+value opencascade y 0 6.713451316238474
+value formula x 0 -7.192533317427735
+value formula y 0 6.713451316238474
+end
+case smooth_at_a_spline
+why An arc goes on from a spline with the same bend.
+param how smooth
+param one open
+param two none
+param open 0 0
+param open 8 12
+param open 17 -9
+param open 26 14
+param open 35 1
+param at 20 -9
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade x 0 4.907407407407408
+value opencascade y 0 -19.833333333333332
+value opencascade r 0 36.60043588157846
+end
+case smooth_at_a_piece
+why An arc goes on from a piece of an ellipse.
+param how smooth
+param one piece
+param two none
+param piece 3 4 25 15 6 -40 130
+param at 5 3
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade x 0 5.951566613382699
+value opencascade y 0 -10.247824195958245
+value opencascade r 0 19.784880544515378
+end
+case smooth_at_the_tip
+why At the tip of an ellipse the radius is b^2 / a.
+param how smooth
+param one piece
+param two none
+param piece 0 0 0 10 5 -80 0
+param at 4 1
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade x 0 7.5
+value opencascade y 0 -1.9721522630525295e-31
+value opencascade r 0 2.5
+value formula x 0 7.5
+value formula y 0 0.0
+value formula r 0 2.5
+end
+case mirrored_spline
+why A spline mirrored at a slanted line.
+param how mirrored
+param one open
+param two none
+param open 0 0
+param open 8 12
+param open 17 -9
+param open 26 14
+param open 35 1
+param axis -5 -20 40 -12
+param part 0.3
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade x 0 18.829227381522255
+value opencascade y 0 -37.388404021062705
+end
+case mirrored_ring
+why A closed one.
+param how mirrored
+param one ring
+param two none
+param ring 20 0
+param ring 11 14
+param ring -9 13
+param ring -21 1
+param ring -10 -12
+param ring 12 -13
+param axis 30 -5 34 20
+param part 0.7
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade x 0 45.42614040561624
+value opencascade y 0 -14.490955798231935
+end
+case mirrored_ellipse
+why An ellipse changes its direction in a mirror.
+param how mirrored
+param one ellipse
+param two none
+param ellipse 3 4 25 15 6
+param axis -5 -20 40 -12
+param part 0.2
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade x 0 14.919103267664006
+value opencascade y 0 -45.84913755144695
+end
+case as_long_as_a_spline
+why A circle as long as a spline.
+param how as_long
+param one open
+param two none
+param open 0 0
+param open 8 12
+param open 17 -9
+param open 26 14
+param open 35 1
+param at 0 30
+param r 4
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade r 0 6.709937660689491
+end
+case as_long_as_an_ellipse
+why A circle as long as an ellipse.
+param how as_long
+param one ellipse
+param two none
+param ellipse 3 4 25 15 6
+param at 0 30
+param r 4
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade r 0 10.987951876591254
+end
+case beside_a_spline
+why Two points at the same distance from a spline, on both sides.
+param how beside
+param one open
+param two none
+param open 0 0
+param open 8 12
+param open 17 -9
+param open 26 14
+param open 35 1
+param rail 13 12 13 0
+param wall 24 -4 23 10
+param value 3
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade x0 0 13.0
+value opencascade y0 0 7.061559106817333
+value opencascade x1 0 23.53537934951298
+value opencascade y1 0 2.504689106818301
+end
+case beside_an_ellipse
+why Two points at the same distance from an ellipse.
+param how beside
+param one ellipse
+param two none
+param ellipse 3 4 25 15 6
+param rail 22 20 3 4
+param wall -18 6 3 4
+param value 4
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade x0 0 16.592556244932318
+value opencascade y0 0 15.446363153627214
+value opencascade x1 0 -11.930370386524203
+value opencascade y1 0 5.4219400368118285
+end
+case upright_on_a_spline
+why A line from a point meets a spline at a right angle.
+param how upright
+param one open
+param two none
+param open 0 0
+param open 8 12
+param open 17 -9
+param open 26 14
+param open 35 1
+param pivot 12 25
+param at 17 4
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade x 0 16.90566002424243
+value opencascade y 0 3.9779849910883556
+end
+case upright_on_an_ellipse
+why The same at an ellipse.
+param how upright
+param one ellipse
+param two none
+param ellipse 3 4 25 15 6
+param pivot 28 20
+param at 14 12
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade x 0 14.086294065816526
+value opencascade y 0 11.852630923629262
+end
+case parallel
+why A line turns around its fixed end.
+param how parallel
+param one none
+param two none
+param other 0 0 30 11
+param pivot 2 9
+param at 33 5
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade x 0 28.033300685602345
+value opencascade y 0 18.54554358472086
+end
+case perpendicular
+why The same to a right angle.
+param how perpendicular
+param one none
+param two none
+param other 0 0 30 11
+param pivot 2 9
+param at 1 40
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade x 0 -8.138099902056803
+value opencascade y 0 36.64936336924583
+end
+case parallel_to_an_axis
+why Parallel to the first axis of an ellipse.
+param how parallel
+param one ellipse
+param two none
+param ellipse 3 4 25 15 6
+param pivot 2 19
+param at 33 25
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade x 0 29.761341279498314
+value opencascade y 0 31.945326039284517
+end
+case horizontal
+why Along the x axis.
+param how horizontal
+param one none
+param two none
+param pivot 2 9
+param at 33 5
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade x 0 33.0
+value opencascade y 0 9.0
+value formula x 0 33.0
+value formula y 0 9.0
+end
+case vertical
+why Along the y axis.
+param how vertical
+param one none
+param two none
+param pivot 2 9
+param at 5 -33
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade x 0 2.0
+value opencascade y 0 -33.0
+value formula x 0 2.0
+value formula y 0 -33.0
+end
+case far_away
+why The perpendicular line ten metres from the origin.
+param how perpendicular
+param one none
+param two none
+param other 10000 10000 10030 10011
+param pivot 10002 10009
+param at 10001 10040
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade x 0 9991.861900097943
+value opencascade y 0 10036.649363369246
+end
+case collinear
+why Both ends of a line go onto another line.
+param how collinear
+param one none
+param two none
+param other 0 0 30 11
+param at 33 5
+param end 50 24
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade x0 0 30.705190989226246
+value opencascade y0 0 11.258570029382957
+value opencascade x1 0 51.831537708129275
+value opencascade y1 0 19.004897159647403
+end
+case turned
+why A copy of a point, turned by 200 degrees.
+param how turned
+param one none
+param two none
+param first 14 3
+param pivot 2 9
+param angle 200
+param at -9 11
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade x 0 -11.328432309384912
+value opencascade y 0 10.533914004807428
+end
+case diameter_across_an_axis
+why Half of a diameter beside a centre line, as on a turned part.
+param how across
+param one none
+param two none
+param other 0 0 30 11
+param at 12 14
+param value 31
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade x 0 9.766893290639935
+value opencascade y 0 20.09029102552745
+end
+case concentric_with_a_gap
+why A circle goes around another one, with a gap between them.
+param how concentric
+param one circle
+param two none
+param circle 3 4 9
+param at 5 1
+param value 2.5
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade x 0 3.0
+value opencascade y 0 4.0
+value opencascade r 0 11.5
+value formula x 0 3.0
+value formula y 0 4.0
+value formula r 0 11.5
+end
+case beside_too_far
+why The rail never comes so near to the ellipse.
+param how beside
+param one ellipse
+param two none
+param ellipse 3 4 25 15 6
+param rail 40 20 40 4
+param wall -18 6 3 4
+param value 4
+kind refused
+refused the rail never comes so near
+end
+case smooth_at_a_straight_end
+why An arc cannot be as straight as this spline.
+param how smooth
+param one open
+param two none
+param open 0 0
+param open 5 0
+param open 10 0
+param open 15 0
+param at 15 9
+kind refused
+refused the curve is straight there
+end
+case parallel_to_nothing
+why A line without length has no direction.
+param how parallel
+param one none
+param two none
+param other 4 4 4 4
+param pivot 2 9
+param at 33 5
+kind refused
+refused a line without length
+end

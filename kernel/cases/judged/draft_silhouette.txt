@@ -1,0 +1,309 @@
+# Written by judges/judge.py on 2026-12-24. Do not change it by hand.
+operation draft_silhouette
+about Faces divided along their silhouette, the line where the normal stands across a direction.
+judge opencascade 7.8.1.1.post1
+judge openscad 2025.02.01
+case post_from_the_side
+why Two straight lines along the axis.
+param part post
+param r 10
+param r2 10
+param height 20
+param pull 1 0 0
+kind numbers
+how openscad exact
+value opencascade front 0 628.3185307179587
+value opencascade back 0 628.3185307179587
+value opencascade shadow 0 399.9999999999986
+value opencascade line 0 40.0
+value opencascade pieces 0 4.0
+value openscad shadow 0 400.0
+value formula front 0 628.3185307179587
+value formula back 0 628.3185307179587
+value formula line 0 40.0
+value formula pieces 0 4.0
+value formula shadow 0 400.0
+end
+case post_from_above_at_a_slope
+why The ends look along the pull and against it.
+param part post
+param r 10
+param r2 10
+param height 20
+param pull 3 1 4
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade front 0 942.4777960769379
+value opencascade back 0 942.4777960769378
+value opencascade shadow 0 494.51627293863504
+value opencascade line 0 40.0
+value opencascade pieces 0 4.0
+value openscad shadow 0.0197 494.5027023369017
+value formula front 0 942.4777960769379
+value formula back 0 942.4777960769379
+value formula line 0 40.0
+value formula pieces 0 4.0
+value formula shadow 0 494.51627293863373
+end
+case cone_from_the_side
+why The lines lie across from each other only on a cylinder.
+param part post
+param r 10
+param r2 6
+param height 20
+param pull 1 2 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade front 0 512.6093518212509
+value opencascade back 0 512.609351821251
+value opencascade shadow 0 320.0000000000002
+value opencascade line 0 40.79215610874228
+value opencascade pieces 0 4.0
+value openscad shadow 0.0254 319.9824944805393
+value formula front 0 512.609351821251
+value formula back 0 512.609351821251
+value formula line 0 40.79215610874228
+value formula pieces 0 4.0
+value formula shadow 0 320.0
+end
+case cone_from_below
+why Somebody sees more than half of it, or less.
+param part post
+param r 10
+param r2 6
+param height 20
+param pull 2 0 -3
+kind numbers
+how openscad extrapolated from 192, 384 and 768 facets
+value opencascade front 0 727.3360547179655
+value opencascade back 0 725.1392498127482
+value opencascade shadow 0 363.3028293687356
+value opencascade line 0 40.79215610874228
+value opencascade pieces 0 4.0
+value openscad shadow 0.000324 363.3036122255132
+value formula front 0 727.3360547179656
+value formula back 0 725.1392498127483
+value formula line 0 40.79215610874228
+value formula pieces 0 4.0
+value formula shadow 0 363.3028293687353
+end
+case cone_with_its_tip
+why Both lines end in the tip.
+param part post
+param r 10
+param r2 0
+param height 20
+param pull 1 0 0.2
+kind numbers
+how openscad extrapolated from 192, 384 and 768 facets
+value opencascade front 0 373.6388528368461
+value opencascade back 0 643.0018856262059
+value opencascade shadow 0 227.9033858969199
+value opencascade line 0 44.72135954999578
+value opencascade pieces 0 3.0
+value openscad shadow 2.72e-05 227.9029985520077
+value formula front 0 373.6388528368461
+value formula back 0 643.0018856262058
+value formula line 0 44.721359549995796
+value formula pieces 0 3.0
+value formula shadow 0 227.90338589692075
+end
+case ball
+why A circle around a ball that has no edge.
+param part ball
+param r 10
+param pull 0 0 1
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade front 0 628.3185307179587
+value opencascade back 0 628.3185307179583
+value opencascade shadow 0 314.15926535897876
+value opencascade line 0 62.83185307179586
+value opencascade pieces 0 2.0
+value openscad shadow 0.000241 314.15926528214305
+value formula front 0 628.3185307179587
+value formula back 0 628.3185307179587
+value formula shadow 0 314.1592653589793
+value formula line 0 62.83185307179586
+value formula pieces 0 2.0
+end
+case ball_aslant
+why The same from any other side.
+param part ball
+param r 10
+param pull 1 -2 0.5
+kind numbers
+how openscad extrapolated from 96, 192 and 384 facets
+value opencascade front 0 628.3185307329538
+value opencascade back 0 628.318530702964
+value opencascade shadow 0 314.15926535898086
+value opencascade line 0 62.83185307179586
+value opencascade pieces 0 2.0
+value openscad shadow 0.000445 314.15983096476975
+value formula front 0 628.3185307179587
+value formula back 0 628.3185307179587
+value formula shadow 0 314.1592653589793
+value formula line 0 62.83185307179586
+value formula pieces 0 2.0
+end
+case ring_along_its_axis
+why The outer and the inner circle.
+param part ring
+param r 20
+param r2 5
+param pull 0 0 1
+param by level
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade front 0 1973.9208802178705
+value opencascade back 0 1973.9208802178698
+value opencascade shadow 0 1256.6370614359187
+value opencascade line 0 251.32741228718345
+value opencascade pieces 0 2.0
+value openscad shadow 0.000246 1256.6370613506572
+value formula front 0 1973.9208802178641
+value formula back 0 1973.9208802178644
+value formula shadow 0 1256.6370614359123
+value formula line 0 251.32741228718345
+value formula pieces 0 2.0
+end
+case ring_from_the_side
+why Four circles that cross each other.
+param part ring
+param r 20
+param r2 5
+param pull 1 0 0
+param by ring
+kind numbers
+cannot openscad a part of the ring hides behind another one
+value opencascade front 0 1973.9208802178682
+value opencascade back 0 1973.9208802178755
+value opencascade shadow 0 800.0000000000002
+value opencascade line 0 314.15926535897927
+value opencascade pieces 0 4.0
+value formula front 0 1973.9208802178646
+value formula back 0 1973.9208802178646
+value formula shadow 0 799.9999999999964
+value formula line 0 314.1592653589793
+value formula pieces 0 4.0
+end
+case ring_aslant
+why Two closed lines that lie in no plane.
+param part ring
+param r 20
+param r2 5
+param pull 1 0.5 2
+kind numbers
+cannot opencascade its splitter does not divide a ring or a barrel along a line that lies in no plane
+how openscad extrapolated from 48, 96 and 192 facets
+value openscad shadow 0.00262 1178.1147963884252
+value formula shadow 0 1178.1157912891606
+end
+case bore
+why Inside a hole the front is on the other side.
+param part bore
+param size 40 36 15
+param r 8
+param pull 1 0 0
+kind numbers
+cannot openscad the block hides the hole
+value opencascade front 0 916.991118430775
+value opencascade back 0 916.9911184307749
+value opencascade shadow 0 780.0000000000014
+value opencascade line 0 30.0
+value opencascade pieces 0 8.0
+value formula front 0 916.9911184307751
+value formula back 0 916.9911184307751
+value formula line 0 30.0
+value formula pieces 0 8.0
+end
+case rounding
+why The line runs along the middle of a rounding.
+param part rounding
+param size 40 30 20
+param r 6
+param pull 1 0 -1
+kind numbers
+cannot openscad `projection()` of a rounding has facets that do not meet the line
+value opencascade front 0 1761.3716694115408
+value opencascade back 0 1761.3716694115408
+value opencascade shadow 0 1198.233764908627
+value opencascade line 0 30.0
+value opencascade pieces 0 8.0
+value formula front 0 1761.3716694115408
+value formula back 0 1761.3716694115408
+value formula line 0 30.0
+value formula pieces 0 8.0
+end
+case oval
+why The straight walls over an ellipse.
+param part oval
+param r 15
+param r2 9
+param height 12
+param pull 2 3 0
+param by turn
+kind numbers
+how openscad extrapolated from 768, 1536 and 3072 facets
+value opencascade front 0 459.48597954117326
+value opencascade back 0 459.4859795472252
+value opencascade shadow 0 322.6124133240543
+value opencascade line 0 24.0
+value opencascade pieces 0 4.0
+value openscad shadow 0.000154 322.6123545593022
+value formula front 0 459.48597954116633
+value formula back 0 459.48597954116633
+value formula shadow 0 322.61241332405245
+value formula line 0 24.0
+value formula pieces 0 4.0
+end
+case barrel
+why A wall that bends in both directions.
+param part barrel
+param r 15
+param r2 20
+param height 12
+param pull 1 0 0
+param by side
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade front 0 1102.6965683822482
+value opencascade back 0 1102.6965683822477
+value opencascade shadow 0 689.4004439603392
+value opencascade line 0 48.91414765106112
+value opencascade pieces 0 4.0
+value openscad shadow 8.27e-05 689.4004435162723
+value formula front 0 1102.6965683822439
+value formula back 0 1102.6965683822439
+value formula shadow 0 689.400443517311
+value formula pieces 0 4.0
+end
+case barrel_aslant
+why There the line lies in no plane.
+param part barrel
+param r 15
+param r2 20
+param height 12
+param pull 2 1 1
+kind numbers
+cannot opencascade its splitter does not divide a ring or a barrel along a line that lies in no plane
+how openscad extrapolated from 48, 96 and 192 facets
+value openscad shadow 0.00145 848.4306130537133
+value formula shadow 0 848.4304164422829
+end
+case tiny
+why A ball of 0.01 mm.
+param part ball
+param r 0.01
+param pull 1 1 1
+kind numbers
+cannot openscad OpenSCAD has a grid of 0.000001 mm
+value opencascade front 0 0.0006283185411000718
+value opencascade back 0 0.0006283185203358449
+value opencascade shadow 0 0.00031415926535898316
+value opencascade line 0 0.06283185307179587
+value opencascade pieces 0 2.0
+value formula front 0 0.0006283185307179586
+value formula back 0 0.0006283185307179586
+value formula pieces 0 2.0
+end

@@ -1,0 +1,673 @@
+# Written by judges/judge.py on 2026-12-25. Do not change it by hand.
+operation curves_through
+about An open spline of degree 3 through points, without directions and with directions at its ends and inner points.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case no_direction_plane
+why Five points in a plane: the ends follow the four points next to them.
+param what with
+param points 0 0 0
+param points 10 2 0
+param points 14 9 0
+param points 5 12 0
+param points -3 7 0
+param closed 0
+param dirs 0 0 0 0
+param dirs 0 0 0 0
+param dirs 0 0 0 0
+param dirs 0 0 0 0
+param dirs 0 0 0 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade length 0 39.634983392634446
+value opencascade centre 0 6.70295530641696 6.575769984113297 0.0
+value opencascade box 0 -3.0000001 -1.0452266570218407 -1e-07 14.100643450080232 12.041451103390713 1e-07
+value opencascade p0 0 0.0 0.0 0.0
+value opencascade p1 0 9.128096023607279 1.3016420883431106 0.0
+value opencascade p2 0 13.863309116732964 9.345624916485122 0.0
+value opencascade p3 0 4.754171965940812 11.981964141985344 0.0
+value opencascade p4 0 -3.0 7.0 0.0
+value openscad length 1.36e-05 39.63496222222223
+value openscad centre 7.99e-07 6.702949999999999 6.575800000000001 0.0
+end
+case no_direction_space
+why Six points in space.
+param what with
+param points 0 0 0
+param points 8 3 2
+param points 12 11 7
+param points 4 14 12
+param points -5 9 13
+param points -7 1 9
+param closed 0
+param dirs 0 0 0 0
+param dirs 0 0 0 0
+param dirs 0 0 0 0
+param dirs 0 0 0 0
+param dirs 0 0 0 0
+param dirs 0 0 0 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade length 0 50.50223011520956
+value opencascade centre 0 3.3557424207282636 7.856579263308613 7.954005683914854
+value opencascade box 0 -7.355535092621783 -0.0650705211939186 -1e-07 12.2079828312367 14.060746161221916 13.273755377187298
+value opencascade p0 0 0.0 0.0 0.0
+value opencascade p1 0 10.277607627706562 5.389782935725604 3.316176291907407
+value opencascade p2 0 8.47208700711628 13.607055976346313 10.032448513744715
+value opencascade p3 0 -2.8616750304049354 11.104472147670592 13.272171916500621
+value opencascade p4 0 -7.0 1.0 9.0
+value openscad length 1.94e-05 50.502126666666676
+value openscad centre 7.61e-06 3.3557700000000006 7.856597777777778 7.954
+end
+case two_points
+why Two points and no direction: a straight line.
+param what with
+param points 1 2 3
+param points 7 5 9
+param closed 0
+param dirs 0 0 0 0
+param dirs 0 0 0 0
+kind numbers
+how openscad exact
+value opencascade length 0 9.0
+value opencascade centre 0 4.0 3.5 6.0
+value opencascade box 0 0.9999999 1.9999999 2.9999999 7.0000001 5.0000001 9.0000001
+value opencascade p0 0 1.0 2.0 3.0
+value opencascade p1 0 2.5 2.75 4.5
+value opencascade p2 0 4.0 3.5 6.0
+value opencascade p3 0 5.5 4.25 7.5
+value opencascade p4 0 7.0 5.0 9.0
+value openscad length 0 8.99999986588955
+value openscad centre 1.91e-06 4.0 3.5 5.999999523162842
+value formula length 0 9.0
+value formula centre 0 4.0 3.5 6.0
+value formula box 0 1.0 2.0 3.0 7.0 5.0 9.0
+end
+case three_points
+why Three points and no direction: a parabola.
+param what with
+param points -4 4 0
+param points 0 0 0
+param points 4 4 0
+param closed 0
+param dirs 0 0 0 0
+param dirs 0 0 0 0
+param dirs 0 0 0 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade length 0 11.831542860356778
+value opencascade centre 0 5.442480003518098e-16 1.6399208699078833 0.0
+value opencascade box 0 -4.0000001 -1e-07 -1e-07 4.000000099999999 4.0000001 1e-07
+value opencascade p0 0 -4.0 4.0 0.0
+value opencascade p1 0 -2.4429547318322395 1.4920069554453823 0.0
+value opencascade p2 0 1.7763568394002505e-15 7.888609052210118e-31 0.0
+value opencascade p3 0 2.4429547318322404 1.4920069554453836 0.0
+value opencascade p4 0 4.0 4.0 0.0
+value openscad length 3.19e-06 11.831532444444443
+value openscad centre 1.35e-05 0.0 1.6398599999999983 0.0
+value formula length 0 11.83154286035678
+value formula box 0 -4.0 0.0 0.0 4.0 4.0 0.0
+end
+case ends_directed
+why Directions at both ends, of unlike lengths.
+param what with
+param points 0 0 0
+param points 10 2 0
+param points 14 9 0
+param points 5 12 0
+param points -3 7 0
+param closed 0
+param dirs 1 0 1 0
+param dirs 0 0 0 0
+param dirs 0 0 0 0
+param dirs 0 0 0 0
+param dirs 1 5 -2 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade length 0 41.40953533341422
+value opencascade centre 0 6.424630224472197 7.117543991869542 0.0
+value opencascade box 0 -3.7591849208262347 -1e-07 -1e-07 14.109184574757139 12.31215238567791 1e-07
+value opencascade p0 0 0.0 0.0 0.0
+value opencascade p1 0 9.325390706130783 1.8107340472041515 0.0
+value opencascade p2 0 13.683702286833551 9.86359828444482 0.0
+value opencascade p3 0 4.191094273165693 11.831134658455888 0.0
+value opencascade p4 0 -3.0 7.0 0.0
+value openscad length 1.38e-05 41.40949555555555
+value openscad centre 5.29e-06 6.424614444444446 7.117499999999999 0.0
+end
+case one_end_directed
+why Only the last end has a direction, out of the plane.
+param what with
+param points 0 0 0
+param points 10 2 0
+param points 14 9 0
+param points 5 12 0
+param points -3 7 0
+param closed 0
+param dirs 0 0 0 0
+param dirs 0 0 0 0
+param dirs 0 0 0 0
+param dirs 0 0 0 0
+param dirs 1 0 0 3
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade length 0 40.48564976780639
+value opencascade centre 0 6.713439206364252 6.536732381561993 -0.18683400487845192
+value opencascade box 0 -3.0000001 -1.0306489829002603 -1.6037640668309088 14.089877595904705 12.370568646144756 0.4267669380775742
+value opencascade p0 0 0.0 0.0 0.0
+value opencascade p1 0 9.305448135629604 1.4467397406456526 0.011756685120460438
+value opencascade p2 0 13.69597676368543 9.735028712183563 0.07496104296621116
+value opencascade p3 0 4.513601606468892 11.851929487676044 -0.1070175014765883
+value opencascade p4 0 -3.0 7.0 0.0
+value openscad length 4.83e-06 40.48563333333333
+value openscad centre 5.24e-06 6.713452222222221 6.536700000000001 -0.18679999999999986
+end
+case inner_directed
+why Only an inner point has a direction: the knot is there twice.
+param what with
+param points 0 0 0
+param points 10 2 0
+param points 14 9 0
+param points 5 12 0
+param points -3 7 0
+param closed 0
+param dirs 0 0 0 0
+param dirs 0 0 0 0
+param dirs 1 0 1 0
+param dirs 0 0 0 0
+param dirs 0 0 0 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade length 0 39.9870559587459
+value opencascade centre 0 6.782140639222268 6.711979217665914 0.0
+value opencascade box 0 -3.0000001 -0.9888417972931692 -1e-07 14.0000001 12.178362188158829 1e-07
+value opencascade p0 0 0.0 0.0 0.0
+value opencascade p1 0 9.230848704563805 1.400938972448093 0.0
+value opencascade p2 0 13.915014426755038 9.681641824511713 0.0
+value opencascade p3 0 4.8702879543182105 11.98457214606621 0.0
+value opencascade p4 0 -3.0 7.0 0.0
+value openscad length 2.25e-05 39.98695777777778
+value openscad centre 5.25e-06 6.782147777777778 6.711997777777778 0.0
+end
+case all_directed
+why Directions everywhere, in space.
+param what with
+param points 0 0 0
+param points 8 3 2
+param points 12 11 7
+param points 4 14 12
+param points -5 9 13
+param points -7 1 9
+param closed 0
+param dirs 1 1 0 0
+param dirs 1 1 1 0
+param dirs 1 0 1 1
+param dirs 1 -1 0 1
+param dirs 1 -1 -1 0
+param dirs 1 0 -1 -1
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade length 0 50.650054276389
+value opencascade centre 0 3.368966150038522 7.897337281680921 7.976170182615735
+value opencascade box 0 -7.002674745042486 -1e-07 -1e-07 12.0000001 14.000000100000001 13.421254774715761
+value opencascade p0 0 0.0 0.0 0.0
+value opencascade p1 0 10.1884251949167 5.73265138582894 2.8233618930814424
+value opencascade p2 0 8.262955787684577 13.524596171279594 9.735658630617648
+value opencascade p3 0 -2.662552723928301 10.993797615741038 13.21746238026032
+value opencascade p4 0 -7.0 1.0 9.0
+value openscad length 1.05e-05 50.649997777777784
+value openscad centre 7.62e-06 3.36897 7.897297777777779 7.976197777777776
+end
+case inner_and_ends
+why Both ends and two inner points have directions.
+param what with
+param points 0 0 0
+param points 8 3 2
+param points 12 11 7
+param points 4 14 12
+param points -5 9 13
+param points -7 1 9
+param closed 0
+param dirs 1 1 0 0
+param dirs 0 0 0 0
+param dirs 1 0 1 1
+param dirs 1 -1 0 0
+param dirs 0 0 0 0
+param dirs 1 0 -1 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade length 0 50.513086181955785
+value opencascade centre 0 3.453726023756619 7.995460356348539 7.90052664628932
+value opencascade box 0 -7.000000100000002 -1e-07 -1e-07 12.0000001 14.000000100000001 13.265442607422395
+value opencascade p0 0 0.0 0.0 0.0
+value opencascade p1 0 10.178775109607017 5.563779608955824 3.3219400368308314
+value opencascade p2 0 8.791928570619367 13.493572198543712 10.630426540558119
+value opencascade p3 0 -2.8031882682081792 11.304005457227934 13.19965744300753
+value opencascade p4 0 -7.0 1.0 9.0
+value openscad length 1.94e-05 50.51306000000001
+value openscad centre 1.43e-05 3.4536988888888884 7.995540000000002 7.900500000000002
+end
+case across_two_points
+why Two points, both directions at right angles to the chord: an S.
+param what with
+param points 0 0 0
+param points 10 0 0
+param closed 0
+param dirs 1 0 1 0
+param dirs 1 0 1 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade length 0 11.405024265274808
+value opencascade centre 0 4.9999999999999964 6.569272031762137e-16 0.0
+value opencascade box 0 -1e-07 -0.9622505486493754 -1e-07 10.0000001 0.9622505486493762 1e-07
+value opencascade p0 0 0.0 0.0 0.0
+value opencascade p1 0 2.2695623437972614 0.8166935055718136 0.0
+value opencascade p2 0 4.999999999999998 6.661338147750939e-16 0.0
+value opencascade p3 0 7.730437656202734 -0.816693505571813 0.0
+value opencascade p4 0 10.0 0.0 0.0
+value openscad length 1.02e-05 11.405049422222223
+value openscad centre 5.06e-06 5.000013066666668 0.0 0.0
+end
+case along_the_chord
+why Both directions along the chord: the straight line.
+param what with
+param points 0 0 0
+param points 3 4 12
+param closed 0
+param dirs 1 3 4 12
+param dirs 1 6 8 24
+kind numbers
+how openscad exact
+value opencascade length 0 12.999999999999998
+value opencascade centre 0 1.5000000000000002 2.0000000000000004 6.000000000000001
+value opencascade box 0 -1e-07 -1e-07 -1e-07 3.0000001000000007 4.000000100000001 12.000000100000003
+value opencascade p0 0 0.0 0.0 0.0
+value opencascade p1 0 0.75 1.0 3.0
+value opencascade p2 0 1.5 2.0 6.0
+value opencascade p3 0 2.25 3.0 9.0
+value opencascade p4 0 3.0 4.0 12.0
+value openscad length 0 12.999997705221237
+value openscad centre 1.91e-06 1.5 2.000000476837158 6.000000476837158
+value formula length 0 13.0
+value formula centre 0 1.5 2.0 6.0
+end
+case close_pair
+why Two points 0.0014 mm apart between points 10 mm away.
+param what with
+param points 0 0 0
+param points 10 0 0
+param points 10.001 0.001 0
+param points 20 5 0
+param points 30 4 0
+param closed 0
+param dirs 0 0 0 0
+param dirs 0 0 0 0
+param dirs 0 0 0 0
+param dirs 0 0 0 0
+param dirs 0 0 0 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade length 0 32.84694667425432
+value opencascade centre 0 14.604666047091875 2.0716629484840796 0.0
+value opencascade box 0 -1e-07 -2.3543668150787718 -1e-07 30.0000001 5.283309482024789 1e-07
+value opencascade p0 0 0.0 0.0 0.0
+value opencascade p1 0 7.5480710665540185 -1.867150184303157 0.0
+value opencascade p2 0 14.111985573839833 3.0101268054971912 0.0
+value opencascade p3 0 21.955600106942537 5.2352585978937025 0.0
+value opencascade p4 0 30.0 4.0 0.0
+value openscad length 9.25e-06 32.846903999999995
+value openscad centre 6.19e-06 14.604645777777778 2.071702222222222 0.0
+end
+case close_pair_directed
+why The same with a direction at one of the close points.
+param what with
+param points 0 0 0
+param points 10 0 0
+param points 10.001 0.001 0
+param points 20 5 0
+param points 30 4 0
+param closed 0
+param dirs 0 0 0 0
+param dirs 1 1 1 0
+param dirs 0 0 0 0
+param dirs 0 0 0 0
+param dirs 0 0 0 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade length 0 32.84696035279773
+value opencascade centre 0 14.604663621653852 2.0716565687427644 0.0
+value opencascade box 0 -1e-07 -2.3543826591003456 -1e-07 30.000000099999994 5.283312036746523 1e-07
+value opencascade p0 0 0.0 0.0 0.0
+value opencascade p1 0 7.54806986587254 -1.867169573557647 0.0
+value opencascade p2 0 14.111983270788446 3.0101142563231256 0.0
+value opencascade p3 0 21.955597213947573 5.235260514458339 0.0
+value opencascade p4 0 30.0 4.0 0.0
+value openscad length 7.03e-06 32.84691844444445
+value openscad centre 4.63e-06 14.604638555555555 2.0717 0.0
+end
+case tiny_gap_directed
+why Two points 2e-7 mm apart, more than the 1e-7 that OpenCascade takes for one point.
+param what with
+param points 0 0 0
+param points 10 0 0
+param points 10.0000002 0 0
+param points 20 8 0
+param points 8 14 0
+param closed 0
+param dirs 0 0 0 0
+param dirs 1 1 0 0
+param dirs 0 0 0 0
+param dirs 0 0 0 0
+param dirs 0 0 0 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade length 0 40.10283683179256
+value opencascade centre 0 13.003506214261774 6.400513128042161 0.0
+value opencascade box 0 -1e-07 -1.000000002248266e-07 -1e-07 20.272960942725774 14.440226877411446 1e-07
+value opencascade p0 0 0.0 0.0 0.0
+value opencascade p1 0 9.994326534438601 6.880274642057982e-07 0.0
+value opencascade p2 0 18.37436813583637 4.879370134619471 0.0
+value opencascade p3 0 17.868104126094682 13.497495145229134 0.0
+value opencascade p4 0 8.0 14.0 0.0
+value openscad length 1.01e-05 40.102774
+value openscad centre 1.04e-05 13.003477444444444 6.400537777777781 0.0
+end
+case nearly_a_line
+why Points 0.001 mm beside a line of 100 mm.
+param what with
+param points 0 0 0
+param points 20 0.001 0
+param points 45 -0.001 0
+param points 70 0.001 0
+param points 100 0 0
+param closed 0
+param dirs 0 0 0 0
+param dirs 0 0 0 0
+param dirs 0 0 0 0
+param dirs 0 0 0 0
+param dirs 0 0 0 0
+kind numbers
+how openscad exact
+value opencascade length 0 100.00000038520915
+value opencascade centre 0 50.00000001180401 0.0004740426205875098 0.0
+value opencascade box 0 -1e-07 -0.001002169058687188 -1e-07 100.00000010000005 0.001629947299327946 1e-07
+value opencascade p0 0 0.0 0.0 0.0
+value opencascade p1 0 25.000000003642214 0.0006003398542304057 0.0
+value opencascade p2 0 50.00000002597875 -0.000888234130693803 0.0
+value opencascade p3 0 75.00000001559734 0.0013833518556162954 0.0
+value opencascade p4 0 100.0 0.0 0.0
+value openscad length 0 99.99999850988388
+value openscad centre 1.91e-06 50.0 0.0004744529724121094 0.0
+end
+case on_a_line
+why Unevenly spaced points on a line: the curve is that line at even speed.
+param what with
+param points 0 0 0
+param points 1 2 2
+param points 4 8 8
+param points 5 10 10
+param points 9 18 18
+param closed 0
+param dirs 0 0 0 0
+param dirs 0 0 0 0
+param dirs 0 0 0 0
+param dirs 0 0 0 0
+param dirs 0 0 0 0
+kind numbers
+how openscad exact
+value opencascade length 0 27.0
+value opencascade centre 0 4.5 9.0 9.0
+value opencascade box 0 -1e-07 -1e-07 -1e-07 9.0000001 18.0000001 18.0000001
+value opencascade p0 0 0.0 0.0 0.0
+value opencascade p1 0 2.2500000000000004 4.500000000000001 4.500000000000001
+value opencascade p2 0 4.5 9.0 9.0
+value opencascade p3 0 6.75 13.5 13.5
+value opencascade p4 0 9.0 18.0 18.0
+value openscad length 0 26.999999195337303
+value openscad centre 1.91e-06 4.5 8.999999523162842 8.999999523162842
+value formula length 0 27.0
+value formula centre 0 4.5 9.0 9.0
+value formula box 0 0.0 0.0 0.0 9.0 18.0 18.0
+end
+case crosses_itself
+why A loop: one point is passed twice.
+param what with
+param points 0 0 0
+param points 10 5 0
+param points 10 12 0
+param points 3 12 0
+param points 10 5 0
+param points 20 0 0
+param closed 0
+param dirs 0 0 0 0
+param dirs 0 0 0 0
+param dirs 0 0 0 0
+param dirs 0 0 0 0
+param dirs 0 0 0 0
+param dirs 0 0 0 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade length 0 49.76322342704069
+value opencascade centre 0 8.66964120777332 5.609790707636978 0.0
+value opencascade box 0 -1e-07 -0.9410405833261504 -1e-07 20.000000099999994 12.895298832863642 1e-07
+value opencascade p0 0 0.0 0.0 0.0
+value opencascade p1 0 9.796925376333004 4.557385933404428 0.0
+value opencascade p2 0 5.7245501439752235 12.861925248141649 0.0
+value opencascade p3 0 9.046226604746211 5.60090804920777 0.0
+value opencascade p4 0 20.0 0.0 0.0
+value openscad length 1.93e-05 49.763226666666675
+value openscad centre 5.48e-06 8.669651111111111 5.609802222222222 0.0
+end
+case far_away
+why A small curve a kilometre away, with a direction.
+param what with
+param points 1000000 1000000 0
+param points 1000003 1000001 0
+param points 1000004 1000004 1
+param points 1000001 1000006 2
+param closed 0
+param dirs 0 0 0 0
+param dirs 1 1 1 0
+param dirs 0 0 0 0
+param dirs 0 0 0 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade length 0 10.894436972427384
+value opencascade centre 0 1000002.7287340662 1000002.878510219 0.7185201677250438
+value opencascade box 0 999999.9999999 999999.9273599081 -0.11720588746996628 1000004.0390547327 1000006.0012596219 2.0000001
+value opencascade p0 0 1000000.0 1000000.0 0.0
+value opencascade p1 0 1000002.5521263711 1000000.6089511544 -0.02245246201899841
+value opencascade p2 0 1000003.9596996559 1000002.7920474757 0.48085108062441545
+value opencascade p3 0 1000003.4525427297 1000005.1658531487 1.5069535599157406
+value opencascade p4 0 1000001.0 1000006.0 2.0
+value openscad length 2.19e-06 10.894436222222225
+end
+case large
+why A curve over kilometres.
+param what with
+param points 0 0 0
+param points 3000000.0 1000000.0 0
+param points 4000000.0 5000000.0 1000000.0
+param points 0 8000000.0 0
+param closed 0
+param dirs 1 1 0 0
+param dirs 0 0 0 0
+param dirs 0 0 0 0
+param dirs 0 0 0 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade length 0 13386127.537485018
+value opencascade centre 0 2652430.442408423 4054290.3376060054 513624.8154138187
+value opencascade box 0 -1e-07 -1e-07 -51215.472420085076 4122324.3023366756 8007425.440627963 1164666.6934051819
+value opencascade p0 0 0.0 0.0 0.0
+value opencascade p1 0 3081908.332457557 1077324.6714599493 13445.716664993837
+value opencascade p2 0 4119117.459780617 4064588.7109022206 789659.96701958
+value opencascade p3 0 2895268.0469137565 7053333.954832712 1117997.1236117117
+value opencascade p4 0 0.0 8000000.0 0.0
+value openscad length 3.09 13386121.974758336
+end
+case cubic_at_places
+why Points of a cubic at uneven parameters: the curve is that cubic.
+param what at
+param points -3.0 3.0 -2.0
+param points -1.7999999999999998 1.0799999999999998 -0.43199999999999994
+param points -0.6000000000000001 0.12000000000000002 -0.016000000000000004
+param points 0.30000000000000004 0.030000000000000006 0.0020000000000000005
+param points 1.6500000000000001 0.9075000000000002 0.3327500000000001
+param points 3.0 3.0 2.0
+param closed 0
+param dirs 0 0 0 0
+param dirs 0 0 0 0
+param dirs 0 0 0 0
+param dirs 0 0 0 0
+param dirs 0 0 0 0
+param dirs 0 0 0 0
+param places -1.0 -0.6 -0.2 0.1 0.55 1.0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade length 0 10.0
+value opencascade centre 0 -1.1102230246251565e-16 1.3199999999999998 -7.771561172376095e-17
+value opencascade box 0 -3.0000001 -1.0000000001387778e-07 -2.0000001 3.0000001000000007 3.000000100000002 2.0000001000000025
+value opencascade p0 0 -3.0 3.0 -2.0
+value opencascade p1 0 -1.9504064652586937 1.2680284599076372 -0.5495935347413066
+value opencascade p2 0 -9.43689570931383e-16 -8.095376221224966e-18 -5.176635134660888e-19
+value opencascade p3 0 1.950406465258693 1.2680284599076366 0.5495935347413061
+value opencascade p4 0 3.0 3.0 2.0
+value openscad length 3.41e-06 10.000007777777776
+value openscad centre 3.8e-07 -1.111111111069047e-07 1.3200000000000003 0.0
+value formula length 0 10.0
+value formula centre 0 0.0 1.32 0.0
+value formula box 0 -3.0 0.0 -2.0 3.0 3.0 2.0
+end
+case cubic_with_derivatives
+why The same with the derivatives at the ends and at one inner point.
+param what at
+param points -3.0 3.0 -2.0
+param points -1.7999999999999998 1.0799999999999998 -0.43199999999999994
+param points -0.6000000000000001 0.12000000000000002 -0.016000000000000004
+param points 0.30000000000000004 0.030000000000000006 0.0020000000000000005
+param points 1.6500000000000001 0.9075000000000002 0.3327500000000001
+param points 3.0 3.0 2.0
+param closed 0
+param dirs 1 3 -6.0 6.0
+param dirs 0 0 0 0
+param dirs 0 0 0 0
+param dirs 1 3 0.6000000000000001 0.06000000000000001
+param dirs 0 0 0 0
+param dirs 1 3 6.0 6.0
+param places -1.0 -0.6 -0.2 0.1 0.55 1.0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade length 0 10.0
+value opencascade centre 0 -9.992007221626409e-17 1.3199999999999998 -7.771561172376095e-17
+value opencascade box 0 -3.0000001 -9.999999993061106e-08 -2.0000001 3.000000100000001 3.000000100000002 2.0000001000000025
+value opencascade p0 0 -3.0 3.0 -2.0
+value opencascade p1 0 -1.9504064652586934 1.268028459907637 -0.5495935347413066
+value opencascade p2 0 2.0816681711721685e-16 2.3129646346357477e-18 -2.340499927905215e-18
+value opencascade p3 0 1.9504064652586937 1.268028459907637 0.5495935347413065
+value opencascade p4 0 3.0 3.0 2.0
+value openscad length 3.41e-06 10.000007777777776
+value openscad centre 3.8e-07 -1.111111111069047e-07 1.3200000000000003 0.0
+value formula length 0 10.0
+value formula centre 0 0.0 1.32 0.0
+value formula box 0 -3.0 0.0 -2.0 3.0 3.0 2.0
+end
+case long_derivatives
+why Derivatives that are long beside the parameter steps: the curve swings out.
+param what at
+param points 0 0 0
+param points 10 2 0
+param points 14 9 0
+param points 5 12 0
+param points -3 7 0
+param closed 0
+param dirs 1 0 30 0
+param dirs 0 0 0 0
+param dirs 1 -20 0 5
+param dirs 0 0 0 0
+param dirs 1 0 -15 0
+param places 0.0 1.0 1.5 4.0 5.0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade length 0 48.848550402396725
+value opencascade centre 0 6.222742505256204 6.882112520462285 0.24962500647870248
+value opencascade box 0 -3.0000000999999927 -1e-07 -0.44012755644216234 15.245336876931816 12.039653061452466 1.991364946211736
+value opencascade p0 0 0.0 0.0 0.0
+value opencascade p1 0 7.895550164477602 1.3797468561746107 0.14827365636125878
+value opencascade p2 0 14.089071993640944 8.998684786905049 -0.022381323771533925
+value opencascade p3 0 6.364360725954278 11.779856969791226 0.29976874348155935
+value opencascade p4 0 -3.0 7.0 0.0
+value openscad length 1.92e-05 48.84846000000001
+value openscad centre 3.04e-06 6.222732222222222 6.8821 0.24960000000000093
+end
+case twice_the_same
+why Two neighbouring points are one.
+param what with
+param points 0 0 0
+param points 5 1 0
+param points 5 1 0
+param points 9 0 0
+param closed 0
+param dirs 0 0 0 0
+param dirs 0 0 0 0
+param dirs 0 0 0 0
+param dirs 0 0 0 0
+kind refused
+refused OpenCascade: Standard_ConstructionError
+cannot openscad only OpenCascade can refuse
+end
+case twice_the_same_directed
+why The same with a direction.
+param what with
+param points 0 0 0
+param points 5 1 0
+param points 5 1 0
+param points 9 0 0
+param closed 0
+param dirs 0 0 0 0
+param dirs 1 1 0 0
+param dirs 0 0 0 0
+param dirs 0 0 0 0
+kind refused
+refused OpenCascade: Standard_ConstructionError
+cannot openscad only OpenCascade can refuse
+end
+case one_point
+why One point is no curve.
+param what with
+param points 1 2 3
+param closed 0
+param dirs 0 0 0 0
+kind refused
+refused OpenCascade: Standard_OutOfRange
+cannot openscad only OpenCascade can refuse
+end
+case direction_without_length
+why A direction of length 0.
+param what with
+param points 0 0 0
+param points 5 1 0
+param points 9 0 0
+param closed 0
+param dirs 0 0 0 0
+param dirs 1 0 0 0
+param dirs 0 0 0 0
+kind refused
+refused OpenCascade: Standard_ConstructionError
+cannot openscad only OpenCascade can refuse
+end
+case places_do_not_rise
+why Two parameters are the same.
+param what at
+param points 0 0 0
+param points 5 1 0
+param points 9 0 0
+param closed 0
+param dirs 0 0 0 0
+param dirs 0 0 0 0
+param dirs 0 0 0 0
+param places 0.0 1.0 1.0
+kind refused
+refused OpenCascade: Standard_ConstructionError
+cannot openscad only OpenCascade can refuse
+end
