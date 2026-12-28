@@ -1,0 +1,690 @@
+# Written by judges/judge.py on 2026-12-25. Do not change it by hand.
+operation curves_bend_surface
+about How a surface bends at a place: both main curvatures, their directions, the mean, the Gaussian one and the normal.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case plane_tilted
+why A plane bends nowhere.
+param what plane
+param u 3.0
+param v -4.0
+param way 1 2 3
+param origin 1 2 3
+param z 1 2 2
+param x 2 1 -2
+kind numbers
+how openscad exact
+value opencascade point 0 5.666666666666666 0.3333333333333335 2.333333333333333
+value opencascade normal 0 0.3333333333333333 0.6666666666666666 0.6666666666666666
+value opencascade curvatures 0 0.0 0.0
+value opencascade mean 0 0.0
+value opencascade gauss 0 0.0
+value opencascade even 0 1.0
+value openscad point 0 5.666666660308838 0.33333333015441896 2.333333330154419
+value openscad normal 0 0.3333333330154419 0.6666666660308838 0.6666666660308838
+value openscad curvatures 0 5.7220458984375e-10 7.62939453125e-10
+value openscad mean 0 6.67572021484375e-10
+value openscad gauss 0 0.0
+value formula curvatures 0 0.0 0.0
+value formula mean 0 0.0
+value formula gauss 0 0.0
+end
+case cylinder
+why Curvature -1/r around and 0 along the axis.
+param what cylinder
+param u 0.7
+param v 4.0
+param way 1 2 3
+param radius 5
+param origin 0 0 0
+param z 0 0 1
+param x 1 0 0
+kind numbers
+how openscad exact
+value opencascade point 0 3.8242109364224426 3.221088436188455 4.0
+value opencascade normal 0 0.7648421872844885 0.644217687237691 -0.0
+value opencascade curvatures 0 -0.2 0.0
+value opencascade mean 0 -0.1
+value opencascade gauss 0 -0.0
+value opencascade even 0 0.0
+value opencascade least_way 0 0.41501642854987947 0.5849835714501206 0.0 -0.4927248649942301 0.0 -0.0
+value opencascade most_way 0 0.0 0.0 1.0 0.0 0.0 0.0
+value opencascade along 0 -0.016027128926230285
+value openscad point 0 3.8242109298706053 3.2210884284973145 4.0
+value openscad normal 0 0.7648421869277954 0.6442176866531372 0.0
+value openscad curvatures 0 -0.2 0.0
+value openscad mean 0 -0.1
+value openscad gauss 0 0.0
+value openscad least_way 0 0.4150164284706116 0.584983571434021 0.0 -0.4927248649597168 0.0 0.0
+value openscad most_way 0 0.0 0.0 1.0 0.0 0.0 0.0
+value openscad along 0 -0.016027128887176514
+value formula curvatures 0 -0.2 0.0
+value formula mean 0 -0.1
+value formula gauss 0 -0.0
+end
+case cylinder_tilted
+why Tilted, with the cut along a slanting direction.
+param what cylinder
+param u 4.2
+param v -3.0
+param way 3 -1 2
+param radius 0.25
+param origin 1 2 3
+param z 1 2 2
+param x 2 1 -2
+kind numbers
+how openscad exact
+value opencascade point 0 0.0635524918454815 -0.18611769718065618 1.1543414512579155
+value opencascade normal 0 0.2542099673819258 -0.7444707887226252 0.6173658050316624
+value opencascade curvatures 0 -3.999999999999999 0.0
+value opencascade mean 0 -1.9999999999999996
+value opencascade gauss 0 -0.0
+value opencascade even 0 0.0
+value opencascade least_way 0 0.8242661813725692 0.0013188002942678466 0.17441501833316306 -0.03297032730424705 0.015166363357855676 -0.3791627633820375
+value opencascade most_way 0 0.1111111111111111 0.4444444444444444 0.4444444444444444 0.2222222222222222 0.4444444444444444 0.2222222222222222
+value opencascade along 0 -2.2859454588429697
+value openscad point 0 0.0635524845123291 -0.18611769676208495 1.1543414497375488
+value openscad normal 0 0.25420996665954587 -0.7444707880020142 0.6173658046722412
+value openscad curvatures 0 -3.999999991416931 0.0
+value openscad mean 0 -1.9999999952316285
+value openscad gauss 0 0.0
+value openscad least_way 0 0.8242661812782287 0.0013188002586364746 0.1744150182723999 -0.03297032728195191 0.015166363334655762 -0.37916276330947873
+value openscad most_way 0 0.11111111106872558 0.44444444437026975 0.44444444437026975 0.22222222213745116 0.44444444437026975 0.22222222213745116
+value openscad along 0 -2.285945453643799
+value formula curvatures 0 -4.0 0.0
+value formula mean 0 -2.0
+value formula gauss 0 0.0
+end
+case cylinder_of_100_km
+why A wall of 100 km radius: nearly flat, but still a cylinder.
+param what cylinder
+param u 0.7
+param v 4.0
+param way 1 2 3
+param radius 100000000.0
+param origin 0 0 0
+param z 0 0 1
+param x 1 0 0
+kind numbers
+how openscad exact
+value opencascade point 0 76484218.72844885 64421768.7237691 4.0
+value opencascade normal 0 0.7648421872844885 0.644217687237691 -0.0
+value opencascade curvatures 0 -1e-08 0.0
+value opencascade mean 0 -5e-09
+value opencascade gauss 0 -0.0
+value opencascade even 0 0.0
+value opencascade least_way 0 0.41501642854987947 0.5849835714501206 0.0 -0.4927248649942301 0.0 -0.0
+value opencascade most_way 0 0.0 0.0 1.0 0.0 0.0 0.0
+value opencascade along 0 -8.013564463115143e-10
+value openscad point 0 76484218.72138977 64421768.72253418 3.9958953857421875
+value openscad normal 0 0.7648421869277954 0.6442176866531372 0.0
+value openscad curvatures 0 -9.918212890625e-09 0.0
+value openscad mean 0 -4.9591064453125e-09
+value openscad gauss 0 0.0
+value openscad least_way 0 0.4150164284706116 0.584983571434021 0.0 -0.4927248649597168 0.0 0.0
+value openscad most_way 0 0.0 0.0 1.0 0.0 0.0 0.0
+value openscad along 0 -7.62939453125e-10
+value formula curvatures 0 -1e-08 0.0
+value formula mean 0 -5e-09
+value formula gauss 0 -0.0
+end
+case cone_wall
+why The curvature across a cone is cos(angle) / distance from the axis.
+param what cone
+param u 1.1
+param v 3.0
+param way 1 2 3
+param radius 4
+param angle 0.5
+param origin 1 2 3
+param z 1 2 2
+param x 2 1 -2
+kind numbers
+how openscad exact
+value opencascade point 0 0.35490047847025563 8.202886078786891 1.6196636819779813
+value opencascade normal 0 -0.4158351741441181 0.3344776818441097 -0.8456984026783552
+value opencascade curvatures 0 -0.1556298922499087 0.0
+value opencascade mean 0 -0.07781494612495435
+value opencascade gauss 0 -0.0
+value opencascade even 0 0.0
+value opencascade least_way 0 0.8037761794753733 2.8390719755673753e-05 0.19619542980487092 -0.004777005783728072 0.0023601121721083624 -0.39711108395395855
+value opencascade most_way 0 0.023304928469157646 0.8880962896284348 0.08859878190240751 0.14386459086069436 0.2805071290950143 0.045439941402802296
+value opencascade along 0 -0.0034762929589916133
+value openscad point 0 0.35490047454833984 8.202886075973511 1.6196636772155761
+value openscad normal 0 -0.41583517360687255 0.3344776811599731 -0.8456984024047851
+value openscad curvatures 0 -0.1556298921585083 0.0
+value openscad mean 0 -0.07781494607925415
+value openscad gauss 0 0.0
+value openscad least_way 0 0.8037761794090271 2.839069366455078e-05 0.1961954298019409 -0.004777005767822266 0.002360112190246582 -0.39711108388900757
+value openscad most_way 0 0.023304928493499757 0.8880962895393372 0.08859878187179565 0.14386459093093873 0.28050712900161745 0.04543994140625
+value openscad along 0 -0.003476292896270752
+value formula curvatures 0 -0.1556298922499087 0.0
+value formula mean 0 -0.07781494612495435
+value formula gauss 0 -0.0
+end
+case cone_narrowing
+why A cone that narrows upwards.
+param what cone
+param u -2.0
+param v 1.0
+param way 1 2 3
+param radius 4
+param angle -0.9
+param origin 0 0 0
+param z 0 0 1
+param x 1 0 0
+kind numbers
+how openscad exact
+value opencascade point 0 -1.1401764904061102 -2.491331082690966 1.0
+value opencascade normal 0 -0.25868102186200653 -0.5652283446377088 0.7833269096274834
+value opencascade curvatures 0 -0.2268780526862723 0.0
+value opencascade mean 0 -0.11343902634313616
+value opencascade gauss 0 -0.0
+value opencascade even 0 0.0
+value opencascade least_way 0 0.826821810431806 0.17317818956819406 0.0 -0.37840124765396416 0.0 -0.0
+value opencascade most_way 0 0.10626231849662214 0.5073387288499214 0.3863989526534564 0.2321874018777112 0.44275857243891453 0.20263180543444506
+value opencascade along 0 -0.00010287632417892083
+value openscad point 0 -1.140176486968994 -2.491331081390381 1.0
+value openscad normal 0 -0.25868102169036866 -0.5652283439636231 0.7833269090652466
+value openscad curvatures 0 -0.22687805261611937 9.5367431640625e-11
+value openscad mean 0 -0.11343902626037598
+value openscad gauss 0 0.0
+value openscad least_way 0 0.8268218103408813 0.17317818956375122 0.0 -0.3784012475967407 0.0 0.0
+value openscad most_way 0 0.10626231842041016 0.5073387288093567 0.3863989525794983 0.23218740186691283 0.44275857238769534 0.20263180541992187
+value openscad along 0 -0.00010287618637084962
+value formula curvatures 0 -0.2268780526862723 0.0
+value formula mean 0 -0.11343902634313616
+value formula gauss 0 -0.0
+end
+case cone_behind_its_tip
+why Behind the tip our normal still points away from the axis.
+param what cone
+param u 0.4
+param v -20.0
+param way 1 2 3
+param radius 4
+param angle 0.5
+param origin 0 0 0
+param z 0 0 1
+param x 1 0 0
+kind numbers
+how openscad exact
+value opencascade point 0 -6.379314310423915 -2.697130830646544 -20.0
+value opencascade normal 0 -0.8083070667743452 -0.3417467464903276 0.479425538604203
+value opencascade curvatures 0 -0.12670751548541148 0.0
+value opencascade mean 0 -0.06335375774270574
+value opencascade gauss 0 -0.0
+value opencascade even 0 0.0
+value opencascade least_way 0 0.1516466453264173 0.8483533546735825 0.0 -0.3586780454497614 0.0 -0.0
+value opencascade most_way 0 0.19499304047623714 0.03485580658969304 0.7701511529340699 0.08244173521448896 0.16384211800235934 0.38752305084587396
+value opencascade along 0 -0.019103690389905163
+value openscad point 0 -6.379314308166504 -2.697130823135376 -20.0
+value openscad normal 0 -0.8083070659637451 -0.3417467460632324 0.47942553806304933
+value openscad curvatures 0 -0.12670751543045045 -1.71661376953125e-09
+value openscad mean 0 -0.06335375862121582
+value openscad gauss 0 1.9073486328125e-10
+value openscad least_way 0 0.1516466452598572 0.8483533546447753 0.0 -0.3586780453681946 0.0 0.0
+value openscad most_way 0 0.19499304046630858 0.03485580654144287 0.7701511528968811 0.08244173517227173 0.16384211797714232 0.3875230507850647
+value openscad along 0 -0.019103691864013672
+value formula curvatures 0 -0.1267075154854115 0.0
+value formula mean 0 -0.06335375774270575
+value formula gauss 0 -0.0
+end
+case sphere
+why All directions of a ball bend the same: -1/r.
+param what sphere
+param u 0.5
+param v 0.4
+param way 1 2 3
+param radius 8
+param origin 1 2 3
+param z 1 2 2
+param x 2 1 -2
+kind numbers
+how openscad exact
+value opencascade point 0 3.994325732221411 8.587477540442553 -0.4116202988494537
+value opencascade normal 0 0.37429071652767637 0.8234346925553192 -0.42645253735618166
+value opencascade curvatures 0 -0.12500000000000003 -0.125
+value opencascade mean 0 -0.125
+value opencascade gauss 0 0.015625
+value opencascade even 0 1.0
+value openscad point 0 3.994325723648071 8.587477531433105 -0.4116202926635742
+value openscad normal 0 0.37429071617126464 0.8234346923828125 -0.4264525365829468
+value openscad curvatures 0 -0.125 -0.125
+value openscad mean 0 -0.125
+value openscad gauss 0 0.015625
+value formula curvatures 0 -0.125 -0.125
+value formula mean 0 -0.125
+value formula gauss 0 0.015625
+end
+case sphere_near_the_pole
+why A thousandth of a radian from the pole.
+param what sphere
+param u 2.0
+param v 1.5697963267948967
+param way 1 2 3
+param radius 3
+param origin 0 0 0
+param z 0 0 1
+param x 1 0 0
+kind numbers
+how openscad exact
+value opencascade point 0 -0.0012484403015679583 0.002727891825828221 2.999998500000125
+value opencascade normal 0 -0.00041614676718931934 0.0009092972752760734 0.9999995000000417
+value opencascade curvatures 0 -0.3333333333333333 -0.3333333333333333
+value opencascade mean 0 -0.3333333333333333
+value opencascade gauss 0 0.1111111111111111
+value opencascade even 0 1.0
+value openscad point 0 -0.0012484359741210937 0.0027278900146484376 2.99999849319458
+value openscad normal 0 -0.00041614627838134765 0.000909296989440918 0.9999994993209839
+value openscad curvatures 0 -0.3333333333969116 -0.3333333333015442
+value openscad mean 0 -0.3333333333969116
+value openscad gauss 0 0.11111111106872558
+value formula curvatures 0 -0.3333333333333333 -0.3333333333333333
+value formula mean 0 -0.3333333333333333
+value formula gauss 0 0.1111111111111111
+end
+case torus_outside
+why Outside of the ring both curvatures are below 0.
+param what torus
+param u 0.9
+param v 0.3
+param way 1 2 3
+param major 10
+param minor 3
+param origin 1 2 3
+param z 1 2 2
+param x 2 1 -2
+kind numbers
+how openscad exact
+value opencascade point 0 -0.09158092569336329 11.975781282463553 -5.100149889640845
+value opencascade normal 0 -0.004489327771523452 0.893856219126039 -0.4483312452482679
+value opencascade curvatures 0 -0.33333333333333337 -0.07425274258875425
+value opencascade mean 0 -0.20379303796104378
+value opencascade gauss 0 0.02475091419625142
+value opencascade even 0 0.0
+value opencascade least_way 0 0.12271423221251757 0.17752088217370504 0.6997648856137775 0.14759518541481972 0.3524526632164092 0.29303772908513825
+value opencascade most_way 0 0.8772656137236421 0.023500177355997666 0.09923420892036 -0.1435823718665482 0.04829100857727643 -0.29505043499527284
+value opencascade along 0 -0.3314713879952288
+value openscad point 0 -0.09158092498779297 11.97578127861023 -5.100149888992309
+value openscad normal 0 -0.0044893274307250975 0.8938562183380127 -0.44833124446868894
+value openscad curvatures 0 -0.3333333333969116 -0.07425274248123169
+value openscad mean 0 -0.20379303798675538
+value openscad gauss 0 0.024750914192199706
+value openscad least_way 0 0.12271423206329346 0.17752088212966918 0.6997648856163025 0.14759518537521363 0.35245266323089597 0.29303772897720337
+value openscad most_way 0 0.877265613746643 0.02350017728805542 0.09923420877456665 -0.1435823718070984 0.04829100847244263 -0.29505043487548827
+value openscad along 0 -0.33147138814926147
+value formula curvatures 0 -0.3333333333333333 -0.07425274258875425
+value formula mean 0 -0.20379303796104378
+value formula gauss 0 0.024750914196251417
+end
+case torus_inside
+why Inside it bends like a saddle.
+param what torus
+param u 2.5
+param v 2.941592653589793
+param way 1 2 3
+param major 10
+param minor 3
+param origin 0 0 0
+param z 0 0 1
+param x 1 0 0
+kind numbers
+how openscad exact
+value opencascade point 0 -5.655913910524009 4.22509380242374 0.5960079923851845
+value opencascade normal 0 0.7851740816484426 -0.586542546205275 0.19866933079506147
+value opencascade curvatures 0 -0.3333333333333333 0.13882355602822422
+value opencascade mean 0 -0.09725488865255456
+value opencascade gauss 0 -0.04627451867607474
+value opencascade even 0 0.0
+value opencascade least_way 0 0.02533275423913788 0.014136748759419684 0.9605304970014423 -0.01892413226710319 0.11652801513743342 -0.15599000935872304
+value opencascade most_way 0 0.3581689072683868 0.6418310927316129 0.0 0.4794621373315691 -0.0 -0.0
+value opencascade along 0 -0.16948242840847924
+value openscad point 0 -5.655913906097412 4.225093793869019 0.5960079860687256
+value openscad normal 0 0.7851740808486939 -0.5865425453186035 0.19866933059692382
+value openscad curvatures 0 -0.33333333320617675 0.13882355604171753
+value openscad mean 0 -0.0972548885345459
+value openscad gauss 0 -0.04627451858520508
+value openscad least_way 0 0.025332754230499268 0.014136748695373536 0.9605304969787598 -0.0189241322517395 0.11652801513671875 -0.15599000930786133
+value openscad most_way 0 0.3581689072608948 0.6418310926437378 0.0 0.47946213731765747 0.0 0.0
+value openscad along 0 -0.16948242826461793
+value formula curvatures 0 -0.3333333333333333 0.13882355602822424
+value formula mean 0 -0.09725488865255454
+value formula gauss 0 -0.046274518676074745
+end
+case torus_on_top
+why On top the Gaussian curvature is 0.
+param what torus
+param u 1.0
+param v 1.5707963267948966
+param way 1 2 3
+param major 10
+param minor 3
+param origin 0 0 0
+param z 0 0 1
+param x 1 0 0
+kind numbers
+how openscad exact
+value opencascade point 0 5.403023058681398 8.414709848078965 3.0
+value opencascade normal 0 3.308397447266758e-17 5.152523740601808e-17 1.0
+value opencascade curvatures 0 -0.3333333333333333 -6.123233995736767e-18
+value opencascade mean 0 -0.16666666666666666
+value opencascade gauss 0 2.0410779985789228e-18
+value opencascade even 0 0.0
+value opencascade least_way 0 0.2919265817264289 0.708073418273571 3.749399456654644e-33 0.4546487134128408 -5.152523740601807e-17 -3.308397447266758e-17
+value opencascade most_way 0 0.7080734182735712 0.2919265817264289 0.0 -0.4546487134128409 0.0 -0.0
+value opencascade along 0 -0.32952100723147176
+value openscad point 0 5.403023052215576 8.414709844589233 3.0
+value openscad normal 0 0.0 0.0 1.0
+value openscad curvatures 0 -0.3333333333015442 0.0
+value openscad mean 0 -0.16666666660308838
+value openscad gauss 0 0.0
+value openscad least_way 0 0.29192658166885377 0.7080734182357789 0.0 0.45464871339797974 0.0 0.0
+value openscad most_way 0 0.7080734182357789 0.29192658166885377 0.0 -0.45464871339797974 0.0 0.0
+value openscad along 0 -0.32952100715637206
+value formula curvatures 0 -0.3333333333333333 -6.123233995736766e-18
+value formula mean 0 -0.16666666666666666
+value formula gauss 0 2.041077998578922e-18
+end
+case saddle_spline
+why The saddle z = x y / 10 as a spline of degree 1.
+param what spline
+param u 0.5
+param v 0.5
+param way 1 2 3
+param degree_u 1
+param degree_v 1
+param knots_u 0 0 1 1
+param knots_v 0 0 1 1
+param points -5 -5 2.5
+param points -5 5 -2.5
+param points 5 -5 -2.5
+param points 5 5 2.5
+param weights 1 1 1 1
+kind numbers
+how openscad exact
+value opencascade point 0 0.0 0.0 0.0
+value opencascade normal 0 0.0 0.0 1.0
+value opencascade curvatures 0 -0.1 0.1
+value opencascade mean 0 0.0
+value opencascade gauss 0 -0.01
+value opencascade even 0 0.0
+value opencascade least_way 0 0.4999999999999999 0.4999999999999999 0.0 -0.4999999999999999 0.0 -0.0
+value opencascade most_way 0 0.4999999999999999 0.4999999999999999 0.0 0.4999999999999999 0.0 0.0
+value opencascade along 0 0.08
+value openscad point 0 0.0 0.0 0.0
+value openscad normal 0 0.0 0.0 1.0
+value openscad curvatures 0 -0.1 0.1
+value openscad mean 0 0.0
+value openscad gauss 0 -0.01
+value openscad least_way 0 0.5 0.5 0.0 -0.5 0.0 0.0
+value openscad most_way 0 0.5 0.5 0.0 0.5 0.0 0.0
+value openscad along 0 0.08
+value formula curvatures 0 -0.1 0.1
+value formula mean 0 0.0
+value formula gauss 0 -0.010000000000000002
+end
+case wavy_spline
+why A cubic by quadratic spline, between the knots.
+param what spline
+param u 0.6
+param v 0.3
+param way 1 2 3
+param degree_u 3
+param degree_v 2
+param knots_u 0 0 0 0 1 2 2 2 2
+param knots_v 0 0 0 1 1 1
+param points 0 0 0
+param points 0 8 3
+param points 0 16 1
+param points 10 0 4
+param points 10 8 9
+param points 10 16 2
+param points 20 0 -2
+param points 20 8 1
+param points 20 16 6
+param points 30 0 3
+param points 30 8 -4
+param points 30 16 0
+param points 40 0 1
+param points 40 8 2
+param points 40 16 5
+param weights 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+kind numbers
+how openscad exact
+value opencascade point 0 13.68 4.8 3.37194
+value opencascade normal 0 0.20491385642815368 -0.21982154092738676 0.9537760751811987
+value opencascade curvatures 0 -0.04690036456621641 -0.04072301216550028
+value opencascade mean 0 -0.04381168836585835
+value opencascade gauss 0 0.0019099241167964294
+value opencascade even 0 0.0
+value opencascade least_way 0 0.9376769789864776 0.035154295663985265 0.027168725349536984 0.18155818284121245 -0.03090465019622831 -0.15961042669157668
+value opencascade most_way 0 0.020333332457264288 0.916524194480324 0.06314247306241176 -0.13651370316380249 0.24056517674223443 -0.03583150704271135
+value opencascade along 0 -0.0413498201556414
+value openscad point 0 13.68 4.8 3.371939992904663
+value openscad normal 0 0.20491385555267333 -0.21982154083251954 0.9537760744094849
+value openscad curvatures 0 -0.04690036449432373 -0.04072301216125488
+value openscad mean 0 -0.043811688327789304
+value openscad gauss 0 0.001909924030303955
+value openscad least_way 0 0.9376769788742065 0.03515429573059082 0.027168725299835206 0.18155818300247192 -0.03090465021133423 -0.1596104266166687
+value openscad most_way 0 0.020333332443237304 0.9165241943359375 0.06314247303009034 -0.13651370334625243 0.24056517667770386 -0.03583150701522827
+value openscad along 0 -0.04134982013702392
+end
+case wavy_spline_with_weights
+why The same with unlike weights.
+param what spline
+param u 1.4
+param v 0.8
+param way 1 2 3
+param degree_u 3
+param degree_v 2
+param knots_u 0 0 0 0 1 2 2 2 2
+param knots_v 0 0 0 1 1 1
+param points 0 0 0
+param points 0 8 3
+param points 0 16 1
+param points 10 0 4
+param points 10 8 9
+param points 10 16 2
+param points 20 0 -2
+param points 20 8 1
+param points 20 16 6
+param points 30 0 3
+param points 30 8 -4
+param points 30 16 0
+param points 40 0 1
+param points 40 8 2
+param points 40 16 5
+param weights 1 2 1 0.5 3 1 1 0.7 1 2 1 1 1 1.5 1
+kind numbers
+how openscad exact
+value opencascade point 0 26.196711680722277 12.473783886153344 1.4680096160535536
+value opencascade normal 0 0.18774498837351106 -0.17534602361665008 0.9664396470253378
+value opencascade curvatures 0 0.035478565050339715 0.049140851590051375
+value opencascade mean 0 0.04230970832019555
+value opencascade gauss 0 0.0017434468997667278
+value opencascade even 0 0.0
+value opencascade least_way 0 0.2648576931225136 0.6732188424247861 0.06192346445270021 -0.4222643598164992 0.20417649976865415 -0.12806602182115345
+value opencascade most_way 0 0.6998941262181168 0.29603492957704297 0.004070944204840378 0.4551846969817485 -0.03471515059728234 -0.05337817847331869
+value opencascade along 0 0.04178192315531138
+value openscad point 0 26.196711673736573 12.473783884048462 1.468009614944458
+value openscad normal 0 0.18774498748779297 -0.17534602355957032 0.9664396467208862
+value openscad curvatures 0 0.03547856502532959 0.04914085149765015
+value openscad mean 0 0.042309708309173584
+value openscad gauss 0 0.0017434468269348145
+value openscad least_way 0 0.26485769329071046 0.6732188422203064 0.06192346439361572 -0.42226435985565186 0.20417649974823 -0.12806602182388305
+value openscad most_way 0 0.699894126033783 0.29603492975234985 0.004070944118499756 0.45518469705581666 -0.03471515054702759 -0.05337817840576172
+value openscad along 0 0.04178192310333252
+end
+case pipe_with_weights
+why A quarter cylinder of radius 6 as a spline with weights.
+param what spline
+param u 0.3
+param v 0.6
+param way 1 2 3
+param degree_u 2
+param degree_v 1
+param knots_u 0 0 0 1 1 1
+param knots_v 0 0 1 1
+param points 6 0 0
+param points 6 0 10
+param points 6 6 0
+param points 6 6 10
+param points 0 6 0
+param points 0 6 10
+param weights 1 1 0.7071067811865476 0.7071067811865476 1 1
+kind numbers
+how openscad exact
+value opencascade point 0 5.384253899972236 2.6476045665155072 6.0
+value opencascade normal 0 0.8973756499953727 0.4412674277525846 -0.0
+value opencascade curvatures 0 -0.16666666666666669 0.0
+value opencascade mean 0 -0.08333333333333333
+value opencascade gauss 0 -0.0
+value opencascade even 0 0.0
+value opencascade least_way 0 0.19471694279538243 0.8052830572046173 6.847750913376838e-34 -0.39598264480126166 -2.3482712344403087e-17 1.1547177676285342e-17
+value opencascade most_way 0 0.0 0.0 1.0 0.0 0.0 0.0
+value opencascade along 0 -0.02818704394763832
+value openscad point 0 5.38425389289856 2.647604560852051 6.0
+value openscad normal 0 0.8973756494522095 0.441267427444458 0.0
+value openscad curvatures 0 -0.16666666660308838 0.0
+value openscad mean 0 -0.08333333330154419
+value openscad gauss 0 0.0
+value openscad least_way 0 0.19471694278717042 0.8052830571174622 0.0 -0.3959826447486877 0.0 0.0
+value openscad most_way 0 0.0 0.0 1.0 0.0 0.0 0.0
+value openscad along 0 -0.02818704385757446
+value formula curvatures 0 -0.16666666666666666 0.0
+value formula mean 0 -0.08333333333333333
+value formula gauss 0 -0.0
+end
+case umbilic_of_a_bowl
+why The bottom of z = (x^2 + y^2) / 10: both curvatures are 1/5.
+param what spline
+param u 0.5
+param v 0.5
+param way 1 2 3
+param degree_u 2
+param degree_v 2
+param knots_u 0 0 0 1 1 1
+param knots_v 0 0 0 1 1 1
+param points -5 -5 5.0
+param points -5 0 0.0
+param points -5 5 5.0
+param points 0 -5 0.0
+param points 0 0 -5.0
+param points 0 5 0.0
+param points 5 -5 5.0
+param points 5 0 0.0
+param points 5 5 5.0
+param weights 1 1 1 1 1 1 1 1 1
+kind numbers
+how openscad exact
+value opencascade point 0 0.0 0.0 0.0
+value opencascade normal 0 0.0 0.0 1.0
+value opencascade curvatures 0 0.2 0.2
+value opencascade mean 0 0.2
+value opencascade gauss 0 0.04000000000000001
+value opencascade even 0 1.0
+value openscad point 0 0.0 0.0 0.0
+value openscad normal 0 0.0 0.0 1.0
+value openscad curvatures 0 0.19999999990463257 0.2
+value openscad mean 0 0.2
+value openscad gauss 0 0.04
+value formula curvatures 0 0.2 0.2
+value formula mean 0 0.2
+value formula gauss 0 0.04000000000000001
+end
+case bowl_off_the_middle
+why Away from the bottom of the same bowl the directions are along and across.
+param what spline
+param u 0.8
+param v 0.6
+param way 1 2 3
+param degree_u 2
+param degree_v 2
+param knots_u 0 0 0 1 1 1
+param knots_v 0 0 0 1 1 1
+param points -5 -5 5.0
+param points -5 0 0.0
+param points -5 5 5.0
+param points 0 -5 0.0
+param points 0 0 -5.0
+param points 0 5 0.0
+param points 5 -5 5.0
+param points 5 0 0.0
+param points 5 5 5.0
+param weights 1 1 1 1 1 1 1 1 1
+kind numbers
+how openscad exact
+value opencascade point 0 3.0000000000000004 0.9999999999999998 1.0000000000000002
+value opencascade normal 0 -0.50709255283711 -0.16903085094570328 0.8451542547285166
+value opencascade curvatures 0 0.12073632210407383 0.1690308509457033
+value opencascade mean 0 0.14488358652488856
+value opencascade gauss 0 0.020408163265306128
+value opencascade even 0 0.0
+value opencascade least_way 0 0.6428571428571427 0.07142857142857144 0.28571428571428575 0.21428571428571427 0.14285714285714288 0.42857142857142855
+value opencascade most_way 0 0.09999999999999996 0.8999999999999999 1.7749370367472768e-33 -0.29999999999999993 -3.996802888650564e-17 1.3322676295501878e-17
+value opencascade along 0 0.1315716330621317
+value openscad point 0 3.0 1.0 1.0
+value openscad normal 0 -0.5070925521850586 -0.16903085041046143 0.8451542539596557
+value openscad curvatures 0 0.12073632202148438 0.16903085088729858
+value openscad mean 0 0.1448835865020752
+value openscad gauss 0 0.020408163261413575
+value openscad least_way 0 0.642857142829895 0.0714285714149475 0.28571428565979 0.21428571424484252 0.142857142829895 0.42857142848968505
+value openscad most_way 0 0.1 0.8999999999046325 0.0 -0.3 0.0 0.0
+value openscad along 0 0.13157163305282593
+end
+case long_and_narrow_spline
+why A strip of the bowl whose u runs over 1 and v over 100 million.
+param what spline
+param u 0.8
+param v 60000000.0
+param way 1 2 3
+param degree_u 2
+param degree_v 2
+param knots_u 0 0 0 1 1 1
+param knots_v 0 0 0 100000000.0 100000000.0 100000000.0
+param points -5 -5 5.0
+param points -5 0 0.0
+param points -5 5 5.0
+param points 0 -5 0.0
+param points 0 0 -5.0
+param points 0 5 0.0
+param points 5 -5 5.0
+param points 5 0 0.0
+param points 5 5 5.0
+param weights 1 1 1 1 1 1 1 1 1
+kind numbers
+how openscad exact
+value opencascade point 0 3.0000000000000004 1.0 0.9999999999999998
+value opencascade normal 0 -0.50709255283711 -0.16903085094570316 0.8451542547285165
+value opencascade curvatures 0 0.1207363221040738 0.1690308509457033
+value opencascade mean 0 0.14488358652488856
+value opencascade gauss 0 0.020408163265306124
+value opencascade even 0 0.0
+value opencascade least_way 0 0.6428571428571431 0.07142857142857131 0.28571428571428586 0.21428571428571416 0.1428571428571428 0.42857142857142877
+value opencascade most_way 0 0.09999999999999983 0.9000000000000001 0.0 -0.29999999999999977 0.0 -0.0
+value opencascade along 0 0.1315716330621317
+value openscad point 0 3.0 1.0 1.0
+value openscad normal 0 -0.5070925521850586 -0.16903085041046143 0.8451542539596557
+value openscad curvatures 0 0.12073634700775146 0.16903116273880006
+value openscad mean 0 0.14488375492095948
+value openscad gauss 0 0.020408205127716066
+value openscad least_way 0 0.6428580694198608 0.07142764472961426 0.28571428565979 0.2142844787597656 0.1428562162399292 0.42857173738479615
+value openscad most_way 0 0.09999907331466674 0.9000009265899658 0.0 -0.2999987645149231 9.265899658203125e-07 -3.0879974365234373e-07
+value openscad along 0 0.13157179594039917
+end
+case tip_of_a_cone
+why The tip has no normal.
+param what cone
+param u 1.0
+param v 0.0
+param way 1 2 3
+param radius 0.0
+param angle 0.6
+param origin 0 0 0
+param z 0 0 1
+param x 1 0 0
+kind refused
+refused OpenCascade: no curvature here
+cannot openscad only OpenCascade can refuse
+end

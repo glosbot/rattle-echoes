@@ -1,0 +1,34 @@
+OK    mould_chess_pawn | Pawn before the mould | before solid, 26653.494996 mm3, 6349.564342 mm2, 10 faces, 9 edges
+OK    mould_chess_pawn | Lower half | result solid, 128965.411828 mm3, 20387.004766 mm2, 20 faces, 43 edges
+OK    mould_chess_pawn | Upper half | result solid, 128965.411828 mm3, 20387.004766 mm2, 20 faces, 43 edges
+OK    mould_chess_pawn | Pins | result solid, 735.132681 mm3, 603.185789 mm2, 6 faces, 4 edges
+OK    mould_chess_pawn | Pawn | result solid, 26653.494996 mm3, 6349.564342 mm2, 20 faces, 36 edges
+OK    mould_chess_pawn | Parting line | mark solid, 319.217170 mm3, 967.466751 mm2, 54 faces, 36 edges
+NOTE  mould_chess_pawn | Parting lines 1.000000 
+NOTE  mould_chess_pawn | Length of the parting line 207.367308 mm
+NOTE  mould_chess_pawn | The two halves and the pawn 285376.000000 mm³, expected 285376.000000
+OK    mould_grip_pad | Grip before the mould | before solid, 50366.430662 mm3, 9535.852545 mm2, 12 faces, 30 edges
+OK    mould_grip_pad | Parting surface | tool surface, 0.000000 mm3, 1056981.430542 mm2, 8 faces, 24 edges
+OK    mould_grip_pad | Lower half | result solid, 159036.000000 mm3, 23594.454969 mm2, 10 faces, 24 edges
+OK    mould_grip_pad | Upper half | result solid, 122357.569338 mm3, 27161.861765 mm2, 20 faces, 54 edges
+OK    mould_grip_pad | Grip | result solid, 50366.430662 mm3, 9535.852545 mm2, 12 faces, 30 edges
+OK    mould_grip_pad | Parting line | mark solid, 364.878431 mm3, 1079.454933 mm2, 36 faces, 24 edges
+NOTE  mould_grip_pad | Length of the parting line 237.029412 mm, expected 237.029412
+NOTE  mould_grip_pad | The two halves and the grip 331760.000000 mm³, expected 331760.000000
+OK    mould_gear_shrink | Gear | result solid, 25287.107204 mm3, 8443.928512 mm2, 61 faces, 172 edges
+OK    mould_gear_shrink | Gear in the size of the mould | tool solid, 43538.407720 mm3, 11841.846603 mm2, 61 faces, 172 edges
+OK    mould_gear_shrink | Cavity half | result solid, 168141.592280 mm3, 30541.628471 mm2, 67 faces, 184 edges
+NOTE  mould_gear_shrink | Volume of the cavity 43538.407720 mm³, expected 43538.407720
+NOTE  mould_gear_shrink | Volume of the gear 25287.107204 mm³
+OK    mould_soap_bar | Soap before the mould | before solid, 131505.837720 mm3, 16607.857895 mm2, 10 faces, 24 edges
+OK    mould_soap_bar | Wavy surface | tool surface, 0.000000 mm3, 11436.764615 mm2, 3 faces, 10 edges
+OK    mould_soap_bar | Lower half | result solid, 138190.902350 mm3, 30856.255491 mm2, 22 faces, 52 edges
+OK    mould_soap_bar | Guide pins | result solid, 1300.619359 mm3, 980.176908 mm2, 6 faces, 4 edges
+OK    mould_soap_bar | Upper half | result solid, 119496.445900 mm3, 27904.212466 mm2, 22 faces, 52 edges
+OK    mould_soap_bar | Soap, lower side | result solid, 67056.678872 mm3, 13826.952060 mm2, 12 faces, 30 edges
+OK    mould_soap_bar | Soap, upper side | result solid, 64449.158848 mm3, 12702.200003 mm2, 12 faces, 30 edges
+NOTE  mould_soap_bar | The two halves and the soap 390720.000000 mm³, expected 390720.000000
+EQUAL   mould_chess_pawn | 5 solids, 285319.451211 mm3, 47726.762134 mm2
+EQUAL   mould_gear_shrink | 2 solids, 193428.699484 mm3, 38985.556983 mm2
+EQUAL   mould_grip_pad | 3 solids, 331760.000000 mm3, 60292.169452 mm2
+EQUAL   mould_soap_bar | 6 solids, 390493.805335 mm3, 86269.796929 mm2

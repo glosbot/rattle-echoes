@@ -1,0 +1,65 @@
+OK    3mf_house_sign | As it lies on the print bed | before solid, 58116.353247 mm3, 33521.439903 mm2, 61 faces, 162 edges
+OK    3mf_house_sign | Sign plate | result solid, 54244.353247 mm3, 28617.439903 mm2, 35 faces, 96 edges
+OK    3mf_house_sign | House number | result solid, 3872.000000 mm3, 4904.000000 mm2, 26 faces, 66 edges
+OK    3mf_house_sign | Painted face of the rim | result solid, 401.600000 mm3, 4180.752900 mm2, 18 faces, 48 edges
+OK    3mf_house_sign | Screws | result solid, 215.878072 mm3, 388.180074 mm2, 30 faces, 72 edges
+NOTE  3mf_house_sign | Size of the file 2717.000000 bytes
+NOTE  3mf_house_sign | Triangles in the file 212.000000 
+NOTE  3mf_house_sign | Objects in the file 2.000000 , expected 2.000000
+NOTE  3mf_house_sign | Colours in the file 7.000000 , expected 7.000000
+NOTE  3mf_house_sign | Volume of the plate in the file 54244.353280 mm³, expected 54244.353247
+NOTE  3mf_house_sign | Volume of the number in the file 3872.000000 mm³, expected 3872.000000
+NOTE  3mf_house_sign | Painted area in the file 2008.000000 mm², expected 2008.000000
+OK    3mf_car_kit | Print bed | result solid, 85455.600000 mm3, 59977.400000 mm2, 6 faces, 12 edges
+OK    3mf_car_kit | On the bed: Chassis | result solid, 32021.417353 mm3, 15971.746013 mm2, 52 faces, 144 edges
+OK    3mf_car_kit | On the bed: Cab | result solid, 70320.000000 mm3, 19361.427915 mm2, 34 faces, 90 edges
+OK    3mf_car_kit | On the bed: Wheel | result solid, 20268.514195 mm3, 10398.286020 mm2, 304 faces, 864 edges
+OK    3mf_car_kit | On the bed: Axle | result solid, 2496.000000 mm3, 2680.049346 mm2, 56 faces, 144 edges
+OK    3mf_car_kit | On the bed: painted hubs | result solid, 434.325292 mm3, 5889.731388 mm2, 304 faces, 864 edges
+OK    3mf_car_kit | Car: Chassis | result solid, 16010.708677 mm3, 7985.873006 mm2, 26 faces, 72 edges
+OK    3mf_car_kit | Car: Cab | result solid, 35160.000000 mm3, 9680.713957 mm2, 17 faces, 45 edges
+OK    3mf_car_kit | Car: Wheel | result solid, 10134.257098 mm3, 5199.143010 mm2, 152 faces, 432 edges
+OK    3mf_car_kit | Car: Axle | result solid, 1248.000000 mm3, 1340.024673 mm2, 28 faces, 72 edges
+OK    3mf_car_kit | Car: painted hubs | result solid, 217.162646 mm3, 2944.865694 mm2, 152 faces, 432 edges
+NOTE  3mf_car_kit | Size of the file 3770.000000 bytes
+NOTE  3mf_car_kit | Triangles in the file 352.000000 
+NOTE  3mf_car_kit | Objects in the file 4.000000 , expected 4.000000
+NOTE  3mf_car_kit | Places in the file 16.000000 , expected 16.000000
+NOTE  3mf_car_kit | Pairs of parts that stand in each other's way 0.000000 , expected 0.000000
+NOTE  3mf_car_kit | Lowest point of the lowest part 0.000000 mm, expected 0.000000
+NOTE  3mf_car_kit | Lowest point of the highest part 0.000000 mm, expected 0.000000
+NOTE  3mf_car_kit | Plastic on the plate, from the triangles 125105.930738 mm³, expected 125105.931549
+OK    3mf_jigsaw | Piece A1 | result solid, 8463.360000 mm3, 4014.914420 mm2, 26 faces, 72 edges
+OK    3mf_jigsaw | Piece A1: top face | result solid, 564.224000 mm3, 2900.706295 mm2, 26 faces, 72 edges
+OK    3mf_jigsaw | Piece B1 | result solid, 11304.960000 mm3, 5079.011631 mm2, 36 faces, 102 edges
+OK    3mf_jigsaw | Piece B1: top face | result solid, 753.664000 mm3, 3855.699442 mm2, 36 faces, 102 edges
+OK    3mf_jigsaw | Piece C1 | result solid, 7895.040000 mm3, 3942.371631 mm2, 36 faces, 102 edges
+OK    3mf_jigsaw | Piece C1: top face | result solid, 526.336000 mm3, 2719.059442 mm2, 36 faces, 102 edges
+OK    3mf_jigsaw | Piece D1 | result solid, 10736.640000 mm3, 4772.674420 mm2, 26 faces, 72 edges
+OK    3mf_jigsaw | Piece D1: top face | result solid, 715.776000 mm3, 3658.466295 mm2, 26 faces, 72 edges
+OK    3mf_jigsaw | Piece A2 | result solid, 11304.960000 mm3, 5079.011631 mm2, 36 faces, 102 edges
+OK    3mf_jigsaw | Piece A2: top face | result solid, 753.664000 mm3, 3855.699442 mm2, 36 faces, 102 edges
+OK    3mf_jigsaw | Piece B2 | result solid, 7326.720000 mm3, 3869.828841 mm2, 46 faces, 132 edges
+OK    3mf_jigsaw | Piece B2: top face | result solid, 488.448000 mm3, 2537.412589 mm2, 46 faces, 132 edges
+OK    3mf_jigsaw | Piece C2 | result solid, 11873.280000 mm3, 5385.348841 mm2, 46 faces, 132 edges
+OK    3mf_jigsaw | Piece C2: top face | result solid, 791.552000 mm3, 4052.932589 mm2, 46 faces, 132 edges
+OK    3mf_jigsaw | Piece D2 | result solid, 7895.040000 mm3, 3942.371631 mm2, 36 faces, 102 edges
+OK    3mf_jigsaw | Piece D2: top face | result solid, 526.336000 mm3, 2719.059442 mm2, 36 faces, 102 edges
+OK    3mf_jigsaw | Piece A3 | result solid, 8463.360000 mm3, 4014.914420 mm2, 26 faces, 72 edges
+OK    3mf_jigsaw | Piece A3: top face | result solid, 564.224000 mm3, 2900.706295 mm2, 26 faces, 72 edges
+OK    3mf_jigsaw | Piece B3 | result solid, 11304.960000 mm3, 5079.011631 mm2, 36 faces, 102 edges
+OK    3mf_jigsaw | Piece B3: top face | result solid, 753.664000 mm3, 3855.699442 mm2, 36 faces, 102 edges
+OK    3mf_jigsaw | Piece C3 | result solid, 7895.040000 mm3, 3942.371631 mm2, 36 faces, 102 edges
+OK    3mf_jigsaw | Piece C3: top face | result solid, 526.336000 mm3, 2719.059442 mm2, 36 faces, 102 edges
+OK    3mf_jigsaw | Piece D3 | result solid, 10736.640000 mm3, 4772.674420 mm2, 26 faces, 72 edges
+OK    3mf_jigsaw | Piece D3: top face | result solid, 715.776000 mm3, 3658.466295 mm2, 26 faces, 72 edges
+OK    3mf_jigsaw | Tray | result solid, 92892.000000 mm3, 55824.000000 mm2, 11 faces, 24 edges
+NOTE  3mf_jigsaw | Size of the file 9203.000000 bytes
+NOTE  3mf_jigsaw | Triangles in the file 1532.000000 
+NOTE  3mf_jigsaw | Objects in the file 13.000000 , expected 13.000000
+NOTE  3mf_jigsaw | Volume of all pieces 115200.000000 mm³, expected 115200.000000
+NOTE  3mf_jigsaw | Painted area 19200.000000 mm², expected 19200.000000
+NOTE  3mf_jigsaw | Height of the loose piece in the file 28.000000 mm, expected 28.000000
+EQUAL   3mf_car_kit | 37 solids, 273765.985264 mm3, 141429.261022 mm2
+EQUAL   3mf_house_sign | 6 solids, 58733.831319 mm3, 38090.372878 mm2
+EQUAL   3mf_jigsaw | 25 solids, 215772.000000 mm3, 149151.472157 mm2

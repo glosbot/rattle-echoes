@@ -1,0 +1,59 @@
+OK    dimensions_candle_holder | Rough drawing | mark solid, 168.320709 mm3, 688.990801 mm2, 30 faces, 20 edges
+OK    dimensions_candle_holder | Rough drawing at its place | before solid, 107.725254 mm3, 548.679367 mm2, 30 faces, 20 edges
+OK    dimensions_candle_holder | Holder | result solid, 34976.092238 mm3, 11260.520332 mm2, 11 faces, 27 edges
+OK    dimensions_candle_holder | Candle | result solid, 17264.685260 mm3, 3946.405860 mm2, 3 faces, 2 edges
+OK    dimensions_candle_holder | Wick | result solid, 4.410796 mm3, 16.964600 mm2, 3 faces, 2 edges
+OK    dimensions_candle_holder | Flame | result solid, 174.132198 mm3, 169.205177 mm2, 3 faces, 2 edges
+OK    dimensions_candle_holder | Dimension lines | mark solid, 67.404708 mm3, 353.606027 mm2, 15 faces, 12 edges
+NOTE  dimensions_candle_holder | Total height, only measured 67.168040 mm, expected 67.168040
+NOTE  dimensions_candle_holder | Length of the slope of the foot, only measured 25.723953 mm, expected 25.723953
+NOTE  dimensions_candle_holder | Wall beside the candle, only measured 8.000000 mm, expected 8.000000
+NOTE  dimensions_candle_holder | Directions that can still move 0.000000 , expected 0.000000
+OK    dimensions_porthole | Card with the rough drawing | result solid, 19299.047780 mm3, 32764.378745 mm2, 10 faces, 24 edges
+OK    dimensions_porthole | Rough drawing | mark solid, 1370.383977 mm3, 4987.015788 mm2, 26 faces, 24 edges
+OK    dimensions_porthole | Rough drawing behind the porthole | before solid, 724.831194 mm3, 3626.166591 mm2, 26 faces, 24 edges
+OK    dimensions_porthole | Brass ring | result solid, 29855.282785 mm3, 14162.085767 mm2, 20 faces, 37 edges
+OK    dimensions_porthole | Glass | result solid, 9891.945355 mm3, 8177.691341 mm2, 3 faces, 2 edges
+OK    dimensions_porthole | Bolt heads | result solid, 798.969844 mm3, 1196.318482 mm2, 30 faces, 20 edges
+OK    dimensions_porthole | Hull plate | result solid, 43638.241960 mm3, 25162.391742 mm2, 7 faces, 14 edges
+OK    dimensions_porthole | Dimension lines | mark solid, 74.141587 mm3, 402.623720 mm2, 10 faces, 8 edges
+NOTE  dimensions_porthole | Radius of the glass 35.000000 mm, expected 35.000000
+NOTE  dimensions_porthole | Radius of the rim 49.000000 mm, expected 49.000000
+NOTE  dimensions_porthole | Radius of the bolt circle 40.000000 mm, expected 40.000000
+NOTE  dimensions_porthole | Hinge edge left of the centre 61.000000 mm, expected 61.000000
+NOTE  dimensions_porthole | Height of the upper hinge end 13.000000 mm, expected 13.000000
+NOTE  dimensions_porthole | Directions that can still move 0.000000 , expected 0.000000
+OK    dimensions_oval_mirror | Rough drawing | mark solid, 399.376519 mm3, 1455.152635 mm2, 7 faces, 6 edges
+OK    dimensions_oval_mirror | Rough drawing behind the mirror | before solid, 211.240473 mm3, 1057.915781 mm2, 7 faces, 6 edges
+OK    dimensions_oval_mirror | Frame | result solid, 30875.594246 mm3, 12951.801548 mm2, 4 faces, 4 edges
+OK    dimensions_oval_mirror | Glass | result solid, 11623.687248 mm3, 12201.228620 mm2, 3 faces, 2 edges
+OK    dimensions_oval_mirror | Brass strip | result solid, 941.309881 mm3, 2146.417128 mm2, 4 faces, 4 edges
+OK    dimensions_oval_mirror | Eye | result solid, 161.729190 mm3, 254.845996 mm2, 4 faces, 4 edges
+OK    dimensions_oval_mirror | Stem | result solid, 42.179023 mm3, 72.570790 mm2, 3 faces, 2 edges
+OK    dimensions_oval_mirror | Dimension lines | mark solid, 100.100061 mm3, 540.436612 mm2, 15 faces, 12 edges
+NOTE  dimensions_oval_mirror | Half height that the solver found 58.375072 mm
+NOTE  dimensions_oval_mirror | Length around the glass, added up in small pieces 290.000000 mm, expected 290.000000
+NOTE  dimensions_oval_mirror | Height of the hook above the middle 82.375072 mm, expected 82.375072
+NOTE  dimensions_oval_mirror | Longest way from the hook to the glass 140.750144 mm, expected 140.750144
+NOTE  dimensions_oval_mirror | Directions that can still move 0.000000 , expected 0.000000
+OK    dimensions_sundial | Sheet with the rough drawing | result solid, 11724.647780 mm3, 20005.978745 mm2, 10 faces, 24 edges
+OK    dimensions_sundial | Rays as they were drawn | mark solid, 336.608556 mm3, 1511.306166 mm2, 36 faces, 24 edges
+OK    dimensions_sundial | Pointer as it was drawn | mark solid, 56.158405 mm3, 253.409946 mm2, 9 faces, 6 edges
+OK    dimensions_sundial | Rays as they were drawn, above the dial | before solid, 149.603803 mm3, 1004.144524 mm2, 36 faces, 24 edges
+OK    dimensions_sundial | Dial | result solid, 47516.588886 mm3, 20734.511514 mm2, 3 faces, 2 edges
+OK    dimensions_sundial | Column | result solid, 21520.537996 mm3, 4305.866891 mm2, 3 faces, 2 edges
+OK    dimensions_sundial | Foot | result solid, 17164.800000 mm3, 6038.400000 mm2, 6 faces, 12 edges
+OK    dimensions_sundial | Hour lines | result solid, 214.459118 mm3, 1103.176154 mm2, 66 faces, 132 edges
+OK    dimensions_sundial | Studs | result solid, 106.160699 mm3, 309.635372 mm2, 33 faces, 22 edges
+OK    dimensions_sundial | Pointer | result solid, 515.560151 mm3, 783.397253 mm2, 5 faces, 9 edges
+OK    dimensions_sundial | Dimension lines | mark solid, 35.946947 mm3, 184.368638 mm2, 10 faces, 8 edges
+NOTE  dimensions_sundial | End of the line 1 hours after noon, to the east 8.983385 mm, expected 8.983385
+NOTE  dimensions_sundial | End of the line 3 hours after noon, to the east 27.437748 mm, expected 27.437748
+NOTE  dimensions_sundial | End of the line 5 hours after noon, to the east 43.273076 mm, expected 43.273076
+NOTE  dimensions_sundial | Directions that can still move 0.000000 , expected 0.000000
+NOTE  dimensions_sundial | Height of the tip 26.753214 mm, expected 26.753214
+NOTE  dimensions_sundial | Length of the base 24.088702 mm, expected 24.088702
+EQUAL   dimensions_candle_holder | 4 solids, 52419.320494 mm3, 15393.095974 mm2
+EQUAL   dimensions_oval_mirror | 5 solids, 43644.503873 mm3, 27626.854771 mm2
+EQUAL   dimensions_porthole | 14 solids, 103483.487723 mm3, 81462.866077 mm2
+EQUAL   dimensions_sundial | 27 solids, 98762.754628 mm3, 53280.965928 mm2

@@ -1,0 +1,46 @@
+OK    construction_flange | Plane across the path | result solid, 4326.400000 mm3, 21798.400000 mm2, 6 faces, 12 edges
+OK    construction_flange | Path | mark solid, 439.400372 mm3, 1110.564646 mm2, 9 faces, 6 edges
+OK    construction_flange | Pipe, first piece | result solid, 24838.216917 mm3, 20302.542524 mm2, 6 faces, 6 edges
+OK    construction_flange | First flange | result solid, 24732.973564 mm3, 9115.331084 mm2, 8 faces, 12 edges
+OK    construction_flange | Gasket | result solid, 4302.411139 mm3, 4823.915520 mm2, 4 faces, 4 edges
+OK    construction_flange | Second flange | result solid, 24732.973564 mm3, 9115.331084 mm2, 8 faces, 12 edges
+OK    construction_flange | Pipe, second piece | result solid, 22362.994938 mm3, 18322.364940 mm2, 6 faces, 6 edges
+OK    construction_flange | Bolts | result solid, 7980.147995 mm3, 4759.135879 mm2, 12 faces, 8 edges
+OK    construction_flange | Heads and nuts | result solid, 5297.616761 mm3, 3737.352759 mm2, 44 faces, 80 edges
+OK    construction_flange | Axes of the holes | mark solid, 307.876080 mm3, 1237.787506 mm2, 12 faces, 8 edges
+NOTE  construction_flange | Volume of the pipe up to the plane 24838.216917 mm³, expected 24838.216917
+OK    construction_birdhouse | Space above the left plane | tool solid, 24000000.000000 mm3, 560000.000000 mm2, 6 faces, 12 edges
+OK    construction_birdhouse | Walls | result solid, 336855.272692 mm3, 85655.173843 mm2, 17 faces, 34 edges
+OK    construction_birdhouse | Perch | result solid, 1727.407513 mm3, 964.234721 mm2, 3 faces, 2 edges
+OK    construction_birdhouse | Post | result solid, 43560.000000 mm3, 8888.000000 mm2, 6 faces, 12 edges
+OK    construction_birdhouse | Left board | result solid, 65663.363664 mm3, 21488.949263 mm2, 6 faces, 12 edges
+OK    construction_birdhouse | Right board | result solid, 60898.425461 mm3, 21400.709666 mm2, 7 faces, 15 edges
+OK    construction_birdhouse | Dark tiles | result solid, 17834.538885 mm3, 16757.900347 mm2, 24 faces, 48 edges
+OK    construction_birdhouse | Light tiles | result solid, 17834.538885 mm3, 16757.900347 mm2, 24 faces, 48 edges
+OK    construction_birdhouse | Ridge dowel | result solid, 4772.079241 mm3, 2803.871443 mm2, 3 faces, 2 edges
+OK    construction_birdhouse | Axes of ridge, entrance and perch | mark solid, 244.864482 mm3, 896.118288 mm2, 9 faces, 6 edges
+OK    construction_birdhouse | Ring around the entrance | result solid, 494.800843 mm3, 989.601686 mm2, 4 faces, 4 edges
+OK    construction_birdhouse | Left roof plane | result solid, 6938.566696 mm3, 34904.476258 mm2, 6 faces, 12 edges
+OK    construction_birdhouse | Right roof plane | result solid, 6938.566696 mm3, 34904.476258 mm2, 6 faces, 12 edges
+NOTE  construction_birdhouse | Height where the two planes meet 130.518182 mm, expected 130.518182
+NOTE  construction_birdhouse | Volume of the dowel 4772.079241 mm³, expected 4772.079241
+OK    construction_solar | Lawn | result solid, 600000.000000 mm3, 110800.000000 mm2, 6 faces, 12 edges
+OK    construction_solar | Stones | result solid, 14589.556283 mm3, 6005.779529 mm2, 9 faces, 6 edges
+OK    construction_solar | Posts | result solid, 10751.315459 mm3, 5160.065934 mm2, 9 faces, 6 edges
+OK    construction_solar | The three points | mark solid, 1145.110522 mm3, 763.407015 mm2, 3 faces, 0 edges
+OK    construction_solar | Bars | result solid, 9631.279790 mm3, 7854.859151 mm2, 6 faces, 9 edges
+OK    construction_solar | Back sheet | result solid, 33696.000000 mm3, 34752.000000 mm2, 6 faces, 12 edges
+OK    construction_solar | Rim | result solid, 10160.000000 mm3, 9144.000000 mm2, 10 faces, 24 edges
+OK    construction_solar | Cells | result solid, 18090.000000 mm3, 26676.000000 mm2, 90 faces, 180 edges
+OK    construction_solar | Plane square to the sun | result solid, 1881.600000 mm3, 6406.400000 mm2, 6 faces, 12 edges
+OK    construction_solar | Sunlight | result solid, 1015.530297 mm3, 886.838613 mm2, 4 faces, 3 edges
+OK    construction_solar | Line to the sun | mark solid, 87.727148 mm3, 391.170783 mm2, 3 faces, 2 edges
+OK    construction_solar | Axes of the posts | mark solid, 212.842902 mm3, 856.083998 mm2, 9 faces, 6 edges
+NOTE  construction_solar | Top 1 beside the plane 0.000000 mm, expected 0.000000
+NOTE  construction_solar | Top 2 beside the plane 0.000000 mm, expected 0.000000
+NOTE  construction_solar | Top 3 beside the plane 0.000000 mm, expected 0.000000
+NOTE  construction_solar | Tilt of the panel 24.078224 deg, expected 24.078224
+NOTE  construction_solar | Angle between the panel and the sun 36.795145 deg
+EQUAL   construction_birdhouse | 17 solids, 563517.561905 mm3, 245515.293658 mm2
+EQUAL   construction_flange | 18 solids, 118573.734877 mm3, 91974.373790 mm2
+EQUAL   construction_solar | 27 solids, 699815.306833 mm3, 207685.944091 mm2

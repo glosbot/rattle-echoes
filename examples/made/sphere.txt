@@ -1,0 +1,38 @@
+OK    sphere_bearing | Inner ring without groove | before solid, 56657.643331 mm3, 14283.439495 mm2, 4 faces, 4 edges
+OK    sphere_bearing | Outer ring without groove | before solid, 96471.122428 mm3, 24320.451032 mm2, 4 faces, 4 edges
+OK    sphere_bearing | Tool for the grooves | tool solid, 51803.579580 mm3, 12791.007304 mm2, 1 faces, 0 edges
+OK    sphere_bearing | Ball 1 | result solid, 2144.660585 mm3, 804.247719 mm2, 1 faces, 0 edges
+OK    sphere_bearing | Ball 2 | result solid, 2144.660585 mm3, 804.247719 mm2, 1 faces, 0 edges
+OK    sphere_bearing | Ball 3 | result solid, 2144.660585 mm3, 804.247719 mm2, 1 faces, 0 edges
+OK    sphere_bearing | Ball 4 | result solid, 2144.660585 mm3, 804.247719 mm2, 1 faces, 0 edges
+OK    sphere_bearing | Ball 5 | result solid, 2144.660585 mm3, 804.247719 mm2, 1 faces, 0 edges
+OK    sphere_bearing | Ball 6 | result solid, 2144.660585 mm3, 804.247719 mm2, 1 faces, 0 edges
+OK    sphere_bearing | Ball 7 | result solid, 2144.660585 mm3, 804.247719 mm2, 1 faces, 0 edges
+OK    sphere_bearing | Ball 8 | result solid, 2144.660585 mm3, 804.247719 mm2, 1 faces, 0 edges
+OK    sphere_bearing | Ball 9 | result solid, 2144.660585 mm3, 804.247719 mm2, 1 faces, 0 edges
+OK    sphere_bearing | Cage without pockets | before solid, 17371.750737 mm3, 8444.601053 mm2, 4 faces, 4 edges
+OK    sphere_bearing | Balls that make the pockets | tool solid, 22344.414386 mm3, 7980.147995 mm2, 9 faces, 0 edges
+OK    sphere_bearing | Cage | result solid, 12301.007044 mm3, 7711.965090 mm2, 21 faces, 56 edges
+OK    sphere_bearing | Inner ring | result solid, 37686.946281 mm3, 11458.766737 mm2, 8 faces, 18 edges
+OK    sphere_bearing | Outer ring | result solid, 65801.895228 mm3, 19392.376638 mm2, 8 faces, 18 edges
+NOTE  sphere_bearing | Volume of one ball 2144.660585 mm³, expected 2144.660585
+NOTE  sphere_bearing | Steel in the inner ring 37686.946281 mm³, expected 37686.946281
+NOTE  sphere_bearing | Steel in the outer ring 65801.895228 mm³, expected 65801.895228
+OK    sphere_ball_joint | The ball before the stud | before solid, 14137.166941 mm3, 2827.433388 mm2, 1 faces, 0 edges
+OK    sphere_ball_joint | Ball stud | result solid, 20952.735162 mm3, 5406.365934 mm2, 9 faces, 8 edges
+OK    sphere_ball_joint | Ball that hollows the liner | tool solid, 14421.799424 mm3, 2865.258164 mm2, 1 faces, 0 edges
+OK    sphere_ball_joint | Housing without its seat | before solid, 74710.404570 mm3, 12858.618189 mm2, 21 faces, 20 edges
+OK    sphere_ball_joint | Liner | result solid, 2580.881197 mm3, 2508.488337 mm2, 6 faces, 12 edges
+OK    sphere_ball_joint | Housing | result solid, 28068.171708 mm3, 9284.691126 mm2, 23 faces, 63 edges
+NOTE  sphere_ball_joint | Plastic in the liner 5161.762394 mm³, expected 5161.762394
+OK    sphere_molecule | Carbon atoms | result solid, 54286.721054 mm3, 27143.360527 mm2, 60 faces, 0 edges
+OK    sphere_molecule | Bonds of the five-sided rings | result solid, 1523.745927 mm3, 3458.849529 mm2, 180 faces, 120 edges
+OK    sphere_molecule | Other bonds | result solid, 761.872964 mm3, 1729.424764 mm2, 90 faces, 60 edges
+OK    sphere_molecule | Stand without its dish | before solid, 106155.230513 mm3, 13598.933554 mm2, 3 faces, 2 edges
+OK    sphere_molecule | Ball that hollows the dish | tool solid, 730129.855644 mm3, 39211.867773 mm2, 1 faces, 0 edges
+OK    sphere_molecule | Stand | result solid, 54578.601223 mm3, 12319.516466 mm2, 3 faces, 2 edges
+NOTE  sphere_molecule | Volume of all atoms 54286.721054 mm³, expected 54286.721054
+NOTE  sphere_molecule | Volume of the rods of the five-sided rings 1523.745927 mm³, expected 1523.745927
+EQUAL   sphere_ball_joint | 3 solids, 51601.784986 mm3, 17199.545708 mm2
+EQUAL   sphere_bearing | 12 solids, 135091.793824 mm3, 45801.337939 mm2
+EQUAL   sphere_molecule | 151 solids, 111150.946423 mm3, 44651.154589 mm2

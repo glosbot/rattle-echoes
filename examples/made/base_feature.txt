@@ -1,0 +1,21 @@
+OK    base_feature_mountain | Plate of water | tool solid, 98010.000000 mm3, 23562.000000 mm2, 6 faces, 12 edges
+OK    base_feature_mountain | Water | result solid, 11216.263254 mm3, 11686.313627 mm2, 1230 faces, 2176 edges
+OK    base_feature_mountain | Ground as it came | before solid, 142795.937787 mm3, 25832.098163 mm2, 2053 faces, 3144 edges
+OK    base_feature_mountain | Ground | result solid, 142763.366333 mm3, 25888.965736 mm2, 2055 faces, 3151 edges
+OK    base_feature_mountain | Pole | result solid, 82.702427 mm3, 188.872550 mm2, 3 faces, 2 edges
+OK    base_feature_mountain | Flag | result solid, 33.600000 mm3, 134.272264 mm2, 5 faces, 9 edges
+OK    base_feature_mountain | Board | result solid, 118412.800000 mm3, 30995.200000 mm2, 6 faces, 12 edges
+NOTE  base_feature_mountain | Volume of the ground 142795.937787 mm³, expected 142795.937787
+OK    base_feature_wave_vase | Outside, still full | before solid, 281604.275929 mm3, 25918.434129 mm2, 3922 faces, 5950 edges
+OK    base_feature_wave_vase | Hollow | tool solid, 220330.419578 mm3, 22861.752737 mm2, 3922 faces, 5950 edges
+OK    base_feature_wave_vase | Vase | result solid, 80432.341446 mm3, 51583.836310 mm2, 7845 faces, 12042 edges
+OK    base_feature_wave_vase | Vase, cut open | result solid, 40234.232415 mm3, 26956.919514 mm2, 3926 faces, 6086 edges
+NOTE  base_feature_wave_vase | Volume inside the outer skin 281604.275929 mm³, expected 281604.275929
+OK    base_feature_carved_tray | Stone | result solid, 88569.882374 mm3, 10105.580620 mm2, 2400 faces, 3600 edges
+OK    base_feature_carved_tray | Cutter | tool solid, 103303.551391 mm3, 11197.319247 mm2, 2400 faces, 3600 edges
+OK    base_feature_carved_tray | Tray | result solid, 214467.632919 mm3, 29885.832496 mm2, 1114 faces, 1752 edges
+NOTE  base_feature_carved_tray | Volume of the stone 88569.882374 mm³
+NOTE  base_feature_carved_tray | Volume of the hollow 39841.499219 mm³
+EQUAL   base_feature_carved_tray | 2 solids, 303037.515293 mm3, 39991.413116 mm2
+EQUAL   base_feature_mountain | 6 solids, 272508.732014 mm3, 68893.624178 mm2
+EQUAL   base_feature_wave_vase | 2 solids, 120666.573859 mm3, 78540.755824 mm2

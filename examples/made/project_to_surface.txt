@@ -1,0 +1,38 @@
+OK    project_to_surface_ladybird | Shell without lines | before solid, 48094.641934 mm3, 7888.539153 mm2, 2 faces, 1 edges
+OK    project_to_surface_ladybird | Card | result solid, 4738.265482 mm3, 9745.663706 mm2, 10 faces, 24 edges
+OK    project_to_surface_ladybird | Drawing on the card | mark solid, 182.139328 mm3, 812.052814 mm2, 13 faces, 4 edges
+OK    project_to_surface_ladybird | Shell | result solid, 48094.641934 mm3, 7888.539153 mm2, 2 faces, 1 edges
+OK    project_to_surface_ladybird | Spots | result solid, 165.102283 mm3, 953.311739 mm2, 21 faces, 14 edges
+OK    project_to_surface_ladybird | Cords | result solid, 374.534307 mm3, 1252.971174 mm2, 13 faces, 4 edges
+OK    project_to_surface_ladybird | Head | result solid, 2690.212558 mm3, 1262.968674 mm2, 3 faces, 3 edges
+OK    project_to_surface_ladybird | Eyes | result solid, 65.196755 mm3, 127.330767 mm2, 4 faces, 2 edges
+OK    project_to_surface_ladybird | Feelers and legs | result solid, 673.043732 mm3, 1095.925794 mm2, 26 faces, 16 edges
+NOTE  project_to_surface_ladybird | One outer spot, length around it on the shell 32.566890 mm
+NOTE  project_to_surface_ladybird | The same spot seen from above, length around it 28.274334 mm, expected 28.274334
+OK    project_to_surface_lighthouse | Tower without stripes | before solid, 43228.314914 mm3, 7671.272249 mm2, 3 faces, 2 edges
+OK    project_to_surface_lighthouse | Sheet | result solid, 6552.865264 mm3, 13429.542716 mm2, 6 faces, 12 edges
+OK    project_to_surface_lighthouse | Stripes on the sheet | mark solid, 592.222663 mm3, 1504.684061 mm2, 18 faces, 12 edges
+OK    project_to_surface_lighthouse | Door and windows on the sheet | result solid, 48.182261 mm3, 215.415630 mm2, 6 faces, 2 edges
+OK    project_to_surface_lighthouse | Tower | result solid, 43228.314914 mm3, 7671.272249 mm2, 3 faces, 2 edges
+OK    project_to_surface_lighthouse | Stripes | result solid, 1415.600258 mm3, 2386.477011 mm2, 9 faces, 6 edges
+OK    project_to_surface_lighthouse | Door and windows | result solid, 60.404075 mm3, 243.187009 mm2, 6 faces, 2 edges
+OK    project_to_surface_lighthouse | Balcony | result solid, 4310.265121 mm3, 1847.256480 mm2, 3 faces, 2 edges
+OK    project_to_surface_lighthouse | Wave | result solid, 90.569140 mm3, 362.276384 mm2, 1 faces, 0 edges
+OK    project_to_surface_lighthouse | Lamp room | result solid, 2134.607488 mm3, 1203.858305 mm2, 4 faces, 2 edges
+OK    project_to_surface_lighthouse | Lamp | result solid, 268.082573 mm3, 201.061930 mm2, 1 faces, 0 edges
+OK    project_to_surface_lighthouse | Roof | result solid, 1140.325174 mm3, 847.314714 mm2, 3 faces, 2 edges
+OK    project_to_surface_lighthouse | Rock | result solid, 27680.991750 mm3, 7380.966301 mm2, 3 faces, 2 edges
+NOTE  project_to_surface_lighthouse | All stripes, length on the tower 294.547385 mm, expected 294.547387
+NOTE  project_to_surface_lighthouse | Wave, length on the balcony 112.748980 mm, expected 112.748980
+OK    project_to_surface_pendant | Stone without a hole | before solid, 25677.283955 mm3, 5554.335811 mm2, 2 faces, 1 edges
+OK    project_to_surface_pendant | Loose wire | mark solid, 200.472817 mm3, 1146.328248 mm2, 3 faces, 2 edges
+OK    project_to_surface_pendant | Shortest ways | mark solid, 19.730210 mm3, 180.572177 mm2, 52 faces, 39 edges
+OK    project_to_surface_pendant | Stone | result solid, 25597.767149 mm3, 5588.988812 mm2, 3 faces, 3 edges
+OK    project_to_surface_pendant | Wire | result solid, 761.717623 mm3, 1908.315092 mm2, 3 faces, 2 edges
+OK    project_to_surface_pendant | Rings | result solid, 124.712321 mm3, 277.138492 mm2, 2 faces, 0 edges
+NOTE  project_to_surface_pendant | Length of the loose wire 520.917835 mm
+NOTE  project_to_surface_pendant | Length of the tight wire 352.937457 mm
+NOTE  project_to_surface_pendant | Shortest way of the first point 12.027040 mm, expected 12.027040
+EQUAL   project_to_surface_ladybird | 31 solids, 56800.995435 mm3, 22326.709615 mm2
+EQUAL   project_to_surface_lighthouse | 19 solids, 86930.160798 mm3, 35788.500275 mm2
+NEAR    project_to_surface_pendant | 4 solids, 26485.671842 mm3, 7774.587093 mm2 | volume 26485.671842, the kernel says 26484.197093 | area 7774.587093, the kernel says 7774.442396

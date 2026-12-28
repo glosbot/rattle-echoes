@@ -1,0 +1,599 @@
+# Written by judges/judge.py on 2026-12-25. Do not change it by hand.
+operation curves_spiral
+about A flat spiral with an even or a changing distance between its turns, outwards, inwards, from the centre.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case outwards
+why Turns 3 mm apart, outwards from a circle of 5 mm.
+param what spiral
+param radius 5
+param turns 3
+param left 0
+param count 13
+param origin 0 0 0
+param axis 0 0 1
+param along 1 0 0
+param pitch 3 3
+kind numbers
+how openscad extrapolated from 144, 288 and 576 facets
+value opencascade length 0 179.31634797304923
+value opencascade centre 0 0.047928280827238136 -0.9536231113220692 0.0
+value opencascade box 0 -12.509106846460258 -13.258592628690518 -1e-07 14.000000099999891 11.75968642932147 1e-07
+value opencascade p0 0 5.0 0.0 0.0
+value opencascade p1 0 -5.503252969279952 2.9887318046378217 0.0
+value opencascade p2 0 0.9334692495201967 -7.251292005140385 0.0
+value opencascade p3 0 7.3096116838370575 3.7768795054120865 0.0
+value opencascade p4 0 -5.35505317225721 7.298385655810819 0.0
+value opencascade p5 0 -7.838643403570338 -5.894910797998634 0.0
+value opencascade p6 0 5.4334192848992755 -8.995891215098935 0.0
+value opencascade p7 0 10.49026831808009 3.828587904897209 0.0
+value opencascade p8 0 -0.9414527185575654 11.750518676434062 0.0
+value opencascade p9 0 -11.97750428029793 3.123911908978572 0.0
+value opencascade p10 0 -7.794910813773124 -10.33045022298108 0.0
+value opencascade p11 0 6.272312222522505 -11.933028367371488 0.0
+value opencascade p12 0 14.0 -1.0287033112837767e-14 0.0
+value opencascade said 0 179.31634797304923
+value opencascade quarter 0 3.5561831257524545e-16 5.75 0.0
+value openscad length 3.03e-05 179.3164711111111
+value openscad centre 9e-06 0.0478999999999985 -0.9535622222222204 0.0
+value formula length 0 179.31634797932855
+value formula said 0 179.31634797932855
+value formula centre 0 0.0479282808280598 -0.9536231113547369 0.0
+value formula quarter 0 3.5208595475486404e-16 5.75 0.0
+end
+case inwards
+why A pitch below zero winds inwards.
+param what spiral
+param radius 20
+param turns 3
+param left 0
+param count 13
+param origin 0 0 0
+param axis 0 0 1
+param along 1 0 0
+param pitch -4 -4
+kind numbers
+how openscad extrapolated from 144, 288 and 576 facets
+value opencascade length 0 264.1852360278308
+value opencascade centre 0 0.05783377801765506 1.2718358640868945 0.0
+value opencascade box 0 -18.011245132716823 -17.011904959241186 -1e-07 20.0000001 19.010654535740855 1e-07
+value opencascade p0 0 20.0 0.0 0.0
+value opencascade p1 0 8.400101827381793 17.36151133990169 0.0
+value opencascade p2 0 -12.124611214965585 14.03433389060254 0.0
+value opencascade p3 0 -16.677658464104308 -6.1490420613714845 0.0
+value opencascade p4 0 0.8291593521957034 -16.948610187103796 0.0
+value opencascade p5 0 15.825216670129198 -3.081430887974622 0.0
+value opencascade p6 0 5.362496893982218 14.253718654217142 0.0
+value opencascade p7 0 -12.92044307604522 6.081295917851601 0.0
+value opencascade p8 0 -5.33336226186451 -12.143897532253659 0.0
+value opencascade p9 0 11.768935436019635 -3.0684420970511064 0.0
+value opencascade p10 0 -0.8340071018977592 10.919668364853198 0.0
+value opencascade p11 0 -7.663570990982748 -5.76430867580488 0.0
+value opencascade p12 0 8.0 -5.878304635907295e-15 0.0
+value opencascade said 0 264.1852360278308
+value opencascade quarter 0 1.186550857568136e-15 19.000000000000004 0.0
+value openscad length 0.00012 264.1860444444444
+value openscad centre 9.04e-06 0.057800000000000296 1.2717955555555596 0.0
+value formula length 0 264.18523603706245
+value formula said 0 264.18523603706245
+value formula centre 0 0.05783377801864717 1.271835864130561 0.0
+value formula quarter 0 1.1634144591899855e-15 19.0 0.0
+end
+case from_the_centre
+why It starts at a radius of zero.
+param what spiral
+param radius 0
+param turns 3
+param left 0
+param count 13
+param origin 0 0 0
+param axis 0 0 1
+param along 1 0 0
+param pitch 5 5
+kind numbers
+how openscad extrapolated from 144, 288 and 576 facets
+value opencascade length 0 143.01493945789355
+value opencascade centre 0 0.16608709925355078 -1.573813456664917 0.0
+value opencascade box 0 -12.525237055947287 -13.772957414348424 -1e-07 15.000000099999818 11.278017077077081 1e-07
+value opencascade p0 0 0.0 0.0 0.0
+value opencascade p1 0 1.9640412750756933 -3.6479081849385384 0.0
+value opencascade p2 0 1.910851740470799 5.678833304701545 0.0
+value opencascade p3 0 -7.338044095668897 0.9425987203285752 0.0
+value opencascade p4 0 -1.8230183188591744 -8.383696089094588 0.0
+value opencascade p5 0 8.530815286941504 -4.4419234380845785 0.0
+value opencascade p6 0 8.087903630208212 6.78236354757915 0.0
+value opencascade p7 0 -2.3691148153474084 11.16782377591013 0.0
+value opencascade p8 0 -11.453319955666231 4.252001787155896 0.0
+value opencascade p9 0 -10.783198841434045 -7.204918836826839 0.0
+value opencascade p10 0 -1.2142380811338203 -13.62527270960155 0.0
+value opencascade p11 0 9.889281260047417 -10.404902331659336 0.0
+value opencascade p12 0 15.0 -1.1021821192326178e-14 0.0
+value opencascade said 0 143.01493945789355
+value opencascade quarter 0 7.719519468096792e-17 1.2500000000000002 0.0
+value openscad length 1.7e-05 143.01486666666662
+value openscad centre 4.63e-06 0.16609777777777784 -1.573831111111113 0.0
+value formula length 0 143.0149394633301
+value formula said 0 143.0149394633301
+value formula centre 0 0.16608709925586407 -1.5738134567146003 0.0
+value formula quarter 0 7.654042494670958e-17 1.25 0.0
+end
+case into_the_centre
+why It ends at a radius of zero.
+param what spiral
+param radius 10
+param turns 2
+param left 0
+param count 9
+param origin 0 0 0
+param axis 0 0 1
+param along 1 0 0
+param pitch -5 -5
+kind numbers
+how openscad extrapolated from 96, 192 and 384 facets
+value opencascade length 0 64.31396825724337
+value opencascade centre 0 0.24559580207331075 1.5560938798279869 0.0
+value opencascade box 0 -7.541791242274721 -6.299931571459976 -1e-07 10.0000001 8.785916379678405 1e-07
+value opencascade p0 0 10.0 0.0 0.0
+value opencascade p1 0 6.313931417810465 6.883497055670734 0.0
+value opencascade p2 0 -1.2802694225492428 8.5360539283976 0.0
+value opencascade p3 0 -7.071916452944418 3.4286535160790987 0.0
+value opencascade p4 0 -5.682561016992382 -4.09318025167553 0.0
+value opencascade p5 0 1.6549725227868954 -5.797099924291626 0.0
+value opencascade p6 0 4.7986900619381405 0.8110933135611943 0.0
+value opencascade p7 0 -1.6590606618760124 2.8939276431979892 0.0
+value opencascade p8 0 0.0 0.0 0.0
+value opencascade said 0 64.31396825724337
+value opencascade quarter 0 5.412337245047638e-16 8.75 0.0
+value openscad length 7.67e-06 64.31393333333334
+value openscad centre 9.07e-06 0.24559555555555856 1.5561333333333305 0.0
+value formula length 0 64.31396825990915
+value formula said 0 64.31396825990915
+value formula centre 0 0.2455958020758528 1.5560938798723638 0.0
+value formula quarter 0 5.357829746269671e-16 8.75 0.0
+end
+case widening
+why The distance between the turns grows from 1 to 5.
+param what spiral
+param radius 3
+param turns 4
+param left 0
+param count 17
+param origin 0 0 0
+param axis 0 0 1
+param along 1 0 0
+param pitch 1 5
+kind numbers
+how openscad extrapolated from 192, 384 and 768 facets
+value opencascade length 0 193.0608921944475
+value opencascade centre 0 0.11829264180723212 -1.110944657194564 0.0
+value opencascade box 0 -12.645295383711286 -13.801966300979535 -1e-07 15.000000100000136 11.551069795002803 1e-07
+value opencascade p0 0 3.0 0.0 0.0
+value opencascade p1 0 -3.345386267743507 -1.6679223335765032 0.0
+value opencascade p2 0 4.453574412180045 1.0418703260322575 0.0
+value opencascade p3 0 -4.766188828056545 2.6004183582096596 0.0
+value opencascade p4 0 -0.06675180032206476 -6.276241682048807 0.0
+value opencascade p5 0 6.934915606369495 1.54723596494693 0.0
+value opencascade p6 0 -1.9817874164738765 7.660815265591055 0.0
+value opencascade p7 0 -8.622637397337142 -1.1513504927108937 0.0
+value opencascade p8 0 -1.0540088651971835 -9.40593520937443 0.0
+value opencascade p9 0 9.159513452948797 -4.513487812760501 0.0
+value opencascade p10 0 8.497082100306287 6.89023277924455 0.0
+value opencascade p11 0 -2.053313539382678 11.46912281945277 0.0
+value opencascade p12 0 -11.42260775772771 4.689844722191861 0.0
+value opencascade p13 0 -11.040012718426798 -6.92093828484104 0.0
+value opencascade p14 0 -1.4934699579152255 -13.617164270678337 0.0
+value opencascade p15 0 9.782985698756606 -10.50548647339112 0.0
+value opencascade p16 0 15.0 -1.469576158976824e-14 0.0
+value opencascade said 0 193.0608921944475
+value opencascade quarter 0 2.0469737016526324e-16 3.28125 0.0
+value openscad length 3.19e-05 193.06079555555556
+value openscad centre 4.58e-06 0.11829777777777571 -1.1108999999999958 0.0
+value formula length 0 193.06089220108493
+value formula said 0 193.06089220108493
+value formula centre 0 0.11829264180931288 -1.110944657233547 0.0
+value formula quarter 0 2.0091861548511262e-16 3.28125 0.0
+end
+case closing
+why The distance falls from 6 to 1.
+param what spiral
+param radius 2
+param turns 3
+param left 0
+param count 13
+param origin 0 0 0
+param axis 0 0 1
+param along 1 0 0
+param pitch 6 1
+kind numbers
+how openscad extrapolated from 144, 288 and 576 facets
+value opencascade length 0 160.89707833837272
+value opencascade centre 0 -0.00011800849447514885 -0.9601121438096856 0.0
+value opencascade box 0 -11.795261978033462 -12.199992752976247 -1e-07 12.500000099999964 11.28690726662206 1e-07
+value opencascade p0 0 2.0 0.0 0.0
+value opencascade p1 0 -4.650226710687319 -2.2226583949460204 0.0
+value opencascade p2 0 6.050945081243191 -3.166248320039388 0.0
+value opencascade p3 0 2.0572481458911756 7.7672799761185685 0.0
+value opencascade p4 0 -8.679396398448132 2.3009939907884798 0.0
+value opencascade p5 0 -3.8086834005336248 -8.972632742498638 0.0
+value opencascade p6 0 8.313858371912346 -6.223560012421009 0.0
+value opencascade p7 0 8.922203947116866 6.295178449361426 0.0
+value opencascade p8 0 -2.7642984603455787 11.026722886387342 0.0
+value opencascade p9 0 -11.581769346874816 1.937554040564511 0.0
+value opencascade p10 0 -6.907612457585204 -9.876554609849391 0.0
+value opencascade p11 0 5.791578408131342 -10.854958192873111 0.0
+value opencascade p12 0 12.5 -9.184850993605149e-15 0.0
+value opencascade said 0 160.89707833837272
+value opencascade quarter 0 2.1337098754514727e-16 3.4479166666666674 0.0
+value openscad length 3.7e-05 160.89720888888888
+value openscad centre 9e-06 -0.00010000000000331966 -0.9600622222222228 0.0
+value formula length 0 160.89707834433432
+value formula said 0 160.89707834433432
+value formula centre 0 -0.00011800849420672067 -0.96011214384035 0.0
+value formula quarter 0 2.1112400547800727e-16 3.447916666666667 0.0
+end
+case inwards_changing
+why Inwards, faster towards the end.
+param what spiral
+param radius 30
+param turns 3
+param left 0
+param count 13
+param origin 0 0 0
+param axis 0 0 1
+param along 1 0 0
+param pitch -2 -8
+kind numbers
+how openscad extrapolated from 144, 288 and 576 facets
+value opencascade length 0 452.715154248313
+value opencascade centre 0 -0.042721995469963706 1.4993994443396435 0.0
+value opencascade box 0 -28.753956870779117 -27.943041434838378 -1e-07 30.0000001 29.440184023763088 1e-07
+value opencascade p0 0 30.0 0.0 0.0
+value opencascade p1 0 8.854654685191118 28.19867022343169 0.0
+value opencascade p2 0 -24.156871062173877 16.084358052545277 0.0
+value opencascade p3 0 -21.225345126273314 -18.853876994152483 0.0
+value opencascade p4 0 13.287070774891054 -24.250416935363894 0.0
+value opencascade p5 0 25.474605632805506 8.313003849684232 0.0
+value opencascade p6 0 -4.568967602613431 25.40160113345913 0.0
+value opencascade p7 0 -24.544750796482305 -2.4791560537113777 0.0
+value opencascade p8 0 2.3196162514761514 -23.234645948883376 0.0
+value opencascade p9 0 21.388010491696726 4.273164164626879 0.0
+value opencascade p10 0 -8.299886261088318 18.185394726337535 0.0
+value opencascade p11 0 -11.743403400802459 -13.356865049044776 0.0
+value opencascade p12 0 15.0 -1.1021821192326178e-14 0.0
+value opencascade said 0 452.715154248313
+value opencascade quarter 0 1.8110513089197866e-15 29.4375 0.0
+value openscad length 0.000232 452.7139111111111
+value openscad centre 1.79e-07 -0.04270000000000351 1.4994333333333312 0.0
+value formula length 0 452.71515426431677
+value formula said 0 452.71515426431677
+value formula centre 0 -0.04272199547060947 1.4993994443902787 0.0
+value formula quarter 0 1.8025270074950103e-15 29.4375 0.0
+end
+case distance_from_zero
+why The distance starts at zero: a circle that opens.
+param what spiral
+param radius 8
+param turns 2
+param left 0
+param count 9
+param origin 0 0 0
+param axis 0 0 1
+param along 1 0 0
+param pitch 0 6
+kind numbers
+how openscad extrapolated from 96, 192 and 384 facets
+value opencascade length 0 125.83149022553935
+value opencascade centre 0 0.20960653193690348 -1.0309005273180814 0.0
+value opencascade box 0 -11.397615310396466 -12.621523941795955 -1e-07 14.000000100000083 10.36104247537625 1e-07
+value opencascade p0 0 8.0 0.0 0.0
+value opencascade p1 0 -3.0468468335266268 7.553765222359415 0.0
+value opencascade p2 0 -6.547266435545783 -5.5154084720887155 0.0
+value opencascade p3 0 7.223246020408392 -5.694820594851488 0.0
+value opencascade p4 0 5.63852633135688 8.258574432161573 0.0
+value opencascade p5 0 -8.580704367850842 6.745555103412382 0.0
+value opencascade p6 0 -9.018443602231 -7.769263619867101 0.0
+value opencascade p7 0 5.097245692496788 -11.891954509165808 0.0
+value opencascade p8 0 14.0 -6.858022075225178e-15 0.0
+value opencascade said 0 125.83149022553935
+value opencascade quarter 0 5.030698080332741e-16 8.09375 0.0
+value openscad length 4.17e-05 125.83161333333331
+value openscad centre 4.57e-06 0.2095977777777795 -1.0309022222222197 0.0
+value formula length 0 125.83149022971406
+value formula said 0 125.83149022971406
+value formula centre 0 0.20960653194093076 -1.0309005273558016 0.0
+value formula quarter 0 4.955992515299445e-16 8.09375 0.0
+end
+case distance_to_zero
+why The distance ends at zero: it closes into a circle.
+param what spiral
+param radius 8
+param turns 2.5
+param left 0
+param count 11
+param origin 0 0 0
+param axis 0 0 1
+param along 1 0 0
+param pitch 6 0
+kind numbers
+how openscad extrapolated from 144, 288 and 576 facets
+value opencascade length 0 204.4271152550543
+value opencascade centre 0 -0.07616284560230607 1.4957657406703462 0.0
+value opencascade box 0 -15.5000001 -14.827755826215707 -1e-07 15.201195005178587 15.425294516879132 1e-07
+value opencascade p0 0 8.0 0.0 0.0
+value opencascade p1 0 -6.313130214519321 7.752882768545347 0.0
+value opencascade p2 0 -6.070276235384252 -9.698636962908932 0.0
+value opencascade p3 0 11.403898706060842 -5.2343942659090565 0.0
+value opencascade p4 0 5.582901202202813 12.197486047552617 0.0
+value opencascade p5 0 -12.260861357860458 6.952470039910247 0.0
+value opencascade p6 0 -9.014634063656374 -11.511634660067116 0.0
+value opencascade p7 0 9.833518547124186 -11.34568158201055 0.0
+value opencascade p8 0 13.475524869349414 7.2172815507796155 0.0
+value opencascade p9 0 -3.827829472738375 14.965217501882783 0.0
+value opencascade p10 0 -15.5 9.491012693391988e-15 0.0
+value opencascade said 0 204.4271152550543
+value opencascade quarter 0 5.793976409762536e-16 9.425 0.0
+value openscad length 0.000291 204.42586666666668
+value openscad centre 4.62e-06 -0.07619777777777775 1.495802222222223 0.0
+value formula length 0 204.42711526243033
+value formula said 0 204.42711526243033
+value formula centre 0 -0.07616284560338382 1.495765740724114 0.0
+value formula quarter 0 5.771148040981902e-16 9.425 0.0
+end
+case left_handed
+why It turns from x away from y.
+param what spiral
+param radius 4
+param turns 2.5
+param left 1
+param count 11
+param origin 0 0 0
+param axis 0 0 1
+param along 1 0 0
+param pitch 2 2
+kind numbers
+how openscad extrapolated from 144, 288 and 576 facets
+value opencascade length 0 102.23072388453753
+value opencascade centre 0 -0.08095482155885124 -0.945859911875959 0.0
+value opencascade box 0 -9.000000099999985 -8.505952529620592 -1e-07 8.006323513271386 7.506743732515839 1e-07
+value opencascade p0 0 4.0 0.0 0.0
+value opencascade p1 0 -3.2731241963180704 -3.4318566200743996 0.0
+value opencascade p2 0 -1.9205058721989372 5.029712586968312 0.0
+value opencascade p3 0 5.902277958230458 0.8046350819595433 0.0
+value opencascade p4 0 0.41685689155061395 -6.466084413424635 0.0
+value opencascade p5 0 -6.916410032386335 -0.8051151290941563 0.0
+value opencascade p6 0 -1.949803040878262 7.15437238674649 0.0
+value opencascade p7 0 6.889448799731219 3.744972827873091 0.0
+value opencascade p8 0 5.907898019605961 -5.7523200697222165 0.0
+value opencascade p9 0 -3.455383923611409 -7.909257297420886 0.0
+value opencascade p10 0 -9.0 -5.5109105961630896e-15 0.0
+value opencascade said 0 102.23072388453753
+value opencascade quarter 0 2.7929047963226594e-16 -4.5 0.0
+value openscad length 2.11e-05 102.23080444444443
+value openscad centre 1.79e-05 -0.08104222222222669 -0.9458688888888871 0.0
+value formula length 0 102.2307238881144
+value formula said 0 102.2307238881144
+value formula centre 0 -0.08095482156021123 -0.9458599119089373 0.0
+value formula quarter 0 2.755455298081545e-16 -4.5 0.0
+end
+case part_turn
+why Less than a turn.
+param what spiral
+param radius 9
+param turns 0.4
+param left 0
+param count 9
+param origin 0 0 0
+param axis 0 0 1
+param along 1 0 0
+param pitch 7 7
+kind numbers
+how openscad extrapolated from 96, 192 and 384 facets
+value opencascade length 0 26.288496088548452
+value opencascade centre 0 1.4996258468891643 7.825883632148741 0.0
+value opencascade box 0 -9.546400633624383 -1e-07 -1e-07 9.068015141887692 10.80717327529466 1e-07
+value opencascade p0 0 9.0 0.0 0.0
+value opencascade p1 0 8.810363374575477 3.262860983005853 0.0
+value opencascade p2 0 7.505944372842826 6.261189542947777 0.0
+value opencascade p3 0 5.279225794725226 8.657249169607443 0.0
+value opencascade p4 0 2.40139481409128 10.214257873470023 0.0
+value opencascade p5 0 -0.8181053961822131 10.803273898213476 0.0
+value opencascade p6 0 -4.066706479173992 10.398391849343511 0.0
+value opencascade p7 0 -7.056829579260352 9.063804085281603 0.0
+value opencascade p8 0 -9.546400533624379 6.935865977051185 0.0
+value opencascade said 0 26.288496088548452
+value opencascade quarter 0 3.213776741499454 9.890987769469595 0.0
+value openscad length 2.98e-05 26.288386666666668
+value openscad centre 5.38e-06 1.4995977777777787 7.825933333333328 0.0
+value formula length 0 26.28849608950096
+value formula said 0 26.28849608950096
+value formula centre 0 1.499625846974694 7.825883632420358 0.0
+value formula quarter 0 3.2137767414994536 9.890987769469596 0.0
+end
+case tilted
+why In an oblique plane.
+param what spiral
+param radius 6
+param turns 2
+param left 0
+param count 9
+param origin 4 5 -6
+param axis 2 -1 2
+param along 1 2 0
+param pitch 2 3
+kind numbers
+how openscad extrapolated from 96, 192 and 384 facets
+value opencascade length 0 104.83945883403513
+value opencascade centre 0 4.510116059686987 4.81611974544313 -6.602056186965423
+value opencascade box 0 -2.836393955046729 -4.15847256390542 -13.659141640890612 11.880615811151744 14.838699200999395 0.6339927905675371
+value opencascade p0 0 6.683281572999748 10.366563145999496 -6.0
+value opencascade p1 0 -0.9267394381823049 3.91876818538447 -1.6138764691254597
+value opencascade p2 0 4.797513876655608 -1.1842854319773637 -9.889656592644288
+value opencascade p3 0 9.724443227463404 9.279583170003962 -9.58465164246142
+value opencascade p4 0 2.181935201800809 11.672839588032486 -0.8455154077845652
+value opencascade p5 0 -2.7734474987308064 0.7969099417615128 -1.3280975303884381
+value opencascade p6 0 3.8792729730477467 -3.847751806379937 -10.303148876237715
+value opencascade p7 0 11.435307379038745 5.26299627168848 -13.303809243194504
+value opencascade p8 0 8.91934955049954 14.838699100999072 -6.000000000000004
+value opencascade said 0 104.83945883403513
+value opencascade quarter 0 0.11483188909411579 6.942584055452942 -1.1435398613676453
+value openscad length 2.14e-05 104.83950444444444
+value openscad centre 1.41e-05 4.510173333333333 4.816062222222219 -6.60204777777778
+value formula length 0 104.83945883766117
+value formula said 0 104.83945883766117
+value formula centre 0 4.5101160597042345 4.81611974543574 -6.602056186986371
+value formula quarter 0 0.11483188909411579 6.942584055452942 -1.1435398613676453
+end
+case far_away
+why A kilometre away.
+param what spiral
+param radius 3
+param turns 3
+param left 0
+param count 13
+param origin 1000000.0 1000000.0 0
+param axis 0 0 1
+param along 1 0 0
+param pitch 2 2
+kind numbers
+how openscad extrapolated from 144, 288 and 576 facets
+value opencascade length 0 113.27198663754007
+value opencascade centre 0 1000000.0337214257 999999.3643607718 0.0
+value opencascade box 0 999991.9936764867 999991.4940474703 -1e-07 1000009.0000001 1000007.5067437325 1e-07
+value opencascade p0 0 1000003.0 1000000.0 0.0
+value opencascade p1 0 999996.4434026233 1000001.5277808557 0.0
+value opencascade p2 0 1000001.1379869907 999995.5637029313 0.0
+value opencascade p3 0 1000004.2632129629 1000002.9660246368 0.0
+value opencascade p4 0 999996.0421225225 1000004.1601193228 0.0
+value opencascade p5 0 999995.4865875747 999995.6870780396 0.0
+value opencascade p6 0 1000004.0481312412 999994.6533342851 0.0
+value opencascade p7 0 1000006.4619641481 1000003.0364686553 0.0
+value opencascade p8 0 999998.8528975494 1000007.4608917907 0.0
+value opencascade p9 0 999992.2220542099 1000001.577498657 0.0
+value opencascade p10 0 999995.2453297245 999993.1895148894 0.0
+value opencascade p11 0 1000004.1706326037 999992.4105033498 0.0
+value opencascade p12 0 1000009.0 1000000.0 0.0
+value opencascade said 0 113.27198663754007
+value opencascade quarter 0 1000000.0000000001 1000003.5 0.0
+value openscad length 2.24e-05 113.27186222222223
+value formula length 0 113.27198664160774
+value formula said 0 113.27198664160774
+value formula centre 0 1000000.033721426 999999.3643607723 0.0
+value formula quarter 0 1000000.0 1000003.5 0.0
+end
+case close_turns
+why Turns a hundredth of a millimetre apart on a radius of 100.
+param what spiral
+param radius 100
+param turns 3
+param left 0
+param count 13
+param origin 0 0 0
+param axis 0 0 1
+param along 1 0 0
+param pitch 0.01 0.01
+kind numbers
+how openscad extrapolated from 144, 288 and 576 facets
+value opencascade length 0 1885.2383356660955
+value opencascade centre 0 5.065299226164318e-08 -0.0031830988613206585 0.0
+value opencascade box 0 -100.02500011266183 -100.0275001126615 -1e-07 100.03000009999998 100.02250011266213 1e-07
+value opencascade p0 0 100.0 0.0 0.0
+value opencascade p1 0 -0.02159844935660023 100.00249801130498 0.0
+value opencascade p2 0 -100.0049929146307 -0.039269907272232375 0.0
+value opencascade p3 0 0.05301437375529832 -100.00748679195092 0.0
+value opencascade p4 0 100.00998126243117 0.06283184923502441 0.0
+value opencascade p5 0 -0.06872233424578439 100.01247748248831 0.0
+value opencascade p6 0 -100.01497614585021 -0.07068582919913083 0.0
+value opencascade p7 0 0.06872233424712183 -100.01747748361399 0.0
+value opencascade p8 0 100.01998126430455 0.06283184923644636 0.0
+value opencascade p9 0 -0.05301437375682318 100.0224867939317 0.0
+value opencascade p10 0 -100.02499291604745 -0.03926990727280591 0.0
+value opencascade p11 0 0.021598449357705465 -100.02749801180204 0.0
+value opencascade p12 0 100.03 -7.350085159122584e-14 0.0
+value opencascade said 0 1885.2383356660955
+value opencascade quarter 0 6.189493362285248e-15 100.0025 0.0
+value openscad length 0.000936 1885.2343111111109
+value openscad centre 3.81e-10 0.0 -0.003199999999992542 0.0
+value formula length 0 1885.2383357309736
+value formula said 0 1885.2383357309736
+value formula centre 0 5.0652996345464024e-08 -0.0031830988614381115 0.0
+value formula quarter 0 6.12338707658666e-15 100.0025 0.0
+end
+case twenty_turns
+why Twenty turns, as of a clock spring.
+param what spiral
+param radius 2
+param turns 20
+param left 0
+param count 9
+param origin 0 0 0
+param axis 0 0 1
+param along 1 0 0
+param pitch 1.5 1.5
+kind numbers
+how openscad extrapolated from 960, 1920 and 3840 facets
+value opencascade length 0 2136.6137467548824
+value opencascade centre 0 0.006704030614819002 -0.4773909626829761 0.0
+value opencascade box 0 -31.250911940029386 -31.625901128765545 -1e-07 32.000000099999916 30.87592301387274 1e-07
+value opencascade p0 0 2.0 0.0 0.0
+value opencascade p1 0 -4.1696514245484995 10.678685858913841 0.0
+value opencascade p2 0 -12.65277470043091 9.941229007844058 0.0
+value opencascade p3 0 2.6922801901612083 -19.472562713934597 0.0
+value opencascade p4 0 4.272226375884891 -22.26406896730546 0.0
+value opencascade p5 0 -24.022815373393463 -8.022371897305344 0.0
+value opencascade p6 0 15.79889545219054 22.789549905118918 0.0
+value opencascade p7 0 -20.82814218204065 -21.509824341434644 0.0
+value opencascade p8 0 32.0 -1.5675479029086122e-13 0.0
+value opencascade said 0 2136.6137467548824
+value opencascade quarter 0 1.465841337200402e-16 2.375 0.0
+value openscad length 0.00061 2136.6161777777775
+value openscad centre 1.78e-05 0.006795555555554086 -0.4774755555555613 0.0
+value formula length 0 2136.6137468289826
+value formula said 0 2136.6137468289826
+value formula centre 0 0.006704030614935155 -0.4773909626994898 0.0
+value formula quarter 0 1.4542680739874819e-16 2.375 0.0
+end
+case negative_radius
+why A radius below zero.
+param what spiral
+param radius -2
+param pitch 3 3
+param turns 2
+param left 0
+param count 5
+param origin 0 0 0
+param axis 0 0 1
+param along 1 0 0
+kind refused
+refused OpenCascade: Standard_ConstructionError
+cannot openscad only OpenCascade can refuse
+end
+case no_turns
+why No turns make no curve.
+param what spiral
+param radius 5
+param pitch 3 3
+param turns 0
+param left 0
+param count 5
+param origin 0 0 0
+param axis 0 0 1
+param along 1 0 0
+kind refused
+refused OpenCascade: Standard_ConstructionError
+cannot openscad only OpenCascade can refuse
+end
+case no_size
+why Radius zero that never grows is a point.
+param what spiral
+param radius 0
+param pitch 0 0
+param turns 2
+param left 0
+param count 5
+param origin 0 0 0
+param axis 0 0 1
+param along 1 0 0
+kind refused
+refused OpenCascade: Standard_ConstructionError
+cannot openscad only OpenCascade can refuse
+end

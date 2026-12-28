@@ -1,0 +1,1020 @@
+# Written by judges/judge.py on 2026-12-25. Do not change it by hand.
+operation sketch-edit-touch
+about Circles and lines that touch curves, go through points, or have their centre on a curve: all answers.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case circle_radius_lines
+why Two lines across each other: four quarters.
+param how circles
+param demands 3 1 0 0 10 0
+param demands 3 1 0 0 0 10
+param demands 2 3
+kind numbers
+cannot openscad it has no way to look for circles or lines that touch something
+value opencascade count 0 4.0
+value opencascade radii 0 3.0 3.0 3.0 3.0
+value opencascade x 0 -3.0 -3.0 3.0 3.0
+value opencascade y 0 -3.0 3.0 -3.0 3.0
+value formula count 0 4.0
+value formula radii 0 3.0 3.0 3.0 3.0
+value formula x 0 -3.0 -3.0 3.0 3.0
+value formula y 0 -3.0 3.0 -3.0 3.0
+end
+case circle_radius_line_circle
+why A line through a circle: eight.
+param how circles
+param demands 3 1 0 0 10 0
+param demands 3 5 0 0 10
+param demands 2 3
+kind numbers
+cannot openscad it has no way to look for circles or lines that touch something
+value opencascade count 0 8.0
+value opencascade radii 0 3.0 3.0 3.0 3.0 3.0 3.0 3.0 3.0
+value opencascade x 0 -12.649110640673518 -12.649110640673518 -6.324555320336759 -6.324555320336759 6.324555320336759 6.324555320336759 12.649110640673518 12.649110640673518
+value opencascade y 0 -3.0 3.0 -3.0 3.0 -3.0 3.0 -3.0 3.0
+value formula count 0 8.0
+value formula radii 0 3.0 3.0 3.0 3.0 3.0 3.0 3.0 3.0
+value formula x 0 -12.649110640673518 -12.649110640673518 -6.324555320336759 -6.324555320336759 6.324555320336759 6.324555320336759 12.649110640673518 12.649110640673518
+value formula y 0 -3.0 3.0 -3.0 3.0 -3.0 3.0 -3.0 3.0
+end
+case circle_radius_circles
+why Two circles beside each other.
+param how circles
+param demands 3 5 0 0 10
+param demands 3 5 30 0 6
+param demands 2 9
+kind numbers
+cannot openscad it has no way to look for circles or lines that touch something
+value opencascade count 0 2.0
+value opencascade radii 0 9.0 9.0
+value opencascade x 0 17.266666666666666 17.266666666666666
+value opencascade y 0 -7.9285699985698725 7.9285699985698725
+value formula count 0 2.0
+value formula radii 0 9.0 9.0
+value formula x 0 17.26666666666667 17.26666666666667
+value formula y 0 -7.928569998569869 7.928569998569869
+end
+case circle_radius_circles_exact
+why The circle fits exactly between them: two answers become one.
+param how circles
+param demands 3 5 0 0 10
+param demands 3 5 30 0 6
+param demands 2 7
+kind numbers
+cannot openscad it has no way to look for circles or lines that touch something
+value opencascade count 0 1.0
+value opencascade radii 0 7.0
+value opencascade x 0 17.0
+value opencascade y 0 0.0
+value formula count 0 1.0
+value formula radii 0 7.0
+value formula x 0 17.0
+value formula y 0 0.0
+end
+case circle_radius_none
+why Too small to reach both.
+param how circles
+param demands 3 5 0 0 10
+param demands 3 5 30 0 6
+param demands 2 6.9
+kind numbers
+cannot openscad it has no way to look for circles or lines that touch something
+value opencascade count 0 0.0
+value opencascade radii 0 0.0
+value opencascade x 0 0.0
+value opencascade y 0 0.0
+value formula count 0 0.0
+value formula radii 0 0.0
+value formula x 0 0.0
+value formula y 0 0.0
+end
+case circle_radius_inside
+why One circle in the other.
+param how circles
+param demands 3 5 0 0 20
+param demands 3 5 5 0 6
+param demands 2 5
+kind numbers
+cannot openscad it has no way to look for circles or lines that touch something
+value opencascade count 0 2.0
+value opencascade radii 0 5.0 5.0
+value opencascade x 0 12.9 12.9
+value opencascade y 0 -7.654410493303844 7.654410493303844
+value formula count 0 2.0
+value formula radii 0 5.0 5.0
+value formula x 0 12.899999999999993 12.899999999999986
+value formula y 0 -7.6544104933038515 7.654410493303859
+end
+case circle_radius_points
+why Two places.
+param how circles
+param demands 1 0 0
+param demands 1 8 0
+param demands 2 5
+kind numbers
+cannot openscad it has no way to look for circles or lines that touch something
+value opencascade count 0 2.0
+value opencascade radii 0 5.0 5.0
+value opencascade x 0 4.0 4.0
+value opencascade y 0 -3.0 3.0
+value formula count 0 2.0
+value formula radii 0 5.0 5.0
+value formula x 0 4.0 4.0
+value formula y 0 -3.0 3.0
+end
+case circle_radius_point_line
+why A place and a line.
+param how circles
+param demands 1 0 8
+param demands 3 1 0 0 10 0
+param demands 2 5
+kind numbers
+cannot openscad it has no way to look for circles or lines that touch something
+value opencascade count 0 2.0
+value opencascade radii 0 5.0 5.0
+value opencascade x 0 -4.0 4.0
+value opencascade y 0 5.0 5.0
+value formula count 0 2.0
+value formula radii 0 5.0 5.0
+value formula x 0 -4.0 4.0
+value formula y 0 5.0 5.0
+end
+case circle_radius_ellipse_line
+why An ellipse and a line beside it.
+param how circles
+param demands 3 6 0 0 20 8 25
+param demands 3 1 0 -14 30 -18
+param demands 2 6
+kind numbers
+cannot openscad it has no way to look for circles or lines that touch something
+value opencascade count 0 4.0
+value opencascade radii 0 6.0 6.0 6.0 6.0
+value opencascade x 0 -24.19275535907658 -12.550869112623811 -11.972513521474044 11.76789634982715
+value opencascade y 0 -4.721200905287834 -6.27345240481487 -6.350566483634839 -9.515954466474998
+value formula count 0 4.0
+value formula radii 0 6.0 6.0 6.0 6.0
+value formula x 0 -24.192755359076575 -12.550869112623808 -11.972513521474045 11.767896349827156
+value formula y 0 -4.7212009052878345 -6.273452404814869 -6.3505664836348386 -9.515954466474998
+end
+case circle_radius_ellipses
+why Two ellipses.
+param how circles
+param demands 3 6 0 0 20 8 25
+param demands 3 6 35 5 12 7 100
+param demands 2 8
+kind numbers
+cannot openscad it has no way to look for circles or lines that touch something
+value opencascade count 0 2.0
+value opencascade radii 0 8.0 8.0
+value opencascade x 0 21.585923341684808 21.980082397671264
+value opencascade y 0 16.35185014623847 -3.574762372426134
+value formula count 0 2.0
+value formula radii 0 8.0 8.0
+value formula x 0 21.585923341684808 21.980082397671268
+value formula y 0 16.351850146238473 -3.5747623724263704
+end
+case circle_radius_spline_line
+why A cubic curve and a line.
+param how circles
+param demands 3 4 0 0 10 20 25 -15 40 10
+param demands 3 1 0 -5 40 -8
+param demands 2 4
+kind numbers
+cannot openscad it has no way to look for circles or lines that touch something
+value opencascade count 0 3.0
+value opencascade radii 0 4.0 4.0 4.0
+value opencascade x 0 3.842560345668427 21.9792685948111 29.667317370698097
+value opencascade y 0 -1.2769578018988161 -2.6372109205845167 -3.2138145787760415
+value formula count 0 3.0
+value formula radii 0 4.0 4.0 4.0
+value formula x 0 3.8425603456684283 21.979268594810907 29.66731737069807
+value formula y 0 -1.2769578018988161 -2.6372109205845025 -3.2138145787760397
+end
+case circle_radius_spline_circle
+why A cubic curve and a circle.
+param how circles
+param demands 3 4 0 0 10 20 25 -15 40 10
+param demands 3 5 20 18 7
+param demands 2 5
+kind numbers
+cannot openscad it has no way to look for circles or lines that touch something
+value opencascade count 0 2.0
+value opencascade radii 0 5.0 5.0
+value opencascade x 0 10.003376461653161 23.182398508201537
+value opencascade y 0 11.361663022068708 6.4296784947436905
+value formula count 0 2.0
+value formula radii 0 5.0 5.0
+value formula x 0 10.003376461653161 23.182398508201544
+value formula y 0 11.361663022068708 6.4296784947436905
+end
+case circle_three_lines
+why A right triangle with the sides 30, 40 and 50: one inside, three outside.
+param how circles
+param demands 3 1 0 0 10 0
+param demands 3 1 0 0 0 10
+param demands 3 1 40 0 0 30
+kind numbers
+cannot openscad it has no way to look for circles or lines that touch something
+value opencascade count 0 4.0
+value opencascade radii 0 10.0 20.0 30.0 60.0
+value opencascade x 0 10.0 -19.999999999999996 30.0 59.99999999999999
+value opencascade y 0 10.000000000000002 20.0 -30.000000000000004 60.0
+value formula count 0 4.0
+value formula radii 0 10.0 20.0 30.0 60.0
+value formula x 0 10.0 -20.0 30.0 60.0
+value formula y 0 10.0 20.0 -30.0 60.0
+end
+case circle_three_parallels
+why Two of the three lines run along each other.
+param how circles
+param demands 3 1 0 0 10 0
+param demands 3 1 0 12 5 12
+param demands 3 1 0 0 5 9
+kind numbers
+cannot openscad it has no way to look for circles or lines that touch something
+value opencascade count 0 2.0
+value opencascade radii 0 6.0 6.0
+value opencascade x 0 -3.5304200939913337 10.197086760658001
+value opencascade y 0 6.0 6.0
+value formula count 0 2.0
+value formula radii 0 6.0 6.0
+value formula x 0 -3.5304200939913337 10.197086760658
+value formula y 0 6.0 6.0
+end
+case circle_three_circles
+why The problem of Apollonius with all eight answers.
+param how circles
+param demands 3 5 0 0 10
+param demands 3 5 30 0 6
+param demands 3 5 12 25 8
+kind numbers
+cannot openscad it has no way to look for circles or lines that touch something
+value opencascade count 0 8.0
+value opencascade radii 0 9.297260832717086 14.50969438555802 16.52276207211682 17.01139659951277 23.00366440706031 25.028086604501752 25.058035043035176 26.84997284082393
+value opencascade x 0 17.30630144436228 23.805170338964277 18.269701609615577 6.9939218135931895 3.798045649567835 12.7295884527331 12.72559532759531 30.386652181772764
+value opencascade y 0 8.536756173323868 5.834293788141778 19.22693191930865 0.4947119778260785 12.43664493564265 7.987550614327915 -8.05007098823107 20.8463873981423
+value formula count 0 8.0
+value formula radii 0 9.29726083271695 14.509694385558026 16.522762072116848 17.011396599512768 23.003664407060274 25.028086604501812 25.058035043035176 26.849972840822012
+value formula x 0 17.30630144436226 23.80517033896428 18.26970160961558 6.993921813593189 3.7980456495678503 12.729588452733093 12.725595327595313 30.386652181771478
+value formula y 0 8.536756173323472 5.83429378814179 19.22693191930865 0.4947119778260761 12.436644935642605 7.987550614327974 -8.050070988231079 20.846387398140898
+end
+case circle_three_touching
+why Three equal circles that touch each other: the small one between and the one around.
+param how circles
+param demands 3 5 0 0 10
+param demands 3 5 20 0 10
+param demands 3 5 10 17.32050807568877 10
+kind numbers
+cannot openscad it has no way to look for circles or lines that touch something
+value opencascade count 0 2.0
+value opencascade radii 0 1.5470053837925146 21.547005383792516
+value opencascade x 0 10.0 10.0
+value opencascade y 0 5.7735026918962555 5.7735026918962555
+value formula count 0 2.0
+value formula radii 0 1.5470053837925164 21.547005383792516
+value formula x 0 10.0 10.0
+value formula y 0 5.773502691896258 5.773502691896258
+end
+case circle_line_line_circle
+why Two lines and a circle between them.
+param how circles
+param demands 3 1 0 0 10 0
+param demands 3 1 0 0 20 30
+param demands 3 5 30 14 5
+kind numbers
+cannot openscad it has no way to look for circles or lines that touch something
+value opencascade count 0 4.0
+value opencascade radii 0 9.032133954851648 12.273861041312522 24.99275426425536 33.962914457702986
+value opencascade x 0 16.87669667026009 22.93391913833238 46.699388514451556 63.46028615228378
+value opencascade y 0 9.032133954851648 12.273861041312518 24.992754264255357 33.962914457702986
+value formula count 0 4.0
+value formula radii 0 9.032133954851648 12.273861041312518 24.992754264255353 33.96291445770298
+value formula x 0 16.87669667026009 22.93391913833238 46.69938851445155 63.460286152283764
+value formula y 0 9.032133954851648 12.273861041312518 24.992754264255353 33.96291445770298
+end
+case circle_line_circles
+why A line and two circles. OpenCascade only measures distances here, because of its own circles one of eight is missing.
+param how circles
+param demands 3 1 0 -20 10 -18
+param demands 3 5 0 0 10
+param demands 3 5 30 0 6
+kind numbers
+cannot openscad it has no way to look for circles or lines that touch something
+value opencascade count 0 8.0
+value opencascade radii 0 8.82455045480418 13.175232430755237 17.067155490535793 25.103762595729712 60.339469229434116 217.9563964686569 441.6517773930268 4274.939671322545
+value opencascade x 0 17.243273393973862 23.093457296402793 6.964183738380911 12.719498320569368 48.24771692236486 -100.17674478328348 74.95357031907054 -553.9252895096206
+value opencascade y 0 -7.55203432765911 -1.9451550886111515 -1.2020114747709711 8.144814732159162 51.18396959261616 182.23743478455273 445.38892029181017 4228.815102799193
+end
+case circle_points
+why Through three places.
+param how circles
+param demands 1 10 0
+param demands 1 0 10
+param demands 1 -10 0
+kind numbers
+cannot openscad it has no way to look for circles or lines that touch something
+value opencascade count 0 1.0
+value opencascade radii 0 10.0
+value opencascade x 0 0.0
+value opencascade y 0 0.0
+value formula count 0 1.0
+value formula radii 0 10.0
+value formula x 0 0.0
+value formula y 0 0.0
+end
+case circle_points_line
+why Through two places, touching a line.
+param how circles
+param demands 1 0 2
+param demands 1 0 8
+param demands 3 1 0 0 10 0
+kind numbers
+cannot openscad it has no way to look for circles or lines that touch something
+value opencascade count 0 2.0
+value opencascade radii 0 5.0 5.0
+value opencascade x 0 -4.0 4.0
+value opencascade y 0 5.0 5.0
+value formula count 0 2.0
+value formula radii 0 5.0 5.0
+value formula x 0 -4.0 4.0
+value formula y 0 5.0 5.0
+end
+case circle_point_circles
+why Through a place, touching two circles.
+param how circles
+param demands 1 14 14
+param demands 3 5 0 0 10
+param demands 3 5 30 0 6
+kind numbers
+cannot openscad it has no way to look for circles or lines that touch something
+value opencascade count 0 4.0
+value opencascade radii 0 8.30243560513874 13.723449914261856 17.117711338278855 29.966476122865245
+value opencascade x 0 17.173658080685165 23.38583995427298 6.937220619584611 12.071136516951299
+value opencascade y 0 6.328081637271077 3.9880528416283365 -1.5927287183552217 -15.904333747569332
+value formula count 0 4.0
+value formula radii 0 8.30243560513874 13.72344991426185 17.117711338278855 29.966476122863973
+value formula x 0 17.173658080685165 23.385839954272985 6.93722061958461 12.07113651695166
+value formula y 0 6.328081637271077 3.988052841628334 -1.5927287183552248 -15.904333747568108
+end
+case circle_ellipse_circle_line
+why An ellipse, a circle and a line. OpenCascade only measures distances here, because of its own circles miss the curves by 0.4 to 5 mm.
+param how circles
+param demands 3 6 0 0 20 8 25
+param demands 3 5 35 10 6
+param demands 3 1 0 -25 30 -27
+kind numbers
+cannot openscad it has no way to look for circles or lines that touch something
+value opencascade count 0 8.0
+value opencascade radii 0 16.180544041816013 21.78239111187196 25.129108887642595 31.457584405587646 108.81385480207338 280.9708368360298 902.3545075918157 1190.2918023203686
+value opencascade x 0 26.68361073423956 37.09733079532086 5.58508383093599 9.879860251638817 -49.82350478430244 -75.82224697717851 326.64656247672934 -206.35833070753785
+value opencascade y 0 -10.56244643935357 -5.642412625394262 -0.1874494799066716 5.8687552976827995 87.37696227314052 261.6493407208446 857.5810792341189 1181.6911847824863
+end
+case circle_spline_line_circle
+why A cubic curve, a line and a circle. OpenCascade only measures distances here, because of its own circles miss the curves by 0.01 to 3 mm.
+param how circles
+param demands 3 4 0 0 10 20 25 -15 40 10
+param demands 3 1 0 -12 40 -15
+param demands 3 5 50 0 5
+kind numbers
+cannot openscad it has no way to look for circles or lines that touch something
+value opencascade count 0 6.0
+value opencascade radii 0 9.02054403911785 11.714062325834547 449.6314646598137 682.4767044956294 1046.680743131729 25746.503100010785
+value opencascade x 0 37.21048510078283 44.31805720474198 -52.807409001576445 219.49578781020566 275.6511707390034 944.830241297785
+value opencascade y 0 -5.744907640297188 -3.57689236441444 442.85483548574916 655.9312944576255 1016.9465668143971 25735.95132784339
+end
+case circle_far
+why Three circles far away. OpenCascade only measures distances here, because of its own circles none is found so far from the origin.
+param how circles
+param demands 3 5 8000 -6000 10
+param demands 3 5 8030 -6000 6
+param demands 3 5 8012 -5975 8
+kind numbers
+cannot openscad it has no way to look for circles or lines that touch something
+value opencascade count 0 8.0
+value opencascade radii 0 9.297260832716987 14.509694385557902 16.522762072116894 17.011396599512867 23.003664407060228 25.028086604501652 25.058035043035748 26.849972840822964
+value opencascade x 0 8017.306301444362 8023.805170338964 8018.269701609616 8006.993921813593 8003.798045649568 8012.729588452733 8012.725595327595 8030.386652181773
+value opencascade y 0 -5991.463243826676 -5994.165706211859 -5980.773068080691 -5999.505288022174 -5987.563355064357 -5992.012449385672 -6008.050070988232 -5979.153612601858
+end
+case circle_tiny_on_huge
+why Between a circle of 1 mm and one of 1 km.
+param how circles
+param demands 3 5 0 0 1
+param demands 3 5 0 -1001.5 1000
+param demands 2 0.5
+kind numbers
+cannot openscad it has no way to look for circles or lines that touch something
+value opencascade count 0 2.0
+value opencascade radii 0 0.5 0.5
+value opencascade x 0 -1.1174754953626302 1.1174754953626302
+value opencascade y 0 -1.0006240639041437 -1.0006240639041437
+value formula count 0 2.0
+value formula radii 0 0.5 0.5
+value formula x 0 -1.1174754960242508 1.1174754953626846
+value formula y 0 -1.0006240639006656 -1.0006240639040835
+end
+case circle_centre_circle
+why Around a place, touching a circle on its near and its far side.
+param how circles
+param demands 4 25 0
+param demands 3 5 0 0 10
+kind numbers
+cannot openscad it has no way to look for circles or lines that touch something
+value opencascade count 0 2.0
+value opencascade radii 0 15.0 35.0
+value opencascade x 0 25.0 25.0
+value opencascade y 0 0.0 0.0
+value formula count 0 2.0
+value formula radii 0 15.0 35.0
+value formula x 0 25.0 25.0
+value formula y 0 0.0 0.0
+end
+case circle_centre_line
+why Around a place, touching a line.
+param how circles
+param demands 4 3 7
+param demands 3 1 0 0 10 0
+kind numbers
+cannot openscad it has no way to look for circles or lines that touch something
+value opencascade count 0 1.0
+value opencascade radii 0 7.0
+value opencascade x 0 3.0
+value opencascade y 0 7.0
+value formula count 0 1.0
+value formula radii 0 7.0
+value formula x 0 3.0
+value formula y 0 7.0
+end
+case circle_on_line_circles
+why The centre on a line, touching two circles. OpenCascade only measures distances here, because of its own circles none is found: an error inside, a vector without a length.
+param how circles
+param demands 5 1 0 14 10 15
+param demands 3 5 0 0 10
+param demands 3 5 30 0 6
+kind numbers
+cannot openscad it has no way to look for circles or lines that touch something
+value opencascade count 0 4.0
+value opencascade radii 0 13.883648002387082 22.915656451156504 24.595875957267758 29.462757343444462
+value opencascade x 0 17.917819733651523 28.28835010728347 2.9488661561238616 12.138299020874074
+value opencascade y 0 15.791781973365154 16.828835010728348 14.294886615612386 15.213829902087406
+end
+case circle_on_line_radius
+why The centre on a line, with a radius.
+param how circles
+param demands 5 1 0 5 10 5
+param demands 3 5 0 0 10
+param demands 2 3
+kind numbers
+cannot openscad it has no way to look for circles or lines that touch something
+value opencascade count 0 4.0
+value opencascade radii 0 3.0 3.0 3.0 3.0
+value opencascade x 0 -12.0 -4.898979485566357 4.898979485566356 12.0
+value opencascade y 0 5.0 5.0 5.0 5.0
+value formula count 0 4.0
+value formula radii 0 3.0 3.0 3.0 3.0
+value formula x 0 -12.0 -4.898979485566356 4.898979485566356 12.0
+value formula y 0 5.0 5.0 5.0 5.0
+end
+case circle_on_circle_lines
+why The centre on a circle, touching two lines. OpenCascade only measures distances here, because of its own circles two of four are missing.
+param how circles
+param demands 5 5 0 0 10
+param demands 3 1 0 0 10 0
+param demands 3 1 0 0 0 10
+kind numbers
+cannot openscad it has no way to look for circles or lines that touch something
+value opencascade count 0 4.0
+value opencascade radii 0 7.0710678118654755 7.0710678118654755 7.0710678118654755 7.071067811865264
+value opencascade x 0 -7.0710678118654755 -7.0710678118654755 7.0710678118654755 7.071067811865264
+value opencascade y 0 -7.0710678118654755 7.0710678118654755 -7.0710678118654755 7.071067811865264
+value formula count 0 4.0
+value formula radii 0 7.071067811865475 7.071067811865475 7.071067811865475 7.071067811865475
+value formula x 0 -7.071067811865475 -7.071067811865475 7.071067811865475 7.071067811865475
+value formula y 0 -7.071067811865475 7.071067811865475 -7.071067811865475 7.071067811865475
+end
+case circle_on_line_points
+why The centre on a line, through two places.
+param how circles
+param demands 5 1 0 0 10 0
+param demands 1 0 4
+param demands 1 7 3
+kind numbers
+cannot openscad it has no way to look for circles or lines that touch something
+value opencascade count 0 1.0
+value opencascade radii 0 5.0
+value opencascade x 0 3.0
+value opencascade y 0 0.0
+value formula count 0 1.0
+value formula radii 0 5.0
+value formula x 0 3.0
+value formula y 0 0.0
+end
+case circle_radius_negative
+why A radius of -1.
+param how circles
+param demands 3 1 0 0 10 0
+param demands 3 1 0 0 0 10
+param demands 2 -1
+kind refused
+refused a radius that is not above 0
+end
+case circle_too_little
+why Two demands leave a whole family.
+param how circles
+param demands 3 1 0 0 10 0
+param demands 3 1 0 0 0 10
+kind refused
+refused OpenCascade has no way for so many or so few demands
+end
+case circle_too_much
+why Four demands.
+param how circles
+param demands 3 1 0 0 10 0
+param demands 3 1 0 0 0 10
+param demands 3 5 0 0 10
+param demands 3 5 30 0 6
+kind refused
+refused OpenCascade has no way for so many or so few demands
+end
+case circle_one_line_thrice
+why Three times the same line.
+param how circles
+param demands 3 1 0 0 10 0
+param demands 3 1 0 0 10 0
+param demands 3 1 0 0 10 0
+kind refused
+refused nothing settles the answer
+end
+case line_circles
+why Two circles beside each other: two outside, two across.
+param how lines
+param demands 3 5 0 0 10
+param demands 3 5 30 0 6
+kind numbers
+cannot openscad it has no way to look for circles or lines that touch something
+value opencascade count 0 4.0
+value opencascade angles 0 7.662255660766063 32.23095263550212 147.76904736449788 172.33774433923395
+value opencascade offsets 0 -9.999999999999996 -10.0 -10.0 -9.999999999999996
+end
+case line_circles_equal
+why Two equal circles: the outer ones run along their centres.
+param how lines
+param demands 3 5 0 0 5
+param demands 3 5 20 1 5
+kind numbers
+cannot openscad it has no way to look for circles or lines that touch something
+value opencascade count 0 4.0
+value opencascade angles 0 2.862405226111748 2.862405226111748 32.821141503584954 152.90366894863857
+value opencascade offsets 0 -4.999999999999998 4.999999999999998 -5.000000000000001 -4.999999999999999
+end
+case line_circles_crossing
+why Circles that cross have only the two outer ones.
+param how lines
+param demands 3 5 0 0 10
+param demands 3 5 9 4 7
+kind numbers
+cannot openscad it has no way to look for circles or lines that touch something
+value opencascade count 0 2.0
+value opencascade angles 0 6.228156834028693 41.696821115127676
+value opencascade offsets 0 10.000000000000004 -10.000000000000004
+end
+case line_circle_in_circle
+why A circle in the other has none.
+param how lines
+param demands 3 5 0 0 20
+param demands 3 5 3 0 5
+kind numbers
+cannot openscad it has no way to look for circles or lines that touch something
+value opencascade count 0 0.0
+value opencascade angles 0 0.0
+value opencascade offsets 0 0.0
+value formula count 0 0.0
+end
+case line_point_circle
+why Through a place, touching a circle: with r = 5 and 10 away the angle is 30 degrees.
+param how lines
+param demands 1 10 0
+param demands 3 5 0 0 5
+kind numbers
+cannot openscad it has no way to look for circles or lines that touch something
+value opencascade count 0 2.0
+value opencascade angles 0 30.000000000000004 150.0
+value opencascade offsets 0 -5.0 -5.0
+value formula count 0 2.0
+value formula angles 0 30.0 150.0
+value formula offsets 0 -5.0 -5.0
+end
+case line_point_on_circle
+why A place on the circle has one.
+param how lines
+param demands 1 3 4
+param demands 3 5 0 0 5
+kind numbers
+cannot openscad it has no way to look for circles or lines that touch something
+value opencascade count 0 1.0
+value opencascade angles 0 143.13010235415598
+value opencascade offsets 0 -5.0
+value formula count 0 1.0
+value formula angles 0 143.13010235415598
+value formula offsets 0 -5.0
+end
+case line_points
+why Two places.
+param how lines
+param demands 1 0 1
+param demands 1 3 5
+kind numbers
+cannot openscad it has no way to look for circles or lines that touch something
+value opencascade count 0 1.0
+value opencascade angles 0 53.13010235415599
+value opencascade offsets 0 0.6
+value formula count 0 1.0
+value formula angles 0 53.13010235415598
+value formula offsets 0 0.6
+end
+case line_along_circle
+why In a direction, touching a circle.
+param how lines
+param demands 6 3 4
+param demands 3 5 2 1 5
+kind numbers
+cannot openscad it has no way to look for circles or lines that touch something
+value opencascade count 0 2.0
+value opencascade angles 0 53.13010235415599 53.13010235415599
+value opencascade offsets 0 -6.000000000000001 4.0
+value formula count 0 2.0
+value formula angles 0 53.13010235415598 53.13010235415598
+value formula offsets 0 -6.0 4.0
+end
+case line_along_ellipse
+why In a direction, touching an ellipse.
+param how lines
+param demands 6 3 4
+param demands 3 6 5 2 20 8 25
+kind numbers
+cannot openscad it has no way to look for circles or lines that touch something
+value opencascade count 0 2.0
+value opencascade angles 0 53.13010235415599 53.13010235415599
+value opencascade offsets 0 -14.576632853809532 8.97663285380953
+end
+case line_along_spline
+why In a direction, touching a cubic curve.
+param how lines
+param demands 6 5 1
+param demands 3 4 0 0 10 20 25 -15 40 10
+kind numbers
+cannot openscad it has no way to look for circles or lines that touch something
+value opencascade count 0 2.0
+value opencascade angles 0 11.309932474020213 11.309932474020213
+value opencascade offsets 0 -4.977339458949556 4.91204514522935
+value formula count 0 2.0
+value formula angles 0 11.309932474020213 11.309932474020213
+value formula offsets 0 -4.9773394589495545 4.912045145229349
+end
+case line_ellipses
+why Two ellipses.
+param how lines
+param demands 3 6 0 0 20 8 25
+param demands 3 6 50 10 12 7 100
+kind numbers
+cannot openscad it has no way to look for circles or lines that touch something
+value opencascade count 0 4.0
+value opencascade angles 0 8.544551213144805 15.099753738858483 34.20243597551198 160.47384772372496
+value opencascade offsets 0 -9.537359254821668 8.598402177739494 -8.520172519571547 -15.140057414649856
+end
+case line_ellipse_circle
+why An ellipse and a circle.
+param how lines
+param demands 3 6 0 0 20 8 25
+param demands 3 5 45 10 9
+kind numbers
+cannot openscad it has no way to look for circles or lines that touch something
+value opencascade count 0 4.0
+value opencascade angles 0 12.450101763552704 12.640216565162145 34.984937258294806 161.13822216817707
+value opencascade offsets 0 -8.936676597957328 8.910365278000821 -8.608219910420113 -15.010891798737454
+end
+case line_point_ellipse
+why Through a place, touching an ellipse.
+param how lines
+param demands 1 30 20
+param demands 3 6 0 0 20 8 25
+kind numbers
+cannot openscad it has no way to look for circles or lines that touch something
+value opencascade count 0 2.0
+value opencascade angles 0 20.67752390254813 52.55407204431694
+value opencascade offsets 0 8.11841664791819 -11.657576044153705
+end
+case line_spline_circle
+why A cubic curve and a circle.
+param how lines
+param demands 3 4 0 0 10 20 25 -15 40 10
+param demands 3 5 60 -20 6
+kind numbers
+cannot openscad it has no way to look for circles or lines that touch something
+value opencascade count 0 2.0
+value opencascade angles 0 158.05829363734662 158.38887935755838
+value opencascade offsets 0 -9.868493979117861 -9.504200097723851
+end
+case line_point_spline
+why Through a place, touching a cubic curve.
+param how lines
+param demands 1 20 25
+param demands 3 4 0 0 10 20 25 -15 40 10
+kind numbers
+cannot openscad it has no way to look for circles or lines that touch something
+value opencascade count 0 1.0
+value opencascade angles 0 50.42402281017624
+value opencascade offsets 0 0.5119132317717094
+end
+case line_far
+why Two circles far away.
+param how lines
+param demands 3 5 8000 5000 4
+param demands 3 5 8020 5007 3
+kind numbers
+cannot openscad it has no way to look for circles or lines that touch something
+value opencascade count 0 4.0
+value opencascade angles 0 0.0 16.585086502771848 21.995005935605775 38.580092438378855
+value opencascade offsets 0 5004.0 2512.473188184332 1635.876306224266 -1084.178173719603
+end
+case line_one_circle_twice
+why Twice the same circle.
+param how lines
+param demands 3 5 0 0 10
+param demands 3 5 0 0 10
+kind refused
+refused nothing settles the answer
+end
+case line_one_place_twice
+why Twice the same place.
+param how lines
+param demands 1 3 4
+param demands 1 3 4
+kind refused
+refused nothing settles the answer
+end
+case line_one_demand
+why One demand leaves a whole family.
+param how lines
+param demands 3 5 0 0 10
+kind refused
+refused nothing settles the answer
+end
+case centres_points
+why Two places: a line.
+param how centres
+param demands 1 0 0
+param demands 1 12 5
+param reach 40
+kind numbers
+cannot openscad it has no way to look for circles or lines that touch something
+value opencascade count 0 1.0
+value opencascade lengths 0 80.0
+value opencascade low_x 0 -9.384615384615385
+value opencascade low_y 0 -34.42307692307693
+value opencascade high_x 0 21.384615384615387
+value opencascade high_y 0 39.42307692307693
+value formula count 0 1.0
+value formula lengths 0 80.0
+end
+case centres_lines
+why Two lines that cross: two lines.
+param how centres
+param demands 3 1 0 0 10 0
+param demands 3 1 3 -4 9 12
+param reach 40
+kind numbers
+cannot openscad it has no way to look for circles or lines that touch something
+value opencascade count 0 2.0
+value opencascade lengths 0 80.0 80.0
+value opencascade low_x 0 -28.377024702225008 -18.283793510504054
+value opencascade low_y 0 -22.783793510504054 -32.87702470222501
+value opencascade high_x 0 37.37702470222501 27.283793510504054
+value opencascade high_y 0 22.783793510504054 32.87702470222501
+value formula count 0 2.0
+value formula lengths 0 80.0 80.0
+end
+case centres_parallels
+why Two parallels: the one in the middle.
+param how centres
+param demands 3 1 0 0 10 5
+param demands 3 1 0 9 -10 4
+param reach 40
+kind numbers
+cannot openscad it has no way to look for circles or lines that touch something
+value opencascade count 0 1.0
+value opencascade lengths 0 80.0
+value opencascade low_x 0 -32.577087639996634
+value opencascade low_y 0 -11.788543819998315
+value opencascade high_x 0 38.97708763999663
+value opencascade high_y 0 23.98854381999832
+value formula count 0 1.0
+value formula lengths 0 80.0
+end
+case centres_line_point
+why A line and a place 8 above it: one parabola.
+param how centres
+param demands 3 1 0 0 10 0
+param demands 1 3 8
+param reach 40
+kind numbers
+cannot openscad it has no way to look for circles or lines that touch something
+value opencascade count 0 1.0
+value opencascade lengths 0 222.4602872738934
+value opencascade low_x 0 -37.0
+value opencascade low_y 0 4.0
+value opencascade high_x 0 43.0
+value opencascade high_y 0 104.0
+value formula count 0 1.0
+value formula lengths 0 222.4602872738934
+value formula low_y 0 4.0
+value formula high_y 0 104.0
+end
+case centres_line_circle
+why A line and a circle beside it: two parabolas.
+param how centres
+param demands 3 1 0 0 10 3
+param demands 3 5 5 20 6
+param reach 40
+kind numbers
+cannot openscad it has no way to look for circles or lines that touch something
+value opencascade count 0 2.0
+value opencascade lengths 0 109.11300637218326 165.01506637939366
+value opencascade low_x 0 -39.59655186432971 -51.24377133365083
+value opencascade low_y 0 7.617908047326838 13.882091952673166
+value opencascade high_x 0 37.0295509533624 25.39302682442278
+value opencascade high_y 0 52.43891694093267 91.2629818386697
+end
+case centres_line_circle_crossing
+why A line through a circle.
+param how centres
+param demands 3 1 0 0 10 0
+param demands 3 5 0 4 9
+param reach 40
+kind numbers
+cannot openscad it has no way to look for circles or lines that touch something
+value opencascade count 0 2.0
+value opencascade lengths 0 153.3662249870821 336.3726713355606
+value opencascade low_x 0 -40.0 -40.0
+value opencascade low_y 0 -2.5 -153.5
+value opencascade high_x 0 40.0 40.0
+value opencascade high_y 0 59.03846153846154 6.5
+value formula count 0 2.0
+value formula lengths 0 153.3662249870821 336.37267133556054
+end
+case centres_line_circle_touching
+why A line that touches the circle: one parabola becomes a line.
+param how centres
+param demands 3 1 0 0 10 0
+param demands 3 5 2 7 7
+param reach 40
+kind numbers
+cannot openscad it has no way to look for circles or lines that touch something
+value opencascade count 0 2.0
+value opencascade lengths 0 80.0 145.89540933842488
+value opencascade low_x 0 2.0 -38.0
+value opencascade low_y 0 -33.0 0.0
+value opencascade high_x 0 2.0 42.0
+value opencascade high_y 0 47.0 57.142857142857146
+value formula count 0 2.0
+value formula lengths 0 80.0 145.8954093384249
+end
+case centres_circle_point_outside
+why A circle and a place outside: both branches of a hyperbola.
+param how centres
+param demands 3 5 0 0 10
+param demands 1 25 7
+param reach 40
+kind numbers
+cannot openscad it has no way to look for circles or lines that touch something
+value opencascade count 0 2.0
+value opencascade lengths 0 84.16524770743005 84.16524770743005
+value opencascade low_x 0 -15.06802294805837 16.070714214271423
+value opencascade low_y 0 -39.71775204819994 -30.3193695289346
+value opencascade high_x 0 8.929285785728577 40.06802294805837
+value opencascade high_y 0 37.3193695289346 46.71775204819994
+end
+case centres_circle_point_inside
+why A place in the circle: an ellipse.
+param how centres
+param demands 3 5 0 0 10
+param demands 1 6 2
+param reach 40
+kind numbers
+cannot openscad it has no way to look for circles or lines that touch something
+value opencascade count 0 1.0
+value opencascade lengths 0 27.987842777948643
+value opencascade low_x 0 -1.8989794855663558
+value opencascade low_y 0 -3.0
+value opencascade high_x 0 7.898979485566356
+value opencascade high_y 0 5.0
+end
+case centres_circles_apart
+why Two circles beside each other: four branches.
+param how centres
+param demands 3 5 0 0 10
+param demands 3 5 30 0 6
+param reach 40
+kind numbers
+cannot openscad it has no way to look for circles or lines that touch something
+value opencascade count 0 4.0
+value opencascade lengths 0 80.39582504207222 80.39582504207222 88.91639872127702 88.91639872127702
+value opencascade low_x 0 9.258983015344795 17.0 -11.457982627564348 23.0
+value opencascade low_y 0 -40.0 -40.0 -40.0 -40.0
+value opencascade high_x 0 13.0 20.741016984655204 7.0 41.45798262756435
+value opencascade high_y 0 40.0 40.0 40.0 40.0
+end
+case centres_circles_equal
+why Two equal circles: a line and two branches.
+param how centres
+param demands 3 5 0 0 10
+param demands 3 5 18 14 10
+param reach 40
+kind numbers
+cannot openscad it has no way to look for circles or lines that touch something
+value opencascade count 0 3.0
+value opencascade lengths 0 80.0 151.92920769575804 151.92920769575804
+value opencascade low_x 0 -15.55762454059682 -73.74168262685114 16.141428428542852
+value opencascade low_y 0 -24.574088695053053 -69.82835609547307 11.358898943540675
+value opencascade high_x 0 33.55762454059682 1.8585715714571496 91.74168262685114
+value opencascade high_y 0 38.57408869505305 2.641101056459325 83.82835609547307
+end
+case centres_circles_crossing
+why Circles that cross: two branches and an ellipse.
+param how centres
+param demands 3 5 0 0 10
+param demands 3 5 9 4 7
+param reach 40
+kind numbers
+cannot openscad it has no way to look for circles or lines that touch something
+value opencascade count 0 3.0
+value opencascade lengths 0 48.59497890111026 83.31834626098016 83.31834626098016
+value opencascade low_x 0 -3.761355820929154 -23.51514630254232 0.02406901826650376
+value opencascade low_y 0 -5.211102550927979 -39.78339868276781 -29.32152520685278
+value opencascade high_x 0 12.761355820929154 8.975930981733496 32.51514630254232
+value opencascade high_y 0 9.21110255092798 33.32152520685278 43.78339868276781
+end
+case centres_circles_inside
+why One circle in the other: two ellipses.
+param how centres
+param demands 3 5 0 0 20
+param demands 3 5 5 3 6
+param reach 40
+kind numbers
+cannot openscad it has no way to look for circles or lines that touch something
+value opencascade count 0 2.0
+value opencascade lengths 0 42.007900252524436 80.64445545800685
+value opencascade low_x 0 -4.337397165588671 -10.413171570144957
+value opencascade low_y 0 -5.03834841531101 -11.257350822173075
+value opencascade high_x 0 9.337397165588671 15.413171570144957
+value opencascade high_y 0 8.03834841531101 14.257350822173073
+end
+case centres_circles_around
+why Two circles around one centre: two circles.
+param how centres
+param demands 3 5 4 4 20
+param demands 3 5 4 4 6
+param reach 40
+kind numbers
+cannot openscad it has no way to look for circles or lines that touch something
+value opencascade count 0 2.0
+value opencascade lengths 0 43.982297150257104 81.68140899333463
+value opencascade low_x 0 -3.0 -9.0
+value opencascade low_y 0 -3.0 -9.0
+value opencascade high_x 0 11.0 17.0
+value opencascade high_y 0 11.0 17.0
+value formula count 0 2.0
+value formula lengths 0 43.982297150257104 81.68140899333463
+end
+case centres_circles_far
+why Two circles far away.
+param how centres
+param demands 3 5 3000 2000 10
+param demands 3 5 3030 2004 6
+param reach 40
+kind numbers
+cannot openscad it has no way to look for circles or lines that touch something
+value opencascade count 0 4.0
+value opencascade lengths 0 80.38671153740232 80.38671153740232 88.65971487971838 88.65971487971838
+value opencascade low_x 0 3004.0674145990956 3015.359487793623 2983.777995230803 3022.7459666924146
+value opencascade low_y 0 1961.5980790930594 1963.1036888523297 1958.892823177287 1965.8089447681023
+value opencascade high_x 0 3014.640512206377 3025.9325854009044 3007.2540333075854 3046.222004769197
+value opencascade high_y 0 2040.8963111476703 2042.4019209069406 2038.1910552318977 2045.107176822713
+end
+case centres_one_place
+why Twice the same place.
+param how centres
+param demands 1 3 4
+param demands 1 3 4
+param reach 40
+kind refused
+refused nothing settles the answer
+end
+case centres_one_line
+why Twice the same line.
+param how centres
+param demands 3 1 0 0 10 0
+param demands 3 1 5 0 -4 0
+param reach 40
+kind refused
+refused nothing settles the answer
+end

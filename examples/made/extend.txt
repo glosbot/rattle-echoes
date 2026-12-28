@@ -1,0 +1,37 @@
+OK    extend_pendant_lamps | First cap | before surface, 0.000000 mm3, 7016.228766 mm2, 1 faces, 2 edges
+OK    extend_pendant_lamps | Cap as it was | result surface, 0.000000 mm3, 7016.228766 mm2, 1 faces, 2 edges
+OK    extend_pendant_lamps | Globe shade | result surface, 0.000000 mm3, 7016.228766 mm2, 1 faces, 2 edges
+OK    extend_pendant_lamps | Globe shade, added rim | result surface, 0.000000 mm3, 14635.086492 mm2, 1 faces, 2 edges
+OK    extend_pendant_lamps | Bell shade | result surface, 0.000000 mm3, 7016.228766 mm2, 1 faces, 2 edges
+OK    extend_pendant_lamps | Bell shade, added rim | result surface, 0.000000 mm3, 16170.932608 mm2, 1 faces, 2 edges
+OK    extend_pendant_lamps | Sockets | result solid, 15038.744112 mm3, 4978.482198 mm2, 9 faces, 6 edges
+OK    extend_pendant_lamps | Bulbs | result solid, 31550.580381 mm3, 7749.579063 mm2, 9 faces, 6 edges
+OK    extend_pendant_lamps | Cords | result solid, 1219.293594 mm3, 1572.371856 mm2, 9 faces, 6 edges
+OK    extend_pendant_lamps | Ceiling beam | result solid, 168000.000000 mm3, 35240.000000 mm2, 6 faces, 12 edges
+NOTE  extend_pendant_lamps | Area, on in its own shape 21651.315258 mm², expected 21651.315258
+NOTE  extend_pendant_lamps | Area, straight on 23187.161374 mm², expected 23187.161374
+OK    extend_toboggan | Slats as they were | before surface, 0.000000 mm3, 179638.934212 mm2, 10 faces, 35 edges
+OK    extend_toboggan | Curled: slats | result solid, 1437111.473694 mm3, 422997.513161 mm2, 40 faces, 90 edges
+OK    extend_toboggan | Curled: added front | result solid, 288000.000000 mm3, 87840.000000 mm2, 30 faces, 60 edges
+OK    extend_toboggan | Curled: cross bars | result solid, 293148.293692 mm3, 67179.817304 mm2, 12 faces, 8 edges
+OK    extend_toboggan | Curled: rope | result solid, 30230.247230 mm3, 17428.367866 mm2, 6 faces, 4 edges
+OK    extend_toboggan | Upright: slats | result solid, 1437111.473694 mm3, 422997.513161 mm2, 40 faces, 90 edges
+OK    extend_toboggan | Upright: added front | result solid, 288000.000000 mm3, 87840.000000 mm2, 30 faces, 60 edges
+OK    extend_toboggan | Upright: cross bars | result solid, 293148.293692 mm3, 67179.817304 mm2, 12 faces, 8 edges
+OK    extend_toboggan | Upright: rope | result solid, 30230.247230 mm3, 17428.367866 mm2, 6 faces, 4 edges
+NOTE  extend_toboggan | Curled: area of the longer slats 215638.934212 mm², expected 215638.934212
+NOTE  extend_toboggan | Curled: wood in the slats 1725111.473694 mm³, expected 1725111.473694
+NOTE  extend_toboggan | Upright: area of the longer slats 215638.934212 mm², expected 215638.934212
+NOTE  extend_toboggan | Upright: wood in the slats 1725111.473694 mm³, expected 1725111.473694
+OK    extend_mould_parting | Phone back alone | before surface, 0.000000 mm3, 10195.880568 mm2, 1 faces, 4 edges
+OK    extend_mould_parting | Mould block | before solid, 1173000.000000 mm3, 71260.000000 mm2, 6 faces, 12 edges
+OK    extend_mould_parting | Larger surface as it cuts | tool surface, 0.000000 mm3, 25250.232795 mm2, 3 faces, 10 edges
+OK    extend_mould_parting | Lower half | result solid, 669280.048714 mm3, 53736.607900 mm2, 16 faces, 26 edges
+OK    extend_mould_parting | Phone back surface | result surface, 0.000000 mm3, 10195.880568 mm2, 1 faces, 4 edges
+OK    extend_mould_parting | Added margin | result surface, 0.000000 mm3, 15054.352227 mm2, 4 faces, 16 edges
+OK    extend_mould_parting | Upper half | result solid, 501123.983388 mm3, 56791.891983 mm2, 17 faces, 28 edges
+NOTE  extend_mould_parting | Area of the larger surface 25250.232795 mm², expected 25250.232795
+NOTE  extend_mould_parting | Volume of the lower half 667068.367486 mm³, expected 667068.367486
+EQUAL   extend_mould_parting | 2 solids, 1170404.036838 mm3, 110528.496534 mm2
+EQUAL   extend_pendant_lamps | 10 solids, 215808.618088 mm3, 49540.433115 mm2
+EQUAL   extend_toboggan | 32 solids, 4096980.029222 mm3, 1190891.396760 mm2

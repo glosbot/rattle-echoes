@@ -1,0 +1,32 @@
+OK    remove_arch_bridge | Left pier | result solid, 33156.800000 mm3, 6520.000000 mm2, 6 faces, 12 edges
+OK    remove_arch_bridge | Right pier | result solid, 33156.800000 mm3, 6520.000000 mm2, 6 faces, 12 edges
+OK    remove_arch_bridge | Wooden frame | before solid, 80259.322941 mm3, 51267.349637 mm2, 165 faces, 333 edges
+OK    remove_arch_bridge | Stone 1 | result solid, 11505.844951 mm3, 3410.510560 mm2, 6 faces, 12 edges
+OK    remove_arch_bridge | Stone 2 | result solid, 11505.844951 mm3, 3410.510560 mm2, 6 faces, 12 edges
+OK    remove_arch_bridge | Stone 3 | result solid, 11505.844951 mm3, 3410.510560 mm2, 6 faces, 12 edges
+OK    remove_arch_bridge | Stone 4 | result solid, 11505.844951 mm3, 3410.510560 mm2, 6 faces, 12 edges
+OK    remove_arch_bridge | Stone 5 | result solid, 11505.844951 mm3, 3410.510560 mm2, 6 faces, 12 edges
+OK    remove_arch_bridge | Stone 6 | result solid, 11505.844951 mm3, 3410.510560 mm2, 6 faces, 12 edges
+OK    remove_arch_bridge | Stone 7 | result solid, 11505.844951 mm3, 3410.510560 mm2, 6 faces, 12 edges
+OK    remove_arch_bridge | Stone 8 | result solid, 11505.844951 mm3, 3410.510560 mm2, 6 faces, 12 edges
+OK    remove_arch_bridge | Stone 9 | result solid, 11505.844951 mm3, 3410.510560 mm2, 6 faces, 12 edges
+OK    remove_arch_bridge | Stone 10 | result solid, 11505.844951 mm3, 3410.510560 mm2, 6 faces, 12 edges
+OK    remove_arch_bridge | Stone 11 | result solid, 11505.844951 mm3, 3410.510560 mm2, 6 faces, 12 edges
+OK    remove_arch_bridge | Stone 12 | result solid, 11505.844951 mm3, 3410.510560 mm2, 6 faces, 12 edges
+OK    remove_arch_bridge | Stone 13 | result solid, 11505.844951 mm3, 3410.510560 mm2, 6 faces, 12 edges
+OK    remove_arch_bridge | Road | result solid, 99615.600944 mm3, 22288.607630 mm2, 8 faces, 18 edges
+NOTE  remove_arch_bridge | Volume of all stones 149575.984364 mm³, expected 149575.984364
+OK    remove_case_dummies | Battery | before solid, 13600.000000 mm3, 4744.000000 mm2, 6 faces, 12 edges
+OK    remove_case_dummies | Circuit board | before solid, 1944.500000 mm3, 2408.280000 mm2, 17 faces, 42 edges
+OK    remove_case_dummies | Case | result solid, 12077.275293 mm3, 12687.534443 mm2, 30 faces, 68 edges
+NOTE  remove_case_dummies | Battery inside the wall 0.000000 mm³, expected 0.000000
+NOTE  remove_case_dummies | Board inside the wall 0.000000 mm³, expected 0.000000
+OK    remove_bell_casting | Core | before solid, 15289.840094 mm3, 3615.565723 mm2, 3 faces, 2 edges
+OK    remove_bell_casting | Front half | before solid, 42776.089115 mm3, 8509.604801 mm2, 9 faces, 21 edges
+OK    remove_bell_casting | Back half | before solid, 42776.089115 mm3, 8509.604801 mm2, 9 faces, 21 edges
+OK    remove_bell_casting | Bell | result solid, 3684.761828 mm3, 5071.697916 mm2, 5 faces, 4 edges
+OK    remove_bell_casting | Bell, cut open | result solid, 1842.380914 mm3, 2667.559756 mm2, 6 faces, 12 edges
+NOTE  remove_bell_casting | Bronze in the mould 3745.583061 mm³
+EQUAL   remove_arch_bridge | 16 solids, 315505.185308 mm3, 79665.244914 mm2
+EQUAL   remove_bell_casting | 2 solids, 5527.142578 mm3, 7739.258092 mm2
+EQUAL   remove_case_dummies | 1 solids, 12077.275293 mm3, 12687.534443 mm2

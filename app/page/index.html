@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<!-- SPDX-FileCopyrightText: The RattleEchoes authors -->
+<!-- SPDX-License-Identifier: MIT -->
+
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RattleEchoes</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="page.css">
+<!-- The files of three.js name each other in this way. Their licence, MIT: /vendor/three/LICENSE -->
+<script type="importmap">{ "imports": { "three": "/vendor/three/build/three.module.js" } }</script>
+<script type="module" src="page.js"></script>
+</head>
+<body>
+<header>
+  <h1>RattleEchoes</h1>
+  <label>Design <select id="design"></select></label>
+</header>
+<main>
+  <section id="view" aria-label="3D view"><img id="picture" src="data:," alt="" hidden></section>
+  <form id="form" novalidate aria-label="Settings">
+    <div id="settings"></div>
+    <div class="bar">
+      <button id="build">Build</button>
+      <button id="reset" type="button" hidden>Usual values</button>
+      <p id="status" role="status"></p>
+    </div>
+  </form>
+  <section id="result" hidden>
+    <h2>Files</h2>
+    <ul id="files"></ul>
+    <p class="quiet">Also in <code id="folder"></code></p>
+    <h2>Parts</h2>
+    <label id="upto" hidden>Built up to <output id="until"></output><input id="stage" type="range" min="1" max="1" step="1"></label>
+    <ul id="parts"></ul>
+    <h2>What the build says</h2>
+    <pre id="says" tabindex="0"></pre>
+  </section>
+</main>
+<noscript>This page needs JavaScript.</noscript>
+</body>
+</html>

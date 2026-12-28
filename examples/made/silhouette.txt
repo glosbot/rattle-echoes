@@ -1,0 +1,34 @@
+OK    silhouette_vase | Table | result solid, 94080.000000 mm3, 34456.000000 mm2, 6 faces, 12 edges
+OK    silhouette_vase | Wall | result solid, 195000.000000 mm3, 82060.000000 mm2, 6 faces, 12 edges
+OK    silhouette_vase | Vase | result solid, 131057.167248 mm3, 18630.597858 mm2, 8 faces, 9 edges
+OK    silhouette_vase | Ball | result solid, 20579.526276 mm3, 3631.681108 mm2, 1 faces, 0 edges
+OK    silhouette_vase | Lines on the vase | mark solid, 983.717322 mm3, 2499.505732 mm2, 30 faces, 20 edges
+OK    silhouette_vase | Line on the ball | mark solid, 214.376341 mm3, 535.940853 mm2, 1 faces, 0 edges
+OK    silhouette_vase | Way of the light | mark solid, 187.186562 mm3, 249.228310 mm2, 4 faces, 3 edges
+OK    silhouette_vase | Shadow of the vase | result surface, 0.000000 mm3, 9984.435585 mm2, 1 faces, 8 edges
+OK    silhouette_vase | Shadow of the ball | result surface, 0.000000 mm3, 2483.762470 mm2, 1 faces, 1 edges
+NOTE  silhouette_vase | Length of the line on the ball 106.622045 mm, expected 106.622045
+NOTE  silhouette_vase | Area of the flat faces of the shadow of the vase 9876.526794 mm², expected 9876.526794
+NOTE  silhouette_vase | Holes in the shadow of the vase 2.000000 
+NOTE  silhouette_vase | Area of the shadow of the ball 2483.762470 mm², expected 2483.762470
+OK    silhouette_handwheel | Handwheel | result solid, 52906.301668 mm3, 18862.798330 mm2, 15 faces, 21 edges
+OK    silhouette_handwheel | Lines on the wheel | mark solid, 2354.528736 mm3, 4834.721184 mm2, 61 faces, 40 edges
+OK    silhouette_handwheel | Sunlight | mark solid, 377.179614 mm3, 430.517080 mm2, 4 faces, 3 edges
+OK    silhouette_handwheel | Shadow | result surface, 0.000000 mm3, 6546.059724 mm2, 1 faces, 26 edges
+OK    silhouette_handwheel | Floor | result solid, 140800.000000 mm3, 73440.000000 mm2, 6 faces, 12 edges
+NOTE  silhouette_handwheel | Length of these lines 749.469775 mm
+NOTE  silhouette_handwheel | Holes in the shadow 5.000000 
+NOTE  silhouette_handwheel | Area of the flat face of the shadow 6546.061123 mm², expected 6546.061123
+NOTE  silhouette_handwheel | Area of the shadow on the floor 6546.061123 mm², expected 6546.061123
+OK    silhouette_foam | Valve | result solid, 42865.353661 mm3, 14011.789974 mm2, 24 faces, 46 edges
+OK    silhouette_foam | Lever | result solid, 4707.953455 mm3, 2594.765437 mm2, 12 faces, 26 edges
+OK    silhouette_foam | Widest lines | mark solid, 355.677059 mm3, 1203.685771 mm2, 24 faces, 16 edges
+OK    silhouette_foam | Foam | result solid, 291460.240533 mm3, 40895.159820 mm2, 32 faces, 87 edges
+OK    silhouette_foam | Floor of the pocket | result solid, 2404.248294 mm3, 6279.806637 mm2, 23 faces, 63 edges
+NOTE  silhouette_foam | Length of these lines 314.487567 mm
+NOTE  silhouette_foam | Area of the outline 3005.310368 mm²
+NOTE  silhouette_foam | Outline seen from below 3005.310368 mm², expected 3005.310368
+NOTE  silhouette_foam | Foam taken out 30053.103678 mm³, expected 30053.103678
+EQUAL   silhouette_foam | 4 solids, 341437.793169 mm3, 63781.521468 mm2
+EQUAL   silhouette_handwheel | 2 solids, 193706.301979 mm3, 92302.798794 mm2
+EQUAL   silhouette_vase | 4 solids, 440716.693526 mm3, 138778.278966 mm2

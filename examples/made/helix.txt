@@ -1,0 +1,36 @@
+OK    helix_push_button | Bare helix | mark solid, 23.667180 mm3, 210.779958 mm2, 6 faces, 12 edges
+OK    helix_push_button | Cone on which the helix lies | tool solid, 1185.427628 mm3, 649.820294 mm2, 3 faces, 2 edges
+OK    helix_push_button | Spring | result solid, 91.793584 mm3, 368.745167 mm2, 3 faces, 2 edges
+OK    helix_push_button | Base plate | result solid, 614.934037 mm3, 772.340369 mm2, 6 faces, 12 edges
+OK    helix_push_button | Housing | result solid, 2683.091932 mm3, 2552.637238 mm2, 8 faces, 18 edges
+OK    helix_push_button | Guide pin | result solid, 101.021839 mm3, 134.695785 mm2, 3 faces, 2 edges
+OK    helix_push_button | Button | result solid, 1144.356031 mm3, 799.116384 mm2, 10 faces, 24 edges
+NOTE  helix_push_button | Length of the wire 116.875255 mm, expected 116.875255
+NOTE  helix_push_button | Volume of the wire 91.793584 mm³, expected 91.793611
+NOTE  helix_push_button | Pitch at the bottom 5.000000 mm
+NOTE  helix_push_button | Pitch at the top 3.000000 mm
+OK    helix_spiral_stair | Bare helix | mark solid, 58.008725 mm3, 387.444878 mm2, 6 faces, 12 edges
+OK    helix_spiral_stair | Axis of the helix | mark solid, 17.741584 mm3, 142.325367 mm2, 3 faces, 2 edges
+OK    helix_spiral_stair | Floor | result solid, 2432.849351 mm3, 3262.229811 mm2, 3 faces, 2 edges
+OK    helix_spiral_stair | Column | result solid, 959.711676 mm3, 1086.703827 mm2, 3 faces, 2 edges
+OK    helix_spiral_stair | Steps | result solid, 1156.048650 mm3, 3519.905887 mm2, 108 faces, 216 edges
+OK    helix_spiral_stair | Landing | result solid, 96.337388 mm3, 279.565491 mm2, 6 faces, 12 edges
+OK    helix_spiral_stair | Posts | result solid, 64.182738 mm3, 520.530488 mm2, 54 faces, 36 edges
+OK    helix_spiral_stair | Handrail | result solid, 182.239918 mm3, 609.728362 mm2, 3 faces, 2 edges
+NOTE  helix_spiral_stair | Length of the handrail 161.135486 mm, expected 161.135486
+NOTE  helix_spiral_stair | Volume of the handrail 182.239918 mm³, expected 182.239941
+NOTE  helix_spiral_stair | Number of steps 18.000000 
+NOTE  helix_spiral_stair | Height of one step 3.857143 mm
+OK    helix_antenna | Bare spiral | mark solid, 118.802953 mm3, 595.294804 mm2, 6 faces, 12 edges
+OK    helix_antenna | First arm | result solid, 185.629958 mm3, 930.149815 mm2, 6 faces, 12 edges
+OK    helix_antenna | Second arm | result solid, 185.629958 mm3, 930.149815 mm2, 6 faces, 12 edges
+OK    helix_antenna | Board | result solid, 3258.459900 mm3, 4349.535029 mm2, 5 faces, 6 edges
+OK    helix_antenna | First pin | result solid, 15.079645 mm3, 36.442475 mm2, 3 faces, 2 edges
+OK    helix_antenna | Second pin | result solid, 15.079645 mm3, 36.442475 mm2, 3 faces, 2 edges
+OK    helix_antenna | Socket | result solid, 392.959027 mm3, 322.183611 mm2, 8 faces, 18 edges
+NOTE  helix_antenna | Length of one spiral 185.630015 mm, expected 185.630015
+NOTE  helix_antenna | Volume of one arm 185.629958 mm³, expected 185.630015
+NOTE  helix_antenna | Radius of the outer turn 20.500000 mm
+EQUAL   helix_antenna | 6 solids, 4052.838048 mm3, 6604.903222 mm2
+EQUAL   helix_push_button | 5 solids, 4635.197408 mm3, 4627.534928 mm2
+EQUAL   helix_spiral_stair | 40 solids, 4891.369712 mm3, 9278.663861 mm2

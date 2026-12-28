@@ -1,0 +1,64 @@
+OK    tangent_figures_belt_drive | Cover plate | result solid, 372046.086645 mm3, 129689.132018 mm2, 10 faces, 24 edges
+OK    tangent_figures_belt_drive | Stud of the crankshaft pulley | result solid, 7536.806440 mm3, 2237.819279 mm2, 3 faces, 2 edges
+OK    tangent_figures_belt_drive | Stud of the tensioner | result solid, 1384.311387 mm3, 850.491963 mm2, 3 faces, 2 edges
+OK    tangent_figures_belt_drive | Stud of the alternator pulley | result solid, 2460.998021 mm3, 1170.180432 mm2, 3 faces, 2 edges
+OK    tangent_figures_belt_drive | Stud of the water pump pulley | result solid, 4652.824384 mm3, 1683.642335 mm2, 3 faces, 2 edges
+OK    tangent_figures_belt_drive | Crankshaft pulley | result solid, 84234.895502 mm3, 20034.815998 mm2, 9 faces, 14 edges
+OK    tangent_figures_belt_drive | Tensioner | result solid, 15471.715500 mm3, 6523.454313 mm2, 9 faces, 14 edges
+OK    tangent_figures_belt_drive | Alternator pulley | result solid, 27505.272001 mm3, 9385.570884 mm2, 9 faces, 14 edges
+OK    tangent_figures_belt_drive | Water pump pulley | result solid, 52002.154876 mm3, 14323.400554 mm2, 9 faces, 14 edges
+OK    tangent_figures_belt_drive | Belt | result solid, 83390.983695 mm3, 36136.092934 mm2, 18 faces, 48 edges
+OK    tangent_figures_belt_drive | Touching places | mark solid, 381.703507 mm3, 508.938010 mm2, 8 faces, 0 edges
+OK    tangent_figures_belt_drive | Touching line 1 | mark solid, 246.860157 mm3, 621.171631 mm2, 3 faces, 2 edges
+OK    tangent_figures_belt_drive | Touching line 2 | mark solid, 281.633254 mm3, 708.104373 mm2, 3 faces, 2 edges
+OK    tangent_figures_belt_drive | Touching line 3 | mark solid, 281.633254 mm3, 708.104373 mm2, 3 faces, 2 edges
+OK    tangent_figures_belt_drive | Touching line 4 | mark solid, 246.860157 mm3, 621.171631 mm2, 3 faces, 2 edges
+NOTE  tangent_figures_belt_drive | Straight runs together 444.061069 mm, expected 444.061069
+NOTE  tangent_figures_belt_drive | Length of the belt at its middle 694.924864 mm, expected 694.924864
+NOTE  tangent_figures_belt_drive | Volume of the belt 83390.983695 mm³, expected 83390.983695
+NOTE  tangent_figures_belt_drive | Lines that touch these two 4.000000 
+OK    tangent_figures_eccentric_bearing | Outer ring | result solid, 207068.654983 mm3, 48405.659607 mm2, 4 faces, 4 edges
+OK    tangent_figures_eccentric_bearing | Inner ring | result solid, 97881.291032 mm3, 15491.013501 mm2, 4 faces, 4 edges
+OK    tangent_figures_eccentric_bearing | Shaft | result solid, 22393.272435 mm3, 5485.220773 mm2, 3 faces, 2 edges
+OK    tangent_figures_eccentric_bearing | Ball 1 | result solid, 202439.015047 mm3, 16672.994295 mm2, 1 faces, 0 edges
+OK    tangent_figures_eccentric_bearing | Ball 2 | result solid, 126406.872518 mm3, 12180.485023 mm2, 1 faces, 0 edges
+OK    tangent_figures_eccentric_bearing | Ball 3 | result solid, 74431.179690 mm3, 8556.984121 mm2, 1 faces, 0 edges
+OK    tangent_figures_eccentric_bearing | Ball 4 | result solid, 59078.828523 mm3, 7335.651788 mm2, 1 faces, 0 edges
+OK    tangent_figures_eccentric_bearing | Ball 5 | result solid, 70548.833083 mm3, 8256.779389 mm2, 1 faces, 0 edges
+OK    tangent_figures_eccentric_bearing | Ball 6 | result solid, 116763.460516 mm3, 11552.840114 mm2, 1 faces, 0 edges
+OK    tangent_figures_eccentric_bearing | Ball 7 | result solid, 194193.970787 mm3, 16217.153192 mm2, 1 faces, 0 edges
+OK    tangent_figures_eccentric_bearing | Curve of the centres | mark solid, 1106.331304 mm3, 2458.514040 mm2, 1 faces, 0 edges
+OK    tangent_figures_eccentric_bearing | Centres of the balls, lifted | mark solid, 1257.160660 mm3, 1077.566280 mm2, 7 faces, 0 edges
+OK    tangent_figures_eccentric_bearing | Answer 1 for ball 2 | tool solid, 301.129415 mm3, 860.369757 mm2, 1 faces, 0 edges
+OK    tangent_figures_eccentric_bearing | Answer 2 for ball 2 | tool solid, 347.462707 mm3, 992.750591 mm2, 1 faces, 0 edges
+OK    tangent_figures_eccentric_bearing | Answer 3 for ball 2 | tool solid, 611.761570 mm3, 1747.890201 mm2, 1 faces, 0 edges
+OK    tangent_figures_eccentric_bearing | Answer 4 for ball 2 | tool solid, 728.015927 mm3, 2080.045507 mm2, 1 faces, 0 edges
+NOTE  tangent_figures_eccentric_bearing | Last ball to first ball, centre to centre 72.349003 mm, expected 72.349003
+NOTE  tangent_figures_eccentric_bearing | Smallest ball, radius 24.160973 mm
+NOTE  tangent_figures_eccentric_bearing | Largest ball, radius 36.425194 mm
+NOTE  tangent_figures_eccentric_bearing | Circles that touch both rings and ball 1 4.000000 
+NOTE  tangent_figures_eccentric_bearing | Distances of a centre to both ring middles 138.693776 mm, expected 138.693776
+OK    tangent_figures_turntable_drive | Plinth | result solid, 1469164.458948 mm3, 183410.052807 mm2, 10 faces, 24 edges
+OK    tangent_figures_turntable_drive | Motor | result solid, 16286.016316 mm3, 9047.786842 mm2, 3 faces, 2 edges
+OK    tangent_figures_turntable_drive | Motor shaft | result solid, 23994.090752 mm3, 9886.755754 mm2, 15 faces, 14 edges
+OK    tangent_figures_turntable_drive | Platter rim | result solid, 129791.758890 mm3, 47067.341136 mm2, 4 faces, 4 edges
+OK    tangent_figures_turntable_drive | Spindle | result solid, 2513.274123 mm3, 1357.168026 mm2, 3 faces, 2 edges
+OK    tangent_figures_turntable_drive | Tyre | result solid, 4523.893421 mm3, 3317.521842 mm2, 4 faces, 4 edges
+OK    tangent_figures_turntable_drive | Wheel | result solid, 6785.840132 mm3, 3468.318290 mm2, 4 faces, 4 edges
+OK    tangent_figures_turntable_drive | Wheel axle | result solid, 904.778684 mm3, 659.734457 mm2, 3 faces, 2 edges
+OK    tangent_figures_turntable_drive | The other place for the wheel | tool solid, 1633.628180 mm3, 2287.079452 mm2, 4 faces, 4 edges
+OK    tangent_figures_turntable_drive | Curve of the centres | mark solid, 910.820411 mm3, 2024.045384 mm2, 1 faces, 0 edges
+OK    tangent_figures_turntable_drive | Centre of the wheel | mark solid, 268.082573 mm3, 201.061930 mm2, 1 faces, 0 edges
+OK    tangent_figures_turntable_drive | Platter | result solid, 85853.444037 mm3, 45355.819234 mm2, 6 faces, 12 edges
+OK    tangent_figures_turntable_drive | Record | result solid, 33941.767029 mm3, 35155.112084 mm2, 6 faces, 12 edges
+OK    tangent_figures_turntable_drive | Label | result solid, 3992.964263 mm3, 4374.574860 mm2, 6 faces, 12 edges
+OK    tangent_figures_turntable_drive | Arm post | result solid, 20527.166399 mm3, 4492.477495 mm2, 3 faces, 2 edges
+OK    tangent_figures_turntable_drive | Arm | result solid, 4248.683215 mm3, 2889.004144 mm2, 3 faces, 2 edges
+OK    tangent_figures_turntable_drive | Pick-up head | result solid, 2520.000000 mm3, 1116.000000 mm2, 6 faces, 12 edges
+NOTE  tangent_figures_turntable_drive | Wheel from the middle of the platter 83.000000 mm, expected 83.000000
+NOTE  tangent_figures_turntable_drive | Wheel from the motor shaft 39.222222 mm, expected 39.222222
+NOTE  tangent_figures_turntable_drive | Speed of the platter 33.333333 , expected 33.333333
+NOTE  tangent_figures_turntable_drive | Circles of this radius that touch both 2.000000 
+EQUAL   tangent_figures_belt_drive | 10 solids, 650686.048452 mm3, 222034.600710 mm2
+EQUAL   tangent_figures_eccentric_bearing | 10 solids, 1171205.378616 mm3, 150154.781802 mm2
+EQUAL   tangent_figures_turntable_drive | 14 solids, 1805048.136211 mm3, 351597.666972 mm2

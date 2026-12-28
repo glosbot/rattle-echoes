@@ -1,0 +1,471 @@
+# Written by judges/judge.py on 2026-12-25. Do not change it by hand.
+operation curves_near_surface
+about All places where the distance of a curve and a surface is stationary, and where they are nearest.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case line_beside_sphere
+why A line past a sphere: the nearest and the farthest place.
+param a_kind line
+param a 8 -20 0 8 20 0
+param b_kind sphere
+param b 0 0 0 0 0.6 0.8 1 0 0 5
+param point 1
+kind numbers
+how openscad exact
+value opencascade n 0 2.0
+value opencascade d0 0 3.0
+value opencascade d1 0 13.0
+value opencascade min 0 3.0
+value opencascade ax 0 8.0
+value opencascade ay 0 0.0
+value opencascade az 0 0.0
+value opencascade bx 0 5.0
+value opencascade by 0 0.0
+value opencascade bz 0 0.0
+value openscad n 0 2.0
+value openscad d0 0 3.0
+value openscad d1 0 13.0
+value openscad min 0 3.0
+value openscad ax 0 8.0
+value openscad ay 0 0.0
+value openscad az 0 0.0
+value openscad bx 0 5.0
+value openscad by 0 0.0
+value openscad bz 0 -9.5367431640625e-07
+value formula n 0 2.0
+value formula d0 0 3.0
+value formula d1 0 13.0
+value formula min 0 3.0
+end
+case line_through_sphere
+why A line through a sphere: two crossings beside two other places.
+param a_kind line
+param a 3 -20 1 3 20 1
+param b_kind sphere
+param b 0 0 0 0 0.6 0.8 1 0 0 5
+kind numbers
+how openscad exact
+value opencascade n 0 4.0
+value opencascade d0 0 0.0
+value opencascade d1 0 0.0
+value opencascade d2 0 1.8377223398316207
+value opencascade d3 0 8.162277660168378
+value opencascade min 0 0.0
+value openscad n 0 4.0
+value openscad d0 0 0.0
+value openscad d1 0 0.0
+value openscad d2 0 1.837721824645996
+value openscad d3 0 8.162277221679688
+value openscad min 0 0.0
+value formula n 0 4.0
+value formula d0 0 0.0
+value formula d1 0 0.0
+value formula d2 0 1.8377223398316205
+value formula d3 0 8.16227766016838
+value formula min 0 0.0
+end
+case line_over_torus
+why A line over a ring. OpenCascade lists only the nearest place.
+param a_kind line
+param a -20 0 8 20 0 8
+param b_kind torus
+param b 0 0 0 0 0 1 1 0 0 10 3
+param listed 0
+kind numbers
+how openscad exact
+value opencascade d0 0 5.0
+value opencascade min 0 5.0
+value openscad d0 0 5.0
+value openscad min 0 5.0
+value formula min 0 5.0
+value formula d0 0 5.0
+end
+case line_over_torus_all
+why All eight places of the same line and ring.
+param a_kind line
+param a -20 0 8 20 0 8
+param b_kind torus
+param b 0 0 0 0 0 1 1 0 0 10 3
+kind numbers
+cannot opencascade OpenCascade lists 1 of the 8 places
+how openscad exact
+value openscad n 0 8.0
+value openscad d0 0 5.0
+value openscad d1 0 5.0
+value openscad d2 0 9.80624771118164
+value openscad d3 0 9.80624771118164
+value openscad d4 0 11.0
+value openscad d5 0 11.0
+value openscad d6 0 15.80624771118164
+value openscad d7 0 15.80624771118164
+value openscad min 0 5.0
+value formula n 0 8.0
+value formula d0 0 5.0
+value formula d1 0 5.0
+value formula d2 0 9.806248474865697
+value formula d3 0 9.806248474865697
+value formula d4 0 11.0
+value formula d5 0 11.0
+value formula d6 0 15.806248474865697
+value formula d7 0 15.806248474865697
+value formula min 0 5.0
+end
+case line_beside_cylinder
+why A line across the axis of a cylinder, outside of it.
+param a_kind line
+param a 10 -20 1 10 20 1
+param b_kind cylinder
+param b 0 0 0 0 0 1 1 0 0 4 -5 5
+param point 1
+kind numbers
+how openscad exact
+value opencascade n 0 2.0
+value opencascade d0 0 6.0
+value opencascade d1 0 14.0
+value opencascade min 0 6.0
+value opencascade ax 0 10.0
+value opencascade ay 0 0.0
+value opencascade az 0 1.0
+value opencascade bx 0 4.0
+value opencascade by 0 0.0
+value opencascade bz 0 1.0
+value openscad n 0 2.0
+value openscad d0 0 6.0
+value openscad d1 0 14.0
+value openscad min 0 6.0
+value openscad ax 0 10.0
+value openscad ay 0 0.0
+value openscad az 0 1.0
+value openscad bx 0 4.0
+value openscad by 0 0.0
+value openscad bz 0 1.0
+value formula n 0 2.0
+value formula d0 0 6.0
+value formula d1 0 14.0
+value formula min 0 6.0
+end
+case line_through_plane
+why A line that crosses a tilted plane: one place, at 0.
+param a_kind line
+param a 1 2 -5 3 1 5
+param b_kind plane
+param b 0 0 0 0.1 0.2 1 1 0 -0.1 -50 50 -50 50
+kind numbers
+how openscad exact
+value opencascade n 0 1.0
+value opencascade d0 0 0.0
+value opencascade min 0 0.0
+value openscad n 0 1.0
+value openscad d0 0 0.0
+value openscad min 0 0.0
+end
+case line_short_of_plane
+why The line ends before the plane: no square place, the end is nearest. OpenCascade lists the end with a slanting way of 4.199 as a place, which is none.
+param a_kind line
+param a 1 2 9 3 1 4
+param b_kind plane
+param b 0 0 0 0 0 1 1 0 0 -50 50 -50 50
+param point 1
+param only_min 1
+kind numbers
+how openscad exact
+value opencascade min 0 4.0
+value opencascade ax 0 3.0
+value opencascade ay 0 1.0
+value opencascade az 0 4.0
+value opencascade bx 0 3.0
+value opencascade by 0 1.0
+value opencascade bz 0 0.0
+value openscad min 0 4.0
+value openscad ax 0 3.0
+value openscad ay 0 1.0
+value openscad az 0 4.0
+value openscad bx 0 3.0
+value openscad by 0 1.0
+value openscad bz 0 0.0
+value formula min 0 4.0
+end
+case line_short_of_plane_all
+why The same: no square place at all.
+param a_kind line
+param a 1 2 9 3 1 4
+param b_kind plane
+param b 0 0 0 0 0 1 1 0 0 -50 50 -50 50
+kind numbers
+cannot opencascade OpenCascade lists a place that is none
+how openscad exact
+value openscad n 0 0.0
+value openscad min 0 4.0
+value formula n 0 0.0
+value formula min 0 4.0
+end
+case line_along_plane
+why A line parallel to a plane: level all along.
+param a_kind line
+param a -5 1 7 5 2 7
+param b_kind plane
+param b 0 0 0 0 0 1 1 0 0 -50 50 -50 50
+kind numbers
+how openscad exact
+value opencascade level 0 7.0
+value opencascade min 0 7.0
+value openscad level 0 7.0
+value openscad min 0 7.0
+value formula level 0 7.0
+value formula min 0 7.0
+end
+case circle_over_plane
+why A tilted circle over a plane: the lowest and the highest point.
+param a_kind circle
+param a 1 2 9 0 0.6 0.8 1 0 0 5 0 360
+param b_kind plane
+param b 0 0 0 0 0 1 1 0 0 -50 50 -50 50
+param point 1
+kind numbers
+how openscad exact
+value opencascade n 0 2.0
+value opencascade d0 0 6.0
+value opencascade d1 0 12.0
+value opencascade min 0 6.0
+value opencascade ax 0 1.0000000000000002
+value opencascade ay 0 6.0
+value opencascade az 0 6.0
+value opencascade bx 0 1.0000000000000002
+value opencascade by 0 6.0
+value opencascade bz 0 0.0
+value openscad n 0 2.0
+value openscad d0 0 6.0
+value openscad d1 0 12.0
+value openscad min 0 6.0
+value openscad ax 0 0.9999990463256836
+value openscad ay 0 6.0
+value openscad az 0 6.0
+value openscad bx 0 0.9999990463256836
+value openscad by 0 6.0
+value openscad bz 0 0.0
+value formula n 0 2.0
+value formula d0 0 6.0
+value formula d1 0 12.0
+value formula min 0 6.0
+end
+case circle_beside_sphere
+why A circle and a sphere beside each other. OpenCascade lists only the nearest place.
+param a_kind circle
+param a 10 0 2 0 0 1 1 0 0 3 0 360
+param b_kind sphere
+param b 0 0 0 0 0.6 0.8 1 0 0 4
+param listed 0
+param point 1
+kind numbers
+how openscad exact
+value opencascade d0 0 3.2801098892805185
+value opencascade min 0 3.2801098892805185
+value opencascade ax 0 7.0
+value opencascade ay 0 0.0
+value opencascade az 0 2.0
+value opencascade bx 0 3.846095790563292
+value opencascade by 0 -1.3322676295501878e-15
+value opencascade bz 0 1.0988845115895134
+value openscad d0 0 3.280109405517578
+value openscad min 0 3.280109405517578
+value openscad ax 0 7.0
+value openscad ay 0 0.0
+value openscad az 0 2.0
+value openscad bx 0 3.846095085144043
+value openscad by 0 0.0
+value openscad bz 0 1.0988836288452148
+value formula d0 0 3.280109889280518
+end
+case circle_beside_sphere_all
+why All four places of the same circle and sphere.
+param a_kind circle
+param a 10 0 2 0 0 1 1 0 0 3 0 360
+param b_kind sphere
+param b 0 0 0 0 0.6 0.8 1 0 0 4
+kind numbers
+cannot opencascade OpenCascade lists 1 of the 4 places
+how openscad exact
+value openscad n 0 4.0
+value openscad d0 0 3.280109405517578
+value openscad d1 0 9.152945518493652
+value openscad d2 0 11.280109405517578
+value openscad d3 0 17.152945518493652
+value openscad min 0 3.280109405517578
+value formula n 0 4.0
+value formula d0 0 3.280109889280518
+value formula d1 0 9.152946437965905
+value formula d2 0 11.280109889280517
+value formula d3 0 17.152946437965905
+end
+case spline_over_plane
+why A spline with several turns over a plane. OpenCascade lists only the highest of the three level places.
+param a_kind spline
+param a 3 5 -12 -3 6 -6 2 12 0 -2 3 6 3 11 12 0 7
+param b_kind plane
+param b 0 0 0 0 0 1 1 0 0 -50 50 -50 50
+param listed 2
+kind numbers
+how openscad exact
+value opencascade d2 0 9.10425966977159
+value opencascade min 0 6.0
+value openscad d2 0 9.104259490966797
+value openscad min 0 6.0
+value formula d2 0 9.104259669771592
+end
+case spline_over_plane_all
+why All three places of the same spline over the plane.
+param a_kind spline
+param a 3 5 -12 -3 6 -6 2 12 0 -2 3 6 3 11 12 0 7
+param b_kind plane
+param b 0 0 0 0 0 1 1 0 0 -50 50 -50 50
+kind numbers
+cannot opencascade OpenCascade lists 1 of the 3 places
+how openscad exact
+value openscad n 0 3.0
+value openscad d0 0 7.2386369705200195
+value openscad d1 0 8.787184715270996
+value openscad d2 0 9.104259490966797
+value openscad min 0 6.0
+value formula n 0 3.0
+value formula d0 0 7.238637231911886
+value formula d1 0 8.787185342015643
+value formula d2 0 9.104259669771592
+end
+case spline_around_sphere
+why A spline past a sphere. OpenCascade lists only the nearest place.
+param a_kind spline
+param a 3 5 -12 -3 6 -6 2 12 0 -2 3 6 3 11 12 0 7
+param b_kind sphere
+param b 0 0 0 0 0.6 0.8 1 0 0 2.5
+param listed 0
+kind numbers
+how openscad exact
+value opencascade d0 0 4.747182836621766
+value opencascade min 0 4.747182836621766
+value openscad d0 0 4.7471818923950195
+value openscad min 0 4.7471818923950195
+value formula d0 0 4.747182836621766
+end
+case spline_around_sphere_all
+why Both places of the same spline and sphere.
+param a_kind spline
+param a 3 5 -12 -3 6 -6 2 12 0 -2 3 6 3 11 12 0 7
+param b_kind sphere
+param b 0 0 0 0 0.6 0.8 1 0 0 2.5
+kind numbers
+cannot opencascade OpenCascade lists 1 of the 2 places
+how openscad exact
+value openscad n 0 2.0
+value openscad d0 0 4.7471818923950195
+value openscad d1 0 9.74718189239502
+value openscad min 0 4.7471818923950195
+value formula n 0 2.0
+value formula d0 0 4.747182836621766
+value formula d1 0 9.747182836621766
+end
+case ellipse_beside_cylinder
+why An ellipse beside a cylinder whose axis lies in another direction. OpenCascade lists only the nearest place.
+param a_kind ellipse
+param a 12 1 2 0 0.3 1 1 0 0 6 3 0 360
+param b_kind cylinder
+param b 0 0 0 0 1 0 0 0 1 4 -20 20
+param listed 0
+kind numbers
+how openscad exact
+value opencascade d0 0 2.3181633488334215
+value opencascade min 0 2.3181633488334215
+value openscad d0 0 2.3181629180908203
+value openscad min 0 2.3181629180908203
+value formula d0 0 2.3181633488334215
+end
+case ellipse_beside_cylinder_all
+why All four places of the same ellipse and cylinder.
+param a_kind ellipse
+param a 12 1 2 0 0.3 1 1 0 0 6 3 0 360
+param b_kind cylinder
+param b 0 0 0 0 1 0 0 0 1 4 -20 20
+kind numbers
+cannot opencascade OpenCascade lists 1 of the 4 places
+how openscad exact
+value openscad n 0 4.0
+value openscad d0 0 2.3181629180908203
+value openscad d1 0 10.31816291809082
+value openscad d2 0 14.11153507232666
+value openscad d3 0 22.11153507232666
+value openscad min 0 2.3181629180908203
+value formula n 0 4.0
+value formula d0 0 2.3181633488334215
+value formula d1 0 10.318163348833421
+value formula d2 0 14.111535341438719
+value formula d3 0 22.11153534143872
+end
+case line_past_cone
+why A line past a cone. OpenCascade lists only the nearest place.
+param a_kind line
+param a 9 -20 3 7 20 5
+param b_kind cone
+param b 0 0 0 0 0 1 1 0 0 3 20 -2 10
+param listed 0
+param point 1
+kind numbers
+how openscad exact
+value opencascade d0 0 3.3129395422095422
+value opencascade min 0 3.3129395422095422
+value opencascade ax 0 7.972796485122851
+value opencascade ay 0 0.544070297542973
+value opencascade az 0 4.027203514877149
+value opencascade bx 0 4.866875089956456
+value opencascade by 0 0.33211962493186636
+value opencascade bz 0 5.160295571932931
+value openscad d0 0 3.312938690185547
+value openscad min 0 3.312938690185547
+value openscad ax 0 7.972796440124512
+value openscad ay 0 0.5440702438354492
+value openscad az 0 4.027202606201172
+value openscad bx 0 4.866874694824219
+value openscad by 0 0.3321189880371094
+value openscad bz 0 5.160295486450195
+value formula d0 0 3.3129395422095405
+end
+case line_past_cone_all
+why Both places of the same line and cone.
+param a_kind line
+param a 9 -20 3 7 20 5
+param b_kind cone
+param b 0 0 0 0 0 1 1 0 0 3 20 -2 10
+kind numbers
+cannot opencascade OpenCascade lists 1 of the 2 places
+how openscad exact
+value openscad n 0 2.0
+value openscad d0 0 3.312938690185547
+value openscad d1 0 11.700902938842773
+value openscad min 0 3.312938690185547
+value formula n 0 2.0
+value formula d0 0 3.3129395422095405
+value formula d1 0 11.700903102540844
+end
+case line_over_patch
+why A line over a spline surface with a hump.
+param a_kind line
+param a -14 -3 9 14 4 8
+param b_kind patch
+param b 2 2 3 3 -10 -10 0 -10 0 1 -10 10 0 0 -10 2 0 0 9 0 10 2 10 -10 0 10 0 1 10 10 0
+kind numbers
+how openscad exact
+value opencascade n 0 1.0
+value opencascade d0 0 5.491976359805654
+value opencascade min 0 5.491976359805654
+value openscad n 0 1.0
+value openscad d0 0 5.491975784301758
+value openscad min 0 5.491975784301758
+end
+case line_without_length
+why Both ends of the line are one point.
+param a_kind line
+param a 1 2 3 1 2 3
+param b_kind sphere
+param b 0 0 0 0 0 1 1 0 0 2
+kind refused
+refused OpenCascade: Standard_ConstructionError
+cannot openscad only OpenCascade can refuse
+end

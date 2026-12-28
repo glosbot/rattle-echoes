@@ -1,0 +1,2 @@
+# The font test reads these tables line by line, with one kind of line end on every computer.
+io/tests/font/*.txt text eol=lf

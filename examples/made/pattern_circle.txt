@@ -1,0 +1,56 @@
+OK    pattern_circle_ferris_wheel | Plate | result solid, 646000.000000 mm3, 140200.000000 mm2, 6 faces, 12 edges
+OK    pattern_circle_ferris_wheel | Boarding deck | result solid, 66880.000000 mm3, 19696.000000 mm2, 6 faces, 12 edges
+OK    pattern_circle_ferris_wheel | Legs | result solid, 222668.517643 mm3, 68434.086982 mm2, 24 faces, 16 edges
+OK    pattern_circle_ferris_wheel | Axle | result solid, 27344.422457 mm3, 7238.229474 mm2, 3 faces, 2 edges
+OK    pattern_circle_ferris_wheel | Rims | result solid, 150796.447372 mm3, 80424.771932 mm2, 8 faces, 8 edges
+OK    pattern_circle_ferris_wheel | Hub | result solid, 115560.344170 mm3, 13546.547522 mm2, 3 faces, 2 edges
+OK    pattern_circle_ferris_wheel | The spokes that are drawn | result solid, 10065.662862 mm3, 6823.539244 mm2, 6 faces, 4 edges
+OK    pattern_circle_ferris_wheel | Spokes | result solid, 90590.965759 mm3, 61411.853192 mm2, 54 faces, 36 edges
+OK    pattern_circle_ferris_wheel | Pins | result solid, 17530.087007 mm3, 12252.211349 mm2, 30 faces, 20 edges
+OK    pattern_circle_ferris_wheel | The cabin that is drawn | result solid, 24639.173714 mm3, 12687.288373 mm2, 26 faces, 47 edges
+OK    pattern_circle_ferris_wheel | Red cabins | result solid, 73917.521143 mm3, 38061.865118 mm2, 78 faces, 141 edges
+OK    pattern_circle_ferris_wheel | Green cabins | result solid, 73917.521143 mm3, 38061.865118 mm2, 78 faces, 141 edges
+OK    pattern_circle_ferris_wheel | White cabins | result solid, 73917.521143 mm3, 38061.865118 mm2, 78 faces, 141 edges
+NOTE  pattern_circle_ferris_wheel | Volume of all spokes 100656.628621 mm³, expected 100656.628621
+NOTE  pattern_circle_ferris_wheel | Middle of a cabin below its pin, mean of all -33.345404 mm, expected -33.345404
+NOTE  pattern_circle_ferris_wheel | Volume of the copies 221752.563428 mm³, expected 221752.563428
+NOTE  pattern_circle_ferris_wheel | Cabins 10.000000 
+OK    pattern_circle_spiral_stair | Floor | result solid, 76340701.482226 mm3, 5259026.102109 mm2, 3 faces, 2 edges
+OK    pattern_circle_spiral_stair | Column | result solid, 53570437.929013 mm3, 1561371.548834 mm2, 3 faces, 2 edges
+OK    pattern_circle_spiral_stair | The step that is drawn | result solid, 7760453.349102 mm3, 404608.815306 mm2, 6 faces, 12 edges
+OK    pattern_circle_spiral_stair | Steps | result solid, 100885893.538331 mm3, 5259914.598977 mm2, 78 faces, 156 edges
+OK    pattern_circle_spiral_stair | The post that is drawn | result solid, 723822.947387 mm3, 92086.363862 mm2, 3 faces, 2 edges
+OK    pattern_circle_spiral_stair | Posts | result solid, 9409698.316032 mm3, 1197122.730206 mm2, 39 faces, 26 edges
+OK    pattern_circle_spiral_stair | The knob that is drawn | result solid, 225189.361409 mm3, 20508.316843 mm2, 3 faces, 2 edges
+OK    pattern_circle_spiral_stair | Knobs | result solid, 2927461.698321 mm3, 266608.118954 mm2, 39 faces, 26 edges
+OK    pattern_circle_spiral_stair | The rail that is drawn | result solid, 480617.314815 mm3, 46733.544854 mm2, 3 faces, 2 edges
+OK    pattern_circle_spiral_stair | Handrail | result solid, 5767407.777779 mm3, 560802.538244 mm2, 36 faces, 24 edges
+NOTE  pattern_circle_spiral_stair | Volume of the copies 100885893.538331 mm³, expected 100885893.538331
+NOTE  pattern_circle_spiral_stair | Height of the top step 2520.000000 mm, expected 2520.000000
+NOTE  pattern_circle_spiral_stair | Turned from the first step to the last 312.000000 deg
+OK    pattern_circle_car_wheel | Disc before the cuts | before solid, 4844763.128435 mm3, 610157.532809 mm2, 14 faces, 14 edges
+OK    pattern_circle_car_wheel | Cutting body of the first window | tool solid, 402850.359311 mm3, 33554.099915 mm2, 6 faces, 12 edges
+OK    pattern_circle_car_wheel | Wheel | result solid, 3989384.547751 mm3, 552425.852497 mm2, 57 faces, 118 edges
+OK    pattern_circle_car_wheel | Tyre | result solid, 8869944.423810 mm3, 447564.266287 mm2, 6 faces, 6 edges
+OK    pattern_circle_car_wheel | Tread blocks | result solid, 561792.000000 mm3, 226368.000000 mm2, 288 faces, 576 edges
+OK    pattern_circle_car_wheel | Centre cap | result solid, 13684.777599 mm3, 4285.132379 mm2, 3 faces, 2 edges
+OK    pattern_circle_car_wheel | Valve | result solid, 1266.416486 mm3, 663.646227 mm2, 3 faces, 2 edges
+NOTE  pattern_circle_car_wheel | Volume of the bolt holes 35028.758087 mm³, expected 35028.758088
+NOTE  pattern_circle_car_wheel | Volume of the windows 820349.822597 mm³, expected 820349.822597
+OK    pattern_circle_pressure_gauge | Case | result solid, 1683127.113717 mm3, 155895.539644 mm2, 7 faces, 6 edges
+OK    pattern_circle_pressure_gauge | Dial | result solid, 159892.489078 mm3, 82781.217750 mm2, 3 faces, 2 edges
+OK    pattern_circle_pressure_gauge | Socket | result solid, 51716.689132 mm3, 8864.586141 mm2, 12 faces, 22 edges
+OK    pattern_circle_pressure_gauge | The large mark that is drawn | result solid, 202.400000 mm3, 344.200000 mm2, 6 faces, 12 edges
+OK    pattern_circle_pressure_gauge | Large marks | result solid, 1619.200000 mm3, 2753.600000 mm2, 48 faces, 96 edges
+OK    pattern_circle_pressure_gauge | The small mark that is drawn | result solid, 21.600000 mm3, 64.320000 mm2, 6 faces, 12 edges
+OK    pattern_circle_pressure_gauge | Small marks | result solid, 669.600000 mm3, 1993.920000 mm2, 186 faces, 372 edges
+OK    pattern_circle_pressure_gauge | Red field | result solid, 880.525589 mm3, 2053.146740 mm2, 36 faces, 72 edges
+OK    pattern_circle_pressure_gauge | Needle | result solid, 2903.553700 mm3, 2119.713389 mm2, 15 faces, 32 edges
+OK    pattern_circle_pressure_gauge | Screws | result solid, 1234.923999 mm3, 1648.083309 mm2, 42 faces, 78 edges
+NOTE  pattern_circle_pressure_gauge | Volume of the large copies 1619.200000 mm³, expected 1619.200000
+NOTE  pattern_circle_pressure_gauge | Angle of the last small mark from the top 123.500000 deg, expected 123.500000
+NOTE  pattern_circle_pressure_gauge | Reading 62.000000 
+EQUAL   pattern_circle_car_wheel | 52 solids, 13436072.165648 mm3, 1231306.897390 mm2
+EQUAL   pattern_circle_ferris_wheel | 54 solids, 1593828.184417 mm3, 536900.123456 mm2
+EQUAL   pattern_circle_pressure_gauge | 57 solids, 1902268.095214 mm3, 258518.326973 mm2
+EQUAL   pattern_circle_spiral_stair | 57 solids, 258091683.714422 mm3, 14668782.678189 mm2

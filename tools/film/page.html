@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- SPDX-FileCopyrightText: The RattleEchoes authors -->
+<!-- SPDX-License-Identifier: MIT -->
+
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Part by part</title>
+<style>
+  * { box-sizing: border-box; margin: 0 }
+  html, body { height: 100%; overflow: hidden; background: #1c2229; color: #eef2f4; font: 15px/1.4 system-ui, "Segoe UI", sans-serif }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block }
+  #words { touch-action: none; cursor: grab } #words:active { cursor: grabbing }
+  #wait { position: fixed; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: #8fa0ac }
+  #bar { position: fixed; left: 50%; bottom: calc(92px + env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; gap: 14px; align-items: center; width: min(560px, calc(100vw - 32px)); padding: 6px 14px 6px 6px; border-radius: 10px; background: rgb(20 26 32 / .88); opacity: .9; transition: opacity .2s }
+  @media (hover: hover) { #bar { opacity: 0 } body:hover #bar, #bar:focus-within { opacity: 1 } }
+  button { min-width: 74px; min-height: 40px; border: 0; border-radius: 7px; background: #e06a4a; color: #1a1005; font: 600 15px/1 inherit; font-family: inherit; cursor: pointer }
+  button:hover { background: #ec7c5d } :focus-visible { outline: 2px solid #5ab4f2; outline-offset: 2px }
+  input { flex: 1; min-width: 0; height: 40px; accent-color: #e06a4a; cursor: pointer }
+  output { font-variant-numeric: tabular-nums; color: #b9c5cd; white-space: nowrap }
+  [data-framed] #bar { opacity: .95 }
+  [data-failed] #bar { display: none }
+</style>
+</head>
+<body>
+<canvas id="picture"></canvas>
+<canvas id="words" role="img"></canvas>
+<div id="wait">Unpacking the parts</div>
+<div id="bar"><button id="play" type="button">Play</button><input id="time" type="range" min="0" step="0.01" value="0" aria-label="Time"><output id="clock"></output></div>
+<script type="text/plain" id="data">/*data*/</script>
+<script>/*three*/</script>
+<script>/*film*/</script>
+</body>
+</html>

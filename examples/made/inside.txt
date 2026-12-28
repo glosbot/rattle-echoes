@@ -1,0 +1,47 @@
+OK    inside_insulated_mug | Whole mug | before solid, 432096.325462 mm3, 108959.538244 mm2, 11 faces, 10 edges
+OK    inside_insulated_mug | Mug, cut open | result solid, 216048.162731 mm3, 59662.998451 mm2, 12 faces, 30 edges
+OK    inside_insulated_mug | In the material | result solid, 933.731602 mm3, 2334.329006 mm2, 129 faces, 0 edges
+OK    inside_insulated_mug | On the skin | result solid, 940.969832 mm3, 2352.424579 mm2, 130 faces, 0 edges
+OK    inside_insulated_mug | In the air, where the tea is | result solid, 257.359270 mm3, 965.097263 mm2, 120 faces, 0 edges
+OK    inside_insulated_mug | In the air, between the walls | result solid, 51.471854 mm3, 193.019453 mm2, 24 faces, 0 edges
+OK    inside_insulated_mug | In the air, upper half | result solid, 231.623343 mm3, 868.587537 mm2, 108 faces, 0 edges
+OK    inside_insulated_mug | In the air, lower half | result solid, 147.981580 mm3, 554.930926 mm2, 69 faces, 0 edges
+NOTE  inside_insulated_mug | Dots in the material 129.000000 , expected 129.000000
+NOTE  inside_insulated_mug | Dots on the skin 130.000000 , expected 130.000000
+NOTE  inside_insulated_mug | Dots in the air 321.000000 
+OK    inside_brick_bear | Round bear | result solid, 471266.177178 mm3, 40244.568101 mm2, 9 faces, 8 edges
+OK    inside_brick_bear | Eyes of the round bear | result solid, 536.165146 mm3, 402.123860 mm2, 2 faces, 0 edges
+OK    inside_brick_bear | Layer 1 | result solid, 7475.256000 mm3, 4771.440000 mm2, 54 faces, 108 edges
+OK    inside_brick_bear | Layer 2 | result solid, 32392.776000 mm3, 20676.240000 mm2, 234 faces, 468 edges
+OK    inside_brick_bear | Layer 3 | result solid, 40698.616000 mm3, 25977.840000 mm2, 294 faces, 588 edges
+OK    inside_brick_bear | Layer 4 | result solid, 37376.280000 mm3, 23857.200000 mm2, 270 faces, 540 edges
+OK    inside_brick_bear | Layer 5 | result solid, 39037.448000 mm3, 24917.520000 mm2, 282 faces, 564 edges
+OK    inside_brick_bear | Layer 6 | result solid, 47343.288000 mm3, 30219.120000 mm2, 342 faces, 684 edges
+OK    inside_brick_bear | Layer 7 | result solid, 42359.784000 mm3, 27038.160000 mm2, 306 faces, 612 edges
+OK    inside_brick_bear | Layer 8 | result solid, 19103.432000 mm3, 12193.680000 mm2, 138 faces, 276 edges
+OK    inside_brick_bear | Layer 9 | result solid, 16611.680000 mm3, 10603.200000 mm2, 120 faces, 240 edges
+OK    inside_brick_bear | Layer 10 | result solid, 20764.600000 mm3, 13254.000000 mm2, 150 faces, 300 edges
+OK    inside_brick_bear | Layer 11 | result solid, 27409.272000 mm3, 17495.280000 mm2, 198 faces, 396 edges
+OK    inside_brick_bear | Layer 12 | result solid, 24086.936000 mm3, 15374.640000 mm2, 174 faces, 348 edges
+OK    inside_brick_bear | Layer 13 | result solid, 22425.768000 mm3, 14314.320000 mm2, 162 faces, 324 edges
+OK    inside_brick_bear | Layer 14 | result solid, 10797.592000 mm3, 6892.080000 mm2, 78 faces, 156 edges
+OK    inside_brick_bear | Muzzle | result solid, 8305.840000 mm3, 5301.600000 mm2, 60 faces, 120 edges
+OK    inside_brick_bear | Eyes | result solid, 1661.168000 mm3, 1060.320000 mm2, 12 faces, 24 edges
+OK    inside_brick_bear | Stand of the round bear | result solid, 83489.709725 mm3, 24015.590881 mm2, 3 faces, 2 edges
+OK    inside_brick_bear | Stand of the blocks | result solid, 83489.709725 mm3, 24015.590881 mm2, 3 faces, 2 edges
+NOTE  inside_brick_bear | Places asked 3375.000000 
+NOTE  inside_brick_bear | Blocks 479.000000 , expected 479.000000
+NOTE  inside_brick_bear | Volume of the round bear 471266.177178 mm³
+NOTE  inside_brick_bear | Volume of the places that got a block 479000.000000 mm³
+OK    inside_solar_roof | Roof without openings | before solid, 172687.998707 mm3, 73415.241778 mm2, 8 faces, 18 edges
+OK    inside_solar_roof | House | result solid, 1524602.752534 mm3, 88246.624588 mm2, 36 faces, 87 edges
+OK    inside_solar_roof | Roof | result solid, 164429.962277 mm3, 71579.634492 mm2, 20 faces, 54 edges
+OK    inside_solar_roof | Chimney | result solid, 18296.509864 mm3, 4713.891081 mm2, 6 faces, 12 edges
+OK    inside_solar_roof | Windows | result solid, 2625.000000 mm3, 2560.000000 mm2, 12 faces, 24 edges
+OK    inside_solar_roof | Panels | result solid, 18810.000000 mm3, 24738.000000 mm2, 342 faces, 684 edges
+OK    inside_solar_roof | No panel here | mark solid, 680.406138 mm3, 3992.712941 mm2, 408 faces, 272 edges
+NOTE  inside_solar_roof | Panels laid 57.000000 , expected 57.000000
+NOTE  inside_solar_roof | Places without a panel 34.000000 
+EQUAL   inside_brick_bear | 484 solids, 1036630.573457 mm3, 342624.442667 mm2
+EQUAL   inside_insulated_mug | 581 solids, 218611.300216 mm3, 66931.387213 mm2
+EQUAL   inside_solar_roof | 62 solids, 1728764.224675 mm3, 191838.150161 mm2

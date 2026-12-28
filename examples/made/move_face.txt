@@ -1,0 +1,46 @@
+OK    move_face_wedge | Lower block | before solid, 244238.938552 mm3, 31355.964474 mm2, 8 faces, 16 edges
+OK    move_face_wedge | Upper block | before solid, 213784.495921 mm3, 25144.778684 mm2, 8 faces, 14 edges
+OK    move_face_wedge | Lower wedge: moved faces | result surface, 0.000000 mm3, 9538.719918 mm2, 1 faces, 6 edges
+OK    move_face_wedge | Lower wedge: other faces | result surface, 0.000000 mm3, 21962.159145 mm2, 7 faces, 16 edges
+OK    move_face_wedge | Upper wedge: moved faces | result surface, 0.000000 mm3, 6913.024374 mm2, 1 faces, 4 edges
+OK    move_face_wedge | Upper wedge: other faces | result surface, 0.000000 mm3, 18336.778684 mm2, 7 faces, 14 edges
+OK    move_face_wedge | Lower wedge in place | result solid, 274855.575855 mm3, 37636.597332 mm2, 15 faces, 34 edges
+OK    move_face_wedge | Upper wedge in place | result solid, 213784.495921 mm3, 25249.803058 mm2, 8 faces, 14 edges
+OK    move_face_wedge | Adjusting screw in place | result solid, 8721.362016 mm3, 3365.300633 mm2, 10 faces, 20 edges
+OK    move_face_wedge | Pad | result solid, 32710.262709 mm3, 8205.840011 mm2, 5 faces, 4 edges
+OK    move_face_wedge | Stud and nut | result solid, 16501.953757 mm3, 4733.204865 mm2, 12 faces, 22 edges
+OK    move_face_wedge | Machine foot | result solid, 27228.239169 mm3, 7578.924763 mm2, 7 faces, 14 edges
+NOTE  move_face_wedge | Volume of the lower wedge 244238.938552 mm³, expected 244238.938552
+NOTE  move_face_wedge | Volume of the upper wedge 213784.495921 mm³, expected 213784.495921
+NOTE  move_face_wedge | The machine rises by 2.468578 mm
+OK    move_face_crank | Before: moved faces | result surface, 0.000000 mm3, 1840.946266 mm2, 11 faces, 28 edges
+OK    move_face_crank | Before: other faces | result surface, 0.000000 mm3, 14472.160258 mm2, 29 faces, 68 edges
+OK    move_face_crank | After: moved faces | result surface, 0.000000 mm3, 1840.946266 mm2, 11 faces, 28 edges
+OK    move_face_crank | After: other faces | result surface, 0.000000 mm3, 14469.716177 mm2, 29 faces, 68 edges
+OK    move_face_crank | Pivot pin before | result solid, 4353.242108 mm3, 1844.052056 mm2, 5 faces, 4 edges
+OK    move_face_crank | Slot pin before | result solid, 3058.277616 mm3, 1513.556509 mm2, 5 faces, 4 edges
+OK    move_face_crank | Eye pin before | result solid, 3058.277616 mm3, 1513.556509 mm2, 5 faces, 4 edges
+OK    move_face_crank | Pivot pin after | result solid, 4353.242108 mm3, 1844.052056 mm2, 5 faces, 4 edges
+OK    move_face_crank | Slot pin after | result solid, 3058.277616 mm3, 1513.556509 mm2, 5 faces, 4 edges
+OK    move_face_crank | Eye pin after | result solid, 3058.277616 mm3, 1513.556509 mm2, 5 faces, 4 edges
+NOTE  move_face_crank | Volume after moving, against the volume before 52114.297827 mm³, expected 52114.297827
+OK    move_face_console | Upright case: moved faces | result surface, 0.000000 mm3, 16349.309649 mm2, 20 faces, 38 edges
+OK    move_face_console | Upright case: other faces | result surface, 0.000000 mm3, 61200.000000 mm2, 5 faces, 12 edges
+OK    move_face_console | Screen upright | result solid, 8061.234502 mm3, 8581.783170 mm2, 10 faces, 24 edges
+OK    move_face_console | Trace upright | result solid, 212.056553 mm3, 534.162620 mm2, 10 faces, 9 edges
+OK    move_face_console | Knobs upright | result solid, 8304.360357 mm3, 3156.672298 mm2, 10 faces, 8 edges
+OK    move_face_console | Marks upright | result solid, 28.000000 mm3, 92.000000 mm2, 12 faces, 24 edges
+OK    move_face_console | Buttons upright | result solid, 2375.044046 mm3, 1470.265362 mm2, 9 faces, 6 edges
+OK    move_face_console | Leaning case: moved faces | result surface, 0.000000 mm3, 17712.072060 mm2, 20 faces, 38 edges
+OK    move_face_console | Leaning case: other faces | result surface, 0.000000 mm3, 59739.243346 mm2, 5 faces, 12 edges
+OK    move_face_console | Screen leaning | result solid, 8061.234502 mm3, 8581.783170 mm2, 10 faces, 24 edges
+OK    move_face_console | Trace leaning | result solid, 212.056553 mm3, 534.162620 mm2, 10 faces, 9 edges
+OK    move_face_console | Knobs leaning | result solid, 8304.360357 mm3, 3156.672298 mm2, 10 faces, 8 edges
+OK    move_face_console | Marks leaning | result solid, 28.000000 mm3, 92.000000 mm2, 12 faces, 24 edges
+OK    move_face_console | Buttons leaning | result solid, 2375.044046 mm3, 1470.265362 mm2, 9 faces, 6 edges
+OK    move_face_console | Feet | result solid, 3053.628059 mm3, 1696.460033 mm2, 6 faces, 4 edges
+NOTE  move_face_console | Volume of the leaning case 1235803.144762 mm³, expected 1235803.144762
+NOTE  move_face_console | Length of the leaning front from foot to top 87.570902 mm
+EQUAL   move_face_console | 20 solids, 41015.018568 mm3, 29366.226934 mm2
+EQUAL   move_face_crank | 6 solids, 20939.594682 mm3, 9742.330146 mm2
+EQUAL   move_face_wedge | 6 solids, 573801.889468 mm3, 86769.669887 mm2

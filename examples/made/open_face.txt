@@ -1,0 +1,34 @@
+OK    open_face_jug | Blank | result solid, 618661.668140 mm3, 43406.656269 mm2, 12 faces, 17 edges
+OK    open_face_jug | Jug | result surface, 0.000000 mm3, 37742.899054 mm2, 11 faces, 17 edges
+OK    open_face_jug | Top face that was taken | result surface, 0.000000 mm3, 5663.719199 mm2, 1 faces, 3 edges
+OK    open_face_jug | Scale | mark solid, 220.585043 mm3, 746.593211 mm2, 15 faces, 10 edges
+NOTE  open_face_jug | Area of the open skin 37742.899054 mm², expected 37742.899054
+NOTE  open_face_jug | Content up to the top 604.232615 ml
+NOTE  open_face_jug | Faces taken away 1.000000 
+NOTE  open_face_jug | Faces left 11.000000 
+OK    open_face_duct | Duct as a solid | before solid, 1518199.491638 mm3, 81161.667510 mm2, 8 faces, 14 edges
+OK    open_face_duct | Duct | result surface, 0.000000 mm3, 59235.119264 mm2, 6 faces, 14 edges
+OK    open_face_duct | Taken at the hood | result surface, 0.000000 mm3, 16900.000000 mm2, 1 faces, 4 edges
+OK    open_face_duct | Taken at the pipe | result surface, 0.000000 mm3, 5026.548246 mm2, 1 faces, 1 edges
+OK    open_face_duct | Square flange | result solid, 54857.628421 mm3, 25897.061930 mm2, 14 faces, 32 edges
+OK    open_face_duct | Round flange | result solid, 25842.741168 mm3, 12874.246694 mm2, 10 faces, 16 edges
+NOTE  open_face_duct | Area of the face taken below 16900.000000 mm², expected 16900.000000
+NOTE  open_face_duct | Area of the face taken at the pipe 5026.548246 mm², expected 5026.548246
+NOTE  open_face_duct | Area of the open duct 59235.119264 mm², expected 59235.119264
+NOTE  open_face_duct | Volume of a surface body 0.000000 mm³
+OK    open_face_gearbox | Housing, closed | before solid, 915966.663002 mm3, 225453.059880 mm2, 36 faces, 80 edges
+OK    open_face_gearbox | Front wall, outer face taken away | result surface, 0.000000 mm3, 33991.327292 mm2, 5 faces, 8 edges
+OK    open_face_gearbox | Front wall, inner face taken away | result surface, 0.000000 mm3, 29088.000000 mm2, 1 faces, 4 edges
+OK    open_face_gearbox | Housing | result surface, 0.000000 mm3, 162373.732588 mm2, 30 faces, 76 edges
+OK    open_face_gearbox | Small gear | result solid, 39271.341125 mm3, 11209.237939 mm2, 59 faces, 170 edges
+OK    open_face_gearbox | Drive shaft | result solid, 9236.282402 mm3, 2946.813909 mm2, 3 faces, 2 edges
+OK    open_face_gearbox | Large gear | result solid, 115197.049791 mm3, 30780.055930 mm2, 112 faces, 324 edges
+OK    open_face_gearbox | Output shaft | result solid, 9236.282402 mm3, 2946.813909 mm2, 3 faces, 2 edges
+NOTE  open_face_gearbox | Faces of the closed housing 36.000000 
+NOTE  open_face_gearbox | Faces taken away 6.000000 
+NOTE  open_face_gearbox | Area of the open skin 162373.732588 mm², expected 162373.732588
+NOTE  open_face_gearbox | Area of the faces taken away 63079.327292 mm², expected 63079.327292
+NOTE  open_face_gearbox | Ratio of the gears 1.857143 
+EQUAL   open_face_duct | 2 solids, 80700.369589 mm3, 38771.308624 mm2
+EQUAL   open_face_gearbox | 4 solids, 172940.955719 mm3, 47882.921688 mm2
+EQUAL   open_face_jug | 1 solids, 618661.668180 mm3, 43406.656271 mm2

@@ -1,0 +1,378 @@
+# Written by judges/judge.py on 2026-12-25. Do not change it by hand.
+operation sections_shadow
+about Silhouette: the shadow of a body as a flat area.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case block
+why A block from above: its bottom.
+param parts 1 40 30 20 0 0 0
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param eye 0
+kind numbers
+how openscad exact
+value opencascade area 0 1200.0
+value opencascade border 0 140.0
+value opencascade centre 0 20.0 15.0 0.0
+value opencascade box 0 0.0 0.0 0.0 40.0 30.0 0.0
+value opencascade areas 0 1.0
+value opencascade holes 0 0.0
+value openscad area 0.000542 1200.0
+value openscad border 0 140.0
+value openscad centre 1.91e-06 20.0 15.0 0.0
+value openscad box 4.77e-07 0.0 0.0 0.0 40.0 30.0 0.0
+value formula area 0 1200.0
+value formula border 0 140.0
+value formula centre 0 20.0 15.0 0.0
+end
+case cube_along_diagonal
+why A cube along its long diagonal: a regular hexagon.
+param parts 1 10 10 10 0 0 0
+param origin 0 0 0
+param up 1 1 1
+param along 1 -1 0
+param eye 0
+kind numbers
+how openscad exact
+value opencascade area 0 173.20508075688778
+value opencascade border 0 48.98979485566356
+value opencascade centre 0 -4.1023203976182686e-16 -6.598332866432216e-17 0.0
+value opencascade box 0 -7.0710678118654755 -8.16496580927726 0.0 7.0710678118654755 8.16496580927726 0.0
+value opencascade areas 0 1.0
+value opencascade holes 0 0.0
+value openscad area 0.000198 173.2047214321792
+value openscad border 0 48.98974403946994
+value openscad centre 1.91e-06 0.0 0.0 0.0
+value openscad box 4.77e-07 -7.0710601806640625 -8.164962768554688 0.0 7.0710601806640625 8.164962768554688 0.0
+value formula area 0 173.20508075688772
+value formula border 0 48.98979485566356
+end
+case drilled_block
+why A block with a bore: the hole stays.
+param parts 1 40 30 20 0 0 0
+param parts -2 6 6 30 20 15 -5 0 0 1
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param eye 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade area 0 1086.9026646183663
+value opencascade border 0 177.69911181847783
+value opencascade centre 0 19.99999999999998 14.999999999999385 0.0
+value opencascade box 0 -1e-07 -1e-07 0.0 40.0000001 30.0000001 0.0
+value opencascade areas 0 1.0
+value opencascade holes 0 1.0
+value openscad area 0.000193 1086.9023599223558
+value openscad border 3.07e-05 177.69916396618788
+value openscad centre 2.43e-06 20.000000552125382 15.00000043458635 0.0
+value formula area 0 1086.9026644707674
+value formula holes 0 1.0
+end
+case drilled_block_aslant
+why The same from aslant: only a lens of the hole is left.
+param parts 1 40 30 20 0 0 0
+param parts -2 6 6 30 20 15 -5 0 0 1
+param origin 0 0 0
+param up 1 0 4
+param along 1 0 0
+param eye 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade area 0 1256.4492821744927
+value opencascade border 0 174.42610285817443
+value opencascade centre 0 16.9774937525433 14.999999999999602 0.0
+value opencascade box 0 -4.85071260072666 -1e-07 0.0 38.80570010581328 30.0000001 0.0
+value opencascade areas 0 1.0
+value opencascade holes 0 1.0
+value openscad area 0.000236 1256.4493283225443
+end
+case two_blocks
+why Two blocks one above the other, apart: their shadows are one area.
+param parts 1 20 20 5 0 0 0
+param parts 1 20 20 5 10 12 20
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param eye 0
+kind numbers
+how openscad exact
+value opencascade area 0 720.0000000000001
+value opencascade border 0 124.0
+value opencascade centre 0 15.0 16.0 0.0
+value opencascade box 0 0.0 0.0 0.0 30.0 32.0 0.0
+value opencascade areas 0 1.0
+value opencascade holes 0 0.0
+value openscad area 0.000488 720.0
+value openscad border 0 124.0
+value openscad centre 1.91e-06 15.0 16.0 0.0
+value openscad box 4.77e-07 0.0 0.0 0.0 30.0 32.0 0.0
+value formula area 0 720.0
+value formula areas 0 1.0
+end
+case two_areas
+why Two blocks side by side: two areas.
+param parts 1 10 10 5 0 0 0
+param parts 1 10 10 9 20 0 3
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param eye 0
+kind numbers
+how openscad exact
+value opencascade area 0 200.0
+value opencascade border 0 80.0
+value opencascade centre 0 15.0 5.0 0.0
+value opencascade box 0 0.0 0.0 0.0 30.0 10.0 0.0
+value opencascade areas 0 2.0
+value opencascade holes 0 0.0
+value openscad area 0.00032 200.0
+value openscad border 0 80.0
+value openscad centre 1.91e-06 15.0 5.0 0.0
+value openscad box 4.77e-07 0.0 0.0 0.0 30.0 10.0 0.0
+value formula area 0 200.0
+value formula areas 0 2.0
+value formula holes 0 0.0
+end
+case ball
+why A ball: a circle.
+param parts 3 10 4 5 6
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param eye 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade area 0 314.159264948981
+value opencascade border 0 62.831853030796395
+value opencascade centre 0 4.000000000000316 5.000000000009859 0.0
+value opencascade box 0 -6.0000001 -5.0000001 0.0 14.000000100100435 15.000000099999998 0.0
+value opencascade areas 0 1.0
+value opencascade holes 0 0.0
+value openscad area 6.75e-05 314.1585660393184
+value openscad border 8.42e-06 62.831783439251716
+value openscad centre 6.52e-07 3.9999968636186756 4.999997239156835 0.0
+value formula area 0 314.1592653589793
+value formula border 0 62.83185307179586
+value formula centre 0 4.0 5.0 0.0
+end
+case cylinder_aslant
+why A cylinder from aslant: two half ellipses and two lines.
+param parts 2 5 5 20 0 0 0 0 0 1
+param origin 0 0 0
+param up 3 0 4
+param along 0 1 0
+param eye 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade area 0 182.8318530123613
+value opencascade border 0 52.361667869945975
+value opencascade centre 0 -7.42249829015061e-13 6.000000000000256 0.0
+value opencascade box 0 -5.0000001 -4.000000100007715 0.0 5.0000001 16.0000001 0.0
+value opencascade areas 0 1.0
+value opencascade holes 0 0.0
+value openscad area 2.49e-05 182.83156701205377
+value openscad border 6.49e-06 52.361606197822624
+value openscad centre 9.62e-07 -1.2569595817880624e-16 5.999999271703985 0.0
+value formula area 0 182.83185307179588
+end
+case cone_aslant
+why A cone whose tip stands out of its bottom.
+param parts 2 8 0 12 0 0 0 0 0 1
+param origin 0 0 0
+param up 4 0 3
+param along 0 1 0
+param eye 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade area 0 146.93552288927967
+value opencascade border 0 45.795914871782244
+value opencascade centre 0 -1.0133013725639884e-11 1.086366310876095 0.0
+value opencascade box 0 -8.0000001 -4.800000100117972 0.0 8.000000100000001 9.600000099999999 0.0
+value opencascade areas 0 1.0
+value opencascade holes 0 0.0
+value openscad area 2.74e-05 146.93506769999993
+value formula area 0 146.9355229425436
+end
+case ring
+why A ring from above: a round area with a round hole.
+param parts 4 20 5 0 0 0 0 0 1
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param eye 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade area 0 1256.6370632502717
+value opencascade border 0 251.32741189290232
+value opencascade centre 0 -2.7291452653344095e-08 -1.264203677436564e-09 0.0
+value opencascade box 0 -25.0000001 -25.0000001 0.0 25.00000010025109 25.0000001 0.0
+value opencascade areas 0 1.0
+value opencascade holes 0 1.0
+value openscad area 0.000289 1256.6346608460444
+value openscad border 3.74e-05 251.3273120766749
+value openscad centre 1.83e-17 -1.4620112704771598e-16 -7.526328755238687e-17 0.0
+value formula area 0 1256.6370614359173
+value formula border 0 251.32741228718345
+value formula holes 0 1.0
+end
+case ring_side
+why A ring from its side: no hole is left.
+param parts 4 20 5 0 0 0 0 0 1
+param origin 0 0 0
+param up 1 0 0
+param along 0 1 0
+param eye 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade area 0 478.5398163389083
+value opencascade border 0 111.41592782474218
+value opencascade centre 0 -2.220446049250313e-15 -4.440892098500626e-16 0.0
+value opencascade box 0 -25.000000100000022 -5.000000100000011 0.0 25.000000100000022 5.000000100000012 0.0
+value opencascade areas 0 1.0
+value opencascade holes 0 0.0
+value openscad area 8.05e-05 478.539470487671
+value openscad border 1.7e-05 111.41585789249461
+value openscad centre 8.72e-17 -4.728516776060616e-16 -3.7807105977978556e-17 0.0
+value formula area 0 478.53981633974485
+value formula border 0 111.41592653589794
+value formula holes 0 0.0
+end
+case ring_aslant
+why A ring from aslant: beside its curve a circle runs as a spline.
+param parts 4 20 5 0 0 0 0 0 1
+param origin 0 0 0
+param up 2 0 5
+param along 0 1 0
+param eye 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade area 0 1212.1143564529332
+value opencascade border 0 242.42287085577112
+value opencascade centre 0 1.3500958494942079e-11 -6.759588444538167e-10 0.0
+value opencascade box 0 -25.000000100009004 -23.56953391770522 0.0 25.000000100009 23.569533917705137 0.0
+value opencascade areas 0 1.0
+value opencascade holes 0 1.0
+value openscad area 0.00621 1212.1119519979818
+value openscad border 8.3e-05 242.4227469641669
+value openscad centre 7.2e-09 3.50796502674365e-17 -5.762598968092989e-08 0.0
+end
+case oval_level
+why A cylinder over an ellipse from the side.
+param parts 5 12 8 20 0 0 0
+param origin 0 0 0
+param up 0 1 0
+param along 1 0 0
+param eye 0
+kind numbers
+how openscad exact
+value opencascade area 0 479.99999999999994
+value opencascade border 0 88.0
+value opencascade centre 0 0.0 -10.0 0.0
+value opencascade box 0 -12.0 -20.0 0.0 12.0 0.0 0.0
+value opencascade areas 0 1.0
+value opencascade holes 0 0.0
+value openscad area 0.000343 480.0
+value openscad border 0 88.0
+value openscad centre 1.91e-06 0.0 -10.0 0.0
+value formula area 0 480.0
+value formula border 0 88.0
+end
+case vase
+why A body turned from a free curve, from its side.
+param parts 8 3 10 0 22 8 4 16 9 30
+param origin 0 0 0
+param up 0 1 0
+param along 1 0 0
+param eye 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade area 0 653.9999999702184
+value opencascade border 0 103.77468158774326
+value opencascade centre 0 2.3005233465098107e-11 -13.462909568785683 0.0
+value opencascade box 0 -14.207541771254197 -30.000000100000275 0.0 14.207541768352062 1e-07 0.0
+value opencascade areas 0 1.0
+value opencascade holes 0 0.0
+value openscad area 8.64e-05 653.9996900995376
+value openscad border 1.46e-05 103.77469410291671
+value openscad centre 1.95e-06 -2.3692731388509753e-16 -13.462906037399682 0.0
+end
+case block_from_point
+why A block in the light of a lamp above its middle: its top throws the border.
+param parts 1 20 16 10 -10 -8 0
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param eye 50
+kind numbers
+cannot openscad projection() knows only light of one direction
+value opencascade area 0 500.0
+value opencascade border 0 90.0
+value opencascade centre 0 0.0 2.1316282072803005e-16 0.0
+value opencascade box 0 -12.5 -10.0 0.0 12.5 10.0 0.0
+value opencascade areas 0 1.0
+value opencascade holes 0 0.0
+value formula area 0 500.0
+value formula border 0 90.0
+value formula centre 0 0.0 0.0 0.0
+end
+case ball_from_point
+why A ball in the light of a lamp straight above: a larger circle.
+param parts 3 10 0 0 12
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param eye 38
+kind numbers
+cannot openscad projection() knows only light of one direction
+value opencascade area 0 787.5798239345979
+value opencascade border 0 99.48376729876097
+value opencascade centre 0 4.902744876744691e-13 1.5615002060050295e-11 0.0
+value opencascade box 0 -15.833333433333333 -15.833333433333332 0.0 15.833333433492356 15.833333433333333 0.0
+value opencascade areas 0 1.0
+value opencascade holes 0 0.0
+value formula area 0 787.5798249624412
+value formula border 0 99.48376736367679
+end
+case ball_from_aside
+why A ball in the light of a lamp that stands aside: an ellipse.
+param parts 3 6 10 0 8
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param eye 40
+kind numbers
+cannot openscad projection() knows only light of one direction
+value opencascade area 0 192.1991162225428
+value opencascade border 0 49.16655985087078
+value opencascade centre 0 12.955465585629627 1.484791970932414e-11 0.0
+value opencascade box 0 4.942952530378636 -7.635417253766709 0.0 20.967978643932838 7.63541725376671 0.0
+value opencascade areas 0 1.0
+value opencascade holes 0 0.0
+value formula area 0 192.19911647464735
+value formula areas 0 1.0
+value formula holes 0 0.0
+end
+case far_away
+why A block ten metres away.
+param parts 1 40 30 20 10000 -5000 100
+param origin 10000 -5000 0
+param up 0 0 1
+param along 1 0 0
+param eye 0
+kind numbers
+how openscad exact
+value opencascade area 0 1200.0
+value opencascade border 0 140.0
+value opencascade centre 0 20.0 15.0 0.0
+value opencascade box 0 0.0 0.0 0.0 40.0 30.0 0.0
+value opencascade areas 0 1.0
+value opencascade holes 0 0.0
+value openscad area 0.000542 1200.0
+value openscad border 0 140.0
+value openscad centre 1.91e-06 20.0 15.0 0.0
+value openscad box 4.77e-07 0.0 0.0 0.0 40.0 30.0 0.0
+value formula area 0 1200.0
+value formula centre 0 20.0 15.0 0.0
+end

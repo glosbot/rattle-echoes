@@ -1,0 +1,103 @@
+case hole_with_a_side_in_a_wall
+why A flat side of the hole lies in the outer wall: the hole is open there.
+solid a 8 12
+v 0 0 0
+v 40 0 0
+v 0 30 0
+v 40 30 0
+v 0 0 6
+v 40 0 6
+v 0 30 6
+v 40 30 6
+t 0 2 3
+t 0 3 1
+t 4 5 7
+t 4 7 6
+t 0 1 5
+t 0 5 4
+t 1 3 7
+t 1 7 5
+t 3 2 6
+t 3 6 7
+t 2 0 4
+t 2 4 6
+solid b 16 28
+v 0 12 -1
+v 3 9 -1
+v 7 9 -1
+v 10 12 -1
+v 10 18 -1
+v 7 21 -1
+v 3 21 -1
+v 0 18 -1
+v 0 12 7
+v 3 9 7
+v 7 9 7
+v 10 12 7
+v 10 18 7
+v 7 21 7
+v 3 21 7
+v 0 18 7
+t 1 0 7
+t 2 1 7
+t 3 2 7
+t 4 3 7
+t 5 4 7
+t 7 6 5
+t 15 8 9
+t 15 9 10
+t 15 10 11
+t 15 11 12
+t 15 12 13
+t 13 14 15
+t 0 1 9
+t 0 9 8
+t 1 2 10
+t 1 10 9
+t 2 3 11
+t 2 11 10
+t 3 4 12
+t 3 12 11
+t 4 5 13
+t 4 13 12
+t 5 6 14
+t 5 14 13
+t 6 7 15
+t 6 15 14
+t 7 0 8
+t 7 8 15
+result cut a b
+volume 6588
+area 3185.8233764908628
+centre 21.39344262295082 15 3
+box 0 0 0 40 30 6
+bodies 1
+cavities 0
+faces 14
+result cut b a
+volume 204
+area 481.94112549695427
+centre 5 15 3
+box 0 9 -1 10 21 7
+bodies 2
+cavities 0
+faces 20
+body 102 5 15 -0.5
+body 102 5 15 6.5
+result join a b
+volume 7404
+area 3313.941125496954
+centre 19.586709886547812 15 3
+box 0 0 -1 40 30 7
+bodies 1
+cavities 0
+faces 22
+result common a b
+volume 612
+area 425.82337649086287
+centre 5 15 3
+box 0 9 0 10 21 6
+bodies 1
+cavities 0
+faces 10
+end

@@ -1,0 +1,30 @@
+OK    shell_bottle | Solid bottle | before solid, 147611.047885 mm3, 15494.154256 mm2, 8 faces, 7 edges
+OK    shell_bottle | Bottle | result solid, 28656.902598 mm3, 28741.689102 mm2, 14 faces, 13 edges
+OK    shell_bottle | Bottle, cut open | result solid, 14328.451299 mm3, 14863.624429 mm2, 15 faces, 39 edges
+NOTE  shell_bottle | Volume of the glass 28656.902598 mm³, expected 28656.902598
+OK    shell_float | Solid drop | before solid, 19284.797404 mm3, 3777.765166 mm2, 3 faces, 2 edges
+OK    shell_float | Lower skin | result solid, 3069.628714 mm3, 4232.110672 mm2, 5 faces, 4 edges
+OK    shell_float | Upper skin | result solid, 2600.553327 mm3, 3606.836197 mm2, 5 faces, 4 edges
+OK    shell_float | Stem | result solid, 128.679635 mm3, 176.934498 mm2, 3 faces, 2 edges
+OK    shell_float | Eye | result solid, 37.899281 mm3, 94.748202 mm2, 1 faces, 0 edges
+OK    shell_float | Float, cut open | result solid, 2835.091020 mm3, 3979.808345 mm2, 7 faces, 12 edges
+NOTE  shell_float | Volume of the skin 5670.182041 mm³, expected 5670.182041
+NOTE  shell_float | Air inside 16582.463217 mm³
+NOTE  shell_float | Grams that it weighs, made of polypropylene 5.406572 
+OK    shell_phone_case | Phone as one solid | before solid, 88720.698469 mm3, 22823.667742 mm2, 27 faces, 64 edges
+OK    shell_phone_case | Case | result solid, 31179.423454 mm3, 26617.764816 mm2, 52 faces, 128 edges
+OK    shell_phone_case | Phone | result solid, 88720.698469 mm3, 22823.667742 mm2, 27 faces, 64 edges
+OK    shell_phone_case | Screen | result solid, 3413.575216 mm3, 17221.468999 mm2, 10 faces, 24 edges
+OK    shell_phone_case | Case, turned over | result solid, 31179.423454 mm3, 26617.764816 mm2, 52 faces, 128 edges
+OK    shell_phone_case | Slice through the case | result solid, 1827.587878 mm3, 1891.739682 mm2, 14 faces, 36 edges
+NOTE  shell_phone_case | Volume of the case 31179.423454 mm³, expected 31179.423454
+OK    shell_planter | Solid of the pot | before solid, 54883.228751 mm3, 8304.585430 mm2, 3 faces, 2 edges
+OK    shell_planter | Saucer | result solid, 4517.195372 mm3, 5896.157705 mm2, 5 faces, 4 edges
+OK    shell_planter | Pot | result solid, 13315.290578 mm3, 12654.457152 mm2, 5 faces, 4 edges
+OK    shell_planter | Pot, cut open | result solid, 6657.645289 mm3, 6620.028575 mm2, 6 faces, 12 edges
+NOTE  shell_planter | Room for soil 41567.938173 mm³
+NOTE  shell_planter | Volume of half the pot 6657.645289 mm³, expected 6657.645289
+EQUAL   shell_bottle | 2 solids, 42985.353897 mm3, 43605.313531 mm2
+EQUAL   shell_float | 5 solids, 8671.853911 mm3, 12090.439908 mm2
+EQUAL   shell_phone_case | 5 solids, 156320.708473 mm3, 95172.406055 mm2
+EQUAL   shell_planter | 3 solids, 24490.131242 mm3, 25170.643420 mm2

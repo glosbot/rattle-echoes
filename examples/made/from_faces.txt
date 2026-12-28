@@ -1,0 +1,155 @@
+OK    from_faces_flask | Bottle, whole | before solid, 247570.067474 mm3, 168602.038412 mm2, 18 faces, 16 edges
+OK    from_faces_flask | Bottle | result solid, 123785.033737 mm3, 86911.019206 mm2, 19 faces, 48 edges
+OK    from_faces_flask | Cap, whole | before solid, 38250.335690 mm3, 11776.008735 mm2, 5 faces, 4 edges
+OK    from_faces_flask | Cap | result solid, 19125.167845 mm3, 6641.204367 mm2, 6 faces, 12 edges
+OK    from_faces_flask | Tea, whole | before solid, 322327.406258 mm3, 27143.360527 mm2, 3 faces, 2 edges
+OK    from_faces_flask | Tea | result solid, 161163.703129 mm3, 20411.680264 mm2, 4 faces, 6 edges
+OK    from_faces_flask | Face 1 | result surface, 0.000000 mm3, 1676.385256 mm2, 1 faces, 1 edges
+OK    from_faces_flask | Face 2 | result surface, 0.000000 mm3, 1445.454634 mm2, 1 faces, 1 edges
+OK    from_faces_flask | Face 3 | result surface, 0.000000 mm3, 1034.911306 mm2, 1 faces, 1 edges
+OK    from_faces_flask | Face 4 | result surface, 0.000000 mm3, 855.298600 mm2, 1 faces, 1 edges
+OK    from_faces_flask | Face 5 | result surface, 0.000000 mm3, 11175.901706 mm2, 1 faces, 2 edges
+OK    from_faces_flask | Face 6 | result surface, 0.000000 mm3, 7714.793371 mm2, 1 faces, 2 edges
+OK    from_faces_flask | Face 7 | result surface, 0.000000 mm3, 10155.245377 mm2, 1 faces, 2 edges
+OK    from_faces_flask | Face 8 | result surface, 0.000000 mm3, 6842.388800 mm2, 1 faces, 2 edges
+OK    from_faces_flask | Face 9 | result surface, 0.000000 mm3, 1349.470608 mm2, 1 faces, 2 edges
+OK    from_faces_flask | Face 10 | result surface, 0.000000 mm3, 1533.072051 mm2, 1 faces, 2 edges
+OK    from_faces_flask | Face 11 | result surface, 0.000000 mm3, 2089.965055 mm2, 1 faces, 2 edges
+OK    from_faces_flask | Face 12 | result surface, 0.000000 mm3, 1897.341547 mm2, 1 faces, 2 edges
+OK    from_faces_flask | Face 13 | result surface, 0.000000 mm3, 747.530976 mm2, 1 faces, 2 edges
+OK    from_faces_flask | Face 14 | result surface, 0.000000 mm3, 221.094688 mm2, 1 faces, 2 edges
+OK    from_faces_flask | Face 15 | result surface, 0.000000 mm3, 696.783259 mm2, 1 faces, 2 edges
+OK    from_faces_flask | Face 16 | result surface, 0.000000 mm3, 573.050062 mm2, 1 faces, 2 edges
+OK    from_faces_flask | Face 17 | result surface, 0.000000 mm3, 790.295906 mm2, 1 faces, 2 edges
+OK    from_faces_flask | Face 18 | result surface, 0.000000 mm3, 672.834899 mm2, 1 faces, 2 edges
+OK    from_faces_flask | Face 19 | result surface, 0.000000 mm3, 106.057026 mm2, 1 faces, 2 edges
+OK    from_faces_flask | Face 20 | result surface, 0.000000 mm3, 1388.624794 mm2, 1 faces, 2 edges
+OK    from_faces_flask | Face 21 | result surface, 0.000000 mm3, 318.171079 mm2, 1 faces, 2 edges
+OK    from_faces_flask | Face 22 | result surface, 0.000000 mm3, 529.296787 mm2, 1 faces, 1 edges
+OK    from_faces_flask | Face 23 | result surface, 0.000000 mm3, 750.391475 mm2, 1 faces, 1 edges
+NOTE  from_faces_flask | Steel of the bottle 247570.067474 mm³, expected 247570.067473
+NOTE  from_faces_flask | Steel of the cap 38250.335690 mm³, expected 38250.335690
+NOTE  from_faces_flask | Faces of the bottle, both skins 18.000000 , expected 18.000000
+OK    from_faces_tank | Tank | result solid, 2983030.189178 mm3, 111545.127190 mm2, 5 faces, 4 edges
+OK    from_faces_tank | Welds | mark solid, 31157.060634 mm3, 52471.301601 mm2, 185 faces, 120 edges
+OK    from_faces_tank | Base | result solid, 183368.480005 mm3, 42021.943334 mm2, 4 faces, 4 edges
+OK    from_faces_tank | Ladder | result solid, 3694.349358 mm3, 4433.434898 mm2, 16 faces, 24 edges
+OK    from_faces_tank | Plate 1.1 | result surface, 0.000000 mm3, 2035.752040 mm2, 1 faces, 4 edges
+OK    from_faces_tank | Plate 1.2 | result surface, 0.000000 mm3, 2035.752040 mm2, 1 faces, 4 edges
+OK    from_faces_tank | Plate 1.3 | result surface, 0.000000 mm3, 2035.752040 mm2, 1 faces, 4 edges
+OK    from_faces_tank | Plate 1.4 | result surface, 0.000000 mm3, 2035.752040 mm2, 1 faces, 4 edges
+OK    from_faces_tank | Plate 2.1 | result surface, 0.000000 mm3, 1628.601632 mm2, 1 faces, 4 edges
+OK    from_faces_tank | Plate 2.2 | result surface, 0.000000 mm3, 1628.601632 mm2, 1 faces, 4 edges
+OK    from_faces_tank | Plate 2.3 | result surface, 0.000000 mm3, 1628.601632 mm2, 1 faces, 4 edges
+OK    from_faces_tank | Plate 2.4 | result surface, 0.000000 mm3, 1628.601632 mm2, 1 faces, 4 edges
+OK    from_faces_tank | Plate 2.5 | result surface, 0.000000 mm3, 1628.601632 mm2, 1 faces, 4 edges
+OK    from_faces_tank | Plate 3.1 | result surface, 0.000000 mm3, 1357.168026 mm2, 1 faces, 4 edges
+OK    from_faces_tank | Plate 3.2 | result surface, 0.000000 mm3, 1357.168026 mm2, 1 faces, 4 edges
+OK    from_faces_tank | Plate 3.3 | result surface, 0.000000 mm3, 1357.168026 mm2, 1 faces, 4 edges
+OK    from_faces_tank | Plate 3.4 | result surface, 0.000000 mm3, 1357.168026 mm2, 1 faces, 4 edges
+OK    from_faces_tank | Plate 3.5 | result surface, 0.000000 mm3, 1357.168026 mm2, 1 faces, 4 edges
+OK    from_faces_tank | Plate 3.6 | result surface, 0.000000 mm3, 1357.168026 mm2, 1 faces, 4 edges
+OK    from_faces_tank | Plate 4.1 | result surface, 0.000000 mm3, 2544.658661 mm2, 1 faces, 4 edges
+OK    from_faces_tank | Plate 4.2 | result surface, 0.000000 mm3, 2544.658661 mm2, 1 faces, 4 edges
+OK    from_faces_tank | Plate 4.3 | result surface, 0.000000 mm3, 2544.658661 mm2, 1 faces, 4 edges
+OK    from_faces_tank | Plate 5.1 | result surface, 0.000000 mm3, 244.290245 mm2, 1 faces, 4 edges
+OK    from_faces_tank | Plate 5.2 | result surface, 0.000000 mm3, 244.290245 mm2, 1 faces, 4 edges
+OK    from_faces_tank | Plate 6.1 | result surface, 0.000000 mm3, 7238.229474 mm2, 1 faces, 1 edges
+OK    from_faces_tank | Plate 7.1 | result surface, 0.000000 mm3, 366.435367 mm2, 1 faces, 1 edges
+NOTE  from_faces_tank | Borders left without a partner 0.000000 , expected 0.000000
+NOTE  from_faces_tank | Room in the tank 2983030.189178 mm³, expected 2983030.189178
+NOTE  from_faces_tank | Holds, in litres at this scale of 1 to 20 23864.241513 
+OK    from_faces_lamp | Shade as it was sewn, solid | before solid, 930891.483442 mm3, 47887.319675 mm2, 58 faces, 91 edges
+OK    from_faces_lamp | Shade | result solid, 130967.322340 mm3, 90131.400362 mm2, 117 faces, 184 edges
+OK    from_faces_lamp | Foot | result solid, 64158.007688 mm3, 20193.219026 mm2, 7 faces, 6 edges
+OK    from_faces_lamp | Socket | result solid, 8270.242661 mm3, 2346.769712 mm2, 3 faces, 2 edges
+OK    from_faces_lamp | Bulb | result solid, 45213.219229 mm3, 6137.541072 mm2, 1 faces, 0 edges
+OK    from_faces_lamp | Knob | result solid, 1436.755040 mm3, 615.752160 mm2, 1 faces, 0 edges
+OK    from_faces_lamp | Face 1 | result surface, 0.000000 mm3, 840.763842 mm2, 1 faces, 7 edges
+OK    from_faces_lamp | Face 2 | result surface, 0.000000 mm3, 176.831806 mm2, 1 faces, 3 edges
+OK    from_faces_lamp | Face 3 | result surface, 0.000000 mm3, 284.065819 mm2, 1 faces, 3 edges
+OK    from_faces_lamp | Face 4 | result surface, 0.000000 mm3, 176.880989 mm2, 1 faces, 3 edges
+OK    from_faces_lamp | Face 5 | result surface, 0.000000 mm3, 284.799855 mm2, 1 faces, 3 edges
+OK    from_faces_lamp | Face 6 | result surface, 0.000000 mm3, 177.270955 mm2, 1 faces, 3 edges
+OK    from_faces_lamp | Face 7 | result surface, 0.000000 mm3, 284.101957 mm2, 1 faces, 3 edges
+OK    from_faces_lamp | Face 8 | result surface, 0.000000 mm3, 176.557839 mm2, 1 faces, 3 edges
+OK    from_faces_lamp | Face 9 | result surface, 0.000000 mm3, 284.326474 mm2, 1 faces, 3 edges
+OK    from_faces_lamp | Face 10 | result surface, 0.000000 mm3, 176.970805 mm2, 1 faces, 3 edges
+OK    from_faces_lamp | Face 11 | result surface, 0.000000 mm3, 284.862383 mm2, 1 faces, 3 edges
+OK    from_faces_lamp | Face 12 | result surface, 0.000000 mm3, 176.841968 mm2, 1 faces, 3 edges
+OK    from_faces_lamp | Face 13 | result surface, 0.000000 mm3, 284.764518 mm2, 1 faces, 3 edges
+OK    from_faces_lamp | Face 14 | result surface, 0.000000 mm3, 176.966470 mm2, 1 faces, 3 edges
+OK    from_faces_lamp | Face 15 | result surface, 0.000000 mm3, 284.889509 mm2, 1 faces, 3 edges
+OK    from_faces_lamp | Face 16 | result surface, 0.000000 mm3, 308.835145 mm2, 1 faces, 3 edges
+OK    from_faces_lamp | Face 17 | result surface, 0.000000 mm3, 330.334918 mm2, 1 faces, 3 edges
+OK    from_faces_lamp | Face 18 | result surface, 0.000000 mm3, 308.739067 mm2, 1 faces, 3 edges
+OK    from_faces_lamp | Face 19 | result surface, 0.000000 mm3, 330.491577 mm2, 1 faces, 3 edges
+OK    from_faces_lamp | Face 20 | result surface, 0.000000 mm3, 308.509274 mm2, 1 faces, 3 edges
+OK    from_faces_lamp | Face 21 | result surface, 0.000000 mm3, 331.434330 mm2, 1 faces, 3 edges
+OK    from_faces_lamp | Face 22 | result surface, 0.000000 mm3, 308.006976 mm2, 1 faces, 3 edges
+OK    from_faces_lamp | Face 23 | result surface, 0.000000 mm3, 330.793628 mm2, 1 faces, 3 edges
+OK    from_faces_lamp | Face 24 | result surface, 0.000000 mm3, 308.788687 mm2, 1 faces, 3 edges
+OK    from_faces_lamp | Face 25 | result surface, 0.000000 mm3, 330.235091 mm2, 1 faces, 3 edges
+OK    from_faces_lamp | Face 26 | result surface, 0.000000 mm3, 309.371569 mm2, 1 faces, 3 edges
+OK    from_faces_lamp | Face 27 | result surface, 0.000000 mm3, 330.256417 mm2, 1 faces, 3 edges
+OK    from_faces_lamp | Face 28 | result surface, 0.000000 mm3, 308.451374 mm2, 1 faces, 3 edges
+OK    from_faces_lamp | Face 29 | result surface, 0.000000 mm3, 330.866220 mm2, 1 faces, 3 edges
+OK    from_faces_lamp | Face 30 | result surface, 0.000000 mm3, 412.188900 mm2, 1 faces, 3 edges
+OK    from_faces_lamp | Face 31 | result surface, 0.000000 mm3, 329.398751 mm2, 1 faces, 3 edges
+OK    from_faces_lamp | Face 32 | result surface, 0.000000 mm3, 412.354735 mm2, 1 faces, 3 edges
+OK    from_faces_lamp | Face 33 | result surface, 0.000000 mm3, 329.244275 mm2, 1 faces, 3 edges
+OK    from_faces_lamp | Face 34 | result surface, 0.000000 mm3, 411.890582 mm2, 1 faces, 3 edges
+OK    from_faces_lamp | Face 35 | result surface, 0.000000 mm3, 329.500391 mm2, 1 faces, 3 edges
+OK    from_faces_lamp | Face 36 | result surface, 0.000000 mm3, 412.812667 mm2, 1 faces, 3 edges
+OK    from_faces_lamp | Face 37 | result surface, 0.000000 mm3, 328.524959 mm2, 1 faces, 3 edges
+OK    from_faces_lamp | Face 38 | result surface, 0.000000 mm3, 412.280283 mm2, 1 faces, 3 edges
+OK    from_faces_lamp | Face 39 | result surface, 0.000000 mm3, 329.242207 mm2, 1 faces, 3 edges
+OK    from_faces_lamp | Face 40 | result surface, 0.000000 mm3, 412.092459 mm2, 1 faces, 3 edges
+OK    from_faces_lamp | Face 41 | result surface, 0.000000 mm3, 328.929474 mm2, 1 faces, 3 edges
+OK    from_faces_lamp | Face 42 | result surface, 0.000000 mm3, 412.205272 mm2, 1 faces, 3 edges
+OK    from_faces_lamp | Face 43 | result surface, 0.000000 mm3, 329.266018 mm2, 1 faces, 3 edges
+OK    from_faces_lamp | Face 44 | result surface, 0.000000 mm3, 277.896015 mm2, 1 faces, 3 edges
+OK    from_faces_lamp | Face 45 | result surface, 0.000000 mm3, 144.921637 mm2, 1 faces, 3 edges
+OK    from_faces_lamp | Face 46 | result surface, 0.000000 mm3, 278.255575 mm2, 1 faces, 3 edges
+OK    from_faces_lamp | Face 47 | result surface, 0.000000 mm3, 144.713068 mm2, 1 faces, 3 edges
+OK    from_faces_lamp | Face 48 | result surface, 0.000000 mm3, 278.466528 mm2, 1 faces, 3 edges
+OK    from_faces_lamp | Face 49 | result surface, 0.000000 mm3, 144.991665 mm2, 1 faces, 3 edges
+OK    from_faces_lamp | Face 50 | result surface, 0.000000 mm3, 278.083889 mm2, 1 faces, 3 edges
+OK    from_faces_lamp | Face 51 | result surface, 0.000000 mm3, 145.035471 mm2, 1 faces, 3 edges
+OK    from_faces_lamp | Face 52 | result surface, 0.000000 mm3, 278.611412 mm2, 1 faces, 3 edges
+OK    from_faces_lamp | Face 53 | result surface, 0.000000 mm3, 145.217850 mm2, 1 faces, 3 edges
+OK    from_faces_lamp | Face 54 | result surface, 0.000000 mm3, 277.991131 mm2, 1 faces, 3 edges
+OK    from_faces_lamp | Face 55 | result surface, 0.000000 mm3, 145.163587 mm2, 1 faces, 3 edges
+OK    from_faces_lamp | Face 56 | result surface, 0.000000 mm3, 278.205767 mm2, 1 faces, 3 edges
+OK    from_faces_lamp | Face 57 | result surface, 0.000000 mm3, 145.027493 mm2, 1 faces, 3 edges
+OK    from_faces_lamp | Face 58 | result surface, 0.000000 mm3, 479.440698 mm2, 1 faces, 7 edges
+NOTE  from_faces_lamp | Largest gap that was closed 0.111633 mm
+NOTE  from_faces_lamp | Refused with half of that allowed 1.000000 , expected 1.000000
+NOTE  from_faces_lamp | Faces 58.000000 , expected 58.000000
+NOTE  from_faces_lamp | Edges, each between two faces 91.000000 , expected 91.000000
+NOTE  from_faces_lamp | Corners 35.000000 , expected 35.000000
+NOTE  from_faces_lamp | Volume of the shade 930891.484509 mm³
+STEP  from_faces_lamp | Shade: an edge ended 0.0182 mm beside its corner at 42.1755, 20.3121, 159.4857 and is bent to reach it; an edge lies 0.0072 mm beside a face at 42.1755, 20.3121, 159.4857
+OK    from_faces_housing | Part before it was written | before solid, 264704.313810 mm3, 45357.685612 mm2, 14 faces, 20 edges
+OK    from_faces_housing | Rebuilt part | result solid, 264704.313810 mm3, 45357.685612 mm2, 14 faces, 20 edges
+OK    from_faces_housing | Face 1 of the file | result surface, 0.000000 mm3, 3736.735966 mm2, 1 faces, 8 edges
+OK    from_faces_housing | Face 3 of the file | result surface, 0.000000 mm3, 1963.369745 mm2, 1 faces, 2 edges
+OK    from_faces_housing | Face 4 of the file | result surface, 0.000000 mm3, 190.003524 mm2, 1 faces, 2 edges
+OK    from_faces_housing | Face 5 of the file | result surface, 0.000000 mm3, 190.003524 mm2, 1 faces, 2 edges
+OK    from_faces_housing | Face 6 of the file | result surface, 0.000000 mm3, 190.003524 mm2, 1 faces, 2 edges
+OK    from_faces_housing | Face 7 of the file | result surface, 0.000000 mm3, 190.003524 mm2, 1 faces, 2 edges
+OK    from_faces_housing | Face 8 of the file | result surface, 0.000000 mm3, 190.003524 mm2, 1 faces, 2 edges
+OK    from_faces_housing | Face 9 of the file | result surface, 0.000000 mm3, 190.003524 mm2, 1 faces, 2 edges
+OK    from_faces_housing | Face 2 of the file | result surface, 0.000000 mm3, 2382.960860 mm2, 1 faces, 8 edges
+OK    from_faces_housing | Face 14 of the file | result surface, 0.000000 mm3, 2361.472366 mm2, 1 faces, 2 edges
+OK    from_faces_housing | Face 13 of the file | result surface, 0.000000 mm3, 2744.645850 mm2, 1 faces, 2 edges
+OK    from_faces_housing | Face 10 of the file | result surface, 0.000000 mm3, 289.529179 mm2, 1 faces, 2 edges
+OK    from_faces_housing | Face 12 of the file | result surface, 0.000000 mm3, 769.061882 mm2, 1 faces, 2 edges
+OK    from_faces_housing | Face 11 of the file | result surface, 0.000000 mm3, 940.969832 mm2, 1 faces, 2 edges
+NOTE  from_faces_housing | Size of the file, in bytes 18148.000000 
+NOTE  from_faces_housing | Volume of the rebuilt part 264704.313810 mm³, expected 264704.313806
+NOTE  from_faces_housing | Faces in the file 14.000000 , expected 14.000000
+EQUAL   from_faces_flask | 3 solids, 304073.904711 mm3, 113963.903836 mm2
+EQUAL   from_faces_housing | 1 solids, 264704.313806 mm3, 45357.685611 mm2
+EQUAL   from_faces_lamp | 5 solids, 250043.740710 mm3, 119424.769403 mm2
+EQUAL   from_faces_tank | 3 solids, 3170093.018541 mm3, 158000.505410 mm2

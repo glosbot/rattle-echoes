@@ -1,0 +1,88 @@
+OK    periodic_brick_wall | Brick 1 | result solid, 11200.000000 mm3, 3280.000000 mm2, 7 faces, 15 edges
+OK    periodic_brick_wall | Brick 2 | result solid, 11200.000000 mm3, 3280.000000 mm2, 7 faces, 15 edges
+OK    periodic_brick_wall | Brick 3 | result solid, 11200.000000 mm3, 3280.000000 mm2, 7 faces, 15 edges
+OK    periodic_brick_wall | Brick 4 | result solid, 11200.000000 mm3, 3280.000000 mm2, 7 faces, 15 edges
+OK    periodic_brick_wall | Brick 5 | result solid, 5600.000000 mm3, 1920.000000 mm2, 6 faces, 12 edges
+OK    periodic_brick_wall | Brick 6 | result solid, 11200.000000 mm3, 3280.000000 mm2, 8 faces, 18 edges
+OK    periodic_brick_wall | Brick 7 | result solid, 11200.000000 mm3, 3280.000000 mm2, 8 faces, 18 edges
+OK    periodic_brick_wall | Brick 8 | result solid, 11200.000000 mm3, 3280.000000 mm2, 8 faces, 18 edges
+OK    periodic_brick_wall | Brick 9 | result solid, 5600.000000 mm3, 1920.000000 mm2, 6 faces, 12 edges
+OK    periodic_brick_wall | Brick 10 | result solid, 11200.000000 mm3, 3280.000000 mm2, 8 faces, 18 edges
+OK    periodic_brick_wall | Brick pulled out | result solid, 11200.000000 mm3, 3280.000000 mm2, 8 faces, 18 edges
+OK    periodic_brick_wall | Brick 12 | result solid, 11200.000000 mm3, 3280.000000 mm2, 8 faces, 18 edges
+OK    periodic_brick_wall | Brick 13 | result solid, 11200.000000 mm3, 3280.000000 mm2, 8 faces, 18 edges
+OK    periodic_brick_wall | Brick 14 | result solid, 5600.000000 mm3, 1920.000000 mm2, 6 faces, 12 edges
+OK    periodic_brick_wall | Brick 15 | result solid, 11200.000000 mm3, 3280.000000 mm2, 7 faces, 15 edges
+OK    periodic_brick_wall | Brick 16 | result solid, 11200.000000 mm3, 3280.000000 mm2, 7 faces, 15 edges
+OK    periodic_brick_wall | Brick 17 | result solid, 11200.000000 mm3, 3280.000000 mm2, 7 faces, 15 edges
+OK    periodic_brick_wall | Brick 18 | result solid, 5600.000000 mm3, 1920.000000 mm2, 6 faces, 12 edges
+OK    periodic_brick_wall | Common faces of the pulled brick | result surface, 0.000000 mm3, 2160.000000 mm2, 6 faces, 24 edges
+OK    periodic_brick_wall | Edges of the common faces | mark solid, 128.930963 mm3, 873.111432 mm2, 72 faces, 48 edges
+NOTE  periodic_brick_wall | Common faces 38.000000 , expected 38.000000
+NOTE  periodic_brick_wall | Area of all common faces 13520.000000 mm², expected 13520.000000
+OK    periodic_honeycomb | Tube 1 | result solid, 688.823085 mm3, 1922.964447 mm2, 14 faces, 36 edges
+OK    periodic_honeycomb | Tube lifted out | result solid, 688.823085 mm3, 1922.964447 mm2, 14 faces, 36 edges
+OK    periodic_honeycomb | Tube 3 | result solid, 688.823085 mm3, 1922.964447 mm2, 14 faces, 36 edges
+OK    periodic_honeycomb | Tube 4 | result solid, 688.823085 mm3, 1922.964447 mm2, 14 faces, 36 edges
+OK    periodic_honeycomb | Tube 5 | result solid, 688.823085 mm3, 1922.964447 mm2, 14 faces, 36 edges
+OK    periodic_honeycomb | Tube 6 | result solid, 688.823085 mm3, 1922.964447 mm2, 14 faces, 36 edges
+OK    periodic_honeycomb | Tube 7 | result solid, 688.823085 mm3, 1922.964447 mm2, 14 faces, 36 edges
+OK    periodic_honeycomb | Tube 8 | result solid, 688.823085 mm3, 1922.964447 mm2, 14 faces, 36 edges
+OK    periodic_honeycomb | Tube 9 | result solid, 688.823085 mm3, 1922.964447 mm2, 14 faces, 36 edges
+OK    periodic_honeycomb | Tube 10 | result solid, 688.823085 mm3, 1922.964447 mm2, 14 faces, 36 edges
+OK    periodic_honeycomb | Tube 11 | result solid, 688.823085 mm3, 1922.964447 mm2, 14 faces, 36 edges
+OK    periodic_honeycomb | Tube 12 | result solid, 688.823085 mm3, 1922.964447 mm2, 14 faces, 36 edges
+OK    periodic_honeycomb | Lower skin | result solid, 9401.536070 mm3, 9961.305216 mm2, 30 faces, 133 edges
+OK    periodic_honeycomb | Upper skin, turned over | result solid, 9401.536070 mm3, 9961.305216 mm2, 30 faces, 133 edges
+OK    periodic_honeycomb | Rings on the upper skin | mark solid, 225.339799 mm3, 1850.234981 mm2, 363 faces, 242 edges
+OK    periodic_honeycomb | Common faces of the lifted tube | result surface, 0.000000 mm3, 683.051443 mm2, 5 faces, 28 edges
+NOTE  periodic_honeycomb | Common faces 47.000000 , expected 47.000000
+NOTE  periodic_honeycomb | Area of all common faces 4713.234628 mm², expected 4713.234628
+OK    periodic_foam | Lower cell 1 | result solid, 4000.000000 mm3, 1339.230485 mm2, 14 faces, 36 edges
+OK    periodic_foam | Lower cell 2 | result solid, 4000.000000 mm3, 1339.230485 mm2, 14 faces, 36 edges
+OK    periodic_foam | Lower cell 3 | result solid, 4000.000000 mm3, 1339.230485 mm2, 14 faces, 36 edges
+OK    periodic_foam | Lower cell 4 | result solid, 4000.000000 mm3, 1339.230485 mm2, 14 faces, 36 edges
+OK    periodic_foam | Lower cell 5 | result solid, 4000.000000 mm3, 1339.230485 mm2, 14 faces, 36 edges
+OK    periodic_foam | Lower cell 6 | result solid, 4000.000000 mm3, 1339.230485 mm2, 14 faces, 36 edges
+OK    periodic_foam | Lower cell 7 | result solid, 4000.000000 mm3, 1339.230485 mm2, 14 faces, 36 edges
+OK    periodic_foam | Lower cell 8 | result solid, 4000.000000 mm3, 1339.230485 mm2, 14 faces, 36 edges
+OK    periodic_foam | Lower cell 9 | result solid, 4000.000000 mm3, 1339.230485 mm2, 14 faces, 36 edges
+OK    periodic_foam | Cell lifted out | result solid, 4000.000000 mm3, 1339.230485 mm2, 14 faces, 36 edges
+OK    periodic_foam | Upper cell 2 | result solid, 4000.000000 mm3, 1339.230485 mm2, 14 faces, 36 edges
+OK    periodic_foam | Upper cell 3 | result solid, 4000.000000 mm3, 1339.230485 mm2, 14 faces, 36 edges
+OK    periodic_foam | Upper cell 4 | result solid, 4000.000000 mm3, 1339.230485 mm2, 14 faces, 36 edges
+OK    periodic_foam | Common faces of the lifted cell | result surface, 0.000000 mm3, 619.615242 mm2, 6 faces, 32 edges
+NOTE  periodic_foam | Common faces 32.000000 , expected 32.000000
+NOTE  periodic_foam | Area of all common faces 2878.460969 mm², expected 2878.460969
+OK    periodic_composite | Resin 1 | result solid, 6676.247960 mm3, 3004.389342 mm2, 7 faces, 14 edges
+OK    periodic_composite | Fibre 1 | result solid, 2714.336053 mm3, 1130.973355 mm2, 4 faces, 3 edges
+OK    periodic_composite | Resin 2 | result solid, 6676.247960 mm3, 3004.389342 mm2, 7 faces, 14 edges
+OK    periodic_composite | Fibre 2 | result solid, 2714.336053 mm3, 1130.973355 mm2, 4 faces, 3 edges
+OK    periodic_composite | Resin 3 | result solid, 6676.247960 mm3, 3004.389342 mm2, 7 faces, 14 edges
+OK    periodic_composite | Fibre 3 | result solid, 2714.336053 mm3, 1130.973355 mm2, 4 faces, 3 edges
+OK    periodic_composite | Resin 4 | result solid, 6676.247960 mm3, 3004.389342 mm2, 7 faces, 14 edges
+OK    periodic_composite | Fibre 4 | result solid, 2714.336053 mm3, 1130.973355 mm2, 4 faces, 3 edges
+OK    periodic_composite | Resin 5 | result solid, 6676.247960 mm3, 3004.389342 mm2, 7 faces, 14 edges
+OK    periodic_composite | Fibre 5 | result solid, 2714.336053 mm3, 1130.973355 mm2, 4 faces, 3 edges
+OK    periodic_composite | Resin 6 | result solid, 6676.247960 mm3, 3004.389342 mm2, 7 faces, 14 edges
+OK    periodic_composite | Fibre 6 | result solid, 2714.336053 mm3, 1130.973355 mm2, 4 faces, 3 edges
+OK    periodic_composite | Resin 7 | result solid, 6676.247960 mm3, 3004.389342 mm2, 7 faces, 14 edges
+OK    periodic_composite | Fibre 7 | result solid, 2714.336053 mm3, 1130.973355 mm2, 4 faces, 3 edges
+OK    periodic_composite | Resin 8 | result solid, 6676.247960 mm3, 3004.389342 mm2, 7 faces, 14 edges
+OK    periodic_composite | Fibre 8 | result solid, 2714.336053 mm3, 1130.973355 mm2, 4 faces, 3 edges
+OK    periodic_composite | Resin 9 | result solid, 6676.247960 mm3, 3004.389342 mm2, 7 faces, 14 edges
+OK    periodic_composite | Fibre 9 | result solid, 2714.336053 mm3, 1130.973355 mm2, 4 faces, 3 edges
+OK    periodic_composite | Resin 10 | result solid, 6676.247960 mm3, 3004.389342 mm2, 7 faces, 14 edges
+OK    periodic_composite | Fibre 10 | result solid, 2714.336053 mm3, 1130.973355 mm2, 4 faces, 3 edges
+OK    periodic_composite | Resin 11 | result solid, 6676.247960 mm3, 3004.389342 mm2, 7 faces, 14 edges
+OK    periodic_composite | Fibre 11 | result solid, 2714.336053 mm3, 1130.973355 mm2, 4 faces, 3 edges
+OK    periodic_composite | Resin 12 | result solid, 6676.247960 mm3, 3004.389342 mm2, 7 faces, 14 edges
+OK    periodic_composite | Fibre 12 | result solid, 2714.336053 mm3, 1130.973355 mm2, 4 faces, 3 edges
+OK    periodic_composite | Common faces of the pulled cell | result surface, 0.000000 mm3, 1188.000000 mm2, 3 faces, 12 edges
+OK    periodic_composite | Common face of the lifted fibre | result surface, 0.000000 mm3, 678.584013 mm2, 1 faces, 2 edges
+NOTE  periodic_composite | Common faces 29.000000 , expected 29.000000
+NOTE  periodic_composite | Area of all common faces 14875.008158 mm², expected 14875.008158
+EQUAL   periodic_brick_wall | 18 solids, 179200.000000 mm3, 53600.000000 mm2
+EQUAL   periodic_composite | 24 solids, 112687.008158 mm3, 49624.352369 mm2
+EQUAL   periodic_foam | 13 solids, 52000.000000 mm3, 17409.996299 mm2
+EQUAL   periodic_honeycomb | 14 solids, 27068.949166 mm3, 42998.183794 mm2

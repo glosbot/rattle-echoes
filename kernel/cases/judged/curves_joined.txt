@@ -1,0 +1,340 @@
+# Written by judges/judge.py on 2026-12-25. Do not change it by hand.
+operation curves_joined
+about Several curves joined into one spline.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case two_lines_at_a_corner
+why A corner keeps its knot.
+param pieces 0 0 0 0 0 6 0 0
+param pieces 0 0 6 0 0 6 8 0
+param gap 1e-07
+kind numbers
+how openscad exact
+value opencascade length 0 14.0
+value opencascade centre 0 4.714285714285713 2.285714285714286 0.0
+value opencascade box 0 -1e-07 -1e-07 -1e-07 6.0000001 8.0000001 1e-07
+value opencascade p0 0 0.0 0.0 0.0
+value opencascade p1 0 3.4999999999999996 0.0 0.0
+value opencascade p2 0 6.0 1.0 0.0
+value opencascade p3 0 6.0 4.5 0.0
+value opencascade p4 0 6.0 8.0 0.0
+value opencascade degree 0 1.0
+value openscad length 0 13.999999046325684
+value openscad centre 1.91e-06 4.714285373687744 2.2857141494750977 0.0
+value formula length 0 14.0
+value formula box 0 0.0 0.0 0.0 6.0 8.0 0.0
+end
+case line_arc_line
+why Smooth joints: a slot end in one curve.
+param pieces 0 0 0 0 0 10 0 0
+param pieces 1 0 10 0 0 13 3 0 10 6 0
+param pieces 0 0 10 6 0 0 6 0
+param gap 1e-07
+kind numbers
+how openscad exact
+value opencascade length 0 29.424777960769376
+value opencascade centre 0 7.213233006912522 3.0000000000000004 0.0
+value opencascade box 0 -1e-07 -1e-07 -1e-07 13.0000001 6.0000001 1e-07
+value opencascade p0 0 0.0 0.0 0.0
+value opencascade p1 0 7.356194490192345 0.0 0.0
+value opencascade p2 0 13.0 3.0 0.0
+value opencascade p3 0 7.356194490192342 6.0 0.0
+value opencascade p4 0 0.0 6.0 0.0
+value opencascade degree 0 2.0
+value openscad length 0 29.424776077270508
+value openscad centre 1.91e-06 7.21323299407959 2.9999990463256836 0.0
+value formula length 0 29.42477796076938
+end
+case second_runs_backwards
+why The second curve is given the other way round and is turned.
+param pieces 0 0 0 0 0 4 2 1
+param pieces 0 0 7 9 3 4 2 1
+param gap 1e-07
+kind numbers
+how openscad exact
+value opencascade length 0 12.456583568967652
+value opencascade centre 0 4.212406588568755 3.8445227567312563 1.4481742522437517
+value opencascade box 0 -1e-07 -1e-07 -1e-07 7.000000099999999 9.000000099999998 3.000000099999999
+value opencascade p0 0 0.0 0.0 0.0
+value opencascade p1 0 2.718249385968449 1.3591246929842244 0.6795623464921122
+value opencascade p2 0 4.6270184571289334 3.463043066634177 1.418012304752622
+value opencascade p3 0 5.813509228564467 6.231521533317089 2.209006152376311
+value opencascade p4 0 7.0 9.0 3.0
+value opencascade degree 0 1.0
+value openscad length 0 12.456582069396973
+value openscad centre 1.91e-06 4.212406635284424 3.844522476196289 1.4481735229492188
+value formula length 0 12.456583568967652
+end
+case first_runs_backwards
+why The first curve has to be turned to meet the second one.
+param pieces 1 0 0 5 0 -5 0 0 0 -5 0
+param pieces 0 0 0 5 0 8 5 0
+param gap 1e-07
+kind numbers
+how openscad exact
+value opencascade length 0 23.70796326794897
+value opencascade centre 0 -0.7592385645516159 1.6871968101147017 0.0
+value opencascade box 0 -5.000000100000001 -5.0000001 -1e-07 8.0000001 5.0000001 1e-07
+value opencascade p0 0 -6.123233995736766e-16 -5.0 0.0
+value opencascade p1 0 -4.633244126553665 -1.8796406209049568 0.0
+value opencascade p2 0 -3.483533546735827 3.586780454497614 0.0
+value opencascade p3 0 2.073009183012757 5.0 0.0
+value opencascade p4 0 8.0 5.0 0.0
+value opencascade degree 0 2.0
+value openscad length 0 23.707962036132812
+value openscad centre 1.91e-06 -0.7592382431030273 1.6871967315673828 0.0
+value formula length 0 23.707963267948966
+end
+case degrees_one_to_five
+why Lines, a parabola, a cubic and a quintic in space.
+param pieces 0 0 0 0 0 3 0 0
+param pieces 2 0 3 0 0 1 6 0 0 1 8 3 1 1
+param pieces 2 0 8 3 1 1 10 6 2 1 9 9 4 1 6 10 4 1
+param pieces 2 0 6 10 4 1 3 11 4 1 1 13 6 1 0 9 7 1 -2 8 5 1 -3 5 2 1
+param gap 1e-07
+kind numbers
+how openscad exact
+value opencascade length 0 32.14924732229063
+value opencascade centre 0 3.860154954403963 6.009756189455566 2.755240598444644
+value opencascade box 0 -3.0000001000000034 -1e-07 -1e-07 9.040518454904268 11.088254730337146 5.671780944757434
+value opencascade p0 0 0.0 0.0 0.0
+value opencascade p1 0 7.3252213459419355 2.1061103613735703 0.7020367871245232
+value opencascade p2 0 7.935469855250194 8.830661531683651 3.6388067387933742
+value opencascade p3 0 0.8609707849380385 10.544878501091056 5.604721830469068
+value opencascade p4 0 -3.0 5.0 2.0
+value opencascade degree 0 5.0
+value openscad length 0 32.14924621582031
+value openscad centre 1.91e-06 3.8601551055908203 6.009756088256836 2.7552404403686523
+end
+case rational_quarters_to_a_circle
+why Four quarters with weights close to a whole circle.
+param pieces 2 0 5 0 0 1 5 5 0 0.7071067811865476 0 5 0 1
+param pieces 2 0 0 5 0 1 -5 5 0 0.7071067811865476 -5 0 0 1
+param pieces 2 0 -5 0 0 1 -5 -5 0 0.7071067811865476 0 -5 0 1
+param pieces 2 0 0 -5 0 1 5 -5 0 0.7071067811865476 5 0 0 1
+param gap 1e-07
+kind numbers
+how openscad exact
+value opencascade length 0 31.41592653589794
+value opencascade centre 0 -1.2722218725854065e-16 3.7945784324682783e-16 0.0
+value opencascade box 0 -5.000000100000001 -5.0000001 -1e-07 5.0000001 5.0000001 1e-07
+value opencascade p0 0 5.0 0.0 0.0
+value opencascade p1 0 0.0 5.0 0.0
+value opencascade p2 0 -5.0 0.0 0.0
+value opencascade p3 0 0.0 -5.0 0.0
+value opencascade p4 0 5.0 0.0 0.0
+value opencascade degree 0 2.0
+value openscad length 0 31.415896019052525
+value openscad centre 1.91e-06 0.0 -4.76837158203125e-07 0.0
+value formula length 0 31.41592653589793
+value formula centre 0 0.0 0.0 0.0
+value formula box 0 -5.0 -5.0 0.0 5.0 5.0 0.0
+end
+case unlike_weights_at_the_joint
+why The same quarter with weights times seven, then a polynomial curve.
+param pieces 2 0 5 0 0 7 5 5 0 4.949747468305833 0 5 0 7
+param pieces 2 0 0 5 0 1 -4 5 0 1 -6 2 3 1
+param gap 1e-07
+kind numbers
+how openscad exact
+value opencascade length 0 15.66353947349288
+value opencascade centre 0 -0.10899666353289751 3.5611382871842774 0.5278346621276491
+value opencascade box 0 -6.000000100000001 -1e-07 -1e-07 5.0000001 5.0000001 3.0000001000000025
+value opencascade p0 0 5.0 0.0 0.0
+value opencascade p1 0 3.543378269452213 3.527672099214131 0.0
+value opencascade p2 0 0.022211824170465223 4.999950663243291 0.0
+value opencascade p3 0 -3.642143702126311 4.1766469950898655 0.8233530049101354
+value opencascade p4 0 -6.0 2.0 3.0
+value opencascade degree 0 2.0
+value openscad length 0 15.663538932800293
+value openscad centre 1.91e-06 -0.10899686813354492 3.561138153076172 0.5278339385986328
+end
+case conics
+why A piece below and one above a parabola.
+param pieces 5 0 0 0 0 2 6 0 8 6 0 0.3
+param pieces 5 0 8 6 0 14 6 0 15 0 2 0.75
+param gap 1e-07
+kind numbers
+how openscad exact
+value opencascade length 0 21.730570456027436
+value opencascade centre 0 8.297444219340203 3.937397320635954 0.30792081889411144
+value opencascade box 0 -1e-07 -1.0000000532907051e-07 -1e-07 15.000000099999994 6.000000100000001 2.0000001000000003
+value opencascade p0 0 0.0 0.0 0.0
+value opencascade p1 0 3.5575781567501465 4.016699152682251 0.0
+value opencascade p2 0 8.504351362128936 5.99872192492884 0.00042602502372007247
+value opencascade p3 0 13.649434499967922 4.9581888930873514 0.34727036897088287
+value opencascade p4 0 15.0 0.0 2.0
+value opencascade degree 0 2.0
+value openscad length 0 21.730549115591202
+value openscad centre 1.91e-06 8.297444343566895 3.937397003173828 0.3079209327697754
+end
+case ellipse_and_line
+why A quarter of a tilted ellipse, then its tangent.
+param pieces 4 0 1 2 3 0 -0.6 0.8 1 0 0 7 3 0.0 1.5707963267948966
+param pieces 0 0 1 4.4 4.8 -6 4.4 4.8
+param gap 1e-07
+kind numbers
+how openscad exact
+value opencascade length 0 15.171416686969444
+value opencascade centre 0 1.4894755352227202 4.035805801768474 4.526854351326358
+value opencascade box 0 -6.000000100000004 1.9999999 2.9999999 8.0000001 4.400000100000001 4.8000001
+value opencascade p0 0 8.0 2.0 3.0
+value opencascade p1 0 5.313546093043323 3.890176127169638 4.417632095377228
+value opencascade p2 0 1.5855823906976085 4.391587540368047 4.793690655276034
+value opencascade p3 0 -2.2071458282576355 4.4 4.8
+value opencascade p4 0 -6.0 4.4 4.8
+value opencascade degree 0 2.0
+value openscad length 0 15.171415328979492
+value openscad centre 1.91e-06 1.4894752502441406 4.035805702209473 4.526853561401367
+end
+case long_arc_first
+why An arc of 300 degrees, walked backwards, then a spline with inner knots.
+param pieces 1 1 5 0 0 -5 0 0 2.5 -4.330127018922193 0
+param pieces 3 0 3 11 0 0 0 0 1 2.5 2.5 4 4 4 4 5 0 0 1 5 3 1 1 8 5 0 1 10 2 -1 1 12 4 0 1 13 8 2 1 16 8 0 1
+param gap 1e-07
+kind numbers
+how openscad exact
+value opencascade length 0 43.315720873050346
+value opencascade centre 0 3.436238854655179 1.9432441632507018 0.08643273650985926
+value opencascade box 0 -5.000000099999999 -5.000000100000001 -0.6862588350511959 16.000000100000015 8.000000099999998 0.8714275305784428
+value opencascade p0 0 2.499999999999998 -4.3301270189221945 0.0
+value opencascade p1 0 -4.987263744514584 0.3566515703741554 0.0
+value opencascade p2 0 3.0907250365275027 3.930320438409829 0.0
+value opencascade p3 0 8.36189126486106 3.526893208985054 -0.23926063644321777
+value opencascade p4 0 16.0 8.0 0.0
+value opencascade degree 0 3.0
+value openscad length 0 43.31567257336246
+value openscad centre 1.91e-06 3.436239242553711 1.9432430267333984 0.08643293380737305
+end
+case unlike_parameters
+why One curve runs over 0 to 1000, the next over a thousandth.
+param pieces 3 0 2 6 0 0 0 1000 1000 1000 0 0 0 1 4 6 0 1 9 2 0 1
+param pieces 3 0 2 6 5 5 5 5.001 5.001 5.001 9 2 0 1 14 -2 0 1 18 3 2 1
+param gap 1e-07
+kind numbers
+how openscad exact
+value opencascade length 0 21.43976194084071
+value opencascade centre 0 8.92625558690927 1.81762196544228 0.34440208604646083
+value opencascade box 0 -1e-07 -1e-07 -1e-07 18.000000099999998 3.6000001 2.000000099999998
+value opencascade p0 0 0.0 0.0 0.0
+value opencascade p1 0 3.979158492843477 3.430493130887319 0.0
+value opencascade p2 0 8.93937242955371 2.0481634810810663 0.0
+value opencascade p3 0 13.799097316214104 0.2557267317033304 0.510976727969418
+value opencascade p4 0 18.0 3.0 2.0
+value opencascade degree 0 2.0
+value openscad length 0 21.43974071525463
+value openscad centre 1.91e-06 8.926255702972412 1.8176212310791016 0.34440183639526367
+end
+case gap_below_the_limit
+why The ends are a hundred-thousandth apart and meet.
+param pieces 0 0 0 0 0 10 0 0
+param pieces 0 0 10 1e-05 0 10 10 0
+param gap 0.0001
+kind numbers
+how openscad exact
+value opencascade length 0 19.999990000005003
+value opencascade centre 0 7.499998749998756 2.5000037499987506 0.0
+value opencascade box 0 -1e-07 -1e-07 -1e-07 10.0000001 10.000000099999996 1e-07
+value opencascade p0 0 0.0 0.0 0.0
+value opencascade p1 0 4.9999974999987495 4.99999749999875e-06 0.0
+value opencascade p2 0 9.999994999997499 9.9999949999975e-06 0.0
+value opencascade p3 0 10.0 5.0000024999987485 0.0
+value opencascade p4 0 10.0 10.0 0.0
+value opencascade degree 0 1.0
+value openscad length 0 19.99998950958252
+value openscad centre 1.91e-06 7.499998569488525 2.5000009536743164 0.0
+end
+case one_curve_alone
+why A single arc becomes a spline.
+param pieces 1 0 5 0 0 0 5 0 -5 0 0
+param gap 1e-07
+kind numbers
+how openscad exact
+value opencascade length 0 15.707963267948966
+value opencascade centre 0 -1.1732712824954307e-15 3.1830988618379084 0.0
+value opencascade box 0 -5.0000001 -1e-07 -1e-07 5.0000001 5.000000100000001 1e-07
+value opencascade p0 0 5.0 0.0 0.0
+value opencascade p1 0 3.5355339059327378 3.5355339059327378 0.0
+value opencascade p2 0 -1.379275100632243e-16 5.0 0.0
+value opencascade p3 0 -3.535533905932735 3.5355339059327395 0.0
+value opencascade p4 0 -5.0 6.123233995736766e-16 0.0
+value opencascade degree 0 2.0
+value openscad length 0 15.707962036132812
+value openscad centre 1.91e-06 0.0 3.1830978393554688 0.0
+value formula length 0 15.707963267948966
+end
+case short_on_long
+why A curve of a thousandth of a millimetre behind one of a metre.
+param pieces 0 0 0 0 0 1000 0 0
+param pieces 0 0 1000 0 0 1000 0.001 0
+param gap 1e-07
+kind numbers
+how openscad exact
+value opencascade length 0 1000.001
+value opencascade centre 0 500.0004999995 4.999995000005e-10 0.0
+value opencascade box 0 -1e-07 -1e-07 -1e-07 1000.0000001 0.0010001 1e-07
+value opencascade p0 0 0.0 0.0 0.0
+value opencascade p1 0 250.00025000000002 0.0 0.0
+value opencascade p2 0 500.00050000000005 0.0 0.0
+value opencascade p3 0 750.0007499999999 0.0 0.0
+value opencascade p4 0 1000.0 0.001 0.0
+value opencascade degree 0 1.0
+value openscad length 0 999.9999999990905
+end
+case far_away
+why A kilometre away.
+param pieces 0 0 1000000.0 1000000.0 0 1000004 1000000 0
+param pieces 1 0 1000004 1000000 0 1000006 1000002 0 1000004 1000004 0
+param gap 1e-07
+kind numbers
+how openscad exact
+value opencascade length 0 10.283185307221817
+value opencascade centre 0 1000003.9999999997 1000001.2220309402 0.0
+value opencascade box 0 999999.9999999 999999.9999999 -1e-07 1000006.0000001001 1000004.0000001001 1e-07
+value opencascade p0 0 1000000.0 1000000.0 0.0
+value opencascade p1 0 1000002.5707963267 1000000.0 0.0
+value opencascade p2 0 1000005.0806046118 1000000.3170580306 0.0
+value opencascade p3 0 1000005.91909926 1000002.5630790623 0.0
+value opencascade p4 0 1000004.0 1000004.0 0.0
+value opencascade degree 0 2.0
+value openscad length 0 10.283184051513672
+end
+case first_backwards_before_a_closed_pair
+why Two parabolas with the same ends and a tail; the first is backwards.
+param pieces 2 0 -5 0 0 1 0 8 0 1 5 0 0 1
+param pieces 2 0 -5 0 0 1 0 -8 0 1 5 0 0 1
+param pieces 0 0 5 0 0 9 0 0
+param gap 1e-07
+kind numbers
+cannot opencascade OpenCascade keeps the way of the first curve and then does not add the third one
+how openscad exact
+value openscad length 0 30.67407734479275
+value openscad centre 1.91e-06 0.9128217697143555 4.76837158203125e-07 0.0
+end
+case gap_above_the_limit
+why The ends are farther apart than allowed.
+param pieces 0 0 0 0 0 10 0 0
+param pieces 0 0 10 0.01 0 10 10 0
+param gap 0.001
+kind refused
+refused OpenCascade does not add curve 1: it is too far away
+cannot openscad only OpenCascade can refuse
+end
+case curves_apart
+why Two curves that do not meet at all.
+param pieces 0 0 0 0 0 10 0 0
+param pieces 1 0 20 0 0 25 5 0 30 0 0
+param gap 1e-07
+kind refused
+refused OpenCascade does not add curve 1: it is too far away
+cannot openscad only OpenCascade can refuse
+end
+case no_length
+why A line from a point to itself.
+param pieces 0 0 0 0 0 10 0 0
+param pieces 0 0 10 0 0 10 0 0
+param gap 1e-07
+kind refused
+refused OpenCascade: StdFail_NotDone
+cannot openscad only OpenCascade can refuse
+end

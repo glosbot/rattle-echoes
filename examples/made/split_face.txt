@@ -1,0 +1,45 @@
+OK    split_face_beach_ball | Plain ball | before solid, 44602.238101 mm3, 6082.123377 mm2, 1 faces, 0 edges
+OK    split_face_beach_ball | Ball with divided face | result solid, 44602.238101 mm3, 6082.123377 mm2, 8 faces, 18 edges
+OK    split_face_beach_ball | Edges on the ball | mark solid, 117.872177 mm3, 795.993275 mm2, 54 faces, 36 edges
+OK    split_face_beach_ball | Lower cap | result surface, 0.000000 mm3, 221.438390 mm2, 1 faces, 1 edges
+OK    split_face_beach_ball | Gore 6 | result surface, 0.000000 mm3, 939.874433 mm2, 1 faces, 4 edges
+OK    split_face_beach_ball | Gore 1 | result surface, 0.000000 mm3, 939.874433 mm2, 1 faces, 4 edges
+OK    split_face_beach_ball | Gore 2 | result surface, 0.000000 mm3, 939.874433 mm2, 1 faces, 4 edges
+OK    split_face_beach_ball | Gore 3 | result surface, 0.000000 mm3, 939.874433 mm2, 1 faces, 4 edges
+OK    split_face_beach_ball | Gore 4 | result surface, 0.000000 mm3, 939.874433 mm2, 1 faces, 4 edges
+OK    split_face_beach_ball | Gore 5 | result surface, 0.000000 mm3, 939.874433 mm2, 1 faces, 4 edges
+OK    split_face_beach_ball | Upper cap | result surface, 0.000000 mm3, 221.438390 mm2, 1 faces, 1 edges
+NOTE  split_face_beach_ball | Gores 6.000000 , expected 6.000000
+NOTE  split_face_beach_ball | Area of one gore 939.874433 mm², expected 939.874433
+NOTE  split_face_beach_ball | Area of the smallest gore 939.874433 mm², expected 939.874433
+OK    split_face_tennis_ball | Plain ball | before solid, 44602.238101 mm3, 6082.123377 mm2, 1 faces, 0 edges
+OK    split_face_tennis_ball | Ball with divided face | result solid, 44602.238101 mm3, 6082.123377 mm2, 2 faces, 1 edges
+OK    split_face_tennis_ball | Piece 1 on the ball | result surface, 0.000000 mm3, 3041.061689 mm2, 1 faces, 1 edges
+OK    split_face_tennis_ball | Piece 1 alone | result surface, 0.000000 mm3, 3041.061689 mm2, 1 faces, 1 edges
+OK    split_face_tennis_ball | Piece 2 on the ball | result surface, 0.000000 mm3, 3041.061689 mm2, 1 faces, 1 edges
+OK    split_face_tennis_ball | Piece 2 alone | result surface, 0.000000 mm3, 3041.061689 mm2, 1 faces, 1 edges
+NOTE  split_face_tennis_ball | Parts of the face 2.000000 , expected 2.000000
+NOTE  split_face_tennis_ball | Area of piece 1 3041.061689 mm², expected 3041.061689
+NOTE  split_face_tennis_ball | Area of piece 2 3041.061689 mm², expected 3041.061689
+OK    split_face_label | Bottle with whole faces | before solid, 129571.847405 mm3, 14558.465164 mm2, 5 faces, 4 edges
+OK    split_face_label | Bottle | result solid, 129571.847405 mm3, 14558.465164 mm2, 11 faces, 22 edges
+OK    split_face_label | Label on the bottle | result solid, 560.866084 mm3, 2342.812240 mm2, 10 faces, 24 edges
+OK    split_face_label | Label taken off | result solid, 560.866084 mm3, 2342.812240 mm2, 10 faces, 24 edges
+OK    split_face_label | Diamond on the bottle | result solid, 88.136701 mm3, 379.718072 mm2, 6 faces, 12 edges
+OK    split_face_label | Diamond taken off | result solid, 88.136701 mm3, 379.718072 mm2, 6 faces, 12 edges
+OK    split_face_label | Ring on the neck | result solid, 145.298660 mm3, 639.314105 mm2, 4 faces, 4 edges
+OK    split_face_label | Cap | result solid, 2199.114858 mm3, 1068.141502 mm2, 3 faces, 2 edges
+NOTE  split_face_label | Area of the label 1110.146991 mm², expected 1110.146991
+NOTE  split_face_label | Area of the diamond 174.456151 mm², expected 174.456151
+NOTE  split_face_label | Area of the ring 282.743339 mm², expected 282.743339
+OK    split_face_dumbbell | Dumbbell with whole faces | before solid, 19896.753473 mm3, 4712.388981 mm2, 3 faces, 2 edges
+OK    split_face_dumbbell | Dumbbell with divided faces | result solid, 19896.753473 mm3, 4712.388981 mm2, 6 faces, 8 edges
+OK    split_face_dumbbell | Edges of the dumbbell | mark solid, 75.264770 mm3, 505.158055 mm2, 20 faces, 12 edges
+OK    split_face_dumbbell | Upper half | result surface, 0.000000 mm3, 2356.194490 mm2, 3 faces, 7 edges
+OK    split_face_dumbbell | Lower half | result surface, 0.000000 mm3, 2356.194490 mm2, 3 faces, 7 edges
+OK    split_face_dumbbell | Way of the mould | mark solid, 80.723223 mm3, 197.164661 mm2, 4 faces, 3 edges
+NOTE  split_face_dumbbell | Area of the faces that look along the mould 2356.194490 mm², expected 2356.194491
+EQUAL   split_face_beach_ball | 1 solids, 44602.243698 mm3, 6082.124221 mm2
+EQUAL   split_face_dumbbell | 1 solids, 19896.807737 mm3, 4712.388436 mm2
+EQUAL   split_face_label | 7 solids, 133214.266495 mm3, 21710.981395 mm2
+EQUAL   split_face_tennis_ball | 1 solids, 44602.238101 mm3, 6082.123377 mm2

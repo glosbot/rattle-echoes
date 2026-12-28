@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: The RattleEchoes authors
+# SPDX-License-Identifier: MIT
+
+[package]
+name = "fusion"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+num = { path = "../../kernel/num" }
+geom = { path = "../../kernel/geom" }
+area2d = { path = "../../kernel/area2d" }
+body = { path = "../../kernel/body" }
+sketch = { path = "../../kernel/sketch" }
+feature = { path = "../../kernel/feature" }
+io = { path = "../../kernel/io" }
+design = { path = "../design" }
+material = { path = "../material" }
+picture = { path = "../picture" }
+
+[dev-dependencies]

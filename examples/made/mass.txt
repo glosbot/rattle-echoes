@@ -1,0 +1,60 @@
+OK    mass_flywheel | Rim | result solid, 532009.866330 mm3, 73890.259212 mm2, 4 faces, 4 edges
+OK    mass_flywheel | Hub and spokes | result solid, 138444.422122 mm3, 32625.538266 mm2, 29 faces, 64 edges
+OK    mass_flywheel | Circle of equal spin | mark solid, 5441.080701 mm3, 6218.377944 mm2, 1 faces, 0 edges
+OK    mass_flywheel | Stand | result solid, 349172.909097 mm3, 82448.406492 mm2, 18 faces, 40 edges
+OK    mass_flywheel | Shaft | result solid, 101687.071011 mm3, 13779.025379 mm2, 3 faces, 2 edges
+OK    mass_flywheel | Rim, lower half | result solid, 266004.933165 mm3, 38673.129606 mm2, 6 faces, 12 edges
+OK    mass_flywheel | Spokes, lower half | result solid, 69222.211061 mm3, 18128.769133 mm2, 20 faces, 48 edges
+OK    mass_flywheel | Centre of mass | mark solid, 7238.229474 mm3, 1809.557368 mm2, 1 faces, 0 edges
+OK    mass_flywheel | Axis of spin | mark solid, 3917.827838 mm3, 2732.100757 mm2, 8 faces, 6 edges
+NOTE  mass_flywheel | Volume 670454.288451 mm³, expected 670454.288451
+NOTE  mass_flywheel | Centre of mass, away from the shaft 0.000000 mm, expected 0.000000
+NOTE  mass_flywheel | Mass in steel, kg 5.263066 
+NOTE  mass_flywheel | Inertia about the shaft, kg cm² 426.380650 
+NOTE  mass_flywheel | The same by formula, kg cm² 426.390075 
+NOTE  mass_flywheel | Radius at which the mass could sit 90.007631 mm
+OK    mass_tumbler | Toy | result solid, 342801.662603 mm3, 26233.789663 mm2, 4 faces, 3 edges
+OK    mass_tumbler | Eyes | result solid, 390.864392 mm3, 325.720326 mm2, 2 faces, 0 edges
+OK    mass_tumbler | Nose | result solid, 310.339089 mm3, 221.670778 mm2, 1 faces, 0 edges
+OK    mass_tumbler | Scarf | result solid, 6091.257058 mm3, 3480.718319 mm2, 1 faces, 0 edges
+OK    mass_tumbler | Toy, cut open | result solid, 29038.043236 mm3, 25514.991848 mm2, 9 faces, 18 edges
+OK    mass_tumbler | Weight, cut open | result solid, 10139.385570 mm3, 3570.225422 mm2, 3 faces, 3 edges
+OK    mass_tumbler | Centre of mass | mark solid, 523.598776 mm3, 314.159265 mm2, 1 faces, 0 edges
+OK    mass_tumbler | Centre of the round bottom | mark solid, 148.785828 mm3, 375.985809 mm2, 3 faces, 2 edges
+OK    mass_tumbler | Tipped toy | result solid, 29038.043236 mm3, 25514.991848 mm2, 9 faces, 18 edges
+OK    mass_tumbler | Tipped weight | result solid, 10139.385570 mm3, 3570.225422 mm2, 3 faces, 3 edges
+OK    mass_tumbler | Tipped: Centre of mass | mark solid, 523.598776 mm3, 314.159265 mm2, 1 faces, 0 edges
+OK    mass_tumbler | Tipped: Centre of the round bottom | mark solid, 148.785828 mm3, 375.985809 mm2, 3 faces, 2 edges
+OK    mass_tumbler | Pull of its weight | mark solid, 226.133034 mm3, 293.524739 mm2, 4 faces, 3 edges
+OK    mass_tumbler | Upright through the point of contact | mark solid, 95.441585 mm3, 275.769003 mm2, 3 faces, 2 edges
+OK    mass_tumbler | Board | result solid, 221434.335088 mm3, 79576.660344 mm2, 6 faces, 12 edges
+NOTE  mass_tumbler | Volume of the shell 58076.086472 mm³, expected 58076.086463
+NOTE  mass_tumbler | Centre of the shell, height 56.099865 mm, expected 56.099865
+NOTE  mass_tumbler | Volume of the weight 20278.771139 mm³, expected 20278.771139
+NOTE  mass_tumbler | Centre of the weight, height 11.568016 mm, expected 11.568016
+NOTE  mass_tumbler | Centre of mass of the toy, height 23.901981 mm, expected 23.901981
+NOTE  mass_tumbler | Mass of the toy, g 220.168244 
+NOTE  mass_tumbler | How far it lies below the centre of the round bottom (below 0: falls over) 16.098019 mm
+OK    mass_crankshaft | Shaft and pins | result solid, 152756.801188 mm3, 27042.829562 mm2, 15 faces, 10 edges
+OK    mass_crankshaft | Webs | result solid, 341167.110963 mm3, 71962.228898 mm2, 24 faces, 48 edges
+OK    mass_crankshaft | No weights: Shaft and pins | result solid, 152756.801188 mm3, 27042.829562 mm2, 15 faces, 10 edges
+OK    mass_crankshaft | No weights: Webs | result solid, 125598.578949 mm3, 30228.954386 mm2, 24 faces, 48 edges
+OK    mass_crankshaft | In front: centre of mass | mark solid, 33510.321638 mm3, 5026.548246 mm2, 1 faces, 0 edges
+OK    mass_crankshaft | In front: first main axis | mark solid, 7216.500125 mm3, 5371.038586 mm2, 8 faces, 6 edges
+OK    mass_crankshaft | In front: other main axes | mark solid, 1618.017082 mm3, 1652.103238 mm2, 8 faces, 6 edges
+OK    mass_crankshaft | Behind: centre of mass | mark solid, 33510.321638 mm3, 5026.548246 mm2, 1 faces, 0 edges
+OK    mass_crankshaft | Behind: first main axis | mark solid, 7216.500125 mm3, 5371.038586 mm2, 8 faces, 6 edges
+OK    mass_crankshaft | Behind: other main axes | mark solid, 1618.017082 mm3, 1652.103238 mm2, 8 faces, 6 edges
+OK    mass_crankshaft | Bearings | result solid, 351186.730385 mm3, 85762.928906 mm2, 18 faces, 40 edges
+OK    mass_crankshaft | Line of the shaft | result solid, 550.042608 mm3, 867.456564 mm2, 6 faces, 4 edges
+OK    mass_crankshaft | No weights: Bearings | result solid, 351186.730385 mm3, 85762.928906 mm2, 18 faces, 40 edges
+OK    mass_crankshaft | No weights: Line of the shaft | result solid, 550.042608 mm3, 867.456564 mm2, 6 faces, 4 edges
+NOTE  mass_crankshaft | Radius of the counterweights 50.895332 mm
+NOTE  mass_crankshaft | Volume 493923.912151 mm³, expected 493923.912151
+NOTE  mass_crankshaft | Centre of mass, above the shaft 0.000000 mm, expected 0.000000
+NOTE  mass_crankshaft | Mass in steel, kg 3.877303 
+NOTE  mass_crankshaft | In front: lean of the first main axis 0.000083 deg
+NOTE  mass_crankshaft | Behind: lean of the first main axis -8.115743 deg
+EQUAL   mass_crankshaft | 24 solids, 1475752.838334 mm3, 329537.613347 mm2
+EQUAL   mass_flywheel | 6 solids, 1456541.412800 mm3, 259545.128088 mm2
+EQUAL   mass_tumbler | 10 solids, 649383.101867 mm3, 168008.461420 mm2

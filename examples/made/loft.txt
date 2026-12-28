@@ -1,0 +1,48 @@
+OK    loft_sailing_boat | Frames of the hull | tool solid, 7.163474 mm3, 115.695628 mm2, 33 faces, 22 edges
+OK    loft_sailing_boat | Stand | result solid, 1838.967532 mm3, 2340.525445 mm2, 22 faces, 54 edges
+OK    loft_sailing_boat | Hull | result solid, 2677.327259 mm3, 1537.452098 mm2, 9 faces, 19 edges
+OK    loft_sailing_boat | Deck | result solid, 189.295783 mm3, 900.182620 mm2, 15 faces, 38 edges
+OK    loft_sailing_boat | Cabin | result solid, 114.085540 mm3, 164.106582 mm2, 7 faces, 15 edges
+OK    loft_sailing_boat | Keel fin | result solid, 42.037281 mm3, 112.301273 mm2, 9 faces, 19 edges
+OK    loft_sailing_boat | Bulb | result solid, 58.489756 mm3, 90.091751 mm2, 1 faces, 0 edges
+OK    loft_sailing_boat | Mast | result solid, 42.503998 mm3, 156.466854 mm2, 3 faces, 2 edges
+OK    loft_sailing_boat | Boom | result solid, 10.781946 mm3, 54.915040 mm2, 3 faces, 2 edges
+OK    loft_sailing_boat | Stay | result solid, 2.147103 mm3, 35.875535 mm2, 3 faces, 2 edges
+OK    loft_sailing_boat | Main sail | result surface, 0.000000 mm3, 519.875800 mm2, 1 faces, 4 edges
+OK    loft_sailing_boat | Fore sail | result surface, 0.000000 mm3, 368.232843 mm2, 1 faces, 4 edges
+NOTE  loft_sailing_boat | Volume of the hull 2771.767202 mm³
+NOTE  loft_sailing_boat | Volume of the cabin 135.902000 mm³, expected 135.902000
+STEP  loft_sailing_boat | Deck: an edge lies 0.0020 mm beside a face at 7.0000, -2.8168, 3.2743
+STEP  loft_sailing_boat | Cabin: an edge lies 0.0001 mm beside a face at -4.5000, -1.6673, 2.9040
+OK    loft_range_hood | Rim, whole | before solid, 516.375000 mm3, 1606.500000 mm2, 10 faces, 24 edges
+OK    loft_range_hood | Rim | result solid, 258.187500 mm3, 810.000000 mm2, 10 faces, 24 edges
+OK    loft_range_hood | Canopy, whole | before solid, 1165.500000 mm3, 4023.325004 mm2, 10 faces, 24 edges
+OK    loft_range_hood | Canopy | result solid, 582.750000 mm3, 2032.662502 mm2, 10 faces, 24 edges
+OK    loft_range_hood | Transition, whole | before solid, 428.509349 mm3, 1291.247672 mm2, 10 faces, 24 edges
+OK    loft_range_hood | Transition | result solid, 214.254674 mm3, 662.124084 mm2, 10 faces, 24 edges
+OK    loft_range_hood | Pipe, whole | before solid, 768.708452 mm3, 2102.903583 mm2, 6 faces, 6 edges
+OK    loft_range_hood | Pipe | result solid, 384.354226 mm3, 1094.951791 mm2, 8 faces, 18 edges
+OK    loft_range_hood | Mouth, whole | before solid, 212.188991 mm3, 681.734758 mm2, 4 faces, 4 edges
+OK    loft_range_hood | Mouth | result solid, 106.094495 mm3, 351.367379 mm2, 6 faces, 12 edges
+OK    loft_range_hood | Centre line of the pipe | mark solid, 4.612251 mm3, 41.633957 mm2, 6 faces, 4 edges
+NOTE  loft_range_hood | Volume of the canopy 1165.500000 mm³, expected 1165.500000
+NOTE  loft_range_hood | Volume of the pipe 768.708452 mm³, expected 768.708452
+OK    loft_trophy | Plinth | result solid, 7848.885271 mm3, 2851.738608 mm2, 10 faces, 24 edges
+OK    loft_trophy | Squares around the ring | tool solid, 90.477869 mm3, 1224.467154 mm2, 384 faces, 256 edges
+OK    loft_trophy | Twisted ring | result solid, 14928.880842 mm3, 6022.068040 mm2, 128 faces, 256 edges
+OK    loft_trophy | Post | result solid, 169.646003 mm3, 169.646003 mm2, 3 faces, 2 edges
+NOTE  loft_trophy | Volume of the plinth 7848.885271 mm³, expected 7848.885271
+OK    loft_perfume | Rails | tool solid, 31.903406 mm3, 256.798136 mm2, 12 faces, 8 edges
+OK    loft_perfume | Glass, whole | before solid, 14480.305161 mm3, 5503.613303 mm2, 7 faces, 14 edges
+OK    loft_perfume | Glass | result solid, 7240.152581 mm3, 3057.180204 mm2, 8 faces, 18 edges
+OK    loft_perfume | Floor, whole | before solid, 972.000000 mm3, 864.000000 mm2, 6 faces, 12 edges
+OK    loft_perfume | Floor | result solid, 486.000000 mm3, 486.000000 mm2, 6 faces, 12 edges
+OK    loft_perfume | Neck, whole | before solid, 282.743339 mm3, 447.676953 mm2, 4 faces, 4 edges
+OK    loft_perfume | Neck | result solid, 141.371669 mm3, 247.838477 mm2, 6 faces, 12 edges
+OK    loft_perfume | Collar | result solid, 266.479250 mm3, 355.305696 mm2, 1 faces, 0 edges
+OK    loft_perfume | Plug | result solid, 147.780518 mm3, 154.817686 mm2, 3 faces, 2 edges
+OK    loft_perfume | Stopper | result solid, 1347.135846 mm3, 598.924345 mm2, 2 faces, 1 edges
+EQUAL   loft_perfume | 6 solids, 9628.919765 mm3, 4900.066383 mm2
+EQUAL   loft_range_hood | 5 solids, 1545.640896 mm3, 4951.105758 mm2
+EQUAL   loft_sailing_boat | 9 solids, 4975.633805 mm3, 5391.899675 mm2
+EQUAL   loft_trophy | 3 solids, 22947.412117 mm3, 9043.452660 mm2

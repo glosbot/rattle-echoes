@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: The RattleEchoes authors
+# SPDX-License-Identifier: MIT
+
+[package]
+name = "cad"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+num = { path = "../../kernel/num" }
+geom = { path = "../../kernel/geom" }
+body = { path = "../../kernel/body" }
+io = { path = "../../kernel/io" }
+fusion = { path = "../fusion" }

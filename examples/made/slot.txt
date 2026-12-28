@@ -1,0 +1,47 @@
+OK    slot_motor_bracket | Sketch of the upright | mark solid, 850.000539 mm3, 2679.097772 mm2, 73 faces, 48 edges
+OK    slot_motor_bracket | Middle lines of the bent slots | mark solid, 21.411742 mm3, 145.006893 mm2, 12 faces, 8 edges
+OK    slot_motor_bracket | Pivot and three points of the shaft slot | mark solid, 89.797190 mm3, 153.938040 mm2, 4 faces, 0 edges
+OK    slot_motor_bracket | Bracket | result solid, 141121.980742 mm3, 48695.184104 mm2, 58 faces, 164 edges
+OK    slot_motor_bracket | Motor front | result solid, 30154.252914 mm3, 9748.566274 mm2, 20 faces, 34 edges
+OK    slot_motor_bracket | Motor stator | result solid, 105914.070148 mm3, 13797.398043 mm2, 10 faces, 24 edges
+OK    slot_motor_bracket | Motor back | result solid, 28628.318531 mm3, 9008.407045 mm2, 10 faces, 24 edges
+OK    slot_motor_bracket | Shaft | result solid, 1357.168026 mm3, 779.114978 mm2, 3 faces, 2 edges
+OK    slot_motor_bracket | Pulley | result solid, 6011.626038 mm3, 3294.886667 mm2, 8 faces, 8 edges
+OK    slot_motor_bracket | Motor screws | result solid, 2332.803195 mm3, 2330.548487 mm2, 56 faces, 96 edges
+OK    slot_motor_bracket | Board | result solid, 117478.855743 mm3, 21458.583989 mm2, 14 faces, 28 edges
+OK    slot_motor_bracket | Screws in the board | result solid, 2277.475390 mm3, 1872.522328 mm2, 28 faces, 48 edges
+NOTE  slot_motor_bracket | Volume of the upright 44430.803743 mm³, expected 44430.803743
+NOTE  slot_motor_bracket | Volume of the base 88174.469005 mm³, expected 88174.469005
+NOTE  slot_motor_bracket | Shaft moves along its slot 2.900215 mm
+OK    slot_belt_tensioner | Sketch of the back plate | mark solid, 2367.461672 mm3, 6047.333815 mm2, 98 faces, 64 edges
+OK    slot_belt_tensioner | Back plate | result solid, 319351.335374 mm3, 89257.664536 mm2, 36 faces, 100 edges
+OK    slot_belt_tensioner | Sketch of the arm | mark solid, 406.579906 mm3, 1373.361926 mm2, 26 faces, 16 edges
+OK    slot_belt_tensioner | Arm | result solid, 10722.884029 mm3, 5731.268068 mm2, 12 faces, 28 edges
+OK    slot_belt_tensioner | Belt | result solid, 24873.191890 mm3, 15989.909072 mm2, 14 faces, 36 edges
+OK    slot_belt_tensioner | Driving pulley | result solid, 42361.722288 mm3, 15910.266127 mm2, 20 faces, 44 edges
+OK    slot_belt_tensioner | Driven pulley | result solid, 11786.234619 mm3, 6969.544762 mm2, 12 faces, 16 edges
+OK    slot_belt_tensioner | Tension wheel | result solid, 12483.919515 mm3, 5329.382070 mm2, 8 faces, 8 edges
+OK    slot_belt_tensioner | Axles | result solid, 5992.189026 mm3, 4229.811962 mm2, 42 faces, 72 edges
+OK    slot_belt_tensioner | Pivot and lock screw | result solid, 2382.561898 mm3, 1883.301656 mm2, 28 faces, 48 edges
+NOTE  slot_belt_tensioner | Volume of the back plate 319351.335374 mm³, expected 319351.335374
+NOTE  slot_belt_tensioner | Volume of the belt 24873.191890 mm³, expected 24873.191890
+NOTE  slot_belt_tensioner | Length of the belt along its middle 444.164141 mm
+OK    slot_mitre_gauge | Table | result solid, 957675.433509 mm3, 155519.610417 mm2, 22 faces, 60 edges
+OK    slot_mitre_gauge | Sketch of the head | mark solid, 1915.114795 mm3, 4827.999374 mm2, 40 faces, 20 edges
+OK    slot_mitre_gauge | Three points of the window and the centre of both slots | mark solid, 190.851754 mm3, 254.469005 mm2, 4 faces, 0 edges
+OK    slot_mitre_gauge | Sliding bar | result solid, 49187.700000 mm3, 13394.880000 mm2, 6 faces, 12 edges
+OK    slot_mitre_gauge | Index line | result solid, 67.200000 mm3, 132.800000 mm2, 6 faces, 12 edges
+OK    slot_mitre_gauge | Pivot pin | result solid, 2426.802979 mm3, 1512.214792 mm2, 14 faces, 24 edges
+OK    slot_mitre_gauge | Locking knob | result solid, 5880.590067 mm3, 2179.171164 mm2, 16 faces, 34 edges
+OK    slot_mitre_gauge | Head | result solid, 104879.426798 mm3, 33839.856355 mm2, 22 faces, 50 edges
+OK    slot_mitre_gauge | Fence | result solid, 34680.769893 mm3, 12324.800783 mm2, 22 faces, 60 edges
+OK    slot_mitre_gauge | Fence screws | result solid, 1736.205998 mm3, 1542.506694 mm2, 28 faces, 48 edges
+OK    slot_mitre_gauge | Stop | result solid, 7086.202675 mm3, 2826.860390 mm2, 9 faces, 20 edges
+OK    slot_mitre_gauge | Stop screw | result solid, 799.445688 mm3, 710.066493 mm2, 14 faces, 24 edges
+OK    slot_mitre_gauge | Board being cut | result solid, 96768.000000 mm3, 16872.000000 mm2, 6 faces, 12 edges
+NOTE  slot_mitre_gauge | Volume of the head 104879.426798 mm³, expected 104879.426798
+NOTE  slot_mitre_gauge | Volume of the fence 34680.769893 mm³, expected 34680.769893
+NOTE  slot_mitre_gauge | Length of the board 128.000000 mm
+EQUAL   slot_belt_tensioner | 11 solids, 429954.038645 mm3, 145301.148253 mm2
+EQUAL   slot_mitre_gauge | 12 solids, 1261187.777591 mm3, 240854.767088 mm2
+EQUAL   slot_motor_bracket | 13 solids, 435276.550728 mm3, 110985.211915 mm2

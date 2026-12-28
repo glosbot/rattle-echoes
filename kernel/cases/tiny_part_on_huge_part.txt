@@ -1,0 +1,75 @@
+case tiny_part_on_huge_part
+why A part of 7.4 mm3 is joined to a block of 8,000,000 mm3.
+solid a 8 12
+v 0 0 0
+v 2 0 0
+v 0 1.8500003814697266 0
+v 2 1.8500003814697266 0
+v 0 0 2
+v 2 0 2
+v 0 1.8500003814697266 2
+v 2 1.8500003814697266 2
+t 0 2 3
+t 0 3 1
+t 4 5 7
+t 4 7 6
+t 0 1 5
+t 0 5 4
+t 1 3 7
+t 1 7 5
+t 3 2 6
+t 3 6 7
+t 2 0 4
+t 2 4 6
+solid b 8 12
+v -100 -100 -200
+v 100 -100 -200
+v -100 100 -200
+v 100 100 -200
+v -100 -100 0
+v 100 -100 0
+v -100 100 0
+v 100 100 0
+t 0 2 3
+t 0 3 1
+t 4 5 7
+t 4 7 6
+t 0 1 5
+t 0 5 4
+t 1 3 7
+t 1 7 5
+t 3 2 6
+t 3 6 7
+t 2 0 4
+t 2 4 6
+result cut a b
+volume 7.400001525878906
+area 22.800003051757812
+centre 1 0.9250001907348633 1
+box 0 0 0 2 1.8500003814697266 2
+bodies 1
+cavities 0
+faces 6
+result cut b a
+volume 8000000
+area 240000
+centre 0 0 -100
+box -100 -100 -200 100 100 0
+bodies 1
+cavities 0
+faces 7
+result join a b
+volume 8000007.400001526
+area 240015.40000152588
+centre 9.249993351103019e-07 8.556245614066509e-07 -99.99990657506716
+box -100 -100 -200 100 100 2
+bodies 1
+cavities 0
+faces 11
+result common a b
+volume 0
+area 0
+bodies 0
+cavities 0
+faces 0
+end

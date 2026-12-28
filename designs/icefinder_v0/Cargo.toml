@@ -1,0 +1,21 @@
+# SPDX-FileCopyrightText: The RattleEchoes authors
+# SPDX-License-Identifier: MIT
+
+[package]
+name = "icefinder_v0"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+num = { path = "../../kernel/num" }
+io = { path = "../../kernel/io" }
+fusion = { path = "../../framework/fusion" }
+cad = { path = "../../framework/cad" }
+
+[dev-dependencies]
+design = { path = "../../framework/design" }

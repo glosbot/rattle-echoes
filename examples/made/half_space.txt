@@ -1,0 +1,47 @@
+OK    half_space_sundial | Plinth | result solid, 1207549.676224 mm3, 119380.520836 mm2, 5 faces, 4 edges
+OK    half_space_sundial | Column before the cut | before solid, 5270395.560992 mm3, 171972.274991 mm2, 3 faces, 2 edges
+OK    half_space_sundial | Knife plane | tool surface, 0.000000 mm3, 57568.461460 mm2, 1 faces, 4 edges
+OK    half_space_sundial | Column | result solid, 3418052.807106 mm3, 131804.284041 mm2, 3 faces, 2 edges
+OK    half_space_sundial | Piece cut away | result solid, 1852342.753886 mm3, 92661.532711 mm2, 3 faces, 2 edges
+OK    half_space_sundial | Hour lines | result solid, 2000.000000 mm3, 3554.400000 mm2, 78 faces, 156 edges
+OK    half_space_sundial | Rod | result solid, 5909.935365 mm3, 2744.750583 mm2, 3 faces, 2 edges
+NOTE  half_space_sundial | Stone left in the column 3418052.807106 mm³, expected 3418052.807106
+NOTE  half_space_sundial | Stone cut away 1852342.753886 mm³, expected 1852342.753886
+OK    half_space_emerald | Raw block | before solid, 442496.708653 mm3, 35664.614527 mm2, 6 faces, 12 edges
+OK    half_space_emerald | Block after eight cuts | result solid, 255170.786465 mm3, 23125.706759 mm2, 10 faces, 24 edges
+OK    half_space_emerald | Piece of cut 1 | result solid, 40637.452835 mm3, 11476.531045 mm2, 6 faces, 12 edges
+OK    half_space_emerald | Piece of cut 2 | result solid, 40637.452835 mm3, 11476.531045 mm2, 6 faces, 12 edges
+OK    half_space_emerald | Piece of cut 3 | result solid, 41679.438806 mm3, 11744.083482 mm2, 6 faces, 12 edges
+OK    half_space_emerald | Piece of cut 4 | result solid, 41679.438806 mm3, 11744.083482 mm2, 6 faces, 12 edges
+OK    half_space_emerald | Piece of cut 5 | result solid, 5673.034726 mm3, 2962.993157 mm2, 5 faces, 9 edges
+OK    half_space_emerald | Piece of cut 6 | result solid, 5673.034726 mm3, 2962.993157 mm2, 5 faces, 9 edges
+OK    half_space_emerald | Piece of cut 7 | result solid, 5673.034726 mm3, 2962.993157 mm2, 5 faces, 9 edges
+OK    half_space_emerald | Piece of cut 8 | result solid, 5673.034726 mm3, 2962.993157 mm2, 5 faces, 9 edges
+OK    half_space_emerald | Knife planes of the eight cuts | tool surface, 0.000000 mm3, 22488.614527 mm2, 8 faces, 32 edges
+OK    half_space_emerald | Finished gem | result solid, 1672763.061287 mm3, 76397.091515 mm2, 49 faces, 101 edges
+OK    half_space_emerald | Stand | result solid, 347591.776950 mm3, 50173.797575 mm2, 7 faces, 9 edges
+NOTE  half_space_emerald | Block after eight cuts 255170.786465 mm³, expected 255170.786465
+NOTE  half_space_emerald | Gem 121004.272373 mm³, expected 121004.272373
+NOTE  half_space_emerald | Gem and every piece that fell, together the block 442496.708653 mm³, expected 442496.708653
+OK    half_space_loaf | Whole loaf | before solid, 3264588.557903 mm3, 139504.065427 mm2, 10 faces, 24 edges
+OK    half_space_loaf | Board | result solid, 1945800.000000 mm3, 343860.000000 mm2, 6 faces, 12 edges
+OK    half_space_loaf | Heel, crust | result solid, 152336.665254 mm3, 69601.392285 mm2, 17 faces, 42 edges
+OK    half_space_loaf | Heel, crumb | result solid, 558980.363777 mm3, 42268.192493 mm2, 9 faces, 21 edges
+OK    half_space_loaf | Slice 2, crust | result solid, 27454.545872 mm3, 16598.144051 mm2, 14 faces, 36 edges
+OK    half_space_loaf | Slice 2, crumb | result solid, 154009.231629 mm3, 28306.359333 mm2, 8 faces, 18 edges
+OK    half_space_loaf | Slice 3, crust | result solid, 27454.545872 mm3, 16598.144051 mm2, 14 faces, 36 edges
+OK    half_space_loaf | Slice 3, crumb | result solid, 154009.231629 mm3, 28306.359333 mm2, 8 faces, 18 edges
+OK    half_space_loaf | Slice 4, crust | result solid, 27454.545872 mm3, 16598.144051 mm2, 14 faces, 36 edges
+OK    half_space_loaf | Slice 4, crumb | result solid, 154009.231629 mm3, 28306.359333 mm2, 8 faces, 18 edges
+OK    half_space_loaf | Slice 5, crust | result solid, 27454.545872 mm3, 16598.144051 mm2, 14 faces, 36 edges
+OK    half_space_loaf | Slice 5, crumb | result solid, 154009.231629 mm3, 28306.359333 mm2, 8 faces, 18 edges
+OK    half_space_loaf | Knife planes | tool surface, 0.000000 mm3, 109600.000000 mm2, 5 faces, 20 edges
+OK    half_space_loaf | Rest of the loaf, crust | result solid, 321196.821911 mm3, 147316.000846 mm2, 17 faces, 42 edges
+OK    half_space_loaf | Rest of the loaf, crumb | result solid, 1506219.596957 mm3, 79645.251441 mm2, 9 faces, 21 edges
+NOTE  half_space_loaf | Slice 3 181463.777501 mm³, expected 181463.777501
+NOTE  half_space_loaf | Slice 4 181463.777501 mm³, expected 181463.777501
+NOTE  half_space_loaf | Slice 5 181463.777501 mm³, expected 181463.777501
+NOTE  half_space_loaf | All slices and the rest, together the loaf 3264588.557903 mm³, expected 3264588.557903
+EQUAL   half_space_emerald | 11 solids, 2462851.548159 mm3, 207989.797594 mm2
+EQUAL   half_space_loaf | 13 solids, 5210388.557875 mm3, 862308.850597 mm2
+EQUAL   half_space_sundial | 17 solids, 6485853.249112 mm3, 350145.306881 mm2

@@ -1,0 +1,43 @@
+OK    arc_carabiner | Bar | result solid, 21756.751324 mm3, 8152.658040 mm2, 11 faces, 13 edges
+OK    arc_carabiner | Gate | result solid, 4430.727506 mm3, 2096.446728 mm2, 3 faces, 2 edges
+OK    arc_carabiner | Locking sleeve | result solid, 1317.662499 mm3, 1896.265326 mm2, 24 faces, 24 edges
+OK    arc_carabiner | Rope | result solid, 10469.426800 mm3, 4344.850353 mm2, 5 faces, 4 edges
+OK    arc_carabiner | Eye bolt | result solid, 5111.455106 mm3, 2543.485911 mm2, 5 faces, 7 edges
+OK    arc_carabiner | Rock plate | result solid, 9856.000000 mm3, 3880.000000 mm2, 6 faces, 12 edges
+OK    arc_carabiner | Rock bolts | result solid, 628.318531 mm3, 565.486678 mm2, 6 faces, 4 edges
+OK    arc_carabiner | Sketch of the bar | mark solid, 577.505999 mm3, 1308.793565 mm2, 15 faces, 10 edges
+OK    arc_carabiner | Route of the rope | mark solid, 339.209428 mm3, 769.066870 mm2, 9 faces, 6 edges
+OK    arc_carabiner | Where two pieces meet | mark solid, 190.851754 mm3, 254.469005 mm2, 4 faces, 0 edges
+NOTE  arc_carabiner | Corners between the pieces 0.000000 deg
+NOTE  arc_carabiner | Volume of the bar 21567.353669 mm³, expected 21567.353669
+OK    arc_cam | Cam | result solid, 16294.762467 mm3, 5397.975022 mm2, 10 faces, 24 edges
+OK    arc_cam | Shaft | result solid, 5545.462870 mm3, 1936.236348 mm2, 6 faces, 12 edges
+OK    arc_cam | Key | result solid, 322.000000 mm3, 314.800000 mm2, 6 faces, 12 edges
+OK    arc_cam | Roller | result solid, 1718.372642 mm3, 1037.966505 mm2, 4 faces, 4 edges
+OK    arc_cam | Pin | result solid, 449.561909 mm3, 356.256607 mm2, 3 faces, 2 edges
+OK    arc_cam | Fork and rod | result solid, 5599.689899 mm3, 3504.644046 mm2, 22 faces, 46 edges
+OK    arc_cam | Spring | result solid, 1178.097245 mm3, 2120.575041 mm2, 24 faces, 24 edges
+OK    arc_cam | Back plate | result solid, 84571.729744 mm3, 31375.243934 mm2, 7 faces, 14 edges
+OK    arc_cam | Guide | result solid, 5998.580371 mm3, 2529.196660 mm2, 7 faces, 14 edges
+OK    arc_cam | Outline of the cam | mark solid, 242.426072 mm3, 704.960964 mm2, 12 faces, 8 edges
+OK    arc_cam | Radii | mark solid, 11.388273 mm3, 92.676983 mm2, 12 faces, 8 edges
+OK    arc_cam | Centres and joints | mark solid, 172.385472 mm3, 272.187588 mm2, 6 faces, 0 edges
+NOTE  arc_cam | Radius of the second flank 70.000000 mm, expected 70.000000
+NOTE  arc_cam | Its centre to the right of the shaft 45.849363 mm, expected 45.849363
+NOTE  arc_cam | Distance from the roller's centre to the outline 8.000000 mm, expected 8.000000
+NOTE  arc_cam | Lift of the follower at this turn 3.187900 mm
+NOTE  arc_cam | Volume of the cam without its bore 18467.616279 mm³
+OK    arc_garden_door | Wall | result solid, 398270.168734 mm3, 57042.005839 mm2, 10 faces, 24 edges
+OK    arc_garden_door | Arch stones | result solid, 8359.848261 mm3, 5521.132517 mm2, 18 faces, 48 edges
+OK    arc_garden_door | Door | result solid, 75662.658403 mm3, 26456.941415 mm2, 31 faces, 90 edges
+OK    arc_garden_door | Hinges, rose plates and bars | result solid, 1702.121695 mm3, 2104.395428 mm2, 24 faces, 18 edges
+OK    arc_garden_door | Handle | result solid, 674.009427 mm3, 630.928116 mm2, 3 faces, 2 edges
+OK    arc_garden_door | Step | result solid, 71344.000000 mm3, 23716.000000 mm2, 6 faces, 12 edges
+OK    arc_garden_door | Sketch of wall, arch and door | mark solid, 1468.635990 mm3, 5915.384665 mm2, 78 faces, 52 edges
+OK    arc_garden_door | Arc of the handle | mark solid, 85.208105 mm3, 217.041502 mm2, 3 faces, 2 edges
+OK    arc_garden_door | Three points of the arch and the centre | mark solid, 134.041287 mm3, 201.061930 mm2, 4 faces, 0 edges
+NOTE  arc_garden_door | Volume of the wall 398270.168734 mm³, expected 398270.168734
+NOTE  arc_garden_door | Volume of the door before its grooves 76405.538966 mm³, expected 76405.538966
+EQUAL   arc_cam | 14 solids, 121678.257147 mm3, 48572.894164 mm2
+EQUAL   arc_carabiner | 8 solids, 53570.341767 mm3, 23479.193034 mm2
+EQUAL   arc_garden_door | 11 solids, 556012.806517 mm3, 115471.403315 mm2

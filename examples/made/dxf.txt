@@ -1,0 +1,45 @@
+OK    dxf_pencil_box | Bottom on the sheet | result solid, 22156.800000 mm3, 12614.400000 mm2, 38 faces, 108 edges
+OK    dxf_pencil_box | Front on the sheet | result solid, 30067.200000 mm3, 16633.600000 mm2, 30 faces, 84 edges
+OK    dxf_pencil_box | Back on the sheet | result solid, 30067.200000 mm3, 16633.600000 mm2, 30 faces, 84 edges
+OK    dxf_pencil_box | Left on the sheet | result solid, 17062.400000 mm3, 9747.200000 mm2, 30 faces, 84 edges
+OK    dxf_pencil_box | Right on the sheet | result solid, 17062.400000 mm3, 9747.200000 mm2, 30 faces, 84 edges
+OK    dxf_pencil_box | Cut lines | mark solid, 900.757447 mm3, 4652.573063 mm2, 444 faces, 296 edges
+OK    dxf_pencil_box | Bottom | result solid, 22156.800000 mm3, 12614.400000 mm2, 38 faces, 108 edges
+OK    dxf_pencil_box | Front | result solid, 30067.200000 mm3, 16633.600000 mm2, 30 faces, 84 edges
+OK    dxf_pencil_box | Back | result solid, 30067.200000 mm3, 16633.600000 mm2, 30 faces, 84 edges
+OK    dxf_pencil_box | Left | result solid, 17062.400000 mm3, 9747.200000 mm2, 30 faces, 84 edges
+OK    dxf_pencil_box | Right | result solid, 17062.400000 mm3, 9747.200000 mm2, 30 faces, 84 edges
+OK    dxf_pencil_box | Pencil 1 | result solid, 4905.167887 mm3, 2915.138439 mm2, 8 faces, 18 edges
+OK    dxf_pencil_box | Pencil 2 | result solid, 5196.152423 mm3, 3083.138439 mm2, 8 faces, 18 edges
+OK    dxf_pencil_box | Pencil 3 | result solid, 5487.136958 mm3, 3251.138439 mm2, 8 faces, 18 edges
+OK    dxf_pencil_box | Pencil 4 | result solid, 4905.167887 mm3, 2915.138439 mm2, 8 faces, 18 edges
+OK    dxf_pencil_box | Pencil 5 | result solid, 5196.152423 mm3, 3083.138439 mm2, 8 faces, 18 edges
+OK    dxf_pencil_box | Sharpened wood | result solid, 743.740645 mm3, 834.388729 mm2, 15 faces, 10 edges
+OK    dxf_pencil_box | Leads | result solid, 20.420352 mm3, 78.950806 mm2, 10 faces, 5 edges
+NOTE  dxf_pencil_box | Size of the file 7574.000000 bytes
+NOTE  dxf_pencil_box | Outlines in the file 5.000000 , expected 5.000000
+NOTE  dxf_pencil_box | Area in the file times 4 mm 116416.000000 mm³, expected 116416.000000
+OK    dxf_head_gasket | Engine block | result solid, 636775.115493 mm3, 108509.430555 mm2, 41 faces, 94 edges
+OK    dxf_head_gasket | Pistons | result solid, 196110.779808 mm3, 27638.161370 mm2, 9 faces, 6 edges
+OK    dxf_head_gasket | Gasket | result solid, 21225.837183 mm3, 30974.726721 mm2, 41 faces, 94 edges
+OK    dxf_head_gasket | Bolts | result solid, 16739.547785 mm3, 8945.456251 mm2, 80 faces, 160 edges
+OK    dxf_head_gasket | Washers | result solid, 1470.265362 mm3, 2940.530724 mm2, 32 faces, 32 edges
+OK    dxf_head_gasket | Rest of the sheet | result solid, 8516.814211 mm3, 13402.548728 mm2, 18 faces, 48 edges
+OK    dxf_head_gasket | Cut piece still in the sheet | result solid, 21225.837183 mm3, 30974.726721 mm2, 41 faces, 94 edges
+NOTE  dxf_head_gasket | Size of the file 6459.000000 bytes
+NOTE  dxf_head_gasket | Outlines in the file 26.000000 , expected 26.000000
+NOTE  dxf_head_gasket | Area of the gasket in the file 14150.558122 mm², expected 14150.558122
+OK    dxf_chain_ring | Chain ring | result solid, 26594.826061 mm3, 22478.950777 mm2, 100 faces, 288 edges
+OK    dxf_chain_ring | Axle | result solid, 5860.641095 mm3, 2640.508625 mm2, 4 faces, 4 edges
+OK    dxf_chain_ring | Screws | result solid, 1168.279768 mm3, 1602.212253 mm2, 20 faces, 20 edges
+OK    dxf_chain_ring | Rollers | result solid, 4341.392021 mm3, 6543.246347 mm2, 116 faces, 116 edges
+OK    dxf_chain_ring | Pins | result solid, 2892.803648 mm3, 3804.594367 mm2, 87 faces, 58 edges
+OK    dxf_chain_ring | Inner plates | result solid, 4616.887192 mm3, 10763.541631 mm2, 224 faces, 448 edges
+OK    dxf_chain_ring | Outer plates | result solid, 4616.887192 mm3, 10763.541631 mm2, 224 faces, 448 edges
+NOTE  dxf_chain_ring | Radius through the roller centres 72.858079 mm
+NOTE  dxf_chain_ring | Size of the file 14477.000000 bytes
+NOTE  dxf_chain_ring | Arcs in the file 130.000000 
+NOTE  dxf_chain_ring | Area in the file 8864.942020 mm², expected 8864.942020
+EQUAL   dxf_chain_ring | 121 solids, 50091.716989 mm3, 58596.595631 mm2
+EQUAL   dxf_head_gasket | 23 solids, 902064.197024 mm3, 223385.581070 mm2
+EQUAL   dxf_pencil_box | 25 solids, 259285.938575 mm3, 146913.031729 mm2

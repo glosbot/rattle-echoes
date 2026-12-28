@@ -1,0 +1,29 @@
+OK    polyhedron_diamond | Corners | mark solid, 412.579080 mm3, 1031.447700 mm2, 57 faces, 0 edges
+OK    polyhedron_diamond | Sides of the faces | mark solid, 435.096030 mm3, 3531.033721 mm2, 384 faces, 256 edges
+OK    polyhedron_diamond | Stone | result solid, 108345.542612 mm3, 12842.579271 mm2, 73 faces, 128 edges
+OK    polyhedron_diamond | Plate | result solid, 4282.344317 mm3, 2332.541920 mm2, 11 faces, 18 edges
+OK    polyhedron_diamond | Claws | result solid, 4234.068206 mm3, 3591.870613 mm2, 56 faces, 92 edges
+OK    polyhedron_diamond | Band | result solid, 12001.438952 mm3, 6000.719476 mm2, 1 faces, 0 edges
+NOTE  polyhedron_diamond | Volume of the stone 108345.542612 mm³, expected 108345.542612
+NOTE  polyhedron_diamond | Faces: table, 56 facets and 16 of the girdle 73.000000 , expected 73.000000
+NOTE  polyhedron_diamond | Area of the table 1368.958728 mm², expected 1368.958728
+OK    polyhedron_dome | Frame | result solid, 456920.585208 mm3, 215383.946240 mm2, 181 faces, 444 edges
+OK    polyhedron_dome | Panes | result solid, 330835.771198 mm3, 320220.192206 mm2, 175 faces, 315 edges
+OK    polyhedron_dome | Ring | result solid, 540958.732307 mm3, 107734.577829 mm2, 26 faces, 72 edges
+OK    polyhedron_dome | Floor | result solid, 1034024.061997 mm3, 218347.728473 mm2, 14 faces, 36 edges
+OK    polyhedron_dome | Mat before the door | result solid, 21120.000000 mm3, 11728.000000 mm2, 6 faces, 12 edges
+OK    polyhedron_dome | Bushes | result solid, 421244.488348 mm3, 45728.009647 mm2, 100 faces, 150 edges
+NOTE  polyhedron_dome | Frame, by pyramids over its faces 456920.585208 mm³, expected 456920.585208
+NOTE  polyhedron_dome | Frame, by the pyramids of the ball 456920.585208 mm³, expected 456920.585208
+OK    polyhedron_fox | Fur | result solid, 215871.796720 mm3, 32518.298084 mm2, 230 faces, 517 edges
+OK    polyhedron_fox | Chest | result solid, 9687.865627 mm3, 3055.913288 mm2, 24 faces, 54 edges
+OK    polyhedron_fox | Tail tip | result solid, 4062.972977 mm3, 1611.109279 mm2, 7 faces, 12 edges
+OK    polyhedron_fox | Paws, ear tips and nose | result solid, 13814.340792 mm3, 7485.352398 mm2, 149 faces, 252 edges
+OK    polyhedron_fox | Eyes | result solid, 124.416000 mm3, 179.579028 mm2, 16 faces, 24 edges
+OK    polyhedron_fox | Meadow | result solid, 374530.891768 mm3, 64317.013977 mm2, 14 faces, 28 edges
+OK    polyhedron_fox | Corners of body, head and tail | tool solid, 638.136008 mm3, 1531.526419 mm2, 78 faces, 0 edges
+NOTE  polyhedron_fox | Body, against its faces 135971.352006 mm³, expected 135971.352006
+NOTE  polyhedron_fox | Tail tip, against its faces 4062.972977 mm³, expected 4062.972977
+EQUAL   polyhedron_diamond | 7 solids, 128863.395107 mm3, 24767.711802 mm2
+EQUAL   polyhedron_dome | 44 solids, 2805103.639057 mm3, 919142.454395 mm2
+EQUAL   polyhedron_fox | 13 solids, 618092.283885 mm3, 109167.266053 mm2

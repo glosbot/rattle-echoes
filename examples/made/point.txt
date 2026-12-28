@@ -1,0 +1,25 @@
+OK    point_wall_clock | Points of the hours | mark solid, 3216.990877 mm3, 2412.743158 mm2, 12 faces, 0 edges
+OK    point_wall_clock | Points of the minutes | mark solid, 1608.495439 mm3, 2412.743158 mm2, 48 faces, 0 edges
+OK    point_wall_clock | Rim | result solid, 88743.709279 mm3, 37648.846361 mm2, 4 faces, 4 edges
+OK    point_wall_clock | Dial without holes | before solid, 271835.729130 mm3, 73186.542458 mm2, 3 faces, 2 edges
+OK    point_wall_clock | Dial | result solid, 267236.437485 mm3, 76862.205863 mm2, 63 faces, 122 edges
+OK    point_wall_clock | Pins | result solid, 8736.977471 mm3, 5707.363158 mm2, 36 faces, 24 edges
+OK    point_wall_clock | Hands | result solid, 3217.925628 mm3, 2893.695650 mm2, 25 faces, 56 edges
+NOTE  point_wall_clock | Volume of all holes 4599.291645 mm³, expected 4599.291645
+OK    point_star_lamp | Plate without stars | before solid, 125663.706144 mm3, 65345.127195 mm2, 3 faces, 2 edges
+OK    point_star_lamp | Front plate | result solid, 123339.483516 mm3, 66170.211464 mm2, 39 faces, 74 edges
+OK    point_star_lamp | Lines of the figures | result solid, 580.295068 mm3, 1583.438544 mm2, 99 faces, 66 edges
+OK    point_star_lamp | Light | result solid, 111036.450748 mm3, 57880.703050 mm2, 3 faces, 2 edges
+OK    point_star_lamp | Housing | result solid, 218927.424939 mm3, 112225.060345 mm2, 11 faces, 21 edges
+NOTE  point_star_lamp | Volume of all holes 2324.222627 mm³, expected 2324.222627
+OK    point_drill_jig | Points of the sketch | mark solid, 719.948316 mm3, 863.937980 mm2, 11 faces, 0 edges
+OK    point_drill_jig | Part before drilling | before solid, 160969.911184 mm3, 32382.300768 mm2, 10 faces, 24 edges
+OK    point_drill_jig | Part | result solid, 157237.699112 mm3, 34248.406804 mm2, 21 faces, 46 edges
+OK    point_drill_jig | Jig | result solid, 171219.259884 mm3, 36850.110191 mm2, 43 faces, 68 edges
+OK    point_drill_jig | Bushings | result solid, 19882.294293 mm3, 15299.491607 mm2, 77 faces, 77 edges
+OK    point_drill_jig | Drill | result solid, 17012.303871 mm3, 4272.895438 mm2, 6 faces, 5 edges
+OK    point_drill_jig | Way of the drill | mark solid, 166.211195 mm3, 300.249470 mm2, 4 faces, 3 edges
+NOTE  point_drill_jig | Volume of the holes in the part 3732.212072 mm³, expected 3732.212072
+EQUAL   point_drill_jig | 14 solids, 365351.557160 mm3, 90670.904042 mm2
+EQUAL   point_star_lamp | 36 solids, 453883.654272 mm3, 237859.413403 mm2
+EQUAL   point_wall_clock | 15 solids, 367935.049863 mm3, 123112.111033 mm2

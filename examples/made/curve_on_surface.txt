@@ -1,0 +1,30 @@
+OK    curve_on_surface_stitched_ball | Plain ball | before solid, 33510.321638 mm3, 5026.548246 mm2, 1 faces, 0 edges
+OK    curve_on_surface_stitched_ball | Card with the flat drawing | result solid, 12009.131777 mm3, 16582.865932 mm2, 10 faces, 24 edges
+OK    curve_on_surface_stitched_ball | Seam, drawn flat | mark solid, 220.632157 mm3, 884.098988 mm2, 3 faces, 2 edges
+OK    curve_on_surface_stitched_ball | What cuts the groove | tool solid, 390.062889 mm3, 1040.167610 mm2, 1 faces, 0 edges
+OK    curve_on_surface_stitched_ball | Ball | result solid, 33231.435241 mm3, 5389.632301 mm2, 243 faces, 482 edges
+OK    curve_on_surface_stitched_ball | Thread | result solid, 165.588193 mm3, 788.016479 mm2, 240 faces, 160 edges
+NOTE  curve_on_surface_stitched_ball | Length of the seam 220.730404 mm
+NOTE  curve_on_surface_stitched_ball | Leather that the groove takes away 190.375700 mm³, expected 190.375651
+NOTE  curve_on_surface_stitched_ball | Leather above the seam, half of the ball 2513.274526 mm², expected 2513.274123
+OK    curve_on_surface_ring_coil | Core | result solid, 6395.503652 mm3, 2842.446068 mm2, 1 faces, 0 edges
+OK    curve_on_surface_ring_coil | Card with the flat drawing | result solid, 5595.398224 mm3, 7822.230077 mm2, 10 faces, 24 edges
+OK    curve_on_surface_ring_coil | Windings, drawn flat | mark solid, 65.697311 mm3, 265.930837 mm2, 6 faces, 4 edges
+OK    curve_on_surface_ring_coil | Front winding | result solid, 554.876748 mm3, 1483.205318 mm2, 5 faces, 4 edges
+OK    curve_on_surface_ring_coil | Back winding | result solid, 554.876748 mm3, 1483.205318 mm2, 5 faces, 4 edges
+OK    curve_on_surface_ring_coil | Board | result solid, 4972.248494 mm3, 6611.714151 mm2, 14 faces, 32 edges
+NOTE  curve_on_surface_ring_coil | Front winding, length on the core 288.535428 mm, expected 288.535475
+NOTE  curve_on_surface_ring_coil | Back winding, length on the core 288.535428 mm, expected 288.535475
+OK    curve_on_surface_mountain_trail | Land without the trail | before solid, 233147.022670 mm3, 35029.635602 mm2, 6 faces, 12 edges
+OK    curve_on_surface_mountain_trail | Map | result solid, 20979.398224 mm3, 28682.230077 mm2, 10 faces, 24 edges
+OK    curve_on_surface_mountain_trail | Trail and stream on the map | mark solid, 431.738907 mm3, 1087.389753 mm2, 6 faces, 4 edges
+OK    curve_on_surface_mountain_trail | Stream | result solid, 363.773921 mm3, 570.270719 mm2, 3 faces, 2 edges
+OK    curve_on_surface_mountain_trail | Trail | result solid, 505.181323 mm3, 1016.645702 mm2, 3 faces, 2 edges
+OK    curve_on_surface_mountain_trail | Land | result solid, 232519.496279 mm3, 35417.540358 mm2, 17 faces, 36 edges
+OK    curve_on_surface_mountain_trail | Hut | result solid, 831.586627 mm3, 592.444093 mm2, 7 faces, 13 edges
+OK    curve_on_surface_mountain_trail | Flag | result solid, 60.418346 mm3, 212.457692 mm2, 10 faces, 14 edges
+NOTE  curve_on_surface_mountain_trail | Length of the trail on the land 160.804168 mm
+NOTE  curve_on_surface_mountain_trail | Its length seen from above, as on the map 149.758705 mm, expected 149.758705
+EQUAL   curve_on_surface_mountain_trail | 8 solids, 255259.856243 mm3, 66491.586831 mm2
+EQUAL   curve_on_surface_ring_coil | 5 solids, 18072.906174 mm3, 20242.800924 mm2
+EQUAL   curve_on_surface_stitched_ball | 82 solids, 45406.155259 mm3, 22760.514700 mm2

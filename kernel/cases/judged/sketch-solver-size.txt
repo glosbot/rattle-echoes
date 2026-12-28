@@ -1,0 +1,391 @@
+# Written by judges/judge.py on 2026-12-25. Do not change it by hand.
+operation sketch-solver-size
+about Sketch, dimensions: what they read, and where a sketch goes when they are given a new value.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case length_of_a_spline
+why The length of an open spline has no formula.
+param how length
+param one open
+param two none
+param open 0 0
+param open 8 12
+param open 17 -9
+param open 26 14
+param open 35 1
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade size 0 42.15978172173517
+end
+case length_of_a_ring
+why The same around a closed spline.
+param how length
+param one ring
+param two none
+param ring 20 0
+param ring 11 14
+param ring -9 13
+param ring -21 1
+param ring -10 -12
+param ring 12 -13
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade size 0 93.84849810062774
+end
+case length_of_an_ellipse
+why Around a whole ellipse.
+param how length
+param one ellipse
+param two none
+param ellipse 3 4 25 15 6
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade size 0 69.03933778699452
+end
+case length_of_a_flat_ellipse
+why An ellipse that is almost a line there and back.
+param how length
+param one ellipse
+param two none
+param ellipse 0 0 0 100 0.1
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade size 0 400.0015588104681
+end
+case length_of_a_piece
+why A piece of an ellipse over its flat side and one tip.
+param how length
+param one piece
+param two none
+param piece 3 4 25 15 6 -40 130
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade size 0 32.527187029466276
+end
+case length_of_an_arc
+why Angle times radius.
+param how length
+param one arc
+param two none
+param arc 2 -1 12 30 250
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade size 0 46.076692252650304
+value formula size 0 46.076692252650304
+end
+case near_an_ellipse
+why The shortest way from a point.
+param how near
+param one ellipse
+param two none
+param ellipse 3 4 25 15 6
+param at 21 -7
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade size 0 13.020992389950742
+end
+case near_a_spline_end
+why The shortest way ends at the end of the spline.
+param how near
+param one open
+param two none
+param open 0 0
+param open 8 12
+param open 17 -9
+param open 26 14
+param open 35 1
+param at 45 -9
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade size 0 14.142135623730951
+end
+case inside_a_ring
+why From inside, several ways compete.
+param how near
+param one ring
+param two none
+param ring 20 0
+param ring 11 14
+param ring -9 13
+param ring -21 1
+param ring -10 -12
+param ring 12 -13
+param at 2 1
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade size 0 11.961129672662668
+end
+case from_spline_to_ellipse
+why Both ends of the shortest way are looked for.
+param how near
+param one open
+param two ellipse
+param open 0 0
+param open 8 12
+param open 17 -9
+param open 26 14
+param open 35 1
+param ellipse 18 24 10 14 5
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade size 0 13.02661290339781
+end
+case from_ellipse_to_ellipse
+why Two ellipses beside each other.
+param how near
+param one ellipse
+param two ellipse2
+param ellipse 3 4 25 15 6
+param ellipse2 30 22 80 12 4
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade size 0 9.698892264135416
+end
+case from_line_to_ring
+why From a line to the near side of a closed spline.
+param how near
+param one line
+param two ring
+param line -30 30 30 36
+param ring 20 0
+param ring 11 14
+param ring -9 13
+param ring -21 1
+param ring -10 -12
+param ring 12 -13
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade size 0 19.97344218726239
+end
+case far_side_of_an_ellipse
+why The longest way from a point.
+param how far
+param one ellipse
+param two none
+param ellipse 3 4 25 15 6
+param at 21 -7
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade size 0 32.40663264123057
+end
+case far_side_from_a_line
+why From a line to the far side of an ellipse, as for the height of a part.
+param how far
+param one line
+param two ellipse
+param line -30 30 30 36
+param ellipse 3 4 25 15 6
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade size 0 36.67951625092199
+end
+case along_a_direction
+why A distance along a slanted direction.
+param how along
+param one none
+param two none
+param a 1 2
+param b 14 -5
+param along 35
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade size 0 6.633941521299572
+end
+case angle_at_a_corner
+why An obtuse angle.
+param how angle
+param one none
+param two none
+param at 1 1
+param a 14 3
+param b -9 12
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade size 0 123.52752674353853
+value formula size 0 123.52752674353853
+end
+case slides_to_an_ellipse
+why A point on a rail goes to a new distance from an ellipse.
+param how slides_near
+param one ellipse
+param two none
+param ellipse 3 4 25 15 6
+param at 24 18
+param rail 24 0
+param value 7.5
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade x 0 24.0
+value opencascade y 0 11.820791090707177
+end
+case slides_to_a_spline
+why The same beside a spline.
+param how slides_near
+param one open
+param two none
+param open 0 0
+param open 8 12
+param open 17 -9
+param open 26 14
+param open 35 1
+param at 16 20
+param rail 18 0
+param value 5
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade x 0 17.22861759413526
+value opencascade y 0 7.713824058647374
+end
+case slides_from_a_spline_end
+why The shortest way ends at the end of the spline.
+param how slides_near
+param one open
+param two none
+param open 0 0
+param open 8 12
+param open 17 -9
+param open 26 14
+param open 35 1
+param at 48 6
+param rail 48 -20
+param value 14
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade x 0 48.0
+value opencascade y 0 6.19615242270663
+end
+case slides_from_the_far_side
+why The longest way from the point gets a new length.
+param how slides_far
+param one ellipse
+param two none
+param ellipse 3 4 25 15 6
+param at 24 18
+param rail 24 0
+param value 42
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade x 0 24.0
+value opencascade y 0 21.415247096770287
+end
+case stretched_ellipse
+why An ellipse gets longer by its first radius.
+param how stretches
+param one ellipse
+param two none
+param ellipse 3 4 0 15 6
+param value 90
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade size 0 20.602943744527735
+end
+case pulled_spline
+why A spline gets longer because one of its poles moves.
+param how pulls
+param one open
+param two none
+param open 0 0
+param open 8 12
+param open 17 -9
+param open 26 14
+param open 35 1
+param pole 4
+param value 55
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade size 0 49.379122017872874
+end
+case pulled_ring
+why The same with a closed spline.
+param how pulls
+param one ring
+param two none
+param ring 20 0
+param ring 11 14
+param ring -9 13
+param ring -21 1
+param ring -10 -12
+param ring 12 -13
+param pole 0
+param value 100
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade size 0 26.175201771488034
+end
+case swinging_arc
+why An arc gets longer at its end.
+param how swings
+param one arc
+param two none
+param arc 2 -1 12 30 100
+param value 31
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade x 0 -9.992792601460044
+value opencascade y 0 -0.5841567382231194
+end
+case growing_circle
+why A circle grows until it is one millimetre from an ellipse.
+param how grows
+param one circle
+param two ellipse
+param circle 24 18 4
+param ellipse 3 4 25 15 6
+param value 1
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade size 0 9.52243517506662
+end
+case far_away
+why The first of the sliding points ten metres from the origin.
+param how slides_near
+param one ellipse
+param two none
+param ellipse 10003 -9996 25 15 6
+param at 10024 -9982
+param rail 10024 -10000
+param value 7.5
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade x 0 10024.0
+value opencascade y 0 -9988.179208909296
+end
+case tiny_on_huge
+why A hundredth of a millimetre from an ellipse of fifteen metres.
+param how slides_near
+param one ellipse
+param two none
+param ellipse 0 0 0 15000 6000
+param at 0 6000.05
+param rail 0 0
+param value 0.01
+param span 0.2
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade x 0 0.0
+value opencascade y 0 6000.01
+value formula x 0 0.0
+value formula y 0 6000.01
+end
+case too_short
+why No ellipse with this second radius is so short.
+param how stretches
+param one ellipse
+param two none
+param ellipse 3 4 0 15 6
+param value 20
+kind refused
+refused it never reads 20
+end
+case too_near
+why The line runs nowhere so near to the ellipse.
+param how slides_near
+param one ellipse
+param two none
+param ellipse 3 4 25 15 6
+param at 40 18
+param rail 40 0
+param value 7
+kind refused
+refused it never reads 7
+end

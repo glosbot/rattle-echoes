@@ -1,0 +1,2974 @@
+# Written by judges/judge.py on 2026-12-25. Do not change it by hand.
+operation sheet-booleans-split-body
+about Split body: solids and surface bodies divided by surfaces that end inside, alone or several together.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case longer_small_plane
+why A small flat piece in a block is made longer on all four sides.
+param at 0 0 0
+param size 10 10 10
+param tools 0 2 4 3 2 0 3 0 0 0 3
+param extend 1
+kind numbers
+how openscad exact
+value opencascade parts 0 2.0
+value opencascade x1 0 7.0
+value opencascade y1 0 5.0
+value opencascade z1 0 5.0
+value opencascade area1 0 440.0
+value opencascade f1 0 6.0
+value opencascade e1 0 12.0
+value opencascade volume1 0 600.0
+value opencascade c1 0 0.0
+value opencascade x2 0 2.0
+value opencascade y2 0 5.0
+value opencascade z2 0 5.0
+value opencascade area2 0 360.0
+value opencascade f2 0 6.0
+value opencascade e2 0 12.0
+value opencascade volume2 0 399.9999999999999
+value opencascade c2 0 0.0
+value openscad parts 0 2.0
+value openscad volume1 0 600.0
+value openscad area1 0 440.0
+value openscad x1 0 7.0
+value openscad y1 0 5.0
+value openscad z1 0 5.0
+value openscad volume2 0 400.0
+value openscad area2 0 360.0
+value openscad x2 0 2.0
+value openscad y2 0 5.0
+value openscad z2 0 5.0
+value formula parts 0 2.0
+value formula volume1 0 600.0
+value formula volume2 0 400.0
+end
+case longer_slanted_piece
+why A small flat piece aslant: its plane x + z = 4 cuts a corner off.
+param at 0 0 0
+param size 10 10 10
+param tools 0 2 1 4 3 1 0 -1 0 2 0
+param extend 1
+kind numbers
+how openscad exact
+value opencascade parts 0 2.0
+value opencascade x1 0 5.3188405797101455
+value opencascade y1 0 5.0
+value opencascade z1 0 5.3188405797101455
+value opencascade area1 0 560.5685424949238
+value opencascade f1 0 7.0
+value opencascade e1 0 15.0
+value opencascade volume1 0 920.0
+value opencascade c1 0 0.0
+value opencascade x2 0 1.333333333333333
+value opencascade y2 0 5.0
+value opencascade z2 0 1.3333333333333328
+value opencascade area2 0 152.56854249492375
+value opencascade f2 0 5.0
+value opencascade e2 0 9.0
+value opencascade volume2 0 79.99999999999994
+value opencascade c2 0 0.0
+value openscad parts 0 2.0
+value openscad volume1 0 920.0
+value openscad area1 0 560.5685424949238
+value openscad x1 0 5.318840579710148
+value openscad y1 0 5.0
+value openscad z1 0 5.318840579710145
+value openscad volume2 0 80.0
+value openscad area2 0 152.5685424949238
+value openscad x2 0 1.3333333333333335
+value openscad y2 0 5.0
+value openscad z2 0 1.3333333333333335
+value formula parts 0 2.0
+value formula volume1 0 920.0
+value formula volume2 0 80.0
+end
+case longer_angle
+why Two walls in an angle: each goes on past its free end, not past the corner.
+param at -10 -10 0
+param size 20 20 10
+param tools 0 0 -3 2 2 2 3 6
+param tools 0 0 2 2 2 -3 3 6
+param extend 1
+kind numbers
+how openscad exact
+value opencascade parts 0 2.0
+value opencascade x1 0 2.2499999999999996
+value opencascade y1 0 2.2499999999999996
+value opencascade z1 0 5.0
+value opencascade area1 0 1312.0
+value opencascade f1 0 8.0
+value opencascade e1 0 18.0
+value opencascade volume1 0 2559.9999999999995
+value opencascade c1 0 0.0
+value opencascade x2 0 -4.0
+value opencascade y2 0 -4.0
+value opencascade z2 0 5.0
+value opencascade area2 0 768.0
+value opencascade f2 0 6.0
+value opencascade e2 0 12.0
+value opencascade volume2 0 1440.0
+value opencascade c2 0 0.0
+value openscad parts 0 2.0
+value openscad volume1 0 2560.0
+value openscad area1 0 1312.0
+value openscad x1 0 2.25
+value openscad y1 0 2.25
+value openscad z1 0 5.0
+value openscad volume2 0 1440.0
+value openscad area2 0 768.0
+value openscad x2 0 -4.0
+value openscad y2 0 -4.0
+value openscad z2 0 5.0
+value formula parts 0 2.0
+value formula volume1 0 2560.0
+value formula volume2 0 1440.0
+end
+case longer_three_walls
+why Three walls in a U: the middle one is held between its neighbours.
+param at -10 -10 0
+param size 20 20 10
+param tools 0 0 -3 6 -3 -2 3 6
+param tools 0 0 -3 -2 3 -2 3 6
+param tools 0 0 3 -2 3 6 3 6
+param extend 1
+kind numbers
+how openscad exact
+value opencascade parts 0 2.0
+value opencascade x1 0 5.892305613620344e-16
+value opencascade y1 0 -0.8780487804878057
+value opencascade z1 0 5.0
+value opencascade area1 0 1696.0
+value opencascade f1 0 10.0
+value opencascade e1 0 24.0
+value opencascade volume1 0 3279.999999999999
+value opencascade c1 0 0.0
+value opencascade x2 0 0.0
+value opencascade y2 0 4.0
+value opencascade z2 0 5.0
+value opencascade area2 0 504.0
+value opencascade f2 0 6.0
+value opencascade e2 0 12.0
+value opencascade volume2 0 720.0
+value opencascade c2 0 0.0
+value openscad parts 0 2.0
+value openscad volume1 0 3280.0
+value openscad area1 0 1696.0
+value openscad x1 0 0.0
+value openscad y1 0 -0.8780487804878049
+value openscad z1 0 5.0
+value openscad volume2 0 720.0
+value openscad area2 0 504.0
+value openscad x2 0 0.0
+value openscad y2 0 4.0
+value openscad z2 0 5.0
+value formula parts 0 2.0
+value formula volume1 0 3280.0
+value formula volume2 0 720.0
+end
+case longer_part_of_tube
+why A part of a tube goes on around its axis.
+param at -10 -10 0
+param size 20 20 10
+param tools 0 1 0 0 5 17 110 3 6
+param extend 1
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade parts 0 2.0
+value opencascade x1 0 6.454251238194685e-16
+value opencascade y1 0 1.3952897582569845e-16
+value opencascade z1 0 5.0
+value opencascade area1 0 1757.0796326794898
+value opencascade f1 0 7.0
+value opencascade e1 0 14.0
+value opencascade volume1 0 3214.6018366025514
+value opencascade c1 0 0.0
+value opencascade x2 0 -2.1712586625457613e-16
+value opencascade y2 0 -4.727011046584001e-16
+value opencascade z2 0 5.000000000000001
+value opencascade area2 0 471.2388980384691
+value opencascade f2 0 3.0
+value opencascade e2 0 2.0
+value opencascade volume2 0 785.3981633974481
+value opencascade c2 0 0.0
+value openscad parts 2.38e-07 2.0
+value openscad volume1 0.000495 3214.6035285626035
+value openscad area1 0.000219 1757.0796380721692
+value openscad volume2 0.000128 785.3979285428718
+value openscad area2 5.96e-05 471.2388042187438
+value formula parts 0 2.0
+value formula volume1 0 3214.601836602552
+value formula volume2 0 785.3981633974482
+end
+case longer_part_of_cone
+why A piece of a cone goes on to both ends of the block.
+param at -10 -10 0
+param size 20 20 10
+param tools 0 6 2 7 10 1 1 3 8 8 2
+param extend 1
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade parts 0 2.0
+value opencascade x1 0 -1.72337509687866e-16
+value opencascade y1 0 8.816940204749074e-17
+value opencascade z1 0 4.642825239123692
+value opencascade area1 0 1749.612252256574
+value opencascade f1 0 7.0
+value opencascade e1 0 14.0
+value opencascade volume1 0 3298.3776406982784
+value opencascade c1 0 0.0
+value opencascade x2 0 -8.608068391622652e-16
+value opencascade y2 0 -6.035655323958951e-16
+value opencascade z2 0 6.679104477611939
+value opencascade area2 0 482.6210735370917
+value opencascade f2 0 3.0
+value opencascade e2 0 2.0
+value opencascade volume2 0 701.6223593017205
+value opencascade c2 0 0.0
+value openscad parts 2.38e-07 2.0
+value openscad volume1 0.000411 3298.3781475266355
+value openscad area1 0.000213 1749.612245523226
+value openscad volume2 0.000122 701.6223042916132
+value openscad area2 7.16e-05 482.62103109184585
+value formula parts 0 2.0
+value formula volume1 0 3298.3776406982797
+value formula volume2 0 701.6223593017205
+end
+case longer_part_of_ball
+why A piece of a ball becomes the whole ball: a part and a cavity.
+param at -10 -10 0
+param size 20 20 10
+param tools 0 7 0 0 5 4 1 1 3 8 8 2
+param extend 1
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade parts 0 2.0
+value opencascade x1 0 2.328159385383444e-17
+value opencascade y1 0 9.709361360683647e-17
+value opencascade z1 0 5.0
+value opencascade area1 0 1801.0619298297468
+value opencascade f1 0 7.0
+value opencascade e1 0 12.0
+value opencascade volume1 0 3731.9174268936704
+value opencascade c1 0 1.0
+value opencascade x2 0 -4.264086253735539e-16
+value opencascade y2 0 -3.1225022567582542e-16
+value opencascade z2 0 5.0
+value opencascade area2 0 201.06192982974667
+value opencascade f2 0 1.0
+value opencascade e2 0 0.0
+value opencascade volume2 0 268.08257310632894
+value opencascade c2 0 0.0
+value openscad parts 2.38e-07 2.0
+value openscad volume1 0.000647 3731.9175844676124
+value openscad area1 0.00026 1801.061871006168
+value openscad volume2 0.000222 268.08247087665256
+value openscad area2 6.24e-05 201.06187738874968
+value formula parts 0 2.0
+value formula volume1 0 3731.917426893671
+value formula volume2 0 268.082573106329
+end
+case longer_part_of_torus
+why A piece of a torus becomes the whole ring inside the block.
+param at -10 -10 0
+param size 20 20 10
+param tools 0 8 0 0 5 5 2 1 1 3 8 8 2
+param extend 1
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade parts 0 2.0
+value opencascade x1 0 9.27018559585942e-16
+value opencascade y1 0 4.2190743656164444e-17
+value opencascade z1 0 5.0
+value opencascade area1 0 1994.7841760435742
+value opencascade f1 0 7.0
+value opencascade e1 0 12.0
+value opencascade volume1 0 3605.2158239564255
+value opencascade c1 0 1.0
+value opencascade x2 0 -4.440892098500626e-15
+value opencascade y2 0 -8.698915533954271e-16
+value opencascade z2 0 5.0
+value opencascade area2 0 394.7841760435743
+value opencascade f2 0 1.0
+value opencascade e2 0 0.0
+value opencascade volume2 0 394.78417604357406
+value opencascade c2 0 0.0
+value openscad parts 2.38e-07 2.0
+value openscad volume1 0.000595 3605.215797767734
+value openscad area1 0.000275 1994.784210165628
+value openscad volume2 0.000188 394.7841207074697
+value openscad area2 7.55e-05 394.78413483709556
+value formula parts 0 2.0
+value formula volume1 0 3605.2158239564255
+value formula volume2 0 394.78417604357435
+end
+case longer_holed_knife
+why A plate with a hole goes on outwards and into its hole.
+param at -10 -10 0
+param size 20 20 10
+param tools 0 9 4 5 1
+param extend 1
+kind numbers
+how openscad exact
+value opencascade parts 0 2.0
+value opencascade x1 0 0.0
+value opencascade y1 0 -5.181040781584064e-17
+value opencascade z1 0 7.0
+value opencascade area1 0 1280.0
+value opencascade f1 0 6.0
+value opencascade e1 0 12.0
+value opencascade volume1 0 2400.0
+value opencascade c1 0 0.0
+value opencascade x2 0 0.0
+value opencascade y2 0 1.9206858326015213e-16
+value opencascade z2 0 2.0
+value opencascade area2 0 1120.0
+value opencascade f2 0 6.0
+value opencascade e2 0 12.0
+value opencascade volume2 0 1599.9999999999995
+value opencascade c2 0 0.0
+value openscad parts 0 2.0
+value openscad volume1 0 2400.0
+value openscad area1 0 1280.0
+value openscad x1 0 0.0
+value openscad y1 0 0.0
+value openscad z1 0 7.0
+value openscad volume2 0 1600.0
+value openscad area2 0 1120.0
+value openscad x2 0 0.0
+value openscad y2 0 0.0
+value openscad z2 0 2.0
+value formula parts 0 2.0
+value formula volume1 0 2400.0
+value formula volume2 0 1600.0
+end
+case longer_large_enough
+why A knife that already sticks out on all sides needs nothing.
+param at -10 -10 0
+param size 20 20 10
+param tools 0 2 4 -20 -5 0 40 0 0 0 20
+param extend 1
+kind numbers
+how openscad exact
+value opencascade parts 0 2.0
+value opencascade x1 0 -2.9999999999999996
+value opencascade y1 0 -1.2688263138573217e-16
+value opencascade z1 0 4.999999999999999
+value opencascade area1 0 1240.0
+value opencascade f1 0 6.0
+value opencascade e1 0 12.0
+value opencascade volume1 0 2800.0
+value opencascade c1 0 0.0
+value opencascade x2 0 7.0
+value opencascade y2 0 0.0
+value opencascade z2 0 5.0
+value opencascade area2 0 760.0
+value opencascade f2 0 6.0
+value opencascade e2 0 12.0
+value opencascade volume2 0 1200.0
+value opencascade c2 0 0.0
+value openscad parts 0 2.0
+value openscad volume1 0 2800.0
+value openscad area1 0 1240.0
+value openscad x1 0 -3.0
+value openscad y1 0 0.0
+value openscad z1 0 5.0
+value openscad volume2 0 1200.0
+value openscad area2 0 760.0
+value openscad x2 0 7.0
+value openscad y2 0 0.0
+value openscad z2 0 5.0
+value formula parts 0 2.0
+value formula volume1 0 2800.0
+value formula volume2 0 1200.0
+end
+case longer_outside_passes
+why A knife wholly beside the block whose longer form passes through it.
+param at -10 -10 0
+param size 20 20 10
+param tools 0 2 4 30 20 0 5 0 0 0 5
+param extend 1
+kind numbers
+how openscad exact
+value opencascade parts 0 2.0
+value opencascade x1 0 -2.9999999999999996
+value opencascade y1 0 -2.2538883006314623e-33
+value opencascade z1 0 4.999999999999999
+value opencascade area1 0 1240.0
+value opencascade f1 0 6.0
+value opencascade e1 0 12.0
+value opencascade volume1 0 2800.0
+value opencascade c1 0 0.0
+value opencascade x2 0 7.0
+value opencascade y2 0 0.0
+value opencascade z2 0 5.0
+value opencascade area2 0 760.0
+value opencascade f2 0 6.0
+value opencascade e2 0 12.0
+value opencascade volume2 0 1200.0
+value opencascade c2 0 0.0
+value openscad parts 0 2.0
+value openscad volume1 0 2800.0
+value openscad area1 0 1240.0
+value openscad x1 0 -3.0
+value openscad y1 0 0.0
+value openscad z1 0 5.0
+value openscad volume2 0 1200.0
+value openscad area2 0 760.0
+value openscad x2 0 7.0
+value openscad y2 0 0.0
+value openscad z2 0 5.0
+value formula parts 0 2.0
+value formula volume1 0 2800.0
+value formula volume2 0 1200.0
+end
+case longer_outside_misses
+why A knife beside the block whose longer form misses it: the block alone.
+param at -10 -10 0
+param size 20 20 10
+param tools 0 2 30 30 20 0 5 0 0 0 5
+param extend 1
+kind numbers
+how openscad exact
+value opencascade parts 0 1.0
+value opencascade x1 0 1.7763568394002508e-16
+value opencascade y1 0 4.4408920985006264e-17
+value opencascade z1 0 5.0
+value opencascade area1 0 1600.0
+value opencascade f1 0 6.0
+value opencascade e1 0 12.0
+value opencascade volume1 0 3999.999999999999
+value opencascade c1 0 0.0
+value openscad parts 0 1.0
+value openscad volume1 0 4000.0
+value openscad area1 0 1600.0
+value openscad x1 0 0.0
+value openscad y1 0 0.0
+value openscad z1 0 5.0
+value formula parts 0 1.0
+value formula volume1 0 4000.0
+end
+case longer_line_arc_line
+why A line that passes smoothly into an arc and on into a line.
+param at -10 -10 0
+param size 20 20 10
+param tools 0 0 -3 -4 0 -4 3 6
+param tools 0 1 0 0 4 -90 0 3 6
+param tools 0 0 4 0 4 3 3 6
+param extend 1
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade parts 0 2.0
+value opencascade x1 0 2.8860636939109168
+value opencascade y1 0 -2.8860636939109168
+value opencascade z1 0 5.000000000000001
+value opencascade area1 0 1197.6991118430776
+value opencascade f1 0 9.0
+value opencascade e1 0 19.0
+value opencascade volume1 0 2074.3362938564064
+value opencascade c1 0 0.0
+value opencascade x2 0 -3.108884821155172
+value opencascade y2 0 3.1088848211551725
+value opencascade z2 0 4.999999999999998
+value opencascade area2 0 927.9645943005141
+value opencascade f2 0 7.0
+value opencascade e2 0 13.0
+value opencascade volume2 0 1925.6637061435888
+value opencascade c2 0 0.0
+value openscad parts 2.38e-07 2.0
+value openscad volume1 0.000256 2074.336919114922
+value openscad area1 0.000144 1197.6990827425032
+value openscad volume2 0.000258 1925.6631223510822
+value openscad area2 0.000121 927.9643317550507
+value formula parts 0 2.0
+value formula volume1 0 2074.3362938564082
+value formula volume2 0 1925.6637061435918
+end
+case longer_line_into_arc
+why A line passes smoothly into an arc that ends inside: the arc goes all round.
+param at -10 -10 0
+param size 20 20 10
+param tools 0 0 -3 -4 0 -4 3 6
+param tools 0 1 0 0 4 -90 0 3 6
+param extend 1
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade parts 0 2.0
+value opencascade x1 0 -5.566757063794068e-16
+value opencascade y1 0 1.3332789500419186e-16
+value opencascade z1 0 4.999999999999999
+value opencascade area1 0 1750.7964473723102
+value opencascade f1 0 7.0
+value opencascade e1 0 14.0
+value opencascade volume1 0 3497.345175425633
+value opencascade c1 0 0.0
+value opencascade x2 0 -4.523455546970337e-16
+value opencascade y2 0 -3.0833710661965773e-16
+value opencascade z2 0 5.000000000000001
+value opencascade area2 0 351.8583772020568
+value opencascade f2 0 3.0
+value opencascade e2 0 2.0
+value opencascade volume2 0 502.6548245743667
+value opencascade c2 0 0.0
+value openscad parts 2.38e-07 2.0
+value openscad volume1 0.000567 3497.3444284100547
+value openscad area1 0.000209 1750.7964933830394
+value openscad volume2 8.57e-05 502.6546980850137
+value openscad area2 4.51e-05 351.85832034619597
+value formula parts 0 2.0
+value formula volume1 0 3497.345175425633
+value formula volume2 0 502.6548245743669
+end
+case longer_spline_wall
+why A wall on a spline goes on with the same polynomials.
+param at -10 -10 0
+param size 20 20 10
+param tools 0 10 -3 0 -1 2 1 -2 3 1 3 6
+param extend 1
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade parts 0 2.0
+value opencascade x1 0 3.7185036917881074
+value opencascade y1 0 -2.496664939132722
+value opencascade z1 0 4.999999999999999
+value opencascade area1 0 1086.9562952054946
+value opencascade f1 0 6.0
+value opencascade e1 0 12.0
+value opencascade volume1 0 2071.22331956024
+value opencascade c1 0 0.0
+value opencascade x2 0 -3.993127684634298
+value opencascade y2 0 2.6810520344330975
+value opencascade z2 0 5.000000000000001
+value opencascade area2 0 1047.7831305065458
+value opencascade f2 0 6.0
+value opencascade e2 0 12.0
+value opencascade volume2 0 1928.776680439759
+value opencascade c2 0 0.0
+value openscad parts 2.38e-07 2.0
+value openscad volume1 0.000262 2071.2229528081325
+value openscad area1 0.00013 1086.9552743584134
+value openscad volume2 0.000306 1928.777558920495
+value openscad area2 0.000144 1047.782485228545
+value formula parts 0 2.0
+value formula volume1 0 2071.2233194957093
+value formula volume2 0 1928.7766805042907
+value formula area1 0 1086.955393930136
+value formula area2 0 1047.7829837412407
+end
+case longer_far_away
+why The angle of two walls about 5000 mm from the origin.
+param at 4990 4990 5000
+param size 20 20 10
+param tools 0 0 4997 5002 5002 5002 5003 5006
+param tools 0 0 5002 5002 5002 4997 5003 5006
+param extend 1
+kind numbers
+how openscad exact
+value opencascade parts 0 2.0
+value opencascade x1 0 5002.25
+value opencascade y1 0 5002.250000000002
+value opencascade z1 0 5005.0
+value opencascade area1 0 1312.0
+value opencascade f1 0 8.0
+value opencascade e1 0 18.0
+value opencascade volume1 0 2560.0
+value opencascade c1 0 0.0
+value opencascade x2 0 4996.0
+value opencascade y2 0 4996.0
+value opencascade z2 0 5005.0
+value opencascade area2 0 768.0
+value opencascade f2 0 6.0
+value opencascade e2 0 12.0
+value opencascade volume2 0 1440.0
+value opencascade c2 0 0.0
+value openscad parts 0 2.0
+value openscad volume1 0 2560.0
+value openscad area1 0 1312.0
+value openscad x1 0 5002.25
+value openscad y1 0 5002.25
+value openscad z1 0 5005.0
+value openscad volume2 0 1440.0
+value openscad area2 0 768.0
+value openscad x2 0 4996.0
+value openscad y2 0 4996.0
+value openscad z2 0 5005.0
+value formula parts 0 2.0
+value formula volume1 0 2560.0
+value formula volume2 0 1440.0
+end
+case longer_tiny_piece
+why A piece of 0.015625 mm in a block of 20 mm is still made longer.
+param at -10 -10 0
+param size 20 20 10
+param tools 0 2 1 3 2 0 0.015625 0 0 0 0.015625
+param extend 1
+kind numbers
+how openscad exact
+value opencascade parts 0 2.0
+value opencascade x1 0 -4.500000000000001
+value opencascade y1 0 4.4408920985006264e-17
+value opencascade z1 0 5.000000000000001
+value opencascade area1 0 1060.0
+value opencascade f1 0 6.0
+value opencascade e1 0 12.0
+value opencascade volume1 0 2200.0
+value opencascade c1 0 0.0
+value opencascade x2 0 5.5
+value opencascade y2 0 0.0
+value opencascade z2 0 5.0
+value opencascade area2 0 940.0
+value opencascade f2 0 6.0
+value opencascade e2 0 12.0
+value opencascade volume2 0 1800.0
+value opencascade c2 0 0.0
+value openscad parts 0 2.0
+value openscad volume1 0 2200.0
+value openscad area1 0 1060.0
+value openscad x1 0 -4.5
+value openscad y1 0 0.0
+value openscad z1 0 5.0
+value openscad volume2 0 1800.0
+value openscad area2 0 940.0
+value openscad x2 0 5.5
+value openscad y2 0 0.0
+value openscad z2 0 5.0
+value formula parts 0 2.0
+value formula volume1 0 2200.0
+value formula volume2 0 1800.0
+end
+case longer_without_extend
+why The same small piece without `extend` is refused.
+param at -10 -10 0
+param size 20 20 10
+param tools 0 2 4 3 2 0 3 0 0 0 3
+param extend 0
+param must_split 1
+kind refused
+refused split: the knife ends inside and nothing is divided
+end
+case longer_empty_body
+why A body that is empty is refused.
+param tools 0 2 4 3 2 0 3 0 0 0 3
+param extend 1
+kind refused
+refused split: there is no body
+end
+case longer_shape_of_cone
+why The part of the block outside the cone, with all its faces.
+param at -10 -10 0
+param size 20 20 10
+param tools 0 6 2 7 10 1 1 3 8 8 2
+param extend 1
+param part 1
+kind solid
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade box 0 -10.0 -10.0 0.0 10.0 10.0 10.000000000000004
+value opencascade area 0 1749.612252256574
+value opencascade volume 0 3298.3776406982784
+value opencascade centre 0 -1.72337509687866e-16 8.816940204749074e-17 4.642825239123692
+value opencascade inertia 0 154692.6728799782 154692.67328258973 256126.62331387287 2.4659064414149537e-12 -3.058585529627546e-13 -2.695984016511199e-12
+count opencascade bodies 1
+count opencascade cavities 0
+count opencascade faces 7
+count opencascade edges 14
+value openscad volume 0.000432 3298.3776957083874
+value openscad area 0.000213 1749.612248484481
+value openscad centre 6.04e-07 2.1368066998463005e-17 1.390320441619265e-16 4.642825278412175
+value openscad box 1.19e-06 -10.0 -10.0 0.0 10.0 10.0 10.0
+value openscad inertia 0.035 154692.67464447205 154692.67464447205 256126.6250742784 -2.0048358035435542e-13 -1.7387502665674322e-12 -4.113577512152258e-13
+value openscad points 0.000827 0.0008268169485996374
+count openscad bodies 1
+count openscad cavities 0
+face 387.433629 0.0000000 0.0000000 0.0000000
+face 316.116663 0.0000000 -0.0000000 5.9259259
+face 246.06196 -0.0000000 0.0000000 10.0000000
+face 200 -10.0000000 0.0000000 5.0000000
+face 200 0.0000000 -10.0000000 5.0000000
+face 200 0.0000000 10.0000000 5.0000000
+face 200 10.0000000 0.0000000 5.0000000
+p -10.0000000 -8.6656310 7.5250056 -1.00000 -0.00000 0.00000
+p -10.0000000 -2.0687380 4.3499888 -1.00000 -0.00000 0.00000
+p -10.0000000 3.2499664 4.9765703 -1.00000 -0.00000 0.00000
+p -10.0000000 7.3999552 8.0687604 -1.00000 -0.00000 0.00000
+p -10.0000000 7.6500560 8.4390495 -1.00000 -0.00000 0.00000
+p -10.0000000 -5.8062139 3.2499664 -1.00000 -0.00000 0.00000
+p -10.0000000 -3.0594171 4.4750392 -1.00000 -0.00000 0.00000
+p -10.0000000 -7.6749519 7.3999552 -1.00000 -0.00000 0.00000
+p -10.0000000 9.3498991 4.7297109 -1.00000 -0.00000 0.00000
+p -10.0000000 5.7001121 2.3780990 -1.00000 -0.00000 0.00000
+p -10.0000000 1.5501233 8.6859089 -1.00000 -0.00000 0.00000
+p -10.0000000 -7.7875722 3.5000673 -1.00000 -0.00000 0.00000
+p -10.0000000 2.5467968 1.4250729 -1.00000 -0.00000 0.00000
+p -10.0000000 7.9001569 8.8093386 -1.00000 -0.00000 0.00000
+p -10.0000000 3.7501681 5.7171485 -1.00000 -0.00000 0.00000
+p -10.0000000 0.7998206 7.5750416 -1.00000 -0.00000 0.00000
+p -10.0000000 -6.6842727 7.2749047 -1.00000 -0.00000 0.00000
+p -10.0000000 -2.1813583 0.4501009 -1.00000 -0.00000 0.00000
+p -10.0000000 -8.5530107 2.0248935 -1.00000 -0.00000 0.00000
+p -10.0000000 1.8002242 9.0561981 -1.00000 -0.00000 0.00000
+p -10.0000000 2.7497646 4.2359920 -1.00000 -0.00000 0.00000
+p -10.0000000 6.8997534 7.3281821 -1.00000 -0.00000 0.00000
+p -10.0000000 6.5095134 0.9248711 -1.00000 -0.00000 0.00000
+p -10.0000000 -3.8248556 2.9998655 -1.00000 -0.00000 0.00000
+p -10.0000000 0.5497198 7.2047524 -1.00000 -0.00000 0.00000
+p -10.0000000 -4.2997086 9.3030575 -1.00000 -0.00000 0.00000
+p -10.0000000 8.8496973 3.9891326 -1.00000 -0.00000 0.00000
+p -10.0000000 -7.5623316 1.8998431 -1.00000 -0.00000 0.00000
+p 8.6656310 -10.0000000 7.5250056 0.00000 -1.00000 -0.00000
+p 2.0687380 -10.0000000 4.3499888 0.00000 -1.00000 -0.00000
+p -3.2499664 -10.0000000 4.9765703 0.00000 -1.00000 -0.00000
+p -7.3999552 -10.0000000 8.0687604 0.00000 -1.00000 -0.00000
+p -7.6500560 -10.0000000 8.4390495 0.00000 -1.00000 -0.00000
+p 5.8062139 -10.0000000 3.2499664 0.00000 -1.00000 -0.00000
+p 3.0594171 -10.0000000 4.4750392 0.00000 -1.00000 -0.00000
+p 7.6749519 -10.0000000 7.3999552 0.00000 -1.00000 -0.00000
+p -9.3498991 -10.0000000 4.7297109 0.00000 -1.00000 -0.00000
+p -5.7001121 -10.0000000 2.3780990 0.00000 -1.00000 -0.00000
+p -1.5501233 -10.0000000 8.6859089 0.00000 -1.00000 -0.00000
+p 7.7875722 -10.0000000 3.5000673 0.00000 -1.00000 -0.00000
+p -2.5467968 -10.0000000 1.4250729 0.00000 -1.00000 -0.00000
+p -7.9001569 -10.0000000 8.8093386 0.00000 -1.00000 -0.00000
+p -3.7501681 -10.0000000 5.7171485 0.00000 -1.00000 -0.00000
+p -0.7998206 -10.0000000 7.5750416 0.00000 -1.00000 -0.00000
+p 6.6842727 -10.0000000 7.2749047 0.00000 -1.00000 -0.00000
+p 2.1813583 -10.0000000 0.4501009 0.00000 -1.00000 -0.00000
+p 8.5530107 -10.0000000 2.0248935 0.00000 -1.00000 -0.00000
+p -1.8002242 -10.0000000 9.0561981 0.00000 -1.00000 -0.00000
+p -2.7497646 -10.0000000 4.2359920 0.00000 -1.00000 -0.00000
+p -6.8997534 -10.0000000 7.3281821 0.00000 -1.00000 -0.00000
+p -6.5095134 -10.0000000 0.9248711 0.00000 -1.00000 -0.00000
+p 3.8248556 -10.0000000 2.9998655 0.00000 -1.00000 -0.00000
+p -0.5497198 -10.0000000 7.2047524 0.00000 -1.00000 -0.00000
+p 4.2997086 -10.0000000 9.3030575 0.00000 -1.00000 -0.00000
+p -8.8496973 -10.0000000 3.9891326 0.00000 -1.00000 -0.00000
+p 7.5623316 -10.0000000 1.8998431 0.00000 -1.00000 -0.00000
+p 6.8359783 -9.4574685 10.0000000 0.00000 0.00000 1.00000
+p -7.5316271 6.6959784 10.0000000 0.00000 0.00000 1.00000
+p -1.6677636 9.5193669 10.0000000 0.00000 0.00000 1.00000
+p 9.4206281 -5.4687155 10.0000000 0.00000 0.00000 1.00000
+p -3.2147745 7.2303013 10.0000000 0.00000 0.00000 1.00000
+p 1.0968520 -8.6035726 10.0000000 0.00000 0.00000 1.00000
+p -8.9574651 2.5042167 10.0000000 0.00000 0.00000 1.00000
+p -4.1912838 -6.5543007 10.0000000 0.00000 0.00000 1.00000
+p -4.9984578 8.6781425 10.0000000 0.00000 0.00000 1.00000
+p 5.8721437 6.1918030 10.0000000 0.00000 0.00000 1.00000
+p 7.4080947 -6.9779350 10.0000000 0.00000 0.00000 1.00000
+p 2.3286840 -8.3813219 10.0000000 0.00000 0.00000 1.00000
+p -6.6922132 4.2978611 10.0000000 0.00000 0.00000 1.00000
+p -0.2344926 7.6713657 10.0000000 0.00000 0.00000 1.00000
+p 8.7151446 0.5326833 10.0000000 0.00000 0.00000 1.00000
+p -3.3865890 7.6364962 10.0000000 0.00000 0.00000 1.00000
+p 5.6041463 -9.6797192 10.0000000 0.00000 0.00000 1.00000
+p -8.8255732 -5.0960231 10.0000000 0.00000 0.00000 1.00000
+p -3.7525823 -6.4642769 10.0000000 0.00000 0.00000 1.00000
+p 3.0962016 8.5125901 10.0000000 0.00000 0.00000 1.00000
+p 6.1837603 7.2800181 10.0000000 0.00000 0.00000 1.00000
+p -5.9481109 6.6163196 10.0000000 0.00000 0.00000 1.00000
+p -7.3397977 -9.7538028 10.0000000 0.00000 0.00000 1.00000
+p -7.4908017 4.9528649 10.0000000 0.00000 0.00000 1.00000
+p 1.8999328 9.2558577 10.0000000 0.00000 0.00000 1.00000
+p 9.7909172 4.9966511 10.0000000 0.00000 0.00000 1.00000
+p 7.9831805 -4.0209494 10.0000000 0.00000 0.00000 1.00000
+p 2.9118180 -7.4771603 10.0000000 0.00000 0.00000 1.00000
+p -8.3622312 3.5330436 10.0000000 0.00000 0.00000 1.00000
+p -2.8594470 -6.5749005 10.0000000 0.00000 0.00000 1.00000
+p -1.4307614 8.4146333 10.0000000 0.00000 0.00000 1.00000
+p 4.0647700 6.3501473 10.0000000 0.00000 0.00000 1.00000
+p -6.1227080 7.2505612 10.0000000 0.00000 0.00000 1.00000
+p 2.8276704 -9.0500089 10.0000000 0.00000 0.00000 1.00000
+p 8.6656310 10.0000000 7.5250056 -0.00000 1.00000 0.00000
+p 2.0687380 10.0000000 4.3499888 -0.00000 1.00000 0.00000
+p -3.2499664 10.0000000 4.9765703 -0.00000 1.00000 0.00000
+p -7.3999552 10.0000000 8.0687604 -0.00000 1.00000 0.00000
+p -7.6500560 10.0000000 8.4390495 -0.00000 1.00000 0.00000
+p 5.8062139 10.0000000 3.2499664 -0.00000 1.00000 0.00000
+p 3.0594171 10.0000000 4.4750392 -0.00000 1.00000 0.00000
+p 7.6749519 10.0000000 7.3999552 -0.00000 1.00000 0.00000
+p -9.3498991 10.0000000 4.7297109 -0.00000 1.00000 0.00000
+p -5.7001121 10.0000000 2.3780990 -0.00000 1.00000 0.00000
+p -1.5501233 10.0000000 8.6859089 -0.00000 1.00000 0.00000
+p 7.7875722 10.0000000 3.5000673 -0.00000 1.00000 0.00000
+p -2.5467968 10.0000000 1.4250729 -0.00000 1.00000 0.00000
+p -7.9001569 10.0000000 8.8093386 -0.00000 1.00000 0.00000
+p -3.7501681 10.0000000 5.7171485 -0.00000 1.00000 0.00000
+p -0.7998206 10.0000000 7.5750416 -0.00000 1.00000 0.00000
+p 6.6842727 10.0000000 7.2749047 -0.00000 1.00000 0.00000
+p 2.1813583 10.0000000 0.4501009 -0.00000 1.00000 0.00000
+p 8.5530107 10.0000000 2.0248935 -0.00000 1.00000 0.00000
+p -1.8002242 10.0000000 9.0561981 -0.00000 1.00000 0.00000
+p -2.7497646 10.0000000 4.2359920 -0.00000 1.00000 0.00000
+p -6.8997534 10.0000000 7.3281821 -0.00000 1.00000 0.00000
+p -6.5095134 10.0000000 0.9248711 -0.00000 1.00000 0.00000
+p 3.8248556 10.0000000 2.9998655 -0.00000 1.00000 0.00000
+p -0.5497198 10.0000000 7.2047524 -0.00000 1.00000 0.00000
+p 4.2997086 10.0000000 9.3030575 -0.00000 1.00000 0.00000
+p -8.8496973 10.0000000 3.9891326 -0.00000 1.00000 0.00000
+p 7.5623316 10.0000000 1.8998431 -0.00000 1.00000 0.00000
+p 6.8488071 -8.5536397 0.0000000 -0.00000 -0.00000 -1.00000
+p -6.8265093 2.6260745 0.0000000 -0.00000 -0.00000 -1.00000
+p 5.9812562 1.7734633 0.0000000 -0.00000 -0.00000 -1.00000
+p -0.6649671 4.5845889 0.0000000 -0.00000 -0.00000 -1.00000
+p -0.4221982 4.1882864 0.0000000 -0.00000 -0.00000 -1.00000
+p 1.1298721 -6.2771983 0.0000000 -0.00000 -0.00000 -1.00000
+p -7.2229041 2.3857740 0.0000000 -0.00000 -0.00000 -1.00000
+p -9.0696917 5.9508450 0.0000000 -0.00000 -0.00000 -1.00000
+p 5.7837687 -4.0796100 0.0000000 -0.00000 -0.00000 -1.00000
+p -5.4730946 9.8174618 0.0000000 -0.00000 -0.00000 -1.00000
+p -2.2573976 2.7702782 0.0000000 -0.00000 -0.00000 -1.00000
+p 2.3669595 -5.6846896 0.0000000 -0.00000 -0.00000 -1.00000
+p -4.9797216 -0.9389965 0.0000000 -0.00000 -0.00000 -1.00000
+p 9.0474709 -6.7094956 0.0000000 -0.00000 -0.00000 -1.00000
+p -1.1708608 7.9260528 0.0000000 -0.00000 -0.00000 -1.00000
+p 2.1602977 7.6198536 0.0000000 -0.00000 -0.00000 -1.00000
+p 5.6117197 -9.1461483 0.0000000 -0.00000 -0.00000 -1.00000
+p -6.8715714 -5.2294501 0.0000000 -0.00000 -0.00000 -1.00000
+p -9.4210244 -5.2339310 0.0000000 -0.00000 -0.00000 -1.00000
+p 9.2449584 -0.8564222 0.0000000 -0.00000 -0.00000 -1.00000
+p -2.1419362 9.5112626 0.0000000 -0.00000 -0.00000 -1.00000
+p 6.5330288 -6.1540447 0.0000000 -0.00000 -0.00000 -1.00000
+p -7.3339761 -9.3436512 0.0000000 -0.00000 -0.00000 -1.00000
+p -7.5291746 -0.9434774 0.0000000 -0.00000 -0.00000 -1.00000
+p 7.7638019 2.2455278 0.0000000 -0.00000 -0.00000 -1.00000
+p 9.4424460 4.9966511 0.0000000 -0.00000 -0.00000 -1.00000
+p -5.4527386 7.2686027 0.0000000 -0.00000 -0.00000 -1.00000
+p 0.6466976 -4.4945141 0.0000000 -0.00000 -0.00000 -1.00000
+p -5.0085495 4.5931415 0.0000000 -0.00000 -0.00000 -1.00000
+p -9.7723571 2.3812931 0.0000000 -0.00000 -0.00000 -1.00000
+p 7.5663144 -3.6075455 0.0000000 -0.00000 -0.00000 -1.00000
+p 0.3061084 2.9993791 0.0000000 -0.00000 -0.00000 -1.00000
+p 4.8234547 -3.9056591 0.0000000 -0.00000 -0.00000 -1.00000
+p 2.8501340 -7.4673739 0.0000000 -0.00000 -0.00000 -1.00000
+p -7.8805073 6.6717466 0.0000000 -0.00000 -0.00000 -1.00000
+p 4.8950748 -2.2184399 0.0000000 -0.00000 -0.00000 -1.00000
+p 4.7911731 0.0606188 0.0000000 -0.00000 -0.00000 -1.00000
+p 3.6169108 5.2420389 0.0000000 -0.00000 -0.00000 -1.00000
+p 5.1285452 -7.3634641 0.0000000 -0.00000 -0.00000 -1.00000
+p -3.4286368 1.9769474 0.0000000 -0.00000 -0.00000 -1.00000
+p -9.5562108 8.7994952 0.0000000 -0.00000 -0.00000 -1.00000
+p 7.4624127 -1.3284867 0.0000000 -0.00000 -0.00000 -1.00000
+p 1.4319911 8.8087609 0.0000000 -0.00000 -0.00000 -1.00000
+p 4.3197564 2.9090810 0.0000000 -0.00000 -0.00000 -1.00000
+p -1.6317136 -4.5984238 0.0000000 -0.00000 -0.00000 -1.00000
+p -8.2318400 -4.5130293 0.0000000 -0.00000 -0.00000 -1.00000
+p -4.2447920 -4.3458353 0.0000000 -0.00000 -0.00000 -1.00000
+p 7.6599003 4.5245866 0.0000000 -0.00000 -0.00000 -1.00000
+p -1.8788113 6.5661011 0.0000000 -0.00000 -0.00000 -1.00000
+p 0.1635231 -2.7118298 0.0000000 -0.00000 -0.00000 -1.00000
+p 3.0771717 -4.0268489 0.0000000 -0.00000 -0.00000 -1.00000
+p -9.2048781 1.1842712 0.0000000 -0.00000 -0.00000 -1.00000
+p 9.3488601 -3.1354810 0.0000000 -0.00000 -0.00000 -1.00000
+p -6.1810452 8.4575101 0.0000000 -0.00000 -0.00000 -1.00000
+p 10.0000000 -8.6656310 7.5250056 1.00000 0.00000 -0.00000
+p 10.0000000 -2.0687380 4.3499888 1.00000 0.00000 -0.00000
+p 10.0000000 3.2499664 4.9765703 1.00000 0.00000 -0.00000
+p 10.0000000 7.3999552 8.0687604 1.00000 0.00000 -0.00000
+p 10.0000000 7.6500560 8.4390495 1.00000 0.00000 -0.00000
+p 10.0000000 -5.8062139 3.2499664 1.00000 0.00000 -0.00000
+p 10.0000000 -3.0594171 4.4750392 1.00000 0.00000 -0.00000
+p 10.0000000 -7.6749519 7.3999552 1.00000 0.00000 -0.00000
+p 10.0000000 9.3498991 4.7297109 1.00000 0.00000 -0.00000
+p 10.0000000 5.7001121 2.3780990 1.00000 0.00000 -0.00000
+p 10.0000000 1.5501233 8.6859089 1.00000 0.00000 -0.00000
+p 10.0000000 -7.7875722 3.5000673 1.00000 0.00000 -0.00000
+p 10.0000000 2.5467968 1.4250729 1.00000 0.00000 -0.00000
+p 10.0000000 7.9001569 8.8093386 1.00000 0.00000 -0.00000
+p 10.0000000 3.7501681 5.7171485 1.00000 0.00000 -0.00000
+p 10.0000000 0.7998206 7.5750416 1.00000 0.00000 -0.00000
+p 10.0000000 -6.6842727 7.2749047 1.00000 0.00000 -0.00000
+p 10.0000000 -2.1813583 0.4501009 1.00000 0.00000 -0.00000
+p 10.0000000 -8.5530107 2.0248935 1.00000 0.00000 -0.00000
+p 10.0000000 1.8002242 9.0561981 1.00000 0.00000 -0.00000
+p 10.0000000 2.7497646 4.2359920 1.00000 0.00000 -0.00000
+p 10.0000000 6.8997534 7.3281821 1.00000 0.00000 -0.00000
+p 10.0000000 6.5095134 0.9248711 1.00000 0.00000 -0.00000
+p 10.0000000 -3.8248556 2.9998655 1.00000 0.00000 -0.00000
+p 10.0000000 0.5497198 7.2047524 1.00000 0.00000 -0.00000
+p 10.0000000 -4.2997086 9.3030575 1.00000 0.00000 -0.00000
+p 10.0000000 8.8496973 3.9891326 1.00000 0.00000 -0.00000
+p 10.0000000 -7.5623316 1.8998431 1.00000 0.00000 -0.00000
+p 0.8998391 6.1728162 8.4761165 -0.12902 -0.88507 0.44721
+p -1.2221634 2.1014770 0.8620527 0.44966 -0.77318 0.44721
+p 5.2772940 -1.3890158 6.9140638 -0.86497 0.22766 0.44721
+p -2.5059370 -5.2331814 7.6044660 0.38630 0.80671 0.44721
+p -6.3933333 0.2226985 8.7944215 0.89389 -0.03114 0.44721
+p -3.8924033 3.7740549 6.8433010 0.64214 -0.62262 0.44721
+p -0.2347841 4.4563222 4.9250056 0.04706 -0.89319 0.44721
+p 1.6152023 2.8119785 2.4857079 -0.44550 -0.77559 0.44721
+p 3.5506097 -2.8333192 5.0850485 -0.69912 0.55788 0.44721
+p 1.4274569 -3.0993523 2.8245493 -0.37417 0.81240 0.44721
+p -3.2144542 -2.0716938 3.6484328 0.75181 0.48454 0.44721
+p -3.3907820 2.2399572 4.1276837 0.74629 -0.49300 0.44721
+p 6.1297733 2.0074333 8.9002184 -0.85001 -0.27837 0.44721
+p 6.1580375 -3.1676927 9.8500112 -0.79537 0.40914 0.44721
+p 1.5772618 -4.3976896 5.3439668 -0.30196 0.84192 0.44721
+p -6.4225411 -0.6846067 8.9178512 0.88939 0.09480 0.44721
+p -3.2963939 5.1219972 8.1821292 0.48405 -0.75213 0.44721
+p 1.6134630 5.0402407 6.5843827 -0.27269 -0.85185 0.44721
+p 0.1228876 2.1411116 0.2892705 -0.05125 -0.89296 0.44721
+p 4.0218385 -1.8709102 4.8714126 -0.81097 0.37726 0.44721
+p -5.2107699 -4.2075449 9.3948583 0.69589 0.56191 0.44721
+p -1.7950016 -2.4234971 2.0317059 0.53235 0.71875 0.44721
+p -2.6212877 3.3675741 4.5350348 0.54939 -0.70581 0.44721
+p 6.0743171 3.0246852 9.5714478 -0.80066 -0.39868 0.44721
+p 5.6145004 -1.8419937 7.8178772 -0.84986 0.27882 0.44721
+p 2.9786429 -1.2362218 2.4499792 -0.82610 0.34286 0.44721
+p -3.1228917 -3.3955802 5.2265741 0.60547 0.65834 0.44721
+p -3.5183422 4.4936199 7.4142633 0.55140 -0.70424 0.44721
+p 3.3701275 5.3543547 8.6533590 -0.47645 -0.75697 0.44721
+p 4.1440972 2.4942581 5.6736478 -0.76633 -0.46124 0.44721
+p 1.9165371 -5.5889003 7.8167544 -0.29013 0.84606 0.44721
+p -4.2079522 -3.7863896 7.3214148 0.66488 0.59827 0.44721
+p -6.0535986 2.4716358 9.0774676 0.82807 -0.33809 0.44721
+p -3.2710307 0.3219628 2.5736753 0.89013 -0.08761 0.44721
+p 3.5875577 4.0122328 6.7644939 -0.59618 -0.66676 0.44721
+p 6.4892740 -1.8268268 9.4830224 -0.86096 0.24237 0.44721
+p -1.4844031 -6.5855666 9.5015762 0.19667 0.87254 0.44721
+p 0.3544866 -2.9681775 1.9785410 -0.10607 0.88812 0.44721
+p -1.5113549 -1.8941220 0.8463973 0.55786 0.69914 0.44721
+p -0.8374952 4.4368364 5.0303743 0.16590 -0.87891 0.44721
+p 3.7814796 2.9847979 5.6350623 -0.70207 -0.55416 0.44721
+p 3.8412621 -3.2837661 6.1071092 -0.67986 0.58119 0.44721
+p -0.0450389 -4.4980060 4.9964630 0.00896 0.89438 0.44721
+p -2.4873854 -2.6516901 3.2714638 0.61192 0.65234 0.44721
+end
+case longer_shape_of_torus
+why The ring that the longer torus cuts out of the block.
+param at -10 -10 0
+param size 20 20 10
+param tools 0 8 0 0 5 5 2 1 1 3 8 8 2
+param extend 1
+param part 2
+kind solid
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade box 0 -7.0000001 -7.0000001 2.9999999 7.0000001 7.0000001 7.0000001
+value opencascade area 0 394.7841760435743
+value opencascade volume 0 394.78417604357406
+value opencascade centre 0 -4.440892098500626e-15 -8.698915533954271e-16 5.0
+value opencascade inertia 0 5921.763927592165 5921.761353715068 11053.956929220083 -3.027469856271508e-13 -3.662261922908742e-15 -1.5265268394618904e-13
+count opencascade bodies 1
+count opencascade cavities 0
+count opencascade faces 1
+count opencascade edges 0
+value openscad volume 0.000188 394.7841207074702
+value openscad area 7.55e-05 394.7841348370923
+value openscad centre 6.23e-07 3.668942981195486e-17 -2.062108702909133e-17 4.9999997863500045
+value openscad box 8.34e-07 -7.0 -7.0 3.0 7.0 7.0 7.0
+value openscad inertia 0.0134 5921.760990435374 5921.760990435374 11053.953768993972 2.511915572664289e-14 -1.0024938571971076e-12 3.725621099428996e-14
+value openscad points 0.00116 0.0011602030022877514
+count openscad bodies 1
+count openscad cavities 0
+face 394.784176 -0.0000000 -0.0000000 5.0000000
+p 1.4099907 5.6012414 3.1566741 0.09471 0.37625 -0.92166
+p 0.3100939 5.5697206 6.9145537 0.01607 0.28873 0.95728
+p 4.8737657 -3.0226652 3.1399486 0.31231 -0.19369 -0.93003
+p -0.3704894 -3.5361036 3.6167783 0.07526 0.71834 -0.69161
+p 0.7042954 -6.9638898 5.0484187 0.10059 -0.99463 0.02421
+p -2.3212209 4.3364922 3.0016547 0.01919 -0.03586 -0.99917
+p -5.0743684 4.4846015 5.9272462 -0.66391 0.58675 0.46362
+p 2.9992916 0.1056899 4.9320931 -0.99880 -0.03520 -0.03395
+p -1.7925632 -6.7665797 4.9942469 -0.25608 -0.96665 -0.00288
+p -0.7097559 -3.0772822 5.7792956 0.20698 0.89740 0.38965
+p -4.1715226 1.7003773 3.0622849 0.22930 -0.09347 -0.96886
+p -6.5976855 1.1221737 6.0656704 -0.83424 0.14189 0.53284
+p 0.0593508 5.4173459 6.9559016 0.00229 0.20882 0.97795
+p 5.3861324 -3.8816397 3.8539739 0.66488 -0.47916 -0.57301
+p -4.5772428 -5.0697996 4.1939428 -0.61330 -0.67929 -0.40303
+p -5.1955183 -0.4356583 3.0114553 -0.10650 -0.00893 -0.99427
+p -5.7986601 -1.9230806 6.6642138 -0.52642 -0.17458 0.83211
+p 4.3030970 4.2769352 3.3084170 0.37840 0.37610 -0.84579
+p 3.4760328 5.5251853 6.2908231 0.40675 0.64653 0.64541
+p 5.0184295 -0.5019626 6.9995275 0.02163 -0.00216 0.99976
+p -2.9865980 -3.2614598 3.0852462 0.19507 0.21302 -0.95738
+p -4.1716540 5.6159115 4.8703886 -0.59506 0.80107 -0.06481
+p -6.9591591 -0.3042736 5.3682387 -0.98197 -0.04293 0.18412
+p 0.9409815 3.5859345 6.5261163 -0.16405 -0.62516 0.76306
+p 5.7727631 -3.9181410 4.6966663 0.81784 -0.55509 -0.15167
+p -1.9084570 -5.2812046 3.0970508 -0.10458 -0.28941 -0.95147
+p -0.1828376 -6.3885722 6.4368702 -0.01990 -0.69531 0.71844
+p -5.4583057 -4.3729207 5.1552625 -0.77808 -0.62336 0.07763
+p 0.6657878 3.4043972 3.7132598 -0.14693 -0.75132 -0.64337
+p 3.4911868 0.1052953 3.6853629 -0.75327 -0.02272 -0.65732
+p 4.4818759 -0.6079611 6.9422660 -0.23637 0.03206 0.97113
+p 1.9543197 -4.9121285 6.9793554 0.05298 -0.13316 0.98968
+p -2.9291630 -0.8066918 5.3890989 0.94569 0.26044 0.19455
+p -0.7876584 4.4462635 3.0595744 0.04226 -0.23854 -0.97021
+p 6.8851462 0.6466502 4.4246164 0.95353 0.08955 -0.28769
+p 6.2659481 -1.0960775 3.5345892 0.67037 -0.11726 -0.73271
+p 0.3640922 -3.5001956 3.6557979 -0.07661 0.73649 -0.67210
+p -6.7663988 0.9795429 4.2090031 -0.90899 0.13159 -0.39550
+p -4.1557455 -0.3311366 6.8191486 0.41423 0.03301 0.90957
+p -5.3099854 3.7130632 6.3458600 -0.60620 0.42389 0.67293
+p 2.8012962 1.1165188 4.7506465 -0.92169 -0.36736 -0.12468
+p 0.8723464 -6.7939870 4.2394882 0.11779 -0.91735 -0.38026
+p 5.0939980 -4.6318477 5.6684934 0.69732 -0.63405 0.33425
+p -4.6917234 1.1486958 3.0072128 0.08242 -0.02018 -0.99639
+p -6.4226915 0.2806683 6.3994535 -0.71373 0.03119 0.69973
+p 0.9796465 2.9040881 5.5052487 -0.30927 -0.91681 0.25262
+p 6.9427230 0.8661691 5.1174956 0.99059 0.12359 0.05875
+p 6.7541567 -1.0672859 5.7886024 0.90772 -0.14344 0.39430
+p -1.5181930 -3.1719667 6.3414332 0.32022 0.66903 0.67072
+p -5.4571204 -3.9209645 6.0211238 -0.69829 -0.50172 0.51056
+p -6.6409045 2.2059271 5.0960057 -0.94792 0.31487 0.04800
+p 2.3315250 4.8639240 6.9608344 0.08512 0.17758 0.98042
+p 2.7645789 -1.9092543 3.8555825 -0.67482 0.46604 -0.57221
+p 0.7150582 -3.6218354 6.5127708 -0.12670 0.64174 0.75639
+p -2.7495865 -5.6078433 6.5647231 -0.27419 -0.55922 0.78236
+p 0.3369363 6.4660182 3.6490774 0.03837 0.73640 -0.67546
+p -0.8129361 4.7411932 6.9909910 0.01602 -0.09345 0.99550
+p 6.3749617 1.7357439 6.1905590 0.77529 0.21109 0.59528
+p 2.0665289 -2.5955953 6.0817264 -0.52390 0.65803 0.54086
+p 0.6468863 -6.0170151 6.7011618 0.05621 -0.52283 0.85058
+p -4.6575283 -5.1345080 5.5162431 -0.64910 -0.71557 0.25812
+p -2.5861035 3.3269228 6.8390034 0.24124 -0.31035 0.91950
+p -0.0826665 6.9243553 5.5430998 -0.01149 0.96236 0.27155
+p 2.0032299 -6.6579594 4.5680357 0.28132 -0.93499 -0.21598
+p -1.0850054 -3.4695104 3.5380344 0.20368 0.65129 -0.73098
+p -2.7552194 -1.1883935 4.9516122 0.91796 0.39594 -0.02419
+p -1.7320918 4.0195860 3.0995420 0.12329 -0.28612 -0.95023
+p 6.8128007 1.6071184 4.9711324 0.97318 0.22957 -0.01443
+p 5.8600408 2.4232118 6.4835516 0.61975 0.25628 0.74178
+p 5.3850373 -1.7369722 6.8885756 0.31323 -0.10103 0.94429
+p -6.7272425 -0.5921768 4.0376623 -0.87325 -0.07687 -0.48117
+p -3.7432315 -0.7436564 6.6121599 0.58046 0.11532 0.80608
+p -5.7403794 2.7895132 6.4454537 -0.62162 0.30208 0.72273
+p -0.2639133 6.6588127 6.1094904 -0.03295 0.83137 0.55475
+p 3.0328104 -0.8060733 4.2696980 -0.89971 0.23913 -0.36515
+p 6.0948523 -3.3240333 5.4766769 0.85262 -0.46501 0.23834
+p -5.5437910 1.1178618 3.1104267 -0.32122 0.06477 -0.94479
+p -5.6229136 -0.0602119 6.9004150 -0.31160 -0.00334 0.95021
+p -5.1726340 4.6924877 5.2528535 -0.73470 0.66650 0.12643
+p 4.5352532 1.1782821 6.9751679 -0.15204 -0.03950 0.98758
+p 5.4144993 -1.5404829 6.8983899 0.30268 -0.08611 0.94919
+p -4.9084038 -2.2741338 3.0423989 -0.18584 -0.08610 -0.97880
+p -3.3637681 1.0475426 3.6513761 0.70505 -0.21957 -0.67431
+p 3.1753727 5.8350240 3.8596966 0.39269 0.72161 -0.57015
+p 1.2774981 4.7438490 6.9981004 -0.01133 -0.04208 0.99905
+p 4.2207295 -4.9739521 3.7041411 0.49283 -0.58078 -0.64793
+p -2.8005475 -4.7810338 3.0745263 -0.13669 -0.23335 -0.96274
+p -1.7622002 -5.5662440 6.8157282 -0.12654 -0.39971 0.90786
+p -6.1648100 -3.3102851 5.1029736 -0.87985 -0.47245 0.05149
+p 2.4214995 3.7036253 3.0844429 -0.15733 -0.24064 -0.95778
+p 4.4548562 5.1921234 5.7806912 0.59951 0.69873 0.39035
+p 1.4789664 -3.8693169 3.1932311 -0.15311 0.40057 -0.90338
+p 1.4626033 -5.4404324 6.8969828 0.08225 -0.30594 0.94849
+p -3.4134981 -6.0816872 5.3204649 -0.48313 -0.86076 0.16023
+p 1.1129049 5.4205225 3.0724935 0.05366 0.26134 -0.96375
+p -0.5649622 6.2134319 6.5699429 -0.05610 0.61699 0.78497
+p 4.6220465 -5.0380944 4.2093517 0.62096 -0.67685 -0.39532
+p 4.1779966 -3.7140973 6.9109372 0.22055 -0.19606 0.95547
+p -0.0567703 -6.7169329 6.0253378 -0.00726 -0.85856 0.51267
+p -1.6191237 5.9206244 3.3553425 -0.15010 0.54886 -0.82233
+p -4.6838316 4.5862577 6.2573873 -0.55564 0.54407 0.62869
+p 4.2332396 3.8500893 6.8650565 0.26714 0.24296 0.93253
+p -0.8331564 -6.6964927 4.0283693 -0.10792 -0.86737 -0.48582
+p 4.7598443 -5.1325907 5.0106297 0.67997 -0.73322 0.00531
+p -3.3844626 -1.3441058 6.4679010 0.63124 0.25069 0.73395
+p -6.1993142 1.3810826 6.4744542 -0.65948 0.14692 0.73723
+p 0.3141358 5.0561575 6.9989138 0.00204 0.03289 0.99946
+p 5.5246179 -3.9521838 4.1133632 0.72903 -0.52153 -0.44332
+p 5.9408523 -2.8353325 6.2226386 0.71421 -0.34087 0.61132
+p -6.0970544 0.4988524 3.3412792 -0.55685 0.04556 -0.82936
+p -5.9321299 -2.2101380 6.4932663 -0.62338 -0.23225 0.74663
+p 4.6927591 4.2102476 3.4840913 0.48554 0.43561 -0.75795
+p 3.5951295 4.8852745 6.6925156 0.31578 0.42910 0.84626
+p 5.2543057 -0.4576082 6.9811151 0.13658 -0.01190 0.99056
+p -4.0733332 -3.3250693 3.0167302 -0.09999 -0.08162 -0.99163
+p -3.7951601 0.6586269 3.3623690 0.56560 -0.09816 -0.81882
+p -6.8625308 0.0102491 5.7286635 -0.93127 0.00139 0.36433
+p 1.0350385 3.3373827 6.3162689 -0.22302 -0.71911 0.65813
+p 6.0550717 -2.6709147 3.8243573 0.74018 -0.32650 -0.58782
+p 1.5678529 -2.8712863 6.0060556 -0.41420 0.75855 0.50303
+p -3.0478005 -1.6315089 3.7275308 0.68017 0.36410 -0.63623
+p -1.4910392 6.6486415 4.1572705 -0.19845 0.88491 -0.42136
+p 2.0136283 4.3097934 3.0148175 -0.05143 -0.11008 -0.99259
+p 2.9672482 1.7835301 6.2785145 -0.65909 -0.39616 0.63926
+p 2.4133746 -2.0115454 4.2604289 -0.71371 0.59488 -0.36979
+p -2.2837547 -3.2709433 3.2741644 0.28929 0.41435 -0.86292
+p -2.5535063 -6.4247734 5.5814361 -0.35339 -0.88916 0.29072
+p -2.7541815 2.1112906 6.2884308 0.60701 -0.46532 0.64422
+p 6.9760148 0.3054396 4.7374981 0.99040 0.04336 -0.13125
+p 6.5705782 -2.3885695 4.8132633 0.93572 -0.34016 -0.09337
+p -0.1796622 -4.1799546 3.1741193 0.01752 0.40772 -0.91294
+p -6.8345165 1.3486816 4.6344845 -0.96456 0.19034 -0.18276
+p -3.1848069 4.5898515 3.0879490 -0.16720 0.24096 -0.95603
+p -4.3080449 3.9481963 6.8133840 -0.31096 0.28498 0.90669
+p 0.3681420 6.9899748 5.0367370 0.05259 0.99845 0.01837
+p 2.4583288 -4.9074880 3.0606486 0.10946 -0.21851 -0.96968
+p -6.4274092 -2.7715880 4.9562118 -0.91804 -0.39587 -0.02189
+p -5.4601747 2.9730254 3.4129724 -0.53446 0.29101 -0.79351
+p -1.6618117 2.9530001 3.8155093 0.39517 -0.70220 -0.59225
+p 1.0557251 2.8556643 5.4198485 -0.33903 -0.91706 0.20992
+p 6.7472126 0.9185538 5.8519907 0.89646 0.12204 0.42600
+p 1.1123311 -2.8646997 4.4643166 -0.34874 0.89813 -0.26784
+p -6.3657994 -0.4700093 3.5553687 -0.68969 -0.05092 -0.72232
+p -5.2967784 -3.0103911 6.6752573 -0.47490 -0.26991 0.83763
+p 4.7473384 4.8817535 4.1480281 0.63075 0.64861 -0.42599
+p 2.5735266 1.5659635 5.2234408 -0.84893 -0.51656 0.11172
+p 3.2351886 -0.4895082 6.0070044 -0.85427 0.12926 0.50350
+p -5.2086523 -3.9574590 3.7257540 -0.61372 -0.46629 -0.63712
+p -3.5452075 -0.2575670 3.6177270 0.72082 0.05237 -0.69114
+p 1.6012463 6.7760285 4.6153066 0.22568 0.95502 -0.19235
+p -0.6080632 4.5060616 6.9479999 0.03030 -0.22451 0.97400
+p 5.7034632 0.6850414 6.8562827 0.36957 0.04439 0.92814
+p 1.9204298 -2.4854364 5.7374691 -0.56834 0.73555 0.36873
+p -4.3030045 -2.0122774 3.0156519 0.11311 0.05289 -0.99217
+p -4.8472958 -4.8570210 5.7300597 -0.65765 -0.65897 0.36503
+p 1.5613932 4.9249171 3.0069429 0.02516 0.07936 -0.99653
+p 5.2701378 0.1599490 3.0186599 0.13622 0.00413 -0.99067
+p 3.3242865 -2.5798259 3.1635442 -0.31289 0.24282 -0.91823
+p -2.5513067 -4.0646284 3.0101262 0.05343 0.08512 -0.99494
+p -5.5630722 4.2393580 4.8488243 -0.79310 0.60438 -0.07559
+p -0.9652977 5.8207051 3.2140457 -0.07364 0.44404 -0.89298
+p 1.1851229 2.8740860 4.3492204 -0.36047 -0.87418 -0.32539
+p 5.4641905 4.3617356 5.1833865 0.77825 0.62123 0.09169
+p 1.2528954 -3.0411594 3.9641742 -0.32585 0.79094 -0.51791
+p 2.3423231 -6.2233201 6.1309577 0.29053 -0.77190 0.56548
+p -3.8328100 -1.1016034 6.7250536 0.48632 0.13978 0.86253
+p -5.2772735 2.8980744 6.7199522 -0.44732 0.24565 0.85998
+p 2.2604574 1.9775963 5.1169775 -0.75134 -0.65732 0.05849
+p 4.0376020 -4.2783438 3.2053423 0.30293 -0.32099 -0.89733
+p 5.8566449 -3.5382406 5.7780059 0.78851 -0.47637 0.38900
+p -5.8640738 1.4977709 3.2992340 -0.50980 0.13021 -0.85038
+p -5.3152471 0.2238724 6.9742406 -0.15984 0.00673 0.98712
+p 0.6245671 2.9349989 5.0535506 -0.20806 -0.97775 0.02678
+p 4.3384017 1.2144446 6.9378206 -0.23825 -0.06669 0.96891
+p 1.1716137 -4.0494983 3.1602486 -0.10900 0.37676 -0.91988
+p -6.4730108 -1.2988079 3.8027084 -0.78536 -0.15758 -0.59865
+p -4.6185391 -3.3178906 6.8783911 -0.27888 -0.20034 0.93920
+p -6.7289271 1.3204902 5.7419888 -0.91125 0.17883 0.37099
+p 1.0440194 4.9345860 6.9995199 0.00454 0.02144 0.99976
+p 3.0540224 -0.1878492 4.5146125 -0.96827 0.05956 -0.24269
+p -3.9627969 -5.0102612 3.5600449 -0.43052 -0.54432 -0.71998
+p -3.7367236 -0.8375242 3.3783432 0.57111 0.12801 -0.81083
+p -6.3117448 -2.4218449 5.9491446 -0.82180 -0.31533 0.47457
+p 4.1709443 3.9594755 3.1463630 0.27234 0.25853 -0.92682
+p 4.6162921 3.0205879 6.9320997 0.21619 0.14146 0.96605
+p 6.0947284 -0.4839672 6.6610830 0.55521 -0.04409 0.83054
+p 0.6903197 -4.8569937 6.9977806 -0.00663 0.04663 0.99889
+p -3.5499090 -5.9230337 5.6079078 -0.48976 -0.81716 0.30395
+p 1.5895588 5.6958877 3.2208251 0.12278 0.43995 -0.88959
+p -0.2509519 5.8226199 6.8205422 -0.01783 0.41363 0.91027
+p 4.9258422 -4.6202086 4.0381729 0.63949 -0.59981 -0.48091
+p 2.9652235 -3.5360770 6.9625550 -0.12375 0.14758 0.98128
+p -6.4455824 2.5913681 4.5425990 -0.90323 0.36313 -0.22870
+p -3.0055991 1.1474282 5.9063865 0.83279 -0.31793 0.45319
+p -2.7631580 4.5958786 6.9668615 -0.09341 0.15537 0.98343
+p 3.3321124 1.2809182 6.3980805 -0.66746 -0.25658 0.69904
+p 0.7535168 -5.8441771 3.2102103 0.05707 -0.44261 -0.89489
+p -6.8933826 -1.2131484 4.9477739 -0.98453 -0.17326 -0.02611
+p -4.5298458 4.7112689 3.7187574 -0.53219 0.55351 -0.64062
+p -5.3469813 2.0935348 6.8571776 -0.34557 0.13530 0.92859
+p 0.1546897 5.1355422 6.9952422 0.00208 0.06890 0.99762
+p 5.4584333 -4.1247319 4.2200017 0.73465 -0.55515 -0.39000
+p 6.1399371 -2.6982217 6.0427497 0.78122 -0.34331 0.52137
+p -5.8219180 0.1637334 3.1777318 -0.41195 0.01159 -0.91113
+p -5.3784989 -1.2831151 6.9286524 -0.25749 -0.06143 0.96433
+p 6.1456779 3.3424709 4.8707302 0.87664 0.47678 -0.06463
+p 3.1230533 1.4818933 6.2722167 -0.69710 -0.33078 0.63611
+p 2.4370635 -1.7516381 5.0707610 -0.81151 0.58327 0.03538
+p -0.1416704 -3.4888364 6.3134177 0.03060 0.75352 0.65671
+p -3.7893600 -3.7373676 6.9738554 -0.11474 -0.11317 0.98693
+p -6.6767887 0.3514419 6.0757776 -0.84185 0.04431 0.53789
+p -3.5568953 6.0208428 5.1671832 -0.50686 0.85797 0.08359
+p 5.5210659 -0.7837852 3.0848663 0.28535 -0.04051 -0.95757
+p 6.8038469 -1.3507205 5.4994798 0.94978 -0.18855 0.24974
+p -4.6586575 -1.2369723 3.0081091 0.08695 0.02309 -0.99595
+p -1.0954920 6.8740471 4.6059256 -0.15430 0.96818 -0.19704
+p 3.1797256 4.5163459 3.0697036 0.15066 0.21399 -0.96515
+p 2.8541150 5.3968544 6.6669723 0.25831 0.48844 0.83349
+p 3.0299648 -1.1560874 5.9555346 -0.82077 0.31317 0.47777
+p 1.7426438 -4.7200976 6.9997517 0.00546 -0.01478 0.99988
+p -4.7683717 5.1179885 4.8598320 -0.68000 0.72986 -0.07008
+p 0.8754829 6.1407256 3.4021192 0.08488 0.59539 -0.79894
+p -2.6413609 5.9726224 6.2873230 -0.30954 0.69992 0.64366
+p 6.7375098 -1.7008914 4.5507469 0.94480 -0.23852 -0.22463
+p 3.0761962 -2.8415364 6.8276384 -0.29832 0.27557 0.91382
+p -6.7763444 1.2642216 4.3553695 -0.93058 0.17361 -0.32232
+p -2.9621175 5.0622101 3.1968093 -0.21847 0.37336 -0.90160
+p -3.9585821 3.9555437 6.9090904 -0.21085 0.21068 0.95455
+p 3.6919701 0.4987838 3.4586770 -0.63151 -0.08532 -0.77066
+p 2.7407069 -2.1915193 3.6668055 -0.58218 0.46552 -0.66660
+p 2.7899656 -4.8177185 6.9178693 0.14214 -0.24544 0.95893
+p -2.8171799 -1.0981887 5.3067263 0.92069 0.35890 0.15336
+p -1.6310812 3.2231556 3.5597014 0.31328 -0.61907 -0.72015
+p -3.2039983 5.8761616 6.0649400 -0.40521 0.74316 0.53247
+p 6.7025140 2.0158239 5.0603739 0.95719 0.28788 0.03019
+p 5.7587962 -2.0379660 6.6645224 0.52262 -0.18495 0.83226
+p 2.4455917 -6.5141467 5.4072846 0.34411 -0.91658 0.20364
+p -3.3770758 2.4574904 3.1773659 0.33289 -0.24225 -0.91132
+p -6.3218842 2.5775767 5.8133169 -0.84597 0.34492 0.40666
+p 2.4364379 3.5860503 6.8863594 -0.18674 -0.27485 0.94318
+end
+case longer_shape_of_line_arc
+why One side of the line, arc and line wall, with all its faces.
+param at -10 -10 0
+param size 20 20 10
+param tools 0 0 -3 -4 0 -4 3 6
+param tools 0 1 0 0 4 -90 0 3 6
+param tools 0 0 4 0 4 3 3 6
+param extend 1
+param part 1
+kind solid
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade box 0 -10.0 -10.0 0.0 10.0 10.0 10.0
+value opencascade area 0 1197.6991118430776
+value opencascade volume 0 2074.3362938564064
+value opencascade centre 0 2.8860636939109168 -2.8860636939109168 5.000000000000001
+value opencascade inertia 0 84038.91297669681 84038.91297669684 133505.5543891202 -34597.90131579197 0.0 3.637978807091713e-12
+count opencascade bodies 1
+count opencascade cavities 0
+count opencascade faces 9
+count opencascade edges 19
+value openscad volume 0.000275 2074.3368776489174
+value openscad area 0.000143 1197.699082814619
+value openscad centre 5.99e-07 2.8860636041775547 -2.8860636041775547 5.0
+value openscad box 1.19e-06 -10.0 -10.0 0.0 10.0 10.0 10.0
+value openscad inertia 0.0163 84038.91872411579 84038.91872411579 133505.556154083 -34597.90200148541 -1.1249753285880524e-13 4.63170561221571e-14
+value openscad points 0.00052 0.0005202461954305572
+count openscad bodies 1
+count openscad cavities 0
+face 207.433629 2.8860637 -2.8860637 0.0000000
+face 207.433629 2.8860637 -2.8860637 10.0000000
+face 200 0.0000000 -10.0000000 5.0000000
+face 200 10.0000000 0.0000000 5.0000000
+face 100 -5.0000000 -4.0000000 5.0000000
+face 100 4.0000000 5.0000000 5.0000000
+face 62.8318531 2.5464791 -2.5464791 5.0000000
+face 60 -10.0000000 -7.0000000 5.0000000
+face 60 7.0000000 10.0000000 5.0000000
+p -10.0000000 -9.5996893 7.5250056 -1.00000 -0.00000 0.00000
+p -10.0000000 -7.6206214 4.3499888 -1.00000 -0.00000 0.00000
+p -10.0000000 -6.0250101 4.9765703 -1.00000 -0.00000 0.00000
+p -10.0000000 -4.7800135 8.0687604 -1.00000 -0.00000 0.00000
+p -10.0000000 -4.7049832 8.4390495 -1.00000 -0.00000 0.00000
+p -10.0000000 -8.7418642 3.2499664 -1.00000 -0.00000 0.00000
+p -10.0000000 -7.9178251 4.4750392 -1.00000 -0.00000 0.00000
+p -10.0000000 -9.3024856 7.3999552 -1.00000 -0.00000 0.00000
+p -10.0000000 -4.1950303 4.7297109 -1.00000 -0.00000 0.00000
+p -10.0000000 -5.2899664 2.3780990 -1.00000 -0.00000 0.00000
+p -10.0000000 -6.5349630 8.6859089 -1.00000 -0.00000 0.00000
+p -10.0000000 -9.3362717 3.5000673 -1.00000 -0.00000 0.00000
+p -10.0000000 -6.2359610 1.4250729 -1.00000 -0.00000 0.00000
+p 6.8578211 -8.9153141 10.0000000 0.00000 0.00000 1.00000
+p -5.6500112 -6.3793786 10.0000000 0.00000 0.00000 1.00000
+p 6.9859422 1.7734633 10.0000000 0.00000 0.00000 1.00000
+p 8.8412562 -5.4687155 10.0000000 0.00000 0.00000 1.00000
+p 4.7049832 2.7359225 10.0000000 0.00000 0.00000 1.00000
+p 1.1530733 -7.2081157 10.0000000 0.00000 0.00000 1.00000
+p 1.0047478 -8.7671984 10.0000000 0.00000 0.00000 1.00000
+p -2.6000448 -4.6975144 10.0000000 0.00000 0.00000 1.00000
+p 6.8378265 -4.0796100 10.0000000 0.00000 0.00000 1.00000
+p 5.2899664 9.7718449 10.0000000 0.00000 0.00000 1.00000
+p 6.1813219 -5.8549788 10.0000000 0.00000 0.00000 1.00000
+p 2.3938534 -6.7637687 10.0000000 0.00000 0.00000 1.00000
+p 3.5898665 -4.0826259 10.0000000 0.00000 0.00000 1.00000
+p 9.2856032 -6.7094956 10.0000000 0.00000 0.00000 1.00000
+p 7.4302891 0.5326833 10.0000000 0.00000 0.00000 1.00000
+p 6.7600538 7.0250481 10.0000000 0.00000 0.00000 1.00000
+p 5.6170411 -9.3596610 10.0000000 0.00000 0.00000 1.00000
+p -3.4592200 -6.6156530 10.0000000 0.00000 0.00000 1.00000
+p -7.9751065 -4.4340968 10.0000000 0.00000 0.00000 1.00000
+p 9.4337188 -0.8564223 10.0000000 0.00000 0.00000 1.00000
+p 6.1750706 9.3891257 10.0000000 0.00000 0.00000 1.00000
+p 7.2180785 -6.6577080 10.0000000 0.00000 0.00000 1.00000
+p -7.3298856 -9.5077767 10.0000000 0.00000 0.00000 1.00000
+p 4.6366205 -5.2688148 10.0000000 0.00000 0.00000 1.00000
+p 8.3228515 2.2455278 10.0000000 0.00000 0.00000 1.00000
+p 9.5818345 4.9966511 10.0000000 0.00000 0.00000 1.00000
+p 4.3450908 6.5860187 10.0000000 0.00000 0.00000 1.00000
+p 0.6810088 -5.8712064 10.0000000 0.00000 0.00000 1.00000
+p -1.4768123 -9.6558923 10.0000000 0.00000 0.00000 1.00000
+p -3.9501681 -4.1706791 10.0000000 0.00000 0.00000 1.00000
+p 8.1747358 -3.6075455 10.0000000 0.00000 0.00000 1.00000
+p 9.7299501 -7.9502756 10.0000000 0.00000 0.00000 1.00000
+p 5.8821178 -4.7192061 10.0000000 0.00000 0.00000 1.00000
+p 2.8659178 -8.1006780 10.0000000 0.00000 0.00000 1.00000
+p 7.5125548 -8.1099030 10.0000000 0.00000 0.00000 1.00000
+p 6.1713061 -2.2184399 10.0000000 0.00000 0.00000 1.00000
+p 6.0933798 0.0606188 10.0000000 0.00000 0.00000 1.00000
+p 6.3098722 4.0530107 10.0000000 0.00000 0.00000 1.00000
+p 5.1449766 -8.0227517 10.0000000 0.00000 0.00000 1.00000
+p -2.9871555 -7.9525623 10.0000000 0.00000 0.00000 1.00000
+p -0.8747702 -4.3327385 10.0000000 0.00000 0.00000 1.00000
+p 8.0968096 -1.3284867 10.0000000 0.00000 0.00000 1.00000
+p -2.4749944 -4.0000000 0.6671845 -0.00000 1.00000 0.00000
+p -5.6500112 -4.0000000 3.9656310 -0.00000 1.00000 0.00000
+p -5.0234297 -4.0000000 6.6249832 -0.00000 1.00000 0.00000
+p -1.9312396 -4.0000000 8.6999776 -0.00000 1.00000 0.00000
+p -1.5609505 -4.0000000 8.8250280 -0.00000 1.00000 0.00000
+p -6.7500336 -4.0000000 2.0968930 -0.00000 1.00000 0.00000
+p -5.5249608 -4.0000000 3.4702914 -0.00000 1.00000 0.00000
+p -2.6000448 -4.0000000 1.1625241 -0.00000 1.00000 0.00000
+p -5.2702891 -4.0000000 9.6749496 -0.00000 1.00000 0.00000
+p -7.6219010 -4.0000000 7.8500560 -0.00000 1.00000 0.00000
+p -1.3140911 -4.0000000 5.7750617 -0.00000 1.00000 0.00000
+p -6.4999327 -4.0000000 1.1062139 -0.00000 1.00000 0.00000
+p -8.5749271 -4.0000000 6.2733984 -0.00000 1.00000 0.00000
+p -1.1906614 -4.0000000 8.9500785 -0.00000 1.00000 0.00000
+p -4.2828515 -4.0000000 6.8750841 -0.00000 1.00000 0.00000
+p -2.4249584 -4.0000000 5.3999103 -0.00000 1.00000 0.00000
+p -2.7250953 -4.0000000 1.6578636 -0.00000 1.00000 0.00000
+p -9.5498991 -4.0000000 3.9093209 -0.00000 1.00000 0.00000
+p -7.9751065 -4.0000000 0.7234946 -0.00000 1.00000 0.00000
+p -0.9438019 -4.0000000 5.9001121 -0.00000 1.00000 0.00000
+p -5.7640080 -4.0000000 6.3748823 -0.00000 1.00000 0.00000
+p 6.8578211 -8.9153141 0.0000000 -0.00000 -0.00000 -1.00000
+p -5.6500112 -6.3793786 0.0000000 -0.00000 -0.00000 -1.00000
+p 6.9859422 1.7734633 0.0000000 -0.00000 -0.00000 -1.00000
+p 8.8412562 -5.4687155 0.0000000 -0.00000 -0.00000 -1.00000
+p 4.7049832 2.7359225 0.0000000 -0.00000 -0.00000 -1.00000
+p 1.1530733 -7.2081157 0.0000000 -0.00000 -0.00000 -1.00000
+p 1.0047478 -8.7671984 0.0000000 -0.00000 -0.00000 -1.00000
+p -2.6000448 -4.6975144 0.0000000 -0.00000 -0.00000 -1.00000
+p 6.8378265 -4.0796100 0.0000000 -0.00000 -0.00000 -1.00000
+p 5.2899664 9.7718449 0.0000000 -0.00000 -0.00000 -1.00000
+p 6.1813219 -5.8549788 0.0000000 -0.00000 -0.00000 -1.00000
+p 2.3938534 -6.7637687 0.0000000 -0.00000 -0.00000 -1.00000
+p 3.5898665 -4.0826259 0.0000000 -0.00000 -0.00000 -1.00000
+p 9.2856032 -6.7094956 0.0000000 -0.00000 -0.00000 -1.00000
+p 7.4302891 0.5326833 0.0000000 -0.00000 -0.00000 -1.00000
+p 6.7600538 7.0250481 0.0000000 -0.00000 -0.00000 -1.00000
+p 5.6170411 -9.3596610 0.0000000 -0.00000 -0.00000 -1.00000
+p -3.4592200 -6.6156530 0.0000000 -0.00000 -0.00000 -1.00000
+p -7.9751065 -4.4340968 0.0000000 -0.00000 -0.00000 -1.00000
+p 9.4337188 -0.8564223 0.0000000 -0.00000 -0.00000 -1.00000
+p 6.1750706 9.3891257 0.0000000 -0.00000 -0.00000 -1.00000
+p 7.2180785 -6.6577080 0.0000000 -0.00000 -0.00000 -1.00000
+p -7.3298856 -9.5077767 0.0000000 -0.00000 -0.00000 -1.00000
+p 4.6366205 -5.2688148 0.0000000 -0.00000 -0.00000 -1.00000
+p 8.3228515 2.2455278 0.0000000 -0.00000 -0.00000 -1.00000
+p 9.5818345 4.9966511 0.0000000 -0.00000 -0.00000 -1.00000
+p 4.3450908 6.5860187 0.0000000 -0.00000 -0.00000 -1.00000
+p 0.6810088 -5.8712064 0.0000000 -0.00000 -0.00000 -1.00000
+p -1.4768123 -9.6558923 0.0000000 -0.00000 -0.00000 -1.00000
+p -3.9501681 -4.1706791 0.0000000 -0.00000 -0.00000 -1.00000
+p 8.1747358 -3.6075455 0.0000000 -0.00000 -0.00000 -1.00000
+p 9.7299501 -7.9502756 0.0000000 -0.00000 -0.00000 -1.00000
+p 5.8821178 -4.7192061 0.0000000 -0.00000 -0.00000 -1.00000
+p 2.8659178 -8.1006780 0.0000000 -0.00000 -0.00000 -1.00000
+p 7.5125548 -8.1099030 0.0000000 -0.00000 -0.00000 -1.00000
+p 6.1713061 -2.2184399 0.0000000 -0.00000 -0.00000 -1.00000
+p 6.0933798 0.0606188 0.0000000 -0.00000 -0.00000 -1.00000
+p 6.3098722 4.0530107 0.0000000 -0.00000 -0.00000 -1.00000
+p 5.1449766 -8.0227517 0.0000000 -0.00000 -0.00000 -1.00000
+p -2.9871555 -7.9525623 0.0000000 -0.00000 -0.00000 -1.00000
+p -0.8747702 -4.3327385 0.0000000 -0.00000 -0.00000 -1.00000
+p 8.0968096 -1.3284867 0.0000000 -0.00000 -0.00000 -1.00000
+p 8.6656310 -10.0000000 7.5250056 0.00000 -1.00000 -0.00000
+p 2.0687380 -10.0000000 4.3499888 0.00000 -1.00000 -0.00000
+p -3.2499664 -10.0000000 4.9765703 0.00000 -1.00000 -0.00000
+p -7.3999552 -10.0000000 8.0687604 0.00000 -1.00000 -0.00000
+p -7.6500560 -10.0000000 8.4390495 0.00000 -1.00000 -0.00000
+p 5.8062139 -10.0000000 3.2499664 0.00000 -1.00000 -0.00000
+p 3.0594171 -10.0000000 4.4750392 0.00000 -1.00000 -0.00000
+p 7.6749519 -10.0000000 7.3999552 0.00000 -1.00000 -0.00000
+p -9.3498991 -10.0000000 4.7297109 0.00000 -1.00000 -0.00000
+p -5.7001121 -10.0000000 2.3780990 0.00000 -1.00000 -0.00000
+p -1.5501233 -10.0000000 8.6859089 0.00000 -1.00000 -0.00000
+p 7.7875722 -10.0000000 3.5000673 0.00000 -1.00000 -0.00000
+p -2.5467968 -10.0000000 1.4250729 0.00000 -1.00000 -0.00000
+p -7.9001569 -10.0000000 8.8093386 0.00000 -1.00000 -0.00000
+p -3.7501681 -10.0000000 5.7171485 0.00000 -1.00000 -0.00000
+p -0.7998206 -10.0000000 7.5750416 0.00000 -1.00000 -0.00000
+p 6.6842727 -10.0000000 7.2749047 0.00000 -1.00000 -0.00000
+p 2.1813583 -10.0000000 0.4501009 0.00000 -1.00000 -0.00000
+p 8.5530107 -10.0000000 2.0248935 0.00000 -1.00000 -0.00000
+p -1.8002242 -10.0000000 9.0561981 0.00000 -1.00000 -0.00000
+p -2.7497646 -10.0000000 4.2359920 0.00000 -1.00000 -0.00000
+p -6.8997534 -10.0000000 7.3281821 0.00000 -1.00000 -0.00000
+p -6.5095134 -10.0000000 0.9248711 0.00000 -1.00000 -0.00000
+p 3.8248556 -10.0000000 2.9998655 0.00000 -1.00000 -0.00000
+p -0.5497198 -10.0000000 7.2047524 0.00000 -1.00000 -0.00000
+p 4.2997086 -10.0000000 9.3030575 0.00000 -1.00000 -0.00000
+p -8.8496973 -10.0000000 3.9891326 0.00000 -1.00000 -0.00000
+p 7.5623316 -10.0000000 1.8998431 0.00000 -1.00000 -0.00000
+p -0.9032994 -10.0000000 3.9748375 0.00000 -1.00000 -0.00000
+p 9.4310695 -10.0000000 6.0498319 0.00000 -1.00000 -0.00000
+p -6.6496525 -10.0000000 6.9578930 0.00000 -1.00000 -0.00000
+p -8.4003587 -10.0000000 9.5499169 0.00000 -1.00000 -0.00000
+p -4.2503699 -10.0000000 6.4577268 0.00000 -1.00000 -0.00000
+p 6.0314545 -10.0000000 4.8501906 0.00000 -1.00000 -0.00000
+p 4.7029145 -10.0000000 7.0248038 0.00000 -1.00000 -0.00000
+p -8.5995965 -10.0000000 3.6188435 0.00000 -1.00000 -0.00000
+p -6.4504148 -10.0000000 3.4889664 0.00000 -1.00000 -0.00000
+p -2.3004260 -10.0000000 9.7967763 0.00000 -1.00000 -0.00000
+p 8.4403904 -10.0000000 5.9247814 0.00000 -1.00000 -0.00000
+p 0.4252406 -10.0000000 1.8002242 0.00000 -1.00000 -0.00000
+p 8.8908716 -10.0000000 9.1252298 0.00000 -1.00000 -0.00000
+p 2.1375017 -3.3809890 2.4749944 -0.53438 0.84525 0.00000
+p 0.9278515 -3.8908986 3.9656310 -0.23196 0.97272 0.00000
+p 3.9940018 -0.2189747 1.6015535 -0.99850 0.05474 0.00000
+p 3.7620507 -1.3590343 8.6999776 -0.94051 0.33976 0.00000
+p 3.1245946 -2.4973803 7.2640775 -0.78115 0.62435 0.00000
+p 2.3336329 -3.2487163 6.7500336 -0.58341 0.81218 0.00000
+p 1.1246958 -3.8386273 3.4702914 -0.28117 0.95966 0.00000
+p 0.6962670 -3.9389354 2.6000448 -0.17407 0.98473 0.00000
+p 3.9667990 -0.5143008 9.6749496 -0.99170 0.12858 0.00000
+p 3.3910292 -2.1215374 0.2281551 -0.84776 0.53038 0.00000
+p 2.9132905 -2.7409375 5.7750617 -0.72832 0.68523 0.00000
+p 2.0363444 -3.4428624 6.4999327 -0.50909 0.86072 0.00000
+p 0.9079874 -3.8955820 6.2733984 -0.22700 0.97390 0.00000
+p 4.0000000 7.5250056 0.6671845 -1.00000 0.00000 0.00000
+p 4.0000000 4.3499888 3.9656310 -1.00000 0.00000 0.00000
+p 4.0000000 4.9765703 6.6249832 -1.00000 0.00000 0.00000
+p 4.0000000 8.0687604 8.6999776 -1.00000 0.00000 0.00000
+p 4.0000000 8.4390495 8.8250280 -1.00000 0.00000 0.00000
+p 4.0000000 3.2499664 2.0968930 -1.00000 0.00000 0.00000
+p 4.0000000 4.4750392 3.4702914 -1.00000 0.00000 0.00000
+p 4.0000000 7.3999552 1.1625241 -1.00000 0.00000 0.00000
+p 4.0000000 4.7297109 9.6749496 -1.00000 0.00000 0.00000
+p 4.0000000 2.3780990 7.8500560 -1.00000 0.00000 0.00000
+p 4.0000000 8.6859089 5.7750617 -1.00000 0.00000 0.00000
+p 4.0000000 3.5000673 1.1062139 -1.00000 0.00000 0.00000
+p 4.0000000 1.4250729 6.2733984 -1.00000 0.00000 0.00000
+p 4.0000000 8.8093386 8.9500785 -1.00000 0.00000 0.00000
+p 4.0000000 5.7171485 6.8750841 -1.00000 0.00000 0.00000
+p 4.0000000 7.5750416 5.3999103 -1.00000 0.00000 0.00000
+p 4.0000000 7.2749047 1.6578636 -1.00000 0.00000 0.00000
+p 4.0000000 0.4501009 3.9093209 -1.00000 0.00000 0.00000
+p 4.0000000 2.0248935 0.7234946 -1.00000 0.00000 0.00000
+p 4.0000000 9.0561981 5.9001121 -1.00000 0.00000 0.00000
+p 4.0000000 4.2359920 6.3748823 -1.00000 0.00000 0.00000
+p 9.5996893 10.0000000 7.5250056 -0.00000 1.00000 0.00000
+p 7.6206214 10.0000000 4.3499888 -0.00000 1.00000 0.00000
+p 6.0250101 10.0000000 4.9765703 -0.00000 1.00000 0.00000
+p 4.7800135 10.0000000 8.0687604 -0.00000 1.00000 0.00000
+p 4.7049832 10.0000000 8.4390495 -0.00000 1.00000 0.00000
+p 8.7418642 10.0000000 3.2499664 -0.00000 1.00000 0.00000
+p 7.9178251 10.0000000 4.4750392 -0.00000 1.00000 0.00000
+p 9.3024856 10.0000000 7.3999552 -0.00000 1.00000 0.00000
+p 4.1950303 10.0000000 4.7297109 -0.00000 1.00000 0.00000
+p 5.2899664 10.0000000 2.3780990 -0.00000 1.00000 0.00000
+p 6.5349630 10.0000000 8.6859089 -0.00000 1.00000 0.00000
+p 9.3362717 10.0000000 3.5000673 -0.00000 1.00000 0.00000
+p 6.2359610 10.0000000 1.4250729 -0.00000 1.00000 0.00000
+p 10.0000000 -8.6656310 7.5250056 1.00000 0.00000 -0.00000
+p 10.0000000 -2.0687380 4.3499888 1.00000 0.00000 -0.00000
+p 10.0000000 3.2499664 4.9765703 1.00000 0.00000 -0.00000
+p 10.0000000 7.3999552 8.0687604 1.00000 0.00000 -0.00000
+p 10.0000000 7.6500560 8.4390495 1.00000 0.00000 -0.00000
+p 10.0000000 -5.8062139 3.2499664 1.00000 0.00000 -0.00000
+p 10.0000000 -3.0594171 4.4750392 1.00000 0.00000 -0.00000
+p 10.0000000 -7.6749519 7.3999552 1.00000 0.00000 -0.00000
+p 10.0000000 9.3498991 4.7297109 1.00000 0.00000 -0.00000
+p 10.0000000 5.7001121 2.3780990 1.00000 0.00000 -0.00000
+p 10.0000000 1.5501233 8.6859089 1.00000 0.00000 -0.00000
+p 10.0000000 -7.7875722 3.5000673 1.00000 0.00000 -0.00000
+p 10.0000000 2.5467968 1.4250729 1.00000 0.00000 -0.00000
+p 10.0000000 7.9001569 8.8093386 1.00000 0.00000 -0.00000
+p 10.0000000 3.7501681 5.7171485 1.00000 0.00000 -0.00000
+p 10.0000000 0.7998206 7.5750416 1.00000 0.00000 -0.00000
+p 10.0000000 -6.6842727 7.2749047 1.00000 0.00000 -0.00000
+p 10.0000000 -2.1813583 0.4501009 1.00000 0.00000 -0.00000
+p 10.0000000 -8.5530107 2.0248935 1.00000 0.00000 -0.00000
+p 10.0000000 1.8002242 9.0561981 1.00000 0.00000 -0.00000
+p 10.0000000 2.7497646 4.2359920 1.00000 0.00000 -0.00000
+p 10.0000000 6.8997534 7.3281821 1.00000 0.00000 -0.00000
+p 10.0000000 6.5095134 0.9248711 1.00000 0.00000 -0.00000
+p 10.0000000 -3.8248556 2.9998655 1.00000 0.00000 -0.00000
+p 10.0000000 0.5497198 7.2047524 1.00000 0.00000 -0.00000
+p 10.0000000 -4.2997086 9.3030575 1.00000 0.00000 -0.00000
+p 10.0000000 8.8496973 3.9891326 1.00000 0.00000 -0.00000
+p 10.0000000 -7.5623316 1.8998431 1.00000 0.00000 -0.00000
+p 10.0000000 0.9032994 3.9748375 1.00000 0.00000 -0.00000
+p 10.0000000 -9.4310695 6.0498319 1.00000 0.00000 -0.00000
+p 10.0000000 6.6496525 6.9578930 1.00000 0.00000 -0.00000
+p 10.0000000 8.4003587 9.5499169 1.00000 0.00000 -0.00000
+p 10.0000000 4.2503699 6.4577268 1.00000 0.00000 -0.00000
+p 10.0000000 -6.0314545 4.8501906 1.00000 0.00000 -0.00000
+p 10.0000000 -4.7029145 7.0248038 1.00000 0.00000 -0.00000
+p 10.0000000 8.5995965 3.6188435 1.00000 0.00000 -0.00000
+p 10.0000000 6.4504148 3.4889664 1.00000 0.00000 -0.00000
+p 10.0000000 2.3004260 9.7967763 1.00000 0.00000 -0.00000
+p 10.0000000 -8.4403904 5.9247814 1.00000 0.00000 -0.00000
+p 10.0000000 -0.4252406 1.8002242 1.00000 0.00000 -0.00000
+p 10.0000000 -8.8908716 9.1252298 1.00000 0.00000 -0.00000
+end
+case longer_shape_of_spline
+why One side of the longer spline wall, with its spline face.
+param at -10 -10 0
+param size 20 20 10
+param tools 0 10 -3 0 -1 2 1 -2 3 1 3 6
+param extend 1
+param part 1
+kind solid
+how openscad extrapolated from 48, 96 and 192 facets
+wider area 0.0001 OpenCascade integrates the area of the spline wall adaptively and is off by 6e-5; the length of the curve (formula) and OpenSCAD agree
+value opencascade box 0 -6.15128050775772 -10.000000100000117 -1.0000000177635683e-07 10.0000001 10.0000001 10.0000001
+value opencascade area 0 1086.8907430890688
+value opencascade volume 0 2071.22331956024
+value opencascade centre 0 3.7185036917881074 -2.496664939132722 4.999999999999999
+value opencascade inertia 0 72858.00688427544 56634.56832701314 94972.18655109082 -20672.76891139042 7.275957614183426e-12 -7.275957614183426e-12
+count opencascade bodies 1
+count opencascade cavities 0
+count opencascade faces 6
+count opencascade edges 12
+value openscad volume 0.000262 2071.2229528081275
+value openscad area 0.00013 1086.9552743584134
+value openscad centre 6.27e-07 3.7185069460361286 -2.496662833146998 5.0
+value openscad box 1.19e-06 -6.15128 -10.0 0.0 10.0 10.0 10.0
+value openscad inertia 0.0131 72858.01647484004 56634.511159544534 94972.14508758248 -20672.757074252404 -1.3539110488384904e-12 -1.200939244068449e-12
+value openscad points 0.000331 0.00033071058880695047
+count openscad bodies 1
+count openscad cavities 0
+value formula volume 0 2071.2233194957093
+value formula area 0 1086.955393930136
+face 267.304538 -0.3251342 0.0504165 5.0000000
+face 207.122332 3.7185037 -2.4966649 10.0000000
+face 207.122332 3.7185037 -2.4966649 0.0000000
+face 200 10.0000000 0.0000000 5.0000000
+face 161.512804 1.9243598 -10.0000000 5.0000000
+face 43.8287371 7.8085631 10.0000000 5.0000000
+p 6.0025672 -10.0000000 0.6671845 0.00000 -1.00000 -0.00000
+p 0.8745085 -10.0000000 3.9656310 0.00000 -1.00000 -0.00000
+p 7.4132861 -10.0000000 4.9765703 0.00000 -1.00000 -0.00000
+p -0.9323785 -10.0000000 8.0687604 0.00000 -1.00000 -0.00000
+p -1.7324153 -10.0000000 8.4390495 0.00000 -1.00000 -0.00000
+p -0.9021686 -10.0000000 2.0968930 0.00000 -1.00000 -0.00000
+p 1.0764809 -10.0000000 3.4702914 0.00000 -1.00000 -0.00000
+p 5.8005947 -10.0000000 1.1625241 0.00000 -1.00000 -0.00000
+p 2.8859094 -10.0000000 4.7297109 0.00000 -1.00000 -0.00000
+p 9.6315003 -10.0000000 2.3780990 0.00000 -1.00000 -0.00000
+p 2.7949613 -10.0000000 8.6859089 0.00000 -1.00000 -0.00000
+p -0.4982236 -10.0000000 1.1062139 0.00000 -1.00000 -0.00000
+p -3.8496053 -10.0000000 6.2733984 0.00000 -1.00000 -0.00000
+p -2.5324522 -10.0000000 8.8093386 0.00000 -1.00000 -0.00000
+p 5.8132124 -10.0000000 5.7171485 0.00000 -1.00000 -0.00000
+p 5.1950718 -10.0000000 7.5750416 0.00000 -1.00000 -0.00000
+p 5.5986222 -10.0000000 1.6578636 0.00000 -1.00000 -0.00000
+p -5.4243098 -10.0000000 3.9093209 0.00000 -1.00000 -0.00000
+p -2.8808181 -10.0000000 0.7234946 0.00000 -1.00000 -0.00000
+p 1.9949245 -10.0000000 9.0561981 0.00000 -1.00000 -0.00000
+p 9.0133597 -10.0000000 4.2359920 0.00000 -1.00000 -0.00000
+p 0.6676952 -10.0000000 7.3281821 0.00000 -1.00000 -0.00000
+p -4.6574952 -10.0000000 8.2547567 0.00000 -1.00000 -0.00000
+p -1.3061135 -10.0000000 3.0875722 0.00000 -1.00000 -0.00000
+p 5.9951086 -10.0000000 7.2047524 0.00000 -1.00000 -0.00000
+p 6.5223011 -10.0000000 9.3030575 0.00000 -1.00000 -0.00000
+p 4.4859831 -10.0000000 3.9891326 0.00000 -1.00000 -0.00000
+p -3.0827906 -10.0000000 1.2188342 0.00000 -1.00000 -0.00000
+p 0.2685910 -10.0000000 5.4516497 0.00000 -1.00000 -0.00000
+p 3.6199727 -10.0000000 0.2844652 0.00000 -1.00000 -0.00000
+p 1.4677320 -10.0000000 6.9578930 0.00000 -1.00000 -0.00000
+p -4.1325258 -10.0000000 9.5499169 0.00000 -1.00000 -0.00000
+p 4.2131388 -10.0000000 6.4577268 0.00000 -1.00000 -0.00000
+p 1.6823984 -10.0000000 1.9842727 0.00000 -1.00000 -0.00000
+p 5.1946772 -10.0000000 2.6485428 0.00000 -1.00000 -0.00000
+p 5.2860199 -10.0000000 3.6188435 0.00000 -1.00000 -0.00000
+p 0.7922390 -1.9804615 0.0000000 -0.00000 -0.00000 -1.00000
+p 0.9056404 -9.8210293 0.0000000 -0.00000 -0.00000 -1.00000
+p 7.0714070 3.6071814 0.0000000 -0.00000 -0.00000 -1.00000
+p 8.8741129 -4.7637492 0.0000000 -0.00000 -0.00000 -1.00000
+p 8.1415285 -6.8968259 0.0000000 -0.00000 -0.00000 -1.00000
+p 0.0119978 -5.2487804 0.0000000 -0.00000 -0.00000 -1.00000
+p 3.0035859 -4.9051284 0.0000000 -0.00000 -0.00000 -1.00000
+p 5.9353501 -9.2752192 0.0000000 -0.00000 -0.00000 -1.00000
+p 6.9274913 -2.1557801 0.0000000 -0.00000 -0.00000 -1.00000
+p 6.1556204 7.8761337 0.0000000 -0.00000 -0.00000 -1.00000
+p 4.3659800 -5.3979487 0.0000000 -0.00000 -0.00000 -1.00000
+p -1.3503964 -4.7559600 0.0000000 -0.00000 -0.00000 -1.00000
+p -2.5441155 -0.9040493 0.0000000 -0.00000 -0.00000 -1.00000
+p 9.3058602 -6.2748648 0.0000000 -0.00000 -0.00000 -1.00000
+p 7.5031543 2.0960658 0.0000000 -0.00000 -0.00000 -1.00000
+p 5.4016602 -1.7007131 0.0000000 -0.00000 -0.00000 -1.00000
+p 2.1546331 -2.4732819 0.0000000 -0.00000 -0.00000 -1.00000
+p 0.8609505 -7.6806269 0.0000000 -0.00000 -0.00000 -1.00000
+p -2.5897899 -8.3838508 0.0000000 -0.00000 -0.00000 -1.00000
+p 9.4497760 -0.5119033 0.0000000 -0.00000 -0.00000 -1.00000
+p 6.7127815 7.5323676 0.0000000 -0.00000 -0.00000 -1.00000
+p 6.4307035 -5.8334736 0.0000000 -0.00000 -0.00000 -1.00000
+p 7.9397210 -8.8154359 0.0000000 -0.00000 -0.00000 -1.00000
+p -2.9345928 -2.0162580 0.0000000 -0.00000 -0.00000 -1.00000
+p 8.3704077 3.2658856 0.0000000 -0.00000 -0.00000 -1.00000
+p 9.5936917 5.2510582 0.0000000 -0.00000 -0.00000 -1.00000
+p 5.7474859 -2.0975597 0.0000000 -0.00000 -0.00000 -1.00000
+p -2.2983933 -5.8388426 0.0000000 -0.00000 -0.00000 -1.00000
+p 5.7283741 -5.8907691 0.0000000 -0.00000 -0.00000 -1.00000
+p 3.7655860 -9.1916681 0.0000000 -0.00000 -0.00000 -1.00000
+p 8.2264919 -2.4970758 0.0000000 -0.00000 -0.00000 -1.00000
+p 4.6466038 4.1917579 0.0000000 -0.00000 -0.00000 -1.00000
+p 4.7623620 -3.6137640 0.0000000 -0.00000 -0.00000 -1.00000
+p 0.9599947 -4.1658979 0.0000000 -0.00000 -0.00000 -1.00000
+p -0.7938610 -1.2363645 0.0000000 -0.00000 -0.00000 -1.00000
+p 6.2798703 0.1108933 0.0000000 -0.00000 -0.00000 -1.00000
+p 6.2041537 2.4373615 0.0000000 -0.00000 -0.00000 -1.00000
+p 7.5433348 -4.7418757 0.0000000 -0.00000 -0.00000 -1.00000
+p -0.1557579 -3.0633441 0.0000000 -0.00000 -0.00000 -1.00000
+p 3.1713416 -7.0905647 0.0000000 -0.00000 -0.00000 -1.00000
+p 8.6096443 -9.8731068 0.0000000 -0.00000 -0.00000 -1.00000
+p 8.1507753 -0.1706076 0.0000000 -0.00000 -0.00000 -1.00000
+p 7.9386604 4.7770012 0.0000000 -0.00000 -0.00000 -1.00000
+p 7.4418156 -6.5705169 0.0000000 -0.00000 -0.00000 -1.00000
+p -1.1826407 -6.9413964 0.0000000 -0.00000 -0.00000 -1.00000
+p -3.9188191 -3.4755700 0.0000000 -0.00000 -0.00000 -1.00000
+p 10.0000000 -8.6656310 7.5250056 1.00000 0.00000 -0.00000
+p 10.0000000 -2.0687380 4.3499888 1.00000 0.00000 -0.00000
+p 10.0000000 3.2499664 4.9765703 1.00000 0.00000 -0.00000
+p 10.0000000 7.3999552 8.0687604 1.00000 0.00000 -0.00000
+p 10.0000000 7.6500560 8.4390495 1.00000 0.00000 -0.00000
+p 10.0000000 -5.8062139 3.2499664 1.00000 0.00000 -0.00000
+p 10.0000000 -3.0594171 4.4750392 1.00000 0.00000 -0.00000
+p 10.0000000 -7.6749519 7.3999552 1.00000 0.00000 -0.00000
+p 10.0000000 9.3498991 4.7297109 1.00000 0.00000 -0.00000
+p 10.0000000 5.7001121 2.3780990 1.00000 0.00000 -0.00000
+p 10.0000000 1.5501233 8.6859089 1.00000 0.00000 -0.00000
+p 10.0000000 -7.7875722 3.5000673 1.00000 0.00000 -0.00000
+p 10.0000000 2.5467968 1.4250729 1.00000 0.00000 -0.00000
+p 10.0000000 7.9001569 8.8093386 1.00000 0.00000 -0.00000
+p 10.0000000 3.7501681 5.7171485 1.00000 0.00000 -0.00000
+p 10.0000000 0.7998206 7.5750416 1.00000 0.00000 -0.00000
+p 10.0000000 -6.6842727 7.2749047 1.00000 0.00000 -0.00000
+p 10.0000000 -2.1813583 0.4501009 1.00000 0.00000 -0.00000
+p 10.0000000 -8.5530107 2.0248935 1.00000 0.00000 -0.00000
+p 10.0000000 1.8002242 9.0561981 1.00000 0.00000 -0.00000
+p 10.0000000 2.7497646 4.2359920 1.00000 0.00000 -0.00000
+p 10.0000000 6.8997534 7.3281821 1.00000 0.00000 -0.00000
+p 10.0000000 6.5095134 0.9248711 1.00000 0.00000 -0.00000
+p 10.0000000 -3.8248556 2.9998655 1.00000 0.00000 -0.00000
+p 10.0000000 0.5497198 7.2047524 1.00000 0.00000 -0.00000
+p 10.0000000 -4.2997086 9.3030575 1.00000 0.00000 -0.00000
+p 10.0000000 8.8496973 3.9891326 1.00000 0.00000 -0.00000
+p 10.0000000 -7.5623316 1.8998431 1.00000 0.00000 -0.00000
+p 10.0000000 0.9032994 3.9748375 1.00000 0.00000 -0.00000
+p 10.0000000 -9.4310695 6.0498319 1.00000 0.00000 -0.00000
+p 10.0000000 6.6496525 6.9578930 1.00000 0.00000 -0.00000
+p 10.0000000 8.4003587 9.5499169 1.00000 0.00000 -0.00000
+p 10.0000000 4.2503699 6.4577268 1.00000 0.00000 -0.00000
+p 10.0000000 -6.0314545 4.8501906 1.00000 0.00000 -0.00000
+p 10.0000000 -4.7029145 7.0248038 1.00000 0.00000 -0.00000
+p 10.0000000 8.5995965 3.6188435 1.00000 0.00000 -0.00000
+p 10.0000000 6.4504148 3.4889664 1.00000 0.00000 -0.00000
+p 10.0000000 2.3004260 9.7967763 1.00000 0.00000 -0.00000
+p 10.0000000 -8.4403904 5.9247814 1.00000 0.00000 -0.00000
+p 10.0000000 -0.4252406 1.8002242 1.00000 0.00000 -0.00000
+p 10.0000000 -8.8908716 9.1252298 1.00000 0.00000 -0.00000
+p 10.0000000 4.5004708 6.8280159 1.00000 0.00000 -0.00000
+p 10.0000000 0.0495180 6.4641742 1.00000 0.00000 -0.00000
+p 10.0000000 4.1995068 9.5563643 1.00000 0.00000 -0.00000
+p 10.0000000 -5.1533957 0.8252522 1.00000 0.00000 -0.00000
+p 0.7922390 -1.9804615 10.0000000 0.00000 0.00000 1.00000
+p 0.9056404 -9.8210293 10.0000000 0.00000 0.00000 1.00000
+p 7.0714070 3.6071814 10.0000000 0.00000 0.00000 1.00000
+p 8.8741129 -4.7637492 10.0000000 0.00000 0.00000 1.00000
+p 8.1415285 -6.8968259 10.0000000 0.00000 0.00000 1.00000
+p 0.0119978 -5.2487804 10.0000000 0.00000 0.00000 1.00000
+p 3.0035859 -4.9051284 10.0000000 0.00000 0.00000 1.00000
+p 5.9353501 -9.2752192 10.0000000 0.00000 0.00000 1.00000
+p 6.9274913 -2.1557801 10.0000000 0.00000 0.00000 1.00000
+p 6.1556204 7.8761337 10.0000000 0.00000 0.00000 1.00000
+p 4.3659800 -5.3979487 10.0000000 0.00000 0.00000 1.00000
+p -1.3503964 -4.7559600 10.0000000 0.00000 0.00000 1.00000
+p -2.5441155 -0.9040493 10.0000000 0.00000 0.00000 1.00000
+p 9.3058602 -6.2748648 10.0000000 0.00000 0.00000 1.00000
+p 7.5031543 2.0960658 10.0000000 0.00000 0.00000 1.00000
+p 5.4016602 -1.7007131 10.0000000 0.00000 0.00000 1.00000
+p 2.1546331 -2.4732819 10.0000000 0.00000 0.00000 1.00000
+p 0.8609505 -7.6806269 10.0000000 0.00000 0.00000 1.00000
+p -2.5897899 -8.3838508 10.0000000 0.00000 0.00000 1.00000
+p 9.4497760 -0.5119033 10.0000000 0.00000 0.00000 1.00000
+p 6.7127815 7.5323676 10.0000000 0.00000 0.00000 1.00000
+p 6.4307035 -5.8334736 10.0000000 0.00000 0.00000 1.00000
+p 7.9397210 -8.8154359 10.0000000 0.00000 0.00000 1.00000
+p -2.9345928 -2.0162580 10.0000000 0.00000 0.00000 1.00000
+p 8.3704077 3.2658856 10.0000000 0.00000 0.00000 1.00000
+p 9.5936917 5.2510582 10.0000000 0.00000 0.00000 1.00000
+p 5.7474859 -2.0975597 10.0000000 0.00000 0.00000 1.00000
+p -2.2983933 -5.8388426 10.0000000 0.00000 0.00000 1.00000
+p 5.7283741 -5.8907691 10.0000000 0.00000 0.00000 1.00000
+p 3.7655860 -9.1916681 10.0000000 0.00000 0.00000 1.00000
+p 8.2264919 -2.4970758 10.0000000 0.00000 0.00000 1.00000
+p 4.6466038 4.1917579 10.0000000 0.00000 0.00000 1.00000
+p 4.7623620 -3.6137640 10.0000000 0.00000 0.00000 1.00000
+p 0.9599947 -4.1658979 10.0000000 0.00000 0.00000 1.00000
+p -0.7938610 -1.2363645 10.0000000 0.00000 0.00000 1.00000
+p 6.2798703 0.1108933 10.0000000 0.00000 0.00000 1.00000
+p 6.2041537 2.4373615 10.0000000 0.00000 0.00000 1.00000
+p 7.5433348 -4.7418757 10.0000000 0.00000 0.00000 1.00000
+p -0.1557579 -3.0633441 10.0000000 0.00000 0.00000 1.00000
+p 3.1713416 -7.0905647 10.0000000 0.00000 0.00000 1.00000
+p 8.6096443 -9.8731068 10.0000000 0.00000 0.00000 1.00000
+p 8.1507753 -0.1706076 10.0000000 0.00000 0.00000 1.00000
+p 7.9386604 4.7770012 10.0000000 0.00000 0.00000 1.00000
+p 7.4418156 -6.5705169 10.0000000 0.00000 0.00000 1.00000
+p -1.1826407 -6.9413964 10.0000000 0.00000 0.00000 1.00000
+p -3.9188191 -3.4755700 10.0000000 0.00000 0.00000 1.00000
+p 5.1453440 7.4970735 0.9364581 -0.97927 0.20258 0.00000
+p -4.3106294 -2.3050011 9.4728594 -0.93430 0.35650 0.00000
+p -5.0825645 -4.7947088 2.6747841 -0.96813 0.25044 0.00000
+p 4.9914856 6.7760954 6.4082089 -0.97659 0.21513 0.00000
+p -5.7411329 -7.7376330 9.2444790 -0.98130 0.19249 0.00000
+p -3.8886761 -1.3257883 1.9882235 -0.89717 0.44168 0.00000
+p 3.6305202 2.1927742 9.8686537 -0.91754 0.39765 0.00000
+p 1.0873975 -0.1561214 1.1756958 0.07071 0.99750 -0.00000
+p 5.3141408 8.3409683 0.1902994 -0.98178 0.19002 0.00000
+p -4.9067868 -4.1419546 1.6122149 -0.96280 0.27020 0.00000
+p 4.8699272 6.2381073 8.3050845 -0.97416 0.22587 0.00000
+p -4.9308691 -4.2282564 9.8060573 -0.96359 0.26737 0.00000
+p -2.3336077 0.4621636 9.9472195 -0.38235 0.92402 0.00000
+p -4.3623196 -2.4424461 2.2920616 -0.93764 0.34761 0.00000
+p 4.5720338 5.0334532 5.9771116 -0.96675 0.25574 0.00000
+p -5.4451775 -6.3144984 6.6087503 -0.97644 0.21580 0.00000
+p -2.0443328 0.5515476 5.3888149 -0.20480 0.97880 0.00000
+p 4.0403754 3.2597255 9.9694376 -0.94569 0.32507 0.00000
+p -2.4215669 0.4227886 8.8513909 -0.43418 0.90083 0.00000
+p -6.0289511 -9.2887246 6.4068902 -0.98488 0.17323 0.00000
+p -2.4741404 0.3963473 5.7398332 -0.46419 0.88574 0.00000
+p 4.5405310 4.9152235 6.5822601 -0.96582 0.25922 0.00000
+p -4.1470511 -1.8957461 9.3785157 -0.92219 0.38673 0.00000
+p -4.6486587 -3.2773971 3.8689689 -0.95283 0.30350 0.00000
+p 3.8832028 2.8212958 4.7288933 -0.93653 0.35060 0.00000
+p 4.3752464 4.3226714 3.9965726 -0.96038 0.27870 0.00000
+p -4.6184008 -3.1831332 7.3426663 -0.95146 0.30778 0.00000
+p -3.0528817 -0.0542889 2.0400184 -0.72525 0.68849 0.00000
+p 2.4237541 0.3178161 3.6378502 -0.66385 0.74786 0.00000
+p -0.6717876 0.3774777 7.5718206 0.32993 0.94401 -0.00000
+p -5.6369932 -7.2174723 8.9007070 -0.97974 0.20025 0.00000
+p 1.2095898 -0.1611200 3.8083339 0.01003 0.99995 -0.00000
+p 4.6507340 5.3363597 5.1197840 -0.96894 0.24731 0.00000
+p -4.1296176 -1.8543885 7.9639860 -0.92075 0.39015 0.00000
+p -3.5897543 -0.7760047 3.9962203 -0.85555 0.51772 0.00000
+p -5.9327482 -8.7514013 6.8960218 -0.98379 0.17934 0.00000
+p 4.2210950 3.8110167 2.9000422 -0.95432 0.29880 0.00000
+p -4.2422704 -2.1292704 8.1102519 -0.92954 0.36873 0.00000
+p 0.0033707 0.1237365 4.0606553 0.35089 0.93642 -0.00000
+p 3.8348054 2.6937475 5.8032947 -0.93333 0.35901 0.00000
+p 0.0401383 0.1100192 7.6396012 0.34813 0.93744 -0.00000
+p -5.4129643 -6.1697185 7.7252548 -0.97582 0.21859 0.00000
+p 3.9599218 3.0306301 7.4377202 -0.94122 0.33780 0.00000
+p 4.4557657 4.6055594 3.1313430 -0.96315 0.26896 0.00000
+p -3.9102593 -1.3699378 7.4114298 -0.89959 0.43673 0.00000
+p -3.6043065 -0.8001816 2.8435785 -0.85798 0.51369 0.00000
+p -6.0951367 -9.6696238 6.3953028 -0.98558 0.16920 0.00000
+p 3.9037377 2.8764632 1.8192830 -0.93783 0.34711 0.00000
+p -5.5504469 -6.8013147 5.7461222 -0.97833 0.20706 0.00000
+p 2.8620777 0.8040552 8.6095488 -0.80197 0.59736 0.00000
+p 3.8477774 2.7275953 3.7081968 -0.93421 0.35673 0.00000
+p 0.4598831 -0.0327903 7.5355745 0.28602 0.95822 -0.00000
+p -5.6804550 -7.4319592 3.9573522 -0.98041 0.19696 0.00000
+p 4.2155704 3.7933968 8.1392114 -0.95408 0.29956 0.00000
+p 5.4522994 9.0740681 6.1045072 -0.98356 0.18057 0.00000
+p -4.3027979 -2.2845214 4.7342046 -0.93377 0.35787 0.00000
+p -3.3572602 -0.4238220 2.0645922 -0.80981 0.58669 0.00000
+p -3.2101591 -0.2328011 9.7721861 -0.77292 0.63451 0.00000
+p 5.1318588 7.4320635 3.2843433 -0.97905 0.20364 0.00000
+p -5.9113614 -8.6345499 4.4568701 -0.98353 0.18074 0.00000
+p 6.4094665 10.0000000 7.5250056 -0.00000 1.00000 0.00000
+p 6.3553689 10.0000000 4.3499888 -0.00000 1.00000 0.00000
+p 9.2980593 10.0000000 4.9765703 -0.00000 1.00000 0.00000
+p 7.0333476 10.0000000 8.0687604 -0.00000 1.00000 0.00000
+p 6.8162466 10.0000000 8.4390495 -0.00000 1.00000 0.00000
+p 7.6565390 10.0000000 3.2499664 -0.00000 1.00000 0.00000
+p 6.5176619 10.0000000 4.4750392 -0.00000 1.00000 0.00000
+p 6.2471735 10.0000000 7.3999552 -0.00000 1.00000 0.00000
+p 8.0694930 10.0000000 4.7297109 -0.00000 1.00000 0.00000
+p 9.9000025 10.0000000 2.3780990 -0.00000 1.00000 0.00000
+end
+case together_angle
+why Two walls that each end inside divide the block only together.
+param at -10 -10 0
+param size 20 20 10
+param tools 0 0 4 -11 4 6 -1 11
+param tools 1 0 -11 6 4 6 -1 11
+param extend 0
+kind numbers
+how openscad exact
+value opencascade parts 0 2.0
+value opencascade x1 0 -3.0000000000000004
+value opencascade y1 0 -2.0
+value opencascade z1 0 5.0
+value opencascade area1 0 1048.0
+value opencascade f1 0 6.0
+value opencascade e1 0 12.0
+value opencascade volume1 0 2240.0
+value opencascade c1 0 0.0
+value opencascade x2 0 3.8181818181818175
+value opencascade y2 0 2.5454545454545454
+value opencascade z2 0 4.999999999999999
+value opencascade area2 0 1152.0
+value opencascade f2 0 8.0
+value opencascade e2 0 18.0
+value opencascade volume2 0 1760.0
+value opencascade c2 0 0.0
+value openscad parts 0 2.0
+value openscad volume1 0 2240.0
+value openscad area1 0 1048.0
+value openscad x1 0 -3.0
+value openscad y1 0 -2.0
+value openscad z1 0 5.0
+value openscad volume2 0 1760.0
+value openscad area2 0 1152.0
+value openscad x2 0 3.81818181818182
+value openscad y2 0 2.5454545454545454
+value openscad z2 0 5.0
+value formula parts 0 2.0
+value formula volume1 0 2240.0
+value formula volume2 0 1760.0
+end
+case together_one_alone
+why One wall of them alone ends inside and divides nothing.
+param at -10 -10 0
+param size 20 20 10
+param tools 0 0 4 -11 4 6 -1 11
+param extend 0
+kind numbers
+how openscad exact
+value opencascade parts 0 1.0
+value opencascade x1 0 0.0
+value opencascade y1 0 7.105427357601003e-17
+value opencascade z1 0 5.0
+value opencascade area1 0 1600.0
+value opencascade f1 0 6.0
+value opencascade e1 0 12.0
+value opencascade volume1 0 3999.999999999999
+value opencascade c1 0 0.0
+value openscad parts 0 1.0
+value openscad volume1 0 4000.0
+value openscad area1 0 1600.0
+value openscad x1 0 0.0
+value openscad y1 0 0.0
+value openscad z1 0 5.0
+value formula parts 0 1.0
+value formula volume1 0 4000.0
+end
+case together_four_walls
+why Four walls that stick out beyond each other enclose a chimney.
+param at -10 -10 0
+param size 20 20 10
+param tools 0 0 -3 -6 -3 6 -1 11
+param tools 1 0 3 -6 3 6 -1 11
+param tools 2 0 -6 -2 6 -2 -1 11
+param tools 3 0 -6 2 6 2 -1 11
+param extend 0
+kind numbers
+how openscad exact
+value opencascade parts 0 2.0
+value opencascade x1 0 4.429081215259934e-19
+value opencascade y1 0 7.36999114219253e-17
+value opencascade z1 0 5.0
+value opencascade area1 0 1752.0
+value opencascade f1 0 10.0
+value opencascade e1 0 24.0
+value opencascade volume1 0 3759.999999999999
+value opencascade c1 0 0.0
+value opencascade x2 0 0.0
+value opencascade y2 0 1.8503717077085942e-18
+value opencascade z2 0 5.0
+value opencascade area2 0 247.99999999999997
+value opencascade f2 0 6.0
+value opencascade e2 0 12.0
+value opencascade volume2 0 240.0
+value opencascade c2 0 0.0
+value openscad parts 0 2.0
+value openscad volume1 0 3760.0
+value openscad area1 0 1752.0
+value openscad x1 0 0.0
+value openscad y1 0 0.0
+value openscad z1 0 5.0
+value openscad volume2 0 240.0
+value openscad area2 0 248.0
+value openscad x2 0 0.0
+value openscad y2 0 0.0
+value openscad z2 0 5.0
+value formula parts 0 2.0
+value formula volume1 0 3760.0
+value formula volume2 0 240.0
+end
+case together_crossing
+why Two walls right through that cross: four parts.
+param at -10 -10 0
+param size 20 20 10
+param tools 0 0 2 -11 2 11 -1 11
+param tools 1 0 -11 -4 11 -4 -1 11
+param extend 0
+kind numbers
+how openscad exact
+value opencascade parts 0 4.0
+value opencascade x1 0 -4.000000000000001
+value opencascade y1 0 3.0
+value opencascade z1 0 5.0
+value opencascade area1 0 856.0
+value opencascade f1 0 6.0
+value opencascade e1 0 12.0
+value opencascade volume1 0 1680.0
+value opencascade c1 0 0.0
+value opencascade x2 0 6.0
+value opencascade y2 0 3.0
+value opencascade z2 0 4.999999999999999
+value opencascade area2 0 664.0
+value opencascade f2 0 6.0
+value opencascade e2 0 12.0
+value opencascade volume2 0 1120.0
+value opencascade c2 0 0.0
+value opencascade x3 0 -4.0
+value opencascade y3 0 -7.0
+value opencascade z3 0 5.0
+value opencascade area3 0 504.0
+value opencascade f3 0 6.0
+value opencascade e3 0 12.0
+value opencascade volume3 0 720.0
+value opencascade c3 0 0.0
+value opencascade x4 0 6.0
+value opencascade y4 0 -7.0
+value opencascade z4 0 5.0
+value opencascade area4 0 376.0
+value opencascade f4 0 6.0
+value opencascade e4 0 12.0
+value opencascade volume4 0 480.0
+value opencascade c4 0 0.0
+value openscad parts 0 4.0
+value openscad volume1 0 1680.0
+value openscad area1 0 856.0
+value openscad x1 0 -4.0
+value openscad y1 0 3.0
+value openscad z1 0 5.0
+value openscad volume2 0 1120.0
+value openscad area2 0 664.0
+value openscad x2 0 6.0
+value openscad y2 0 3.0
+value openscad z2 0 5.0
+value openscad volume3 0 720.0
+value openscad area3 0 504.0
+value openscad x3 0 -4.0
+value openscad y3 0 -7.0
+value openscad z3 0 5.0
+value openscad volume4 0 480.0
+value openscad area4 0 376.0
+value openscad x4 0 6.0
+value openscad y4 0 -7.0
+value openscad z4 0 5.0
+value formula parts 0 4.0
+value formula volume1 0 1680.0
+value formula volume2 0 1120.0
+value formula volume3 0 720.0
+value formula volume4 0 480.0
+end
+case together_touching_ends
+why Walls that end exactly on each other, in a T.
+param at -10 -10 0
+param size 20 20 10
+param tools 0 0 2 -11 2 11 -1 11
+param tools 1 0 2 3 11 3 -1 11
+param extend 0
+kind numbers
+how openscad exact
+value opencascade parts 0 3.0
+value opencascade x1 0 -4.0
+value opencascade y1 0 6.661338147750939e-17
+value opencascade z1 0 5.0
+value opencascade area1 0 1120.0
+value opencascade f1 0 6.0
+value opencascade e1 0 12.0
+value opencascade volume1 0 2400.0
+value opencascade c1 0 0.0
+value opencascade x2 0 6.000000000000001
+value opencascade y2 0 -3.5000000000000004
+value opencascade z2 0 4.999999999999999
+value opencascade area2 0 628.0
+value opencascade f2 0 6.0
+value opencascade e2 0 12.0
+value opencascade volume2 0 1039.9999999999998
+value opencascade c2 0 0.0
+value opencascade x3 0 6.0
+value opencascade y3 0 6.5
+value opencascade z3 0 5.0
+value opencascade area3 0 412.0
+value opencascade f3 0 6.0
+value opencascade e3 0 12.0
+value opencascade volume3 0 560.0
+value opencascade c3 0 0.0
+value openscad parts 0 3.0
+value openscad volume1 0 2400.0
+value openscad area1 0 1120.0
+value openscad x1 0 -4.0
+value openscad y1 0 0.0
+value openscad z1 0 5.0
+value openscad volume2 0 1040.0
+value openscad area2 0 628.0
+value openscad x2 0 6.0
+value openscad y2 0 -3.5
+value openscad z2 0 5.0
+value openscad volume3 0 560.0
+value openscad area3 0 412.0
+value openscad x3 0 6.0
+value openscad y3 0 6.5
+value openscad z3 0 5.0
+value formula parts 0 3.0
+value formula volume1 0 2400.0
+value formula volume2 0 1040.0
+value formula volume3 0 560.0
+end
+case together_narrow_gap
+why Two walls that miss each other by 0.015625 mm leave one part.
+param at -10 -10 0
+param size 20 20 10
+param tools 0 0 4 -11 4 5.984375 -1 11
+param tools 1 0 -11 6 4 6 -1 11
+param extend 0
+kind numbers
+how openscad exact
+value opencascade parts 0 1.0
+value opencascade x1 0 0.0
+value opencascade y1 0 4.88498130835069e-17
+value opencascade z1 0 5.0
+value opencascade area1 0 1600.0
+value opencascade f1 0 6.0
+value opencascade e1 0 12.0
+value opencascade volume1 0 3999.999999999999
+value opencascade c1 0 0.0
+value openscad parts 0 1.0
+value openscad volume1 0 4000.0
+value openscad area1 0 1600.0
+value openscad x1 0 0.0
+value openscad y1 0 0.0
+value openscad z1 0 5.0
+value formula parts 0 1.0
+value formula volume1 0 4000.0
+end
+case together_two_halves_of_a_tube
+why Two half tubes make a full one.
+param at -10 -10 0
+param size 20 20 10
+param tools 0 1 0 0 5 0 180 -1 11
+param tools 1 1 0 0 5 180 360 -1 11
+param extend 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade parts 0 2.0
+value opencascade x1 0 6.454251238194685e-16
+value opencascade y1 0 1.2398138265949157e-16
+value opencascade z1 0 4.999999999999999
+value opencascade area1 0 1757.0796326794898
+value opencascade f1 0 7.0
+value opencascade e1 0 14.0
+value opencascade volume1 0 3214.6018366025514
+value opencascade c1 0 0.0
+value opencascade x2 0 1.3751304862789818e-15
+value opencascade y2 0 -6.281554939880728e-16
+value opencascade z2 0 5.0
+value opencascade area2 0 471.2388980384691
+value opencascade f2 0 3.0
+value opencascade e2 0 2.0
+value opencascade volume2 0 785.3981633974483
+value opencascade c2 0 0.0
+value openscad parts 2.38e-07 2.0
+value openscad volume1 0.000495 3214.6035285626035
+value openscad area1 0.000219 1757.0796380721692
+value openscad volume2 0.000128 785.3979285428718
+value openscad area2 5.96e-05 471.2388042187438
+value formula parts 0 2.0
+value formula volume1 0 3214.601836602552
+value formula volume2 0 785.3981633974482
+end
+case together_tube_and_wall
+why A tube and a wall through its axis: two half pins and two halves of the rest.
+param at -10 -10 0
+param size 20 20 10
+param tools 0 1 0 0 5 0 360 -1 11
+param tools 1 0 -11 0 11 0 -1 11
+param extend 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade parts 0 4.0
+value opencascade x1 0 -5.963595168833993e-10
+value opencascade y1 0 -5.70314280402606
+value opencascade z1 0 5.0
+value opencascade area1 0 978.5398163397448
+value opencascade f1 0 8.0
+value opencascade e1 0 18.0
+value opencascade volume1 0 1607.3009183011434
+value opencascade c1 0 0.0
+value opencascade x2 0 -5.963597779821758e-10
+value opencascade y2 0 5.7031428040260606
+value opencascade z2 0 4.999999999999999
+value opencascade area2 0 978.539816339745
+value opencascade f2 0 8.0
+value opencascade e2 0 18.0
+value opencascade volume2 0 1607.3009183011436
+value opencascade c2 0 0.0
+value opencascade x3 0 -1.0958319852590725e-12
+value opencascade y3 0 -2.1220659078900423
+value opencascade z3 0 5.0
+value opencascade area3 0 335.6194490192344
+value opencascade f3 0 4.0
+value opencascade e3 0 6.0
+value opencascade volume3 0 392.69908169872394
+value opencascade c3 0 0.0
+value opencascade x4 0 -1.0945179214226772e-12
+value opencascade y4 0 2.1220659078900415
+value opencascade z4 0 5.0
+value opencascade area4 0 335.6194490192345
+value opencascade f4 0 4.0
+value opencascade e4 0 6.0
+value opencascade volume4 0 392.6990816987241
+value opencascade c4 0 0.0
+value openscad parts 4.77e-07 4.0
+value openscad volume1 0.000506 1607.302812606204
+value openscad area1 0.000123 978.5399265742795
+value openscad volume2 0.00028 1607.3018298444028
+value openscad area2 0.000122 978.5398189532499
+value openscad volume3 6.42e-05 392.6989642714354
+value openscad area3 4.17e-05 335.61940210937206
+value openscad volume4 0.000102 392.69823571871126
+value openscad area4 5.73e-05 335.61911332356755
+value formula parts 0 4.0
+value formula volume1 0 1607.300918301276
+value formula volume2 0 1607.300918301276
+value formula volume3 0 392.6990816987241
+value formula volume4 0 392.6990816987241
+end
+case together_tangent_wall
+why A wall that touches a tube along a line.
+param at -10 -10 0
+param size 20 20 10
+param tools 0 1 0 0 5 0 360 -1 11
+param tools 1 0 5 -11 5 11 -1 11
+param extend 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade parts 0 3.0
+value opencascade x1 0 -3.386613284628105
+value opencascade y1 0 2.4223756913426274e-16
+value opencascade z1 0 5.000000000000003
+value opencascade area1 0 1457.0796326794903
+value opencascade f1 0 7.0
+value opencascade e1 0 16.0
+value opencascade volume1 0 2214.601836602551
+value opencascade c1 0 0.0
+value opencascade x2 0 7.500000000000001
+value opencascade y2 0 0.0
+value opencascade z2 0 5.0
+value opencascade area2 0 700.0
+value opencascade f2 0 6.0
+value opencascade e2 0 12.0
+value opencascade volume2 0 999.9999999999998
+value opencascade c2 0 0.0
+value opencascade x3 0 -2.1712586625457613e-16
+value opencascade y3 0 -4.727011046584001e-16
+value opencascade z3 0 4.999999999999999
+value opencascade area3 0 471.2388980384691
+value opencascade f3 0 3.0
+value opencascade e3 0 2.0
+value opencascade volume3 0 785.3981633974481
+value opencascade c3 0 0.0
+value openscad parts 3.58e-07 3.0
+value openscad volume1 0.000278 2214.602419327621
+value openscad area1 0.000184 1457.079638341821
+value openscad volume2 0.000119 1000.0
+value openscad area2 8.34e-05 700.0
+value openscad volume3 0.00016 785.3979265785754
+value openscad area3 7.23e-05 471.23880343988355
+value formula parts 0 3.0
+value formula volume1 0 2214.601836602552
+value formula volume2 0 1000.0
+value formula volume3 0 785.3981633974482
+end
+case together_solid_and_wall
+why A round pin as a tool beside a wall that ends in it.
+param at -10 -10 0
+param size 20 20 10
+param tools 0 4 0 0 -1 4 12
+param tools 1 0 0 0 11 0 -1 11
+param extend 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade parts 0 2.0
+value opencascade x1 0 -5.566757063794068e-16
+value opencascade y1 0 1.1614776673818788e-16
+value opencascade z1 0 4.999999999999998
+value opencascade area1 0 1750.7964473723102
+value opencascade f1 0 7.0
+value opencascade e1 0 14.0
+value opencascade volume1 0 3497.345175425633
+value opencascade c1 0 0.0
+value opencascade x2 0 -4.523455546970337e-16
+value opencascade y2 0 -4.840810014564843e-16
+value opencascade z2 0 5.0
+value opencascade area2 0 351.8583772020568
+value opencascade f2 0 3.0
+value opencascade e2 0 2.0
+value opencascade volume2 0 502.6548245743667
+value opencascade c2 0 0.0
+value openscad parts 2.38e-07 2.0
+value openscad volume1 0.000567 3497.3444284100547
+value openscad area1 0.000209 1750.7964933830394
+value openscad volume2 8.57e-05 502.6546980850137
+value openscad area2 4.51e-05 351.85832034619597
+value formula parts 0 2.0
+value formula volume1 0 3497.345175425633
+value formula volume2 0 502.6548245743669
+end
+case together_two_balls
+why Two balls that cross, as tools: round on round.
+param at -10 -10 0
+param size 20 20 10
+param tools 0 5 -2 0 5 4
+param tools 1 5 2 0 5 4
+param extend 0
+kind numbers
+cannot openscad the facets of two crossing balls do not reach the limit in time
+value opencascade parts 0 4.0
+value opencascade x1 0 3.525063304675062e-16
+value opencascade y1 0 -6.296081089428784e-17
+value opencascade z1 0 4.999999999999999
+value opencascade area1 0 1901.5928947446196
+value opencascade f1 0 8.0
+value opencascade e1 0 13.0
+value opencascade volume1 0 3547.6106578830695
+value opencascade c1 0 1.0
+value opencascade x2 0 -2.9090909090909456
+value opencascade y2 0 3.24010389218761e-16
+value opencascade z2 0 4.999999999999994
+value opencascade area2 0 201.06192982974076
+value opencascade f2 0 2.0
+value opencascade e2 0 1.0
+value opencascade volume2 0 184.30676901059832
+value opencascade c2 0 0.0
+value opencascade x3 0 2.909090909090943
+value opencascade y3 0 3.568124331281407e-16
+value opencascade z3 0 4.9999999999999964
+value opencascade area3 0 201.06192982974073
+value opencascade f3 0 2.0
+value opencascade e3 0 1.0
+value opencascade volume3 0 184.3067690105986
+value opencascade c3 0 0.0
+value opencascade x4 0 -1.696295830113861e-16
+value opencascade y4 0 2.327166237421277e-16
+value opencascade z4 0 4.999999999999998
+value opencascade area4 0 100.53096491487415
+value opencascade f4 0 2.0
+value opencascade e4 0 1.0
+value opencascade volume4 0 83.77580409572855
+value opencascade c4 0 0.0
+value formula parts 0 4.0
+value formula volume1 0 3547.61065788307
+value formula volume2 0 184.3067690106012
+value formula volume3 0 184.3067690106012
+value formula volume4 0 83.77580409572782
+end
+case together_far_away
+why The two walls in an angle about 5000 mm from the origin.
+param at 4990 4990 5000
+param size 20 20 10
+param tools 0 0 5004 4989 5004 5006 4999 5011
+param tools 1 0 4989 5006 5004 5006 4999 5011
+param extend 0
+kind numbers
+how openscad exact
+value opencascade parts 0 2.0
+value opencascade x1 0 4996.999999999999
+value opencascade y1 0 4998.0
+value opencascade z1 0 5005.0
+value opencascade area1 0 1048.0
+value opencascade f1 0 6.0
+value opencascade e1 0 12.0
+value opencascade volume1 0 2240.0
+value opencascade c1 0 0.0
+value opencascade x2 0 5003.818181818181
+value opencascade y2 0 5002.545454545455
+value opencascade z2 0 5005.000000000001
+value opencascade area2 0 1152.0
+value opencascade f2 0 8.0
+value opencascade e2 0 18.0
+value opencascade volume2 0 1759.9999999999998
+value opencascade c2 0 0.0
+value openscad parts 0 2.0
+value openscad volume1 0 2240.0
+value openscad area1 0 1048.0
+value openscad x1 0 4997.0
+value openscad y1 0 4998.0
+value openscad z1 0 5005.0
+value openscad volume2 0 1760.0
+value openscad area2 0 1152.0
+value openscad x2 0 5003.818181818182
+value openscad y2 0 5002.545454545455
+value openscad z2 0 5005.0
+value formula parts 0 2.0
+value formula volume1 0 2240.0
+value formula volume2 0 1760.0
+end
+case together_empty_body
+why A body that is empty is refused.
+param tools 0 0 4 -11 4 6 -1 11
+kind refused
+refused split: there is no body
+end
+case together_shape_of_rest
+why The block around the four walls, with all its faces.
+param at -10 -10 0
+param size 20 20 10
+param tools 0 0 -3 -6 -3 6 -1 11
+param tools 1 0 3 -6 3 6 -1 11
+param tools 2 0 -6 -2 6 -2 -1 11
+param tools 3 0 -6 2 6 2 -1 11
+param extend 0
+param part 1
+kind solid
+how openscad exact
+value opencascade box 0 -10.0 -10.0 0.0 10.0 10.0 10.0
+value opencascade area 0 1752.0
+value opencascade volume 0 3759.999999999999
+value opencascade centre 0 4.429081215259934e-19 7.36999114219253e-17 5.0
+value opencascade inertia 0 164346.66666666666 163946.66666666666 265626.66666666674 1.8287916754285778e-13 3.055333763768431e-13 1.1968441936870861e-15
+count opencascade bodies 1
+count opencascade cavities 0
+count opencascade faces 10
+count opencascade edges 24
+value openscad volume 0.000835 3760.0
+value openscad area 0.000534 1752.0
+value openscad centre 1.91e-06 0.0 0.0 5.0
+value openscad box 4.77e-07 -10.0 -10.0 0.0 10.0 10.0 10.0
+value openscad inertia 0.334 164346.66666666666 163946.66666666666 265626.6666666667 0.0 0.0 0.0
+value openscad points 0 0.0
+count openscad bodies 1
+count openscad cavities 0
+count openscad faces 10
+count openscad edges 24
+face 376 0.0000000 0.0000000 0.0000000
+face 376 0.0000000 0.0000000 10.0000000
+face 200 -10.0000000 0.0000000 5.0000000
+face 200 0.0000000 -10.0000000 5.0000000
+face 200 0.0000000 10.0000000 5.0000000
+face 200 10.0000000 0.0000000 5.0000000
+face 60 -0.0000000 -2.0000000 5.0000000
+face 60 -0.0000000 2.0000000 5.0000000
+face 40 -3.0000000 -0.0000000 5.0000000
+face 40 3.0000000 -0.0000000 5.0000000
+p -10.0000000 -8.6656310 7.5250056 -1.00000 -0.00000 0.00000
+p -10.0000000 -2.0687380 4.3499888 -1.00000 -0.00000 0.00000
+p -10.0000000 3.2499664 4.9765703 -1.00000 -0.00000 0.00000
+p -10.0000000 7.3999552 8.0687604 -1.00000 -0.00000 0.00000
+p -10.0000000 7.6500560 8.4390495 -1.00000 -0.00000 0.00000
+p -10.0000000 -5.8062139 3.2499664 -1.00000 -0.00000 0.00000
+p -10.0000000 -3.0594171 4.4750392 -1.00000 -0.00000 0.00000
+p -10.0000000 -7.6749519 7.3999552 -1.00000 -0.00000 0.00000
+p -10.0000000 9.3498991 4.7297109 -1.00000 -0.00000 0.00000
+p -10.0000000 5.7001121 2.3780990 -1.00000 -0.00000 0.00000
+p -10.0000000 1.5501233 8.6859089 -1.00000 -0.00000 0.00000
+p -10.0000000 -7.7875722 3.5000673 -1.00000 -0.00000 0.00000
+p -10.0000000 2.5467968 1.4250729 -1.00000 -0.00000 0.00000
+p -10.0000000 7.9001569 8.8093386 -1.00000 -0.00000 0.00000
+p -10.0000000 3.7501681 5.7171485 -1.00000 -0.00000 0.00000
+p -10.0000000 0.7998206 7.5750416 -1.00000 -0.00000 0.00000
+p -10.0000000 -6.6842727 7.2749047 -1.00000 -0.00000 0.00000
+p -10.0000000 -2.1813583 0.4501009 -1.00000 -0.00000 0.00000
+p -10.0000000 -8.5530107 2.0248935 -1.00000 -0.00000 0.00000
+p -10.0000000 1.8002242 9.0561981 -1.00000 -0.00000 0.00000
+p -10.0000000 2.7497646 4.2359920 -1.00000 -0.00000 0.00000
+p -10.0000000 6.8997534 7.3281821 -1.00000 -0.00000 0.00000
+p -10.0000000 6.5095134 0.9248711 -1.00000 -0.00000 0.00000
+p -10.0000000 -3.8248556 2.9998655 -1.00000 -0.00000 0.00000
+p -10.0000000 0.5497198 7.2047524 -1.00000 -0.00000 0.00000
+p -10.0000000 -4.2997086 9.3030575 -1.00000 -0.00000 0.00000
+p -10.0000000 8.8496973 3.9891326 -1.00000 -0.00000 0.00000
+p -10.0000000 -7.5623316 1.8998431 -1.00000 -0.00000 0.00000
+p 8.6656310 -10.0000000 7.5250056 0.00000 -1.00000 -0.00000
+p 2.0687380 -10.0000000 4.3499888 0.00000 -1.00000 -0.00000
+p -3.2499664 -10.0000000 4.9765703 0.00000 -1.00000 -0.00000
+p -7.3999552 -10.0000000 8.0687604 0.00000 -1.00000 -0.00000
+p -7.6500560 -10.0000000 8.4390495 0.00000 -1.00000 -0.00000
+p 5.8062139 -10.0000000 3.2499664 0.00000 -1.00000 -0.00000
+p 3.0594171 -10.0000000 4.4750392 0.00000 -1.00000 -0.00000
+p 7.6749519 -10.0000000 7.3999552 0.00000 -1.00000 -0.00000
+p -9.3498991 -10.0000000 4.7297109 0.00000 -1.00000 -0.00000
+p -5.7001121 -10.0000000 2.3780990 0.00000 -1.00000 -0.00000
+p -1.5501233 -10.0000000 8.6859089 0.00000 -1.00000 -0.00000
+p 7.7875722 -10.0000000 3.5000673 0.00000 -1.00000 -0.00000
+p -2.5467968 -10.0000000 1.4250729 0.00000 -1.00000 -0.00000
+p -7.9001569 -10.0000000 8.8093386 0.00000 -1.00000 -0.00000
+p -3.7501681 -10.0000000 5.7171485 0.00000 -1.00000 -0.00000
+p -0.7998206 -10.0000000 7.5750416 0.00000 -1.00000 -0.00000
+p 6.6842727 -10.0000000 7.2749047 0.00000 -1.00000 -0.00000
+p 2.1813583 -10.0000000 0.4501009 0.00000 -1.00000 -0.00000
+p 8.5530107 -10.0000000 2.0248935 0.00000 -1.00000 -0.00000
+p -1.8002242 -10.0000000 9.0561981 0.00000 -1.00000 -0.00000
+p -2.7497646 -10.0000000 4.2359920 0.00000 -1.00000 -0.00000
+p -6.8997534 -10.0000000 7.3281821 0.00000 -1.00000 -0.00000
+p -6.5095134 -10.0000000 0.9248711 0.00000 -1.00000 -0.00000
+p 3.8248556 -10.0000000 2.9998655 0.00000 -1.00000 -0.00000
+p -0.5497198 -10.0000000 7.2047524 0.00000 -1.00000 -0.00000
+p 4.2997086 -10.0000000 9.3030575 0.00000 -1.00000 -0.00000
+p -8.8496973 -10.0000000 3.9891326 0.00000 -1.00000 -0.00000
+p 7.5623316 -10.0000000 1.8998431 0.00000 -1.00000 -0.00000
+p 1.1168763 -3.9799955 10.0000000 0.00000 0.00000 1.00000
+p -7.2240583 1.8724824 10.0000000 0.00000 0.00000 1.00000
+p 6.4835992 2.7781493 10.0000000 0.00000 0.00000 1.00000
+p -2.6618386 4.5850096 10.0000000 0.00000 0.00000 1.00000
+p 2.8859101 2.9399776 10.0000000 0.00000 0.00000 1.00000
+p -1.5812576 -7.4000269 10.0000000 0.00000 0.00000 1.00000
+p 2.7581339 -6.4199686 10.0000000 0.00000 0.00000 1.00000
+p -9.1862332 5.7299296 10.0000000 0.00000 0.00000 1.00000
+p 6.3107976 -3.0255522 10.0000000 0.00000 0.00000 1.00000
+p -5.5404035 9.8174759 10.0000000 0.00000 0.00000 1.00000
+p 6.1226794 -3.8788011 10.0000000 0.00000 0.00000 1.00000
+p -3.2374848 -7.1999462 10.0000000 0.00000 0.00000 1.00000
+p -5.6086211 -2.1311356 10.0000000 0.00000 0.00000 1.00000
+p 9.1665370 -6.4713633 10.0000000 0.00000 0.00000 1.00000
+p -1.9356053 7.9262139 10.0000000 0.00000 0.00000 1.00000
+p 1.2826457 7.6200385 10.0000000 0.00000 0.00000 1.00000
+p 2.7731034 -4.1800762 10.0000000 0.00000 0.00000 1.00000
+p -1.5962271 -9.6399193 10.0000000 0.00000 0.00000 1.00000
+p -9.4935537 -5.3714173 10.0000000 0.00000 0.00000 1.00000
+p 9.3393386 -0.6676619 10.0000000 0.00000 0.00000 1.00000
+p -2.3221526 9.5113005 10.0000000 0.00000 0.00000 1.00000
+p 7.0446412 -6.0023977 10.0000000 0.00000 0.00000 1.00000
+p 7.7118458 -9.2601031 10.0000000 0.00000 0.00000 1.00000
+p -7.8386995 -1.5302113 10.0000000 0.00000 0.00000 1.00000
+p 8.0433267 2.8045773 10.0000000 0.00000 0.00000 1.00000
+p 5.8069508 8.2774374 10.0000000 0.00000 0.00000 1.00000
+p -6.4599104 7.2688150 10.0000000 0.00000 0.00000 1.00000
+p -2.7132781 -2.9750674 10.0000000 0.00000 0.00000 1.00000
+p 6.0705881 -6.8201300 10.0000000 0.00000 0.00000 1.00000
+p -9.8008743 2.3272359 10.0000000 0.00000 0.00000 1.00000
+p 7.8705251 -2.9991241 10.0000000 0.00000 0.00000 1.00000
+p -2.2752913 2.9999230 10.0000000 0.00000 0.00000 1.00000
+p 5.5080382 -3.7164034 10.0000000 0.00000 0.00000 1.00000
+p 0.2737932 -6.1198476 10.0000000 0.00000 0.00000 1.00000
+p -8.1460201 6.1684419 10.0000000 0.00000 0.00000 1.00000
+p 5.5331904 -0.9422086 10.0000000 0.00000 0.00000 1.00000
+p -5.2504931 8.6286610 10.0000000 0.00000 0.00000 1.00000
+p 1.8624665 5.2424086 10.0000000 0.00000 0.00000 1.00000
+p 0.0090055 -2.6238438 10.0000000 0.00000 0.00000 1.00000
+p 1.9150508 -8.5598206 10.0000000 0.00000 0.00000 1.00000
+p -9.6118051 8.6941109 10.0000000 0.00000 0.00000 1.00000
+p 7.7796111 -0.6940899 10.0000000 0.00000 0.00000 1.00000
+p 0.9927352 8.8088535 10.0000000 0.00000 0.00000 1.00000
+p 4.7639912 4.3201973 10.0000000 0.00000 0.00000 1.00000
+p -4.0805678 -9.3397982 10.0000000 0.00000 0.00000 1.00000
+p -8.4533407 -4.9329050 10.0000000 0.00000 0.00000 1.00000
+p -7.2526844 6.6333846 10.0000000 0.00000 0.00000 1.00000
+p 7.9524127 5.1096115 10.0000000 0.00000 0.00000 1.00000
+p -3.1450226 6.5663679 10.0000000 0.00000 0.00000 1.00000
+p -2.9087109 -2.2726203 10.0000000 0.00000 0.00000 1.00000
+p 2.5593102 -7.9002287 10.0000000 0.00000 0.00000 1.00000
+p -9.3044845 0.9954578 10.0000000 0.00000 0.00000 1.00000
+p 8.6656310 10.0000000 7.5250056 -0.00000 1.00000 0.00000
+p 2.0687380 10.0000000 4.3499888 -0.00000 1.00000 0.00000
+p -3.2499664 10.0000000 4.9765703 -0.00000 1.00000 0.00000
+p -7.3999552 10.0000000 8.0687604 -0.00000 1.00000 0.00000
+p -7.6500560 10.0000000 8.4390495 -0.00000 1.00000 0.00000
+p 5.8062139 10.0000000 3.2499664 -0.00000 1.00000 0.00000
+p 3.0594171 10.0000000 4.4750392 -0.00000 1.00000 0.00000
+p 7.6749519 10.0000000 7.3999552 -0.00000 1.00000 0.00000
+p -9.3498991 10.0000000 4.7297109 -0.00000 1.00000 0.00000
+p -5.7001121 10.0000000 2.3780990 -0.00000 1.00000 0.00000
+p -1.5501233 10.0000000 8.6859089 -0.00000 1.00000 0.00000
+p 7.7875722 10.0000000 3.5000673 -0.00000 1.00000 0.00000
+p -2.5467968 10.0000000 1.4250729 -0.00000 1.00000 0.00000
+p -7.9001569 10.0000000 8.8093386 -0.00000 1.00000 0.00000
+p -3.7501681 10.0000000 5.7171485 -0.00000 1.00000 0.00000
+p -0.7998206 10.0000000 7.5750416 -0.00000 1.00000 0.00000
+p 6.6842727 10.0000000 7.2749047 -0.00000 1.00000 0.00000
+p 2.1813583 10.0000000 0.4501009 -0.00000 1.00000 0.00000
+p 8.5530107 10.0000000 2.0248935 -0.00000 1.00000 0.00000
+p -1.8002242 10.0000000 9.0561981 -0.00000 1.00000 0.00000
+p -2.7497646 10.0000000 4.2359920 -0.00000 1.00000 0.00000
+p -6.8997534 10.0000000 7.3281821 -0.00000 1.00000 0.00000
+p -6.5095134 10.0000000 0.9248711 -0.00000 1.00000 0.00000
+p 3.8248556 10.0000000 2.9998655 -0.00000 1.00000 0.00000
+p -0.5497198 10.0000000 7.2047524 -0.00000 1.00000 0.00000
+p 4.2997086 10.0000000 9.3030575 -0.00000 1.00000 0.00000
+p -8.8496973 10.0000000 3.9891326 -0.00000 1.00000 0.00000
+p 7.5623316 10.0000000 1.8998431 -0.00000 1.00000 0.00000
+p 1.1168763 -3.9799955 0.0000000 -0.00000 -0.00000 -1.00000
+p -7.2240583 1.8724824 0.0000000 -0.00000 -0.00000 -1.00000
+p 6.4835992 2.7781493 0.0000000 -0.00000 -0.00000 -1.00000
+p -2.6618386 4.5850096 0.0000000 -0.00000 -0.00000 -1.00000
+p 2.8859101 2.9399776 0.0000000 -0.00000 -0.00000 -1.00000
+p -1.5812576 -7.4000269 0.0000000 -0.00000 -0.00000 -1.00000
+p 2.7581339 -6.4199686 0.0000000 -0.00000 -0.00000 -1.00000
+p -9.1862332 5.7299296 0.0000000 -0.00000 -0.00000 -1.00000
+p 6.3107976 -3.0255522 0.0000000 -0.00000 -0.00000 -1.00000
+p -5.5404035 9.8174759 0.0000000 -0.00000 -0.00000 -1.00000
+p 6.1226794 -3.8788011 0.0000000 -0.00000 -0.00000 -1.00000
+p -3.2374848 -7.1999462 0.0000000 -0.00000 -0.00000 -1.00000
+p -5.6086211 -2.1311356 0.0000000 -0.00000 -0.00000 -1.00000
+p 9.1665370 -6.4713633 0.0000000 -0.00000 -0.00000 -1.00000
+p -1.9356053 7.9262139 0.0000000 -0.00000 -0.00000 -1.00000
+p 1.2826457 7.6200385 0.0000000 -0.00000 -0.00000 -1.00000
+p 2.7731034 -4.1800762 0.0000000 -0.00000 -0.00000 -1.00000
+p -1.5962271 -9.6399193 0.0000000 -0.00000 -0.00000 -1.00000
+p -9.4935537 -5.3714173 0.0000000 -0.00000 -0.00000 -1.00000
+p 9.3393386 -0.6676619 0.0000000 -0.00000 -0.00000 -1.00000
+p -2.3221526 9.5113005 0.0000000 -0.00000 -0.00000 -1.00000
+p 7.0446412 -6.0023977 0.0000000 -0.00000 -0.00000 -1.00000
+p 7.7118458 -9.2601031 0.0000000 -0.00000 -0.00000 -1.00000
+p -7.8386995 -1.5302113 0.0000000 -0.00000 -0.00000 -1.00000
+p 8.0433267 2.8045773 0.0000000 -0.00000 -0.00000 -1.00000
+p 5.8069508 8.2774374 0.0000000 -0.00000 -0.00000 -1.00000
+p -6.4599104 7.2688150 0.0000000 -0.00000 -0.00000 -1.00000
+p -2.7132781 -2.9750674 0.0000000 -0.00000 -0.00000 -1.00000
+p 6.0705881 -6.8201300 0.0000000 -0.00000 -0.00000 -1.00000
+p -9.8008743 2.3272359 0.0000000 -0.00000 -0.00000 -1.00000
+p 7.8705251 -2.9991241 0.0000000 -0.00000 -0.00000 -1.00000
+p -2.2752913 2.9999230 0.0000000 -0.00000 -0.00000 -1.00000
+p 5.5080382 -3.7164034 0.0000000 -0.00000 -0.00000 -1.00000
+p 0.2737932 -6.1198476 0.0000000 -0.00000 -0.00000 -1.00000
+p -8.1460201 6.1684419 0.0000000 -0.00000 -0.00000 -1.00000
+p 5.5331904 -0.9422086 0.0000000 -0.00000 -0.00000 -1.00000
+p -5.2504931 8.6286610 0.0000000 -0.00000 -0.00000 -1.00000
+p 1.8624665 5.2424086 0.0000000 -0.00000 -0.00000 -1.00000
+p 0.0090055 -2.6238438 0.0000000 -0.00000 -0.00000 -1.00000
+p 1.9150508 -8.5598206 0.0000000 -0.00000 -0.00000 -1.00000
+p -9.6118051 8.6941109 0.0000000 -0.00000 -0.00000 -1.00000
+p 7.7796111 -0.6940899 0.0000000 -0.00000 -0.00000 -1.00000
+p 0.9927352 8.8088535 0.0000000 -0.00000 -0.00000 -1.00000
+p 4.7639912 4.3201973 0.0000000 -0.00000 -0.00000 -1.00000
+p -4.0805678 -9.3397982 0.0000000 -0.00000 -0.00000 -1.00000
+p -8.4533407 -4.9329050 0.0000000 -0.00000 -0.00000 -1.00000
+p -7.2526844 6.6333846 0.0000000 -0.00000 -0.00000 -1.00000
+p 7.9524127 5.1096115 0.0000000 -0.00000 -0.00000 -1.00000
+p -3.1450226 6.5663679 0.0000000 -0.00000 -0.00000 -1.00000
+p -2.9087109 -2.2726203 0.0000000 -0.00000 -0.00000 -1.00000
+p 2.5593102 -7.9002287 0.0000000 -0.00000 -0.00000 -1.00000
+p -9.3044845 0.9954578 0.0000000 -0.00000 -0.00000 -1.00000
+p 10.0000000 -8.6656310 7.5250056 1.00000 0.00000 -0.00000
+p 10.0000000 -2.0687380 4.3499888 1.00000 0.00000 -0.00000
+p 10.0000000 3.2499664 4.9765703 1.00000 0.00000 -0.00000
+p 10.0000000 7.3999552 8.0687604 1.00000 0.00000 -0.00000
+p 10.0000000 7.6500560 8.4390495 1.00000 0.00000 -0.00000
+p 10.0000000 -5.8062139 3.2499664 1.00000 0.00000 -0.00000
+p 10.0000000 -3.0594171 4.4750392 1.00000 0.00000 -0.00000
+p 10.0000000 -7.6749519 7.3999552 1.00000 0.00000 -0.00000
+p 10.0000000 9.3498991 4.7297109 1.00000 0.00000 -0.00000
+p 10.0000000 5.7001121 2.3780990 1.00000 0.00000 -0.00000
+p 10.0000000 1.5501233 8.6859089 1.00000 0.00000 -0.00000
+p 10.0000000 -7.7875722 3.5000673 1.00000 0.00000 -0.00000
+p 10.0000000 2.5467968 1.4250729 1.00000 0.00000 -0.00000
+p 10.0000000 7.9001569 8.8093386 1.00000 0.00000 -0.00000
+p 10.0000000 3.7501681 5.7171485 1.00000 0.00000 -0.00000
+p 10.0000000 0.7998206 7.5750416 1.00000 0.00000 -0.00000
+p 10.0000000 -6.6842727 7.2749047 1.00000 0.00000 -0.00000
+p 10.0000000 -2.1813583 0.4501009 1.00000 0.00000 -0.00000
+p 10.0000000 -8.5530107 2.0248935 1.00000 0.00000 -0.00000
+p 10.0000000 1.8002242 9.0561981 1.00000 0.00000 -0.00000
+p 10.0000000 2.7497646 4.2359920 1.00000 0.00000 -0.00000
+p 10.0000000 6.8997534 7.3281821 1.00000 0.00000 -0.00000
+p 10.0000000 6.5095134 0.9248711 1.00000 0.00000 -0.00000
+p 10.0000000 -3.8248556 2.9998655 1.00000 0.00000 -0.00000
+p 10.0000000 0.5497198 7.2047524 1.00000 0.00000 -0.00000
+p 10.0000000 -4.2997086 9.3030575 1.00000 0.00000 -0.00000
+p 10.0000000 8.8496973 3.9891326 1.00000 0.00000 -0.00000
+p 10.0000000 -7.5623316 1.8998431 1.00000 0.00000 -0.00000
+p -3.0000000 1.0100022 0.6671845 1.00000 -0.00000 -0.00000
+p -3.0000000 -0.2600045 3.9656310 1.00000 -0.00000 -0.00000
+p -3.0000000 -0.0093719 6.6249832 1.00000 -0.00000 -0.00000
+p -3.0000000 1.2275042 8.6999776 1.00000 -0.00000 -0.00000
+p -3.0000000 1.3756198 8.8250280 1.00000 -0.00000 -0.00000
+p -3.0000000 -0.7000135 2.0968930 1.00000 -0.00000 -0.00000
+p -3.0000000 -0.2099843 3.4702914 1.00000 -0.00000 -0.00000
+p -3.0000000 0.9599821 1.1625241 1.00000 -0.00000 -0.00000
+p 1.5150034 -2.0000000 0.6671845 -0.00000 1.00000 0.00000
+p -0.3900067 -2.0000000 3.9656310 -0.00000 1.00000 0.00000
+p -0.0140578 -2.0000000 6.6249832 -0.00000 1.00000 0.00000
+p 1.8412562 -2.0000000 8.6999776 -0.00000 1.00000 0.00000
+p 2.0634297 -2.0000000 8.8250280 -0.00000 1.00000 0.00000
+p -1.0500202 -2.0000000 2.0968930 -0.00000 1.00000 0.00000
+p -0.3149765 -2.0000000 3.4702914 -0.00000 1.00000 0.00000
+p 1.4399731 -2.0000000 1.1625241 -0.00000 1.00000 0.00000
+p -0.1621735 -2.0000000 9.6749496 -0.00000 1.00000 0.00000
+p 3.0000000 1.0100022 0.6671845 -1.00000 0.00000 0.00000
+p 3.0000000 -0.2600045 3.9656310 -1.00000 0.00000 0.00000
+p 3.0000000 -0.0093719 6.6249832 -1.00000 0.00000 0.00000
+p 3.0000000 1.2275042 8.6999776 -1.00000 0.00000 0.00000
+p 3.0000000 1.3756198 8.8250280 -1.00000 0.00000 0.00000
+p 3.0000000 -0.7000135 2.0968930 -1.00000 0.00000 0.00000
+p 3.0000000 -0.2099843 3.4702914 -1.00000 0.00000 0.00000
+p 3.0000000 0.9599821 1.1625241 -1.00000 0.00000 0.00000
+p 1.5150034 2.0000000 0.6671845 0.00000 -1.00000 -0.00000
+p -0.3900067 2.0000000 3.9656310 0.00000 -1.00000 -0.00000
+p -0.0140578 2.0000000 6.6249832 0.00000 -1.00000 -0.00000
+p 1.8412562 2.0000000 8.6999776 0.00000 -1.00000 -0.00000
+p 2.0634297 2.0000000 8.8250280 0.00000 -1.00000 -0.00000
+p -1.0500202 2.0000000 2.0968930 0.00000 -1.00000 -0.00000
+p -0.3149765 2.0000000 3.4702914 0.00000 -1.00000 -0.00000
+p 1.4399731 2.0000000 1.1625241 0.00000 -1.00000 -0.00000
+p -0.1621735 2.0000000 9.6749496 0.00000 -1.00000 -0.00000
+end
+case sheet_flat_by_plane
+why A flat sheet by a plane.
+param sheet 0 2 -10 -8 2 20 0 0 0 16 0
+param tools 0 11 3 0 0 1 0 0
+param extend 0
+kind numbers
+cannot openscad OpenSCAD has no surfaces
+value opencascade parts 0 2.0
+value opencascade x1 0 -3.5
+value opencascade y1 0 0.0
+value opencascade z1 0 2.0
+value opencascade area1 0 208.0
+value opencascade f1 0 1.0
+value opencascade e1 0 4.0
+value opencascade x2 0 6.5
+value opencascade y2 0 -3.8064789415719656e-16
+value opencascade z2 0 2.0
+value opencascade area2 0 111.99999999999999
+value opencascade f2 0 1.0
+value opencascade e2 0 4.0
+value formula parts 0 2.0
+value formula area1 0 208.0
+value formula area2 0 112.0
+end
+case sheet_flat_by_block
+why A solid block inside a flat sheet: the part in it and the frame around.
+param sheet 0 2 -10 -8 2 20 0 0 0 16 0
+param tools 0 3 -2 -3 0 5 7 4
+param extend 0
+kind numbers
+cannot openscad OpenSCAD has no surfaces
+value opencascade parts 0 2.0
+value opencascade x1 0 -0.06140350877192963
+value opencascade y1 0 -0.06140350877192985
+value opencascade z1 0 2.0
+value opencascade area1 0 285.0
+value opencascade f1 0 1.0
+value opencascade e1 0 8.0
+value opencascade x2 0 0.5
+value opencascade y2 0 0.5
+value opencascade z2 0 2.0
+value opencascade area2 0 35.0
+value opencascade f2 0 1.0
+value opencascade e2 0 4.0
+value formula parts 0 2.0
+value formula area1 0 285.0
+value formula area2 0 35.0
+end
+case sheet_flat_by_pin
+why A round pin through a flat sheet: a disc and a plate with a hole.
+param sheet 0 2 -10 -8 2 20 0 0 0 16 0
+param tools 0 4 1 1 0 3 5
+param extend 0
+kind numbers
+cannot openscad OpenSCAD has no surfaces
+value opencascade parts 0 2.0
+value opencascade x1 0 -0.09692096776600212
+value opencascade y1 0 -0.09692096776600195
+value opencascade z1 0 2.0
+value opencascade area1 0 291.7256661176919
+value opencascade f1 0 1.0
+value opencascade e1 0 5.0
+value opencascade x2 0 0.9999999999999991
+value opencascade y2 0 1.0000000000000007
+value opencascade z2 0 2.0
+value opencascade area2 0 28.27433388230812
+value opencascade f2 0 1.0
+value opencascade e2 0 1.0
+value formula parts 0 2.0
+value formula area1 0 291.72566611769184
+value formula area2 0 28.274333882308138
+end
+case sheet_flat_by_ball
+why A ball through a flat sheet: the circle of radius 4 off its middle.
+param sheet 0 2 -10 -8 2 20 0 0 0 16 0
+param tools 0 5 0 0 5 5
+param extend 0
+kind numbers
+cannot openscad OpenSCAD has no surfaces
+value opencascade parts 0 2.0
+value opencascade x1 0 -1.3322676295501878e-15
+value opencascade y1 0 6.747950383713477e-17
+value opencascade z1 0 2.0
+value opencascade area1 0 269.73451754256337
+value opencascade f1 0 1.0
+value opencascade e1 0 5.0
+value opencascade x2 0 8.881784197001252e-16
+value opencascade y2 0 -4.142854959465904e-16
+value opencascade z2 0 2.0
+value opencascade area2 0 50.265482457436676
+value opencascade f2 0 1.0
+value opencascade e2 0 1.0
+value formula parts 0 2.0
+value formula area1 0 269.7345175425633
+value formula area2 0 50.26548245743669
+end
+case sheet_tube_by_plane
+why A tube by a plane square to it.
+param sheet 0 1 0 0 5 0 360 0 12
+param tools 0 11 0 0 4 0 0 1
+param extend 0
+kind numbers
+cannot openscad OpenSCAD has no surfaces
+value opencascade parts 0 2.0
+value opencascade x1 0 5.329070518200751e-15
+value opencascade y1 0 -2.544443745170812e-16
+value opencascade z1 0 8.0
+value opencascade area1 0 251.32741228718362
+value opencascade f1 0 1.0
+value opencascade e1 0 2.0
+value opencascade x2 0 5.329070518200751e-15
+value opencascade y2 0 -2.544443745170812e-16
+value opencascade z2 0 2.0
+value opencascade area2 0 125.66370614359181
+value opencascade f2 0 1.0
+value opencascade e2 0 2.0
+value formula parts 0 2.0
+value formula area1 0 251.32741228718345
+value formula area2 0 125.66370614359172
+end
+case sheet_tube_aslant
+why A tube by a plane aslant: the edge is an ellipse.
+param sheet 0 1 0 0 5 0 360 0 12
+param tools 0 11 0 0 5 1 0 2
+param extend 0
+kind numbers
+cannot openscad OpenSCAD has no surfaces
+value opencascade parts 0 2.0
+value opencascade x1 0 0.8928571428207581
+value opencascade y1 0 1.5216316814597473e-11
+value opencascade z1 0 8.27678571428652
+value opencascade area1 0 219.91148575229124
+value opencascade f1 0 1.0
+value opencascade e1 0 2.0
+value opencascade x2 0 -1.2499999999627693
+value opencascade y2 0 -2.1303304367704095e-11
+value opencascade z2 0 2.8124999999638938
+value opencascade area2 0 157.0796326784842
+value opencascade f2 0 1.0
+value opencascade e2 0 2.0
+value formula parts 0 2.0
+value formula area1 0 219.9114857512855
+value formula area2 0 157.07963267948966
+end
+case sheet_angle_by_plane
+why Two walls in an angle by a plane that cuts one of them.
+param sheet 0 0 0 0 8 0 0 5
+param sheet 0 0 8 0 8 6 0 5
+param tools 0 11 3 0 0 1 0 0
+param extend 0
+kind numbers
+cannot openscad OpenSCAD has no surfaces
+value opencascade parts 0 2.0
+value opencascade x1 0 6.863636363636363
+value opencascade y1 0 1.636363636363636
+value opencascade z1 0 2.5
+value opencascade area1 0 55.0
+value opencascade f1 0 2.0
+value opencascade e1 0 7.0
+value opencascade x2 0 1.5
+value opencascade y2 0 0.0
+value opencascade z2 0 2.5
+value opencascade area2 0 14.999999999999998
+value opencascade f2 0 1.0
+value opencascade e2 0 4.0
+value formula parts 0 2.0
+value formula area1 0 55.0
+value formula area2 0 15.0
+end
+case sheet_by_wall
+why A flat sheet by a wall that goes through it.
+param sheet 0 2 -10 -8 2 20 0 0 0 16 0
+param tools 0 0 -4 -12 -4 12 -1 5
+param extend 0
+kind numbers
+cannot openscad OpenSCAD has no surfaces
+value opencascade parts 0 2.0
+value opencascade x1 0 3.0
+value opencascade y1 0 -3.8064789415719656e-16
+value opencascade z1 0 2.0
+value opencascade area1 0 223.99999999999997
+value opencascade f1 0 1.0
+value opencascade e1 0 4.0
+value opencascade x2 0 -7.0
+value opencascade y2 0 3.33066907387547e-16
+value opencascade z2 0 2.0
+value opencascade area2 0 95.99999999999999
+value opencascade f2 0 1.0
+value opencascade e2 0 4.0
+value formula parts 0 2.0
+value formula area1 0 224.0
+value formula area2 0 96.0
+end
+case sheet_by_angle
+why A flat sheet by an angle of two walls that reaches beyond it.
+param sheet 0 2 -10 -8 2 20 0 0 0 16 0
+param tools 0 0 -12 1 2 1 -1 5
+param tools 0 0 2 1 2 12 -1 5
+param extend 0
+kind numbers
+cannot openscad OpenSCAD has no surfaces
+value opencascade parts 0 2.0
+value opencascade x1 0 1.4237288135593222
+value opencascade y1 0 -1.6016949152542372
+value opencascade z1 0 2.0
+value opencascade area1 0 236.0
+value opencascade f1 0 1.0
+value opencascade e1 0 6.0
+value opencascade x2 0 -4.0
+value opencascade y2 0 4.5
+value opencascade z2 0 2.0
+value opencascade area2 0 83.99999999999999
+value opencascade f2 0 1.0
+value opencascade e2 0 4.0
+value formula parts 0 2.0
+value formula area1 0 236.0
+value formula area2 0 84.0
+end
+case sheet_by_short_wall
+why A wall that ends inside the sheet goes on and divides it.
+param sheet 0 2 -10 -8 2 20 0 0 0 16 0
+param tools 0 0 -4 -2 -4 2 1 3
+param extend 1
+kind numbers
+cannot openscad OpenSCAD has no surfaces
+value opencascade parts 0 2.0
+value opencascade x1 0 3.0
+value opencascade y1 0 -3.8064789415719656e-16
+value opencascade z1 0 2.0
+value opencascade area1 0 223.99999999999997
+value opencascade f1 0 1.0
+value opencascade e1 0 4.0
+value opencascade x2 0 -7.0
+value opencascade y2 0 -3.700743415417189e-17
+value opencascade z2 0 2.0
+value opencascade area2 0 95.99999999999999
+value opencascade f2 0 1.0
+value opencascade e2 0 4.0
+value formula parts 0 2.0
+value formula area1 0 224.0
+value formula area2 0 96.0
+end
+case sheet_by_short_angle
+why An angle that ends inside the sheet goes on past its free ends.
+param sheet 0 2 -10 -8 2 20 0 0 0 16 0
+param tools 0 0 -3 1 2 1 1 3
+param tools 0 0 2 1 2 5 1 3
+param extend 1
+kind numbers
+cannot openscad OpenSCAD has no surfaces
+value opencascade parts 0 2.0
+value opencascade x1 0 1.4237288135593222
+value opencascade y1 0 -1.6016949152542372
+value opencascade z1 0 2.0
+value opencascade area1 0 236.0
+value opencascade f1 0 1.0
+value opencascade e1 0 6.0
+value opencascade x2 0 -4.0
+value opencascade y2 0 4.5
+value opencascade z2 0 2.0
+value opencascade area2 0 83.99999999999999
+value opencascade f2 0 1.0
+value opencascade e2 0 4.0
+value formula parts 0 2.0
+value formula area1 0 236.0
+value formula area2 0 84.0
+end
+case sheet_by_part_of_tube
+why A part of a tube that ends inside goes on around.
+param sheet 0 2 -10 -8 2 20 0 0 0 16 0
+param tools 0 1 0 0 4 10 100 1 3
+param extend 1
+kind numbers
+cannot openscad OpenSCAD has no surfaces
+value opencascade parts 0 2.0
+value opencascade x1 0 -9.992007221626409e-16
+value opencascade y1 0 2.6342299170071124e-16
+value opencascade z1 0 2.0
+value opencascade area1 0 269.73451754256337
+value opencascade f1 0 1.0
+value opencascade e1 0 5.0
+value opencascade x2 0 1.3322676295501877e-15
+value opencascade y2 0 0.0
+value opencascade z2 0 2.0
+value opencascade area2 0 50.265482457436676
+value opencascade f2 0 1.0
+value opencascade e2 0 1.0
+value formula parts 0 2.0
+value formula area1 0 269.7345175425633
+value formula area2 0 50.26548245743669
+end
+case sheet_missed
+why A plane beside the sheet: the sheet alone.
+param sheet 0 2 -10 -8 2 20 0 0 0 16 0
+param tools 0 11 30 0 0 1 0 0
+param extend 0
+kind numbers
+cannot openscad OpenSCAD has no surfaces
+value opencascade parts 0 1.0
+value opencascade x1 0 2.220446049250313e-16
+value opencascade y1 0 1.332267629550188e-16
+value opencascade z1 0 2.0
+value opencascade area1 0 320.0
+value opencascade f1 0 1.0
+value opencascade e1 0 4.0
+value formula parts 0 1.0
+value formula area1 0 320.0
+end
+case sheet_at_its_edge
+why A plane along the edge of the sheet divides nothing.
+param sheet 0 2 -10 -8 2 20 0 0 0 16 0
+param tools 0 11 10 0 0 1 0 0
+param extend 0
+kind numbers
+cannot openscad OpenSCAD has no surfaces
+value opencascade parts 0 1.0
+value opencascade x1 0 2.220446049250313e-16
+value opencascade y1 0 1.332267629550188e-16
+value opencascade z1 0 2.0
+value opencascade area1 0 320.0
+value opencascade f1 0 1.0
+value opencascade e1 0 4.0
+value formula parts 0 1.0
+value formula area1 0 320.0
+end
+case sheet_tiny_on_large
+why A pin of radius 0.01 mm through a sheet of 1000 mm.
+param sheet 0 2 -500 -500 2 1000 0 0 0 1000 0
+param tools 0 4 1 1 0 0.01 5
+param extend 0
+kind numbers
+cannot openscad OpenSCAD has no surfaces
+value opencascade parts 0 2.0
+value opencascade x1 0 -3.141644999704596e-10
+value opencascade y1 0 -3.1415378631827195e-10
+value opencascade z1 0 2.0
+value opencascade area1 0 999999.9996858408
+value opencascade f1 0 1.0
+value opencascade e1 0 5.0
+value opencascade x2 0 1.0
+value opencascade y2 0 1.0
+value opencascade z2 0 2.0
+value opencascade area2 0 0.00031415926535897904
+value opencascade f2 0 1.0
+value opencascade e2 0 1.0
+value formula parts 0 2.0
+value formula area1 0 999999.9996858407
+value formula area2 0 0.0003141592653589793
+end
+case sheet_far_away
+why A flat sheet by a plane, 5000 mm from the origin.
+param sheet 0 2 4990 4992 5002 20 0 0 0 16 0
+param tools 0 11 5003 5000 5002 1 0 0
+param extend 0
+kind numbers
+cannot openscad OpenSCAD has no surfaces
+value opencascade parts 0 2.0
+value opencascade x1 0 4996.5
+value opencascade y1 0 5000.0
+value opencascade z1 0 5002.0
+value opencascade area1 0 208.0
+value opencascade f1 0 1.0
+value opencascade e1 0 4.0
+value opencascade x2 0 5006.5
+value opencascade y2 0 5000.0
+value opencascade z2 0 5002.0
+value opencascade area2 0 111.99999999999999
+value opencascade f2 0 1.0
+value opencascade e2 0 4.0
+value formula parts 0 2.0
+value formula area1 0 208.0
+value formula area2 0 112.0
+end
+case sheet_short_wall_kept
+why A wall that ends inside the sheet, without `extend`, is refused.
+param sheet 0 2 -10 -8 2 20 0 0 0 16 0
+param tools 0 0 -4 -12 -4 2 1 3
+param extend 0
+param must_split 1
+kind refused
+refused split: the knife ends inside and nothing is divided
+end
+case sheet_empty_body
+why A body that is empty is refused.
+param tools 0 11 3 0 0 1 0 0
+kind refused
+refused split: there is no body
+end

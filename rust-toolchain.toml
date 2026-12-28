@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: The RattleEchoes authors
+# SPDX-License-Identifier: MIT
+
+# The compiler that everything here was checked with. rustup installs it on the first call of cargo.
+[toolchain]
+channel = "nightly-2026-08-15"
+profile = "minimal"
+components = ["rustfmt", "clippy"]

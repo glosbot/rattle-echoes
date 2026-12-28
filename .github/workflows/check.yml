@@ -1,0 +1,62 @@
+# SPDX-FileCopyrightText: The RattleEchoes authors
+# SPDX-License-Identifier: MIT
+
+name: check
+
+# Light on every change: rules, form, lint, and quick tests that go through the kernel and the framework. All tests take
+# more than an hour on a fast PC: they run when somebody asks for them (Actions, check, Run workflow), and by hand before a pull request.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  designs:
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ github.event_name == 'workflow_dispatch' && 120 || 30 }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+      - name: Form
+        run: cargo fmt --all --check
+      - name: Lint
+        run: cargo clippy --workspace -- -D warnings
+      - name: Test what designs are written with, the smallest design, and the page
+        run: cargo test --release -p cad -p echoes -p hello_box -p house -p maker -p app
+      - name: Build that design with Rattle
+        run: python3 tools/rattle.py run maker build hello_box
+      - name: Test everything
+        if: github.event_name == 'workflow_dispatch'
+        run: cargo test --release --workspace
+      - name: Make every design of the examples and compare its sizes
+        if: github.event_name == 'workflow_dispatch' && hashFiles('examples/Cargo.toml') != ''
+        run: cargo test --release -p examples --test catalog -- --ignored every_design
+
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ github.event_name == 'workflow_dispatch' && 350 || 30 }}
+    defaults:
+      run:
+        working-directory: kernel
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+      - name: Rules and words
+        run: python3 -B ../tools/lint.py
+      - name: Is the validation report the newest?
+        run: python3 -B ../tools/validation.py check
+      - name: Form
+        run: cargo fmt --all --check
+      - name: Lint
+        run: cargo clippy --workspace -- -D warnings
+      - name: Test the examples, and what other programs say of the basic operations
+        run: cargo test --release -p echoes_kernel -p feature --test examples --test judged --test judged_extrude --test judged_revolve --test judged_holes --test judged_shell
+      - name: Test everything
+        if: github.event_name == 'workflow_dispatch'
+        run: cargo test --release --workspace

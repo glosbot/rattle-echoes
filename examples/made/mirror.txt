@@ -1,0 +1,33 @@
+OK    mirror_pliers | After the first mirror | before solid, 42013.401085 mm3, 14727.030178 mm2, 30 faces, 83 edges
+OK    mirror_pliers | The half that is drawn | result solid, 42013.401085 mm3, 14727.030178 mm2, 30 faces, 83 edges
+OK    mirror_pliers | Its mirror image | result solid, 42013.401085 mm3, 14727.030178 mm2, 30 faces, 83 edges
+OK    mirror_pliers | Grip | result solid, 23529.124354 mm3, 13764.420194 mm2, 11 faces, 24 edges
+OK    mirror_pliers | Mirrored grip | result solid, 23529.124354 mm3, 13764.420194 mm2, 11 faces, 24 edges
+OK    mirror_pliers | Rivet | result solid, 2316.433708 mm3, 1354.654752 mm2, 7 faces, 6 edges
+OK    mirror_pliers | Board | result solid, 780923.468070 mm3, 124615.928947 mm2, 10 faces, 24 edges
+NOTE  mirror_pliers | Volume of the mirrored half 42013.401085 mm³, expected 42013.401085
+NOTE  mirror_pliers | Middle of the mirrored half, left to right 14.891323 mm, expected 14.891323
+NOTE  mirror_pliers | Middle of the mirrored half, front to back 0.375637 mm, expected 0.375637
+OK    mirror_gear_housing | The side that was modelled | before solid, 585885.756706 mm3, 121076.746045 mm2, 54 faces, 150 edges
+OK    mirror_gear_housing | Casing | result solid, 1171771.513412 mm3, 232737.492089 mm2, 94 faces, 264 edges
+OK    mirror_gear_housing | Large gear | result solid, 166761.800681 mm3, 39046.252055 mm2, 120 faces, 348 edges
+OK    mirror_gear_housing | Small gear | result solid, 43632.207032 mm3, 17076.505996 mm2, 68 faces, 192 edges
+OK    mirror_gear_housing | Shafts | result solid, 188344.762768 mm3, 32069.377808 mm2, 6 faces, 4 edges
+OK    mirror_gear_housing | Bearings | result solid, 43028.823780 mm3, 13621.066100 mm2, 8 faces, 8 edges
+OK    mirror_gear_housing | Mirrored bearings | result solid, 43028.823780 mm3, 13621.066100 mm2, 8 faces, 8 edges
+NOTE  mirror_gear_housing | Volume of the casing 1171771.513412 mm³, expected 1171771.513412
+NOTE  mirror_gear_housing | Middle of the casing, left to right 0.000000 mm, expected 0.000000
+NOTE  mirror_gear_housing | Width of the casing 204.000000 mm, expected 204.000000
+OK    mirror_butterfly | The wing that is designed | before solid, 43357.209373 mm3, 19180.415555 mm2, 7 faces, 15 edges
+OK    mirror_butterfly | Seats on one side only | before solid, 84940.989692 mm3, 38499.503638 mm2, 20 faces, 34 edges
+OK    mirror_butterfly | Wings | result solid, 83167.560639 mm3, 38958.176165 mm2, 30 faces, 44 edges
+OK    mirror_butterfly | Red stones | result solid, 2477.026427 mm3, 2447.839341 mm2, 18 faces, 12 edges
+OK    mirror_butterfly | Yellow stones | result solid, 1537.765360 mm3, 1538.181988 mm2, 12 faces, 8 edges
+OK    mirror_butterfly | Body | result solid, 4718.933965 mm3, 2062.605007 mm2, 6 faces, 5 edges
+OK    mirror_butterfly | Head | result solid, 1150.346510 mm3, 530.929158 mm2, 1 faces, 0 edges
+OK    mirror_butterfly | Feelers | result solid, 573.003552 mm3, 822.305046 mm2, 8 faces, 4 edges
+NOTE  mirror_butterfly | Volume of both wings 86714.418745 mm³, expected 86714.418745
+NOTE  mirror_butterfly | Volume of all seats 3546.858106 mm³, expected 3546.858106
+EQUAL   mirror_butterfly | 17 solids, 93624.636468 mm3, 46360.036706 mm2
+EQUAL   mirror_gear_housing | 9 solids, 1656567.931479 mm3, 348171.760148 mm2
+EQUAL   mirror_pliers | 6 solids, 914324.952666 mm3, 182953.484445 mm2

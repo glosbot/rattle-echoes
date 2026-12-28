@@ -1,0 +1,67 @@
+OK    box_around_bracket | Bracket lying flat | before solid, 86440.602391 mm3, 24998.859308 mm2, 16 faces, 43 edges
+OK    box_around_bracket | Bracket | result solid, 86440.602391 mm3, 24998.859308 mm2, 16 faces, 43 edges
+OK    box_around_bracket | Upright box | result solid, 3580.049822 mm3, 8929.644555 mm2, 30 faces, 72 edges
+OK    box_around_bracket | Fitting box | mark solid, 2633.728000 mm3, 6563.840000 mm2, 30 faces, 72 edges
+OK    box_around_bracket | Table | result solid, 104835.983675 mm3, 44840.517166 mm2, 6 faces, 12 edges
+NOTE  box_around_bracket | Width of the upright box 117.417774 mm, expected 117.417774
+NOTE  box_around_bracket | Depth of the upright box 93.194595 mm, expected 93.194595
+NOTE  box_around_bracket | Height of the upright box 135.801871 mm, expected 135.801871
+NOTE  box_around_bracket | Length of the fitting box 120.000000 mm, expected 120.000000
+NOTE  box_around_bracket | Width of the fitting box 44.000000 mm, expected 44.000000
+NOTE  box_around_bracket | Height of the fitting box 90.000000 mm, expected 90.000000
+NOTE  box_around_bracket | The upright box holds this many times more 3.127187 
+OK    box_around_ring | On show: band | result solid, 5146.744170 mm3, 3024.310880 mm2, 4 faces, 6 edges
+OK    box_around_ring | On show: setting | result solid, 1381.044131 mm3, 887.409668 mm2, 3 faces, 2 edges
+OK    box_around_ring | On show: gem | result solid, 905.974308 mm3, 683.062319 mm2, 10 faces, 24 edges
+OK    box_around_ring | Box along the axes of the room | mark solid, 1495.849078 mm3, 3719.142695 mm2, 30 faces, 72 edges
+OK    box_around_ring | Plinth | result solid, 15280.980585 mm3, 8629.992764 mm2, 6 faces, 12 edges
+OK    box_around_ring | Packed: band | result solid, 5146.744170 mm3, 3024.310880 mm2, 4 faces, 6 edges
+OK    box_around_ring | Packed: setting | result solid, 1381.044131 mm3, 887.409668 mm2, 3 faces, 2 edges
+OK    box_around_ring | Packed: gem | result solid, 905.974308 mm3, 683.062319 mm2, 10 faces, 24 edges
+OK    box_around_ring | Gift box: floor | result solid, 11371.500000 mm3, 8322.000000 mm2, 6 faces, 12 edges
+OK    box_around_ring | Gift box: walls | result solid, 11280.800000 mm3, 12236.800000 mm2, 10 faces, 24 edges
+OK    box_around_ring | Gift box: lid | result solid, 9566.125000 mm3, 7560.250000 mm2, 11 faces, 24 edges
+NOTE  box_around_ring | Upright box: width 47.947085 mm, expected 47.947085
+NOTE  box_around_ring | Upright box: depth 43.740723 mm, expected 43.740723
+NOTE  box_around_ring | Upright box: height 51.191203 mm, expected 51.191203
+NOTE  box_around_ring | Own box: width 51.000000 mm, expected 51.000000
+NOTE  box_around_ring | Own box: thickness 21.600000 mm, expected 21.600000
+NOTE  box_around_ring | Own box: height 60.500000 mm, expected 60.500000
+NOTE  box_around_ring | The upright box holds this many times more 1.610884 
+OK    box_around_crate_of_parts | Flange | result solid, 58386.499467 mm3, 17671.458676 mm2, 12 faces, 18 edges
+OK    box_around_crate_of_parts | Flange: box | mark solid, 4488.192000 mm3, 7434.240000 mm2, 30 faces, 72 edges
+OK    box_around_crate_of_parts | Tee | result solid, 33350.299888 mm3, 17486.907818 mm2, 7 faces, 8 edges
+OK    box_around_crate_of_parts | Tee: box | mark solid, 4073.472000 mm3, 6743.040000 mm2, 30 faces, 72 edges
+OK    box_around_crate_of_parts | Hand wheel | result solid, 27153.307928 mm3, 11949.659841 mm2, 12 faces, 16 edges
+OK    box_around_crate_of_parts | Hand wheel: box | mark solid, 4165.632000 mm3, 6896.640000 mm2, 30 faces, 72 edges
+OK    box_around_crate_of_parts | Reducer | result solid, 18740.109233 mm3, 11801.114958 mm2, 4 faces, 4 edges
+OK    box_around_crate_of_parts | Reducer: box | mark solid, 3474.432000 mm3, 5744.640000 mm2, 30 faces, 72 edges
+OK    box_around_crate_of_parts | Bend | result solid, 19319.750615 mm3, 13426.470865 mm2, 4 faces, 4 edges
+OK    box_around_crate_of_parts | Bend: box | mark solid, 3658.752000 mm3, 6051.840000 mm2, 30 faces, 72 edges
+OK    box_around_crate_of_parts | Hex nut | result solid, 22056.666488 mm3, 6729.006083 mm2, 9 faces, 20 edges
+OK    box_around_crate_of_parts | Hex nut: box | mark solid, 2839.824828 mm3, 4686.961380 mm2, 30 faces, 72 edges
+OK    box_around_crate_of_parts | Spare pipe | result solid, 35635.548580 mm3, 18722.552974 mm2, 4 faces, 4 edges
+OK    box_around_crate_of_parts | Spare pipe: box | mark solid, 3768.695586 mm3, 6235.079310 mm2, 30 faces, 72 edges
+OK    box_around_crate_of_parts | Floor of the crate | result solid, 307440.000000 mm3, 115209.600000 mm2, 6 faces, 12 edges
+OK    box_around_crate_of_parts | Walls of the crate | result solid, 70084.800000 mm3, 34665.600000 mm2, 10 faces, 24 edges
+NOTE  box_around_crate_of_parts | Flange: width of its box 80.000000 mm, expected 80.000000
+NOTE  box_around_crate_of_parts | Flange: depth of its box 80.000000 mm, expected 80.000000
+NOTE  box_around_crate_of_parts | Tee: width of its box 90.000000 mm, expected 90.000000
+NOTE  box_around_crate_of_parts | Tee: depth of its box 54.000000 mm, expected 54.000000
+NOTE  box_around_crate_of_parts | Hand wheel: width of its box 78.000000 mm, expected 78.000000
+NOTE  box_around_crate_of_parts | Hand wheel: depth of its box 78.000000 mm, expected 78.000000
+NOTE  box_around_crate_of_parts | Reducer: width of its box 48.000000 mm, expected 48.000000
+NOTE  box_around_crate_of_parts | Reducer: depth of its box 48.000000 mm, expected 48.000000
+NOTE  box_around_crate_of_parts | Bend: width of its box 61.000000 mm, expected 61.000000
+NOTE  box_around_crate_of_parts | Bend: depth of its box 61.000000 mm, expected 61.000000
+NOTE  box_around_crate_of_parts | Hex nut: width of its box 50.228143 mm, expected 50.228143
+NOTE  box_around_crate_of_parts | Hex nut: depth of its box 50.228143 mm, expected 50.228143
+NOTE  box_around_crate_of_parts | Spare pipe: width of its box 78.771857 mm, expected 78.771857
+NOTE  box_around_crate_of_parts | Spare pipe: depth of its box 40.000000 mm, expected 40.000000
+NOTE  box_around_crate_of_parts | Width of all parts together 268.000000 mm, expected 268.000000
+NOTE  box_around_crate_of_parts | Depth of all parts together 151.000000 mm, expected 151.000000
+NOTE  box_around_crate_of_parts | Inside width of the crate 288.000000 mm
+NOTE  box_around_crate_of_parts | Inside depth of the crate 171.000000 mm
+EQUAL   box_around_bracket | 3 solids, 194856.635892 mm3, 78769.021028 mm2
+EQUAL   box_around_crate_of_parts | 9 solids, 592166.982190 mm3, 247662.371220 mm2
+EQUAL   box_around_ring | 10 solids, 62366.930800 mm3, 45938.608492 mm2

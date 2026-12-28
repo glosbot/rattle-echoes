@@ -1,0 +1,19 @@
+-- SPDX-FileCopyrightText: The RattleEchoes authors
+-- SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+-- What the contracts of `num` say of floats.
+from Prim.Native.Nat use ◌^◌
+from RattleFloats.Value use IsFinite, val
+from RattleIeee.Arithmetic use add
+from RattleIeee.Float use Float, binary64
+from reals.Rational.Rat use abs, nat, ◌+◌, ◌≤◌
+from std.Path use ◌≡◌
+
+-- Finite, and at most 2^1000 in size, so that no step overflows.
+abbrev pub IsModerate : Float → Type 0
+IsModerate x = IsFinite x × (abs (val x) ≤ nat (2 ^ 1000))
+
+-- The first is the rounded sum, and both together are the sum with nothing lost.
+abbrev pub IsExactSum : (a b : Float) → Float × Float → Type 0
+IsExactSum a b (sum, rest) =
+  (sum ≡ add binary64 a b) × IsFinite sum × IsFinite rest × (val sum + val rest ≡ val a + val b)

@@ -1,0 +1,38 @@
+OK    circle_pump_cover | Pump housing | result solid, 77088.074017 mm3, 26860.156999 mm2, 41 faces, 90 edges
+OK    circle_pump_cover | Driving wheel | result solid, 14144.750332 mm3, 5646.515673 mm2, 43 faces, 122 edges
+OK    circle_pump_cover | Driven wheel | result solid, 14144.750332 mm3, 5646.515673 mm2, 43 faces, 122 edges
+OK    circle_pump_cover | Shafts | result solid, 16964.600329 mm3, 6107.256119 mm2, 6 faces, 4 edges
+OK    circle_pump_cover | Gasket | result solid, 5098.267126 mm3, 7989.766246 mm2, 34 faces, 90 edges
+OK    circle_pump_cover | Cover | result solid, 55296.148440 mm3, 19919.547730 mm2, 45 faces, 110 edges
+OK    circle_pump_cover | Sight glass | result solid, 806.012387 mm3, 604.288586 mm2, 3 faces, 2 edges
+OK    circle_pump_cover | Name plate | result solid, 612.610568 mm3, 753.031372 mm2, 3 faces, 2 edges
+OK    circle_pump_cover | Screws | result solid, 7953.025849 mm3, 5544.764155 mm2, 60 faces, 96 edges
+OK    circle_pump_cover | Circles of the layout | mark solid, 686.727075 mm3, 3924.154716 mm2, 22 faces, 0 edges
+OK    circle_pump_cover | Outline | mark solid, 1014.197162 mm3, 2375.916593 mm2, 72 faces, 48 edges
+OK    circle_pump_cover | Curves of the cover | mark solid, 817.094838 mm3, 2516.792615 mm2, 9 faces, 2 edges
+NOTE  circle_pump_cover | Distance of a blend from the screw it touches 19.000000 mm, expected 19.000000
+NOTE  circle_pump_cover | Radius of the sight glass 8.008772 mm
+NOTE  circle_pump_cover | Volume of the cover 55296.148440 mm³
+OK    circle_ball_bearing | Circles of the sketch | mark solid, 1203.429989 mm3, 5349.850076 mm2, 24 faces, 2 edges
+OK    circle_ball_bearing | Points of two of the circles | mark solid, 167.551608 mm3, 251.327412 mm2, 5 faces, 0 edges
+OK    circle_ball_bearing | Inner ring | result solid, 32529.106356 mm3, 10447.453915 mm2, 6 faces, 6 edges
+OK    circle_ball_bearing | Housing | result solid, 114701.367300 mm3, 27631.955483 mm2, 14 faces, 34 edges
+OK    circle_ball_bearing | Outer ring | result solid, 38133.701781 mm3, 13389.489366 mm2, 8 faces, 18 edges
+OK    circle_ball_bearing | Balls | result solid, 18151.872567 mm3, 8416.633338 mm2, 16 faces, 0 edges
+OK    circle_ball_bearing | Shaft | result solid, 56435.626978 mm3, 8157.461998 mm2, 3 faces, 2 edges
+NOTE  circle_ball_bearing | Balls that fit 16.000000 
+NOTE  circle_ball_bearing | Radius of a ball 6.500000 mm, expected 6.500000
+NOTE  circle_ball_bearing | Angle of the last ball 5.875697 , expected 5.875697
+OK    circle_rose_window | Sketch of the rose | mark solid, 2051.876368 mm3, 9129.629283 mm2, 51 faces, 16 edges
+OK    circle_rose_window | Wall with sill | result solid, 324184.304497 mm3, 82814.980666 mm2, 36 faces, 74 edges
+OK    circle_rose_window | Moulding | result solid, 21629.865420 mm3, 13458.582928 mm2, 4 faces, 4 edges
+OK    circle_rose_window | Red glass | result solid, 8304.254837 mm3, 9217.947757 mm2, 12 faces, 8 edges
+OK    circle_rose_window | Blue glass | result solid, 8304.254837 mm3, 9217.947757 mm2, 12 faces, 8 edges
+OK    circle_rose_window | Yellow glass | result solid, 1140.369164 mm3, 1619.206114 mm2, 24 faces, 16 edges
+OK    circle_rose_window | Green glass | result solid, 1873.622406 mm3, 2487.392833 mm2, 24 faces, 16 edges
+OK    circle_rose_window | Middle glass | result solid, 2302.850993 mm3, 2543.427297 mm2, 3 faces, 2 edges
+NOTE  circle_rose_window | Radius of a small light at the rim 6.513079 mm, expected 6.513079
+NOTE  circle_rose_window | Radius of a small light in the middle 7.855287 mm, expected 7.855287
+EQUAL   circle_ball_bearing | 20 solids, 259951.674997 mm3, 68042.994100 mm2
+EQUAL   circle_pump_cover | 15 solids, 192108.239390 mm3, 79071.841280 mm2
+EQUAL   circle_rose_window | 27 solids, 367739.522161 mm3, 121359.485353 mm2

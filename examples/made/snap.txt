@@ -1,0 +1,39 @@
+OK    snap_snap_box | Box without windows | before solid, 21357.612645 mm3, 14751.548517 mm2, 19 faces, 48 edges
+OK    snap_snap_box | What the windows take away | tool solid, 686.447959 mm3, 826.175963 mm2, 24 faces, 48 edges
+OK    snap_snap_box | Box | result solid, 20671.164686 mm3, 14662.460535 mm2, 35 faces, 96 edges
+OK    snap_snap_box | Lid | result solid, 8996.584780 mm3, 7377.240991 mm2, 47 faces, 120 edges
+OK    snap_snap_box | Board | result solid, 1913.600000 mm3, 2622.400000 mm2, 6 faces, 12 edges
+OK    snap_snap_box | Parts on the board | result solid, 936.000000 mm3, 810.000000 mm2, 12 faces, 24 edges
+OK    snap_snap_box | Capacitor | result solid, 452.389342 mm3, 326.725636 mm2, 3 faces, 2 edges
+OK    snap_snap_box | Slice of the box | result solid, 1760.388010 mm3, 1821.592007 mm2, 18 faces, 48 edges
+OK    snap_snap_box | Slice of the lid | result solid, 1216.323193 mm3, 1424.068044 mm2, 24 faces, 66 edges
+NOTE  snap_snap_box | Plastic taken by four windows 686.447959 mm³, expected 686.447959
+NOTE  snap_snap_box | Volume of one hook 302.323193 mm³, expected 302.323193
+NOTE  snap_snap_box | Strain at the root 2.000000 , expected 2.000000
+NOTE  snap_snap_box | Force to push one hook in, in newtons 11.142430 
+OK    snap_cable_clip | Strip without hooks | before solid, 3180.387598 mm3, 2690.444225 mm2, 12 faces, 28 edges
+OK    snap_cable_clip | The hooks alone | tool solid, 1119.931566 mm3, 2103.831020 mm2, 72 faces, 180 edges
+OK    snap_cable_clip | Clip | result solid, 5115.547867 mm3, 4288.325452 mm2, 75 faces, 208 edges
+OK    snap_cable_clip | Cable 1 | result solid, 1592.787475 mm3, 1046.543053 mm2, 3 faces, 2 edges
+OK    snap_cable_clip | Cable 2 | result solid, 1592.787475 mm3, 1046.543053 mm2, 3 faces, 2 edges
+OK    snap_cable_clip | Cable 3 | result solid, 1592.787475 mm3, 1046.543053 mm2, 3 faces, 2 edges
+OK    snap_cable_clip | Way of the last cable | mark solid, 18.389627 mm3, 51.183041 mm2, 4 faces, 3 edges
+NOTE  snap_cable_clip | Volume of one hook 186.655261 mm³
+NOTE  snap_cable_clip | Strain at the root 1.728971 , expected 1.728971
+NOTE  snap_cable_clip | Force to press one cable in, in newtons 74.957514 
+NOTE  snap_cable_clip | Way of the catch with 2 % strain 1.156758 mm
+OK    snap_side_buckle | Plug without arms | before solid, 6292.000000 mm3, 3540.000000 mm2, 15 faces, 36 edges
+OK    snap_side_buckle | Socket without windows | before solid, 12004.860907 mm3, 7891.768831 mm2, 20 faces, 54 edges
+OK    snap_side_buckle | What the windows take away | tool solid, 295.413166 mm3, 391.031269 mm2, 12 faces, 24 edges
+OK    snap_side_buckle | Plug | result solid, 7497.790630 mm3, 4764.031535 mm2, 35 faces, 90 edges
+OK    snap_side_buckle | Socket | result solid, 11709.447741 mm3, 7810.139034 mm2, 26 faces, 78 edges
+OK    snap_side_buckle | Straps | result solid, 9144.000000 mm3, 12570.000000 mm2, 20 faces, 48 edges
+OK    snap_side_buckle | Plug, cut open | result solid, 3748.895315 mm3, 3110.739596 mm2, 32 faces, 90 edges
+OK    snap_side_buckle | Socket, cut open | result solid, 5854.723870 mm3, 4408.857798 mm2, 26 faces, 72 edges
+NOTE  snap_side_buckle | Plastic taken by two windows 295.413166 mm³, expected 295.413166
+NOTE  snap_side_buckle | Strain at the root 1.487603 , expected 1.487603
+NOTE  snap_side_buckle | Force to squeeze one catch free, in newtons 11.424793 
+NOTE  snap_side_buckle | Force to push the plug in, in newtons 28.931810 
+EQUAL   snap_cable_clip | 4 solids, 9893.910293 mm3, 7427.954610 mm2
+EQUAL   snap_side_buckle | 6 solids, 37954.857557 mm3, 32663.767964 mm2
+EQUAL   snap_snap_box | 8 solids, 35946.450012 mm3, 29044.487214 mm2

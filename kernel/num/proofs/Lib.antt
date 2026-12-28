@@ -1,0 +1,62 @@
+-- SPDX-FileCopyrightText: The RattleEchoes authors
+-- SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+-- It answers every other goal, such as that no memory is read out of bounds.
+pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+from Prim.Native.Nat use ◌^◌
+from Rattle.num.crate.needs use digits-add-returns-clause-exact-goal
+use RattleFloats.Ieee as F
+from RattleFloats.Ieee use Float, binary64, canonicalize, fin, fits, inf, nan, rounded
+from RattleFloats.Proofs.ErrorFree use add_good, canonicalize_finite, two_sum_exact
+from RattleFloats.Proofs.Shapes use round_snaps
+from RattleFloats.Solve.Rat use atom, follows, lin, ◌&◌
+from RattleFloats.Support.Numbers use T
+from RattleFloats.Value use IsFinite, val
+from RattleSep.Proofs.Ieee.Fits use down_pos
+from reals.Rational.Rat use abs, nat, ◌+◌, ◌≤◌
+from reals.Rational.RatLaws use ℚ_algebra
+from reals.Solver.Order use abs-add
+from std.Path use ap₂, refl, subst, sym, ◌∙◌, ◌≡◌
+
+-- An operation first rounds what it is given. A number of 64 bits stays as it is.
+kept : (x : Float) → T (fits binary64 x) → rounded binary64 x ≡ canonicalize x
+kept (fin s m e) held = round_snaps binary64 s m e _ _ held (down_pos e) omega
+kept (inf _) _ = refl
+kept (nan _ _ _) _ = refl
+
+-- The compiler says what a result is but for the bits of a NaN. A finite one has none.
+plain : (r x : Float) → canonicalize r ≡ x → IsFinite x → r ≡ x
+plain (nan _ _ _) x e h = absurd (subst IsFinite (sym e) h)
+plain (inf _) x e h = e
+plain (fin _ _ _) x e h = e
+
+-- Knuth's sum of two numbers loses nothing: this is the lemma of Rattle's own floats, `two_sum_exact`,
+-- for the six operations of the function.
+pub digits-add-returns-clause-exact {𝓁} : digits-add-returns-clause-exact-goal {𝓁}
+digits-add-returns-clause-exact known (A, p) (B, q) =
+  let a = known.args.a in
+  let b = known.args.b in
+  let fits_a = known.ranges.a.0 in
+  let fits_b = known.ranges.b.0 in
+  let is_a = kept a fits_a ∙ canonicalize_finite a A in
+  let is_b = kept b fits_b ∙ canonicalize_finite b B in
+  let of_sum = known.add-sum.ensures.value ∙ ap₂ (F.add binary64) is_a is_b in
+  let sum = kept _ known.add-sum.range.0 ∙ of_sum in
+  let part = kept _ known.sub-part.range.0 ∙ known.sub-part.ensures.value ∙ ap₂ (F.sub binary64) sum is_a in
+  let back = kept _ known.sub.range.0 ∙ known.sub.ensures.value ∙ ap₂ (F.sub binary64) sum part in
+  let of_a = kept _ known.sub-2.range.0 ∙ known.sub-2.ensures.value ∙ ap₂ (F.sub binary64) is_a back in
+  let of_b = kept _ known.sub-3.range.0 ∙ known.sub-3.ensures.value ∙ ap₂ (F.sub binary64) is_b part in
+  let of_rest = known.add.ensures.value ∙ ap₂ (F.add binary64) of_a of_b in
+  let small : abs (val a + val b) ≤ nat (2 ^ 1020) =
+    lin (abs-add ℚ_algebra (val a) (val b) & p & q) (reify atom) unfold follows in tt in
+  let ((H, _), _) = add_good a b (A, fits_a) (B, fits_b) small in
+  let ((E, _), exact) = two_sum_exact a b (A, fits_a) (B, fits_b) p q in
+  let is_sum = plain _ _ of_sum H in
+  let is_rest = plain _ _ of_rest E in
+  let whole : val known.add-sum.result + val known.add.result ≡ val a + val b =
+    subst (λ s. val s + val known.add.result ≡ val a + val b) (sym is_sum)
+      (subst (λ r. val (F.add binary64 a b) + val r ≡ val a + val b) (sym is_rest)
+        (lin exact (reify atom) unfold follows in tt)) in
+  (is_sum, subst IsFinite (sym is_sum) H, subst IsFinite (sym is_rest) E, whole)

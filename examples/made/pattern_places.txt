@@ -1,0 +1,42 @@
+OK    pattern_places_sunflower | Head | result solid, 76453.798818 mm3, 19930.263794 mm2, 3 faces, 2 edges
+OK    pattern_places_sunflower | First seed | before solid, 8.265610 mm3, 25.168228 mm2, 8 faces, 18 edges
+OK    pattern_places_sunflower | Seeds in the middle | result solid, 607.190643 mm3, 1618.813291 mm2, 400 faces, 900 edges
+OK    pattern_places_sunflower | Seeds between | result solid, 1144.462204 mm3, 2474.041054 mm2, 400 faces, 900 edges
+OK    pattern_places_sunflower | Outer seeds | result solid, 1931.924756 mm3, 3510.653285 mm2, 400 faces, 900 edges
+OK    pattern_places_sunflower | Front petals | result solid, 17878.888093 mm3, 25327.711468 mm2, 68 faces, 102 edges
+OK    pattern_places_sunflower | Back petals | result solid, 17878.888093 mm3, 25327.711468 mm2, 68 faces, 102 edges
+OK    pattern_places_sunflower | Stem | result solid, 12173.671533 mm3, 5026.548246 mm2, 3 faces, 2 edges
+OK    pattern_places_sunflower | Leaves | result solid, 4184.746236 mm3, 5687.957154 mm2, 8 faces, 12 edges
+NOTE  pattern_places_sunflower | Volume of the last seed 48.205040 mm³, expected 48.205040
+NOTE  pattern_places_sunflower | Seeds 150.000000 , expected 150.000000
+OK    pattern_places_bee_frame | Top bar | result solid, 56896.000000 mm3, 15688.000000 mm2, 6 faces, 12 edges
+OK    pattern_places_bee_frame | Bottom bar | result solid, 39072.000000 mm3, 12340.000000 mm2, 6 faces, 12 edges
+OK    pattern_places_bee_frame | Left bar | result solid, 22880.000000 mm3, 7372.000000 mm2, 6 faces, 12 edges
+OK    pattern_places_bee_frame | Right bar | result solid, 22880.000000 mm3, 7372.000000 mm2, 6 faces, 12 edges
+OK    pattern_places_bee_frame | Wax sheet | result solid, 26000.000000 mm3, 52660.000000 mm2, 6 faces, 12 edges
+OK    pattern_places_bee_frame | First cell | before solid, 286.741011 mm3, 603.273296 mm2, 14 faces, 36 edges
+OK    pattern_places_bee_frame | Cells | result solid, 49032.712914 mm3, 103159.733663 mm2, 2394 faces, 6156 edges
+OK    pattern_places_bee_frame | Honey | result solid, 14919.593373 mm3, 12152.124758 mm2, 296 faces, 666 edges
+OK    pattern_places_bee_frame | Bees: black rings and heads | result solid, 3418.407015 mm3, 4194.990250 mm2, 126 faces, 228 edges
+OK    pattern_places_bee_frame | Bees: yellow rings | result solid, 2310.000000 mm3, 2704.271029 mm2, 72 faces, 144 edges
+OK    pattern_places_bee_frame | Bees: chests | result solid, 1828.783916 mm3, 1535.861816 mm2, 18 faces, 12 edges
+OK    pattern_places_bee_frame | Bees: wings | result solid, 891.965953 mm3, 3278.287092 mm2, 48 faces, 72 edges
+NOTE  pattern_places_bee_frame | Cells in the opening 171.000000 , expected 171.000000
+NOTE  pattern_places_bee_frame | Volume of a cell 286.741011 mm³, expected 286.741011
+OK    pattern_places_cupcakes | Cutting body of the first cup | tool solid, 12507.465752 mm3, 3353.650158 mm2, 3 faces, 2 edges
+OK    pattern_places_cupcakes | Tray | result solid, 247837.175984 mm3, 86035.751316 mm2, 30 faces, 36 edges
+OK    pattern_places_cupcakes | Paper cases, first colour | result solid, 115748.494532 mm3, 27549.424766 mm2, 300 faces, 864 edges
+OK    pattern_places_cupcakes | Icing, first colour | result solid, 62403.025675 mm3, 20400.508292 mm2, 36 faces, 30 edges
+OK    pattern_places_cupcakes | Paper cases, second colour | result solid, 115748.494532 mm3, 27549.424766 mm2, 300 faces, 864 edges
+OK    pattern_places_cupcakes | Icing, second colour | result solid, 62403.025675 mm3, 20400.508292 mm2, 36 faces, 30 edges
+OK    pattern_places_cupcakes | Cherries | result solid, 4580.442089 mm3, 3053.628059 mm2, 12 faces, 0 edges
+OK    pattern_places_cupcakes | First pearl | before solid, 73.622177 mm3, 84.948665 mm2, 1 faces, 0 edges
+OK    pattern_places_cupcakes | Pearls | result solid, 7067.728957 mm3, 8155.071874 mm2, 96 faces, 0 edges
+OK    pattern_places_cupcakes | Sticks, colour 1 | result solid, 316.672539 mm3, 618.265434 mm2, 30 faces, 20 edges
+OK    pattern_places_cupcakes | Sticks, colour 2 | result solid, 316.672539 mm3, 618.265434 mm2, 30 faces, 20 edges
+OK    pattern_places_cupcakes | Sticks, colour 3 | result solid, 316.672539 mm3, 618.265434 mm2, 30 faces, 20 edges
+NOTE  pattern_places_cupcakes | Cups 12.000000 , expected 12.000000
+NOTE  pattern_places_cupcakes | Pearls 96.000000 , expected 96.000000
+EQUAL   pattern_places_bee_frame | 267 solids, 240129.463170 mm3, 222457.268608 mm2
+EQUAL   pattern_places_cupcakes | 163 solids, 616738.405061 mm3, 194999.113672 mm2
+EQUAL   pattern_places_sunflower | 188 solids, 132253.570373 mm3, 88903.699761 mm2

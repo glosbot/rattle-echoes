@@ -1,0 +1,43 @@
+OK    pattern_path_toy_railway | Board | result solid, 1904000.000000 mm3, 492480.000000 mm2, 6 faces, 12 edges
+OK    pattern_path_toy_railway | The sleeper that is drawn | result solid, 1664.000000 mm3, 1312.000000 mm2, 6 faces, 12 edges
+OK    pattern_path_toy_railway | Sleepers | result solid, 104832.000000 mm3, 82656.000000 mm2, 378 faces, 756 edges
+OK    pattern_path_toy_railway | Rails | result solid, 60975.243557 mm3, 54877.719201 mm2, 20 faces, 48 edges
+OK    pattern_path_toy_railway | Engine | result solid, 48053.769904 mm3, 10412.316753 mm2, 23 faces, 56 edges
+OK    pattern_path_toy_railway | Engine wheels | result solid, 3078.760801 mm3, 2111.150263 mm2, 12 faces, 8 edges
+OK    pattern_path_toy_railway | Wagon frames | result solid, 34572.000000 mm3, 15432.000000 mm2, 78 faces, 180 edges
+OK    pattern_path_toy_railway | Logs | result solid, 35432.264248 mm3, 13979.396158 mm2, 27 faces, 18 edges
+OK    pattern_path_toy_railway | Wagon wheels | result solid, 9236.282402 mm3, 6333.450790 mm2, 36 faces, 24 edges
+OK    pattern_path_toy_railway | Trunks | result solid, 5307.940700 mm3, 2668.531632 mm2, 12 faces, 8 edges
+OK    pattern_path_toy_railway | Crowns | result solid, 148180.011201 mm3, 26533.879356 mm2, 8 faces, 4 edges
+NOTE  pattern_path_toy_railway | From sleeper to sleeper along the line 23.818455 mm
+NOTE  pattern_path_toy_railway | Nearest sleeper to the middle of the dent 140.833333 mm, expected 140.833333
+NOTE  pattern_path_toy_railway | Volume of the copies 104832.000000 mm³, expected 104832.000000
+OK    pattern_path_bucket_elevator | Foot | result solid, 527800.000000 mm3, 86740.000000 mm2, 6 faces, 12 edges
+OK    pattern_path_bucket_elevator | Post | result solid, 533520.000000 mm3, 81672.000000 mm2, 6 faces, 12 edges
+OK    pattern_path_bucket_elevator | Wheels | result solid, 118727.069564 mm3, 68511.852589 mm2, 16 faces, 24 edges
+OK    pattern_path_bucket_elevator | Axles | result solid, 34557.519189 mm3, 8168.140899 mm2, 6 faces, 4 edges
+OK    pattern_path_bucket_elevator | The link that is drawn | result solid, 1720.778684 mm3, 1553.746739 mm2, 20 faces, 48 edges
+OK    pattern_path_bucket_elevator | Links | result solid, 75714.262106 mm3, 68364.856509 mm2, 880 faces, 2112 edges
+OK    pattern_path_bucket_elevator | Pins | result solid, 17733.662211 mm3, 14883.609356 mm2, 135 faces, 90 edges
+OK    pattern_path_bucket_elevator | The bucket that is drawn | result solid, 38766.603084 mm3, 21095.841121 mm2, 36 faces, 86 edges
+OK    pattern_path_bucket_elevator | Buckets | result solid, 310132.824676 mm3, 168766.728971 mm2, 288 faces, 688 edges
+NOTE  pattern_path_bucket_elevator | Length of the chain 1285.486678 mm, expected 1285.486678
+NOTE  pattern_path_bucket_elevator | Mean height of the middles of the buckets 136.468049 mm, expected 136.468049
+NOTE  pattern_path_bucket_elevator | Volume of the copies 310132.824676 mm³, expected 310132.824676
+OK    pattern_path_garden_fence | Lawn | result solid, 15802874.026410 mm3, 1389441.387289 mm2, 10 faces, 24 edges
+OK    pattern_path_garden_fence | The picket that is drawn | result solid, 29568.000000 mm3, 9980.558208 mm2, 7 faces, 15 edges
+OK    pattern_path_garden_fence | Pickets | result solid, 1537536.000000 mm3, 518989.026798 mm2, 364 faces, 780 edges
+OK    pattern_path_garden_fence | Rails | result solid, 325444.508717 mm3, 175645.074190 mm2, 44 faces, 120 edges
+OK    pattern_path_garden_fence | Gate | result solid, 195768.000000 mm3, 65619.349246 mm2, 90 faces, 234 edges
+OK    pattern_path_garden_fence | Gate posts | result solid, 128000.000000 mm3, 27200.000000 mm2, 12 faces, 24 edges
+OK    pattern_path_garden_fence | Stone path | result solid, 121359.289474 mm3, 67055.573685 mm2, 60 faces, 144 edges
+OK    pattern_path_garden_fence | Trunk | result solid, 138230.076758 mm3, 16336.281799 mm2, 3 faces, 2 edges
+OK    pattern_path_garden_fence | Crown | result solid, 3799429.606186 mm3, 241052.026306 mm2, 6 faces, 5 edges
+OK    pattern_path_garden_fence | Red flowers | result solid, 43580.173291 mm3, 16022.122533 mm2, 18 faces, 12 edges
+OK    pattern_path_garden_fence | Yellow flowers | result solid, 43580.173291 mm3, 16022.122533 mm2, 18 faces, 12 edges
+NOTE  pattern_path_garden_fence | Length of the chain of edges 3022.300768 mm, expected 3022.300768
+NOTE  pattern_path_garden_fence | Farthest picket from the edge of the lawn 0.000000 mm, expected 0.000000
+NOTE  pattern_path_garden_fence | Pickets 53.000000 
+EQUAL   pattern_path_bucket_elevator | 150 solids, 1658672.719517 mm3, 519756.776186 mm2
+EQUAL   pattern_path_garden_fence | 80 solids, 22165369.854190 mm3, 2543363.522588 mm2
+EQUAL   pattern_path_toy_railway | 104 solids, 2355332.272817 mm3, 708796.444154 mm2

@@ -1,0 +1,77 @@
+case tiny_part_huge_tool_same_corner
+why The same, and three faces lie in common planes.
+solid a 8 12
+v 0 0 0
+v 2 0 0
+v 0 1.8500003814697266 0
+v 2 1.8500003814697266 0
+v 0 0 2
+v 2 0 2
+v 0 1.8500003814697266 2
+v 2 1.8500003814697266 2
+t 0 2 3
+t 0 3 1
+t 4 5 7
+t 4 7 6
+t 0 1 5
+t 0 5 4
+t 1 3 7
+t 1 7 5
+t 3 2 6
+t 3 6 7
+t 2 0 4
+t 2 4 6
+solid b 8 12
+v 0 0 1.25
+v 200 0 1.25
+v 0 200 1.25
+v 200 200 1.25
+v 0 0 201.25
+v 200 0 201.25
+v 0 200 201.25
+v 200 200 201.25
+t 0 2 3
+t 0 3 1
+t 4 5 7
+t 4 7 6
+t 0 1 5
+t 0 5 4
+t 1 3 7
+t 1 7 5
+t 3 2 6
+t 3 6 7
+t 2 0 4
+t 2 4 6
+result cut a b
+volume 4.625000953674316
+area 17.025002479553223
+centre 1 0.9250001907348633 0.625
+box 0 0 0 2 1.8500003814697266 1.25
+bodies 1
+cavities 0
+faces 6
+result cut b a
+volume 7999997.224999428
+area 240000
+centre 100.00003434064399 100.00003436665956 101.25003455744098
+box 0 0 1.25 200 200 201.25
+bodies 1
+cavities 0
+faces 9
+result join a b
+volume 8000004.625000954
+area 240009.62500095367
+centre 99.99994276564628 99.99994272228705 101.2499418261935
+box 0 0 0 200 200 201.25
+bodies 1
+cavities 0
+faces 9
+result common a b
+volume 2.77500057220459
+area 13.175002098083496
+centre 1 0.9250001907348633 1.625
+box 0 0 1.25 2 1.8500003814697266 2
+bodies 1
+cavities 0
+faces 6
+end

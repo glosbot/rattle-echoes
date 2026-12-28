@@ -1,0 +1,212 @@
+# Written by judges/judge.py on 2026-12-25. Do not change it by hand.
+operation draft_undercut
+about Undercuts: what keeps a part in a mould of two halves that open along `pull` and against it.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case block
+why Upright walls hold nothing.
+param boxes 0 0 0 40 30 20
+param pull 0 0 1
+kind numbers
+cannot openscad OpenSCAD measures no gaps
+value opencascade gap 0 0.0
+value opencascade pairs 0 0.0
+value formula gap 0 0.0
+value formula pairs 0 0.0
+end
+case slot_in_a_wall
+why A groove in the side.
+param boxes 0 0 0 40 30 20
+param no_boxes 30 -1 8 20 40 5
+param pull 0 0 1
+kind numbers
+cannot openscad OpenSCAD measures no gaps
+value opencascade gap 0 5.0
+value opencascade pairs 0 1.0
+value formula gap 0 5.0
+value formula pairs 0 1.0
+end
+case hole_across
+why A round hole across the pull: one face lies above itself.
+param boxes 0 0 0 40 30 20
+param no_cones 20 -1 10 0 1 0 6 6 40
+param pull 0 0 1
+kind numbers
+cannot openscad OpenSCAD measures no gaps
+value opencascade gap 0 12.000000000000071
+value opencascade pairs 0 1.0
+value formula gap 0 12.0
+value formula pairs 0 1.0
+end
+case hole_along
+why The same hole along the pull holds nothing.
+param boxes 0 0 0 40 30 20
+param no_cones 20 -1 10 0 1 0 6 6 40
+param pull 0 1 0
+kind numbers
+cannot openscad OpenSCAD measures no gaps
+value opencascade gap 0 0.0
+value opencascade pairs 0 0.0
+value formula gap 0 0.0
+value formula pairs 0 0.0
+end
+case spool
+why The groove between two discs.
+param cones 0 0 0 0 0 1 10 10 3
+param cones 0 0 3 0 0 1 5 5 10
+param cones 0 0 13 0 0 1 10 10 3
+param pull 0 0 1
+kind numbers
+cannot openscad OpenSCAD measures no gaps
+value opencascade gap 0 10.0
+value opencascade pairs 0 1.0
+value formula gap 0 10.0
+value formula pairs 0 1.0
+end
+case spool_from_the_side
+why From the side it comes out.
+param cones 0 0 0 0 0 1 10 10 3
+param cones 0 0 3 0 0 1 5 5 10
+param cones 0 0 13 0 0 1 10 10 3
+param pull 1 0 0
+kind numbers
+cannot openscad OpenSCAD measures no gaps
+value opencascade gap 0 0.0
+value opencascade pairs 0 0.0
+value formula gap 0 0.0
+value formula pairs 0 0.0
+end
+case conical_hole
+why A hole that gets wider below comes out downwards.
+param boxes 0 0 0 40 30 20
+param no_cones 20 15 -0.5 0 0 1 9 5 21
+param pull 0 0 1
+kind numbers
+cannot openscad OpenSCAD measures no gaps
+value opencascade gap 0 0.0
+value opencascade pairs 0 0.0
+value formula gap 0 0.0
+value formula pairs 0 0.0
+end
+case dovetail
+why A groove that gets wider inside holds with both walls.
+param outline 0 0
+param outline 40 0
+param outline 40 20
+param outline 25 20
+param outline 30 12
+param outline 10 12
+param outline 15 20
+param outline 0 20
+param height 30
+param pull 0 1 0
+kind numbers
+cannot openscad OpenSCAD measures no gaps
+value opencascade gap 0 7.999999899996027
+value opencascade pairs 0 2.0
+value formula gap 0 8.0
+value formula pairs 0 2.0
+end
+case cavity
+why A hollow ball inside a block.
+param boxes 0 0 0 40 30 20
+param no_balls 20 15 10 7
+param pull 0 0 1
+kind numbers
+cannot openscad OpenSCAD measures no gaps
+value opencascade gap 0 14.000000000000128
+value opencascade pairs 0 1.0
+value formula gap 0 14.0
+value formula pairs 0 1.0
+end
+case aslant
+why A step that only a pull at an angle makes an undercut: the wall leans over the floor.
+param outline 0 0
+param outline 40 0
+param outline 40 10
+param outline 20 10
+param outline 20 30
+param outline 0 30
+param height 30
+param pull -1 2 0
+kind numbers
+cannot openscad OpenSCAD measures no gaps
+value opencascade gap 0 22.360679674997854
+value opencascade pairs 0 1.0
+value formula gap 0 22.360679774997898
+value formula pairs 0 1.0
+end
+case floor_under_a_wall
+why A pocket does not open at an angle.
+param boxes 0 0 0 40 30 20
+param no_boxes 10 10 5 10 10 20
+param pull 1 0 2
+kind numbers
+cannot openscad OpenSCAD measures no gaps
+value opencascade gap 0 16.770509731248005
+value opencascade pairs 0 1.0
+value formula gap 0 16.770509831248425
+value formula pairs 0 1.0
+end
+case stepped_grooves
+why Three grooves of which the widest counts.
+param boxes 0 0 0 40 30 40
+param no_boxes 30 -1 5 20 40 3
+param no_boxes 25 -1 12 20 40 7
+param no_boxes 35 -1 25 20 40 4
+param pull 0 0 1
+kind numbers
+cannot openscad OpenSCAD measures no gaps
+value opencascade gap 0 7.0
+value opencascade pairs 0 3.0
+value formula gap 0 7.0
+value formula pairs 0 3.0
+end
+case fine_slot_in_a_large_body
+why A slot of 0.05 mm in a metre.
+param boxes 0 0 0 1000 800 50
+param no_boxes 999 -1 20 5 900 0.05
+param pull 0 0 1
+param look 999.5 300 0
+kind numbers
+cannot openscad OpenSCAD measures no gaps
+value opencascade gap 0 0.049999999999954525
+value opencascade pairs 0 1.0
+value formula gap 0 0.05
+value formula pairs 0 1.0
+end
+case ring_a_little_aslant
+why Close to its outline the triangles on both sides reach over each other, which is no undercut.
+param rings 0 0 0 0 0 1 20 5
+param pull 1 0 10
+kind numbers
+cannot openscad OpenSCAD measures no gaps
+value opencascade gap 0 0.0
+value opencascade pairs 0 0.0
+value formula gap 0 0.0
+value formula pairs 0 0.0
+end
+case ring_aslant
+why Nearly from the side one half of the ring lies behind the other.
+param rings 0 0 0 0 0 1 20 5
+param pull 5 0 1
+kind numbers
+cannot openscad OpenSCAD measures no gaps
+wider gap 0.001 the widest line touches the ring, and OpenCascade finds no two hits there when they are nearly one; the formula is exact
+value opencascade gap 0 35.11082938441483
+value opencascade pairs 0 1.0
+value formula gap 0 35.11129408596423
+value formula pairs 0 1.0
+end
+case far_away
+why Ten metres from the origin.
+param boxes 10000 5000 0 4 3 2
+param no_cones 10002 4999 1 0 1 0 0.6 0.6 40
+param pull 0 0 1
+kind numbers
+cannot openscad OpenSCAD measures no gaps
+value opencascade gap 0 1.2000000238418522
+value opencascade pairs 0 1.0
+value formula gap 0 1.2
+value formula pairs 0 1.0
+end

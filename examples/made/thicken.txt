@@ -1,0 +1,41 @@
+OK    thicken_folded_wing | Thin sheet | before surface, 0.000000 mm3, 19980.329595 mm2, 24 faces, 58 edges
+OK    thicken_folded_wing | Solar blanket | result solid, 60937.839148 mm3, 42340.526692 mm2, 58 faces, 126 edges
+OK    thicken_folded_wing | Border of the thin sheet | mark solid, 284.870708 mm3, 1444.459735 mm2, 60 faces, 40 edges
+OK    thicken_folded_wing | Corner with its wall | result solid, 55939.146553 mm3, 20973.726424 mm2, 14 faces, 30 edges
+OK    thicken_folded_wing | Corner as a thin sheet | result surface, 0.000000 mm3, 8880.146487 mm2, 4 faces, 12 edges
+OK    thicken_folded_wing | Borders of the corner | mark solid, 854.612124 mm3, 2884.898228 mm2, 48 faces, 32 edges
+OK    thicken_folded_wing | Satellite body | result solid, 98972.321949 mm3, 12059.170401 mm2, 10 faces, 24 edges
+OK    thicken_folded_wing | Nozzle | result solid, 5747.020161 mm3, 1921.866897 mm2, 3 faces, 2 edges
+OK    thicken_folded_wing | Yoke | result solid, 1658.989827 mm3, 1418.682670 mm2, 3 faces, 2 edges
+OK    thicken_folded_wing | Arm and pins | result solid, 1076.753284 mm3, 1041.360551 mm2, 12 faces, 8 edges
+OK    thicken_folded_wing | Camera | result solid, 2010.619298 mm3, 904.778684 mm2, 3 faces, 2 edges
+OK    thicken_folded_wing | Mast and whip antennas | result solid, 266.134629 mm3, 509.290616 mm2, 9 faces, 6 edges
+OK    thicken_folded_wing | Ends of the antennas | result solid, 67.020643 mm3, 100.530965 mm2, 2 faces, 0 edges
+OK    thicken_folded_wing | Dish | result solid, 1586.289084 mm3, 2788.528532 mm2, 3 faces, 2 edges
+OK    thicken_folded_wing | Feed of the dish | result solid, 32.572033 mm3, 77.471675 mm2, 3 faces, 2 edges
+NOTE  thicken_folded_wing | Area of the thin sheet 19980.329595 mm²
+NOTE  thicken_folded_wing | Volume of the blanket, and by hand 60937.839148 mm³, expected 60937.839148
+OK    thicken_pleated_shade | Thin shade | before surface, 0.000000 mm3, 33953.170618 mm2, 28 faces, 84 edges
+OK    thicken_pleated_shade | Shade | result solid, 84005.529912 mm3, 71818.424033 mm2, 112 faces, 224 edges
+OK    thicken_pleated_shade | Lower half of a shade | result solid, 47649.291242 mm3, 41800.565002 mm2, 85 faces, 196 edges
+OK    thicken_pleated_shade | The thin sheet at the cut | mark solid, 184.249151 mm3, 949.394424 mm2, 84 faces, 56 edges
+OK    thicken_pleated_shade | Foot | result solid, 113791.976950 mm3, 19857.369166 mm2, 6 faces, 5 edges
+OK    thicken_pleated_shade | Stem and holder | result solid, 4291.415565 mm3, 1922.654704 mm2, 5 faces, 4 edges
+OK    thicken_pleated_shade | Bulb | result solid, 17778.410924 mm3, 3430.724858 mm2, 3 faces, 2 edges
+OK    thicken_pleated_shade | Spokes | result solid, 404.067926 mm3, 700.589903 mm2, 9 faces, 6 edges
+OK    thicken_pleated_shade | Cable | result solid, 376.049305 mm3, 515.536240 mm2, 3 faces, 2 edges
+OK    thicken_pleated_shade | Switch | result solid, 923.628240 mm3, 571.769863 mm2, 3 faces, 2 edges
+NOTE  thicken_pleated_shade | Area of the thin shade 33953.170618 mm²
+NOTE  thicken_pleated_shade | Volume of the shade, and by hand 84005.529912 mm³, expected 84005.529912
+OK    thicken_wave_lounger | Thin board | before surface, 0.000000 mm3, 15795.342178 mm2, 4 faces, 13 edges
+OK    thicken_wave_lounger | Board | result solid, 72411.950785 mm3, 34972.051411 mm2, 12 faces, 30 edges
+OK    thicken_wave_lounger | Strip cut from the board | result solid, 8777.206156 mm3, 6167.362130 mm2, 12 faces, 30 edges
+OK    thicken_wave_lounger | The thin surface, seen on the strip | mark solid, 187.963936 mm3, 758.139323 mm2, 12 faces, 8 edges
+OK    thicken_wave_lounger | Runners and posts | result solid, 16024.312742 mm3, 11835.069642 mm2, 30 faces, 36 edges
+OK    thicken_wave_lounger | Cross bars | result solid, 4919.734096 mm3, 3449.468734 mm2, 9 faces, 6 edges
+OK    thicken_wave_lounger | Neck roll | result solid, 8620.530241 mm3, 2770.884720 mm2, 3 faces, 2 edges
+NOTE  thicken_wave_lounger | Length of the side view 239.323366 mm
+NOTE  thicken_wave_lounger | Volume of the board, and layer by layer from the curves 72411.950785 mm³, expected 72411.950856
+EQUAL   thicken_folded_wing | 17 solids, 228294.706609 mm3, 84135.934108 mm2
+EQUAL   thicken_pleated_shade | 10 solids, 269220.370064 mm3, 140617.633766 mm2
+EQUAL   thicken_wave_lounger | 14 solids, 110753.734022 mm3, 59194.833912 mm2

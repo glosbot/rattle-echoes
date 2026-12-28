@@ -1,0 +1,187 @@
+# Written by judges/judge.py on 2026-12-25. Do not change it by hand.
+operation sheets_reverse
+about Reverse: the other side of a surface body becomes its front.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case top
+why The top of a block looks into it afterwards.
+param body block
+param s 7 5 3
+param take 3 2 3
+param eye 3 2 1
+kind numbers
+cannot openscad OpenSCAD knows no front of a sheet
+value opencascade area 0 34.99999999999999
+value opencascade x 0 3.5
+value opencascade y 0 2.5
+value opencascade z 0 3.0
+value opencascade front 0 -1.0
+value formula front 0 -1.0
+value formula area 0 35.0
+end
+case top_from_above
+why The same face, seen from above.
+param body block
+param s 7 5 3
+param take 3 2 3
+param eye 3 2 9
+kind numbers
+cannot openscad OpenSCAD knows no front of a sheet
+value opencascade area 0 34.99999999999999
+value opencascade x 0 3.5
+value opencascade y 0 2.5
+value opencascade z 0 3.0
+value opencascade front 0 1.0
+value formula front 0 1.0
+value formula area 0 35.0
+end
+case floor
+why The floor of a block.
+param body block
+param s 7 5 3
+param take 3 2 0
+param eye 3 2 1
+kind numbers
+cannot openscad OpenSCAD knows no front of a sheet
+value opencascade area 0 34.99999999999999
+value opencascade x 0 3.5
+value opencascade y 0 2.5
+value opencascade z 0 0.0
+value opencascade front 0 -1.0
+value formula front 0 -1.0
+value formula area 0 35.0
+end
+case two_sides
+why Two sides that meet at an edge.
+param body block
+param s 7 5 3
+param take 3 2 3
+param take 7 2 1
+param eye 3 2 1
+kind numbers
+cannot openscad OpenSCAD knows no front of a sheet
+value opencascade area 0 49.99999999999999
+value opencascade x 0 4.55
+value opencascade y 0 2.5
+value opencascade z 0 2.55
+value opencascade front 0 -1.0
+value formula front 0 -1.0
+value formula area 0 50.0
+end
+case whole_skin
+why All sides of a block: a closed skin that looks inwards.
+param body block
+param s 7 5 3
+param take 3 2 3
+param take 3 2 0
+param take 0 2 1
+param take 7 2 1
+param take 3 0 1
+param take 3 5 1
+param eye 3 2 1
+kind numbers
+cannot openscad OpenSCAD knows no front of a sheet
+value opencascade area 0 141.99999999999997
+value opencascade x 0 3.5000000000000004
+value opencascade y 0 2.5
+value opencascade z 0 1.5
+value opencascade front 0 -1.0
+value formula front 0 -1.0
+value formula area 0 142.0
+end
+case tube
+why The round wall of a can.
+param body can
+param s 5 8
+param take 5 0 4
+param eye 0 0 4
+kind numbers
+cannot openscad OpenSCAD knows no front of a sheet
+value opencascade area 0 251.32741228718362
+value opencascade x 0 5.329070518200751e-15
+value opencascade y 0 -4.471778770118274e-16
+value opencascade z 0 4.0
+value opencascade front 0 -1.0
+value formula front 0 -1.0
+value formula area 0 251.32741228718345
+end
+case ball
+why A face without a border.
+param body ball
+param s 5
+param take 5 0 0
+param eye 0 0 0
+kind numbers
+cannot openscad OpenSCAD knows no front of a sheet
+value opencascade area 0 314.1592653589793
+value opencascade x 0 -5.6425315151928425e-16
+value opencascade y 0 -3.3750779948604764e-16
+value opencascade z 0 -2.886579864025407e-17
+value opencascade front 0 -1.0
+value formula front 0 -1.0
+value formula area 0 314.1592653589793
+end
+case lid
+why The lid of a can.
+param body can
+param s 5 8
+param take 0 0 8
+param eye 1 1 4
+kind numbers
+cannot openscad OpenSCAD knows no front of a sheet
+value opencascade area 0 78.53981633974482
+value opencascade x 0 1.7763568394002505e-15
+value opencascade y 0 2.2285897588315406e-16
+value opencascade z 0 8.0
+value opencascade front 0 -1.0
+value formula front 0 -1.0
+value formula area 0 78.53981633974483
+end
+case stump
+why The side of a cone.
+param body cone
+param s 6 3 4
+param take 4.5 0 2
+param eye 0 0 2
+kind numbers
+cannot openscad OpenSCAD knows no front of a sheet
+value opencascade area 0 141.37166941154067
+value opencascade x 0 -1.7763568394002505e-15
+value opencascade y 0 -5.995759473470248e-16
+value opencascade z 0 1.7777777777777781
+value opencascade front 0 -1.0
+value formula front 0 -1.0
+value formula area 0 141.3716694115407
+end
+case hole
+why The inner wall of a pipe looks away from the axis afterwards.
+param body pipe
+param s 6 4 9
+param take 4 0 4
+param eye 0 0 4
+kind numbers
+cannot openscad OpenSCAD knows no front of a sheet
+value opencascade area 0 226.19467105846508
+value opencascade x 0 0.0
+value opencascade y 0 -3.966157477162378e-16
+value opencascade z 0 4.5
+value opencascade front 0 1.0
+value formula front 0 1.0
+value formula area 0 226.1946710584651
+end
+case hole_with_windows
+why A hole across a can, with bent ends.
+param body crossed
+param s 5 20 3
+param take 0 3 10
+param eye 0 0 10
+kind numbers
+cannot openscad OpenSCAD knows no front of a sheet
+value opencascade area 0 170.17000736587613
+value opencascade x 0 -3.131615612346374e-17
+value opencascade y 0 -1.02873265461767e-11
+value opencascade z 0 10.000000000070074
+value opencascade front 0 1.0
+value formula front 0 1.0
+value formula area 0 170.1700073338469
+end

@@ -1,0 +1,69 @@
+OK    boolean_die | Cube | before solid, 64000.000000 mm3, 9600.000000 mm2, 6 faces, 12 edges
+OK    boolean_die | Ball | tool solid, 82447.957601 mm3, 9160.884178 mm2, 1 faces, 0 edges
+OK    boolean_die | The 21 balls of the pips | tool solid, 3771.481981 mm3, 3232.698841 mm2, 21 faces, 0 edges
+OK    boolean_die | Faces from the cube | result surface, 0.000000 mm3, 5541.769441 mm2, 6 faces, 27 edges
+OK    boolean_die | Faces from the ball | result surface, 0.000000 mm3, 2035.752048 mm2, 1 faces, 6 edges
+OK    boolean_die | Faces from the pips | result surface, 0.000000 mm3, 923.628232 mm2, 21 faces, 21 edges
+OK    boolean_die | Joined | result solid, 29766.510664 mm3, 5156.577833 mm2, 12 faces, 18 edges
+OK    boolean_die | Cut | result solid, 1486.861207 mm3, 2662.781593 mm2, 7 faces, 18 edges
+OK    boolean_die | Intersected | result solid, 20465.138793 mm3, 4036.255414 mm2, 7 faces, 6 edges
+NOTE  boolean_die | Volume of the blank 59665.127677 mm³, expected 59665.127677
+NOTE  boolean_die | Volume of the die 58917.428625 mm³, expected 58917.428625
+NOTE  boolean_die | Faces from the cube: how many 6.000000 
+NOTE  boolean_die | Faces from the ball: how many 1.000000 
+NOTE  boolean_die | Faces from the pips: how many 21.000000 
+NOTE  boolean_die | Area of the three colours 8501.149721 mm², expected 8501.149721
+NOTE  boolean_die | Volume, Joined 29766.510664 mm³, expected 29766.510664
+NOTE  boolean_die | Volume, Cut 1486.861207 mm³, expected 1486.861207
+NOTE  boolean_die | Volume, Intersected 20465.138793 mm³, expected 20465.138793
+OK    boolean_guitar | Body with a flat front | tool solid, 578042.319314 mm3, 52726.188680 mm2, 3 faces, 2 edges
+OK    boolean_guitar | Cylinder of the arch | tool solid, 24429024.474313 mm3, 475008.809223 mm2, 3 faces, 2 edges
+OK    boolean_guitar | Body and neck | result solid, 518583.115195 mm3, 68178.778113 mm2, 19 faces, 39 edges
+OK    boolean_guitar | Fingerboard with frets | result solid, 10305.362806 mm3, 8021.120294 mm2, 32 faces, 90 edges
+OK    boolean_guitar | Bridge | result solid, 3057.629401 mm3, 1649.618848 mm2, 6 faces, 12 edges
+OK    boolean_guitar | Pegs | result solid, 3263.397153 mm3, 3072.102280 mm2, 66 faces, 96 edges
+OK    boolean_guitar | Strings | result solid, 1000.237020 mm3, 4453.131939 mm2, 18 faces, 12 edges
+NOTE  boolean_guitar | Volume of the arched body 472473.223087 mm³, expected 472473.223087
+NOTE  boolean_guitar | Volume after the holes 453716.323837 mm³, expected 453716.323837
+OK    boolean_tee | Joined solid without bores | before solid, 395154.854890 mm3, 52601.269542 mm2, 11 faces, 11 edges
+OK    boolean_tee | Bores and screw drills | tool solid, 244134.735907 mm3, 36728.359713 mm2, 60 faces, 40 edges
+OK    boolean_tee | Tee | result solid, 175450.259823 mm3, 74579.665686 mm2, 31 faces, 52 edges
+OK    boolean_tee | Back half | result solid, 86678.583760 mm3, 38898.843258 mm2, 31 faces, 82 edges
+OK    boolean_tee | Front half, turned around | result solid, 86678.583760 mm3, 38898.843258 mm2, 31 faces, 82 edges
+NOTE  boolean_tee | Volume of the joined solid 395154.854890 mm³, expected 395154.854890
+NOTE  boolean_tee | Volume of the tee 175450.259823 mm³, expected 175450.259823
+NOTE  boolean_tee | Bodies after the saw cut 2.000000 , expected 2.000000
+OK    boolean_vaults | Wedges towards the ends of x | tool solid, 405504.000000 mm3, 50006.552350 mm2, 10 faces, 18 edges
+OK    boolean_vaults | Wedges towards the ends of y | tool solid, 405504.000000 mm3, 50006.552350 mm2, 10 faces, 18 edges
+OK    boolean_vaults | Pillars under the groin vault | result solid, 82944.000000 mm3, 31680.000000 mm2, 26 faces, 60 edges
+OK    boolean_vaults | Groin vault | result surface, 0.000000 mm3, 8515.138688 mm2, 4 faces, 36 edges
+OK    boolean_vaults | Pillars under the cloister vault | result solid, 82944.000000 mm3, 31680.000000 mm2, 26 faces, 60 edges
+OK    boolean_vaults | Cloister vault | result surface, 0.000000 mm3, 16199.999999 mm2, 4 faces, 11 edges
+NOTE  boolean_vaults | Area of the groin vault 9246.900494 mm², expected 9246.900494
+NOTE  boolean_vaults | Area of the cloister vault 16199.999999 mm², expected 16200.000000
+OK    boolean_cradle | Frame | result solid, 36117.896609 mm3, 18241.697545 mm2, 14 faces, 16 edges
+OK    boolean_cradle | Ball 1 at rest | before solid, 7238.229474 mm3, 1809.557368 mm2, 1 faces, 0 edges
+OK    boolean_cradle | Balls and strings | result solid, 36913.661998 mm3, 11455.414581 mm2, 25 faces, 25 edges
+OK    boolean_cradle | Base | result solid, 221248.000000 mm3, 48656.000000 mm2, 16 faces, 36 edges
+OK    boolean_cradle | Spare rod | result solid, 4825.486316 mm3, 2513.274123 mm2, 3 faces, 2 edges
+NOTE  boolean_cradle | Volume of the five pendulums joined 36959.867585 mm³, expected 36959.867585
+NOTE  boolean_cradle | Parts that hang together 5.000000 , expected 5.000000
+NOTE  boolean_cradle | Volume of base and rod joined 226073.486316 mm³, expected 226073.486316
+STEP  boolean_cradle | Balls and strings: no place for a seam on 5 faces, the first at -78.7711, 1.2718, 50.7559; other programs can take them for another part of their surface
+OK    boolean_clevis | Drill | tool solid, 4750.088036 mm3, 1809.557368 mm2, 3 faces, 2 edges
+OK    boolean_clevis | Fork closed, body 1 | result solid, 80728.009398 mm3, 18712.105735 mm2, 14 faces, 30 edges
+OK    boolean_clevis | Eye, closed | result solid, 49812.440551 mm3, 10580.494021 mm2, 12 faces, 27 edges
+OK    boolean_clevis | Pin, closed | result solid, 5554.335755 mm3, 2312.212193 mm2, 5 faces, 4 edges
+OK    boolean_clevis | Fork apart, body 1 | result solid, 80728.009398 mm3, 18712.105735 mm2, 14 faces, 30 edges
+OK    boolean_clevis | Eye, apart | result solid, 49812.440551 mm3, 10580.494021 mm2, 12 faces, 27 edges
+OK    boolean_clevis | Pin, apart | result solid, 5554.335755 mm3, 2312.212193 mm2, 5 faces, 4 edges
+NOTE  boolean_clevis | Bodies that the fork is made of 1.000000 , expected 1.000000
+NOTE  boolean_clevis | Faces of the drilled fork 14.000000 , expected 14.000000
+NOTE  boolean_clevis | Drilled out of the two cheeks 2261.947225 mm³, expected 2261.946711
+NOTE  boolean_clevis | Drilled out of the eye 1990.513105 mm³, expected 1990.513105
+EQUAL   boolean_clevis | 6 solids, 272189.054159 mm3, 63209.623898 mm2
+EQUAL   boolean_cradle | 9 solids, 299105.047159 mm3, 80866.386622 mm2
+EQUAL   boolean_die | 3 solids, 51718.985976 mm3, 11855.548122 mm2
+EQUAL   boolean_guitar | 21 solids, 536209.741624 mm3, 85374.751451 mm2
+EQUAL   boolean_tee | 3 solids, 348807.430173 mm3, 152377.354540 mm2
+EQUAL   boolean_vaults | 2 solids, 165888.000000 mm3, 63360.000000 mm2

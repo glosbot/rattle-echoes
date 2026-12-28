@@ -1,0 +1,45 @@
+OK    reverse_bush | Surface as drawn | result surface, 0.000000 mm3, 7541.393165 mm2, 2 faces, 7 edges
+OK    reverse_bush | Front as drawn | result solid, 963.263578 mm3, 1327.465259 mm2, 24 faces, 18 edges
+OK    reverse_bush | Surface turned around | result surface, 0.000000 mm3, 7541.393165 mm2, 2 faces, 7 edges
+OK    reverse_bush | Front turned around | result solid, 963.263578 mm3, 1327.465259 mm2, 24 faces, 18 edges
+OK    reverse_bush | Wear sleeve | result solid, 37314.266743 mm3, 16856.635795 mm2, 8 faces, 18 edges
+OK    reverse_bush | Bearing bush | result solid, 37706.965825 mm3, 17035.175612 mm2, 8 faces, 18 edges
+OK    reverse_bush | Housing, cut in half | result solid, 360638.414882 mm3, 36332.672286 mm2, 8 faces, 18 edges
+OK    reverse_bush | Shaft collar | result solid, 54437.517501 mm3, 11938.052084 mm2, 3 faces, 2 edges
+OK    reverse_bush | Shaft | result solid, 197920.337176 mm3, 18849.555922 mm2, 3 faces, 2 edges
+NOTE  reverse_bush | Volume of the sleeve, grown outwards 37314.266743 mm³, expected 37314.266743
+NOTE  reverse_bush | Volume of the bush, grown inwards 37706.965825 mm³, expected 37706.965825
+OK    reverse_flag | Left print | result solid, 56904.714932 mm3, 58300.172085 mm2, 10 faces, 24 edges
+OK    reverse_flag | Left cloth | result solid, 57449.257659 mm3, 58853.092392 mm2, 10 faces, 24 edges
+OK    reverse_flag | Left front | result solid, 7978.137376 mm3, 7205.987270 mm2, 24 faces, 18 edges
+OK    reverse_flag | Left pole | result solid, 15395.374799 mm3, 6969.623302 mm2, 3 faces, 2 edges
+OK    reverse_flag | Left knob | result solid, 2144.660585 mm3, 804.247719 mm2, 1 faces, 0 edges
+OK    reverse_flag | Left foot | result solid, 32169.908773 mm3, 8444.601053 mm2, 3 faces, 2 edges
+OK    reverse_flag | Right print | result solid, 57449.257659 mm3, 58853.092392 mm2, 10 faces, 24 edges
+OK    reverse_flag | Right cloth | result solid, 56904.714932 mm3, 58300.172085 mm2, 10 faces, 24 edges
+OK    reverse_flag | Right front | result solid, 7978.137376 mm3, 7205.987270 mm2, 24 faces, 18 edges
+OK    reverse_flag | Right pole | result solid, 15395.374799 mm3, 6969.623302 mm2, 3 faces, 2 edges
+OK    reverse_flag | Right knob | result solid, 2144.660585 mm3, 804.247719 mm2, 1 faces, 0 edges
+OK    reverse_flag | Right foot | result solid, 32169.908773 mm3, 8444.601053 mm2, 3 faces, 2 edges
+NOTE  reverse_flag | Volume of the print, left flag 56904.714932 mm³, expected 56904.714932
+NOTE  reverse_flag | Volume of the print, right flag 57449.257659 mm³, expected 57449.257659
+OK    reverse_solar | As drawn: cells | result solid, 240000.000000 mm3, 128000.000000 mm2, 24 faces, 48 edges
+OK    reverse_solar | As drawn: backs | result solid, 360000.000000 mm3, 132000.000000 mm2, 24 faces, 48 edges
+OK    reverse_solar | As drawn: front arrows | result solid, 14557.889029 mm3, 8547.034196 mm2, 16 faces, 12 edges
+OK    reverse_solar | As drawn: posts | result solid, 123388.248250 mm3, 54132.287230 mm2, 48 faces, 64 edges
+OK    reverse_solar | Turned: cells | result solid, 240000.000000 mm3, 128000.000000 mm2, 24 faces, 48 edges
+OK    reverse_solar | Turned: backs | result solid, 360000.000000 mm3, 132000.000000 mm2, 24 faces, 48 edges
+OK    reverse_solar | Turned: front arrows | result solid, 14557.889029 mm3, 8547.034196 mm2, 16 faces, 12 edges
+OK    reverse_solar | Turned: posts | result solid, 123388.248250 mm3, 54132.287230 mm2, 48 faces, 64 edges
+NOTE  reverse_solar | As drawn panel 1 faces down 1.000000 
+NOTE  reverse_solar | As drawn panel 2 faces down 1.000000 
+NOTE  reverse_solar | As drawn panel 3 faces down 0.000000 
+NOTE  reverse_solar | As drawn panel 4 faces down 0.000000 
+NOTE  reverse_solar | Turned panel 1 faces down 0.000000 
+NOTE  reverse_solar | Turned panel 2 faces down 0.000000 
+NOTE  reverse_solar | Turned panel 3 faces down 0.000000 
+NOTE  reverse_solar | Turned panel 4 faces down 0.000000 
+NOTE  reverse_solar | Volume of all cell layers 480000.000000 mm³, expected 480000.000000
+EQUAL   reverse_bush | 17 solids, 689944.029299 mm3, 103667.022218 mm2
+EQUAL   reverse_flag | 22 solids, 344084.108246 mm3, 281155.447645 mm2
+EQUAL   reverse_solar | 48 solids, 1475892.274558 mm3, 645358.642854 mm2

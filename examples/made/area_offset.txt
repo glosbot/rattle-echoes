@@ -1,0 +1,68 @@
+OK    area_offset_cookie_cutters | Tray | result solid, 142302.477796 mm3, 97480.814090 mm2, 10 faces, 24 edges
+OK    area_offset_cookie_cutters | Star cutter | result solid, 11253.495559 mm3, 14529.306915 mm2, 33 faces, 90 edges
+OK    area_offset_cookie_cutters | Star cookie | result solid, 12590.360104 mm3, 5304.389462 mm2, 12 faces, 30 edges
+OK    area_offset_cookie_cutters | Star icing 1 | result solid, 1910.765944 mm3, 2266.250496 mm2, 12 faces, 30 edges
+OK    area_offset_cookie_cutters | Heart cutter | result solid, 9261.870726 mm3, 11977.861945 mm2, 17 faces, 42 edges
+OK    area_offset_cookie_cutters | Heart cookie | result solid, 19996.411572 mm3, 7190.392353 mm2, 6 faces, 12 edges
+OK    area_offset_cookie_cutters | Heart icing 1 | result solid, 4132.578678 mm3, 4500.881877 mm2, 7 faces, 15 edges
+OK    area_offset_cookie_cutters | Fir tree cutter | result solid, 14172.257190 mm3, 18343.729475 mm2, 66 faces, 189 edges
+OK    area_offset_cookie_cutters | Fir tree cookie | result solid, 19292.000000 mm3, 7859.847920 mm2, 17 faces, 45 edges
+OK    area_offset_cookie_cutters | Fir tree icing 1 | result solid, 3146.272806 mm3, 3658.322712 mm2, 23 faces, 63 edges
+NOTE  area_offset_cookie_cutters | Star: sharp blade 384.417092 mm², expected 384.417092
+NOTE  area_offset_cookie_cutters | Star: sharp grip 1426.061489 mm², expected 1426.061489
+NOTE  area_offset_cookie_cutters | Fir tree: bevelled blade 501.382818 mm², expected 501.382818
+NOTE  area_offset_cookie_cutters | Fir tree: bevelled grip 1657.840332 mm², expected 1657.840332
+OK    area_offset_island | Sea | result solid, 182784.000000 mm3, 65248.000000 mm2, 6 faces, 12 edges
+OK    area_offset_island | Level 1 piece 1 | result solid, 87585.413682 mm3, 29228.382416 mm2, 7 faces, 14 edges
+OK    area_offset_island | Level 2 piece 1 | result solid, 66565.521154 mm3, 23222.698835 mm2, 7 faces, 14 edges
+OK    area_offset_island | Level 3 piece 1 | result solid, 45545.628614 mm3, 17217.015253 mm2, 7 faces, 14 edges
+OK    area_offset_island | Level 4 piece 1 | result solid, 8804.772942 mm3, 4574.864135 mm2, 8 faces, 18 edges
+OK    area_offset_island | Level 4 piece 2 | result solid, 17095.144841 mm3, 6260.896064 mm2, 5 faces, 9 edges
+OK    area_offset_island | Level 5 piece 1 | result solid, 465.270580 mm3, 584.307048 mm2, 4 faces, 6 edges
+OK    area_offset_island | Level 5 piece 2 | result solid, 10970.912411 mm3, 4219.627553 mm2, 5 faces, 9 edges
+OK    area_offset_island | Level 6 piece 1 | result solid, 6203.237000 mm3, 2595.440164 mm2, 5 faces, 9 edges
+OK    area_offset_island | Level 7 piece 1 | result solid, 2740.641316 mm3, 1343.946868 mm2, 6 faces, 12 edges
+NOTE  area_offset_island | Area of the island as drawn 12512.201955 mm², expected 12512.201955
+NOTE  area_offset_island | Areas on level 1 1.000000 
+NOTE  area_offset_island | Areas on level 2 1.000000 
+NOTE  area_offset_island | Areas on level 3 1.000000 
+NOTE  area_offset_island | Areas on level 4 2.000000 
+NOTE  area_offset_island | Areas on level 5 4.000000 
+NOTE  area_offset_island | Areas on level 6 1.000000 
+NOTE  area_offset_island | Areas on level 7 1.000000 
+NOTE  area_offset_island | Nearest point of a level border, share of its distance 1.000000 , expected 1.000000
+NOTE  area_offset_island | Farthest point of a level border, share of its distance 1.000000 , expected 1.000000
+OK    area_offset_speaker | Cabinet | result solid, 1024170.754651 mm3, 206028.529277 mm2, 19 faces, 48 edges
+OK    area_offset_speaker | Surround | result solid, 173038.923360 mm3, 44786.544870 mm2, 4 faces, 4 edges
+OK    area_offset_speaker | Cone | result solid, 248294.728179 mm3, 38660.408592 mm2, 3 faces, 2 edges
+OK    area_offset_speaker | Dust cap | result solid, 33510.321638 mm3, 5026.548246 mm2, 1 faces, 0 edges
+OK    area_offset_speaker | Loose piece 1 | result solid, 10.825785 mm3, 37.944133 mm2, 5 faces, 9 edges
+OK    area_offset_speaker | Loose piece 2 | result solid, 10.825785 mm3, 37.944133 mm2, 5 faces, 9 edges
+OK    area_offset_speaker | Loose piece 3 | result solid, 10.825785 mm3, 37.944133 mm2, 5 faces, 9 edges
+OK    area_offset_speaker | Loose piece 4 | result solid, 10.825785 mm3, 37.944133 mm2, 5 faces, 9 edges
+OK    area_offset_speaker | Loose piece 5 | result solid, 10.825785 mm3, 37.944133 mm2, 5 faces, 9 edges
+OK    area_offset_speaker | Loose piece 6 | result solid, 10.825785 mm3, 37.944133 mm2, 5 faces, 9 edges
+OK    area_offset_speaker | Loose piece 7 | result solid, 19.541945 mm3, 55.364728 mm2, 5 faces, 9 edges
+OK    area_offset_speaker | Loose piece 8 | result solid, 19.541945 mm3, 55.364728 mm2, 5 faces, 9 edges
+OK    area_offset_speaker | Loose piece 9 | result solid, 19.541945 mm3, 55.364728 mm2, 5 faces, 9 edges
+OK    area_offset_speaker | Loose piece 10 | result solid, 19.541945 mm3, 55.364728 mm2, 5 faces, 9 edges
+OK    area_offset_speaker | Loose piece 11 | result solid, 19.541945 mm3, 55.364728 mm2, 5 faces, 9 edges
+OK    area_offset_speaker | Loose piece 12 | result solid, 19.541945 mm3, 55.364728 mm2, 5 faces, 9 edges
+OK    area_offset_speaker | Loose piece 13 | result solid, 31.534317 mm3, 77.505845 mm2, 5 faces, 9 edges
+OK    area_offset_speaker | Loose piece 14 | result solid, 31.534317 mm3, 77.505845 mm2, 5 faces, 9 edges
+OK    area_offset_speaker | Loose piece 15 | result solid, 31.534317 mm3, 77.505845 mm2, 5 faces, 9 edges
+OK    area_offset_speaker | Loose piece 16 | result solid, 31.534317 mm3, 77.505845 mm2, 5 faces, 9 edges
+OK    area_offset_speaker | Loose piece 17 | result solid, 31.534317 mm3, 77.505845 mm2, 5 faces, 9 edges
+OK    area_offset_speaker | Loose piece 18 | result solid, 31.534317 mm3, 77.505845 mm2, 5 faces, 9 edges
+OK    area_offset_speaker | Loose piece 19 | result solid, 31.534317 mm3, 77.505845 mm2, 5 faces, 9 edges
+OK    area_offset_speaker | Loose piece 20 | result solid, 31.534317 mm3, 77.505845 mm2, 5 faces, 9 edges
+OK    area_offset_speaker | Loose piece 21 | result solid, 31.534317 mm3, 77.505845 mm2, 5 faces, 9 edges
+OK    area_offset_speaker | Loose piece 22 | result solid, 31.534317 mm3, 77.505845 mm2, 5 faces, 9 edges
+OK    area_offset_speaker | Loose piece 23 | result solid, 31.534317 mm3, 77.505845 mm2, 5 faces, 9 edges
+OK    area_offset_speaker | Loose piece 24 | result solid, 31.534317 mm3, 77.505845 mm2, 5 faces, 9 edges
+OK    area_offset_speaker | Grille | result solid, 91343.854664 mm3, 59365.429752 mm2, 64 faces, 144 edges
+NOTE  area_offset_speaker | Area of the grille 22976.118212 mm², expected 22976.118212
+NOTE  area_offset_speaker | Pieces of the plate 25.000000 
+EQUAL   area_offset_cookie_cutters | 10 solids, 238058.490378 mm3, 173111.797246 mm2
+EQUAL   area_offset_island | 10 solids, 428760.542534 mm3, 154495.177788 mm2
+EQUAL   area_offset_speaker | 29 solids, 1570919.200676 mm3, 355357.384046 mm2

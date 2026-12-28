@@ -1,0 +1,362 @@
+# Written by judges/judge.py on 2026-12-25. Do not change it by hand.
+operation sketch-solver-on
+about Sketch, a point on a curve: the curve is held, the point comes onto it by the shortest way.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case cubic
+why A point beside the middle of a spline that five points pull.
+param kind open
+param degree 3
+param poles 0 0
+param poles 8 12
+param poles 17 -9
+param poles 26 14
+param poles 35 1
+param at 15 6
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade x 0 13.315442530019512
+value opencascade y 0 3.322844268603943
+value opencascade way 0 3.1630517984715047
+end
+case behind_the_end
+why The nearest place is the end of the spline: the point may not run on beyond it.
+param kind open
+param degree 3
+param poles 0 0
+param poles 8 12
+param poles 17 -9
+param poles 26 14
+param poles 35 1
+param at 43 5
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade x 0 35.0
+value opencascade y 0 1.0
+value opencascade way 0 8.94427190999916
+end
+case before_the_start
+why The same at its beginning, from a slant.
+param kind open
+param degree 3
+param poles 0 0
+param poles 8 12
+param poles 17 -9
+param poles 26 14
+param poles 35 1
+param at -6 3
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade x 0 0.0
+value opencascade y 0 0.0
+value opencascade way 0 6.708203932499369
+end
+case parabolas
+why Degree 2: the curve bends in jumps.
+param kind open
+param degree 2
+param poles 0 0
+param poles 8 12
+param poles 17 -9
+param poles 26 14
+param poles 35 1
+param at 20 9
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade x 0 23.490090593802282
+value opencascade y 0 6.132306780057798
+value opencascade way 0 4.517122619173587
+end
+case degree_five
+why Degree 5 without inner knots besides one.
+param kind open
+param degree 5
+param poles 0 0
+param poles 8 12
+param poles 17 -9
+param poles 26 14
+param poles 35 1
+param poles 44 9
+param poles 50 0
+param at 31 0
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade x 0 30.27402974422821
+value opencascade y 0 5.362548179685966
+value opencascade way 0 5.4114652167152135
+end
+case straight
+why Degree 1 is a polyline: the nearest place lies on a piece of it.
+param kind open
+param degree 1
+param poles 0 0
+param poles 8 12
+param poles 17 -9
+param poles 26 14
+param poles 35 1
+param at 5 14
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade x 0 7.999999980753673
+value opencascade y 0 11.99999997113051
+value opencascade way 0 3.6055512754639887
+end
+case closed_ring
+why A closed spline has no ends, and its seam is a place like any other.
+param kind closed
+param degree 3
+param poles 20 0
+param poles 11 14
+param poles -9 13
+param poles -21 1
+param poles -10 -12
+param poles 12 -13
+param at 24 1
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade x 0 17.14769626974038
+value opencascade y 0 0.5214303732710124
+value opencascade way 0 6.868995217596052
+end
+case inside_a_ring
+why From inside, where several places are nearly as near.
+param kind closed
+param degree 3
+param poles 20 0
+param poles 11 14
+param poles -9 13
+param poles -21 1
+param poles -10 -12
+param poles 12 -13
+param at 0.5 0.2
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade x 0 -0.6825479418323512
+value opencascade y 0 -11.846570711649587
+value opencascade way 0 12.104473782263547
+end
+case far_away
+why A hundred metres from the origin, where numbers lose digits.
+param kind open
+param degree 3
+param poles 100000 -70000
+param poles 100008 -69988
+param poles 100017 -70009
+param poles 100026 -69986
+param poles 100035 -69999
+param at 100015 -69994
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade x 0 100013.31544253002
+value opencascade y 0 -69996.67715573139
+value opencascade way 0 3.1630517984692696
+end
+case tiny
+why A spline of a hundredth of a millimetre.
+param kind open
+param degree 3
+param poles 0.0 0.0
+param poles 0.002 0.003
+param poles 0.00425 -0.00225
+param poles 0.0065 0.0035
+param poles 0.00875 0.00025
+param at 0.004 0.002
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade x 0 0.003276840415427092
+value opencascade y 0 0.0008636442664242528
+value opencascade way 0 0.0013469462268368903
+end
+case huge
+why A spline of 350 metres and a point a hundredth of a millimetre beside its start.
+param kind open
+param degree 3
+param poles 0 0
+param poles 80000 120000
+param poles 170000 -90000
+param poles 260000 140000
+param poles 350000 10000
+param at 0.01 0
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade x 0 0.003076923194697322
+value opencascade y 0 0.004615384706986805
+value opencascade way 0 0.008320502896196095
+end
+case already_there
+why The point lies in the start already: nothing moves.
+param kind open
+param degree 3
+param poles 0 0
+param poles 8 12
+param poles 17 -9
+param poles 26 14
+param poles 35 1
+param at 0 0
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade x 0 0.0
+value opencascade y 0 0.0
+value opencascade way 0 0.0
+end
+case ellipse
+why The nearest place on an ellipse that stands aslant.
+param kind ellipse
+param centre 3 4
+param angle 25
+param radii 15 6
+param at 14 17
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade x 0 13.301073367329229
+value opencascade y 0 12.241364265202403
+value opencascade way 0 4.809689438451215
+end
+case fitted
+why A curve through points, between two of them.
+param at 13 10
+param kind fitted
+param closed 0
+param points 0.0 0.0
+param points 8.0 7.0
+param points 17.0 -2.0
+param points 25.0 6.0
+param points 33.0 1.0
+param poles 0.0 0.0
+param poles 0.31032022325208825 0.9210783611418856
+param poles 0.9340903694139567 2.63058617680308
+param poles 1.879134765895019 4.796898694065652
+param poles 3.1580482868692132 6.886190069078292
+param poles 4.787776409894275 8.173927074652445
+param poles 6.446763942838436 8.196065270666182
+param poles 8.130735729535484 7.095513409478118
+param poles 9.83185510818618 5.1395998164301435
+param poles 11.537829897079854 2.752739181192554
+param poles 13.234698072053956 0.42587444529348684
+param poles 14.909273136694644 -1.3625249475614591
+param poles 16.551867352268847 -2.2339500994718677
+param poles 18.158639805667654 -1.9855134492869067
+param poles 19.735054475858522 -0.6996171581994721
+param poles 21.294165460363306 1.305168130085637
+param poles 22.853097488177923 3.5786643351076877
+param poles 24.430093632292852 5.625656826799766
+param poles 26.041639258419835 6.990607018294741
+param poles 27.698837027726448 7.362888949555018
+param poles 29.407458522319054 6.5780005369119054
+param poles 30.81742728137081 4.966888859128313
+param poles 31.899273648690027 3.199867719251994
+param poles 32.63129317614735 1.7745111909195135
+param poles 33.0 1.0
+param knots 0.0 0.0 0.0 0.0 0.0 0.0 0.05 0.1 0.15 0.2 0.25 0.3 0.35 0.4 0.45 0.5 0.55 0.6 0.65 0.7 0.75 0.8 0.85 0.9 0.95 1.0 1.0 1.0 1.0 1.0 1.0
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade x 0 8.871075035139429
+value opencascade y 0 6.158556821237854
+value opencascade way 0 5.639566212139644
+end
+case fitted_behind_the_end
+why Beyond the last point of a curve through points.
+param at 41 3
+param kind fitted
+param closed 0
+param points 0.0 0.0
+param points 8.0 7.0
+param points 17.0 -2.0
+param points 25.0 6.0
+param points 33.0 1.0
+param poles 0.0 0.0
+param poles 0.31032022325208825 0.9210783611418856
+param poles 0.9340903694139567 2.63058617680308
+param poles 1.879134765895019 4.796898694065652
+param poles 3.1580482868692132 6.886190069078292
+param poles 4.787776409894275 8.173927074652445
+param poles 6.446763942838436 8.196065270666182
+param poles 8.130735729535484 7.095513409478118
+param poles 9.83185510818618 5.1395998164301435
+param poles 11.537829897079854 2.752739181192554
+param poles 13.234698072053956 0.42587444529348684
+param poles 14.909273136694644 -1.3625249475614591
+param poles 16.551867352268847 -2.2339500994718677
+param poles 18.158639805667654 -1.9855134492869067
+param poles 19.735054475858522 -0.6996171581994721
+param poles 21.294165460363306 1.305168130085637
+param poles 22.853097488177923 3.5786643351076877
+param poles 24.430093632292852 5.625656826799766
+param poles 26.041639258419835 6.990607018294741
+param poles 27.698837027726448 7.362888949555018
+param poles 29.407458522319054 6.5780005369119054
+param poles 30.81742728137081 4.966888859128313
+param poles 31.899273648690027 3.199867719251994
+param poles 32.63129317614735 1.7745111909195135
+param poles 33.0 1.0
+param knots 0.0 0.0 0.0 0.0 0.0 0.0 0.05 0.1 0.15 0.2 0.25 0.3 0.35 0.4 0.45 0.5 0.55 0.6 0.65 0.7 0.75 0.8 0.85 0.9 0.95 1.0 1.0 1.0 1.0 1.0 1.0
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade x 0 33.0
+value opencascade y 0 1.0
+value opencascade way 0 8.246211251235321
+end
+case fitted_ring
+why A closed curve through points.
+param at -18 14
+param kind fitted
+param closed 1
+param points 20.0 0.0
+param points 11.0 14.0
+param points -9.0 13.0
+param points -21.0 1.0
+param points -10.0 -12.0
+param points 12.0 -13.0
+param poles 20.0 0.0
+param poles 19.980505250127553 0.7008994894507347
+param poles 19.856103768338414 2.1083139844964283
+param poles 19.41513645990585 4.217649360830946
+param poles 18.33917442553096 6.947444749839541
+param poles 16.27855529296614 10.021777354361632
+param poles 13.625286082470149 12.576325819272176
+param poles 10.508549998334773 14.467275865800433
+param poles 7.042107047908809 15.611631017804203
+param poles 3.310012104392065 16.002569282974914
+param poles -0.6112656976421889 15.686484102256927
+param poles -4.635832757972093 14.745666894740118
+param poles -8.648629618325963 13.278958549614446
+param poles -12.488188713030155 11.384275644505403
+param poles -15.923859240479224 9.138626411976581
+param poles -18.694097873051973 6.605736541369344
+param poles -20.55112425862218 3.8464866576177896
+param poles -21.303116289234723 0.9282919790080446
+param poles -20.85871397926578 -2.0648062160221383
+param poles -19.269346254909273 -5.0227194557715436
+param poles -16.68901881683005 -7.8201322848122565
+param poles -13.336522662921752 -10.326834477826731
+param poles -9.458435520979052 -12.418003862870693
+param poles -5.290132750850013 -13.98504805325645
+param poles -1.02412468728215 -14.945017789871986
+param poles 3.1774122175004784 -15.240821763376944
+param poles 7.1757285503738295 -14.842713591976823
+param poles 10.846033232472648 -13.749756323961755
+param poles 14.070615986421606 -11.991370358454205
+param poles 16.72763305400182 -9.629972259849925
+param poles 18.69788841658229 -6.759996461396957
+param poles 19.645331737607517 -4.155878683244492
+param poles 19.97307226757311 -2.0970829522079844
+param poles 20.01949474987245 -0.700899489450738
+param poles 20.0 0.0
+param knots 0.0 0.0 0.0 0.0 0.0 0.0 0.03333333333333333 0.06666666666666667 0.1 0.13333333333333333 0.16666666666666666 0.2 0.23333333333333334 0.26666666666666666 0.3 0.3333333333333333 0.36666666666666664 0.4 0.43333333333333335 0.4666666666666667 0.5 0.5333333333333333 0.5666666666666667 0.6 0.6333333333333333 0.6666666666666666 0.7 0.7333333333333333 0.7666666666666667 0.8 0.8333333333333334 0.8666666666666667 0.9 0.9333333333333333 0.9666666666666667 1.0 1.0 1.0 1.0 1.0 1.0
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes and has no splines
+value opencascade x 0 -14.930264748125662
+value opencascade y 0 9.679896722872378
+value opencascade way 0 5.29967610723984
+end
+case doubled_point
+why A curve through points of which two lie on one another does not exist.
+param kind doubled
+param points 0 0
+param points 10 5
+param points 10 5
+param points 20 0
+param at 5 5
+kind refused
+refused Interpolate:
+end

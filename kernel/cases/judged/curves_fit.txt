@@ -1,0 +1,955 @@
+# Written by judges/judge.py on 2026-12-25. Do not change it by hand.
+operation curves_fit
+about A cubic near many points with few points of its own, and a spline without weights in place of a conic.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case ellipse_part
+why 600 points on an ellipse to 1e-7: the cubic is the ellipse.
+param what near
+param shape ellipse
+param o 0 0 0
+param ex 1 0 0
+param ey 0 1 0
+param a 10
+param b 6
+param span 0 5.2
+param count 600
+param noise 0.0
+param closed 0
+param ends 0
+param tol 1e-07
+param their_poles 175
+kind numbers
+how openscad exact
+value opencascade length 0 43.04603479115359
+value opencascade centre 0 -1.474989636337767 0.5885648694324228 0.0
+value opencascade box 0 -10.000000094090689 -6.0000000997792515 -1e-07 10.000000100000886 6.000000100165896 1e-07
+value opencascade p0 0 10.0 0.0 0.0
+value opencascade p1 0 1.9971046696984462 5.879129719256927 0.0
+value opencascade p2 0 -8.19843428707825 3.4355266084110987 0.0
+value opencascade p3 0 -5.856122591620996 -4.863547899725626 0.0
+value opencascade p4 0 4.685166713003771 -5.300727934320919 0.0
+value openscad length 0 43.04603099822998
+value openscad centre 1.91e-06 -1.474989414215088 0.5885639190673828 0.0
+end
+case ellipse_closed
+why 800 points once around an ellipse, closed.
+param what near
+param shape ellipse
+param o 0 0 0
+param ex 1 0 0
+param ey 0 1 0
+param a 12
+param b 5
+param span 0 6.283185307179586
+param count 800
+param noise 0.0
+param closed 1
+param ends 0
+param tol 1e-07
+param their_poles 275
+kind numbers
+how openscad exact
+value opencascade length 0 55.69594937123209
+value opencascade centre 0 3.8399750181898686e-11 -1.983397216445713e-15 0.0
+value opencascade box 0 -12.00000011162468 -5.000000100014824 -1e-07 12.00000010000021 5.000000100014837 1e-07
+value opencascade p0 0 12.0 0.0 0.0
+value opencascade p1 0 3.799052739061892e-11 5.000000000014837 0.0
+value opencascade p2 0 -12.000000011624678 8.146261443187086e-15 0.0
+value opencascade p3 0 3.800450232294139e-11 -5.000000000014822 0.0
+value opencascade p4 0 12.0 0.0 0.0
+value openscad length 0 55.695888809259486
+value openscad centre 1.91e-06 0.0 4.76837158203125e-07 0.0
+value formula centre 0 0.0 0.0 0.0
+value formula box 0 -12.0 -5.0 0.0 12.0 5.0 0.0
+end
+case tilted_far_circle
+why A whole circle in a tilted plane, a kilometre away.
+param what near
+param shape ellipse
+param o 1000000.0 -2000000.0 500000.0
+param ex 0.6666666666666666 0.6666666666666666 0.3333333333333333
+param ey -0.6666666666666666 0.3333333333333333 0.6666666666666666
+param a 20
+param b 20
+param span 0 6.283185307179586
+param count 600
+param noise 0.0
+param closed 1
+param ends 0
+param tol 1e-07
+param their_poles 148
+kind numbers
+how openscad exact
+value opencascade length 0 125.66370614711474
+value opencascade centre 0 1000000.0000000005 -2000000.0 500000.00000000035
+value opencascade box 0 999981.1438190747 -2000014.9071199656 499985.09288004163 1000018.8561809096 -1999985.0928800553 500014.9071199663
+value opencascade p0 0 1000013.3333333334 -1999986.6666666667 500006.6666666667
+value opencascade p1 0 999986.6666666585 -1999993.3333333435 500013.3333333742
+value opencascade p2 0 999986.6666666311 -2000013.3333333586 499993.33333331055
+value opencascade p3 0 1000013.3333333882 -2000006.6666667173 499986.66666665924
+value opencascade p4 0 1000013.3333333334 -1999986.6666666667 500006.6666666667
+value openscad length 0 125.66345279000748
+value formula length 0 125.66370614359172
+value formula centre 0 1000000.0 -2000000.0 500000.0
+end
+case tiny_circle
+why A circle of 0.02 mm radius.
+param what near
+param shape ellipse
+param o 0 0 0
+param ex 1 0 0
+param ey 0 1 0
+param a 0.02
+param b 0.02
+param span 0 4
+param count 400
+param noise 0.0
+param closed 0
+param ends 0
+param tol 1e-09
+param their_poles 55
+kind numbers
+how openscad exact
+value opencascade length 0 0.08000000004284137
+value opencascade centre 0 -0.0037840124708035812 0.008268218091784494 0.0
+value opencascade box 0 -0.02000009991453627 -0.015136149906158577 -1e-07 0.0200001 0.020000100070991532 1e-07
+value opencascade p0 0 0.02 0.0 0.0
+value opencascade p1 0 0.010806046085126239 0.016829419631801082 0.0
+value opencascade p2 0 -0.008322936875438575 0.01818594885224243 0.0
+value opencascade p3 0 -0.019799849862232113 0.0028224001435275302 0.0
+value opencascade p4 0 -0.013072872417272239 -0.015136049906158565 0.0
+value openscad length 0 0.07999999523162842
+value formula length 0 0.08
+end
+case large_arc
+why A quarter of a circle of 10 m radius.
+param what near
+param shape ellipse
+param o 0 0 0
+param ex 1 0 0
+param ey 0 1 0
+param a 10000.0
+param b 10000.0
+param span 0 1.5707963267948966
+param count 700
+param noise 0.0
+param closed 0
+param ends 0
+param tol 1e-06
+param their_poles 100
+kind numbers
+how openscad exact
+value opencascade length 0 15707.963267950132
+value opencascade centre 0 6366.197723676061 6366.197723676106 0.0
+value opencascade box 0 -1.0000272848410531e-07 -1e-07 -1e-07 10000.0000001 10000.0000001 1e-07
+value opencascade p0 0 10000.0 0.0 0.0
+value opencascade p1 0 9238.795325108375 3826.834323648853 0.0
+value opencascade p2 0 7071.067811877464 7071.067811878265 0.0
+value opencascade p3 0 3826.8343236486326 9238.795325107978 0.0
+value opencascade p4 0 6.123233995736766e-13 10000.0 0.0
+value openscad length 0 15707.96308517456
+value formula length 0 15707.963267948966
+end
+case sine
+why Three waves of a sine.
+param what near
+param shape sine
+param o 0 0 0
+param ex 1 0 0
+param ey 0 1 0
+param a 0.6283185307179586
+param b 2
+param span 0 30
+param count 1500
+param noise 0.0
+param closed 0
+param ends 0
+param tol 1e-07
+param their_poles 403
+kind numbers
+how openscad exact
+value opencascade length 0 39.61974680079323
+value opencascade centre 0 15.0 -1.2014416048678677e-15 0.0
+value opencascade box 0 -1e-07 -2.000000089615431 -1e-07 30.000000100000022 2.0000000896154964 1e-07
+value opencascade p0 0 0.0 0.0 0.0
+value opencascade p1 0 7.500000000000103 -1.9999999896142175 0.0
+value opencascade p2 0 14.999999999999702 -8.701372955499664e-15 0.0
+value opencascade p3 0 22.499999999999904 1.999999989614243 0.0
+value opencascade p4 0 30.0 -1.4695761589768238e-15 0.0
+value openscad length 0 39.61969221140862
+value openscad centre 1.91e-06 15.0 -4.76837158203125e-07 0.0
+end
+case helix
+why Two turns of a helix, a curve in space.
+param what near
+param shape helix
+param o 0 0 0
+param ex 1 0 0
+param ey 0 1 0
+param a 5
+param b 1
+param span 0 12.566370614359172
+param count 1500
+param noise 0.0
+param closed 0
+param ends 0
+param tol 1e-07
+param their_poles 208
+kind numbers
+how openscad exact
+value opencascade length 0 64.0761689812144
+value opencascade centre 0 5.663945669035545e-10 3.6559154818476524e-16 6.283185307179589
+value opencascade box 0 -5.000000117584572 -5.000000101064798 -1e-07 5.000000100000389 5.000000101064837 12.566370714359179
+value opencascade p0 0 5.0 0.0 0.0
+value opencascade p1 0 -5.000000017584572 7.035544924427484e-10 3.1415926467869677
+value opencascade p2 0 4.9999999868363005 5.440092820663267e-15 6.283185307179629
+value opencascade p3 0 -5.000000017584485 -7.035439175684388e-10 9.424777967572306
+value opencascade p4 0 5.0 -2.4492935982947065e-15 12.566370614359172
+value openscad length 0 64.07608215699838
+value openscad centre 1.91e-06 0.0 4.76837158203125e-07 6.283185005187988
+value formula length 0 64.07616897765637
+end
+case uneven_line
+why Points on a slanted line, ever farther apart.
+param what near
+param shape line
+param o 1 2 3
+param ex 0.6666666666666666 0.6666666666666666 0.3333333333333333
+param ey -0.6666666666666666 0.3333333333333333 0.6666666666666666
+param a 1.0
+param b 1.0
+param span 0 40
+param count 50
+param noise 0.0
+param closed 0
+param ends 0
+param tol 1e-07
+param their_poles 4
+kind numbers
+how openscad exact
+value opencascade length 0 40.0
+value opencascade centre 0 14.333333333333329 15.333333333333329 9.666666666666668
+value opencascade box 0 0.9999999 1.9999999 2.9999999 27.666666766666655 28.66666676666666 16.33333343333333
+value opencascade p0 0 1.0 2.0 3.0
+value opencascade p1 0 7.666666666666664 8.666666666666668 6.333333333333332
+value opencascade p2 0 14.333333333333332 15.333333333333332 9.666666666666666
+value opencascade p3 0 21.0 21.999999999999993 13.0
+value opencascade p4 0 27.666666666666664 28.666666666666664 16.333333333333332
+value openscad length 0 39.999999046325684
+value openscad centre 1.91e-06 14.333333492279053 15.333333015441895 9.666666030883789
+value formula length 0 40.0
+value formula centre 0 14.333333333333334 15.333333333333334 9.666666666666668
+end
+case two_points
+why Only two points: the straight piece between them.
+param what near
+param shape line
+param o 0 0 0
+param ex 1 0 0
+param ey 0 1 0
+param a 1.0
+param b 1.0
+param span 0 7
+param count 2
+param noise 0.0
+param closed 0
+param ends 0
+param tol 1e-07
+param their_poles 2
+kind numbers
+how openscad exact
+value opencascade length 0 7.0
+value opencascade centre 0 3.5 0.0 0.0
+value opencascade box 0 -1e-07 -1e-07 -1e-07 7.0000001 1e-07 1e-07
+value opencascade p0 0 0.0 0.0 0.0
+value opencascade p1 0 1.75 0.0 0.0
+value opencascade p2 0 3.5 0.0 0.0
+value opencascade p3 0 5.25 0.0 0.0
+value opencascade p4 0 7.0 0.0 0.0
+value openscad length 0 6.999999046325684
+value openscad centre 1.91e-06 3.499999523162842 0.0 0.0
+value formula length 0 7.0
+value formula centre 0 3.5 0.0 0.0
+end
+case arc_with_directions
+why With the directions at both ends given.
+param what near
+param shape ellipse
+param o 0 0 0
+param ex 0.6666666666666666 0.6666666666666666 0.3333333333333333
+param ey -0.6666666666666666 0.3333333333333333 0.6666666666666666
+param a 8
+param b 3
+param span 0.3 4.0
+param count 600
+param noise 0.0
+param closed 0
+param ends 1
+param tol 1e-07
+param their_poles 150
+kind numbers
+how openscad exact
+value opencascade length 0 20.999489398398538
+value opencascade centre 0 -2.150448535443677 -0.5279504965097185 0.5472737712121204
+value opencascade box 0 -5.6960026064564895 -5.426273655688532 -3.333333433765148 4.504087628680553 5.390648248664571 3.3333334332718545
+value opencascade p0 0 4.504087528680553 5.390648148664571 3.138604384324295
+value opencascade p1 0 0.036634437930266855 2.838789010590687 2.8204717916255513
+value opencascade p2 0 -3.4951316048479844 -0.6307719902796282 1.11679381214441
+value opencascade p3 0 -5.68491084564812 -4.458378754603154 -1.6159233317791064
+value opencascade p4 0 -1.9724943206567407 -4.242901806580525 -3.2566546462521546
+value openscad length 0 20.99948787689209
+value openscad centre 1.91e-06 -2.1504483222961426 -0.5279502868652344 0.5472736358642578
+end
+case noisy_circle
+why 500 points with a noise of 0.01 around a plane circle, within 0.02.
+param what near
+param shape ellipse
+param o 0 0 0
+param ex 1 0 0
+param ey 0 1 0
+param a 20
+param b 20
+param span 0 6.283185307179586
+param count 500
+param noise 0.01
+param closed 0
+param ends 0
+param tol 0.02
+param their_poles 11
+kind numbers
+how openscad exact
+value opencascade inside 0 1.0
+value openscad inside 0 1.0
+end
+case noisy_ellipse_closed
+why A closed curve near noisy points.
+param what near
+param shape ellipse
+param o 0 0 0
+param ex 1 0 0
+param ey 0 1 0
+param a 15
+param b 8
+param span 0 6.283185307179586
+param count 400
+param noise 0.05
+param closed 1
+param ends 0
+param tol 0.08
+param their_poles 12
+kind numbers
+how openscad exact
+value opencascade inside 0 1.0
+value openscad inside 0 1.0
+end
+case noisy_sine_with_directions
+why Noise on a sine, with directions at both ends.
+param what near
+param shape sine
+param o 0 0 0
+param ex 1 0 0
+param ey 0 1 0
+param a 0.6
+param b 3
+param span 0 20
+param count 600
+param noise 0.004
+param closed 0
+param ends 1
+param tol 0.01
+param their_poles 22
+kind numbers
+how openscad exact
+value opencascade inside 0 1.0
+value openscad inside 0 1.0
+end
+case noisy_helix
+why Noise on a helix in a tilted place.
+param what near
+param shape helix
+param o 5 5 5
+param ex 0.6666666666666666 0.6666666666666666 0.3333333333333333
+param ey -0.6666666666666666 0.3333333333333333 0.6666666666666666
+param a 6
+param b 1.5
+param span 0 18.84955592153876
+param count 900
+param noise 0.01
+param closed 0
+param ends 0
+param tol 0.03
+param their_poles 19
+kind numbers
+how openscad exact
+value opencascade inside 0 1.0
+value openscad inside 0 1.0
+end
+case many_noisy_points
+why 5000 points: the curve has very few points of its own.
+param what near
+param shape ellipse
+param o 0 0 0
+param ex 1 0 0
+param ey 0 1 0
+param a 30
+param b 10
+param span 0 4
+param count 5000
+param noise 0.003
+param closed 0
+param ends 0
+param tol 0.01
+param their_poles 19
+kind numbers
+how openscad exact
+value opencascade inside 0 1.0
+value openscad inside 0 1.0
+end
+case tighter_than_the_noise
+why A tolerance far below the noise: the curve has to pass nearly all 60 points.
+param what near
+param shape ellipse
+param o 0 0 0
+param ex 1 0 0
+param ey 0 1 0
+param a 10
+param b 10
+param span 0 3
+param count 60
+param noise 0.01
+param closed 0
+param ends 0
+param tol 1e-06
+param their_poles 60
+kind numbers
+cannot openscad the known curve itself does not pass the noisy points that closely
+value opencascade inside 0 1.0
+end
+case wider_than_the_shape
+why A tolerance larger than the whole shape.
+param what near
+param shape ellipse
+param o 0 0 0
+param ex 1 0 0
+param ey 0 1 0
+param a 1
+param b 1
+param span 0 5
+param count 100
+param noise 0.001
+param closed 0
+param ends 0
+param tol 5
+param their_poles 4
+kind numbers
+how openscad exact
+value opencascade inside 0 1.0
+value openscad inside 0 1.0
+end
+case one_point
+why One point gives no curve.
+param what refused
+param points 1 2 3
+param tol 0.1
+kind refused
+refused OpenCascade: StdFail_NotDone
+cannot openscad only OpenCascade can refuse
+end
+case quarter_circle
+why A quarter circle, exact only with weights.
+param what plain
+param shape ellipse
+param o 0 0 0
+param ex 1 0 0
+param ey 0 1 0
+param a 30
+param b 30
+param span 0 1.5707963267948966
+param limit 1e-08
+param rough 0
+param same 1
+kind numbers
+how openscad exact
+value opencascade length 0 47.123889803898955
+value opencascade centre 0 19.0985931710477 19.098593171047703 0.0
+value opencascade box 0 -9.999999822364316e-08 -1.0000000177635683e-07 -1e-07 30.0000001 30.000000100000005 1e-07
+value opencascade p0 0 30.0 -1.7763568394002505e-15 0.0
+value opencascade p1 0 27.716385975332436 11.480502970950138 0.0
+value opencascade p2 0 21.213203435596427 21.213203435596427 0.0
+value opencascade p3 0 11.480502970950143 27.716385975332436 0.0
+value opencascade p4 0 1.7763568394002505e-15 30.000000000000004 0.0
+value opencascade rational 0 0.0
+value opencascade at0 0 30.0 -1.7763568394002505e-15 0.0
+value opencascade at1 0 27.716385975332436 11.480502970950138 0.0
+value opencascade at2 0 21.213203435596427 21.213203435596427 0.0
+value opencascade at3 0 11.480502970950143 27.716385975332436 0.0
+value opencascade at4 0 1.7763568394002505e-15 30.000000000000004 0.0
+value openscad length 0 47.12388801574707
+value openscad centre 1.91e-06 19.09859275817871 19.09859275817871 0.0
+value formula rational 0 0.0
+value formula at0 0 30.0 0.0 0.0
+value formula at1 0 27.716385975338603 11.480502970952694 0.0
+value formula at2 0 21.213203435596427 21.213203435596423 0.0
+value formula at3 0 11.480502970952696 27.716385975338603 0.0
+value formula at4 0 1.83697019872103e-15 30.0 0.0
+end
+case tilted_circle
+why A whole circle in a tilted plane.
+param what plain
+param shape ellipse
+param o 4 -5 6
+param ex 0.6666666666666666 0.6666666666666666 0.3333333333333333
+param ey -0.6666666666666666 0.3333333333333333 0.6666666666666666
+param a 7
+param b 7
+param span 0 6.283185307179586
+param limit 1e-08
+param rough 0
+param same 1
+kind numbers
+how openscad exact
+value opencascade length 0 43.98229716227662
+value opencascade centre 0 3.9999999999999996 -5.000000000000001 6.000000000000002
+value opencascade box 0 -2.5996633910744418 -10.217492045258451 0.7825079547415498 10.599663391074445 0.21749204525845067 11.217492045258453
+value opencascade p0 0 8.666666666666666 -0.33333333333333387 8.333333333333334
+value opencascade p1 0 -0.6666666666666662 -2.666666666666667 10.666666666666668
+value opencascade p2 0 -0.666666666666667 -9.666666666666664 3.666666666666666
+value opencascade p3 0 8.666666666666664 -7.333333333333334 1.3333333333333344
+value opencascade p4 0 8.666666666666671 -0.33333333333333526 8.333333333333332
+value opencascade rational 0 0.0
+value opencascade at0 0 8.666666666666666 -0.33333333333333387 8.333333333333334
+value opencascade at1 0 -0.6666666666666662 -2.666666666666667 10.666666666666668
+value opencascade at2 0 -0.666666666666667 -9.666666666666664 3.666666666666666
+value opencascade at3 0 8.666666666666664 -7.333333333333334 1.3333333333333344
+value opencascade at4 0 8.666666666666671 -0.33333333333333526 8.333333333333332
+value openscad length 0 43.98229217529297
+value openscad centre 1.91e-06 4.0 -4.999999046325684 5.999999046325684
+value formula rational 0 0.0
+value formula at0 0 8.666666666666666 -0.3333333333333339 8.333333333333332
+value formula at1 0 -0.6666666666666661 -2.666666666666667 10.666666666666666
+value formula at2 0 -0.6666666666666666 -9.666666666666666 3.6666666666666674
+value formula at3 0 8.666666666666664 -7.333333333333334 1.333333333333334
+value formula at4 0 8.666666666666668 -0.3333333333333345 8.33333333333333
+end
+case ellipse_backwards
+why An arc of an ellipse, walked against its direction.
+param what plain
+param shape ellipse
+param o 0 0 0
+param ex 1 0 0
+param ey 0 1 0
+param a 20
+param b 9
+param span 4.5 1.0
+param limit 1e-08
+param rough 0
+param same 1
+kind numbers
+how openscad exact
+value opencascade length 0 53.919211385245525
+value opencascade centre 0 -8.567503552773015 2.43057195877941 0.0
+value opencascade box 0 -20.000000099967124 -8.797771158985872 -1e-07 10.806046217362825 9.000000099968748 1e-07
+value opencascade p0 0 -4.215915988615594 -8.797771058985873 0.0
+value opencascade p1 0 -16.938213339565344 -4.785616793685727 0.0
+value opencascade p2 0 -15.518671834091693 5.677331412023758 0.0
+value opencascade p3 0 -2.543678757498075 8.926912339859072 0.0
+value opencascade p4 0 10.806046117362797 7.573238863271068 0.0
+value opencascade rational 0 0.0
+value opencascade at0 0 -4.215915988615594 -8.797771058985873 0.0
+value opencascade at1 0 -17.708326704060408 -4.183189092284481 0.0
+value opencascade at2 0 -18.48604757264927 3.434948928470985 0.0
+value opencascade at3 0 -5.99067012379148 8.586772034487247 0.0
+value opencascade at4 0 10.806046117362797 7.573238863271068 0.0
+value openscad length 0 53.91920852661133
+value openscad centre 1.91e-06 -8.567502975463867 2.4305715560913086 0.0
+value formula rational 0 0.0
+value formula at0 0 -4.215915988615594 -8.797771058985873 0.0
+value formula at1 0 -17.708326704060408 -4.183189092284481 0.0
+value formula at2 0 -18.48604757264927 3.434948928470985 0.0
+value formula at3 0 -5.990670123791483 8.586772034487245 0.0
+value formula at4 0 10.806046117362795 7.573238863271069 0.0
+end
+case thin_ellipse
+why A whole ellipse fifty times as long as wide.
+param what plain
+param shape ellipse
+param o 0 0 0
+param ex 1 0 0
+param ey 0 1 0
+param a 50
+param b 1
+param span 0 6.283185307179586
+param limit 1e-08
+param rough 0
+param same 1
+kind numbers
+how openscad exact
+value opencascade length 0 200.19195799077482
+value opencascade centre 0 4.347901184653146e-15 3.666461952428331e-16 0.0
+value opencascade box 0 -50.0000001 -1.0000001 -1e-07 50.0000001 1.0000000999999998 1e-07
+value opencascade p0 0 50.0 0.0 0.0
+value opencascade p1 0 -3.552713678800501e-15 1.0 0.0
+value opencascade p2 0 -50.0 1.734723475976807e-16 0.0
+value opencascade p3 0 -3.552713678800501e-15 -1.0 0.0
+value opencascade p4 0 49.99999999999999 -2.220446049250313e-16 0.0
+value opencascade rational 0 0.0
+value opencascade at0 0 50.0 0.0 0.0
+value opencascade at1 0 -3.552713678800501e-15 1.0 0.0
+value opencascade at2 0 -50.0 1.734723475976807e-16 0.0
+value opencascade at3 0 -3.552713678800501e-15 -1.0 0.0
+value opencascade at4 0 49.99999999999999 -2.220446049250313e-16 0.0
+value openscad length 0 200.19174557501174
+value openscad centre 1.91e-06 0.0 4.76837158203125e-07 0.0
+value formula rational 0 0.0
+value formula at0 0 50.0 0.0 0.0
+value formula at1 0 3.061616997868383e-15 1.0 0.0
+value formula at2 0 -50.0 1.2246467991473532e-16 0.0
+value formula at3 0 -9.184850993605149e-15 -1.0 0.0
+value formula at4 0 50.0 -2.4492935982947064e-16 0.0
+end
+case small_far_arc
+why A small arc a kilometre away.
+param what plain
+param shape ellipse
+param o 1000000.0 1000000.0 0
+param ex 1 0 0
+param ey 0 1 0
+param a 0.5
+param b 0.5
+param span 1 2.5
+param limit 1e-08
+param rough 0
+param same 1
+kind numbers
+how openscad exact
+value opencascade length 0 0.7500000004761962
+value opencascade centre 0 999999.9190003867 1000000.4471486415 0.0
+value opencascade box 0 999999.5994280922 1000000.2992359721 -1e-07 1000000.270151253 1000000.5000000997 1e-07
+value opencascade p0 0 1000000.270151153 1000000.4207354925 0.0
+value opencascade p1 0 1000000.0972738544 1000000.4904465292 0.0
+value opencascade p2 0 999999.9108769723 1000000.4919929735 0.0
+value opencascade p3 0 999999.7368668327 1000000.4251598956 0.0
+value opencascade p4 0 999999.5994281922 1000000.2992360721 0.0
+value opencascade rational 0 0.0
+value opencascade at0 0 1000000.270151153 1000000.4207354925 0.0
+value opencascade at1 0 1000000.0972738555 1000000.4904465291 0.0
+value opencascade at2 0 999999.9108769723 1000000.4919929735 0.0
+value opencascade at3 0 999999.7368668312 1000000.4251598945 0.0
+value opencascade at4 0 999999.5994281922 1000000.2992360721 0.0
+value openscad length 0 0.7499999809265137
+value formula rational 0 0.0
+value formula at0 0 1000000.270151153 1000000.4207354924 0.0
+value formula at1 0 1000000.097273854 1000000.4904465285 0.0
+value formula at2 0 999999.9108769721 1000000.4919929735 0.0
+value formula at3 0 999999.7368668326 1000000.4251598949 0.0
+value formula at4 0 999999.5994281922 1000000.299236072 0.0
+end
+case hyperbola
+why A piece of a hyperbola, whose parameters as a spline are others.
+param what plain
+param shape hyperbola
+param o 1 2 3
+param ex 0.6666666666666666 0.6666666666666666 0.3333333333333333
+param ey -0.6666666666666666 0.3333333333333333 0.6666666666666666
+param a 5
+param b 3
+param span -1.2 1.5
+param limit 1e-08
+param rough 0
+param same 0
+kind numbers
+how openscad exact
+value opencascade length 0 15.79834458982859
+value opencascade centre 0 5.2311498358999975 7.368107070504064 6.252532152554066
+value opencascade box 0 3.666666567528592 5.1797972386220374 2.9988364680496127 10.054441368572261 11.970644939238976 11.179241702261715
+value opencascade p0 0 10.054441268572262 6.526057202335743 2.9988365680496125
+value opencascade p1 0 6.352246674617075 5.3423209060309444 3.666197568722405
+value opencascade p2 0 3.726451114933643 6.228391148797272 5.865165591330453
+value opencascade p3 0 3.920070577719656 9.057081899286352 8.597046610426526
+value opencascade p4 0 4.582806473954522 11.970644839238973 11.179241602261712
+value opencascade rational 0 0.0
+value openscad length 0 15.798343658447266
+value openscad centre 1.91e-06 5.231149673461914 7.368106842041016 6.252532005310059
+value formula rational 0 0.0
+end
+case rough_circle
+why A circle within 0.01 only.
+param what plain
+param shape ellipse
+param o 0 0 0
+param ex 1 0 0
+param ey 0 1 0
+param a 30
+param b 30
+param span 0 6.283185307179586
+param limit 0.01
+param rough 1
+param same 1
+kind numbers
+cannot openscad OpenSCAD has no spline near a curve to look at
+value opencascade inside 0 1.0
+value opencascade rational 0 0.0
+value formula inside 0 1.0
+value formula rational 0 0.0
+end
+case rough_ellipse
+why An ellipse within 0.1 only.
+param what plain
+param shape ellipse
+param o 0 0 0
+param ex 1 0 0
+param ey 0 1 0
+param a 100
+param b 30
+param span 0.5 5.5
+param limit 0.1
+param rough 1
+param same 1
+kind numbers
+cannot openscad OpenSCAD has no spline near a curve to look at
+value opencascade inside 0 1.0
+value opencascade rational 0 0.0
+value formula inside 0 1.0
+value formula rational 0 0.0
+end
+case rational_spline
+why A cubic with unlike weights.
+param what plain
+param shape spline
+param o 0 0 0
+param ex 1 0 0
+param ey 0 1 0
+param a 1.0
+param b 1.0
+param span 0.0 3.0
+param limit 1e-08
+param rough 0
+param same 1
+param degree 3
+param knots 0.0 0.0 0.0 0.0 1.0 2.0 3.0 3.0 3.0 3.0
+param points 0 0 0
+param points 4 8 1
+param points 10 9 3
+param points 15 2 2
+param points 21 3 -1
+param points 24 10 0
+param weights 1 0.5 2 1.5 0.7 1
+kind numbers
+how openscad exact
+value opencascade length 0 32.83295607915211
+value opencascade centre 0 12.016375031199853 5.30806640481977 1.1329438284287978
+value opencascade box 0 -9.999999994448884e-08 -1.000000002220446e-07 -0.16828562632751032 24.00000009999998 10.000000099999955 2.6822805011741018
+value opencascade p0 0 5.551115123125783e-17 -2.220446049250313e-16 2.7755575615628914e-17
+value opencascade p1 0 5.277271846998413 6.046392547286311 1.4787335381738487
+value opencascade p2 0 12.032550822169544 6.142599182259835 2.538157058899542
+value opencascade p3 0 18.779637188964898 3.899456857858042 0.4295872631637637
+value opencascade p4 0 24.0 10.000000000000002 1.3877787807814457e-17
+value opencascade rational 0 0.0
+value opencascade at0 0 5.551115123125783e-17 -2.220446049250313e-16 2.7755575615628914e-17
+value opencascade at1 0 9.208655332302936 8.123647604327664 2.5177743431221034
+value opencascade at2 0 12.182495344506519 5.97951582867784 2.51024208566108
+value opencascade at3 0 16.16812373907196 3.2303295225285815 1.2679892400806996
+value opencascade at4 0 24.0 10.000000000000002 1.3877787807814457e-17
+value openscad length 0 32.832953453063965
+value openscad centre 1.91e-06 12.016375064849854 5.308066368103027 1.1329431533813477
+value formula rational 0 0.0
+end
+case part_of_a_rational
+why A part of the same, from inside one step to inside another.
+param what plain
+param shape spline
+param o 0 0 0
+param ex 1 0 0
+param ey 0 1 0
+param a 1.0
+param b 1.0
+param span 0.4 2.3
+param limit 1e-08
+param rough 0
+param same 1
+param degree 3
+param knots 0.0 0.0 0.0 0.0 1.0 2.0 3.0 3.0 3.0 3.0
+param points 0 0 0
+param points 4 8 1
+param points 10 9 3
+param points 15 2 2
+param points 21 3 -1
+param points 24 10 0
+param weights 1 0.5 2 1.5 0.7 1
+kind numbers
+how openscad exact
+value opencascade length 0 13.46037206069671
+value opencascade centre 0 11.165034943420741 6.069274198052832 2.1641768708682636
+value opencascade box 0 5.670658582634726 3.216806684891057 1.1244022058704668 16.565295856185397 8.124567363092146 2.682280501174102
+value opencascade p0 0 5.670658682634726 6.359281437125746 1.5898203592814357
+value opencascade p1 0 8.49156187407501 7.995828274012409 2.352721169897688
+value opencascade p2 0 11.379641548051888 6.844059292162011 2.634934311431639
+value opencascade p3 0 13.69775993455415 4.462206298123744 2.136330888779608
+value opencascade p4 0 16.56529575618548 3.2181862869229736 1.1244023058704369
+value opencascade rational 0 0.0
+value opencascade at0 0 5.670658682634726 6.359281437125746 1.5898203592814357
+value opencascade at1 0 9.831501410665568 8.034068021379348 2.628474420374871
+value opencascade at2 0 11.600151996035024 6.610946634208471 2.6071559672900646
+value opencascade at3 0 13.630299081209863 4.5213165509461035 2.1561269363539806
+value opencascade at4 0 16.56529575618548 3.2181862869229736 1.1244023058704369
+value openscad length 0 13.460371971130371
+value openscad centre 1.91e-06 11.165034770965576 6.069273948669434 2.1641759872436523
+value formula rational 0 0.0
+end
+case parabola_piece
+why A parabola is a spline without weights already.
+param what plain
+param shape parabola
+param o 0 0 0
+param ex 1 0 0
+param ey 0 1 0
+param a 4
+param b 1.0
+param span -6.0 9.0
+param limit 1e-08
+param rough 0
+param same 1
+kind numbers
+how openscad exact
+value opencascade length 0 17.164224197943742
+value opencascade centre 0 1.4708780567754465 1.8110130440536125 0.0
+value opencascade box 0 -1e-07 -6.0000001 -1e-07 5.0625001 9.0000001 1e-07
+value opencascade p0 0 2.25 -6.0 0.0
+value opencascade p1 0 0.30359066899016446 -2.2039625005527284 0.0
+value opencascade p2 0 0.25951362864877026 2.0376992070421793 0.0
+value opencascade p3 0 2.1475602658333544 5.8618226050720486 0.0
+value opencascade p4 0 5.0625 9.0 0.0
+value opencascade rational 0 0.0
+value opencascade at0 0 2.25 -6.0 0.0
+value opencascade at1 0 0.31640625 -2.25 0.0
+value opencascade at2 0 0.140625 1.5 0.0
+value opencascade at3 0 1.72265625 5.25 0.0
+value opencascade at4 0 5.0625 9.0 0.0
+value openscad length 0 17.164223670959473
+value openscad centre 1.91e-06 1.4708781242370605 1.8110122680664062 0.0
+value formula rational 0 0.0
+value formula at0 0 2.25 -6.0 0.0
+value formula at1 0 0.31640625 -2.25 0.0
+value formula at2 0 0.140625 1.5 0.0
+value formula at3 0 1.72265625 5.25 0.0
+value formula at4 0 5.0625 9.0 0.0
+end
+case line_backwards
+why A spline without weights, walked against its direction.
+param what plain
+param shape spline
+param o 0 0 0
+param ex 1 0 0
+param ey 0 1 0
+param a 1.0
+param b 1.0
+param span 3.0 0.0
+param limit 1e-08
+param rough 0
+param same 1
+param degree 3
+param knots 0.0 0.0 0.0 0.0 1.0 2.0 3.0 3.0 3.0 3.0
+param points 0 0 0
+param points 4 8 1
+param points 10 9 3
+param points 15 2 2
+param points 21 3 -1
+param points 24 10 0
+param weights 1 1 1 1 1 1
+kind numbers
+how openscad exact
+value opencascade length 0 33.32399004701421
+value opencascade centre 0 11.975296073370526 5.295247985403244 0.9599743749575212
+value opencascade box 0 -1.0000001065814103e-07 -1.0000002220446049e-07 -0.3308371301744041 24.0000001 10.0000001 2.459667024148338
+value opencascade p0 0 24.0 10.0 -5.551115123125783e-17
+value opencascade p1 0 19.137638629911756 3.491547904713063 0.11258005959312363
+value opencascade p2 0 12.04324174468768 5.869394810205209 2.404152112210096
+value opencascade p3 0 4.695406165136642 6.696006848179804 1.2544054715015376
+value opencascade p4 0 0.0 -8.881784197001252e-16 0.0
+value opencascade rational 0 0.0
+value opencascade at0 0 24.0 10.0 -5.551115123125783e-17
+value opencascade at1 0 17.531249999999996 3.074218750000001 0.6679687500000002
+value opencascade at2 0 12.5 5.5 2.34375
+value opencascade at3 0 7.453125 7.910156249999998 1.9687500000000004
+value opencascade at4 0 0.0 -8.881784197001252e-16 0.0
+value openscad length 0 33.32398796081543
+value openscad centre 1.91e-06 11.975296020507812 5.2952470779418945 0.9599742889404297
+value formula rational 0 0.0
+end
+case straight_backwards
+why A straight piece, walked against its direction.
+param what plain
+param shape line
+param o 0 0 0
+param ex 1 0 0
+param ey 0 1 0
+param a 1.0
+param b 1.0
+param span 5.0 0.0
+param limit 1e-08
+param rough 0
+param same 1
+param degree 1
+param knots 0.0 0.0 5.0 5.0
+param points 1 2 3
+param points 4 6 3
+param weights 1 1
+kind numbers
+how openscad exact
+value opencascade length 0 5.0
+value opencascade centre 0 2.4999999999999996 4.0 3.0
+value opencascade box 0 0.9999998999999998 1.9999999 2.9999999 4.000000099999999 6.0000001 3.0000001
+value opencascade p0 0 3.999999999999999 6.0 3.0
+value opencascade p1 0 3.249999999999999 5.0 3.0
+value opencascade p2 0 2.4999999999999996 4.0 3.0
+value opencascade p3 0 1.7499999999999996 3.0 3.0
+value opencascade p4 0 0.9999999999999998 2.0 3.0
+value opencascade rational 0 0.0
+value opencascade at0 0 3.999999999999999 6.0 3.0
+value opencascade at1 0 3.249999999999999 5.0 3.0
+value opencascade at2 0 2.4999999999999996 4.0 3.0
+value opencascade at3 0 1.7499999999999996 3.0 3.0
+value opencascade at4 0 0.9999999999999998 2.0 3.0
+value openscad length 0 5.0
+value openscad centre 1.91e-06 2.5 4.0 3.0
+value formula rational 0 0.0
+end
+case parabola_backwards
+why A piece of a parabola, walked against its direction.
+param what plain
+param shape parabola
+param o 0 0 0
+param ex 1 0 0
+param ey 0 1 0
+param a 4
+param b 1.0
+param span 9.0 -6.0
+param limit 1e-08
+param rough 0
+param same 1
+kind numbers
+how openscad exact
+value opencascade length 0 17.164224197943742
+value opencascade centre 0 1.4708780567754463 1.8110130440536123 0.0
+value opencascade box 0 -1e-07 -6.0000001 -1e-07 5.0625001 9.0000001 1e-07
+value opencascade p0 0 5.0625 9.0 0.0
+value opencascade p1 0 2.147560265833352 5.861822605072047 0.0
+value opencascade p2 0 0.25951362864877164 2.037699207042184 0.0
+value opencascade p3 0 0.3035906689901608 -2.203962500552714 0.0
+value opencascade p4 0 2.25 -6.0 0.0
+value opencascade rational 0 0.0
+value opencascade at0 0 5.0625 9.0 0.0
+value opencascade at1 0 1.72265625 5.25 0.0
+value opencascade at2 0 0.140625 1.5 0.0
+value opencascade at3 0 0.31640625 -2.25 0.0
+value opencascade at4 0 2.25 -6.0 0.0
+value openscad length 0 17.164223670959473
+value openscad centre 1.91e-06 1.4708781242370605 1.8110122680664062 0.0
+value formula rational 0 0.0
+value formula at0 0 5.0625 9.0 0.0
+value formula at1 0 1.72265625 5.25 0.0
+value formula at2 0 0.140625 1.5 0.0
+value formula at3 0 0.31640625 -2.25 0.0
+value formula at4 0 2.25 -6.0 0.0
+end

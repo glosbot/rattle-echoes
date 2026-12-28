@@ -1,0 +1,50 @@
+OK    stitch_dinghy | Bottom left | result surface, 0.000000 mm3, 16794.364947 mm2, 1 faces, 4 edges
+OK    stitch_dinghy | Bottom right | result surface, 0.000000 mm3, 16794.364947 mm2, 1 faces, 4 edges
+OK    stitch_dinghy | Side left | result surface, 0.000000 mm3, 12450.857934 mm2, 1 faces, 4 edges
+OK    stitch_dinghy | Side right | result surface, 0.000000 mm3, 12450.857934 mm2, 1 faces, 4 edges
+OK    stitch_dinghy | Stern | result surface, 0.000000 mm3, 5202.000000 mm2, 1 faces, 5 edges
+OK    stitch_dinghy | Bow | result surface, 0.000000 mm3, 213.000000 mm2, 1 faces, 5 edges
+OK    stitch_dinghy | Cockpit walls | result surface, 0.000000 mm3, 7919.150263 mm2, 8 faces, 24 edges
+OK    stitch_dinghy | Cockpit floor | result surface, 0.000000 mm3, 7391.752160 mm2, 1 faces, 8 edges
+OK    stitch_dinghy | Deck | result surface, 0.000000 mm3, 28602.480145 mm2, 1 faces, 12 edges
+OK    stitch_dinghy | Sewn hull | result solid, 1390991.091012 mm3, 108304.596024 mm2, 16 faces, 39 edges
+OK    stitch_dinghy | Collar | result solid, 2035.752040 mm3, 961.327352 mm2, 3 faces, 2 edges
+OK    stitch_dinghy | Mast | result solid, 6234.490621 mm3, 3639.535089 mm2, 3 faces, 2 edges
+OK    stitch_dinghy | Boom | result solid, 2081.305133 mm3, 1704.314015 mm2, 3 faces, 2 edges
+OK    stitch_dinghy | Rudder | result solid, 5600.000000 mm3, 3520.000000 mm2, 6 faces, 12 edges
+OK    stitch_dinghy | Tiller | result solid, 1300.000000 mm3, 1090.000000 mm2, 6 faces, 12 edges
+OK    stitch_dinghy | Stand | result solid, 53760.000000 mm3, 13504.000000 mm2, 12 faces, 24 edges
+NOTE  stitch_dinghy | Widest gap that was closed 0.500000 mm
+NOTE  stitch_dinghy | Borders left open 0.000000 
+NOTE  stitch_dinghy | Volume of the hull 1390991.091012 mm³, expected 1390991.091015
+NOTE  stitch_dinghy | Gap that was closed, as the deck was cut 0.500000 mm, expected 0.500000
+OK    stitch_barrow | Floor sheet | result surface, 0.000000 mm3, 41600.000000 mm2, 1 faces, 4 edges
+OK    stitch_barrow | Left side sheet | result surface, 0.000000 mm3, 42530.012932 mm2, 1 faces, 4 edges
+OK    stitch_barrow | Right side sheet | result surface, 0.000000 mm3, 42530.012932 mm2, 1 faces, 4 edges
+OK    stitch_barrow | Nose sheet | result surface, 0.000000 mm3, 31486.911567 mm2, 1 faces, 4 edges
+OK    stitch_barrow | Back sheet | result surface, 0.000000 mm3, 27562.409184 mm2, 1 faces, 4 edges
+OK    stitch_barrow | Tray | result surface, 0.000000 mm3, 185709.346614 mm2, 5 faces, 12 edges
+OK    stitch_barrow | Rim tube on the free border | result solid, 201350.956354 mm3, 58760.348993 mm2, 12 faces, 8 edges
+OK    stitch_barrow | Frame | result solid, 284352.663113 mm3, 66463.890206 mm2, 12 faces, 8 edges
+OK    stitch_barrow | Rests | result solid, 28570.900229 mm3, 9394.618671 mm2, 12 faces, 8 edges
+OK    stitch_barrow | Grips | result solid, 66026.756581 mm3, 12281.679185 mm2, 6 faces, 4 edges
+OK    stitch_barrow | Tyre | result solid, 232448.922854 mm3, 29056.115357 mm2, 1 faces, 0 edges
+OK    stitch_barrow | Wheel | result solid, 82133.798335 mm3, 14702.653619 mm2, 7 faces, 6 edges
+NOTE  stitch_barrow | Bodies after sewing 1.000000 
+NOTE  stitch_barrow | Area of the sewn skin 185709.346614 mm², expected 185709.346614
+NOTE  stitch_barrow | Length of the free border 1308.000000 mm, expected 1308.000000
+OK    stitch_lantern | Closed ball | before solid, 3538414.768520 mm3, 116171.604855 mm2, 32 faces, 90 edges
+OK    stitch_lantern | Pane 1 | result solid, 6235.382907 mm3, 8673.843876 mm2, 8 faces, 18 edges
+OK    stitch_lantern | Pane 2 | result solid, 6235.382907 mm3, 8673.843876 mm2, 8 faces, 18 edges
+OK    stitch_lantern | Pane 3 | result solid, 4129.145761 mm3, 5805.527682 mm2, 7 faces, 15 edges
+OK    stitch_lantern | Pane 4 | result solid, 4129.145761 mm3, 5805.527682 mm2, 7 faces, 15 edges
+OK    stitch_lantern | Pane 5 | result solid, 6235.382907 mm3, 8673.843876 mm2, 8 faces, 18 edges
+OK    stitch_lantern | Rest 1 | result surface, 0.000000 mm3, 98195.311358 mm2, 27 faces, 83 edges
+OK    stitch_lantern | Bulb | result solid, 91952.322575 mm3, 9852.034562 mm2, 1 faces, 0 edges
+OK    stitch_lantern | Stem | result solid, 22831.305087 mm3, 5582.561362 mm2, 3 faces, 2 edges
+OK    stitch_lantern | Foot | result solid, 120627.104801 mm3, 21629.237101 mm2, 3 faces, 2 edges
+NOTE  stitch_lantern | Volume of the closed ball 3538414.768520 mm³, expected 3538414.768520
+NOTE  stitch_lantern | Area of the panes and the rest together 116171.604855 mm², expected 116171.604855
+EQUAL   stitch_barrow | 16 solids, 894883.997466 mm3, 190659.306030 mm2
+EQUAL   stitch_dinghy | 8 solids, 1462002.638808 mm3, 132723.235614 mm2
+EQUAL   stitch_lantern | 8 solids, 262375.172708 mm3, 74696.420018 mm2

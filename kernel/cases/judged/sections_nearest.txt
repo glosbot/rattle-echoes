@@ -1,0 +1,183 @@
+# Written by judges/judge.py on 2026-12-25. Do not change it by hand.
+operation sections_nearest
+about Project to surface: each place of a curve goes to the nearest place of a body or of one of its faces.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case circle_above_block
+why A circle above a block: only its top is nearest.
+param parts 1 40 32 20 -20 -16 0
+param curves 2 6 1 2 40 0 0 1 1 0 0 0 360
+param side 0 0 0
+kind numbers
+cannot openscad OpenSCAD has no curves on a body
+value opencascade length 0 37.699111767677664
+value opencascade centre 0 0.9999999879999999 1.9999999999999993 19.999999999999925
+value opencascade box 0 -5.0 -4.0 20.0 7.0 8.0 20.0
+value opencascade chains 0 1.0
+value formula length 0 37.69911184307752
+value formula centre 0 1.0 2.0 20.0
+value formula chains 0 1.0
+end
+case circle_over_the_edge
+why A circle that reaches beyond the block: there it runs along the edge.
+param parts 1 40 32 20 -20 -16 0
+param curves 2 6 17 0 40 0 0 1 1 0 0 0 360
+param side 0 0 0
+kind numbers
+cannot openscad OpenSCAD has no curves on a body
+value opencascade length 0 35.525022908287134
+value opencascade centre 0 16.122393696584066 1.5000892559474204e-15 20.000000000000007
+value opencascade box 0 11.0 -5.999999999999998 20.0 20.0 5.999999999999998 20.0
+value opencascade chains 0 1.0
+value formula length 0 35.52504607413161
+end
+case line_over_the_corner
+why A line past a corner: two edges and the top, and the corner itself for a while.
+param parts 1 40 32 20 -20 -16 0
+param curves 1 10 0 30 35 30 34
+param side 0 0 0
+kind numbers
+cannot openscad OpenSCAD has no curves on a body
+value opencascade length 0 19.620477933796117
+value opencascade centre 0 16.019337711027443 7.630939282647176 20.000000000000014
+value opencascade box 0 10.000000009999985 1.1999981722306398e-08 20.0 20.0 15.999984131755248 20.0
+value opencascade chains 0 1.0
+end
+case line_through_the_block
+why A line that sinks through a block: from its top the answer jumps to a side.
+param parts 1 40 32 20 -20 -16 0
+param curves 1 0 1 26 30 3 5
+param side 0 0 0
+kind numbers
+cannot openscad OpenSCAD has no curves on a body
+value opencascade length 0 25.668764447064945
+value opencascade centre 0 12.623458416860752 1.9126553172192053 16.03072889579472
+value opencascade box 0 1.5294117647052944e-08 1.000000001019608 5.000000010294119 20.0 2.999999999019608 20.0
+value opencascade chains 0 2.0
+end
+case circle_around_block
+why A wide circle around a block: a rectangle around its sides.
+param parts 1 40 32 20 -20 -16 0
+param curves 2 60 0 0 10 0 0 1 1 0 0 0 360
+param side 0 0 0
+kind numbers
+cannot openscad OpenSCAD has no curves on a body
+value opencascade length 0 143.9997757513207
+value opencascade centre 0 -5.511206993720816e-10 3.915915670101023e-11 10.000000000000004
+value opencascade box 0 -20.0 -16.0 10.0 20.0 16.0 10.0
+value opencascade chains 0 1.0
+value formula length 0 144.0
+value formula centre 0 0.0 0.0 10.0
+value formula chains 0 1.0
+end
+case line_on_cylinder
+why A slanted line beside a cylinder.
+param parts 2 10 10 40 0 0 0 0 0 1
+param curves 1 20 -6 8 14 9 30
+param side 0 0 0
+kind numbers
+cannot openscad OpenSCAD has no curves on a body
+value opencascade length 0 23.659123124900745
+value opencascade centre 0 9.621108515159312 1.0672172048763109 19.109549293040097
+value opencascade box 0 8.411784758919326 -2.8734788498637758 8.000000022 9.999999950368695 5.407575905117979 29.999999978
+value opencascade chains 0 1.0
+end
+case line_over_cylinder_end
+why A line that goes from the side of a cylinder over its rim to its top.
+param parts 2 10 10 40 0 0 0 0 0 1
+param curves 1 20 -6 30 2 5 50
+param side 0 0 0
+kind numbers
+cannot openscad OpenSCAD has no curves on a body
+value opencascade length 0 20.277183551903825
+value opencascade centre 0 8.043838930432523 0.20250859385526476 37.48377630925859
+value opencascade box 0 2.000000007999372 -2.873478854433218 30.000000009999997 9.999999999938831 4.999999995111494 40.0
+value opencascade chains 0 1.0
+end
+case line_on_ball
+why A line beside a ball: a piece of a great circle.
+param parts 3 10 0 0 0
+param curves 1 -5 -6 20 8 7 15
+param side 0 0 0
+kind numbers
+cannot openscad OpenSCAD has no curves on a body
+value opencascade length 0 9.857173731869453
+value opencascade centre 0 1.1020600914163208 0.5519412292152445 9.520587089243975
+value opencascade box 0 -2.32873215933592 -2.7944785924140407 8.15892440392262 4.351426340237185 3.8074980468236532 9.992194086383748
+value opencascade chains 0 1.0
+end
+case circle_on_cone
+why A circle beside a cone.
+param parts 2 12 4 30 0 0 0 0 0 1
+param curves 2 5 20 0 18 1 0 0 0 1 0 0 360
+param side 0 0 0
+kind numbers
+cannot openscad OpenSCAD has no curves on a body
+value opencascade length 0 22.402738360500724
+value opencascade centre 0 7.942054371811733 -5.317663641002587e-09 14.672841753771955
+value opencascade box 0 6.804979253112035 -1.9859604183183168 10.145228215767641 9.29460580912863 1.9859604183187554 19.48132780082987
+value opencascade chains 0 1.0
+end
+case line_on_ring
+why A line above a ring, across its hole: the answer jumps from one side to the other.
+param parts 4 20 5 0 0 0 0 0 1
+param curves 1 24 3 12 14 -4 9
+param side 0 0 0
+kind numbers
+cannot openscad OpenSCAD has no curves on a body
+value opencascade length 0 8.917099847955388
+value opencascade centre 0 19.139648173219747 -1.0735724009911185 4.78259738196766
+value opencascade box 0 16.74361996934089 -4.783891408022815 4.279097788236844 21.479953967566153 2.68499424079953 4.999999985450692
+value opencascade chains 0 1.0
+end
+case free_curve_on_free_profile
+why A free curve beside a free face.
+param parts 7 40 -20 12 -3 16 18 -8 22 -12 0
+param curves 3 20 16 -8 12 26 0 2 22 2 -8 30 10
+param side 0 0 0
+kind numbers
+cannot openscad OpenSCAD has no curves on a body
+value opencascade length 0 23.108825350443535
+value opencascade centre 0 4.212740651364567 13.433374662343065 0.7793942840810869
+value opencascade box 0 -2.1580068012877476 9.800984049051864 -7.999999976 10.268246976962681 14.731232396559701 9.999999976000002
+value opencascade chains 0 1.0
+end
+case one_face
+why Only the top of the block counts, although a side is nearer.
+param parts 1 40 32 20 -20 -16 0
+param curves 1 10 2 30 30 5 10
+param side 0 0 20
+kind numbers
+cannot openscad OpenSCAD has no curves on a body
+value opencascade length 0 11.611874184833805
+value opencascade centre 0 15.645890565598076 2.943767169680767 20.00000000000004
+value opencascade box 0 10.00000001 2.0000000015 20.0 20.0 4.999999998500002 20.0
+value opencascade chains 0 1.0
+end
+case one_side
+why Only a side of the block counts: above it everything comes together on its edge.
+param parts 1 40 32 20 -20 -16 0
+param curves 1 30 -6 5 18 7 40
+param side 20 0 10
+kind numbers
+cannot openscad OpenSCAD has no curves on a body
+value opencascade length 0 23.42983998774644
+value opencascade centre 0 19.999999999999954 -1.1534225106537848 14.877917827524929
+value opencascade box 0 20.0 -5.999999994428575 5.000000014999991 20.0 6.999999992571425 20.0
+value opencascade chains 0 1.0
+end
+case far_away
+why Ten metres from the origin.
+param parts 2 10 10 40 10000 10000 0 0 0 1
+param curves 2 25 10000 10000 15 0 0 1 1 0 0 0 360
+param side 0 0 0
+kind numbers
+cannot openscad OpenSCAD has no curves on a body
+value opencascade length 0 62.83185294612998
+value opencascade centre 0 9999.999999979993 9999.99999999999 15.0
+value opencascade box 0 9990.0 9990.0 15.0 10010.0 10010.0 15.0
+value opencascade chains 0 1.0
+value formula length 0 62.83185307179586
+value formula centre 0 10000.0 10000.0 15.0
+value formula chains 0 1.0
+end

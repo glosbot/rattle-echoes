@@ -1,0 +1,59 @@
+# Trials that once failed, as small as they get. `trials_that_failed` runs them all.
+#
+# A ball in a rod of its own radius touches it along a circle. Cut from each other, facets crossed there and left
+# crumbs without a volume: "the body has no size".
+trial kept_ball_in_its_rod
+solid ball 0.0 0.0 0.0 0.0 0.0 1.0 0.0 2.0
+solid rod 0.0 0.0 -2.0 0.0 0.0 1.0 0.0 2.0 4.0
+trial kept_ball_in_its_rod_aslant
+solid ball 0.0 0.0 0.0 0.4 0.8 -0.4 286.0 2.0
+solid rod 0.0 0.0 -2.0 0.0 0.0 1.0 0.0 2.00001 4.0
+# Balls that touch from inside: the thin wall between them had pinholes.
+trial kept_ball_touches_ball_inside
+solid ball 0.0 0.0 0.0 0.0 0.0 1.0 0.0 3.0
+solid ball 1.0 0.0 0.0 0.0 0.0 1.0 0.0 2.0
+# Two rods whose faces are 0.000001 mm apart left a crumb thinner than what counts as touching.
+trial kept_rod_almost_in_its_place
+solid rod 0.0 0.0 0.0 0.0 0.0 1.0 0.0 4.0 19.0
+solid rod 0.0 0.0 0.0 -0.13832928618474186 -0.7915473402611256 -0.5952460136020716 -3.015567342793806e-6 3.999999 19.0
+# A ring that touches both faces of a plate cuts it in two. The circles in which it touches lay inside of a flat face
+# and were lost, so the two parts hung together.
+trial kept_ring_cuts_a_plate
+solid box -9.0 -9.0 -1.0 0.0 0.0 1.0 0.0 18.0 18.0 2.0
+solid ring 0.0 0.0 0.0 0.0 0.0 1.0 0.0 4.0 1.0
+# A rod leans into a face by a few hundredths of a millimetre: the curve in which it dips lay inside of one facet.
+trial kept_rod_leans_into_a_face
+solid box 4.5 -8.0 -1.0 0.0 0.0 1.0 0.0 6.0 16.0 7.0
+solid rod 0.0 0.0 0.0 0.7548062368981504 0.08184051620994741 -0.6508223065062709 0.01135464836362743 4.5 5.0
+# A thin ring on a huge rod is smaller than the rod's facets are wrong.
+trial kept_tiny_ring_on_a_rod
+solid rod -0.0 -0.0 -20.3 0.0 0.0 1.0 0.0 101.5 20.3
+solid ring 101.5 0.0 -0.002288330061566271 1.0 0.0 0.0 180.0 0.013771814131078771 0.0034617117180136526
+# A ball cuts a rod of its own radius in two. Points of the circle did not find their facet of the rod.
+trial kept_ball_cuts_a_rod_in_two
+solid rod 0.0 0.0 0.0 0.6475566455692382 -0.7461752345275708 -0.15457331644511152 37.61525961191134 1.0 18.0
+solid ball -4.286157098578295 -3.341379402361589 7.173844228569546 0.6475566455692382 -0.7461752345275708 -0.15457331644511152 37.61525961191134 1.0
+# Two cones a hundred-thousandth of a millimetre apart. The volume of what is left was measured below nothing.
+trial kept_cones_almost_equal
+solid cone 0.0 0.0 0.0 -0.40115576020981975 -0.8154806606304091 0.41721139508440214 340.6035667177584 8.78315947304431 0.0 13.372056894033909
+solid cone 7.348608219628423e-6 5.821474249897391e-6 -3.479711883502892e-6 -0.40115576020981975 -0.8154806606304091 0.41721139508440214 340.6035667177584 8.78315947304431 0.0 13.372056894033909
+# A rod almost on the axis of a ring, whose hole it touches: a crescent, of which a third was lost.
+trial kept_rod_beside_the_axis_of_a_ring
+solid ring 0.0 0.0 0.0 0.0 0.0 1.0 0.0 2.0 1.0
+solid rod -0.00020532964631291302 0.0006828695384640974 -3.999298908757876 0.0 0.0 1.0 0.0 1.0 8.0
+# A ball in a rod of its own radius. A corner beyond the end of a needle was put into it, and a crumb was left.
+trial kept_ball_in_a_rod_of_its_radius
+solid ball 0.0 0.0 0.0 -0.22932877930355544 0.07240681253127 -0.9706521336102871 174.85223011946255 2.6720868237451
+solid rod -4.352365784026442e-6 -2.343125166869377e-6 -2.672086823740528 -0.43844511335735536 0.8144130747442664 -0.3801279077608559 0.00011459155902616466 2.6720868237451 5.3441736474902
+# Two cones almost in one place: corners near the tip tell the angles of their lines badly.
+trial kept_cones_with_blunt_corners_at_the_tip
+solid cone 0.0 0.0 0.0 0.0 0.0 1.0 0.0 7.305701294294192 0.0 4.157361290912892
+solid cone 5.691379799482904e-8 -1.193942666459717e-9 8.221553441237854e-8 0.0 0.0 1.0 0.0 7.305701294294192 0.0 4.157361290912892
+# Two rings a thousandth apart. Around the top, where they cross, crumbs without a size were left as bodies.
+trial kept_rings_with_crumbs_at_the_top
+solid ring 0.0 0.0 0.0 0.0 0.0 1.0 0.0 6.014231002755336 1.5056140874856752
+solid ring 0.0 0.0 0.0 0.0 0.0 1.0 293.2035196706246 6.013231002755336 1.5056140874856752
+# Two rods in opposite directions, 0.0001 mm apart. A crumb of four triangles, with a corner of the rod, stayed a body.
+trial kept_rods_with_a_crumb_at_an_old_corner
+solid rod 0.0 0.0 0.0 -0.3661605349987121 0.11581252947953995 0.9233168040412822 348.06396716570816 5.3198651155818695 16.47454960915572
+solid rod -8.376859021173746e-5 4.545417247775446e-5 -4.706494055954297e-5 0.03130976903325767 0.030060687038149448 -0.9990575826537119 133.8367879566414 5.3198651155818695 16.47454960915572

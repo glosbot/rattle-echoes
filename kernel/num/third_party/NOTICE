@@ -1,0 +1,37 @@
+src/functions/ is copied from Rattle (https://github.com/anthropics/rattle), commit
+3237c1496bb7566637d2bacf51c67d8c984d4e56, library/core/src/num/elementary. Copyright 2026 Anthropic PBC, Apache-2.0,
+see rattle/LICENSE. It was changed here: plain Rust and functions of its own, without the contracts, and without what the
+kernel doesn't use. pair.rs is our own, and shared.rs is Rattle's common.rt. The NOTICE of Rattle says:
+
+This product includes software developed at Anthropic PBC.
+
+And of these files:
+
+LLVM's libc, commit acfb7759cf64
+Apache-2.0 with LLVM's exceptions. See llvm-libc/LICENSE.TXT.
+- Close to it: trig.rs, quarter_turns.rs, roots.rs, exp.rs, ln.rs. Follow it: arc.rs, sines.rs.
+
+CORE-MATH, commit 07cf01e1
+MIT. Copyright (c) 2021-2026 INRIA, CERN, Alexei Sibidanov and Paul Zimmermann. See core-math/LICENSE and the heads of
+the files.
+- Close to it: arc.rs, roots.rs, trig.rs, exp.rs, ln.rs. Follows it: reciprocals.rs.
+
+Go
+BSD-3-Clause. Copyright 2009 The Go Authors. See go/LICENSE.
+- Close to it: quarter_turns.rs.
+
+Julia
+MIT. Copyright (c) 2009-2025: Jeff Bezanson, Stefan Karpinski, Viral B. Shah, and other contributors. See julia/LICENSE.
+- Close to it: quarter_turns.rs. Its head has the notice of Sun Microsystems for fdlibm, which arc.rs and ln.rs follow too.
+
+Arm's optimized routines
+MIT, or Apache-2.0 with LLVM's exceptions. Copyright (c) 1999-2022, Arm Limited. See arm-optimized-routines/LICENSE.
+- Nearly its code: ln.rs. Close to it: exp.rs. Follow it: powers.rs, quarter_turns.rs.
+
+musl
+MIT. Copyright 2005-2020 Rich Felker and many other contributors. See musl/COPYRIGHT.
+- Follows it: roots.rs.
+
+SLEEF
+BSL-1.0. By Naoki Shibata and contributors. See sleef/LICENSE.txt.
+- Follows it: exp.rs.

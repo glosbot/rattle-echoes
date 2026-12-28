@@ -1,0 +1,543 @@
+# Written by judges/judge.py on 2026-12-25. Do not change it by hand.
+operation curves_place
+about Places at a length along a piece of a curve: one, evenly spaced ones, one every step, and a line of points.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case on_a_line
+why On a line the parameter is the length.
+param what line
+param ask at
+param start -3.0
+param end 9.0
+param value 5.0
+param angle 0.5
+param origin 1 -2 3
+param z 2 3 6
+param x 3 -2 0
+kind numbers
+how openscad exact
+value opencascade length 0 12.0
+value opencascade count 0 1.0
+value opencascade p0 0 1.5714285714285714 -1.1428571428571428 4.714285714285714
+value openscad length 0 12.0
+value openscad p0 0 1.571428565979004 -1.142857141494751 4.7142857074737545
+value formula length 0 12.0
+value formula p0 0 1.5714285714285714 -1.1428571428571428 4.714285714285714
+end
+case circle_three_turns
+why A length in the third turn of a circle.
+param what circle
+param ask at
+param start 0.0
+param end 18.84955592153876
+param value 80.0
+param angle 0.5
+param radius 5
+param origin 0 0 0
+param z 0 0 1
+param x 1 0 0
+kind numbers
+how openscad exact
+value opencascade length 0 94.24777960769379
+value opencascade count 0 1.0
+value opencascade p0 0 -4.788297401616923 -1.4395165833253265 0.0
+value openscad length 0 94.24777956008911
+value openscad p0 0 -4.788297395706177 -1.4395165824890137 0.0
+value formula length 0 94.24777960769379
+value formula p0 0 -4.788297401616923 -1.4395165833253265 0.0
+end
+case circle_backwards
+why Walked against the parameter, four even pieces.
+param what circle
+param ask evenly
+param start 5.0
+param end 1.0
+param value 5
+param angle 0.5
+param radius 7
+param origin 1 2 3
+param z 1 2 2
+param x 2 1 -2
+kind numbers
+how openscad exact
+value opencascade length 0 28.0
+value opencascade count 0 5.0
+value opencascade p0 0 6.798736813923035 -1.8131015156804513 3.913733108718934
+value opencascade p1 0 1.4814080807401422 -3.0569134267854254 7.816209386415355
+value opencascade p2 0 -4.278525021748125 0.34857754554500775 7.290684965329055
+value opencascade p3 0 -5.185406562406512 5.272378706576516 2.8203245746267402
+value opencascade p4 0 -0.4054538350521981 7.1875699761291765 -1.4848430586030776
+value openscad length 0 27.999999904632567
+value openscad p0 0 6.798736810684204 -1.813101511001587 3.9137331008911134
+value openscad p1 0 1.4814080715179443 -3.056913423538208 7.8162093830108645
+value openscad p2 0 -4.278525018692017 0.3485775375366211 7.290684957504272
+value openscad p3 0 -5.185406560897827 5.272378702163696 2.820324573516846
+value openscad p4 0 -0.4054538345336914 7.187569971084595 -1.484843053817749
+value formula length 0 28.0
+end
+case ellipse_evenly
+why Eight even pieces of a thin ellipse: the parameter is far from the length.
+param what ellipse
+param ask evenly
+param start 0.0
+param end 6.283185307179586
+param value 9
+param angle 0.5
+param major 20
+param minor 2
+param origin 0 0 0
+param z 0 0 1
+param x 1 0 0
+kind numbers
+how openscad exact
+value opencascade length 0 81.27948360201792
+value opencascade count 0 9.0
+value opencascade p0 0 20.0 0.0 0.0
+value opencascade p1 0 10.154744107399388 1.7230240048044525 0.0
+value opencascade p2 0 -7.6571373978539e-15 2.0 0.0
+value opencascade p3 0 -10.154744107399406 1.7230240048044516 0.0
+value opencascade p4 0 -20.0 -1.7518639034173034e-14 0.0
+value opencascade p5 0 -10.154744107399363 -1.723024004804454 0.0
+value opencascade p6 0 3.185319639056295e-14 -2.0 0.0
+value opencascade p7 0 10.154744107399434 -1.7230240048044498 0.0
+value opencascade p8 0 20.0 -4.898587196589413e-16 0.0
+value openscad length 0 81.27948350906372
+value openscad p0 0 20.0 0.0 0.0
+value openscad p1 0 10.154744243621826 1.7230239963531495 0.0
+value openscad p2 0 0.0 2.0 0.0
+value openscad p3 0 -10.154744243621826 1.7230239963531495 0.0
+value openscad p4 0 -20.0 0.0 0.0
+value openscad p5 0 -10.154744243621826 -1.7230239963531495 0.0
+value openscad p6 0 0.0 -2.0 0.0
+value openscad p7 0 10.154744243621826 -1.7230239963531495 0.0
+value openscad p8 0 20.0 0.0 0.0
+end
+case ellipse_from_the_end
+why A length below 0 counts from the end backwards.
+param what ellipse
+param ask at
+param start 0.3
+param end 4.0
+param value -6.0
+param angle 0.5
+param major 9
+param minor 4
+param origin 1 2 3
+param z 1 2 2
+param x 2 1 -2
+kind numbers
+how openscad exact
+value opencascade length 0 24.51140935528929
+value opencascade count 0 1.0
+value opencascade p0 0 -5.539527729666036 0.02094983200392475 8.248814032829092
+value openscad length 0 24.511409282684326
+value openscad p0 0 -5.539527683258057 0.020949554443359376 8.248814277648925
+end
+case spline_evenly
+why A cubic in space across its knot.
+param what spline
+param ask evenly
+param start 0.0
+param end 2.0
+param value 7
+param angle 0.5
+param degree 3
+param knots 0 0 0 0 1 2 2 2 2
+param points 0 0 0
+param points 10 20 0
+param points 30 25 10
+param points 40 0 15
+param points 55 -5 0
+param weights 1 1 1 1 1
+kind numbers
+how openscad exact
+value opencascade length 0 78.47334898935395
+value opencascade count 0 7.0
+value opencascade p0 0 0.0 0.0 0.0
+value opencascade p1 0 6.8308407067588695 11.095351791881683 0.7097431869242601
+value opencascade p2 0 16.588344963735885 18.977097792062658 3.6966238537676386
+value opencascade p3 0 27.922456620744242 17.20870557308693 8.961076622231957
+value opencascade p4 0 36.75683355216965 8.110963496617655 11.60319340933528
+value opencascade p5 0 45.81105098792331 -0.350849035264325 7.962020346107409
+value opencascade p6 0 55.0 -5.0 0.0
+value openscad length 0 78.473348903656
+value openscad p0 0 0.0 0.0 0.0
+value openscad p1 0 6.8308416271209715 11.095352964401245 0.7097433662414551
+value openscad p2 0 16.58834551811218 18.977097988128662 3.696624069213867
+value openscad p3 0 27.922456436157226 17.20870569229126 8.961076526641845
+value openscad p4 0 36.75683326721192 8.11096381187439 11.60319341659546
+value openscad p5 0 45.81104983329773 -0.35084821701049806 7.962021141052246
+value openscad p6 0 55.0 -5.0 0.0
+end
+case spline_with_weights_every
+why A step along a spline with unlike weights; the rest is left.
+param what spline
+param ask every
+param start 0.25
+param end 1.75
+param value 6.5
+param angle 0.5
+param degree 3
+param knots 0 0 0 0 1 2 2 2 2
+param points 0 0 0
+param points 10 20 0
+param points 30 25 10
+param points 40 0 15
+param points 55 -5 0
+param weights 1 0.4 2.5 0.8 1
+kind numbers
+how openscad exact
+value opencascade length 0 49.5218112274107
+value opencascade count 0 8.0
+value opencascade p0 0 9.732824427480915 10.811068702290077 2.4427480916030535
+value opencascade p1 0 14.537915036562593 14.908607531363554 3.9779538846230333
+value opencascade p2 0 19.56147129762714 18.650170716539414 5.707315761184209
+value opencascade p3 0 24.9091992211041 21.72677968234407 7.722390132058406
+value opencascade p4 0 30.347756977228816 21.058098396110594 10.17255813011406
+value opencascade p5 0 33.85924968406309 15.687247953172559 11.02918804149033
+value opencascade p6 0 37.588295719393706 10.401619696128968 10.486882018065899
+value opencascade p7 0 41.63288756876762 5.528222209187517 9.049508346008583
+value openscad length 0 49.521811199188235
+value openscad p0 0 9.732824420928955 10.811068696975708 2.44274808883667
+value openscad p1 0 14.537916717529297 14.908608875274659 3.9779544353485106
+value openscad p2 0 19.561473178863526 18.650171995162964 5.707316427230835
+value openscad p3 0 24.90919930458069 21.726779718399047 7.72239016532898
+value openscad p4 0 30.34775686264038 21.05809853553772 10.172558069229126
+value openscad p5 0 33.859249410629275 15.687248363494874 11.029188032150268
+value openscad p6 0 37.58829486846924 10.401620798110962 10.48688223838806
+value openscad p7 0 41.632887325286866 5.52822247505188 9.049508447647094
+end
+case spline_with_corners
+why Straight pieces of lengths 5, 10 and 13: a place behind two corners.
+param what spline
+param ask at
+param start 0.0
+param end 3.0
+param value 20.0
+param angle 0.5
+param degree 1
+param knots 0 0 1 2 3 3
+param points 0 0 0
+param points 3 4 0
+param points 9 12 0
+param points 9 12 13
+param weights 1 1 1 1
+kind numbers
+how openscad exact
+value opencascade length 0 28.0
+value opencascade count 0 1.0
+value opencascade p0 0 9.0 12.0 5.0
+value openscad length 0 27.999999904632567
+value openscad p0 0 9.0 12.0 5.0
+value formula length 0 28.0
+value formula p0 0 9.0 12.0 5.0
+end
+case spline_that_hurries
+why All points but the last are crowded at the start: the speed differs a thousandfold.
+param what spline
+param ask evenly
+param start 0.0
+param end 1.0
+param value 5
+param angle 0.5
+param degree 3
+param knots 0 0 0 0 1 1 1 1
+param points 0 0 0
+param points 0.1 0.1 0
+param points 0.2 0 0
+param points 100 30 0
+param weights 1 1 1 1
+kind numbers
+how openscad exact
+value opencascade length 0 104.40472282773378
+value opencascade count 0 5.0
+value opencascade p0 0 0.0 0.0 0.0
+value opencascade p1 0 25.001081609910123 7.49208373437414 0.0
+value opencascade p2 0 50.00369434133497 14.984811574584324 0.0
+value opencascade p3 0 75.00291016953052 22.48886618444122 0.0
+value opencascade p4 0 100.0 30.0 0.0
+value openscad length 0 104.4047227859497
+value openscad p0 0 0.0 0.0 0.0
+value openscad p1 0 25.001080198287966 7.492083311080933 0.0
+value openscad p2 0 50.003691329956055 14.984810667037964 0.0
+value openscad p3 0 75.00290775299072 22.488865451812742 0.0
+value openscad p4 0 100.0 30.0 0.0
+end
+case steps_that_end_on_the_end
+why Ten millimetres in steps of 2.5 are five places.
+param what line
+param ask every
+param start 0.0
+param end 10.0
+param value 2.5
+param angle 0.5
+param origin 0 0 0
+param z 1 0 0
+param x 0 1 0
+kind numbers
+how openscad exact
+value opencascade length 0 10.0
+value opencascade count 0 5.0
+value opencascade p0 0 0.0 0.0 0.0
+value opencascade p1 0 2.5 0.0 0.0
+value opencascade p2 0 5.0 0.0 0.0
+value opencascade p3 0 7.5 0.0 0.0
+value opencascade p4 0 10.0 0.0 0.0
+value openscad length 0 10.0
+value openscad p0 0 0.0 0.0 0.0
+value openscad p1 0 2.5 0.0 0.0
+value openscad p2 0 5.0 0.0 0.0
+value openscad p3 0 7.5 0.0 0.0
+value openscad p4 0 10.0 0.0 0.0
+value formula length 0 10.0
+value formula p4 0 10.0 0.0 0.0
+end
+case step_longer_than_the_piece
+why Only the start is left.
+param what circle
+param ask every
+param start 1.0
+param end 2.0
+param value 100.0
+param angle 0.5
+param radius 3
+param origin 0 0 0
+param z 0 0 1
+param x 1 0 0
+kind numbers
+how openscad exact
+value opencascade length 0 3.0
+value opencascade count 0 1.0
+value opencascade p0 0 1.6209069176044193 2.5244129544236893 0.0
+value openscad length 0 2.9999999046325683
+value openscad p0 0 1.620906915664673 2.52441294670105 0.0
+value formula length 0 3.0
+value formula p0 0 1.6209069176044193 2.5244129544236893 0.0
+end
+case short_arc_of_a_huge_circle
+why Two millimetres along a circle of 1 km.
+param what circle
+param ask at
+param start 0.0
+param end 1e-05
+param value 2.0
+param angle 0.5
+param radius 1000000.0
+param origin 0 0 0
+param z 0 0 1
+param x 1 0 0
+kind numbers
+how openscad exact
+value opencascade length 0 10.000000000000002
+value opencascade count 0 1.0
+value opencascade p0 0 999999.9999980001 1.9999999999986666 0.0
+value openscad length 0 9.999999999046326
+value openscad p0 0 999999.9999046326 1.9999504089355469 0.0
+value formula length 0 10.0
+value formula p0 0 999999.9999980001 1.9999999999986666 0.0
+end
+case line_of_points_of_a_circle
+why A circle within 0.01 mm.
+param what circle
+param ask polyline
+param start 0.0
+param end 6.283185307179586
+param value 0.01
+param angle 0.5
+param radius 10
+param origin 1 2 3
+param z 1 2 2
+param x 2 1 -2
+kind numbers
+how openscad exact
+value opencascade length 0 62.83185307179586
+value opencascade p0 0 7.666666666666666 5.333333333333333 -3.666666666666666
+value opencascade p1 0 7.666666666666668 5.333333333333331 -3.666666666666665
+value opencascade over_gap 0 0.0
+value opencascade over_turn 0 0.0
+value openscad length 0 62.831853008270265
+value openscad p0 0 7.666666660308838 5.333333330154419 -3.666666660308838
+value openscad p1 0 7.666666660308838 5.333333330154419 -3.666666660308838
+value formula over_gap 0 0.0
+value formula over_turn 0 0.0
+end
+case line_of_points_of_a_thin_ellipse
+why The angle asks for more places at the sharp ends.
+param what ellipse
+param ask polyline
+param start 0.0
+param end 6.283185307179586
+param value 0.5
+param angle 0.1
+param major 50
+param minor 1
+param origin 0 0 0
+param z 0 0 1
+param x 1 0 0
+kind numbers
+how openscad exact
+value opencascade length 0 200.19195799071537
+value opencascade p0 0 50.0 0.0 0.0
+value opencascade p1 0 50.0 -2.4492935982947064e-16 0.0
+value opencascade over_gap 0 0.0
+value opencascade over_turn 0 0.0
+value openscad length 0 200.19195795059204
+value openscad p0 0 50.0 0.0 0.0
+value openscad p1 0 50.0 0.0 0.0
+value formula over_gap 0 0.0
+value formula over_turn 0 0.0
+end
+case line_of_points_of_a_spline
+why A wavy cubic, walked backwards.
+param what spline
+param ask polyline
+param start 2.0
+param end 0.0
+param value 0.02
+param angle 0.2
+param degree 3
+param knots 0 0 0 0 1 2 2 2 2
+param points 0 0 0
+param points 10 20 0
+param points 30 25 10
+param points 40 0 15
+param points 55 -5 0
+param weights 1 1 1 1 1
+kind numbers
+how openscad exact
+value opencascade length 0 78.47334898935395
+value opencascade p0 0 55.0 -5.0 0.0
+value opencascade p1 0 0.0 0.0 0.0
+value opencascade over_gap 0 0.0
+value opencascade over_turn 0 0.0
+value openscad length 0 78.473348903656
+value openscad p0 0 55.0 -5.0 0.0
+value openscad p1 0 0.0 0.0 0.0
+value formula over_gap 0 0.0
+value formula over_turn 0 0.0
+end
+case line_of_points_of_a_corner
+why A spline with a right angle: the corner needs a place.
+param what spline
+param ask polyline
+param start 0.0
+param end 2.0
+param value 0.01
+param angle 0.1
+param degree 1
+param knots 0 0 1 2 2
+param points 0 0 0
+param points 10 0 0
+param points 10 10 0
+param weights 1 1 1
+kind numbers
+how openscad exact
+value opencascade length 0 20.0
+value opencascade p0 0 0.0 0.0 0.0
+value opencascade p1 0 10.0 10.0 0.0
+value opencascade over_gap 0 0.0
+value opencascade over_turn 0 0.0
+value openscad length 0 20.0
+value openscad p0 0 0.0 0.0 0.0
+value openscad p1 0 10.0 10.0 0.0
+value formula over_gap 0 0.0
+value formula over_turn 0 0.0
+end
+case line_of_points_of_sixteen_turns
+why Sixteen turns of one circle: every turn is like the first.
+param what circle
+param ask polyline
+param start 0.0
+param end 100.53096491487338
+param value 0.05
+param angle 0.5
+param radius 10
+param origin 0 0 0
+param z 0 0 1
+param x 1 0 0
+kind numbers
+how openscad exact
+value opencascade length 0 1005.3096491487338
+value opencascade p0 0 10.0 0.0 0.0
+value opencascade p1 0 10.0 -3.9188697572715304e-14 0.0
+value opencascade over_gap 0 0.0
+value opencascade over_turn 0 0.0
+value openscad length 0 1005.309648513794
+value openscad p0 0 10.0 0.0 0.0
+value openscad p1 0 10.0 0.0 0.0
+value formula over_gap 0 0.0
+value formula over_turn 0 0.0
+end
+case line_of_points_of_eight_turns
+why Eight turns, so that eighths of the piece are whole turns.
+param what circle
+param ask polyline
+param start 0.0
+param end 50.26548245743669
+param value 0.05
+param angle 0.5
+param radius 10
+param origin 0 0 0
+param z 0 0 1
+param x 1 0 0
+kind numbers
+how openscad exact
+value opencascade length 0 502.6548245743669
+value opencascade p0 0 10.0 0.0 0.0
+value opencascade p1 0 10.0 -1.9594348786357652e-14 0.0
+value opencascade over_gap 0 0.0
+value opencascade over_turn 0 0.0
+value openscad length 0 502.6548245429993
+value openscad p0 0 10.0 0.0 0.0
+value openscad p1 0 10.0 0.0 0.0
+value formula over_gap 0 0.0
+value formula over_turn 0 0.0
+end
+case step_of_nothing
+why A step of 0.
+param what circle
+param ask every
+param start 0.0
+param end 3.0
+param value 0.0
+param angle 0.5
+param radius 10
+param origin 0 0 0
+param z 0 0 1
+param x 1 0 0
+kind refused
+refused OpenCascade takes no such step
+cannot openscad only OpenCascade can refuse
+end
+case one_evenly
+why One place is not evenly spaced.
+param what circle
+param ask evenly
+param start 0.0
+param end 3.0
+param value 1
+param angle 0.5
+param radius 10
+param origin 0 0 0
+param z 0 0 1
+param x 1 0 0
+kind refused
+refused OpenCascade: Standard_ConstructionError
+cannot openscad only OpenCascade can refuse
+end
+case no_distance
+why A line of points within 0 mm.
+param what circle
+param ask polyline
+param start 0.0
+param end 3.0
+param value 0.0
+param angle 0.5
+param radius 10
+param origin 0 0 0
+param z 0 0 1
+param x 1 0 0
+kind refused
+refused OpenCascade: Standard_ConstructionError
+cannot openscad only OpenCascade can refuse
+end

@@ -1,0 +1,38 @@
+OK    ellipse_oval_flange | Flange with pipe | result solid, 147745.332587 mm3, 57793.259422 mm2, 15 faces, 23 edges
+OK    ellipse_oval_flange | Second flange with pipe | result solid, 147745.332587 mm3, 57793.259422 mm2, 15 faces, 23 edges
+OK    ellipse_oval_flange | Gasket | result solid, 17246.589686 mm3, 19082.481775 mm2, 12 faces, 20 edges
+OK    ellipse_oval_flange | Bolts | result solid, 17734.738206 mm3, 9861.219344 mm2, 80 faces, 160 edges
+OK    ellipse_oval_flange | Nuts | result solid, 3261.369800 mm3, 4540.846371 mm2, 72 faces, 160 edges
+OK    ellipse_oval_flange | Sketch of the ellipses | mark solid, 3454.301846 mm3, 7676.226417 mm2, 4 faces, 0 edges
+OK    ellipse_oval_flange | Bolt points | mark solid, 381.703507 mm3, 508.938010 mm2, 8 faces, 0 edges
+NOTE  ellipse_oval_flange | Volume of one flange with its pipe 147745.332587 mm³, expected 147745.332587
+OK    ellipse_trammel | Board without grooves | before solid, 621264.000000 mm3, 100792.000000 mm2, 6 faces, 12 edges
+OK    ellipse_trammel | Board | result solid, 593104.000000 mm3, 104568.000000 mm2, 19 faces, 48 edges
+OK    ellipse_trammel | Line drawn so far | mark solid, 972.933131 mm3, 1630.603008 mm2, 3 faces, 2 edges
+OK    ellipse_trammel | Line still to draw | mark solid, 238.410984 mm3, 1060.876724 mm2, 3 faces, 2 edges
+OK    ellipse_trammel | Slider on x | result solid, 2631.347741 mm3, 1210.141490 mm2, 5 faces, 4 edges
+OK    ellipse_trammel | Slider on y | result solid, 2631.347741 mm3, 1210.141490 mm2, 5 faces, 4 edges
+OK    ellipse_trammel | Rod | result solid, 12929.597744 mm3, 6507.936642 mm2, 9 faces, 18 edges
+OK    ellipse_trammel | Pencil point | result solid, 233.263255 mm3, 231.635562 mm2, 2 faces, 1 edges
+OK    ellipse_trammel | Pencil | result solid, 3180.862562 mm3, 1540.951197 mm2, 3 faces, 2 edges
+OK    ellipse_trammel | Rubber | result solid, 531.808804 mm3, 364.173420 mm2, 3 faces, 2 edges
+NOTE  ellipse_trammel | From the slider on x to the end of the drawn line 70.000000 mm, expected 70.000000
+NOTE  ellipse_trammel | Volume of the rod 12929.597744 mm³, expected 12929.597744
+OK    ellipse_rolling_wheels | Driving wheel | result solid, 53114.405748 mm3, 17767.723906 mm2, 13 faces, 30 edges
+OK    ellipse_rolling_wheels | Driven wheel | result solid, 53114.405748 mm3, 17767.723906 mm2, 13 faces, 30 edges
+OK    ellipse_rolling_wheels | Coupling rod | result solid, 6100.452425 mm3, 3988.897755 mm2, 8 faces, 16 edges
+OK    ellipse_rolling_wheels | Pins of the rod | result solid, 1218.937950 mm3, 1043.008761 mm2, 10 faces, 8 edges
+OK    ellipse_rolling_wheels | Shafts | result solid, 3276.681138 mm3, 2155.132560 mm2, 10 faces, 8 edges
+OK    ellipse_rolling_wheels | Crank arm | result solid, 1988.389342 mm3, 1400.991118 mm2, 6 faces, 12 edges
+OK    ellipse_rolling_wheels | Crank grip | result solid, 1017.876020 mm3, 579.623845 mm2, 3 faces, 2 edges
+OK    ellipse_rolling_wheels | Stand | result solid, 121073.005935 mm3, 36644.354935 mm2, 24 faces, 64 edges
+OK    ellipse_rolling_wheels | Ellipses of the sketch | mark solid, 2429.438897 mm3, 4417.161678 mm2, 2 faces, 0 edges
+OK    ellipse_rolling_wheels | Focal points | mark solid, 718.377520 mm3, 615.752160 mm2, 4 faces, 0 edges
+NOTE  ellipse_rolling_wheels | Volume of the driving wheel 53114.405748 mm³, expected 53114.405747
+NOTE  ellipse_rolling_wheels | Volume of the driven wheel 53114.405748 mm³, expected 53114.405747
+NOTE  ellipse_rolling_wheels | Gap between the wheels where they touch 0.000000 mm, expected 0.000000
+NOTE  ellipse_rolling_wheels | Distance of the two free focal points 120.000000 mm, expected 120.000000
+NOTE  ellipse_rolling_wheels | Turn of the second wheel 32.944921 deg
+EQUAL   ellipse_oval_flange | 19 solids, 333733.394681 mm3, 149070.933055 mm2
+EQUAL   ellipse_rolling_wheels | 10 solids, 240904.167966 mm3, 81347.463888 mm2
+EQUAL   ellipse_trammel | 7 solids, 615242.227849 mm3, 115632.979801 mm2

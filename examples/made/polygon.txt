@@ -1,0 +1,58 @@
+OK    polygon_bolt_and_spanner | Head before turning | before solid, 2438.554332 mm3, 1138.650201 mm2, 8 faces, 18 edges
+OK    polygon_bolt_and_spanner | Bolt | result solid, 6072.434753 mm3, 2837.748490 mm2, 38 faces, 48 edges
+OK    polygon_bolt_and_spanner | Washer | result solid, 776.903297 mm3, 924.884877 mm2, 4 faces, 4 edges
+OK    polygon_bolt_and_spanner | Nut | result solid, 2033.518114 mm3, 1315.542569 mm2, 13 faces, 24 edges
+OK    polygon_bolt_and_spanner | Spanner | result solid, 9659.406143 mm3, 5256.797412 mm2, 17 faces, 44 edges
+OK    polygon_bolt_and_spanner | Polygon and its circle | mark solid, 51.957241 mm3, 302.286351 mm2, 22 faces, 14 edges
+NOTE  polygon_bolt_and_spanner | Area of the polygon 312.635171 mm², expected 312.635171
+NOTE  polygon_bolt_and_spanner | Volume of the head before it is turned 2438.554332 mm³, expected 2438.554332
+NOTE  polygon_bolt_and_spanner | The spanner can be set on again after every 60.000000 deg
+OK    polygon_pencil_cup | Cup | result solid, 72001.763312 mm3, 44215.781755 mm2, 19 faces, 48 edges
+OK    polygon_pencil_cup | Paint | result solid, 7000.381500 mm3, 40745.851612 mm2, 98 faces, 252 edges
+OK    polygon_pencil_cup | Wood of the tips | result solid, 35938.506513 mm3, 20848.506535 mm2, 63 faces, 133 edges
+OK    polygon_pencil_cup | Lead | result solid, 141.517114 mm3, 311.221156 mm2, 21 faces, 14 edges
+OK    polygon_pencil_cup | Metal bands | result solid, 2411.411908 mm3, 1931.949891 mm2, 21 faces, 14 edges
+OK    polygon_pencil_cup | Rubbers | result solid, 1286.976992 mm3, 1316.417643 mm2, 21 faces, 14 edges
+OK    polygon_pencil_cup | Sketch from above | mark solid, 681.930649 mm3, 2762.280117 mm2, 68 faces, 44 edges
+NOTE  polygon_pencil_cup | Area of the wall seen from above 631.453595 mm², expected 631.453595
+NOTE  polygon_pencil_cup | Volume of the cup 72001.763312 mm³, expected 72001.763312
+NOTE  polygon_pencil_cup | Area of a pencil 52.611043 mm², expected 52.611043
+OK    polygon_tile_tray | Tray | result solid, 52392.160248 mm3, 36276.404538 mm2, 27 faces, 72 edges
+OK    polygon_tile_tray | Middle hexagon 1 | result solid, 4607.250966 mm3, 2158.135856 mm2, 8 faces, 18 edges
+OK    polygon_tile_tray | Hexagon 1 | result solid, 4607.250966 mm3, 2158.135856 mm2, 8 faces, 18 edges
+OK    polygon_tile_tray | Hexagon 2 | result solid, 4607.250966 mm3, 2158.135856 mm2, 8 faces, 18 edges
+OK    polygon_tile_tray | Hexagon 3 | result solid, 4607.250966 mm3, 2158.135856 mm2, 8 faces, 18 edges
+OK    polygon_tile_tray | Hexagon 4 | result solid, 4607.250966 mm3, 2158.135856 mm2, 8 faces, 18 edges
+OK    polygon_tile_tray | Hexagon 5 | result solid, 4607.250966 mm3, 2158.135856 mm2, 8 faces, 18 edges
+OK    polygon_tile_tray | Hexagon 6 | result solid, 4607.250966 mm3, 2158.135856 mm2, 8 faces, 18 edges
+OK    polygon_tile_tray | Square 1 | result solid, 1653.684851 mm3, 952.063401 mm2, 6 faces, 12 edges
+OK    polygon_tile_tray | Square 2 | result solid, 1653.684851 mm3, 952.063401 mm2, 6 faces, 12 edges
+OK    polygon_tile_tray | Square 3 | result solid, 1653.684851 mm3, 952.063401 mm2, 6 faces, 12 edges
+OK    polygon_tile_tray | Square 4 | result solid, 1653.684851 mm3, 952.063401 mm2, 6 faces, 12 edges
+OK    polygon_tile_tray | Square 5 | result solid, 1653.684851 mm3, 952.063401 mm2, 6 faces, 12 edges
+OK    polygon_tile_tray | Square 6 | result solid, 1653.684851 mm3, 952.063401 mm2, 6 faces, 12 edges
+OK    polygon_tile_tray | Square 7 | result solid, 1653.684851 mm3, 952.063401 mm2, 6 faces, 12 edges
+OK    polygon_tile_tray | Square 8 | result solid, 1653.684851 mm3, 952.063401 mm2, 6 faces, 12 edges
+OK    polygon_tile_tray | Square 9 | result solid, 1653.684851 mm3, 952.063401 mm2, 6 faces, 12 edges
+OK    polygon_tile_tray | Square 10 | result solid, 1653.684851 mm3, 952.063401 mm2, 6 faces, 12 edges
+OK    polygon_tile_tray | Square 11 | result solid, 1653.684851 mm3, 952.063401 mm2, 6 faces, 12 edges
+OK    polygon_tile_tray | Square 12 | result solid, 1653.684851 mm3, 952.063401 mm2, 6 faces, 12 edges
+OK    polygon_tile_tray | Triangle 1 | result solid, 630.913512 mm3, 492.629250 mm2, 5 faces, 9 edges
+OK    polygon_tile_tray | Triangle 2 | result solid, 630.913512 mm3, 492.629250 mm2, 5 faces, 9 edges
+OK    polygon_tile_tray | Triangle 3 | result solid, 630.913512 mm3, 492.629250 mm2, 5 faces, 9 edges
+OK    polygon_tile_tray | Triangle 4 | result solid, 630.913512 mm3, 492.629250 mm2, 5 faces, 9 edges
+OK    polygon_tile_tray | Triangle 5 | result solid, 630.913512 mm3, 492.629250 mm2, 5 faces, 9 edges
+OK    polygon_tile_tray | Triangle 6 | result solid, 630.913512 mm3, 492.629250 mm2, 5 faces, 9 edges
+OK    polygon_tile_tray | Lines of the sketch | mark solid, 1128.994152 mm3, 4230.877074 mm2, 198 faces, 132 edges
+NOTE  polygon_tile_tray | Middle of outer hexagon 1 from the middle 49.176915 mm, expected 49.176915
+NOTE  polygon_tile_tray | Middle of outer hexagon 2 from the middle 49.176915 mm, expected 49.176915
+NOTE  polygon_tile_tray | Middle of outer hexagon 3 from the middle 49.176915 mm, expected 49.176915
+NOTE  polygon_tile_tray | Middle of outer hexagon 4 from the middle 49.176915 mm, expected 49.176915
+NOTE  polygon_tile_tray | Middle of outer hexagon 5 from the middle 49.176915 mm, expected 49.176915
+NOTE  polygon_tile_tray | Middle of outer hexagon 6 from the middle 49.176915 mm, expected 49.176915
+NOTE  polygon_tile_tray | Area of a tile with 6 sides 841.776692 mm², expected 841.776692
+NOTE  polygon_tile_tray | Area of a tile with 4 sides 324.000000 mm², expected 324.000000
+NOTE  polygon_tile_tray | Area of a tile with 3 sides 140.296115 mm², expected 140.296115
+EQUAL   polygon_bolt_and_spanner | 4 solids, 18542.262371 mm3, 10334.973423 mm2
+EQUAL   polygon_pencil_cup | 36 solids, 118780.557887 mm3, 109369.728782 mm2
+EQUAL   polygon_tile_tray | 26 solids, 108272.616301 mm3, 65763.891846 mm2

@@ -1,0 +1,528 @@
+# Written by judges/judge.py on 2026-12-25. Do not change it by hand.
+operation curves_near
+about All places where the distance of two curves is stationary, and where they are nearest.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case line_circle
+why A line beside and above a circle: four places, two of them equal.
+param a_kind line
+param a 2 -20 3 2 20 3
+param b_kind circle
+param b 0 0 0 0 0 1 1 0 0 5 0 360
+kind numbers
+how openscad exact
+value opencascade n 0 4.0
+value opencascade d0 0 3.0
+value opencascade d1 0 3.0
+value opencascade d2 0 4.242640687119285
+value opencascade d3 0 7.615773105863909
+value opencascade min 0 3.0
+value openscad n 0 4.0
+value openscad d0 0 3.0
+value openscad d1 0 3.0
+value openscad d2 0 4.242640495300293
+value openscad d3 0 7.615772247314453
+value openscad min 0 3.0
+value formula n 0 4.0
+value formula d0 0 3.0
+value formula d1 0 3.0
+value formula d2 0 4.242640687119285
+value formula d3 0 7.615773105863909
+value formula min 0 3.0
+end
+case line_crosses_circle
+why A line through a circle: two crossings, a nearest and a farthest place.
+param a_kind line
+param a 3 -20 0 3 20 0
+param b_kind circle
+param b 0 0 0 0 0 1 1 0 0 5 0 360
+kind numbers
+how openscad exact
+value opencascade n 0 4.0
+value opencascade d0 0 0.0
+value opencascade d1 0 1.6011864169946884e-15
+value opencascade d2 0 2.0
+value opencascade d3 0 8.0
+value opencascade min 0 0.0
+value openscad n 0 4.0
+value openscad d0 0 0.0
+value openscad d1 0 0.0
+value openscad d2 0 2.0
+value openscad d3 0 8.0
+value openscad min 0 0.0
+value formula n 0 4.0
+value formula d0 0 0.0
+value formula d1 0 0.0
+value formula d2 0 2.0
+value formula d3 0 8.0
+value formula min 0 0.0
+end
+case line_touches_circle
+why A tangent: the touching place counts once.
+param a_kind line
+param a 5 -20 0 5 20 0
+param b_kind circle
+param b 0 0 0 0 0 1 1 0 0 5 0 360
+kind numbers
+how openscad exact
+value opencascade n 0 2.0
+value opencascade d0 0 0.0
+value opencascade d1 0 10.0
+value opencascade min 0 0.0
+value openscad n 0 2.0
+value openscad d0 0 0.0
+value openscad d1 0 10.0
+value openscad min 0 0.0
+value formula n 0 2.0
+value formula d0 0 0.0
+value formula d1 0 10.0
+value formula min 0 0.0
+end
+case circles_apart
+why Two circles in one plane, apart.
+param a_kind circle
+param a 0 0 0 0 0 1 1 0 0 5 0 360
+param b_kind circle
+param b 20 0 0 0 0 1 1 0 0 3 0 360
+param point 1
+kind numbers
+how openscad exact
+value opencascade n 0 4.0
+value opencascade d0 0 12.0
+value opencascade d1 0 18.0
+value opencascade d2 0 22.0
+value opencascade d3 0 28.0
+value opencascade min 0 12.0
+value opencascade ax 0 5.0
+value opencascade ay 0 0.0
+value opencascade az 0 0.0
+value opencascade bx 0 17.0
+value opencascade by 0 3.6739403974420594e-16
+value opencascade bz 0 0.0
+value openscad n 0 4.0
+value openscad d0 0 12.0
+value openscad d1 0 18.0
+value openscad d2 0 22.0
+value openscad d3 0 28.0
+value openscad min 0 12.0
+value openscad ax 0 5.0
+value openscad ay 0 0.0
+value openscad az 0 0.0
+value openscad bx 0 17.0
+value openscad by 0 -9.5367431640625e-07
+value openscad bz 0 0.0
+value formula n 0 4.0
+value formula d0 0 12.0
+value formula d1 0 18.0
+value formula d2 0 22.0
+value formula d3 0 28.0
+value formula min 0 12.0
+end
+case circles_cross
+why Two circles that cross: two places at 0 beside four others.
+param a_kind circle
+param a 0 0 0 0 0 1 1 0 0 5 0 360
+param b_kind circle
+param b 6 0 0 0 0 1 1 0 0 3 0 360
+kind numbers
+how openscad exact
+value opencascade n 0 6.0
+value opencascade d0 0 0.0
+value opencascade d1 0 0.0
+value opencascade d2 0 2.0
+value opencascade d3 0 4.0
+value opencascade d4 0 8.0
+value opencascade d5 0 14.0
+value opencascade min 0 0.0
+value openscad n 0 6.0
+value openscad d0 0 0.0
+value openscad d1 0 0.0
+value openscad d2 0 2.0
+value openscad d3 0 4.0
+value openscad d4 0 8.0
+value openscad d5 0 14.0
+value openscad min 0 0.0
+value formula n 0 6.0
+value formula d0 0 0.0
+value formula d1 0 0.0
+value formula d2 0 2.0
+value formula d3 0 4.0
+value formula d4 0 8.0
+value formula d5 0 14.0
+value formula min 0 0.0
+end
+case circles_touch
+why Two circles that touch from outside.
+param a_kind circle
+param a 0 0 0 0 0 1 1 0 0 5 0 360
+param b_kind circle
+param b 8 0 0 0 0 1 1 0 0 3 0 360
+kind numbers
+how openscad exact
+value opencascade n 0 4.0
+value opencascade d0 0 0.0
+value opencascade d1 0 6.0
+value opencascade d2 0 10.0
+value opencascade d3 0 16.0
+value opencascade min 0 3.6739403974420594e-16
+value openscad n 0 4.0
+value openscad d0 0 0.0
+value openscad d1 0 6.0
+value openscad d2 0 10.0
+value openscad d3 0 16.0
+value openscad min 0 0.0
+value formula n 0 4.0
+value formula d0 0 0.0
+value formula d1 0 6.0
+value formula d2 0 10.0
+value formula d3 0 16.0
+value formula min 0 0.0
+end
+case ellipses_apart
+why Two ellipses on one axis. OpenCascade lists only the nearest place of the four.
+param a_kind ellipse
+param a 0 0 0 0 0 1 1 0 0 10 4 0 360
+param b_kind ellipse
+param b 30 0 0 0 0 1 1 0 0 6 3 0 360
+param listed 0
+param point 1
+kind numbers
+how openscad exact
+value opencascade d0 0 14.0
+value opencascade min 0 14.0
+value opencascade ax 0 10.0
+value opencascade ay 0 0.0
+value opencascade az 0 0.0
+value opencascade bx 0 24.0
+value opencascade by 0 3.6739403974420594e-16
+value opencascade bz 0 0.0
+value openscad d0 0 14.0
+value openscad min 0 14.0
+value openscad ax 0 10.0
+value openscad ay 0 0.0
+value openscad az 0 0.0
+value openscad bx 0 24.0
+value openscad by 0 0.0
+value openscad bz 0 0.0
+value formula min 0 14.0
+value formula d0 0 14.0
+end
+case ellipses_apart_all
+why All four places on the axis of the same two ellipses.
+param a_kind ellipse
+param a 0 0 0 0 0 1 1 0 0 10 4 0 360
+param b_kind ellipse
+param b 30 0 0 0 0 1 1 0 0 6 3 0 360
+kind numbers
+cannot opencascade OpenCascade lists 1 of the 4 places
+how openscad exact
+value openscad n 0 4.0
+value openscad d0 0 14.0
+value openscad d1 0 26.0
+value openscad d2 0 34.0
+value openscad d3 0 46.0
+value openscad min 0 14.0
+value formula n 0 4.0
+value formula d0 0 14.0
+value formula d1 0 26.0
+value formula d2 0 34.0
+value formula d3 0 46.0
+value formula min 0 14.0
+end
+case ellipses_in_space
+why Two ellipses in tilted planes, one through the other like two links. OpenCascade lists only the nearest place of the eight.
+param a_kind ellipse
+param a 0 0 0 0 0 1 1 0 0 10 6 0 360
+param b_kind ellipse
+param b 9 1 1 0 1 0.3 1 0 0 8 3 0 360
+param listed 0
+param point 1
+kind numbers
+how openscad exact
+value opencascade d0 0 1.8669878866019511
+value opencascade min 0 1.8669878866019511
+value opencascade ax 0 9.521299443383231
+value opencascade ay 0 1.8341615216209433
+value opencascade az 0 0.0
+value opencascade bx 0 9.569320814123568
+value opencascade by 0 1.8598579880163262
+value opencascade bz 0 -1.8661932933877536
+value openscad d0 0 1.8669872283935547
+value openscad min 0 1.8669872283935547
+value openscad ax 0 9.521299362182617
+value openscad ay 0 1.8341608047485352
+value openscad az 0 0.0
+value openscad bx 0 9.569320678710938
+value openscad by 0 1.8598575592041016
+value openscad bz 0 -1.8661937713623047
+end
+case ellipses_in_space_all
+why All eight places of the same two ellipses, which OpenCascade does not list.
+param a_kind ellipse
+param a 0 0 0 0 0 1 1 0 0 10 6 0 360
+param b_kind ellipse
+param b 9 1 1 0 1 0.3 1 0 0 8 3 0 360
+kind numbers
+cannot opencascade OpenCascade lists 1 of the 8 places
+how openscad exact
+value openscad n 0 8.0
+value openscad d0 0 1.8669872283935547
+value openscad d1 0 3.846315383911133
+value openscad d2 0 5.919107437133789
+value openscad d3 0 7.125505447387695
+value openscad d4 0 7.205779075622559
+value openscad d5 0 9.148786544799805
+value openscad d6 0 11.11126708984375
+value openscad d7 0 27.04017162322998
+value openscad min 0 1.8669872283935547
+value formula n 0 8.0
+value formula d0 0 1.8669878866019511
+value formula d1 0 3.846315467441261
+value formula d2 0 5.91910834632495
+value formula d3 0 7.125506182524782
+value formula d4 0 7.205779537827101
+value formula d5 0 9.148786781973818
+value formula d6 0 11.111267640151164
+value formula d7 0 27.040171828181055
+end
+case skew_lines
+why Two lines that cross at a distance: one place.
+param a_kind line
+param a -5 0 0 5 0 0
+param b_kind line
+param b 0 -5 4 0 5 4
+param point 1
+kind numbers
+how openscad exact
+value opencascade n 0 1.0
+value opencascade d0 0 4.0
+value opencascade min 0 4.0
+value opencascade ax 0 0.0
+value opencascade ay 0 0.0
+value opencascade az 0 0.0
+value opencascade bx 0 0.0
+value opencascade by 0 0.0
+value opencascade bz 0 4.0
+value openscad n 0 1.0
+value openscad d0 0 4.0
+value openscad min 0 4.0
+value openscad ax 0 0.0
+value openscad ay 0 0.0
+value openscad az 0 0.0
+value openscad bx 0 0.0
+value openscad by 0 0.0
+value openscad bz 0 4.0
+value formula n 0 1.0
+value formula d0 0 4.0
+value formula min 0 4.0
+end
+case lines_cut_off
+why The square place lies outside of the pieces: none, and the ends are nearest.
+param a_kind line
+param a -5 0 0 5 0 0
+param b_kind line
+param b 10 -5 4 10 5 4
+param point 1
+kind numbers
+how openscad exact
+value opencascade n 0 0.0
+value opencascade min 0 6.4031242374328485
+value opencascade ax 0 5.0
+value opencascade ay 0 0.0
+value opencascade az 0 0.0
+value opencascade bx 0 10.0
+value opencascade by 0 0.0
+value opencascade bz 0 4.0
+value openscad n 0 0.0
+value openscad min 0 6.40312385559082
+value openscad ax 0 5.0
+value openscad ay 0 0.0
+value openscad az 0 0.0
+value openscad bx 0 10.0
+value openscad by 0 0.0
+value openscad bz 0 4.0
+value formula n 0 0.0
+value formula min 0 6.4031242374328485
+end
+case parallel_lines
+why Two parallel lines: the same distance everywhere.
+param a_kind line
+param a -5 0 0 5 0 0
+param b_kind line
+param b -3 3 4 7 3 4
+kind numbers
+how openscad exact
+value opencascade level 0 5.0
+value opencascade min 0 5.0
+value openscad level 0 5.0
+value openscad min 0 5.0
+value formula level 0 5.0
+value formula min 0 5.0
+end
+case concentric_circles
+why Two circles around one centre in one plane: level all around.
+param a_kind circle
+param a 0 0 0 0 0 1 1 0 0 5 0 360
+param b_kind circle
+param b 0 0 0 0 0 1 1 0 0 3 0 360
+kind numbers
+how openscad exact
+value opencascade level 0 2.0
+value opencascade min 0 2.0
+value openscad level 0 2.0
+value openscad min 0 2.0
+value formula level 0 2.0
+value formula min 0 2.0
+end
+case arc_ends
+why Arcs cut so that only one square place is left and the nearest is at two ends.
+param a_kind circle
+param a 0 0 0 0 0 1 1 0 0 5 30 150
+param b_kind circle
+param b 0 -10 0 0 0 1 1 0 0 3 20 80
+param point 1
+kind numbers
+how openscad exact
+value opencascade n 0 0.0
+value opencascade min 0 10.228756555322953
+value opencascade ax 0 4.330127018922194
+value opencascade ay 0 2.4999999999999996
+value opencascade az 0 0.0
+value opencascade bx 0 0.9819805060619656
+value opencascade by 0 -7.165266452430796
+value opencascade bz 0 0.0
+value openscad n 0 0.0
+value openscad min 0 10.228755950927734
+value openscad ax 0 4.330126762390137
+value openscad ay 0 2.5
+value openscad az 0 0.0
+value openscad bx 0 0.9819803237915039
+value openscad by 0 -7.165266990661621
+value openscad bz 0 0.0
+end
+case tiny_beside_large
+why A circle of 0.01 mm radius beside one of 1000 mm.
+param a_kind circle
+param a 0 0 0 0 0 1 1 0 0 1000 0 360
+param b_kind circle
+param b 1000.5 0 0 0 0 1 1 0 0 0.01 0 360
+kind numbers
+how openscad exact
+value opencascade n 0 4.0
+value opencascade d0 0 0.4900000000000091
+value opencascade d1 0 0.5099999999999909
+value opencascade d2 0 2000.49
+value opencascade d3 0 2000.51
+value opencascade min 0 0.4900000000000091
+value openscad n 0 4.0
+value openscad d0 0 0.48999977111816406
+value openscad d1 0 0.5099992752075195
+value openscad d2 0 2000.4899997711182
+value openscad d3 0 2000.5099992752075
+value openscad min 0 0.48999977111816406
+value formula n 0 4.0
+value formula d0 0 0.49
+value formula d1 0 0.51
+value formula d2 0 2000.49
+value formula d3 0 2000.51
+value formula min 0 0.49
+end
+case spline_line
+why A cubic with two bends over a line, nearest at its end. OpenCascade lists one place at 2.0042 where the way is 6 degrees from square to the spline: no square place, so its list is left out.
+param a_kind spline
+param a 3 4 0 0 2 4 8 3 8 -8 4 12 0 2
+param b_kind line
+param b -1 0 0 13 1 0
+param point 1
+param only_min 1
+kind numbers
+how openscad exact
+value opencascade min 0 2.0012686331754614
+value opencascade ax 0 0.0
+value opencascade ay 0 0.0
+value opencascade az 0 2.0
+value opencascade bx 0 -0.005076142131979489
+value opencascade by 0 0.07106598984771575
+value opencascade bz 0 0.0
+value openscad min 0 2.0012683868408203
+value openscad ax 0 0.0
+value openscad ay 0 0.0
+value openscad az 0 2.0
+value openscad bx 0 -0.005076408386230469
+value openscad by 0 0.07106590270996094
+value openscad bz 0 0.0
+end
+case spline_line_all
+why The three square places of the same pair.
+param a_kind spline
+param a 3 4 0 0 2 4 8 3 8 -8 4 12 0 2
+param b_kind line
+param b -1 0 0 13 1 0
+kind numbers
+cannot opencascade OpenCascade lists none of the 3 square places
+how openscad exact
+value openscad n 0 3.0
+value openscad d0 0 3.074934959411621
+value openscad d1 0 3.3395185470581055
+value openscad d2 0 4.214290618896484
+value openscad min 0 2.0012683868408203
+value formula n 0 3.0
+value formula d0 0 3.0749354257278014
+value formula d1 0 3.3395186009552416
+value formula d2 0 4.214290691971575
+end
+case spline_circle
+why A spline of several spans around a circle in another plane. OpenCascade lists the two nearest places of the eight.
+param a_kind spline
+param a 3 5 -8 -2 1 -4 9 2 0 -7 3 4 9 2 8 -2 1
+param b_kind circle
+param b 0 0 0 0 0.2 1 1 0 0 4 0 360
+param listed 0 1
+kind numbers
+how openscad exact
+value opencascade d0 0 2.821772137296573
+value opencascade d1 0 2.8217721372965734
+value opencascade min 0 2.821772137296573
+value openscad d0 0 2.8217716217041016
+value openscad d1 0 2.8217716217041016
+value openscad min 0 2.8217716217041016
+end
+case spline_circle_all
+why All eight places of the same pair.
+param a_kind spline
+param a 3 5 -8 -2 1 -4 9 2 0 -7 3 4 9 2 8 -2 1
+param b_kind circle
+param b 0 0 0 0 0.2 1 1 0 0 4 0 360
+kind numbers
+cannot opencascade OpenCascade lists 2 of the 8 places
+how openscad exact
+value openscad n 0 8.0
+value openscad d0 0 2.8217716217041016
+value openscad d1 0 2.8217716217041016
+value openscad d2 0 2.9922256469726562
+value openscad d3 0 2.9922256469726562
+value openscad d4 0 3.0012922286987305
+value openscad d5 0 3.0012922286987305
+value openscad d6 0 4.39632511138916
+value openscad d7 0 5.21270751953125
+value openscad min 0 2.8217716217041016
+value formula n 0 8.0
+value formula d0 0 2.821772137296574
+value formula d1 0 2.821772137296574
+value formula d2 0 2.99222635178525
+value formula d3 0 2.9922263517852503
+value formula d4 0 3.001292715913395
+value formula d5 0 3.0012927159133955
+value formula d6 0 4.396325431225073
+value formula d7 0 5.212707809072333
+end
+case line_without_length
+why Both ends of a line are one point.
+param a_kind line
+param a 1 2 3 1 2 3
+param b_kind circle
+param b 0 0 0 0 0 1 1 0 0 5 0 360
+kind refused
+refused OpenCascade: Standard_ConstructionError
+cannot openscad only OpenCascade can refuse
+end

@@ -1,0 +1,57 @@
+OK    sketch_solve_four_bar | Card with the rough drawing | result solid, 13083.398224 mm3, 18004.230077 mm2, 10 faces, 24 edges
+OK    sketch_solve_four_bar | Lines as they were drawn | mark solid, 219.065420 mm3, 885.686459 mm2, 18 faces, 12 edges
+OK    sketch_solve_four_bar | Rough drawing behind the solved part | before solid, 140.201869 mm3, 707.041204 mm2, 18 faces, 12 edges
+OK    sketch_solve_four_bar | Board | result solid, 6141.692864 mm3, 4800.815870 mm2, 12 faces, 28 edges
+OK    sketch_solve_four_bar | Foot | result solid, 13750.000000 mm3, 6375.000000 mm2, 6 faces, 12 edges
+OK    sketch_solve_four_bar | Crank | result solid, 631.137603 mm3, 712.289361 mm2, 8 faces, 16 edges
+OK    sketch_solve_four_bar | Rocker | result solid, 1225.137603 mm3, 1240.289361 mm2, 8 faces, 16 edges
+OK    sketch_solve_four_bar | Plate | result solid, 3581.158511 mm3, 2980.770780 mm2, 11 faces, 24 edges
+OK    sketch_solve_four_bar | Crank bearing | result solid, 114.957158 mm3, 169.646003 mm2, 5 faces, 4 edges
+OK    sketch_solve_four_bar | Crank joint | result solid, 114.957158 mm3, 169.646003 mm2, 5 faces, 4 edges
+OK    sketch_solve_four_bar | Rocker joint | result solid, 114.957158 mm3, 169.646003 mm2, 5 faces, 4 edges
+OK    sketch_solve_four_bar | Rocker bearing | result solid, 215.488123 mm3, 270.176968 mm2, 5 faces, 4 edges
+OK    sketch_solve_four_bar | Pen | result solid, 127.523529 mm3, 182.212374 mm2, 5 faces, 4 edges
+OK    sketch_solve_four_bar | Loop of the pen | mark solid, 36.811088 mm3, 169.897331 mm2, 32 faces, 0 edges
+NOTE  sketch_solve_four_bar | Diagonal from the crank end to the rocker bearing 54.641707 mm, expected 54.641707
+NOTE  sketch_solve_four_bar | Angle of the rocker at its bearing 87.302177 deg, expected 87.302177
+NOTE  sketch_solve_four_bar | Directions that can still move 0.000000 , expected 0.000000
+NOTE  sketch_solve_four_bar | Rules said twice 0.000000 , expected 0.000000
+NOTE  sketch_solve_four_bar | Farthest a point went from the drawing 19.801482 mm
+NOTE  sketch_solve_four_bar | Length of the loop of the pen 108.748409 mm
+OK    sketch_solve_scissor_lift | Card with the rough drawing | result solid, 5187.398224 mm3, 7260.230077 mm2, 10 faces, 24 edges
+OK    sketch_solve_scissor_lift | Lines as they were drawn | mark solid, 181.490254 mm3, 735.385795 mm2, 18 faces, 12 edges
+OK    sketch_solve_scissor_lift | Rough drawing behind the solved part | before solid, 116.153763 mm3, 586.800672 mm2, 18 faces, 12 edges
+OK    sketch_solve_scissor_lift | Arms rising to the right | result solid, 2216.548668 mm3, 3313.539786 mm2, 36 faces, 72 edges
+OK    sketch_solve_scissor_lift | Arms rising to the left | result solid, 2216.548668 mm3, 3313.539786 mm2, 36 faces, 72 edges
+OK    sketch_solve_scissor_lift | Axles | result solid, 1146.806982 mm3, 1849.267100 mm2, 24 faces, 16 edges
+OK    sketch_solve_scissor_lift | Rollers | result solid, 323.005990 mm3, 576.796411 mm2, 16 faces, 16 edges
+OK    sketch_solve_scissor_lift | Base | result solid, 7121.803431 mm3, 4346.919602 mm2, 6 faces, 12 edges
+OK    sketch_solve_scissor_lift | Platform | result solid, 5478.310332 mm3, 4186.601283 mm2, 6 faces, 12 edges
+OK    sketch_solve_scissor_lift | Bearings | result solid, 289.261599 mm3, 565.769201 mm2, 28 faces, 56 edges
+NOTE  sketch_solve_scissor_lift | Directions that can still move 0.000000 , expected 0.000000
+NOTE  sketch_solve_scissor_lift | Rules that are said twice 0.000000 , expected 0.000000
+NOTE  sketch_solve_scissor_lift | Distance between the two lower joints 38.065733 mm, expected 38.065733
+NOTE  sketch_solve_scissor_lift | Height of the lift 48.000000 mm
+NOTE  sketch_solve_scissor_lift | Farthest a point went from the drawing 8.070674 mm
+NOTE  sketch_solve_scissor_lift | Joints that can still move 0.000000 
+OK    sketch_solve_roof_truss | Card with the rough drawing | result solid, 16407.398224 mm3, 22532.230077 mm2, 10 faces, 24 edges
+OK    sketch_solve_roof_truss | Lines as they were drawn | mark solid, 339.332096 mm3, 1366.753162 mm2, 18 faces, 12 edges
+OK    sketch_solve_roof_truss | Rough drawing behind the solved part | before solid, 217.172542 mm3, 1091.894566 mm2, 18 faces, 12 edges
+OK    sketch_solve_roof_truss | Front truss | result solid, 9560.305019 mm3, 7425.142667 mm2, 17 faces, 45 edges
+OK    sketch_solve_roof_truss | Back truss | result solid, 9560.305019 mm3, 7425.142667 mm2, 17 faces, 45 edges
+OK    sketch_solve_roof_truss | Walls | result solid, 33284.000000 mm3, 10032.800000 mm2, 12 faces, 24 edges
+OK    sketch_solve_roof_truss | Purlins | result solid, 5854.043751 mm3, 5534.732273 mm2, 21 faces, 14 edges
+OK    sketch_solve_roof_truss | Gusset plates | result solid, 342.433599 mm3, 898.495499 mm2, 24 faces, 32 edges
+OK    sketch_solve_roof_truss | Written height, refused | mark solid, 87.964594 mm3, 182.212374 mm2, 3 faces, 2 edges
+NOTE  sketch_solve_roof_truss | Drawing left as it was by the contradiction 1.000000 , expected 1.000000
+NOTE  sketch_solve_roof_truss | Rules in the contradiction 6.000000 
+NOTE  sketch_solve_roof_truss | What is missing at the best compromise 2.354033 mm
+NOTE  sketch_solve_roof_truss | Height of the middle post 42.211494 mm, expected 42.211494
+NOTE  sketch_solve_roof_truss | Length of a rafter 77.503614 mm, expected 77.503614
+NOTE  sketch_solve_roof_truss | Length of a strut 38.751807 mm, expected 38.751807
+NOTE  sketch_solve_roof_truss | Rules that are said twice 0.000000 , expected 0.000000
+NOTE  sketch_solve_roof_truss | Directions that can still move 0.000000 , expected 0.000000
+NOTE  sketch_solve_roof_truss | Farthest a point went from the drawing 12.154146 mm
+EQUAL   sketch_solve_four_bar | 11 solids, 39100.407932 mm3, 35074.722801 mm2
+EQUAL   sketch_solve_roof_truss | 16 solids, 75008.485612 mm3, 53848.543182 mm2
+EQUAL   sketch_solve_scissor_lift | 27 solids, 23979.683894 mm3, 25412.663246 mm2

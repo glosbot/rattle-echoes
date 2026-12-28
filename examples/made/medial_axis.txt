@@ -1,0 +1,128 @@
+OK    medial_axis_house_roof | Lawn | result solid, 259584.000000 mm3, 133952.000000 mm2, 6 faces, 12 edges
+OK    medial_axis_house_roof | Walls | result solid, 65472.000000 mm3, 40656.000000 mm2, 81 faces, 240 edges
+OK    medial_axis_house_roof | Window 1 | result solid, 187.200000 mm3, 372.000000 mm2, 6 faces, 12 edges
+OK    medial_axis_house_roof | Window 2 | result solid, 187.200000 mm3, 372.000000 mm2, 6 faces, 12 edges
+OK    medial_axis_house_roof | Window 3 | result solid, 187.200000 mm3, 372.000000 mm2, 6 faces, 12 edges
+OK    medial_axis_house_roof | Door | result solid, 374.400000 mm3, 715.200000 mm2, 6 faces, 12 edges
+OK    medial_axis_house_roof | Window 5 | result solid, 187.200000 mm3, 372.000000 mm2, 6 faces, 12 edges
+OK    medial_axis_house_roof | Window 6 | result solid, 187.200000 mm3, 372.000000 mm2, 6 faces, 12 edges
+OK    medial_axis_house_roof | Window 7 | result solid, 187.200000 mm3, 372.000000 mm2, 6 faces, 12 edges
+OK    medial_axis_house_roof | Window 8 | result solid, 187.200000 mm3, 372.000000 mm2, 6 faces, 12 edges
+OK    medial_axis_house_roof | Window 9 | result solid, 187.200000 mm3, 372.000000 mm2, 6 faces, 12 edges
+OK    medial_axis_house_roof | Window 10 | result solid, 187.200000 mm3, 372.000000 mm2, 6 faces, 12 edges
+OK    medial_axis_house_roof | Window 11 | result solid, 187.200000 mm3, 372.000000 mm2, 6 faces, 12 edges
+OK    medial_axis_house_roof | Window 12 | result solid, 187.200000 mm3, 372.000000 mm2, 6 faces, 12 edges
+OK    medial_axis_house_roof | Window 13 | result solid, 187.200000 mm3, 372.000000 mm2, 6 faces, 12 edges
+OK    medial_axis_house_roof | Window 14 | result solid, 187.200000 mm3, 372.000000 mm2, 6 faces, 12 edges
+OK    medial_axis_house_roof | Window 15 | result solid, 187.200000 mm3, 372.000000 mm2, 6 faces, 12 edges
+OK    medial_axis_house_roof | Window 16 | result solid, 187.200000 mm3, 372.000000 mm2, 6 faces, 12 edges
+OK    medial_axis_house_roof | Window 17 | result solid, 187.200000 mm3, 372.000000 mm2, 6 faces, 12 edges
+OK    medial_axis_house_roof | Roof | result solid, 201707.114481 mm3, 37956.136702 mm2, 7 faces, 14 edges
+OK    medial_axis_house_roof | Ridge tiles 1 | result solid, 208.818173 mm3, 387.272060 mm2, 3 faces, 2 edges
+OK    medial_axis_house_roof | Ridge tiles 2 | result solid, 208.818173 mm3, 387.272060 mm2, 3 faces, 2 edges
+OK    medial_axis_house_roof | Ridge tiles 3 | result solid, 208.818173 mm3, 387.272060 mm2, 3 faces, 2 edges
+OK    medial_axis_house_roof | Ridge tiles 4 | result solid, 208.818173 mm3, 387.272060 mm2, 3 faces, 2 edges
+OK    medial_axis_house_roof | Ridge tiles 5 | result solid, 208.818173 mm3, 387.272060 mm2, 3 faces, 2 edges
+OK    medial_axis_house_roof | Ridge tiles 6 | result solid, 208.818173 mm3, 387.272060 mm2, 3 faces, 2 edges
+OK    medial_axis_house_roof | Ridge tiles 7 | result solid, 281.298206 mm3, 519.053938 mm2, 3 faces, 2 edges
+OK    medial_axis_house_roof | Ridge tiles 8 | result solid, 395.338020 mm3, 726.399053 mm2, 3 faces, 2 edges
+OK    medial_axis_house_roof | Chimney | result solid, 3656.371130 mm3, 1662.548452 mm2, 6 faces, 12 edges
+OK    medial_axis_house_roof | Plan | result solid, 16728.000000 mm3, 34084.000000 mm2, 8 faces, 18 edges
+OK    medial_axis_house_roof | Roof line 1 | result solid, 255.288054 mm3, 403.369435 mm2, 3 faces, 2 edges
+OK    medial_axis_house_roof | Roof line 2 | result solid, 255.288054 mm3, 403.369435 mm2, 3 faces, 2 edges
+OK    medial_axis_house_roof | Roof line 3 | result solid, 255.288054 mm3, 403.369435 mm2, 3 faces, 2 edges
+OK    medial_axis_house_roof | Roof line 4 | result solid, 255.288054 mm3, 403.369435 mm2, 3 faces, 2 edges
+OK    medial_axis_house_roof | Roof line 5 | result solid, 255.288054 mm3, 403.369435 mm2, 3 faces, 2 edges
+OK    medial_axis_house_roof | Roof line 6 | result solid, 255.288054 mm3, 403.369435 mm2, 3 faces, 2 edges
+OK    medial_axis_house_roof | Roof line 7 | result solid, 392.887577 mm3, 615.061010 mm2, 3 faces, 2 edges
+OK    medial_axis_house_roof | Roof line 8 | result solid, 552.166325 mm3, 860.105237 mm2, 3 faces, 2 edges
+OK    medial_axis_house_roof | Middle line 1 | mark solid, 217.523549 mm3, 371.587035 mm2, 3 faces, 2 edges
+OK    medial_axis_house_roof | Middle line 2 | mark solid, 217.523549 mm3, 371.587035 mm2, 3 faces, 2 edges
+OK    medial_axis_house_roof | Middle line 3 | mark solid, 316.672539 mm3, 536.835353 mm2, 3 faces, 2 edges
+OK    medial_axis_house_roof | Middle line 4 | mark solid, 130.977460 mm3, 227.343656 mm2, 3 faces, 2 edges
+OK    medial_axis_house_roof | Middle line 5 | mark solid, 217.523549 mm3, 371.587035 mm2, 3 faces, 2 edges
+OK    medial_axis_house_roof | Middle line 6 | mark solid, 217.523549 mm3, 371.587035 mm2, 3 faces, 2 edges
+OK    medial_axis_house_roof | Middle line 7 | mark solid, 180.955737 mm3, 310.640682 mm2, 3 faces, 2 edges
+OK    medial_axis_house_roof | Middle line 8 | mark solid, 130.977460 mm3, 227.343656 mm2, 3 faces, 2 edges
+OK    medial_axis_house_roof | Middle line 9 | mark solid, 254.844689 mm3, 433.788936 mm2, 3 faces, 2 edges
+NOTE  medial_axis_house_roof | Surface of the roof 21228.136702 mm², expected 21228.136702
+NOTE  medial_axis_house_roof | Middle line: largest error of a distance 0.000000 , expected 0.000000
+OK    medial_axis_maple_leaf | Leaf | result solid, 22045.830000 mm3, 16811.015794 mm2, 33 faces, 93 edges
+OK    medial_axis_maple_leaf | Vein 1 | result solid, 3.199385 mm3, 14.568598 mm2, 3 faces, 2 edges
+OK    medial_axis_maple_leaf | Vein 2 | result solid, 18.230476 mm3, 62.583749 mm2, 3 faces, 2 edges
+OK    medial_axis_maple_leaf | Vein 3 | result solid, 74.796445 mm3, 136.073563 mm2, 3 faces, 2 edges
+OK    medial_axis_maple_leaf | Vein 4 | result solid, 8.407613 mm3, 26.147109 mm2, 3 faces, 2 edges
+OK    medial_axis_maple_leaf | Vein 5 | result solid, 14.772288 mm3, 52.760138 mm2, 3 faces, 2 edges
+OK    medial_axis_maple_leaf | Vein 6 | result solid, 56.593768 mm3, 111.343190 mm2, 3 faces, 2 edges
+OK    medial_axis_maple_leaf | Vein 7 | result solid, 23.375316 mm3, 74.261890 mm2, 3 faces, 2 edges
+OK    medial_axis_maple_leaf | Vein 8 | result solid, 53.180069 mm3, 100.208662 mm2, 3 faces, 2 edges
+OK    medial_axis_maple_leaf | Vein 9 | result solid, 47.763231 mm3, 78.311785 mm2, 3 faces, 2 edges
+OK    medial_axis_maple_leaf | Vein 10 | result solid, 16.803066 mm3, 36.897000 mm2, 3 faces, 2 edges
+OK    medial_axis_maple_leaf | Vein 11 | result solid, 55.174293 mm3, 85.699379 mm2, 3 faces, 2 edges
+OK    medial_axis_maple_leaf | Vein 12 | result solid, 150.942720 mm3, 193.608792 mm2, 3 faces, 2 edges
+OK    medial_axis_maple_leaf | Vein 13 | result solid, 12.862964 mm3, 49.364787 mm2, 3 faces, 2 edges
+OK    medial_axis_maple_leaf | Vein 14 | result solid, 26.082935 mm3, 63.898452 mm2, 3 faces, 2 edges
+OK    medial_axis_maple_leaf | Vein 15 | result solid, 19.144514 mm3, 62.966263 mm2, 3 faces, 2 edges
+OK    medial_axis_maple_leaf | Vein 16 | result solid, 17.620190 mm3, 42.079042 mm2, 3 faces, 2 edges
+OK    medial_axis_maple_leaf | Vein 17 | result solid, 37.113195 mm3, 73.979384 mm2, 3 faces, 2 edges
+OK    medial_axis_maple_leaf | Vein 18 | result solid, 54.326155 mm3, 95.931120 mm2, 3 faces, 2 edges
+OK    medial_axis_maple_leaf | Vein 19 | result solid, 93.110932 mm3, 132.372185 mm2, 3 faces, 2 edges
+OK    medial_axis_maple_leaf | Vein 20 | result solid, 14.984978 mm3, 52.490483 mm2, 3 faces, 2 edges
+OK    medial_axis_maple_leaf | Vein 21 | result solid, 43.115221 mm3, 88.882684 mm2, 3 faces, 2 edges
+OK    medial_axis_maple_leaf | Vein 22 | result solid, 35.701411 mm3, 112.056113 mm2, 3 faces, 2 edges
+OK    medial_axis_maple_leaf | Vein 23 | result solid, 39.725693 mm3, 79.366755 mm2, 3 faces, 2 edges
+OK    medial_axis_maple_leaf | Vein 24 | result solid, 14.984978 mm3, 52.490483 mm2, 3 faces, 2 edges
+OK    medial_axis_maple_leaf | Vein 25 | result solid, 43.115221 mm3, 88.882684 mm2, 3 faces, 2 edges
+OK    medial_axis_maple_leaf | Vein 26 | result solid, 39.480804 mm3, 72.462301 mm2, 3 faces, 2 edges
+OK    medial_axis_maple_leaf | Vein 27 | result solid, 165.354061 mm3, 231.272973 mm2, 3 faces, 2 edges
+OK    medial_axis_maple_leaf | Vein 28 | result solid, 19.144514 mm3, 62.966263 mm2, 3 faces, 2 edges
+OK    medial_axis_maple_leaf | Vein 29 | result solid, 17.620190 mm3, 42.079042 mm2, 3 faces, 2 edges
+OK    medial_axis_maple_leaf | Vein 30 | result solid, 12.862964 mm3, 49.364787 mm2, 3 faces, 2 edges
+OK    medial_axis_maple_leaf | Vein 31 | result solid, 26.082935 mm3, 63.898452 mm2, 3 faces, 2 edges
+OK    medial_axis_maple_leaf | Vein 32 | result solid, 37.113195 mm3, 73.979384 mm2, 3 faces, 2 edges
+OK    medial_axis_maple_leaf | Vein 33 | result solid, 54.326155 mm3, 95.931120 mm2, 3 faces, 2 edges
+OK    medial_axis_maple_leaf | Vein 34 | result solid, 93.110932 mm3, 132.372185 mm2, 3 faces, 2 edges
+OK    medial_axis_maple_leaf | Vein 35 | result solid, 185.350348 mm3, 220.414842 mm2, 3 faces, 2 edges
+OK    medial_axis_maple_leaf | Vein 36 | result solid, 23.375316 mm3, 74.261890 mm2, 3 faces, 2 edges
+OK    medial_axis_maple_leaf | Vein 37 | result solid, 53.180069 mm3, 100.208662 mm2, 3 faces, 2 edges
+OK    medial_axis_maple_leaf | Vein 38 | result solid, 14.772288 mm3, 52.760138 mm2, 3 faces, 2 edges
+OK    medial_axis_maple_leaf | Vein 39 | result solid, 56.593768 mm3, 111.343190 mm2, 3 faces, 2 edges
+OK    medial_axis_maple_leaf | Vein 40 | result solid, 47.763231 mm3, 78.311785 mm2, 3 faces, 2 edges
+OK    medial_axis_maple_leaf | Vein 41 | result solid, 16.803066 mm3, 36.897000 mm2, 3 faces, 2 edges
+OK    medial_axis_maple_leaf | Vein 42 | result solid, 18.230476 mm3, 62.583749 mm2, 3 faces, 2 edges
+OK    medial_axis_maple_leaf | Vein 43 | result solid, 74.796445 mm3, 136.073563 mm2, 3 faces, 2 edges
+OK    medial_axis_maple_leaf | Vein 44 | result solid, 8.407613 mm3, 26.147109 mm2, 3 faces, 2 edges
+OK    medial_axis_maple_leaf | Vein 45 | result solid, 55.174293 mm3, 85.699379 mm2, 3 faces, 2 edges
+OK    medial_axis_maple_leaf | Vein 46 | result solid, 150.942720 mm3, 193.608792 mm2, 3 faces, 2 edges
+OK    medial_axis_maple_leaf | Vein 47 | result solid, 130.216273 mm3, 207.854303 mm2, 3 faces, 2 edges
+OK    medial_axis_maple_leaf | Vein 48 | result solid, 32.735110 mm3, 101.440218 mm2, 3 faces, 2 edges
+OK    medial_axis_maple_leaf | Vein 49 | result solid, 0.371305 mm3, 3.396500 mm2, 3 faces, 2 edges
+OK    medial_axis_maple_leaf | Vein 50 | result solid, 26.409300 mm3, 93.199111 mm2, 3 faces, 2 edges
+OK    medial_axis_maple_leaf | Vein 51 | result solid, 3.199385 mm3, 14.568598 mm2, 3 faces, 2 edges
+OK    medial_axis_maple_leaf | Circle 1 | mark solid, 241.974929 mm3, 691.356940 mm2, 1 faces, 0 edges
+OK    medial_axis_maple_leaf | Circle 2 | mark solid, 147.203985 mm3, 420.582815 mm2, 1 faces, 0 edges
+OK    medial_axis_maple_leaf | Circle 3 | mark solid, 110.688693 mm3, 316.253408 mm2, 1 faces, 0 edges
+NOTE  medial_axis_maple_leaf | Lines of the middle 51.000000 
+NOTE  medial_axis_maple_leaf | Widest circle in the leaf 50.035074 mm
+NOTE  medial_axis_maple_leaf | Largest error of a distance to the edge 0.000000 , expected 0.000000
+OK    medial_axis_cold_plate | Bottom of the plate | result solid, 167769.323027 mm3, 62385.978258 mm2, 21 faces, 54 edges
+OK    medial_axis_cold_plate | Top of the plate 1 | result solid, 11830.248783 mm3, 5404.017120 mm2, 24 faces, 66 edges
+OK    medial_axis_cold_plate | Top of the plate 2 | result solid, 19505.378675 mm3, 7798.964878 mm2, 12 faces, 29 edges
+OK    medial_axis_cold_plate | Top of the plate 3 | result solid, 19750.739040 mm3, 7871.449069 mm2, 12 faces, 29 edges
+OK    medial_axis_cold_plate | Top of the plate 4 | result solid, 20308.754907 mm3, 8086.533547 mm2, 9 faces, 20 edges
+OK    medial_axis_cold_plate | Top of the plate 5 | result solid, 37097.709230 mm3, 15663.863093 mm2, 20 faces, 54 edges
+OK    medial_axis_cold_plate | Top of the plate 6 | result solid, 48769.912604 mm3, 17995.510397 mm2, 14 faces, 36 edges
+OK    medial_axis_cold_plate | Water 1 | result solid, 21981.790643 mm3, 17044.561016 mm2, 62 faces, 180 edges
+OK    medial_axis_cold_plate | Dead end 1 | mark solid, 46.845146 mm3, 136.922036 mm2, 3 faces, 2 edges
+OK    medial_axis_cold_plate | Dead end 2 | mark solid, 17.955328 mm3, 54.379699 mm2, 3 faces, 2 edges
+OK    medial_axis_cold_plate | Dead end 3 | mark solid, 18.735545 mm3, 56.608888 mm2, 3 faces, 2 edges
+OK    medial_axis_cold_plate | Dead end 4 | mark solid, 49.541065 mm3, 144.624661 mm2, 3 faces, 2 edges
+OK    medial_axis_cold_plate | Cover | result solid, 83884.661514 mm3, 59154.542967 mm2, 21 faces, 54 edges
+OK    medial_axis_cold_plate | Nipple 1 | result solid, 1245.641487 mm3, 680.879317 mm2, 3 faces, 2 edges
+OK    medial_axis_cold_plate | Nipple 2 | result solid, 1245.641487 mm3, 680.879317 mm2, 3 faces, 2 edges
+NOTE  medial_axis_cold_plate | Largest error of a distance to the edge 0.000000 , expected 0.000000
+NOTE  medial_axis_cold_plate | Lines of the middle 25.000000 
+NOTE  medial_axis_cold_plate | Lines that carry water 21.000000 
+EQUAL   medial_axis_cold_plate | 11 solids, 433389.801399 mm3, 202767.178978 mm2
+EQUAL   medial_axis_house_roof | 38 solids, 554923.413099 mm3, 262442.353360 mm2
+EQUAL   medial_axis_maple_leaf | 52 solids, 24384.373814 mm3, 21201.335413 mm2

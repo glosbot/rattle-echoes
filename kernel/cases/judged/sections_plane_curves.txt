@@ -1,0 +1,187 @@
+# Written by judges/judge.py on 2026-12-25. Do not change it by hand.
+operation sections_plane_curves
+about Section curve: where a plane, a cylinder or a ball without an end meets a body, as curves in space.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case plane_block
+why A plane through a block, aslant.
+param parts 1 40 30 20 0 0 0
+param surface plane
+param origin 20 15 10
+param up 0 1 2
+param radius 0
+kind numbers
+how openscad exact
+value opencascade length 0 147.0820393249937
+value opencascade centre 0 20.000000000000043 14.999999999999991 9.999999999999968
+value opencascade box 0 0.0 -3.552713678800501e-15 2.5 40.0 30.0 17.5
+value opencascade chains 0 1.0
+value openscad length 0 147.08203125
+end
+case plane_drilled
+why A plane through a drilled block: an outer line and a circle.
+param parts 1 40 30 20 0 0 0
+param parts -2 6 6 30 20 15 -5 0 0 1
+param surface plane
+param origin 0 0 7
+param up 0 0 1
+param radius 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade length 0 177.6991118430775
+value opencascade centre 0 20.000000000000004 14.999999999999995 6.999999999999993
+value opencascade box 0 0.0 0.0 7.0 40.0 30.0 7.0
+value opencascade chains 0 2.0
+value openscad length 2.96e-05 177.69916373061525
+value formula length 0 177.6991118430775
+value formula chains 0 2.0
+end
+case plane_cylinder
+why A plane along a cylinder: straight lines.
+param parts 2 10 10 30 0 0 0 0 0 1
+param surface plane
+param origin 5 0 0
+param up 1 0 0
+param radius 0
+kind numbers
+cannot openscad a plane along the axis meets its facets at other places for each number of them
+value opencascade length 0 94.64101615137756
+value opencascade centre 0 4.999999999999995 -1.2012427839930927e-15 15.00000000000001
+value opencascade box 0 5.0 -8.66025403784439 0.0 5.0 8.660254037844387 30.0
+value opencascade chains 0 1.0
+value formula length 0 94.64101615137756
+value formula centre 0 5.0 0.0 15.0
+value formula chains 0 1.0
+end
+case plane_ring
+why A plane that leans, through a ring.
+param parts 4 20 5 0 0 0 0 0 1
+param surface plane
+param origin 0 1 0
+param up 1 0 5
+param radius 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade length 0 249.46484843495426
+value opencascade centre 0 5.056486659085698e-10 5.469827539324945e-10 -1.0113251926620205e-10
+value opencascade box 0 -22.271420927173935 -25.0000001 -4.454284265416997 22.271420927084982 25.0000001 4.4542842654347865
+value opencascade chains 0 2.0
+value openscad length 0.00016 249.46490104239408
+end
+case plane_vase
+why A plane through a body turned from a free curve.
+param parts 8 3 10 0 22 8 4 16 9 30
+param surface plane
+param origin 0 0 12
+param up 0 1 2
+param radius 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade length 0 102.69916505062655
+value opencascade centre 0 -4.839831511159557e-09 1.7712529647831532 11.114373517608417
+value opencascade box 0 -12.836611698913044 -10.03237422049972 4.972705612067018 12.836611746562067 14.054588675865963 17.01618716024986
+value opencascade chains 0 2.0
+value openscad length 8.39e-05 102.69901980230298
+end
+case cylinder_block
+why A cylinder without ends through a block.
+param parts 1 40 30 20 0 0 0
+param surface cylinder
+param origin 20 15 0
+param up 0 0 1
+param radius 9
+kind numbers
+cannot openscad OpenSCAD has no curves on a round face
+value opencascade length 0 113.09733552923254
+value opencascade centre 0 19.999999999999986 15.000000000000043 9.999999999999948
+value opencascade box 0 11.0 6.0 0.0 29.0 24.0 20.0
+value opencascade chains 0 2.0
+value formula length 0 113.09733552923255
+value formula centre 0 20.0 15.0 10.0
+value formula chains 0 2.0
+end
+case cylinder_corner
+why A cylinder around an upright edge of a block: two arcs and two lines.
+param parts 1 40 30 20 0 0 0
+param surface cylinder
+param origin 0 0 0
+param up 0 0 1
+param radius 9
+kind numbers
+cannot openscad OpenSCAD has no curves on a round face
+value opencascade length 0 68.27433388230813
+value opencascade centre 0 5.009203027737192 5.009203027737189 9.999999999999977
+value opencascade box 0 0.0 0.0 0.0 9.0 9.0 20.0
+value opencascade chains 0 1.0
+value formula length 0 68.27433388230814
+value formula chains 0 1.0
+end
+case cylinder_cone
+why A slanted cylinder without ends through a cone.
+param parts 2 14 4 30 0 0 0 0 0 1
+param surface cylinder
+param origin 0 1 15
+param up 3 0 1
+param radius 3
+kind numbers
+cannot openscad OpenSCAD has no curves on a round face
+value opencascade length 0 40.570485617949146
+value opencascade centre 0 -1.5435148146693134 1.0172613264121462 14.443684442253996
+value opencascade box 0 -11.282422148874865 -2.0000000999078065 8.082761914460255 9.022987807521616 4.000000122699283 20.527482240985115
+value opencascade chains 0 2.0
+end
+case ball_block
+why A ball around a corner of a block: three quarter circles.
+param parts 1 40 30 20 0 0 0
+param surface ball
+param origin 0 0 0
+param up 0 0 1
+param radius 12
+kind numbers
+cannot openscad OpenSCAD has no curves on a round face
+value opencascade length 0 56.54866776461662
+value opencascade centre 0 5.092958178940685 5.092958178940618 5.092958178940621
+value opencascade box 0 0.0 0.0 -3.4399966548280173e-13 12.0 12.0 12.0
+value opencascade chains 0 1.0
+value formula length 0 56.548667764616276
+value formula centre 0 5.092958178940651 5.092958178940651 5.092958178940651
+value formula chains 0 1.0
+end
+case ball_ring
+why A ball around a place on a ring.
+param parts 4 20 5 0 0 0 0 0 1
+param surface ball
+param origin 20 0 0
+param up 0 0 1
+param radius 9
+kind numbers
+cannot openscad OpenSCAD has no curves on a round face
+value opencascade length 0 63.40751634411772
+value opencascade centre 0 18.597015704854442 -1.3447164186099213e-15 2.131049513337416e-11
+value opencascade box 0 13.599999900413003 -8.24863635092053 -5.000000099545035 23.6000001 8.248636350920522 5.00000009954513
+value opencascade chains 0 2.0
+end
+case ball_oval
+why A ball and a cylinder over an ellipse.
+param parts 5 12 8 40 0 0 -20
+param surface ball
+param origin 10 3 2
+param up 0 0 1
+param radius 7
+kind numbers
+cannot openscad OpenSCAD has no curves on a round face
+value opencascade length 0 46.150518422750196
+value opencascade centre 0 9.224996341051908 2.4881038399753557 2.000000000679399
+value opencascade box 0 4.556437718674975 -3.9884298330265824 -4.937531842692963 12.0000001 7.400867148440166 8.93753184463728
+value opencascade chains 0 1.0
+end
+case plane_beside
+why A plane beside the body: nothing.
+param parts 3 10 0 0 0
+param surface plane
+param origin 0 0 11
+param up 0 0 1
+param radius 0
+kind nothing
+cannot openscad its projection() ends in an error where nothing is cut
+end

@@ -1,0 +1,63 @@
+case dovetail_sheet
+why A seam with a dovetail: the pieces hold each other.
+solid a 8 12
+v 0 0 0
+v 40 0 0
+v 0 30 0
+v 40 30 0
+v 0 0 6
+v 40 0 6
+v 0 30 6
+v 40 30 6
+t 0 2 3
+t 0 3 1
+t 4 5 7
+t 4 7 6
+t 0 1 5
+t 0 5 4
+t 1 3 7
+t 1 7 5
+t 3 2 6
+t 3 6 7
+t 2 0 4
+t 2 4 6
+sheet b 12 10
+v 18 30 0
+v 18 18 0
+v 26 21 0
+v 26 9 0
+v 18 12 0
+v 18 0 0
+v 18 30 6
+v 18 18 6
+v 26 21 6
+v 26 9 6
+v 18 12 6
+v 18 0 6
+t 0 6 7
+t 0 7 1
+t 1 7 8
+t 1 8 2
+t 2 8 9
+t 2 9 3
+t 3 9 10
+t 3 10 4
+t 4 10 11
+t 4 11 5
+result front a b
+volume 3528
+area 1938.5280449438103
+centre 29.802721088435373 15 3
+box 18 0 0 40 30 6
+bodies 1
+cavities 0
+faces 10
+result behind a b
+volume 3672
+area 1938.5280449438103
+centre 10.581699346405228 15 3
+box 0 0 0 26 30 6
+bodies 1
+cavities 0
+faces 10
+end

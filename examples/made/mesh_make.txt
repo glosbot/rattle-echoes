@@ -1,0 +1,36 @@
+OK    mesh_make_knob | Smooth knob, forty times as large | result solid, 2674.094824 mm3, 1305.679879 mm2, 5 faces, 4 edges
+OK    mesh_make_knob | Triangles, blue | result surface, 0.000000 mm3, 633.181476 mm2, 939 faces, 2817 edges
+OK    mesh_make_knob | Triangles, light | result surface, 0.000000 mm3, 596.026616 mm2, 919 faces, 2753 edges
+OK    mesh_make_knob | Triangles, yellow | result surface, 0.000000 mm3, 74.516216 mm2, 108 faces, 315 edges
+NOTE  mesh_make_knob | Triangles 1966.000000 
+NOTE  mesh_make_knob | Largest distance from the exact surface 0.000854 mm
+NOTE  mesh_make_knob | Points - edges + triangles 2.000000 , expected 2.000000
+NOTE  mesh_make_knob | Volume inside the triangles 0.041494 mm³, expected 0.041494
+NOTE  mesh_make_knob | Volume of the exact body 0.041783 mm³
+NOTE  mesh_make_knob | Difference of the two volumes, in parts of the exact one 0.690723 %
+OK    mesh_make_pinion | Pinion, ten times as large | result solid, 695.738778 mm3, 970.787702 mm2, 57 faces, 156 edges
+OK    mesh_make_pinion | Triangles, blue | result surface, 0.000000 mm3, 301.964356 mm2, 365 faces, 1095 edges
+OK    mesh_make_pinion | Triangles, light | result surface, 0.000000 mm3, 349.019790 mm2, 365 faces, 1095 edges
+OK    mesh_make_pinion | Triangles, yellow | result surface, 0.000000 mm3, 309.258127 mm2, 243 faces, 729 edges
+OK    mesh_make_pinion | Triangles, red | result surface, 0.000000 mm3, 10.612949 mm2, 3 faces, 9 edges
+NOTE  mesh_make_pinion | Triangles 976.000000 
+NOTE  mesh_make_pinion | Largest distance from the exact surface 0.000924 mm
+NOTE  mesh_make_pinion | Points - edges + triangles -8.000000 , expected -8.000000
+NOTE  mesh_make_pinion | Volume inside the triangles 0.696066 mm³, expected 0.696066
+NOTE  mesh_make_pinion | Volume of the exact body 0.695739 mm³
+NOTE  mesh_make_pinion | Difference of the two volumes, in parts of the exact one 0.047029 %
+OK    mesh_make_nozzle | Smooth nozzle, eight times as large | result solid, 2908.813597 mm3, 1920.860299 mm2, 16 faces, 27 edges
+OK    mesh_make_nozzle | Triangles, blue | result surface, 0.000000 mm3, 733.520216 mm2, 633 faces, 1887 edges
+OK    mesh_make_nozzle | Triangles, light | result surface, 0.000000 mm3, 804.501156 mm2, 627 faces, 1881 edges
+OK    mesh_make_nozzle | Triangles, yellow | result surface, 0.000000 mm3, 372.710003 mm2, 286 faces, 846 edges
+OK    mesh_make_nozzle | Triangles, red | result surface, 0.000000 mm3, 10.002434 mm2, 14 faces, 41 edges
+OK    mesh_make_nozzle | Nozzle cut open | result solid, 1454.406799 mm3, 1151.322157 mm2, 15 faces, 39 edges
+NOTE  mesh_make_nozzle | Triangles 1560.000000 
+NOTE  mesh_make_nozzle | Largest distance from the exact surface 0.000963 mm
+NOTE  mesh_make_nozzle | Points - edges + triangles 0.000000 , expected 0.000000
+NOTE  mesh_make_nozzle | Volume inside the triangles 5.682537 mm³, expected 5.682537
+NOTE  mesh_make_nozzle | Volume of the exact body 5.681277 mm³
+NOTE  mesh_make_nozzle | Difference of the two volumes, in parts of the exact one 0.022193 %
+EQUAL   mesh_make_knob | 1 solids, 2674.094824 mm3, 1305.679879 mm2
+EQUAL   mesh_make_nozzle | 2 solids, 4363.220396 mm3, 3072.182456 mm2
+EQUAL   mesh_make_pinion | 1 solids, 695.738778 mm3, 970.787702 mm2

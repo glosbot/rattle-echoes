@@ -1,0 +1,79 @@
+case box_through_a_tilted_box
+why A straight box through a tilted one.
+solid a 8 12
+v -19 -8 5
+v -9 12 -15
+v -3 0 21
+v 7 20 1
+v -7 -20 -1
+v 3 0 -21
+v 9 -12 15
+v 19 8 -5
+t 0 2 3
+t 0 3 1
+t 4 5 7
+t 4 7 6
+t 0 1 5
+t 0 5 4
+t 1 3 7
+t 1 7 5
+t 3 2 6
+t 3 6 7
+t 2 0 4
+t 2 4 6
+solid b 8 12
+v -4 -5 -40
+v 6 -5 -40
+v -4 7 -40
+v 6 7 -40
+v -4 -5 40
+v 6 -5 40
+v -4 7 40
+v 6 7 40
+t 0 2 3
+t 0 3 1
+t 4 5 7
+t 4 7 6
+t 0 1 5
+t 0 5 4
+t 1 3 7
+t 1 7 5
+t 3 2 6
+t 3 6 7
+t 2 0 4
+t 2 4 6
+result cut a b
+volume 9170
+area 4146
+centre -0.35199018538713195 -0.36633042529989096 0.18489640130861504
+box -19 -20 -18 19 20 20
+bodies 1
+cavities 0
+faces 10
+result cut b a
+volume 5810
+area 2998
+centre 1.0967728055077453 1.0741394148020653 0.2918244406196213
+box -4 -5 -40 6 7 40
+bodies 2
+cavities 0
+faces 16
+body 2846 1.034791154251581 0.8631357607167955 -28.012550509487
+body 2964 1.1562869011470984 1.2767427884615385 27.469372047908234
+result join a b
+volume 18770
+area 5533
+centre 0.3394912093766649 0.33248534896110815 0.09033031433137986
+box -19 -20 -40 19 20 40
+bodies 1
+cavities 0
+faces 16
+result common a b
+volume 3790
+area 1611
+centre 0.8516490765171504 0.8863456464379947 -0.44736147757255934
+box -4 -5 -21 6 7 21
+bodies 1
+cavities 0
+faces 10
+end

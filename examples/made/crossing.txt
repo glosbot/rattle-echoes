@@ -1,0 +1,36 @@
+OK    crossing_shade_sail | Sail without holes | before solid, 36024.266643 mm3, 61073.506029 mm2, 6 faces, 12 edges
+OK    crossing_shade_sail | Places found | tool solid, 1017.876020 mm3, 1017.876020 mm2, 9 faces, 0 edges
+OK    crossing_shade_sail | Sail | result solid, 34843.094504 mm3, 59505.315762 mm2, 15 faces, 30 edges
+OK    crossing_shade_sail | Eyes | result solid, 1351.050147 mm3, 2078.538687 mm2, 9 faces, 0 edges
+OK    crossing_shade_sail | Mast | result solid, 4247.433268 mm3, 3309.730692 mm2, 3 faces, 2 edges
+OK    crossing_shade_sail | Poles | result solid, 11083.538882 mm3, 7615.220592 mm2, 12 faces, 8 edges
+OK    crossing_shade_sail | Ground | result solid, 513179.159964 mm3, 177280.073442 mm2, 3 faces, 2 edges
+OK    crossing_shade_sail | Rope 1 | result solid, 600.163948 mm3, 1338.787042 mm2, 3 faces, 2 edges
+OK    crossing_shade_sail | Rope 2 | result solid, 600.163948 mm3, 1338.787042 mm2, 3 faces, 2 edges
+OK    crossing_shade_sail | Rope 3 | result solid, 600.163948 mm3, 1338.787042 mm2, 3 faces, 2 edges
+OK    crossing_shade_sail | Rope 4 | result solid, 600.163948 mm3, 1338.787042 mm2, 3 faces, 2 edges
+OK    crossing_shade_sail | Rope 5 | result solid, 600.163948 mm3, 1338.787042 mm2, 3 faces, 2 edges
+OK    crossing_shade_sail | Rope 6 | result solid, 600.163948 mm3, 1338.787042 mm2, 3 faces, 2 edges
+OK    crossing_shade_sail | Rope 7 | result solid, 600.163948 mm3, 1338.787042 mm2, 3 faces, 2 edges
+OK    crossing_shade_sail | Rope 8 | result solid, 600.163948 mm3, 1338.787042 mm2, 3 faces, 2 edges
+NOTE  crossing_shade_sail | Height where the first rope goes through 94.883249 mm, expected 94.883249
+NOTE  crossing_shade_sail | Places found 9.000000 
+OK    crossing_rosette | Lines | tool solid, 2372.317258 mm3, 11865.607526 mm2, 26 faces, 8 edges
+OK    crossing_rosette | Grille | result solid, 104012.474833 mm3, 73371.370126 mm2, 171 faces, 506 edges
+OK    crossing_rosette | Rivets on crossings | result solid, 1448.152571 mm3, 2219.141441 mm2, 60 faces, 40 edges
+OK    crossing_rosette | Rivets on touches | result solid, 2317.044113 mm3, 3550.626306 mm2, 96 faces, 64 edges
+NOTE  crossing_rosette | From the middle to the outermost crossing 104.617028 mm, expected 104.617028
+NOTE  crossing_rosette | Pairs of bars that only touch 32.000000 , expected 32.000000
+NOTE  crossing_rosette | Crossings 20.000000 
+OK    crossing_lens | Lens | result solid, 55043.392809 mm3, 10294.428012 mm2, 3 faces, 2 edges
+OK    crossing_lens | Rays | mark solid, 2086.706281 mm3, 10484.802199 mm2, 153 faces, 102 edges
+OK    crossing_lens | Where they meet the glass | tool solid, 246.099802 mm3, 615.249505 mm2, 34 faces, 0 edges
+OK    crossing_lens | Holder | result solid, 20709.804799 mm3, 11683.861910 mm2, 8 faces, 8 edges
+OK    crossing_lens | Lamp | result solid, 234504.979403 mm3, 25510.773833 mm2, 7 faces, 6 edges
+OK    crossing_lens | Screen | result solid, 33491.741060 mm3, 21709.807682 mm2, 11 faces, 21 edges
+OK    crossing_lens | Spots on the screen | mark solid, 51.911677 mm3, 173.038923 mm2, 17 faces, 0 edges
+NOTE  crossing_lens | Volume of the glass 55043.392809 mm³, expected 55043.392809
+NOTE  crossing_lens | Focus of the outermost rays, from the middle 73.722727 mm, expected 73.722727
+EQUAL   crossing_lens | 4 solids, 343748.970424 mm3, 69199.022162 mm2
+EQUAL   crossing_rosette | 53 solids, 107777.671517 mm3, 79141.137879 mm2
+EQUAL   crossing_shade_sail | 24 solids, 569505.589338 mm3, 260499.175519 mm2

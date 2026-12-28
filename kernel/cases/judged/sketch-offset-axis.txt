@@ -1,0 +1,436 @@
+# Written by judges/judge.py on 2026-12-25. Do not change it by hand.
+operation sketch-offset-axis
+about The middle line of an area: how long it is, how large the largest ball is, and what the mountain over it holds.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case rectangle
+why A line in the middle with two forks of 45 degrees.
+param rows 0 0 0 0
+param rows 0 0 40 0
+param rows 0 0 40 30
+param rows 0 0 0 30
+kind numbers
+how openscad exact
+value opencascade volume 0 6750.000000000002
+value opencascade covered 0 1200.0
+value opencascade largest 0 15.000000000000004
+value opencascade length 0 94.85281374238573
+value opencascade ends 0 4.0
+value opencascade meets 0 2.0
+value openscad volume 0.00167 6750.001134647157
+value formula volume 0 6750.0
+value formula covered 0 1200.0
+value formula largest 0 15.0
+value formula length 0 94.8528137423857
+value formula ends 0 4.0
+value formula meets 0 2.0
+end
+case square
+why Four sides meet in one ball, where the line in the middle has no length.
+param rows 0 0 0 0
+param rows 0 0 30 0
+param rows 0 0 30 30
+param rows 0 0 0 30
+kind numbers
+how openscad exact
+value opencascade volume 0 4500.0
+value opencascade covered 0 900.0000000000002
+value opencascade largest 0 15.0
+value opencascade length 0 84.85281374238573
+value opencascade ends 0 4.0
+value opencascade meets 0 1.0
+value openscad volume 0.00109 4500.000204541176
+value formula volume 0 4500.0
+value formula covered 0 900.0
+value formula largest 0 15.0
+value formula length 0 84.8528137423857
+value formula ends 0 4.0
+value formula meets 0 1.0
+end
+case triangle
+why Three lines to the centre of the circle inside, at slopes without round numbers.
+param rows 0 0 0 0
+param rows 0 0 40 0
+param rows 0 0 0 30
+kind numbers
+how openscad exact
+value opencascade volume 0 2000.0000000000005
+value opencascade covered 0 599.9999999999999
+value opencascade largest 0 10.000000000000002
+value opencascade length 0 68.12559200041277
+value opencascade ends 0 3.0
+value opencascade meets 0 1.0
+value openscad volume 0.000833 2000.0005673236
+value formula volume 0 2000.0
+value formula covered 0 600.0
+value formula largest 0 10.0
+value formula length 0 68.12559200041264
+value formula ends 0 3.0
+value formula meets 0 1.0
+end
+case hexagon
+why Six sides touch one ball.
+param rows 0 0 20.0 0.0
+param rows 0 0 10.000000000000002 17.32050807568877
+param rows 0 0 -9.999999999999996 17.320508075688775
+param rows 0 0 -20.0 2.4492935982947065e-15
+param rows 0 0 -10.000000000000009 -17.320508075688767
+param rows 0 0 10.000000000000002 -17.32050807568877
+kind numbers
+how openscad exact
+value opencascade volume 0 6000.0000000000055
+value opencascade covered 0 1039.2304845413264
+value opencascade largest 0 17.32050807568879
+value opencascade length 0 120.00000000000033
+value opencascade ends 0 6.0
+value opencascade meets 0 1.0
+value openscad volume 0.0012 5999.999975949501
+value formula volume 0 6000.0
+value formula covered 0 1039.2304845413264
+value formula largest 0 17.32050807568877
+value formula length 0 120.0
+value formula ends 0 6.0
+value formula meets 0 1.0
+end
+case angle
+why Beside the corner that points inwards run two parabolas.
+param rows 0 0 0 0
+param rows 0 0 60 0
+param rows 0 0 60 20
+param rows 0 0 20 20
+param rows 0 0 20 60
+param rows 0 0 0 60
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade volume 0 9416.129558049237
+value opencascade covered 0 2000.0000000000002
+value opencascade largest 0 11.715728752538102
+value opencascade length 0 150.1679099564368
+value opencascade ends 0 5.0
+value opencascade meets 0 3.0
+value openscad volume 0.00131 9416.129471724444
+value formula covered 0 2000.0
+value formula largest 0 11.715728752538098
+value formula length 0 150.16790995643714
+value formula ends 0 5.0
+value formula meets 0 3.0
+end
+case cross
+why Four corners point inwards and one ball touches all four.
+param rows 0 0 20 0
+param rows 0 0 40 0
+param rows 0 0 40 20
+param rows 0 0 60 20
+param rows 0 0 60 40
+param rows 0 0 40 40
+param rows 0 0 40 60
+param rows 0 0 20 60
+param rows 0 0 20 40
+param rows 0 0 0 40
+param rows 0 0 0 20
+param rows 0 0 20 20
+kind numbers
+how openscad extrapolated from 16, 32 and 64 facets
+value opencascade volume 0 9727.449536944112
+value opencascade covered 0 2000.0
+value opencascade largest 0 14.142135623730987
+value opencascade length 0 193.13708498984752
+value opencascade ends 0 8.0
+value opencascade meets 0 5.0
+value openscad volume 0.00264 9727.449374254815
+value formula covered 0 2000.0
+value formula largest 0 14.142135623730951
+value formula ends 0 8.0
+value formula meets 0 5.0
+end
+case round_hole
+why Around a round hole run curves of the second degree, halfway between circle and side.
+param rows 0 0 0 0
+param rows 0 0 60 0
+param rows 0 0 60 40
+param rows 0 0 0 40
+param rows 1 1 22 20 -1.0
+param rows 1 1 38 20 -1.0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade volume 0 10371.5670955434
+value opencascade covered 0 2198.938070170254
+value opencascade largest 0 11.869749621316823
+value opencascade length 0 177.2226490377687
+value opencascade ends 0 4.0
+value opencascade meets 0 4.0
+value openscad volume 0.00251 10371.573203131677
+value formula covered 0 2198.938070170253
+end
+case square_hole
+why Four parabolas around the corners of a hole.
+param rows 0 0 0 0
+param rows 0 0 40 0
+param rows 0 0 40 40
+param rows 0 0 0 40
+param rows 1 0 15 15
+param rows 1 0 15 25
+param rows 1 0 25 25
+param rows 1 0 25 15
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade volume 0 5764.718631225532
+value opencascade covered 0 1500.0
+value opencascade largest 0 8.786796564403579
+value opencascade length 0 140.79810238454016
+value opencascade ends 0 4.0
+value opencascade meets 0 4.0
+value openscad volume 0.000766 5764.718647633601
+value formula covered 0 1500.0
+value formula ends 0 4.0
+end
+case eccentric_ring
+why Between two circles beside each other runs an ellipse.
+param rows 0 1 -20 0 1.0
+param rows 0 1 20 0 1.0
+param rows 1 1 -2 0 -1.0
+param rows 1 1 14 0 -1.0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade volume 0 3557.986591000916
+value opencascade covered 0 1055.5751316061708
+value opencascade largest 0 9.000000000000004
+value opencascade length 0 86.94593197124475
+value opencascade ends 0 0.0
+value opencascade meets 0 0.0
+value openscad volume 0.000698 3557.986376926495
+value formula covered 0 1055.5751316061705
+value formula largest 0 9.0
+value formula length 0 86.9459319712448
+value formula ends 0 0.0
+value formula meets 0 0.0
+end
+case ring
+why A ring: the middle is a circle that no corner and no fork belongs to.
+param rows 0 1 -20 0 1.0
+param rows 0 1 20 0 1.0
+param rows 1 1 -10 0 -1.0
+param rows 1 1 10 0 -1.0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade volume 0 2356.1944901923484
+value opencascade covered 0 942.477796076938
+value opencascade largest 0 5.0000000000000036
+value opencascade length 0 94.24777960769372
+value opencascade ends 0 0.0
+value opencascade meets 0 0.0
+value openscad volume 0.00046 2356.1943922996365
+value formula volume 0 2356.194490192345
+value formula covered 0 942.4777960769379
+value formula largest 0 5.0
+value formula length 0 94.24777960769379
+value formula ends 0 0.0
+value formula meets 0 0.0
+end
+case disc
+why A ball fills the whole disc: the middle is one place.
+param rows 0 1 -2 4 1.0
+param rows 0 1 8 4 1.0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade volume 0 130.89969389957471
+value opencascade covered 0 78.53981633974483
+value opencascade largest 0 5.000000000000001
+value opencascade length 0 0.0
+value opencascade ends 0 0.0
+value opencascade meets 0 0.0
+value openscad volume 2.26e-05 130.89968016310308
+value formula volume 0 130.89969389957471
+value formula covered 0 78.53981633974483
+value formula largest 0 5.0
+value formula length 0 0.0
+value formula ends 0 0.0
+value formula meets 0 0.0
+end
+case slot
+why Round ends go smoothly into the sides: the line ends in the centres of the ends.
+param rows 0 0 0 -6
+param rows 0 1 30 -6 1.0
+param rows 0 0 30 6
+param rows 0 1 0 6 1.0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade volume 0 1306.194671058466
+value opencascade covered 0 473.0973355292326
+value opencascade largest 0 6.000000000000002
+value opencascade length 0 29.99999999999987
+value opencascade ends 0 2.0
+value opencascade meets 0 0.0
+value openscad volume 0.000192 1306.1947828929935
+value formula volume 0 1306.194671058465
+value formula covered 0 473.09733552923257
+value formula largest 0 6.0
+value formula length 0 30.0
+value formula ends 0 2.0
+value formula meets 0 0.0
+end
+case rounded_rectangle
+why The forks end where the round corners have their centres.
+param rows 0 0 5 0
+param rows 0 1 35 0 0.41421356237309503
+param rows 0 0 40 5
+param rows 0 1 40 25 0.41421356237309503
+param rows 0 0 35 30
+param rows 0 1 5 30 0.41421356237309503
+param rows 0 0 0 25
+param rows 0 1 0 5 0.41421356237309503
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade volume 0 6714.233027232907
+value opencascade covered 0 1178.539816339745
+value opencascade largest 0 15.000000000000007
+value opencascade length 0 66.56854249492369
+value opencascade ends 0 4.0
+value opencascade meets 0 2.0
+value openscad volume 0.00082 6714.232779631038
+value formula volume 0 6714.233027232908
+value formula covered 0 1178.539816339745
+value formula largest 0 15.0
+value formula length 0 66.5685424949238
+value formula ends 0 4.0
+value formula meets 0 2.0
+end
+case half_disc
+why Between an arc and its chord runs one parabola, from corner to corner.
+param rows 0 0 -10 0
+param rows 0 1 10 0 1.0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade volume 0 301.376553304778
+value opencascade covered 0 157.07963267948963
+value opencascade largest 0 5.000000000000001
+value opencascade length 0 22.95587149392637
+value opencascade ends 0 2.0
+value opencascade meets 0 0.0
+value openscad volume 3.61e-05 301.3765272557048
+value formula covered 0 157.07963267948966
+value formula largest 0 5.0
+value formula length 0 22.95587149392638
+value formula ends 0 2.0
+value formula meets 0 0.0
+end
+case ellipse
+why The middle of an ellipse is a piece of its long axis, which ends where its tips bend most.
+param ellipse 3 1 20 8
+kind numbers
+how openscad extrapolated from 24, 48 and 96 facets
+value opencascade volume 0 1641.6674908184211
+value opencascade covered 0 502.65482457436667
+value opencascade largest 0 8.0
+value opencascade length 0 33.6
+value opencascade ends 0 2.0
+value opencascade meets 0 0.0
+value openscad volume 0.00648 1641.6689769426264
+value formula volume 0 1641.6674908222155
+value formula covered 0 502.6548245743669
+value formula largest 0 8.0
+value formula length 0 33.6
+value formula ends 0 2.0
+value formula meets 0 0.0
+end
+case egg
+why An outline of two splines: the lines beside them are none of the known curves.
+param rows 0 2 10 15 10 -1 44 3
+param rows 0 2 44 15 44 27 10 31
+kind numbers
+cannot opencascade it has no exact roof over a spline, and its own middle line is not exact there
+how openscad extrapolated from 24, 48 and 96 facets
+value openscad volume 0.000289 2341.864946153876
+end
+case thin
+why A strip of 1000 mm by 0.01 mm: the forks are a thousandth of a percent of the whole.
+param rows 0 0 0 0
+param rows 0 0 1000 0
+param rows 0 0 1000 0.01
+param rows 0 0 0 0.01
+kind numbers
+how openscad exact
+value opencascade volume 0 0.024999916666629173
+value opencascade covered 0 10.000000000000002
+value opencascade largest 0 0.005000000000052296
+value opencascade length 0 1000.0182842712496
+value opencascade ends 0 4.0
+value opencascade meets 0 2.0
+value openscad volume 1.15e-05 0.024999868983087824
+value formula volume 0 0.024999916666666667
+value formula covered 0 10.0
+value formula largest 0 0.005
+value formula length 0 1000.0182842712475
+value formula ends 0 4.0
+value formula meets 0 2.0
+end
+case tiny_step
+why A step of 0.01 mm in a side of a plate of 1000 mm: a line runs to it from far inside.
+param rows 0 0 0 0
+param rows 0 0 1000 0
+param rows 0 0 1000 600
+param rows 0 0 300 600
+param rows 0 0 300 599.99
+param rows 0 0 0 599.99
+kind numbers
+how openscad exact
+value opencascade volume 0 71999546.7287546
+value opencascade covered 0 599997.0000000001
+value opencascade largest 0 300.0000000000001
+value opencascade length 0 2397.0782746704017
+value opencascade ends 0 5.0
+value opencascade meets 0 3.0
+value openscad volume 0.824 71999551.82160683
+value formula covered 0 599997.0
+value formula largest 0 300.0
+value formula length 0 2397.078274670163
+value formula ends 0 5.0
+value formula meets 0 3.0
+end
+case far_away
+why The L far from the origin.
+param rows 0 0 9000 -7000
+param rows 0 0 9060 -7000
+param rows 0 0 9060 -6980
+param rows 0 0 9020 -6980
+param rows 0 0 9020 -6940
+param rows 0 0 9000 -6940
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade volume 0 9416.129558048979
+value opencascade covered 0 2000.0000000000002
+value opencascade largest 0 11.71572875253823
+value opencascade length 0 150.16790995643487
+value opencascade ends 0 5.0
+value opencascade meets 0 3.0
+value openscad volume 0.00167 9416.110631851856
+value formula covered 0 2000.0
+value formula largest 0 11.715728752538098
+value formula length 0 150.16790995643714
+value formula ends 0 5.0
+value formula meets 0 3.0
+end
+case hole_touches
+why A hole that touches the outline in a corner: the middle falls apart there.
+param rows 0 0 0 0
+param rows 0 0 40 0
+param rows 0 0 40 30
+param rows 0 0 0 30
+param rows 1 0 10 0
+param rows 1 0 5 10
+param rows 1 0 15 10
+kind refused
+refused the borders of the area make no proper face
+end
+case straight_back
+why A slit: two sides go into the area and come straight back on each other.
+param rows 0 0 0 0
+param rows 0 0 40 0
+param rows 0 0 40 30
+param rows 0 0 20 30
+param rows 0 0 20 10
+param rows 0 0 20 30
+param rows 0 0 0 30
+kind refused
+refused the shape of OpenCascade crosses itself
+end

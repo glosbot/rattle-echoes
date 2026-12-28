@@ -1,0 +1,232 @@
+{
+  "format": "materials-1",
+  "looks": [
+    {
+      "id": "none", "name": "Plain grey", "category": "plain",
+      "colour": "#b5b9bd", "roughness": 0.75, "metalness": 0, "ior": 1.5, "transmission": 0, "absorption": null,
+      "coat": 0, "sheen": 0, "anisotropy": 0, "emission": null,
+      "textures": {"colour": null, "normal": null, "roughness": null, "widthMm": null, "rotationDeg": 0},
+      "layers": null,
+      "pattern": null,
+      "status": "provisional", "source": "chosen for display",
+      "note": "Shown where nothing is set.",
+      "fusionNames": [], "designNames": [], "searchWords": []
+    },
+    {
+      "id": "plain-opaque", "name": "Plain opaque", "category": "plain",
+      "colour": "#8c8c8c", "roughness": 0.55, "metalness": 0, "ior": 1.5, "transmission": 0, "absorption": null,
+      "coat": 0, "sheen": 0, "anisotropy": 0, "emission": null,
+      "textures": {"colour": null, "normal": null, "roughness": null, "widthMm": null, "rotationDeg": 0},
+      "layers": null,
+      "pattern": null,
+      "status": "provisional", "source": "chosen for display",
+      "note": "For designs that search for any plain look and give the copy their own colour.",
+      "fusionNames": [], "designNames": [], "searchWords": ["Generic", "Opaque"]
+    },
+    {
+      "id": "plastic-matte-white", "name": "Plastic, matte white", "category": "plastic/opaque",
+      "colour": "#ededeb", "roughness": 0.65, "metalness": 0, "ior": 1.5, "transmission": 0, "absorption": null,
+      "coat": 0, "sheen": 0, "anisotropy": 0, "emission": null,
+      "textures": {"colour": null, "normal": null, "roughness": null, "widthMm": null, "rotationDeg": 0},
+      "layers": null,
+      "pattern": null,
+      "status": "provisional", "source": "chosen for display",
+      "note": "The first look of the list, for designs that take whatever comes first.",
+      "fusionNames": ["Plastic, matte white"], "designNames": [], "searchWords": []
+    },
+    {
+      "id": "plastic-matte-grey", "name": "Plastic, matte grey", "category": "plastic/opaque",
+      "colour": "#85888b", "roughness": 0.65, "metalness": 0, "ior": 1.5, "transmission": 0, "absorption": null,
+      "coat": 0, "sheen": 0, "anisotropy": 0, "emission": null,
+      "textures": {"colour": null, "normal": null, "roughness": null, "widthMm": null, "rotationDeg": 0},
+      "layers": null,
+      "pattern": null,
+      "status": "provisional", "source": "chosen for display",
+      "fusionNames": ["Plastic, matte grey"], "designNames": [], "searchWords": []
+    },
+    {
+      "id": "plastic-matte-black", "name": "Plastic, matte black", "category": "plastic/opaque",
+      "colour": "#1d1e20", "roughness": 0.65, "metalness": 0, "ior": 1.5, "transmission": 0, "absorption": null,
+      "coat": 0, "sheen": 0, "anisotropy": 0, "emission": null,
+      "textures": {"colour": null, "normal": null, "roughness": null, "widthMm": null, "rotationDeg": 0},
+      "layers": null,
+      "pattern": null,
+      "status": "provisional", "source": "chosen for display",
+      "fusionNames": ["Plastic, matte black"], "designNames": [], "searchWords": []
+    },
+    {
+      "id": "plastic-glossy-white", "name": "Plastic, glossy white", "category": "plastic/opaque",
+      "colour": "#f2f2f0", "roughness": 0.12, "metalness": 0, "ior": 1.5, "transmission": 0, "absorption": null,
+      "coat": 0, "sheen": 0, "anisotropy": 0, "emission": null,
+      "textures": {"colour": null, "normal": null, "roughness": null, "widthMm": null, "rotationDeg": 0},
+      "layers": null,
+      "pattern": null,
+      "status": "provisional", "source": "chosen for display",
+      "fusionNames": ["Plastic, glossy white"], "designNames": [], "searchWords": []
+    },
+    {
+      "id": "plastic-glossy-grey", "name": "Plastic, glossy grey", "category": "plastic/opaque",
+      "colour": "#7d8083", "roughness": 0.12, "metalness": 0, "ior": 1.5, "transmission": 0, "absorption": null,
+      "coat": 0, "sheen": 0, "anisotropy": 0, "emission": null,
+      "textures": {"colour": null, "normal": null, "roughness": null, "widthMm": null, "rotationDeg": 0},
+      "layers": null,
+      "pattern": null,
+      "status": "provisional", "source": "chosen for display",
+      "fusionNames": ["Plastic, glossy grey"], "designNames": [], "searchWords": []
+    },
+    {
+      "id": "plastic-glossy-black", "name": "Plastic, glossy black", "category": "plastic/opaque",
+      "colour": "#141517", "roughness": 0.12, "metalness": 0, "ior": 1.5, "transmission": 0, "absorption": null,
+      "coat": 0, "sheen": 0, "anisotropy": 0, "emission": null,
+      "textures": {"colour": null, "normal": null, "roughness": null, "widthMm": null, "rotationDeg": 0},
+      "layers": null,
+      "pattern": null,
+      "status": "provisional", "source": "chosen for display",
+      "fusionNames": ["Plastic, glossy black"], "designNames": [], "searchWords": []
+    },
+    {
+      "id": "plastic-translucent-matte", "name": "Plastic, translucent matte", "category": "plastic/translucent",
+      "colour": "#efefed", "roughness": 0.55, "metalness": 0, "ior": 1.5, "transmission": 0.45, "absorption": {"colour": "#efefed", "distanceMm": 8},
+      "coat": 0, "sheen": 0, "anisotropy": 0, "emission": null,
+      "textures": {"colour": null, "normal": null, "roughness": null, "widthMm": null, "rotationDeg": 0},
+      "layers": null,
+      "pattern": null,
+      "status": "provisional", "source": "chosen for display",
+      "fusionNames": ["Plastic, translucent matte"], "designNames": [], "searchWords": []
+    },
+    {
+      "id": "plastic-translucent-glossy", "name": "Plastic, translucent glossy", "category": "plastic/translucent",
+      "colour": "#efefed", "roughness": 0.1, "metalness": 0, "ior": 1.5, "transmission": 0.45, "absorption": {"colour": "#efefed", "distanceMm": 8},
+      "coat": 0, "sheen": 0, "anisotropy": 0, "emission": null,
+      "textures": {"colour": null, "normal": null, "roughness": null, "widthMm": null, "rotationDeg": 0},
+      "layers": null,
+      "pattern": null,
+      "status": "provisional", "source": "chosen for display",
+      "fusionNames": ["Plastic, translucent glossy"], "designNames": [], "searchWords": []
+    },
+    {
+      "id": "plastic-clear", "name": "Plastic, clear", "category": "plastic/clear",
+      "colour": "#ffffff", "roughness": 0.04, "metalness": 0, "ior": 1.5, "transmission": 0.95, "absorption": {"colour": "#f2f6f5", "distanceMm": 60},
+      "coat": 0, "sheen": 0, "anisotropy": 0, "emission": null,
+      "textures": {"colour": null, "normal": null, "roughness": null, "widthMm": null, "rotationDeg": 0},
+      "layers": null,
+      "pattern": null,
+      "status": "provisional", "source": "chosen for display",
+      "fusionNames": ["Plastic, clear"], "designNames": [], "searchWords": []
+    },
+    {
+      "id": "plastic-printed", "name": "Plastic, printed", "category": "plastic/printed",
+      "colour": "#a9acae", "roughness": 0.5, "metalness": 0, "ior": 1.5, "transmission": 0, "absorption": null,
+      "coat": 0, "sheen": 0, "anisotropy": 0.05, "emission": null,
+      "textures": {"colour": null, "normal": null, "roughness": null, "widthMm": null, "rotationDeg": 0},
+      "layers": {"heightMm": 0.2, "strength": 0.35, "direction": "z"},
+      "pattern": null,
+      "status": "provisional", "source": "chosen for display",
+      "note": "Shows the layers of a print, 0.2 mm high.",
+      "fusionNames": ["Plastic, printed"], "designNames": [], "searchWords": []
+    },
+    {
+      "id": "rubber-black", "name": "Rubber, black", "category": "rubber",
+      "colour": "#222325", "roughness": 0.9, "metalness": 0, "ior": 1.5, "transmission": 0, "absorption": null,
+      "coat": 0, "sheen": 0, "anisotropy": 0, "emission": null,
+      "textures": {"colour": null, "normal": null, "roughness": null, "widthMm": null, "rotationDeg": 0},
+      "layers": null,
+      "pattern": null,
+      "status": "provisional", "source": "chosen for display",
+      "fusionNames": ["Rubber, black"], "designNames": [], "searchWords": []
+    },
+    {
+      "id": "metal-satin", "name": "Metal, satin", "category": "metal/steel",
+      "colour": "#b9bbbd", "roughness": 0.42, "metalness": 1, "ior": 1.5, "transmission": 0, "absorption": null,
+      "coat": 0, "sheen": 0, "anisotropy": 0, "emission": null,
+      "textures": {"colour": null, "normal": null, "roughness": null, "widthMm": null, "rotationDeg": 0},
+      "layers": null,
+      "pattern": null,
+      "status": "provisional", "source": "chosen for display",
+      "fusionNames": ["Metal, satin"], "designNames": [], "searchWords": []
+    },
+    {
+      "id": "metal-polished", "name": "Metal, polished", "category": "metal/steel",
+      "colour": "#c8cacb", "roughness": 0.08, "metalness": 1, "ior": 1.5, "transmission": 0, "absorption": null,
+      "coat": 0, "sheen": 0, "anisotropy": 0, "emission": null,
+      "textures": {"colour": null, "normal": null, "roughness": null, "widthMm": null, "rotationDeg": 0},
+      "layers": null,
+      "pattern": null,
+      "status": "provisional", "source": "chosen for display",
+      "fusionNames": ["Metal, polished"], "designNames": [], "searchWords": []
+    },
+    {
+      "id": "metal-brushed", "name": "Metal, brushed", "category": "metal/steel",
+      "colour": "#bfc1c3", "roughness": 0.34, "metalness": 1, "ior": 1.5, "transmission": 0, "absorption": null,
+      "coat": 0, "sheen": 0, "anisotropy": 0.6, "emission": null,
+      "textures": {"colour": null, "normal": null, "roughness": null, "widthMm": null, "rotationDeg": 0},
+      "layers": null,
+      "pattern": {"kind": "brushed", "scaleMm": 0.35, "direction": "longest"},
+      "status": "provisional", "source": "chosen for display",
+      "fusionNames": ["Metal, brushed"], "designNames": [], "searchWords": []
+    },
+    {
+      "id": "metal-yellow", "name": "Metal, yellow", "category": "metal/copper-alloy",
+      "colour": "#d3b872", "roughness": 0.25, "metalness": 1, "ior": 1.5, "transmission": 0, "absorption": null,
+      "coat": 0, "sheen": 0, "anisotropy": 0, "emission": null,
+      "textures": {"colour": null, "normal": null, "roughness": null, "widthMm": null, "rotationDeg": 0},
+      "layers": null,
+      "pattern": null,
+      "status": "provisional", "source": "chosen for display",
+      "note": "For brass and what looks like it.",
+      "fusionNames": ["Metal, yellow"], "designNames": [], "searchWords": []
+    },
+    {
+      "id": "wood-light", "name": "Wood, light", "category": "wood",
+      "colour": "#d9bf97", "roughness": 0.55, "metalness": 0, "ior": 1.5, "transmission": 0, "absorption": null,
+      "coat": 0, "sheen": 0, "anisotropy": 0, "emission": null,
+      "textures": {"colour": null, "normal": null, "roughness": null, "widthMm": null, "rotationDeg": 0},
+      "layers": null,
+      "pattern": {"kind": "grain", "scaleMm": 4.5, "direction": "longest"},
+      "status": "provisional", "source": "chosen for display",
+      "fusionNames": ["Wood, light"], "designNames": [], "searchWords": []
+    },
+    {
+      "id": "wood-dark", "name": "Wood, dark", "category": "wood",
+      "colour": "#7a5638", "roughness": 0.55, "metalness": 0, "ior": 1.5, "transmission": 0, "absorption": null,
+      "coat": 0, "sheen": 0, "anisotropy": 0, "emission": null,
+      "textures": {"colour": null, "normal": null, "roughness": null, "widthMm": null, "rotationDeg": 0},
+      "layers": null,
+      "pattern": {"kind": "grain", "scaleMm": 4.5, "direction": "longest"},
+      "status": "provisional", "source": "chosen for display",
+      "fusionNames": ["Wood, dark"], "designNames": [], "searchWords": []
+    },
+    {
+      "id": "plywood", "name": "Plywood", "category": "wood",
+      "colour": "#d2b688", "roughness": 0.62, "metalness": 0, "ior": 1.5, "transmission": 0, "absorption": null,
+      "coat": 0, "sheen": 0, "anisotropy": 0, "emission": null,
+      "textures": {"colour": null, "normal": null, "roughness": null, "widthMm": null, "rotationDeg": 0},
+      "layers": null,
+      "pattern": {"kind": "plies", "scaleMm": 2.2, "direction": "shortest", "darkColour": "#a98a61"},
+      "status": "provisional", "source": "chosen for display",
+      "note": "A design that gives a copy a name that begins with Plywood_ gets the plies, too.",
+      "fusionNames": ["Plywood"], "designNames": ["Plywood_*"], "searchWords": []
+    },
+    {
+      "id": "cloth-grey", "name": "Cloth, grey", "category": "cloth",
+      "colour": "#8e8f91", "roughness": 0.95, "metalness": 0, "ior": 1.5, "transmission": 0, "absorption": null,
+      "coat": 0, "sheen": 0.35, "anisotropy": 0, "emission": null,
+      "textures": {"colour": null, "normal": null, "roughness": null, "widthMm": null, "rotationDeg": 0},
+      "layers": null,
+      "pattern": {"kind": "weave", "scaleMm": 0.6, "direction": "longest"},
+      "status": "provisional", "source": "chosen for display",
+      "fusionNames": ["Cloth, grey"], "designNames": [], "searchWords": []
+    },
+    {
+      "id": "glass-clear", "name": "Glass, clear", "category": "glass",
+      "colour": "#ffffff", "roughness": 0.02, "metalness": 0, "ior": 1.52, "transmission": 1, "absorption": null,
+      "coat": 0, "sheen": 0, "anisotropy": 0, "emission": null,
+      "textures": {"colour": null, "normal": null, "roughness": null, "widthMm": null, "rotationDeg": 0},
+      "layers": null,
+      "pattern": null,
+      "status": "provisional", "source": "chosen for display",
+      "note": "Without a colour of its own, so nothing is taken from the light.",
+      "fusionNames": ["Glass, clear"], "designNames": [], "searchWords": []
+    }
+  ]
+}

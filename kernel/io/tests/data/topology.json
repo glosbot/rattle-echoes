@@ -1,0 +1,56 @@
+{
+  "Plate": {
+    "basis": "exact",
+    "withinMm": 1e-06,
+    "faces": [
+      {"id": 0, "surface": 0, "kind": "plane", "area": 1121.460184, "normal": [0, 0, -1], "origin": [0, 0, 0], "exact": ["normal", "origin"]},
+      {"id": 1, "surface": 1, "kind": "plane", "area": 1046.06196, "normal": [0, 0, 1], "origin": [0, 0, 6], "exact": ["normal", "origin"]},
+      {"id": 2, "surface": 2, "kind": "plane", "area": 180, "normal": [1, 0, 0], "origin": [20, 0, 0], "exact": ["normal", "origin"]},
+      {"id": 3, "surface": 3, "kind": "plane", "area": 240, "normal": [0, 1, 0], "origin": [0, 15, 0], "exact": ["normal", "origin"]},
+      {"id": 4, "surface": 4, "kind": "plane", "area": 180, "normal": [-1, 0, 0], "origin": [-20, 0, 0], "exact": ["normal", "origin"]},
+      {"id": 5, "surface": 5, "kind": "plane", "area": 240, "normal": [0, -1, 0], "origin": [0, -15, 0], "exact": ["normal", "origin"]},
+      {"id": 6, "surface": 6, "kind": "cylinder", "area": 125.663706, "axis": {"origin": [0, 0, 2], "direction": [0, 0, 1]}, "radius": 5, "height": 4, "convex": false, "exact": ["axis", "radius"]},
+      {"id": 7, "surface": 7, "kind": "cone", "area": 106.629191, "axis": {"origin": [0, 0, 5], "direction": [0, 0, 1]}, "radius": 6, "height": 2, "halfAngleDeg": 45, "apex": [0, 0, -1], "convex": false, "exact": ["axis", "halfAngleDeg", "apex"]}
+    ],
+    "edges": [
+      {"id": 0, "kind": "line", "length": 30, "closed": false, "faces": [2, 0], "angleDeg": 90},
+      {"id": 1, "kind": "line", "length": 30, "closed": false, "faces": [2, 1], "angleDeg": 90},
+      {"id": 2, "kind": "line", "length": 6, "closed": false, "faces": [2, 3], "angleDeg": 90},
+      {"id": 3, "kind": "line", "length": 40, "closed": false, "faces": [3, 0], "angleDeg": 90},
+      {"id": 4, "kind": "line", "length": 40, "closed": false, "faces": [3, 1], "angleDeg": 90},
+      {"id": 5, "kind": "line", "length": 6, "closed": false, "faces": [3, 4], "angleDeg": 90},
+      {"id": 6, "kind": "line", "length": 30, "closed": false, "faces": [4, 0], "angleDeg": 90},
+      {"id": 7, "kind": "line", "length": 30, "closed": false, "faces": [4, 1], "angleDeg": 90},
+      {"id": 8, "kind": "line", "length": 6, "closed": false, "faces": [4, 5], "angleDeg": 90},
+      {"id": 9, "kind": "line", "length": 40, "closed": false, "faces": [5, 0], "angleDeg": 90},
+      {"id": 10, "kind": "line", "length": 40, "closed": false, "faces": [5, 1], "angleDeg": 90},
+      {"id": 11, "kind": "line", "length": 6, "closed": false, "faces": [5, 2], "angleDeg": 90},
+      {"id": 12, "kind": "circle", "length": 31.415927, "closed": true, "faces": [6, 0], "angleDeg": 90, "radius": 5, "center": [0, 0, 0], "normal": [0, 0, 1]},
+      {"id": 13, "kind": "circle", "length": 31.415927, "closed": true, "faces": [6, 7], "angleDeg": 45, "radius": 5, "center": [0, 0, 4], "normal": [0, 0, 1]},
+      {"id": 14, "kind": "circle", "length": 43.982297, "closed": true, "faces": [7, 1], "angleDeg": 45, "radius": 7, "center": [0, 0, 6], "normal": [0, 0, 1]}
+    ]
+  },
+  "Knob": {
+    "basis": "exact",
+    "withinMm": 1e-06,
+    "faces": [
+      {"id": 0, "surface": 0, "kind": "plane", "area": 113.097336, "normal": [0, 0, -1], "origin": [0, 0, 0], "exact": ["normal", "origin"]},
+      {"id": 1, "surface": 1, "kind": "cylinder", "area": 301.592895, "axis": {"origin": [0, 0, 4], "direction": [0, 0, 1]}, "radius": 6, "height": 8, "convex": true, "exact": ["axis", "radius"]},
+      {"id": 2, "surface": 2, "kind": "torus", "area": 104.089576, "axis": {"origin": [0, 0, 8], "direction": [0, 0, 1]}, "radius": 4, "tubeRadius": 2, "convex": true, "exact": ["axis", "radius", "tubeRadius"]},
+      {"id": 3, "surface": 3, "kind": "plane", "area": 50.265482, "normal": [0, 0, 1], "origin": [0, 0, 10], "exact": ["normal", "origin"]}
+    ],
+    "edges": [
+      {"id": 0, "kind": "circle", "length": 37.699112, "closed": true, "faces": [1, 0], "angleDeg": 90, "radius": 6, "center": [0, 0, 0], "normal": [0, 0, 1]},
+      {"id": 1, "kind": "circle", "length": 37.699112, "closed": true, "faces": [1, 2], "angleDeg": 0, "radius": 6, "center": [0, 0, 8], "normal": [0, 0, 1]},
+      {"id": 2, "kind": "circle", "length": 25.132741, "closed": true, "faces": [2, 3], "angleDeg": 0, "radius": 4, "center": [0, 0, 10], "normal": [0, 0, 1]}
+    ]
+  },
+  "Ball": {
+    "basis": "exact",
+    "withinMm": 1e-06,
+    "faces": [
+      {"id": 0, "surface": 0, "kind": "sphere", "area": 113.097336, "center": [0, 0, 0], "radius": 3, "convex": true, "exact": ["center", "radius"]}
+    ],
+    "edges": []
+  }
+}
