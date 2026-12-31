@@ -25,7 +25,7 @@ pub struct Kept<'a> {
 
 impl Kept<'_> {
     /// Nothing of this mesh is kept.
-    pub(super) fn nothing(mesh: &Mesh) -> Kept<'_> {
+    pub(crate) fn nothing(mesh: &Mesh) -> Kept<'_> {
         Kept { mesh, lines: &[], faces: &[] }
     }
 

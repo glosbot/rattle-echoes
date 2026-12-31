@@ -17,6 +17,9 @@ pub struct Gap {
     pub points: [Vec3; 2],
 }
 
+/// A tree with no more nodes than this has only a few triangles.
+const FEW: usize = 7;
+
 impl Tree {
     /// The smallest distance to another body, a line or a point (see `Tree::line`). A solid is full: the distance is
     /// 0 for whatever lies inside it. Where only the surface counts, `nearest` answers for a point.
@@ -46,6 +49,21 @@ impl Tree {
         Gap { distance: best.square.sqrt(), points: best.points }
     }
 
+    /// The smallest distance between the facets of both when it is below `reach`, and none otherwise. That is far quicker
+    /// than `gap` for two skins with the same distance everywhere. What lies inside a solid does not count here.
+    pub fn gap_within(&self, other: &Tree, reach: f64) -> Option<Gap> {
+        if reach <= 0.0 {
+            return None;
+        }
+        let limit = reach * reach;
+        let q = other.nearest(self.bounds().middle()).point;
+        let p = self.nearest(q).point;
+        let mut best = Best { square: limit, points: [p, q] };
+        best.improve(p, q);
+        self.search(other, [p, q]).pairs([0, 0], &mut best);
+        (best.square < limit).then(|| Gap { distance: best.square.sqrt(), points: best.points })
+    }
+
     /// Places on both that are at most `reach` apart, one from each of them. For each few triangles of this tree that
     /// are so near it is their nearest pair. `gap` is what the function above has found.
     pub(super) fn pairs_within(&self, other: &Tree, gap: &Gap, reach: f64) -> Vec<[Vec3; 2]> {
@@ -63,9 +81,15 @@ impl Tree {
 
     /// No two points are nearer than the bodies are apart along any one direction. The direction of a pair that is
     /// nearly the best one therefore proves at once, for most of both bodies, that nothing there is nearer.
+    ///
+    /// That looks at every triangle once. For a few triangles against many it would take longer than the search itself,
+    /// so there only the boxes tell what can be left out.
     fn search<'a>(&'a self, other: &'a Tree, [from, to]: [Vec3; 2]) -> Search<'a> {
+        if self.nodes.len().min(other.nodes.len()) <= FEW {
+            return Search { trees: [self, other], reach: None };
+        }
         let along = (to - from).unit().unwrap_or(Vec3::ZERO);
-        Search { trees: [self, other], reach: [self.reach(from, along), other.reach(from, -along)] }
+        Search { trees: [self, other], reach: Some([self.reach(from, along), other.reach(from, -along)]) }
     }
 
     /// For each node how far its triangles reach along a direction, counted from a point.
@@ -109,13 +133,14 @@ impl Best {
 
 struct Search<'a> {
     trees: [&'a Tree; 2],
-    reach: [Vec<f64>; 2],
+    /// What `Tree::reach` says of both.
+    reach: Option<[Vec<f64>; 2]>,
 }
 
 impl Search<'_> {
     /// No points of these two nodes are nearer to each other than this; its square.
     fn least(&self, nodes: [usize; 2]) -> f64 {
-        let between = -self.reach[0][nodes[0]] - self.reach[1][nodes[1]];
+        let between = self.reach.as_ref().map_or(0.0, |[one, two]| -one[nodes[0]] - two[nodes[1]]);
         let boxes = self.trees[0].nodes[nodes[0]].bounds.square_to(&self.trees[1].nodes[nodes[1]].bounds);
         if between > 0.0 { boxes.max(between * between) } else { boxes }
     }

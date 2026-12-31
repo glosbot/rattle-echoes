@@ -142,9 +142,8 @@ fn patterns_features() {
     check("patterns_features");
 }
 
-/// As the judges see it, unchanged; it fails.
+/// Bodies that touch themselves in a line. The judges have one edge there with four faces; `ours.rs` counts it so too.
 #[test]
-#[ignore = "open: the judges have one edge where a body touches itself in a line, the kernel two or none"]
 fn patterns_open_features() {
     check("patterns_open_features");
 }

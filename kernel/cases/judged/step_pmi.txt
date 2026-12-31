@@ -1,0 +1,1699 @@
+# Written by judges/judge.py on 2026-12-30. Do not change it by hand.
+operation step_pmi
+about STEP PMI: dimensions, tolerances and datums of AP242, in files that OpenCascade writes and reads.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case distance_pm
+why A distance with a deviation below and above.
+param size 10 20 30
+param value 10
+param pm 0.1 0.25
+kind numbers
+cannot openscad OpenSCAD has no tolerances
+value opencascade dimensions 0 1.0
+value opencascade tolerances 0 0.0
+value opencascade datums 0 0.0
+value opencascade targets 0 0.0
+value opencascade d0_kind 0 15.0
+value opencascade d0_value 0 10.0
+value opencascade d0_below 0 -0.1
+value opencascade d0_above 0 0.25
+value opencascade d0_from_size 0 600.0
+value opencascade d0_from_x 0 0.0
+value opencascade d0_from_y 0 10.0
+value opencascade d0_from_z 0 15.0
+value opencascade d0_to_size 0 600.0
+value opencascade d0_to_x 0 10.0
+value opencascade d0_to_y 0 10.0
+value opencascade d0_to_z 0 15.0
+value formula dimensions 0 1.0
+value formula d0_value 0 10.0
+value formula d0_below 0 -0.1
+value formula d0_above 0 0.25
+value formula d0_kind 0 15.0
+end
+case thickness_limits
+why A thickness with its least and largest size.
+param size 10 20 30
+param value 30
+param limits 29.5 30.25
+kind numbers
+cannot openscad OpenSCAD has no tolerances
+value opencascade dimensions 0 1.0
+value opencascade tolerances 0 0.0
+value opencascade datums 0 0.0
+value opencascade targets 0 0.0
+value opencascade d0_kind 0 4.0
+value opencascade d0_value 0 29.875
+value opencascade d0_low 0 29.5
+value opencascade d0_high 0 30.25
+value opencascade d0_from_size 0 199.99999999999997
+value opencascade d0_from_x 0 5.0
+value opencascade d0_from_y 0 10.0
+value opencascade d0_from_z 0 0.0
+value formula d0_value 0 29.875
+value formula d0_low 0 29.5
+value formula d0_high 0 30.25
+value formula d0_kind 0 4.0
+value formula d0_from_size 0 200.0
+end
+case fits
+why Classes of ISO 286; OpenCascade writes the number of the grade in its own way.
+param size 10 20 30
+param value 8
+param hole 7
+param shaft 6
+kind numbers
+cannot openscad OpenSCAD has no tolerances
+value opencascade dimensions 0 3.0
+value opencascade tolerances 0 0.0
+value opencascade datums 0 0.0
+value opencascade targets 0 0.0
+value opencascade d0_kind 0 0.0
+value opencascade d0_value 0 8.0
+value opencascade d0_letters 0 8.0
+value opencascade d0_grade 0 7.0
+value opencascade d0_from_size 0 600.0
+value opencascade d0_from_x 0 0.0
+value opencascade d0_from_y 0 10.0
+value opencascade d0_from_z 0 15.0
+value opencascade d1_kind 0 0.0
+value opencascade d1_value 0 8.0
+value opencascade d1_letters 0 289.0
+value opencascade d1_grade 0 6.0
+value opencascade d1_from_size 0 300.0
+value opencascade d1_from_x 0 5.0
+value opencascade d1_from_y 0 0.0
+value opencascade d1_from_z 0 15.0
+value opencascade d2_kind 0 0.0
+value opencascade d2_value 0 8.0
+value opencascade d2_letters 0 7.0
+value opencascade d2_grade 0 6.0
+value opencascade d2_from_size 0 600.0
+value opencascade d2_from_x 0 10.0
+value opencascade d2_from_y 0 10.0
+value opencascade d2_from_z 0 15.0
+value formula dimensions 0 3.0
+value formula d0_grade 0 7.0
+value formula d0_letters 0 8.0
+end
+case angles
+why Angles with their side, in radians in the file.
+param size 10 20 30
+param value 0.75
+param other 1.25
+param pm 0.01 0.02
+param limits 1.2 1.3
+kind numbers
+cannot openscad OpenSCAD has no tolerances
+value opencascade dimensions 0 4.0
+value opencascade tolerances 0 0.0
+value opencascade datums 0 0.0
+value opencascade targets 0 0.0
+value opencascade d0_kind 0 14.0
+value opencascade d0_value 0 1.25
+value opencascade d0_low 0 1.2
+value opencascade d0_high 0 1.3
+value opencascade d0_side 0 0.0
+value opencascade d0_from_size 0 199.99999999999997
+value opencascade d0_from_x 0 5.0
+value opencascade d0_from_y 0 10.0
+value opencascade d0_from_z 0 30.0
+value opencascade d1_kind 0 25.0
+value opencascade d1_value 0 0.75
+value opencascade d1_below 0 -0.01
+value opencascade d1_above 0 0.02
+value opencascade d1_side 0 0.0
+value opencascade d1_from_size 0 600.0
+value opencascade d1_from_x 0 0.0
+value opencascade d1_from_y 0 10.0
+value opencascade d1_from_z 0 15.0
+value opencascade d1_to_size 0 300.0
+value opencascade d1_to_x 0 5.0
+value opencascade d1_to_y 0 0.0
+value opencascade d1_to_z 0 15.0
+value opencascade d2_kind 0 25.0
+value opencascade d2_value 0 1.5
+value opencascade d2_side 0 2.0
+value opencascade d2_from_size 0 600.0
+value opencascade d2_from_x 0 10.0
+value opencascade d2_from_y 0 10.0
+value opencascade d2_from_z 0 15.0
+value opencascade d2_to_size 0 199.99999999999997
+value opencascade d2_to_x 0 5.0
+value opencascade d2_to_y 0 10.0
+value opencascade d2_to_z 0 0.0
+value opencascade d3_kind 0 25.0
+value opencascade d3_value 0 2.2500000000000004
+value opencascade d3_side 0 1.0
+value opencascade d3_from_size 0 600.0
+value opencascade d3_from_x 0 0.0
+value opencascade d3_from_y 0 10.0
+value opencascade d3_from_z 0 15.0
+value opencascade d3_to_size 0 199.99999999999997
+value opencascade d3_to_x 0 5.0
+value opencascade d3_to_y 0 10.0
+value opencascade d3_to_z 0 0.0
+value formula dimensions 0 4.0
+value formula d0_value 0 1.25
+value formula d1_above 0 0.02
+end
+case round_sizes
+why Diameters and radii of rounds and balls, and a length of a curve.
+param size 10 20 30
+param value 4
+kind numbers
+cannot openscad OpenSCAD has no tolerances
+value opencascade dimensions 0 6.0
+value opencascade tolerances 0 0.0
+value opencascade datums 0 0.0
+value opencascade targets 0 0.0
+value opencascade d0_kind 0 0.0
+value opencascade d0_value 0 4.0
+value opencascade d0_from_size 0 600.0
+value opencascade d0_from_x 0 0.0
+value opencascade d0_from_y 0 10.0
+value opencascade d0_from_z 0 15.0
+value opencascade d1_kind 0 1.0
+value opencascade d1_value 0 5.0
+value opencascade d1_from_size 0 600.0
+value opencascade d1_from_x 0 10.0
+value opencascade d1_from_y 0 10.0
+value opencascade d1_from_z 0 15.0
+value opencascade d2_kind 0 2.0
+value opencascade d2_value 0 6.0
+value opencascade d2_from_size 0 300.0
+value opencascade d2_from_x 0 5.0
+value opencascade d2_from_y 0 0.0
+value opencascade d2_from_z 0 15.0
+value opencascade d3_kind 0 3.0
+value opencascade d3_value 0 7.0
+value opencascade d3_from_size 0 300.0
+value opencascade d3_from_x 0 5.0
+value opencascade d3_from_y 0 20.0
+value opencascade d3_from_z 0 15.0
+value opencascade d4_kind 0 4.0
+value opencascade d4_value 0 9.0
+value opencascade d4_from_size 0 199.99999999999997
+value opencascade d4_from_x 0 5.0
+value opencascade d4_from_y 0 10.0
+value opencascade d4_from_z 0 30.0
+value opencascade d5_kind 0 5.0
+value opencascade d5_value 0 8.0
+value opencascade d5_from_size 0 199.99999999999997
+value opencascade d5_from_x 0 5.0
+value opencascade d5_from_y 0 10.0
+value opencascade d5_from_z 0 0.0
+value formula dimensions 0 6.0
+value formula d0_value 0 4.0
+end
+case ring_sizes
+why The eight sizes of a ring.
+param size 10 20 30
+param value 12
+kind numbers
+cannot openscad OpenSCAD has no tolerances
+value opencascade dimensions 0 8.0
+value opencascade tolerances 0 0.0
+value opencascade datums 0 0.0
+value opencascade targets 0 0.0
+value opencascade d0_kind 0 6.0
+value opencascade d0_value 0 12.0
+value opencascade d0_from_size 0 600.0
+value opencascade d0_from_x 0 0.0
+value opencascade d0_from_y 0 10.0
+value opencascade d0_from_z 0 15.0
+value opencascade d1_kind 0 7.0
+value opencascade d1_value 0 13.0
+value opencascade d1_from_size 0 600.0
+value opencascade d1_from_x 0 10.0
+value opencascade d1_from_y 0 10.0
+value opencascade d1_from_z 0 15.0
+value opencascade d2_kind 0 8.0
+value opencascade d2_value 0 14.0
+value opencascade d2_from_size 0 300.0
+value opencascade d2_from_x 0 5.0
+value opencascade d2_from_y 0 0.0
+value opencascade d2_from_z 0 15.0
+value opencascade d3_kind 0 9.0
+value opencascade d3_value 0 15.0
+value opencascade d3_from_size 0 300.0
+value opencascade d3_from_x 0 5.0
+value opencascade d3_from_y 0 20.0
+value opencascade d3_from_z 0 15.0
+value opencascade d4_kind 0 10.0
+value opencascade d4_value 0 16.0
+value opencascade d4_from_size 0 199.99999999999997
+value opencascade d4_from_x 0 5.0
+value opencascade d4_from_y 0 10.0
+value opencascade d4_from_z 0 0.0
+value opencascade d5_kind 0 11.0
+value opencascade d5_value 0 17.0
+value opencascade d5_from_size 0 199.99999999999997
+value opencascade d5_from_x 0 5.0
+value opencascade d5_from_y 0 10.0
+value opencascade d5_from_z 0 30.0
+value opencascade d6_kind 0 12.0
+value opencascade d6_value 0 18.0
+value opencascade d6_from_size 0 600.0
+value opencascade d6_from_x 0 0.0
+value opencascade d6_from_y 0 10.0
+value opencascade d6_from_z 0 15.0
+value opencascade d7_kind 0 13.0
+value opencascade d7_value 0 19.0
+value opencascade d7_from_size 0 600.0
+value opencascade d7_from_x 0 10.0
+value opencascade d7_from_y 0 10.0
+value opencascade d7_from_z 0 15.0
+value formula dimensions 0 8.0
+value formula d0_value 0 12.0
+end
+case distances
+why Every kind of distance, from the middle, the inner and the outer side.
+param size 10 20 30
+param value 5
+kind numbers
+cannot openscad OpenSCAD has no tolerances
+value opencascade dimensions 0 10.0
+value opencascade tolerances 0 0.0
+value opencascade datums 0 0.0
+value opencascade targets 0 0.0
+value opencascade d0_kind 0 15.0
+value opencascade d0_value 0 5.0
+value opencascade d0_from_size 0 600.0
+value opencascade d0_from_x 0 0.0
+value opencascade d0_from_y 0 10.0
+value opencascade d0_from_z 0 15.0
+value opencascade d0_to_size 0 600.0
+value opencascade d0_to_x 0 10.0
+value opencascade d0_to_y 0 10.0
+value opencascade d0_to_z 0 15.0
+value opencascade d1_kind 0 16.0
+value opencascade d1_value 0 6.0
+value opencascade d1_from_size 0 600.0
+value opencascade d1_from_x 0 10.0
+value opencascade d1_from_y 0 10.0
+value opencascade d1_from_z 0 15.0
+value opencascade d1_to_size 0 300.0
+value opencascade d1_to_x 0 5.0
+value opencascade d1_to_y 0 0.0
+value opencascade d1_to_z 0 15.0
+value opencascade d2_kind 0 17.0
+value opencascade d2_value 0 7.0
+value opencascade d2_from_size 0 300.0
+value opencascade d2_from_x 0 5.0
+value opencascade d2_from_y 0 0.0
+value opencascade d2_from_z 0 15.0
+value opencascade d2_to_size 0 300.0
+value opencascade d2_to_x 0 5.0
+value opencascade d2_to_y 0 20.0
+value opencascade d2_to_z 0 15.0
+value opencascade d3_kind 0 18.0
+value opencascade d3_value 0 8.0
+value opencascade d3_from_size 0 300.0
+value opencascade d3_from_x 0 5.0
+value opencascade d3_from_y 0 20.0
+value opencascade d3_from_z 0 15.0
+value opencascade d3_to_size 0 199.99999999999997
+value opencascade d3_to_x 0 5.0
+value opencascade d3_to_y 0 10.0
+value opencascade d3_to_z 0 0.0
+value opencascade d4_kind 0 19.0
+value opencascade d4_value 0 9.0
+value opencascade d4_from_size 0 199.99999999999997
+value opencascade d4_from_x 0 5.0
+value opencascade d4_from_y 0 10.0
+value opencascade d4_from_z 0 0.0
+value opencascade d4_to_size 0 199.99999999999997
+value opencascade d4_to_x 0 5.0
+value opencascade d4_to_y 0 10.0
+value opencascade d4_to_z 0 30.0
+value opencascade d5_kind 0 20.0
+value opencascade d5_value 0 10.0
+value opencascade d5_from_size 0 199.99999999999997
+value opencascade d5_from_x 0 5.0
+value opencascade d5_from_y 0 10.0
+value opencascade d5_from_z 0 30.0
+value opencascade d5_to_size 0 600.0
+value opencascade d5_to_x 0 0.0
+value opencascade d5_to_y 0 10.0
+value opencascade d5_to_z 0 15.0
+value opencascade d6_kind 0 21.0
+value opencascade d6_value 0 11.0
+value opencascade d6_from_size 0 600.0
+value opencascade d6_from_x 0 0.0
+value opencascade d6_from_y 0 10.0
+value opencascade d6_from_z 0 15.0
+value opencascade d6_to_size 0 600.0
+value opencascade d6_to_x 0 10.0
+value opencascade d6_to_y 0 10.0
+value opencascade d6_to_z 0 15.0
+value opencascade d7_kind 0 22.0
+value opencascade d7_value 0 12.0
+value opencascade d7_from_size 0 600.0
+value opencascade d7_from_x 0 10.0
+value opencascade d7_from_y 0 10.0
+value opencascade d7_from_z 0 15.0
+value opencascade d7_to_size 0 300.0
+value opencascade d7_to_x 0 5.0
+value opencascade d7_to_y 0 0.0
+value opencascade d7_to_z 0 15.0
+value opencascade d8_kind 0 23.0
+value opencascade d8_value 0 13.0
+value opencascade d8_from_size 0 300.0
+value opencascade d8_from_x 0 5.0
+value opencascade d8_from_y 0 0.0
+value opencascade d8_from_z 0 15.0
+value opencascade d8_to_size 0 300.0
+value opencascade d8_to_x 0 5.0
+value opencascade d8_to_y 0 20.0
+value opencascade d8_to_z 0 15.0
+value opencascade d9_kind 0 24.0
+value opencascade d9_value 0 14.0
+value opencascade d9_from_size 0 300.0
+value opencascade d9_from_x 0 5.0
+value opencascade d9_from_y 0 20.0
+value opencascade d9_from_z 0 15.0
+value opencascade d9_to_size 0 199.99999999999997
+value opencascade d9_to_x 0 5.0
+value opencascade d9_to_y 0 10.0
+value opencascade d9_to_z 0 0.0
+value formula dimensions 0 10.0
+end
+case modifiers_of_sizes
+why Rules of ISO 14405, the first half.
+param size 10 20 30
+param value 6
+kind numbers
+cannot openscad OpenSCAD has no tolerances
+value opencascade dimensions 0 12.0
+value opencascade tolerances 0 0.0
+value opencascade datums 0 0.0
+value opencascade targets 0 0.0
+value opencascade d0_kind 0 0.0
+value opencascade d0_value 0 6.0
+value opencascade d0_modifier0 0 1.0
+value opencascade d0_from_size 0 600.0
+value opencascade d0_from_x 0 0.0
+value opencascade d0_from_y 0 10.0
+value opencascade d0_from_z 0 15.0
+value opencascade d1_kind 0 0.0
+value opencascade d1_value 0 7.0
+value opencascade d1_modifier1 0 1.0
+value opencascade d1_from_size 0 600.0
+value opencascade d1_from_x 0 10.0
+value opencascade d1_from_y 0 10.0
+value opencascade d1_from_z 0 15.0
+value opencascade d2_kind 0 0.0
+value opencascade d2_value 0 8.0
+value opencascade d2_modifier2 0 1.0
+value opencascade d2_from_size 0 300.0
+value opencascade d2_from_x 0 5.0
+value opencascade d2_from_y 0 0.0
+value opencascade d2_from_z 0 15.0
+value opencascade d3_kind 0 0.0
+value opencascade d3_value 0 9.0
+value opencascade d3_modifier3 0 1.0
+value opencascade d3_from_size 0 300.0
+value opencascade d3_from_x 0 5.0
+value opencascade d3_from_y 0 20.0
+value opencascade d3_from_z 0 15.0
+value opencascade d4_kind 0 0.0
+value opencascade d4_value 0 10.0
+value opencascade d4_modifier4 0 1.0
+value opencascade d4_from_size 0 199.99999999999997
+value opencascade d4_from_x 0 5.0
+value opencascade d4_from_y 0 10.0
+value opencascade d4_from_z 0 0.0
+value opencascade d5_kind 0 0.0
+value opencascade d5_value 0 11.0
+value opencascade d5_modifier5 0 1.0
+value opencascade d5_from_size 0 199.99999999999997
+value opencascade d5_from_x 0 5.0
+value opencascade d5_from_y 0 10.0
+value opencascade d5_from_z 0 30.0
+value opencascade d6_kind 0 0.0
+value opencascade d6_value 0 12.0
+value opencascade d6_modifier6 0 1.0
+value opencascade d6_from_size 0 600.0
+value opencascade d6_from_x 0 0.0
+value opencascade d6_from_y 0 10.0
+value opencascade d6_from_z 0 15.0
+value opencascade d7_kind 0 0.0
+value opencascade d7_value 0 13.0
+value opencascade d7_modifier7 0 1.0
+value opencascade d7_from_size 0 600.0
+value opencascade d7_from_x 0 10.0
+value opencascade d7_from_y 0 10.0
+value opencascade d7_from_z 0 15.0
+value opencascade d8_kind 0 0.0
+value opencascade d8_value 0 14.0
+value opencascade d8_modifier8 0 1.0
+value opencascade d8_from_size 0 300.0
+value opencascade d8_from_x 0 5.0
+value opencascade d8_from_y 0 0.0
+value opencascade d8_from_z 0 15.0
+value opencascade d9_kind 0 0.0
+value opencascade d9_value 0 15.0
+value opencascade d9_modifier9 0 1.0
+value opencascade d9_from_size 0 300.0
+value opencascade d9_from_x 0 5.0
+value opencascade d9_from_y 0 20.0
+value opencascade d9_from_z 0 15.0
+value opencascade d10_kind 0 0.0
+value opencascade d10_value 0 16.0
+value opencascade d10_modifier10 0 1.0
+value opencascade d10_from_size 0 199.99999999999997
+value opencascade d10_from_x 0 5.0
+value opencascade d10_from_y 0 10.0
+value opencascade d10_from_z 0 0.0
+value opencascade d11_kind 0 0.0
+value opencascade d11_value 0 17.0
+value opencascade d11_modifier11 0 1.0
+value opencascade d11_from_size 0 199.99999999999997
+value opencascade d11_from_x 0 5.0
+value opencascade d11_from_y 0 10.0
+value opencascade d11_from_z 0 30.0
+value formula dimensions 0 12.0
+value formula d0_modifier0 0 1.0
+value formula d11_modifier11 0 1.0
+end
+case more_modifiers_of_sizes
+why Rules of ISO 14405, the second half.
+param size 10 20 30
+param value 6
+kind numbers
+cannot openscad OpenSCAD has no tolerances
+value opencascade dimensions 0 11.0
+value opencascade tolerances 0 0.0
+value opencascade datums 0 0.0
+value opencascade targets 0 0.0
+value opencascade d0_kind 0 0.0
+value opencascade d0_value 0 6.0
+value opencascade d0_modifier12 0 1.0
+value opencascade d0_from_size 0 600.0
+value opencascade d0_from_x 0 0.0
+value opencascade d0_from_y 0 10.0
+value opencascade d0_from_z 0 15.0
+value opencascade d1_kind 0 0.0
+value opencascade d1_value 0 7.0
+value opencascade d1_modifier13 0 1.0
+value opencascade d1_from_size 0 600.0
+value opencascade d1_from_x 0 10.0
+value opencascade d1_from_y 0 10.0
+value opencascade d1_from_z 0 15.0
+value opencascade d2_kind 0 0.0
+value opencascade d2_value 0 8.0
+value opencascade d2_modifier14 0 1.0
+value opencascade d2_from_size 0 300.0
+value opencascade d2_from_x 0 5.0
+value opencascade d2_from_y 0 0.0
+value opencascade d2_from_z 0 15.0
+value opencascade d3_kind 0 0.0
+value opencascade d3_value 0 9.0
+value opencascade d3_modifier15 0 1.0
+value opencascade d3_from_size 0 300.0
+value opencascade d3_from_x 0 5.0
+value opencascade d3_from_y 0 20.0
+value opencascade d3_from_z 0 15.0
+value opencascade d4_kind 0 0.0
+value opencascade d4_value 0 10.0
+value opencascade d4_modifier16 0 1.0
+value opencascade d4_from_size 0 199.99999999999997
+value opencascade d4_from_x 0 5.0
+value opencascade d4_from_y 0 10.0
+value opencascade d4_from_z 0 0.0
+value opencascade d5_kind 0 0.0
+value opencascade d5_value 0 11.0
+value opencascade d5_modifier17 0 1.0
+value opencascade d5_from_size 0 199.99999999999997
+value opencascade d5_from_x 0 5.0
+value opencascade d5_from_y 0 10.0
+value opencascade d5_from_z 0 30.0
+value opencascade d6_kind 0 0.0
+value opencascade d6_value 0 12.0
+value opencascade d6_modifier18 0 1.0
+value opencascade d6_from_size 0 600.0
+value opencascade d6_from_x 0 0.0
+value opencascade d6_from_y 0 10.0
+value opencascade d6_from_z 0 15.0
+value opencascade d7_kind 0 0.0
+value opencascade d7_value 0 13.0
+value opencascade d7_modifier19 0 1.0
+value opencascade d7_from_size 0 600.0
+value opencascade d7_from_x 0 10.0
+value opencascade d7_from_y 0 10.0
+value opencascade d7_from_z 0 15.0
+value opencascade d8_kind 0 0.0
+value opencascade d8_value 0 14.0
+value opencascade d8_modifier20 0 1.0
+value opencascade d8_from_size 0 300.0
+value opencascade d8_from_x 0 5.0
+value opencascade d8_from_y 0 0.0
+value opencascade d8_from_z 0 15.0
+value opencascade d9_kind 0 0.0
+value opencascade d9_value 0 15.0
+value opencascade d9_modifier21 0 1.0
+value opencascade d9_from_size 0 300.0
+value opencascade d9_from_x 0 5.0
+value opencascade d9_from_y 0 20.0
+value opencascade d9_from_z 0 15.0
+value opencascade d10_kind 0 0.0
+value opencascade d10_value 0 16.0
+value opencascade d10_modifier24 0 1.0
+value opencascade d10_from_size 0 199.99999999999997
+value opencascade d10_from_x 0 5.0
+value opencascade d10_from_y 0 10.0
+value opencascade d10_from_z 0 0.0
+value formula dimensions 0 11.0
+value formula d0_modifier12 0 1.0
+end
+case several_modifiers
+why Several rules, a number of digits and a deviation on one size.
+param size 10 20 30
+param value 6
+param pm 0.05 0.05
+param digits 2 3
+kind numbers
+cannot openscad OpenSCAD has no tolerances
+value opencascade dimensions 0 1.0
+value opencascade tolerances 0 0.0
+value opencascade datums 0 0.0
+value opencascade targets 0 0.0
+value opencascade d0_kind 0 0.0
+value opencascade d0_value 0 6.0
+value opencascade d0_below 0 -0.05
+value opencascade d0_above 0 0.05
+value opencascade d0_modifier1 0 1.0
+value opencascade d0_modifier3 0 1.0
+value opencascade d0_modifier24 0 1.0
+value opencascade d0_from_size 0 600.0
+value opencascade d0_from_x 0 0.0
+value opencascade d0_from_y 0 10.0
+value opencascade d0_from_z 0 15.0
+value formula d0_modifier1 0 1.0
+value formula d0_modifier3 0 1.0
+value formula d0_above 0 0.05
+end
+case least_and_largest
+why A size that is a least or a largest one.
+param size 10 20 30
+param value 2
+kind numbers
+cannot openscad OpenSCAD has no tolerances
+value opencascade dimensions 0 2.0
+value opencascade tolerances 0 0.0
+value opencascade datums 0 0.0
+value opencascade targets 0 0.0
+value opencascade d0_kind 0 1.0
+value opencascade d0_value 0 2.0
+value opencascade d0_from_size 0 600.0
+value opencascade d0_from_x 0 0.0
+value opencascade d0_from_y 0 10.0
+value opencascade d0_from_z 0 15.0
+value opencascade d1_kind 0 1.0
+value opencascade d1_value 0 3.0
+value opencascade d1_from_size 0 600.0
+value opencascade d1_from_x 0 10.0
+value opencascade d1_from_y 0 10.0
+value opencascade d1_from_z 0 15.0
+value formula dimensions 0 2.0
+value formula d1_value 0 3.0
+end
+case digits
+why How many digits are shown.
+param size 10 20 30
+param value 7.5
+param one 1 1
+param two 4 2
+kind numbers
+cannot openscad OpenSCAD has no tolerances
+value opencascade dimensions 0 2.0
+value opencascade tolerances 0 0.0
+value opencascade datums 0 0.0
+value opencascade targets 0 0.0
+value opencascade d0_kind 0 4.0
+value opencascade d0_value 0 7.5
+value opencascade d0_from_size 0 600.0
+value opencascade d0_from_x 0 0.0
+value opencascade d0_from_y 0 10.0
+value opencascade d0_from_z 0 15.0
+value opencascade d1_kind 0 4.0
+value opencascade d1_value 0 8.5
+value opencascade d1_from_size 0 600.0
+value opencascade d1_from_x 0 10.0
+value opencascade d1_from_y 0 10.0
+value opencascade d1_from_z 0 15.0
+value formula dimensions 0 2.0
+value formula d0_value 0 7.5
+end
+case on_edges
+why Sizes and distances of edges.
+param size 10 20 30
+param value 3
+kind numbers
+cannot openscad OpenSCAD has no tolerances
+value opencascade dimensions 0 3.0
+value opencascade tolerances 0 0.0
+value opencascade datums 0 0.0
+value opencascade targets 0 0.0
+value opencascade d0_kind 0 5.0
+value opencascade d0_value 0 3.0
+value opencascade d0_from_size 0 30.0
+value opencascade d0_from_x 0 0.0
+value opencascade d0_from_y 0 0.0
+value opencascade d0_from_z 0 15.0
+value opencascade d1_kind 0 15.0
+value opencascade d1_value 0 4.0
+value opencascade d1_from_size 0 20.0
+value opencascade d1_from_x 0 0.0
+value opencascade d1_from_y 0 10.0
+value opencascade d1_from_z 0 30.0
+value opencascade d1_to_size 0 20.0
+value opencascade d1_to_x 0 10.0
+value opencascade d1_to_y 0 10.0
+value opencascade d1_to_z 0 30.0
+value opencascade d2_kind 0 15.0
+value opencascade d2_value 0 5.0
+value opencascade d2_from_size 0 600.0
+value opencascade d2_from_x 0 0.0
+value opencascade d2_from_y 0 10.0
+value opencascade d2_from_z 0 15.0
+value opencascade d2_to_size 0 20.0
+value opencascade d2_to_x 0 10.0
+value opencascade d2_to_y 0 10.0
+value opencascade d2_to_z 0 0.0
+value formula dimensions 0 3.0
+end
+case several_faces
+why A size of several faces and a distance between two pairs of them.
+param size 10 20 30
+param value 9
+kind numbers
+cannot openscad OpenSCAD has no tolerances
+value opencascade dimensions 0 2.0
+value opencascade tolerances 0 0.0
+value opencascade datums 0 0.0
+value opencascade targets 0 0.0
+value opencascade d0_kind 0 0.0
+value opencascade d0_value 0 9.0
+value opencascade d0_from_size 0 1500.0
+value opencascade d0_from_x 0 5.0
+value opencascade d0_from_y 0 8.0
+value opencascade d0_from_z 0 15.0
+value opencascade d1_kind 0 15.0
+value opencascade d1_value 0 10.0
+value opencascade d1_from_size 0 1200.0
+value opencascade d1_from_x 0 5.0
+value opencascade d1_from_y 0 10.0
+value opencascade d1_from_z 0 15.0
+value opencascade d1_to_size 0 399.99999999999994
+value opencascade d1_to_x 0 5.0
+value opencascade d1_to_y 0 10.0
+value opencascade d1_to_z 0 15.0
+value formula dimensions 0 2.0
+end
+case form
+why The tolerances of form, which need no datum.
+param size 10 20 30
+param value 0.05
+kind numbers
+cannot openscad OpenSCAD has no tolerances
+value opencascade dimensions 0 0.0
+value opencascade tolerances 0 4.0
+value opencascade datums 0 0.0
+value opencascade targets 0 0.0
+value opencascade t0_kind 0 2.0
+value opencascade t0_value 0 60.0
+value opencascade t0_zone 0 0.0
+value opencascade t0_datums 0 0.0
+value opencascade t0_on_size 0 600.0
+value opencascade t0_on_x 0 10.0
+value opencascade t0_on_y 0 10.0
+value opencascade t0_on_z 0 15.0
+value opencascade t1_kind 0 5.0
+value opencascade t1_value 0 70.0
+value opencascade t1_zone 0 0.0
+value opencascade t1_datums 0 0.0
+value opencascade t1_on_size 0 300.0
+value opencascade t1_on_x 0 5.0
+value opencascade t1_on_y 0 0.0
+value opencascade t1_on_z 0 15.0
+value opencascade t2_kind 0 6.0
+value opencascade t2_value 0 50.0
+value opencascade t2_zone 0 0.0
+value opencascade t2_datums 0 0.0
+value opencascade t2_on_size 0 600.0
+value opencascade t2_on_x 0 0.0
+value opencascade t2_on_y 0 10.0
+value opencascade t2_on_z 0 15.0
+value opencascade t3_kind 0 12.0
+value opencascade t3_value 0 80.0
+value opencascade t3_zone 0 0.0
+value opencascade t3_datums 0 0.0
+value opencascade t3_on_size 0 300.0
+value opencascade t3_on_x 0 5.0
+value opencascade t3_on_y 0 20.0
+value opencascade t3_on_z 0 15.0
+value formula tolerances 0 4.0
+value formula datums 0 0.0
+end
+case profiles
+why Profiles and a position without datums.
+param size 10 20 30
+param value 0.2
+kind numbers
+cannot openscad OpenSCAD has no tolerances
+value opencascade dimensions 0 0.0
+value opencascade tolerances 0 3.0
+value opencascade datums 0 0.0
+value opencascade targets 0 0.0
+value opencascade t0_kind 0 9.0
+value opencascade t0_value 0 400.0
+value opencascade t0_zone 0 0.0
+value opencascade t0_datums 0 0.0
+value opencascade t0_on_size 0 300.0
+value opencascade t0_on_x 0 5.0
+value opencascade t0_on_y 0 0.0
+value opencascade t0_on_z 0 15.0
+value opencascade t1_kind 0 10.0
+value opencascade t1_value 0 200.0
+value opencascade t1_zone 0 0.0
+value opencascade t1_datums 0 0.0
+value opencascade t1_on_size 0 600.0
+value opencascade t1_on_x 0 0.0
+value opencascade t1_on_y 0 10.0
+value opencascade t1_on_z 0 15.0
+value opencascade t2_kind 0 11.0
+value opencascade t2_value 0 300.0
+value opencascade t2_zone 0 0.0
+value opencascade t2_datums 0 0.0
+value opencascade t2_on_size 0 600.0
+value opencascade t2_on_x 0 10.0
+value opencascade t2_on_y 0 10.0
+value opencascade t2_on_z 0 15.0
+value formula tolerances 0 3.0
+end
+case three_datums
+why A position from three datums in their order, and one that shares the first.
+param size 10 20 30
+param value 0.1
+kind numbers
+cannot openscad OpenSCAD has no tolerances
+value opencascade dimensions 0 0.0
+value opencascade tolerances 0 2.0
+value opencascade datums 0 3.0
+value opencascade targets 0 0.0
+value opencascade t0_kind 0 8.0
+value opencascade t0_value 0 50.0
+value opencascade t0_zone 0 0.0
+value opencascade t0_datums 0 1.0
+value opencascade t0_datum0 0 1.0
+value opencascade t0_on_size 0 199.99999999999997
+value opencascade t0_on_x 0 5.0
+value opencascade t0_on_y 0 10.0
+value opencascade t0_on_z 0 0.0
+value opencascade t1_kind 0 9.0
+value opencascade t1_value 0 100.0
+value opencascade t1_zone 0 1.0
+value opencascade t1_datums 0 3.0
+value opencascade t1_datum0 0 1.0
+value opencascade t1_datum1 0 2.0
+value opencascade t1_datum2 0 3.0
+value opencascade t1_on_size 0 600.0
+value opencascade t1_on_x 0 0.0
+value opencascade t1_on_y 0 10.0
+value opencascade t1_on_z 0 15.0
+value opencascade a0_letter 0 1.0
+value opencascade a0_on_size 0 600.0
+value opencascade a0_on_x 0 10.0
+value opencascade a0_on_y 0 10.0
+value opencascade a0_on_z 0 15.0
+value opencascade a1_letter 0 2.0
+value opencascade a1_on_size 0 300.0
+value opencascade a1_on_x 0 5.0
+value opencascade a1_on_y 0 0.0
+value opencascade a1_on_z 0 15.0
+value opencascade a2_letter 0 3.0
+value opencascade a2_on_size 0 300.0
+value opencascade a2_on_x 0 5.0
+value opencascade a2_on_y 0 20.0
+value opencascade a2_on_z 0 15.0
+value formula tolerances 0 2.0
+value formula datums 0 3.0
+value formula t1_datums 0 3.0
+value formula t1_datum0 0 1.0
+value formula t1_datum1 0 2.0
+value formula t1_datum2 0 3.0
+end
+case common_datum
+why Two faces that are one datum, A-B, and a second one.
+param size 10 20 30
+param value 0.1
+kind numbers
+cannot openscad OpenSCAD has no tolerances
+value opencascade dimensions 0 0.0
+value opencascade tolerances 0 1.0
+value opencascade datums 0 3.0
+value opencascade targets 0 0.0
+value opencascade t0_kind 0 14.0
+value opencascade t0_value 0 100.0
+value opencascade t0_zone 0 0.0
+value opencascade t0_datums 0 2.0
+value opencascade t0_datum0 0 29.0
+value opencascade t0_datum1 0 3.0
+value opencascade t0_on_size 0 600.0
+value opencascade t0_on_x 0 0.0
+value opencascade t0_on_y 0 10.0
+value opencascade t0_on_z 0 15.0
+value opencascade a0_letter 0 1.0
+value opencascade a0_on_size 0 600.0
+value opencascade a0_on_x 0 10.0
+value opencascade a0_on_y 0 10.0
+value opencascade a0_on_z 0 15.0
+value opencascade a1_letter 0 2.0
+value opencascade a1_on_size 0 300.0
+value opencascade a1_on_x 0 5.0
+value opencascade a1_on_y 0 0.0
+value opencascade a1_on_z 0 15.0
+value opencascade a2_letter 0 3.0
+value opencascade a2_on_size 0 300.0
+value opencascade a2_on_x 0 5.0
+value opencascade a2_on_y 0 20.0
+value opencascade a2_on_z 0 15.0
+value formula datums 0 3.0
+value formula t0_datums 0 2.0
+value formula t0_datum0 0 29.0
+value formula t0_datum1 0 3.0
+end
+case orientation_kinds
+why Tolerances of orientation and location, which need a datum.
+param size 10 20 30
+param value 0.05
+kind numbers
+cannot openscad OpenSCAD has no tolerances
+value opencascade dimensions 0 0.0
+value opencascade tolerances 0 5.0
+value opencascade datums 0 1.0
+value opencascade targets 0 0.0
+value opencascade t0_kind 0 0.0
+value opencascade t0_value 0 50.0
+value opencascade t0_zone 0 0.0
+value opencascade t0_datums 0 1.0
+value opencascade t0_datum0 0 1.0
+value opencascade t0_on_size 0 600.0
+value opencascade t0_on_x 0 0.0
+value opencascade t0_on_y 0 10.0
+value opencascade t0_on_z 0 15.0
+value opencascade t1_kind 0 3.0
+value opencascade t1_value 0 80.0
+value opencascade t1_zone 0 0.0
+value opencascade t1_datums 0 1.0
+value opencascade t1_datum0 0 1.0
+value opencascade t1_on_size 0 300.0
+value opencascade t1_on_x 0 5.0
+value opencascade t1_on_y 0 20.0
+value opencascade t1_on_z 0 15.0
+value opencascade t2_kind 0 4.0
+value opencascade t2_value 0 90.0
+value opencascade t2_zone 0 0.0
+value opencascade t2_datums 0 1.0
+value opencascade t2_datum0 0 1.0
+value opencascade t2_on_size 0 199.99999999999997
+value opencascade t2_on_x 0 5.0
+value opencascade t2_on_y 0 10.0
+value opencascade t2_on_z 0 0.0
+value opencascade t3_kind 0 7.0
+value opencascade t3_value 0 60.0
+value opencascade t3_zone 0 0.0
+value opencascade t3_datums 0 1.0
+value opencascade t3_datum0 0 1.0
+value opencascade t3_on_size 0 600.0
+value opencascade t3_on_x 0 10.0
+value opencascade t3_on_y 0 10.0
+value opencascade t3_on_z 0 15.0
+value opencascade t4_kind 0 8.0
+value opencascade t4_value 0 70.0
+value opencascade t4_zone 0 0.0
+value opencascade t4_datums 0 1.0
+value opencascade t4_datum0 0 1.0
+value opencascade t4_on_size 0 300.0
+value opencascade t4_on_x 0 5.0
+value opencascade t4_on_y 0 0.0
+value opencascade t4_on_z 0 15.0
+value opencascade a0_letter 0 1.0
+value opencascade a0_on_size 0 199.99999999999997
+value opencascade a0_on_x 0 5.0
+value opencascade a0_on_y 0 10.0
+value opencascade a0_on_z 0 30.0
+value formula tolerances 0 5.0
+value formula datums 0 1.0
+end
+case runout_kinds
+why Run-out, symmetry, and position from a datum.
+param size 10 20 30
+param value 0.05
+kind numbers
+cannot openscad OpenSCAD has no tolerances
+value opencascade dimensions 0 0.0
+value opencascade tolerances 0 4.0
+value opencascade datums 0 1.0
+value opencascade targets 0 0.0
+value opencascade t0_kind 0 1.0
+value opencascade t0_value 0 50.0
+value opencascade t0_zone 0 0.0
+value opencascade t0_datums 0 1.0
+value opencascade t0_datum0 0 1.0
+value opencascade t0_on_size 0 600.0
+value opencascade t0_on_x 0 0.0
+value opencascade t0_on_y 0 10.0
+value opencascade t0_on_z 0 15.0
+value opencascade t1_kind 0 9.0
+value opencascade t1_value 0 80.0
+value opencascade t1_zone 0 0.0
+value opencascade t1_datums 0 1.0
+value opencascade t1_datum0 0 1.0
+value opencascade t1_on_size 0 300.0
+value opencascade t1_on_x 0 5.0
+value opencascade t1_on_y 0 20.0
+value opencascade t1_on_z 0 15.0
+value opencascade t2_kind 0 13.0
+value opencascade t2_value 0 70.0
+value opencascade t2_zone 0 0.0
+value opencascade t2_datums 0 1.0
+value opencascade t2_datum0 0 1.0
+value opencascade t2_on_size 0 300.0
+value opencascade t2_on_x 0 5.0
+value opencascade t2_on_y 0 0.0
+value opencascade t2_on_z 0 15.0
+value opencascade t3_kind 0 14.0
+value opencascade t3_value 0 60.0
+value opencascade t3_zone 0 0.0
+value opencascade t3_datums 0 1.0
+value opencascade t3_datum0 0 1.0
+value opencascade t3_on_size 0 600.0
+value opencascade t3_on_x 0 10.0
+value opencascade t3_on_y 0 10.0
+value opencascade t3_on_z 0 15.0
+value opencascade a0_letter 0 1.0
+value opencascade a0_on_size 0 199.99999999999997
+value opencascade a0_on_x 0 5.0
+value opencascade a0_on_y 0 10.0
+value opencascade a0_on_z 0 30.0
+value formula tolerances 0 4.0
+end
+case material
+why Maximum and least material conditions and reciprocity.
+param size 10 20 30
+param value 0.1
+kind numbers
+cannot openscad OpenSCAD has no tolerances
+value opencascade dimensions 0 0.0
+value opencascade tolerances 0 3.0
+value opencascade datums 0 0.0
+value opencascade targets 0 0.0
+value opencascade t0_kind 0 9.0
+value opencascade t0_value 0 100.0
+value opencascade t0_zone 0 0.0
+value opencascade t0_modifier0 0 1.0
+value opencascade t0_datums 0 0.0
+value opencascade t0_on_size 0 600.0
+value opencascade t0_on_x 0 0.0
+value opencascade t0_on_y 0 10.0
+value opencascade t0_on_z 0 15.0
+value opencascade t1_kind 0 9.0
+value opencascade t1_value 0 1100.0
+value opencascade t1_zone 0 0.0
+value opencascade t1_modifier1 0 1.0
+value opencascade t1_datums 0 0.0
+value opencascade t1_on_size 0 600.0
+value opencascade t1_on_x 0 10.0
+value opencascade t1_on_y 0 10.0
+value opencascade t1_on_z 0 15.0
+value opencascade t2_kind 0 9.0
+value opencascade t2_value 0 2100.0
+value opencascade t2_zone 0 0.0
+value opencascade t2_modifier0 0 1.0
+value opencascade t2_modifier2 0 1.0
+value opencascade t2_datums 0 0.0
+value opencascade t2_on_size 0 300.0
+value opencascade t2_on_x 0 5.0
+value opencascade t2_on_y 0 0.0
+value opencascade t2_on_z 0 15.0
+value formula t0_modifier0 0 1.0
+value formula t1_modifier1 0 1.0
+value formula t2_modifier0 0 1.0
+value formula t2_modifier2 0 1.0
+end
+case modifiers_of_tolerances
+why Further rules for a value, the first half.
+param size 10 20 30
+param value 0.1
+kind numbers
+cannot openscad OpenSCAD has no tolerances
+value opencascade dimensions 0 0.0
+value opencascade tolerances 0 6.0
+value opencascade datums 0 0.0
+value opencascade targets 0 0.0
+value opencascade t0_kind 0 9.0
+value opencascade t0_value 0 100.0
+value opencascade t0_zone 0 0.0
+value opencascade t0_modifier3 0 1.0
+value opencascade t0_datums 0 0.0
+value opencascade t0_on_size 0 600.0
+value opencascade t0_on_x 0 0.0
+value opencascade t0_on_y 0 10.0
+value opencascade t0_on_z 0 15.0
+value opencascade t1_kind 0 9.0
+value opencascade t1_value 0 110.0
+value opencascade t1_zone 0 0.0
+value opencascade t1_modifier4 0 1.0
+value opencascade t1_datums 0 0.0
+value opencascade t1_on_size 0 600.0
+value opencascade t1_on_x 0 10.0
+value opencascade t1_on_y 0 10.0
+value opencascade t1_on_z 0 15.0
+value opencascade t2_kind 0 9.0
+value opencascade t2_value 0 120.0
+value opencascade t2_zone 0 0.0
+value opencascade t2_modifier5 0 1.0
+value opencascade t2_datums 0 0.0
+value opencascade t2_on_size 0 300.0
+value opencascade t2_on_x 0 5.0
+value opencascade t2_on_y 0 0.0
+value opencascade t2_on_z 0 15.0
+value opencascade t3_kind 0 9.0
+value opencascade t3_value 0 130.0
+value opencascade t3_zone 0 0.0
+value opencascade t3_modifier6 0 1.0
+value opencascade t3_datums 0 0.0
+value opencascade t3_on_size 0 300.0
+value opencascade t3_on_x 0 5.0
+value opencascade t3_on_y 0 20.0
+value opencascade t3_on_z 0 15.0
+value opencascade t4_kind 0 9.0
+value opencascade t4_value 0 140.0
+value opencascade t4_zone 0 0.0
+value opencascade t4_modifier7 0 1.0
+value opencascade t4_datums 0 0.0
+value opencascade t4_on_size 0 199.99999999999997
+value opencascade t4_on_x 0 5.0
+value opencascade t4_on_y 0 10.0
+value opencascade t4_on_z 0 0.0
+value opencascade t5_kind 0 9.0
+value opencascade t5_value 0 150.0
+value opencascade t5_zone 0 0.0
+value opencascade t5_modifier8 0 1.0
+value opencascade t5_datums 0 0.0
+value opencascade t5_on_size 0 199.99999999999997
+value opencascade t5_on_x 0 5.0
+value opencascade t5_on_y 0 10.0
+value opencascade t5_on_z 0 30.0
+value formula tolerances 0 6.0
+value formula t0_modifier3 0 1.0
+end
+case more_modifiers_of_tolerances
+why Further rules for a value, the second half.
+param size 10 20 30
+param value 0.1
+kind numbers
+cannot openscad OpenSCAD has no tolerances
+value opencascade dimensions 0 0.0
+value opencascade tolerances 0 6.0
+value opencascade datums 0 0.0
+value opencascade targets 0 0.0
+value opencascade t0_kind 0 9.0
+value opencascade t0_value 0 100.0
+value opencascade t0_zone 0 0.0
+value opencascade t0_modifier9 0 1.0
+value opencascade t0_datums 0 0.0
+value opencascade t0_on_size 0 600.0
+value opencascade t0_on_x 0 0.0
+value opencascade t0_on_y 0 10.0
+value opencascade t0_on_z 0 15.0
+value opencascade t1_kind 0 9.0
+value opencascade t1_value 0 110.0
+value opencascade t1_zone 0 0.0
+value opencascade t1_modifier10 0 1.0
+value opencascade t1_datums 0 0.0
+value opencascade t1_on_size 0 600.0
+value opencascade t1_on_x 0 10.0
+value opencascade t1_on_y 0 10.0
+value opencascade t1_on_z 0 15.0
+value opencascade t2_kind 0 9.0
+value opencascade t2_value 0 120.0
+value opencascade t2_zone 0 0.0
+value opencascade t2_modifier11 0 1.0
+value opencascade t2_datums 0 0.0
+value opencascade t2_on_size 0 300.0
+value opencascade t2_on_x 0 5.0
+value opencascade t2_on_y 0 0.0
+value opencascade t2_on_z 0 15.0
+value opencascade t3_kind 0 9.0
+value opencascade t3_value 0 130.0
+value opencascade t3_zone 0 0.0
+value opencascade t3_modifier12 0 1.0
+value opencascade t3_datums 0 0.0
+value opencascade t3_on_size 0 300.0
+value opencascade t3_on_x 0 5.0
+value opencascade t3_on_y 0 20.0
+value opencascade t3_on_z 0 15.0
+value opencascade t4_kind 0 9.0
+value opencascade t4_value 0 140.0
+value opencascade t4_zone 0 0.0
+value opencascade t4_modifier13 0 1.0
+value opencascade t4_datums 0 0.0
+value opencascade t4_on_size 0 199.99999999999997
+value opencascade t4_on_x 0 5.0
+value opencascade t4_on_y 0 10.0
+value opencascade t4_on_z 0 0.0
+value opencascade t5_kind 0 9.0
+value opencascade t5_value 0 150.0
+value opencascade t5_zone 0 0.0
+value opencascade t5_modifier14 0 1.0
+value opencascade t5_datums 0 0.0
+value opencascade t5_on_size 0 199.99999999999997
+value opencascade t5_on_x 0 5.0
+value opencascade t5_on_y 0 10.0
+value opencascade t5_on_z 0 30.0
+value formula tolerances 0 6.0
+value formula t0_modifier9 0 1.0
+end
+case zones
+why Zones that are a width, a cylinder and a ball.
+param size 10 20 30
+param value 0.2
+kind numbers
+cannot openscad OpenSCAD has no tolerances
+value opencascade dimensions 0 0.0
+value opencascade tolerances 0 3.0
+value opencascade datums 0 0.0
+value opencascade targets 0 0.0
+value opencascade t0_kind 0 9.0
+value opencascade t0_value 0 200.0
+value opencascade t0_zone 0 1.0
+value opencascade t0_datums 0 0.0
+value opencascade t0_on_size 0 600.0
+value opencascade t0_on_x 0 0.0
+value opencascade t0_on_y 0 10.0
+value opencascade t0_on_z 0 15.0
+value opencascade t1_kind 0 9.0
+value opencascade t1_value 0 1200.0
+value opencascade t1_zone 0 2.0
+value opencascade t1_datums 0 0.0
+value opencascade t1_on_size 0 600.0
+value opencascade t1_on_x 0 10.0
+value opencascade t1_on_y 0 10.0
+value opencascade t1_on_z 0 15.0
+value opencascade t2_kind 0 9.0
+value opencascade t2_value 0 2200.0
+value opencascade t2_zone 0 0.0
+value opencascade t2_datums 0 0.0
+value opencascade t2_on_size 0 300.0
+value opencascade t2_on_x 0 5.0
+value opencascade t2_on_y 0 0.0
+value opencascade t2_on_z 0 15.0
+value formula t0_zone 0 1.0
+value formula t1_zone 0 2.0
+value formula t2_zone 0 0.0
+end
+case largest_value
+why A largest value with the maximum material condition.
+param size 10 20 30
+param value 0.1
+param most 0.3
+kind numbers
+cannot openscad OpenSCAD has no tolerances
+value opencascade dimensions 0 1.0
+value opencascade tolerances 0 1.0
+value opencascade datums 0 1.0
+value opencascade targets 0 0.0
+value opencascade d0_kind 0 0.0
+value opencascade d0_value 0 0.3
+value opencascade d0_from_size 0 300.0
+value opencascade d0_from_x 0 5.0
+value opencascade d0_from_y 0 0.0
+value opencascade d0_from_z 0 15.0
+value opencascade t0_kind 0 8.0
+value opencascade t0_value 0 0.1
+value opencascade t0_zone 0 1.0
+value opencascade t0_modifier0 0 1.0
+value opencascade t0_datums 0 1.0
+value opencascade t0_datum0 0 1.0
+value opencascade t0_on_size 0 600.0
+value opencascade t0_on_x 0 0.0
+value opencascade t0_on_y 0 10.0
+value opencascade t0_on_z 0 15.0
+value opencascade a0_letter 0 1.0
+value opencascade a0_on_size 0 600.0
+value opencascade a0_on_x 0 10.0
+value opencascade a0_on_y 0 10.0
+value opencascade a0_on_z 0 15.0
+value formula t0_value 0 0.1
+value formula t0_modifier0 0 1.0
+end
+case datum_modifiers
+why Rules for each datum of a frame.
+param size 10 20 30
+param value 0.1
+kind numbers
+cannot openscad OpenSCAD has no tolerances
+value opencascade dimensions 0 0.0
+value opencascade tolerances 0 1.0
+value opencascade datums 0 3.0
+value opencascade targets 0 0.0
+value opencascade t0_kind 0 9.0
+value opencascade t0_value 0 100.0
+value opencascade t0_zone 0 0.0
+value opencascade t0_datums 0 3.0
+value opencascade t0_datum0 0 1.0
+value opencascade t0_datum0_modifier0 0 1.0
+value opencascade t0_datum0_modifier11 0 1.0
+value opencascade t0_datum0_modifier21 0 1.0
+value opencascade t0_datum1 0 2.0
+value opencascade t0_datum1_modifier15 0 1.0
+value opencascade t0_datum2 0 3.0
+value opencascade t0_datum2_modifier9 0 1.0
+value opencascade t0_datum2_modifier19 0 1.0
+value opencascade t0_datum2_modifier7 0 1.0
+value opencascade t0_on_size 0 600.0
+value opencascade t0_on_x 0 0.0
+value opencascade t0_on_y 0 10.0
+value opencascade t0_on_z 0 15.0
+value opencascade a0_letter 0 1.0
+value opencascade a0_on_size 0 600.0
+value opencascade a0_on_x 0 10.0
+value opencascade a0_on_y 0 10.0
+value opencascade a0_on_z 0 15.0
+value opencascade a1_letter 0 2.0
+value opencascade a1_on_size 0 300.0
+value opencascade a1_on_x 0 5.0
+value opencascade a1_on_y 0 0.0
+value opencascade a1_on_z 0 15.0
+value opencascade a2_letter 0 3.0
+value opencascade a2_on_size 0 300.0
+value opencascade a2_on_x 0 5.0
+value opencascade a2_on_y 0 20.0
+value opencascade a2_on_z 0 15.0
+value formula t0_datums 0 3.0
+value formula t0_datum1_modifier15 0 1.0
+end
+case more_datum_modifiers
+why The other rules for a datum.
+param size 10 20 30
+param value 0.1
+kind numbers
+cannot openscad OpenSCAD has no tolerances
+value opencascade dimensions 0 0.0
+value opencascade tolerances 0 1.0
+value opencascade datums 0 1.0
+value opencascade targets 0 0.0
+value opencascade t0_kind 0 9.0
+value opencascade t0_value 0 100.0
+value opencascade t0_zone 0 0.0
+value opencascade t0_datums 0 1.0
+value opencascade t0_datum0 0 1.0
+value opencascade t0_datum0_modifier1 0 1.0
+value opencascade t0_datum0_modifier2 0 1.0
+value opencascade t0_datum0_modifier3 0 1.0
+value opencascade t0_datum0_modifier4 0 1.0
+value opencascade t0_datum0_modifier5 0 1.0
+value opencascade t0_datum0_modifier9 0 1.0
+value opencascade t0_datum0_modifier10 0 1.0
+value opencascade t0_datum0_modifier11 0 1.0
+value opencascade t0_datum0_modifier12 0 1.0
+value opencascade t0_datum0_modifier13 0 1.0
+value opencascade t0_datum0_modifier14 0 1.0
+value opencascade t0_on_size 0 600.0
+value opencascade t0_on_x 0 0.0
+value opencascade t0_on_y 0 10.0
+value opencascade t0_on_z 0 15.0
+value opencascade a0_letter 0 1.0
+value opencascade a0_on_size 0 600.0
+value opencascade a0_on_x 0 10.0
+value opencascade a0_on_y 0 10.0
+value opencascade a0_on_z 0 15.0
+value formula t0_datum0_modifier2 0 1.0
+end
+case targets_point_line
+why Datum targets that are a point and a line.
+param size 10 20 30
+param value 0.1
+param at 0 5 7
+param other 3 0 9
+param along 0 1 0
+param sizes 4 2
+kind numbers
+cannot openscad OpenSCAD has no tolerances
+value opencascade dimensions 0 0.0
+value opencascade tolerances 0 1.0
+value opencascade datums 0 2.0
+value opencascade targets 0 2.0
+value opencascade t0_kind 0 9.0
+value opencascade t0_value 0 100.0
+value opencascade t0_zone 0 0.0
+value opencascade t0_datums 0 2.0
+value opencascade t0_datum0 0 1.0
+value opencascade t0_datum1 0 2.0
+value opencascade t0_on_size 0 600.0
+value opencascade t0_on_x 0 0.0
+value opencascade t0_on_y 0 10.0
+value opencascade t0_on_z 0 15.0
+value opencascade a0_letter 0 1.0
+value opencascade a1_letter 0 2.0
+value opencascade g0_letter 0 1.0
+value opencascade g0_shape 0 0.0
+value opencascade g0_number 0 1.0
+value opencascade g0_x 0 0.0
+value opencascade g0_y 0 5.0
+value opencascade g0_z 0 7.0
+value opencascade g0_along_x 0 0.0
+value opencascade g0_along_y 0 1.0
+value opencascade g0_along_z 0 0.0
+value opencascade g1_letter 0 2.0
+value opencascade g1_shape 0 1.0
+value opencascade g1_number 0 2.0
+value opencascade g1_x 0 3.0
+value opencascade g1_y 0 0.0
+value opencascade g1_z 0 9.0
+value opencascade g1_along_x 0 0.0
+value opencascade g1_along_y 0 1.0
+value opencascade g1_along_z 0 0.0
+value opencascade g1_length 0 4.0
+value formula targets 0 2.0
+value formula g0_shape 0 0.0
+value formula g1_length 0 4.0
+end
+case targets_areas
+why Datum targets that are a rectangle and a disc.
+param size 10 20 30
+param value 0.1
+param at 0 5 7
+param other 3 0 9
+param along 1 0 0
+param sizes 4 2
+kind numbers
+cannot openscad OpenSCAD has no tolerances
+value opencascade dimensions 0 0.0
+value opencascade tolerances 0 1.0
+value opencascade datums 0 2.0
+value opencascade targets 0 2.0
+value opencascade t0_kind 0 9.0
+value opencascade t0_value 0 100.0
+value opencascade t0_zone 0 0.0
+value opencascade t0_datums 0 2.0
+value opencascade t0_datum0 0 1.0
+value opencascade t0_datum1 0 2.0
+value opencascade t0_on_size 0 600.0
+value opencascade t0_on_x 0 0.0
+value opencascade t0_on_y 0 10.0
+value opencascade t0_on_z 0 15.0
+value opencascade a0_letter 0 1.0
+value opencascade a1_letter 0 2.0
+value opencascade g0_letter 0 1.0
+value opencascade g0_shape 0 2.0
+value opencascade g0_number 0 1.0
+value opencascade g0_x 0 0.0
+value opencascade g0_y 0 5.0
+value opencascade g0_z 0 7.0
+value opencascade g0_along_x 0 1.0
+value opencascade g0_along_y 0 0.0
+value opencascade g0_along_z 0 -0.0
+value opencascade g0_length 0 4.0
+value opencascade g0_width 0 2.0
+value opencascade g1_letter 0 2.0
+value opencascade g1_shape 0 3.0
+value opencascade g1_number 0 2.0
+value opencascade g1_x 0 3.0
+value opencascade g1_y 0 0.0
+value opencascade g1_z 0 9.0
+value opencascade g1_along_x 0 1.0
+value opencascade g1_along_y 0 0.0
+value opencascade g1_along_z 0 -0.0
+value opencascade g1_length 0 4.0
+value formula targets 0 2.0
+value formula g0_width 0 2.0
+value formula g1_length 0 4.0
+value formula g1_shape 0 3.0
+end
+case inches
+why A file in inches: every length comes in millimetres.
+param size 10 20 30
+param value 12.7
+param pm 0.127 0.254
+param limits 9.9 10.1
+param tolerance 0.254
+kind numbers
+cannot openscad OpenSCAD has no tolerances
+value opencascade dimensions 0 2.0
+value opencascade tolerances 0 1.0
+value opencascade datums 0 1.0
+value opencascade targets 0 0.0
+value opencascade d0_kind 0 0.0
+value opencascade d0_value 0 322.58
+value opencascade d0_below 0 -3.2258
+value opencascade d0_above 0 6.4516
+value opencascade d0_from_size 0 387096.0
+value opencascade d0_from_x 0 0.0
+value opencascade d0_from_y 0 254.0
+value opencascade d0_from_z 0 381.0
+value opencascade d1_kind 0 15.0
+value opencascade d1_value 0 254.0
+value opencascade d1_low 0 251.46
+value opencascade d1_high 0 256.53999999999996
+value opencascade d1_from_size 0 387096.0
+value opencascade d1_from_x 0 0.0
+value opencascade d1_from_y 0 254.0
+value opencascade d1_from_z 0 381.0
+value opencascade d1_to_size 0 387096.0
+value opencascade d1_to_x 0 254.0
+value opencascade d1_to_y 0 254.0
+value opencascade d1_to_z 0 381.0
+value opencascade t0_kind 0 9.0
+value opencascade t0_value 0 6.4516
+value opencascade t0_zone 0 0.0
+value opencascade t0_datums 0 1.0
+value opencascade t0_datum0 0 1.0
+value opencascade t0_on_size 0 193548.0
+value opencascade t0_on_x 0 127.0
+value opencascade t0_on_y 0 0.0
+value opencascade t0_on_z 0 381.0
+value opencascade a0_letter 0 1.0
+value opencascade a0_on_size 0 193548.0
+value opencascade a0_on_x 0 127.0
+value opencascade a0_on_y 0 508.0
+value opencascade a0_on_z 0 381.0
+value formula d0_value 0 322.58
+value formula d0_above 0 6.4516
+value formula t0_value 0 6.4516
+end
+case part_used_twice
+why A part that stands twice in an assembly has its dimensions once.
+param size 10 20 30
+param value 4
+param tolerance 0.05
+param uses 0 40
+kind numbers
+cannot openscad OpenSCAD has no tolerances
+value opencascade dimensions 0 2.0
+value opencascade tolerances 0 1.0
+value opencascade datums 0 0.0
+value opencascade targets 0 0.0
+value opencascade d0_kind 0 0.0
+value opencascade d0_value 0 4.0
+value opencascade d0_from_size 0 600.0
+value opencascade d0_from_x 0 0.0
+value opencascade d0_from_y 0 10.0
+value opencascade d0_from_z 0 15.0
+value opencascade d1_kind 0 15.0
+value opencascade d1_value 0 10.0
+value opencascade d1_from_size 0 600.0
+value opencascade d1_from_x 0 0.0
+value opencascade d1_from_y 0 10.0
+value opencascade d1_from_z 0 15.0
+value opencascade d1_to_size 0 600.0
+value opencascade d1_to_x 0 10.0
+value opencascade d1_to_y 0 10.0
+value opencascade d1_to_z 0 15.0
+value opencascade t0_kind 0 6.0
+value opencascade t0_value 0 0.05
+value opencascade t0_zone 0 0.0
+value opencascade t0_datums 0 0.0
+value opencascade t0_on_size 0 300.0
+value opencascade t0_on_x 0 5.0
+value opencascade t0_on_y 0 0.0
+value opencascade t0_on_z 0 15.0
+value formula dimensions 0 2.0
+value formula tolerances 0 1.0
+end
+case far_away
+why A part far from the origin.
+param size 10 20 30
+param offset 500000 -250000 125000
+param pm 0.1 0.1
+param tolerance 0.02
+kind numbers
+cannot openscad OpenSCAD has no tolerances
+value opencascade dimensions 0 1.0
+value opencascade tolerances 0 1.0
+value opencascade datums 0 1.0
+value opencascade targets 0 0.0
+value opencascade d0_kind 0 15.0
+value opencascade d0_value 0 10.0
+value opencascade d0_below 0 -0.1
+value opencascade d0_above 0 0.1
+value opencascade d0_from_size 0 600.0
+value opencascade d0_from_x 0 0.0
+value opencascade d0_from_y 0 10.0
+value opencascade d0_from_z 0 15.0
+value opencascade d0_to_size 0 600.0
+value opencascade d0_to_x 0 10.0
+value opencascade d0_to_y 0 10.0
+value opencascade d0_to_z 0 15.0
+value opencascade t0_kind 0 7.0
+value opencascade t0_value 0 0.02
+value opencascade t0_zone 0 0.0
+value opencascade t0_datums 0 1.0
+value opencascade t0_datum0 0 1.0
+value opencascade t0_on_size 0 300.0
+value opencascade t0_on_x 0 5.0
+value opencascade t0_on_y 0 20.0
+value opencascade t0_on_z 0 15.0
+value opencascade a0_letter 0 1.0
+value opencascade a0_on_size 0 300.0
+value opencascade a0_on_x 0 5.0
+value opencascade a0_on_y 0 0.0
+value opencascade a0_on_z 0 15.0
+value formula d0_from_x 0 0.0
+value formula t0_value 0 0.02
+value formula d0_from_size 0 600.0
+end
+case extremes
+why Very large and very small values.
+param size 10 20 30
+param large 100000.5
+param small 0.001
+param pm 0.0005 0.0005
+kind numbers
+cannot openscad OpenSCAD has no tolerances
+value opencascade dimensions 0 2.0
+value opencascade tolerances 0 1.0
+value opencascade datums 0 0.0
+value opencascade targets 0 0.0
+value opencascade d0_kind 0 4.0
+value opencascade d0_value 0 0.001
+value opencascade d0_from_size 0 600.0
+value opencascade d0_from_x 0 10.0
+value opencascade d0_from_y 0 10.0
+value opencascade d0_from_z 0 15.0
+value opencascade d1_kind 0 4.0
+value opencascade d1_value 0 100000.5
+value opencascade d1_below 0 -0.0005
+value opencascade d1_above 0 0.0005
+value opencascade d1_from_size 0 600.0
+value opencascade d1_from_x 0 0.0
+value opencascade d1_from_y 0 10.0
+value opencascade d1_from_z 0 15.0
+value opencascade t0_kind 0 6.0
+value opencascade t0_value 0 0.001
+value opencascade t0_zone 0 0.0
+value opencascade t0_datums 0 0.0
+value opencascade t0_on_size 0 300.0
+value opencascade t0_on_x 0 5.0
+value opencascade t0_on_y 0 0.0
+value opencascade t0_on_z 0 15.0
+value formula t0_value 0 0.001
+value formula dimensions 0 2.0
+end
+case mixed
+why Dimensions, tolerances and a datum together.
+param size 10 20 30
+param value 5
+param pm 0.1 0.2
+param tolerance 0.05
+kind numbers
+cannot openscad OpenSCAD has no tolerances
+value opencascade dimensions 0 2.0
+value opencascade tolerances 0 2.0
+value opencascade datums 0 1.0
+value opencascade targets 0 0.0
+value opencascade d0_kind 0 0.0
+value opencascade d0_value 0 5.0
+value opencascade d0_below 0 -0.1
+value opencascade d0_above 0 0.2
+value opencascade d0_from_size 0 600.0
+value opencascade d0_from_x 0 0.0
+value opencascade d0_from_y 0 10.0
+value opencascade d0_from_z 0 15.0
+value opencascade d1_kind 0 15.0
+value opencascade d1_value 0 20.0
+value opencascade d1_from_size 0 300.0
+value opencascade d1_from_x 0 5.0
+value opencascade d1_from_y 0 0.0
+value opencascade d1_from_z 0 15.0
+value opencascade d1_to_size 0 300.0
+value opencascade d1_to_x 0 5.0
+value opencascade d1_to_y 0 20.0
+value opencascade d1_to_z 0 15.0
+value opencascade t0_kind 0 6.0
+value opencascade t0_value 0 0.05
+value opencascade t0_zone 0 0.0
+value opencascade t0_modifier4 0 1.0
+value opencascade t0_datums 0 0.0
+value opencascade t0_on_size 0 199.99999999999997
+value opencascade t0_on_x 0 5.0
+value opencascade t0_on_y 0 10.0
+value opencascade t0_on_z 0 0.0
+value opencascade t1_kind 0 9.0
+value opencascade t1_value 0 0.1
+value opencascade t1_zone 0 1.0
+value opencascade t1_modifier0 0 1.0
+value opencascade t1_datums 0 1.0
+value opencascade t1_datum0 0 4.0
+value opencascade t1_on_size 0 600.0
+value opencascade t1_on_x 0 0.0
+value opencascade t1_on_y 0 10.0
+value opencascade t1_on_z 0 15.0
+value opencascade a0_letter 0 4.0
+value opencascade a0_on_size 0 600.0
+value opencascade a0_on_x 0 10.0
+value opencascade a0_on_y 0 10.0
+value opencascade a0_on_z 0 15.0
+value formula dimensions 0 2.0
+value formula tolerances 0 2.0
+value formula datums 0 1.0
+value formula a0_letter 0 4.0
+end
+case drawn_notes
+why The lines that are drawn for a reader, which OpenCascade writes tessellated.
+param size 10 20 30
+param value 5
+param frame 0 0
+param frame 8 0
+param frame 8 6
+param frame 0 6
+kind numbers
+cannot openscad OpenSCAD has no tolerances
+value opencascade dimensions 0 1.0
+value opencascade tolerances 0 1.0
+value opencascade datums 0 0.0
+value opencascade targets 0 0.0
+value opencascade d0_kind 0 0.0
+value opencascade d0_value 0 5.0
+value opencascade d0_from_size 0 600.0
+value opencascade d0_from_x 0 0.0
+value opencascade d0_from_y 0 10.0
+value opencascade d0_from_z 0 15.0
+value opencascade d0_drawn 0 28.0
+value opencascade t0_kind 0 6.0
+value opencascade t0_value 0 0.1
+value opencascade t0_zone 0 0.0
+value opencascade t0_datums 0 0.0
+value opencascade t0_on_size 0 600.0
+value opencascade t0_on_x 0 10.0
+value opencascade t0_on_y 0 10.0
+value opencascade t0_on_z 0 15.0
+value opencascade t0_drawn 0 28.0
+value formula d0_drawn 0 28.0
+value formula t0_drawn 0 28.0
+end

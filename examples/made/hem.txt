@@ -1,0 +1,30 @@
+OK    hem_hinge | First leaf, flat | result solid, 5827.395754 mm3, 6617.077144 mm2, 17 faces, 42 edges
+OK    hem_hinge | First leaf | result solid, 5883.504599 mm3, 6680.348820 mm2, 23 faces, 60 edges
+OK    hem_hinge | Second leaf | result solid, 5179.112905 mm3, 5887.908164 mm2, 21 faces, 54 edges
+OK    hem_hinge | Pin | result solid, 1402.909615 mm3, 1324.495463 mm2, 5 faces, 4 edges
+OK    hem_hinge | Frame | result solid, 28152.000000 mm3, 8082.400000 mm2, 6 faces, 12 edges
+NOTE  hem_hinge | Volume of leaf 1 5883.504599 mm³, expected 5883.504599
+NOTE  hem_hinge | Volume of leaf 2 5179.112905 mm³, expected 5179.112905
+OK    hem_samples | Flat hem | result solid, 871.472118 mm3, 1328.458841 mm2, 10 faces, 24 edges
+OK    hem_samples | Open hem | result solid, 992.900421 mm3, 1507.710146 mm2, 10 faces, 24 edges
+OK    hem_samples | Rolled hem | result solid, 921.375000 mm3, 1402.125000 mm2, 8 faces, 18 edges
+OK    hem_samples | Wire in the rolled hem | result solid, 612.422072 mm3, 480.805048 mm2, 3 faces, 2 edges
+OK    hem_samples | Teardrop hem | result solid, 1034.118914 mm3, 1568.556493 mm2, 10 faces, 24 edges
+OK    hem_samples | Rope hem | result solid, 1178.936151 mm3, 1782.334318 mm2, 14 faces, 36 edges
+OK    hem_samples | Wire in the rope hem | result solid, 612.422072 mm3, 480.805048 mm2, 3 faces, 2 edges
+OK    hem_samples | Double hem | result solid, 1176.966354 mm3, 1779.426523 mm2, 14 faces, 36 edges
+OK    hem_samples | Blocks | result solid, 13824.000000 mm3, 6336.000000 mm2, 36 faces, 72 edges
+NOTE  hem_samples | Volume of the flat hem 871.472118 mm³, expected 871.472118
+NOTE  hem_samples | Volume of the open hem 992.900421 mm³, expected 992.900421
+NOTE  hem_samples | Volume of the rolled hem 921.375000 mm³, expected 921.375000
+NOTE  hem_samples | Volume of the teardrop hem 1034.118914 mm³, expected 1034.118914
+NOTE  hem_samples | Volume of the rope hem 1178.936151 mm³, expected 1178.936151
+NOTE  hem_samples | Volume of the double hem 1176.966354 mm³, expected 1176.966354
+OK    hem_dustpan | Dustpan | result solid, 45182.422973 mm3, 74276.320604 mm2, 70 faces, 176 edges
+OK    hem_dustpan | Flat pattern | before solid, 44982.172654 mm3, 76011.948197 mm2, 42 faces, 120 edges
+OK    hem_dustpan | Ferrule | result solid, 4044.076157 mm3, 1407.621600 mm2, 3 faces, 2 edges
+OK    hem_dustpan | Grip | result solid, 18958.895298 mm3, 5141.847684 mm2, 3 faces, 2 edges
+NOTE  hem_dustpan | Volume of the folded dustpan 45182.422973 mm³, expected 45182.422972
+EQUAL   hem_dustpan | 3 solids, 68185.394429 mm3, 80825.789889 mm2
+EQUAL   hem_hinge | 5 solids, 46444.922874 mm3, 28592.229591 mm2
+EQUAL   hem_samples | 14 solids, 21224.613103 mm3, 16666.221415 mm2

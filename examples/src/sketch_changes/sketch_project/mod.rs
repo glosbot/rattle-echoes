@@ -6,6 +6,10 @@
 mod box_lid;
 mod console_panel;
 mod grip_tape;
+mod pen_stand;
+mod tool_drawer;
+mod weld_seam;
+mod wing_ribs;
 
 use crate::Example;
 use crate::draw::wires;
@@ -15,12 +19,25 @@ use echoes_kernel::{
     sketch::{self, Area, Drawing, area_of_face},
 };
 
-pub(super) const ABOUT: &str = "Takes the outline of a flat face into a sketch that lies on that face. A part drawn there \
-                                fits the face exactly, and more curves can be added beside the outline.";
+pub(super) const ABOUT: &str = "Takes edges, faces and whole bodies into a sketch: straight onto its plane or along a \
+                                direction, with the silhouettes of round bodies, as the cut of the plane through them, or as \
+                                they lie in space. What is drawn from them fits the body exactly.";
 
-pub(super) const EXAMPLES: &[Example] = &[box_lid::EXAMPLE, grip_tape::EXAMPLE, console_panel::EXAMPLE];
+pub(super) const EXAMPLES: &[Example] = &[
+    box_lid::EXAMPLE,
+    grip_tape::EXAMPLE,
+    console_panel::EXAMPLE,
+    pen_stand::EXAMPLE,
+    tool_drawer::EXAMPLE,
+    wing_ribs::EXAMPLE,
+    weld_seam::EXAMPLE,
+];
 
 const OUTLINE: &str = "the outline of the face on which the sketch lies";
+const EDGE: &str = "project an edge onto the plane: lines, circles level and slanted, ellipses, splines";
+const BODY: &str = "project a whole face or body, with its silhouette";
+const CUT: &str = "cut of the sketch plane through a body";
+const SPACE: &str = "take a curve of the body into the sketch as it lies in space";
 
 /// A sketch that lies on the flat face of a body that looks towards `up` and lies nearest to `near`. It begins with the
 /// outline of that face. Also gives the plane of the sketch and the face as an area.
@@ -66,4 +83,11 @@ fn pieces(borders: &[sketch::Border]) -> Vec<Segment> {
 fn largest(drawing: &Drawing) -> Result<Area> {
     let found = sketch::areas(drawing)?;
     found.into_iter().max_by(|a, b| a.size.total_cmp(&b.size)).ok_or_else(|| Error::broken("nothing is enclosed"))
+}
+
+/// The area inside of one closed border.
+fn within(border: &sketch::Border) -> Result<Area> {
+    let mut drawing = Drawing::default();
+    drawing.trace(std::slice::from_ref(border));
+    largest(&drawing)
 }

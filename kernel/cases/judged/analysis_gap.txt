@@ -1,0 +1,216 @@
+# Written by judges/judge.py on 2026-12-30. Do not change it by hand.
+operation analysis_gap
+about Distances from a body: how far points are from its skin, below 0 inside of it.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case box
+why Around a block: beside a face, an edge and a corner, and inside.
+param shape box
+param size 10.0 20.0 30.0
+param points 12.0 5.0 5.0
+param points 12.0 22.0 5.0
+param points 13.0 24.0 30.5
+param points 5.0 10.0 15.0
+param points 0.001 5.0 5.0
+param points -0.001 5.0 5.0
+kind numbers
+cannot openscad OpenSCAD has no distances
+value opencascade d0 0 2.0
+value opencascade d1 0 2.8284271247461903
+value opencascade d2 0 5.024937810560445
+value opencascade d3 0 -5.0
+value opencascade d4 0 -0.001
+value opencascade d5 0 0.001
+value formula d0 0 2.0
+value formula d1 0 2.8284271247461903
+value formula d3 0 -5.0
+value formula d4 0 -0.001
+value formula d5 0 0.001
+end
+case knife
+why Around the sharp edge of a blade the sign has to be right.
+param shape wedge
+param size 30.0 4.0 10.0
+param points -1.0 0.0 5.0
+param points 1.0 0.001 5.0
+param points 1.0 -0.001 5.0
+param points 5.0 0.3 5.0
+param points 29.0 1.0 5.0
+kind numbers
+cannot openscad OpenSCAD has no distances
+value opencascade d0 0 1.0
+value opencascade d1 0 -0.001
+value opencascade d2 0 0.001
+value opencascade d3 0 -0.049513153642679435
+value opencascade d4 0 -1.0
+end
+case sphere
+why A ball from outside, inside and at its middle.
+param shape sphere
+param size 10.0
+param points 0.0 0.0 0.0
+param points 2.0 3.0 6.0
+param points 0.0 0.0 14.0
+kind numbers
+cannot openscad OpenSCAD has no distances
+value opencascade d0 0 -10.0
+value opencascade d1 0 -3.0000000000000013
+value opencascade d2 0 4.0
+value formula d0 0 -10.0
+value formula d1 0 -3.0
+value formula d2 0 4.0
+end
+case ring
+why A ring: on its axis, in its tube and beside it.
+param shape torus
+param size 10.0 3.0
+param points 0.0 0.0 0.0
+param points 10.0 0.0 0.0
+param points 9.0 1.0 2.0
+param points 20.0 -5.0 4.0
+param points 0.0 0.0 9.0
+kind numbers
+cannot openscad OpenSCAD has no distances
+value opencascade d0 0 7.0
+value opencascade d1 0 -3.0
+value opencascade d2 0 -0.7881461989426902
+value opencascade d3 0 8.344136698675397
+value opencascade d4 0 10.45362404707371
+value formula d0 0 7.0
+value formula d1 0 -3.0
+end
+case cone_tip
+why Above and beside the tip of a cone.
+param shape cone
+param size 6.0 0.0 8.0
+param points 0.0 0.0 11.0
+param points 0.1 0.0 8.5
+param points 0.0 0.0 2.0
+param points 3.0 0.0 4.0
+kind numbers
+cannot openscad OpenSCAD has no distances
+value opencascade d0 0 3.0
+value opencascade d1 0 0.5099019513592785
+value opencascade d2 0 -2.0
+value opencascade d3 0 7.347880794884119e-16
+value formula d0 0 3.0
+value formula d2 0 -2.0
+end
+case tube
+why In the bore, in the wall and outside of a tube off its axis.
+param shape tube
+param size 10.0 6.0 2.0 40.0
+param points 2.0 0.0 20.0
+param points -7.0 0.0 20.0
+param points 15.0 0.0 20.0
+param points 9.0 0.0 20.0
+param points 2.0 0.0 -3.0
+kind numbers
+cannot openscad OpenSCAD has no distances
+value opencascade d0 0 6.0
+value opencascade d1 0 -3.0
+value opencascade d2 0 5.0
+value opencascade d3 0 -1.0
+value opencascade d4 0 6.708203932499369
+end
+case elliptical_rod
+why Around an elliptical wall the nearest place is not along a ray from the axis.
+param shape ellipse
+param size 10.0 4.0 40.0
+param points 13.0 0.0 15.0
+param points 0.0 0.0 15.0
+param points 7.0 5.0 20.0
+param points 3.0 2.0 20.0
+param points 11.0 3.0 41.0
+kind numbers
+cannot openscad OpenSCAD has no distances
+value opencascade d0 0 3.0
+value opencascade d1 0 -4.0
+value opencascade d2 0 2.0174326264524143
+value opencascade d3 0 -1.8002915861896884
+value opencascade d4 0 2.49464744457566
+value formula d0 0 3.0
+value formula d1 0 -4.0
+end
+case l_corner
+why Beside the hollow corner of an L two faces are as near.
+param shape lshape
+param size 40.0 30.0 5.0 20.0
+param points 8.0 8.0 10.0
+param points 6.0 6.0 10.0
+param points 4.0 4.0 10.0
+param points 41.0 -1.0 10.0
+param points 20.0 2.5 10.0
+kind numbers
+cannot openscad OpenSCAD has no distances
+value opencascade d0 0 3.0
+value opencascade d1 0 1.0
+value opencascade d2 0 -1.4142135623730951
+value opencascade d3 0 1.4142135623730951
+value opencascade d4 0 -2.5
+end
+case drilled
+why In the hole, in the plate and above the rim of a drilled plate.
+param shape drilled
+param size 40.0 30.0 10.0 20.0 15.0 5.0
+param points 20.0 15.0 5.0
+param points 26.0 15.0 5.0
+param points 20.0 21.0 11.0
+param points 27.0 15.0 10.5
+kind numbers
+cannot openscad OpenSCAD has no distances
+value opencascade d0 0 5.0
+value opencascade d1 0 -1.0
+value opencascade d2 0 1.0
+value opencascade d3 0 0.5
+value formula d0 0 5.0
+value formula d1 0 -1.0
+end
+case rounded_step
+why Beside a rounding the nearest place is on the arc.
+param shape step
+param size 4.0
+param points 22.0 10.0 27.0
+param points 18.0 10.0 23.0
+param points 21.0 10.0 11.0
+param points 15.0 10.0 26.0
+kind numbers
+cannot openscad OpenSCAD has no distances
+value opencascade d0 0 4.485281374238568
+value opencascade d1 0 -1.1715728752538122
+value opencascade d2 0 1.0
+value opencascade d3 0 1.0
+end
+case spheroid
+why Around a turned ellipse.
+param shape spheroid
+param size 8.0 5.0
+param points 0.0 0.0 9.0
+param points 9.0 0.0 0.0
+param points 6.0 4.0 4.0
+param points 1.0 2.0 1.0
+kind numbers
+cannot openscad OpenSCAD has no distances
+value opencascade d0 0 4.0
+value opencascade d1 0 1.0
+value opencascade d2 0 1.287496206676911
+value opencascade d3 0 -3.7099548401337303
+end
+case hollow_cube
+why In the wall and in the hollow of a cube with a ball cut out.
+param shape cubeball
+param size 10.0 5.0
+param points 0.0 0.0 0.0
+param points 7.0 0.0 0.0
+param points 7.0 7.0 7.0
+param points 12.0 0.0 0.0
+kind numbers
+cannot openscad OpenSCAD has no distances
+value opencascade d0 0 5.0
+value opencascade d1 0 -2.0
+value opencascade d2 0 -3.0
+value opencascade d3 0 2.0
+value formula d0 0 5.0
+value formula d1 0 -2.0
+value formula d3 0 2.0
+end

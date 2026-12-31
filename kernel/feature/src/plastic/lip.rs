@@ -5,7 +5,7 @@
 
 use super::bands::{bands, checked, grown};
 use super::fill::{added, lean, least, raised, removed, size, solid};
-use crate::checks::missing;
+use crate::checks::{known, missing};
 use area2d::{Border, common, cut};
 use body::{Body, Shapes, Topology};
 use geom::{Frame, Segment, Surface};
@@ -31,6 +31,7 @@ pub struct Lip {
 /// The body with a lip on a flat face. Refused: a face that is not flat, a lip as wide as the rim or that leans to
 /// nothing. Missing: a rim with ellipses and splines, and one with an arc at a sharp corner that points into the strip.
 pub fn lip(shapes: &mut Shapes, body: &Body, topology: &Topology, face: u32, lip: &Lip) -> Result<Body> {
+    known(shapes, Some(body), Some(topology))?;
     solid("lip", body)?;
     let (place, tools) = strip(shapes, topology, face, lip)?;
     let all = tools.solids(shapes, &place, lip.height, lip.draft)?;
@@ -48,6 +49,7 @@ pub fn groove(
     lip: &Lip,
     [beside, below]: [f64; 2],
 ) -> Result<Body> {
+    known(shapes, Some(body), Some(topology))?;
     solid("groove", body)?;
     let (beside, below) = (least("the room beside a lip", beside)?, least("the room above a lip", below)?);
     size("the width of a lip", lip.width)?;

@@ -21,6 +21,9 @@ const NOISE: f64 = 1e-13;
 const NEAR: f64 = 1e-3;
 /// So many places between two knots are asked how sharply the curve bends there.
 const LOOKS: usize = 24;
+/// So near to a knot, as a part of the span, the curve is asked once more whether it bends more or less than at the knot:
+/// a highest or lowest place between a knot and the first look after it would be missed.
+const BY_KNOT: f64 = 1e-6;
 /// Into so many parts a piece is divided for a first guess at the size of a ball.
 const MARKS: u32 = 4;
 
@@ -237,16 +240,22 @@ fn evenly_bent(segment: Segment) -> Vec<Segment> {
 
 /// The places between two knots where a curve bends more, or less, than on both sides.
 fn extremes(segment: &Segment, [low, high]: [f64; 2]) -> Vec<f64> {
-    let place = |i: usize| low + (high - low) * i as f64 / LOOKS as f64;
-    let looks: Vec<f64> = (0..=LOOKS).map(|i| bend(segment, place(i))).collect();
+    let parts = (1..LOOKS).map(|i| i as f64 / LOOKS as f64);
+    let places: Vec<f64> = [0.0, BY_KNOT]
+        .into_iter()
+        .chain(parts)
+        .chain([1.0 - BY_KNOT, 1.0])
+        .map(|part| low + (high - low) * part)
+        .collect();
+    let looks: Vec<f64> = places.iter().map(|&u| bend(segment, u)).collect();
     let mut found = Vec::new();
-    for i in 1..LOOKS {
+    for i in 1..places.len() - 1 {
         let (before, after) = (looks[i] - looks[i - 1], looks[i + 1] - looks[i]);
         if before * after > 0.0 || (before == 0.0 && after == 0.0) {
             continue;
         }
         let sign = if before > after { 1.0 } else { -1.0 };
-        let (mut a, mut b) = (place(i - 1), place(i + 1));
+        let (mut a, mut b) = (places[i - 1], places[i + 1]);
         for _ in 0..100 {
             let (one, other) = (a + (b - a) / 3.0, b - (b - a) / 3.0);
             if one >= other {
@@ -366,7 +375,10 @@ impl Site {
         let ball = |radius: f64| Ball { centre: at + normal * radius, radius, partner: None };
         let is_right =
             |&radius: &f64| radius >= 0.0 && radius <= most && (away(radius) - radius).abs() <= 1e-12 * (1.0 + radius);
-        if let Some(radius) = self.between(at, normal).filter(is_right) {
+        // A place on the side itself, as a corner is on the side beside it, has a whole row of balls that touch both as
+        // far as they go along the normal there. The formula gives any of them; only the search finds the largest.
+        let on = away(0.0) <= NOISE;
+        if let Some(radius) = self.between(at, normal).filter(|radius| !on && is_right(radius)) {
             return ball(radius);
         }
         // Close to a joint small balls touch both sides, as far as numbers can tell. The search must not stop there.

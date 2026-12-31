@@ -3,7 +3,8 @@
 
 //! Solids hollowed out.
 
-use crate::walls::{Moved, check, moved, name, plugs};
+use crate::checks::known;
+use crate::walls::{Moved, check, moved, name, plugs, rounded};
 use body::measure::Tree;
 use body::{Body, Mesh, Shapes, Topology, cut};
 use geom::{DISTANCE, Surface};
@@ -41,6 +42,11 @@ pub enum Corners {
     /// The two sides go on until they cross. So a wall is thicker than asked along such an edge, never thinner.
     #[default]
     Sharp,
+    /// The skin stays as far from the edge as from the faces. Outside of an outer edge it is a piece of a cylinder, ring or
+    /// spline surface with the wall as its radius, and at an outer corner a piece of a ball. Inside, an inward edge gets the
+    /// same. Edges around which the skin does not have to go stay sharp: outer ones inside, inward ones outside, and the
+    /// edges of an opening.
+    Round,
 }
 
 /// Hollows a solid out. The faces in `open` are taken away; the others become walls that reach `inside` into the solid
@@ -53,14 +59,17 @@ pub enum Corners {
 /// smoothly, as the top of a box with rounded edges, cuts them square to themselves.
 ///
 /// A rounding that is not larger than the wall behind it vanishes: the faces beside it go on until they cross, and the
-/// skin gets a sharp edge there.
+/// skin gets a sharp edge there. Bevels, small flats and thin ribs vanish in the same way, and a corner of four or more
+/// faces that no longer share a place there falls apart into corners of three with edges between them.
 ///
-/// At the end the distance between the skins is measured; a wall that is thinner than asked is an error. Missing:
-/// faces that vanish behind the wall and are no roundings, walls that run into each other, corners whose faces no longer
-/// share a place because four or more meet there, walls of different thickness on faces that go on into each other, and
-/// openings that are not flat and end at an inward edge. The error names the faces.
+/// With `Corners::Round` the skin goes around edges and corners instead, at the distance of the wall.
+///
+/// At the end the distance between the skins is measured; a wall that is thinner than asked is an error. Refused: walls
+/// that leave no room inside. Missing: walls outside that run into each other, walls of different thickness on faces that
+/// go on into each other or beside a round edge, openings that are not flat and end at an inward edge, and faces that
+/// split others on their way or are pinched off. The error names the faces.
 pub fn shell(shapes: &mut Shapes, body: &Body, topology: &Topology, step: &Shell) -> Result<Body> {
-    let Corners::Sharp = step.corners;
+    known(shapes, Some(body), Some(topology))?;
     let mut walls = walls(body, topology, step)?;
     let plugs = plugs(shapes, body, topology, &walls)?;
     let asked: Vec<f64> = walls.iter().map(|wall| wall.map_or(0.0, |[inside, outside]| inside + outside)).collect();
@@ -70,8 +79,13 @@ pub fn shell(shapes: &mut Shapes, body: &Body, topology: &Topology, step: &Shell
     let through = through(shapes, body, topology, step.open)?;
     let side =
         |open: f64, out: fn([f64; 2]) -> f64| -> Vec<f64> { walls.iter().map(|wall| wall.map_or(open, out)).collect() };
-    let outer = moved(shapes, body, topology, &side(0.0, |[_, outside]| outside))?;
-    let inner = moved(shapes, body, topology, &side(through, |[inside, _]| 0.0 - inside))?;
+    let open: Vec<bool> = walls.iter().map(Option::is_none).collect();
+    let [outside, inside] = [side(0.0, |[_, outside]| outside), side(through, |[inside, _]| 0.0 - inside)];
+    let mut skin = |out: &[f64]| match step.corners {
+        Corners::Sharp => moved(shapes, body, topology, out),
+        Corners::Round => rounded(shapes, body, topology, out, &open),
+    };
+    let [outer, inner] = [skin(&outside)?, skin(&inside)?];
     check(shapes, [&outer, &inner], &asked, &|face| name(shapes, topology, face))?;
     let Moved { body: inner, .. } = &inner;
     let tools: Vec<&Body> = std::iter::once(inner).chain(plugs.iter().map(|plug| &plug.body)).collect();
@@ -113,8 +127,9 @@ fn through(shapes: &Shapes, body: &Body, topology: &Topology, open: &[u32]) -> R
                 let t = edge.curve.start + (edge.curve.end - edge.curve.start) * part;
                 let [place, way, _] = edge.curve.curve.derivatives(t);
                 let (Some(own), Some(others)) = (normal(number, place), normal(other, place)) else { continue };
-                // The face walks its border with itself on the left
-                if own.cross(others).dot(if back { -way } else { way }) < 0.0 {
+                // The face walks its border with itself on the left. An edge can run against its curve
+                let against = edge.curve.end < edge.curve.start;
+                if own.cross(others).dot(if back != against { -way } else { way }) < 0.0 {
                     return Err(lacks(&format!("meets {} at an inward edge", name(shapes, topology, other as usize))));
                 }
             }

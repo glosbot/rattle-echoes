@@ -16,10 +16,17 @@
 //!
 //! `exact` describes the data. It is plain, and nothing here makes a mesh. What a user of it should know:
 //! - Lengths come in millimetres and angles in radians, whatever the file has.
-//! - Swept and turned curves become spline surfaces, and hyperbolas spline curves with weights: the same shape, exactly.
-//!   A swept surface reaches a little further than its face. Curves on surfaces (PCURVE) are not read.
+//! - Swept and turned curves become spline surfaces, and hyperbolas and parabolas spline curves with weights: the same
+//!   shape, exactly. A swept surface reaches a little further than its face. `Reading::curves_on_surfaces` asks for the
+//!   curves on surfaces (PCURVE), too.
+//! - What is no body stands in `Step::extra`: single curves and points, layers, materials, properties, dimensions and
+//!   tolerances. Each says to which part, face or edge it belongs.
+//! - A part whose place in the file mirrors or enlarges it becomes a product of its own that is mirrored or enlarged, so
+//!   that every place only turns and moves.
 //! - Edges end where their curve is nearest to the corner. `Body::gap` says how far apart the two are; files with
 //!   0.17 mm are known, and OpenCascade gives the corner the same tolerance there.
+//! - A solid whose faces all look into it is turned, and a surface body with more than two faces at an edge is read as
+//!   several. `Step::repairs` says so.
 //! - OpenCascade writes some faces with their borders the wrong way round. Neighbours prove which; these are turned and
 //!   listed in `Step::repairs`. A shell that does not close even so is an error.
 //! - A whole sphere has only a point as its border, or nothing. OpenCascade adds a seam there; this does not.
@@ -40,28 +47,46 @@
 //! ```
 
 mod assembly;
+mod attributes;
 mod borders;
-mod chart;
+mod bounded;
+pub(crate) mod chart;
+mod curve;
+mod damage;
 mod ends;
+mod extra;
 mod facets;
+mod laid;
 mod lines;
+mod mend;
+mod mirrored;
 mod own;
+pub mod pmi;
 mod reading;
-mod scene;
-mod seams;
+pub(crate) mod scene;
+pub(crate) mod seams;
 mod shape;
+mod single;
 mod slivers;
-mod spline;
+pub(crate) mod spline;
 mod start;
+mod surface;
 mod text;
 mod thin;
+mod trace;
 mod tree;
+mod twins;
 mod unit;
-mod write;
+pub(crate) mod write;
 
 pub use assembly::assembly;
+pub use extra::{Document, Extra, Layer, Material, Property, Shape, Single, Spot, Thing, Trace, Value};
+pub use mirrored::unmirrored;
+pub use pmi::Pmi;
+pub(crate) use scene::closed;
 pub use scene::{Made, bodies, model};
-pub use write::write;
+pub(crate) use tree::has_circle;
+pub use write::{write, write_with};
 
 use crate::Error;
 use crate::exact::{Color, Model};
@@ -84,8 +109,10 @@ pub struct Step {
     pub header: Header,
     /// The parts and their bodies, in millimetres.
     pub model: Model,
-    /// What the file has and `model` lacks, with its count: kinds of shapes that are not solids or surface bodies, such as
-    /// single curves. Empty for a file that was read completely.
+    /// What the file has beside its bodies.
+    pub extra: Extra,
+    /// What the file has and neither `model` nor `extra` holds, with its count: kinds of shapes that cannot be read, such
+    /// as triangles. Empty for a file that was read completely.
     pub left_out: BTreeMap<String, usize>,
     /// Faults of the file, each with its place: faces whose borders ran the wrong way round and were turned, and bodies
     /// whose edges end farther beside their corners than the file promises, see `exact::Body::gap`. Those stay as they
@@ -110,6 +137,18 @@ pub struct Header {
     pub accuracy: f64,
 }
 
+/// How a file is read. The default reads what `read` does.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Reading {
+    /// Reads the curves that a file has of its edges in the parameters of their surfaces into `Extra::traces`, too. It
+    /// takes longer.
+    pub curves_on_surfaces: bool,
+    /// Goes on behind a fault: a face or a body that cannot be read is left out and counted in `Step::left_out`, a solid
+    /// that is open becomes a surface body, and a file that ends too early is read as far as it goes. Each fault stands in
+    /// `Step::repairs`. Without this the first fault ends the reading with an error.
+    pub keep_going: bool,
+}
+
 /// Reads a whole file.
 ///
 /// An error names the line and the record: what is not STEP, damaged, a kind of surface or curve that this crate does not
@@ -119,16 +158,59 @@ pub struct Header {
 /// the file has it. `body::faces::body` checks it when it makes a solid of the faces. The ends of the edges are compared
 /// with their corners, see `exact::Body::gap` and `Step::repairs`.
 pub fn read(data: &[u8]) -> Result<Step, Error> {
-    let file = File::new(data)?;
-    let header = header(&file)?;
+    read_with(data, &Reading::default())
+}
+
+/// Reads a whole file as `want` says. See `read`.
+pub fn read_with(data: &[u8], want: &Reading) -> Result<Step, Error> {
+    read_as(data, want, true)
+}
+
+/// Reads a file whose bodies may be damaged, and hands them on as they are, for `body::heal`.
+///
+/// Other than in `read`, a border may have its edges in a wrong order or direction, a shell may name a face twice, and a
+/// solid may have an open shell or faces that do not agree about its outside. Such a body keeps `solid`, for that is what
+/// the file says, but its `Shell::closed` is false, and `Step::repairs` names it. No face is turned, and no edges become one.
+///
+/// `Reading::keep_going` is for the other wish: as much as can be read of a damaged file, with sound bodies only.
+pub fn read_damaged(data: &[u8]) -> Result<Step, Error> {
+    read_as(data, &Reading::default(), false)
+}
+
+fn read_as(data: &[u8], want: &Reading, strict: bool) -> Result<Step, Error> {
+    let mut repairs = Vec::new();
+    let file = if want.keep_going { File::as_far(data, &mut repairs)? } else { File::new(data)? };
+    let header = match header(&file) {
+        Ok(header) => header,
+        Err(error) if want.keep_going => {
+            repairs.push(error);
+            Header::default()
+        }
+        Err(error) => return Err(error),
+    };
     // Records can refer to each other so that a small file describes endless many faces. Real ones read most records once
     let left = 100_000 + 100 * file.size();
-    let mut reader =
-        Reader { file, colors: BTreeMap::new(), left_out: BTreeMap::new(), repairs: Vec::new(), accuracy: 0.0, left };
-    reader.colors = tree::colors(&mut reader)?;
-    let model = tree::model(&mut reader)?;
+    let mut reader = Reader {
+        file,
+        want: *want,
+        flat: false,
+        colors: BTreeMap::new(),
+        line_colors: BTreeMap::new(),
+        spots: BTreeMap::new(),
+        extra: Extra::default(),
+        left_out: BTreeMap::new(),
+        repairs,
+        accuracy: 0.0,
+        left,
+        strict,
+    };
+    tree::colors(&mut reader)?;
+    let mut model = tree::model(&mut reader)?;
+    attributes::read(&mut reader)?;
+    reader.extra.pmi = pmi::read(&mut reader)?;
+    mirrored::unmirrored(&mut model, &mut reader.extra)?;
     let header = Header { accuracy: reader.accuracy, ..header };
-    Ok(Step { header, model, left_out: reader.left_out, repairs: reader.repairs })
+    Ok(Step { header, model, extra: reader.extra, left_out: reader.left_out, repairs: reader.repairs })
 }
 
 fn header(file: &File) -> Result<Header, Error> {
@@ -146,14 +228,24 @@ fn header(file: &File) -> Result<Header, Error> {
 
 struct Reader<'a> {
     file: File<'a>,
+    want: Reading,
+    /// While a curve on a surface is read: its points have two numbers, and no units.
+    flat: bool,
     /// By the record that has the color: a body or a face.
     colors: BTreeMap<u64, Color>,
+    /// The same for curves and points.
+    line_colors: BTreeMap<u64, Color>,
+    /// What has become of a record: of a product definition, a body, a face, an edge, a corner, a curve or a point.
+    spots: BTreeMap<u64, Vec<Spot>>,
+    extra: Extra,
     left_out: BTreeMap<String, usize>,
     repairs: Vec<Error>,
     /// Of the least exact bodies, in millimetres.
     accuracy: f64,
     /// How many more bytes of records may be read, each as often as its record is.
     left: usize,
+    /// Bodies that do not close or hang together are refused.
+    strict: bool,
 }
 
 impl<'a> Reader<'a> {
@@ -166,8 +258,23 @@ impl<'a> Reader<'a> {
         Ok(record)
     }
 
+    /// Notes what has become of a record.
+    fn found(&mut self, id: u64, spot: Spot) {
+        self.spots.entry(id).or_default().push(spot);
+    }
+
     fn leave_out(&mut self, what: impl Into<String>) {
         *self.left_out.entry(what.into()).or_default() += 1;
+    }
+
+    /// When the reading goes on behind faults: counts what was lost and notes why. Otherwise the fault is an error.
+    fn excuse(&mut self, error: Error, what: &str) -> Result<(), Error> {
+        if !self.want.keep_going {
+            return Err(error);
+        }
+        self.leave_out(format!("{what}, damaged"));
+        self.repairs.push(error);
+        Ok(())
     }
 
     /// The three numbers of a point or a direction.
@@ -178,6 +285,7 @@ impl<'a> Reader<'a> {
         };
         match part.numbers(1)?[..] {
             [x, y, z] => Ok(Vec3::new(x, y, z)),
+            [x, y] if self.flat => Ok(Vec3::new(x, y, 0.0)),
             _ => Err(part.error(format!("a {kind} needs three numbers"))),
         }
     }
@@ -194,6 +302,13 @@ impl<'a> Reader<'a> {
 
     fn frame(&mut self, id: u64, units: &Units) -> Result<Frame, Error> {
         let record = self.record(id)?;
+        if self.flat
+            && let Some(part) = record.part("AXIS2_PLACEMENT_2D")
+        {
+            let origin = self.point(part.reference(1)?, units)?;
+            let x = if let Some(id) = text::reference(part.value(2)) { self.direction(id)? } else { Vec3::X };
+            return Frame::new(origin, Vec3::Z, x).ok_or_else(|| part.error("this place has no direction"));
+        }
         let Some(part) = record.part("AXIS2_PLACEMENT_3D") else {
             return Err(record.error(format!("this should be an AXIS2_PLACEMENT_3D, not a {}", record.kind())));
         };

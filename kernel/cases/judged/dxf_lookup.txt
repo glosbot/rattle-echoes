@@ -1,0 +1,269 @@
+# Written by judges/judge.py on 2026-12-30. Do not change it by hand.
+operation dxf_lookup
+about DXF lookup: the size of a dimension that is named by its words, and the place where two lines cross.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case width
+why A linear dimension along x.
+param file dims.dxf
+param words width
+param origin 0.0 0.0
+param scale 1.0
+kind numbers
+how openscad exact
+value opencascade size 0 30.0
+value openscad size 0 30.0
+value formula size 0 30.0
+end
+case upright
+why A linear dimension turned by 90 degrees.
+param file dims.dxf
+param words height
+param origin 0.0 0.0
+param scale 1.0
+kind numbers
+how openscad exact
+value opencascade size 0 10.000000000000002
+value openscad size 0 10.0
+value formula size 0 10.0
+end
+case slant
+why A linear dimension turned by 30 degrees.
+param file dims.dxf
+param words slant
+param origin 0.0 0.0
+param scale 1.0
+kind numbers
+how openscad exact
+value opencascade size 0 30.98076211353316
+value openscad size 0 30.980761528015137
+value formula size 0 30.980762113533157
+end
+case aligned
+why The distance of two points.
+param file dims.dxf
+param words diagonal
+param origin 0.0 0.0
+param scale 1.0
+kind numbers
+how openscad exact
+value opencascade size 0 50.0
+value openscad size 0 50.0
+value formula size 0 50.0
+end
+case aligned_scaled
+why A size is made larger by the scale and not moved by the origin.
+param file dims.dxf
+param words diagonal
+param origin 3.0 4.0
+param scale 2.5
+kind numbers
+how openscad exact
+value opencascade size 0 125.0
+value openscad size 0 125.0
+value formula size 0 125.0
+end
+case bore
+why A radius.
+param file dims.dxf
+param words bore
+param origin 0.0 0.0
+param scale 1.0
+kind numbers
+how openscad exact
+value opencascade size 0 7.0
+value openscad size 0 6.999999046325684
+value formula size 0 7.0
+end
+case boss
+why A diameter.
+param file dims.dxf
+param words boss
+param origin 0.0 0.0
+param scale 1.0
+kind numbers
+how openscad exact
+value opencascade size 0 12.0
+value openscad size 0 12.0
+value formula size 0 12.0
+end
+case opening
+why The angle between two lines, given in radians.
+param file dims.dxf
+param words opening
+param origin 0.0 0.0
+param scale 1.0
+kind numbers
+how openscad exact
+value opencascade size 0 0.7853981633974484
+value openscad size 0 0.7853981633974483
+value formula size 0 0.7853981633974483
+end
+case opening_scaled
+why An angle stays as it is whatever the scale.
+param file dims.dxf
+param words opening
+param origin 0.0 0.0
+param scale 3.0
+kind numbers
+how openscad exact
+value opencascade size 0 0.7853981633974484
+value openscad size 0 0.7853981633974483
+value formula size 0 0.7853981633974483
+end
+case outer
+why The point on the arc lies in the wider angle beside the two lines.
+param file dims.dxf
+param words outer
+param origin 0.0 0.0
+param scale 1.0
+kind numbers
+cannot openscad OpenSCAD 2021.01 gives the angle between the directions and passes over the point on the arc
+value opencascade size 0 2.356194490192345
+value formula size 0 2.356194490192345
+end
+case corner
+why The angle at a corner between the ways to two points.
+param file dims.dxf
+param words corner
+param origin 0.0 0.0
+param scale 1.0
+kind numbers
+cannot openscad OpenSCAD 2021.01 does not support an angular dimension of three points
+value opencascade size 0 1.5707963267948966
+value formula size 0 1.5707963267948966
+end
+case ordinate_x
+why How far a point lies from the zero point along x.
+param file dims.dxf
+param words ordx
+param origin 0.0 0.0
+param scale 1.0
+kind numbers
+how openscad exact
+value opencascade size 0 12.0
+value openscad size 0 12.0
+value formula size 0 12.0
+end
+case ordinate_y
+why How far a point lies from the zero point along y.
+param file dims.dxf
+param words ordy
+param origin 0.0 0.0
+param scale 1.0
+kind numbers
+how openscad exact
+value opencascade size 0 7.000000000000001
+value openscad size 0 6.999999046325684
+value formula size 0 7.0
+end
+case ordinate_off
+why The zero point is not the origin.
+param file dims.dxf
+param words offx
+param origin 0.0 0.0
+param scale 1.0
+kind numbers
+cannot openscad OpenSCAD 2021.01 gives the coordinate of the point and passes over the zero point
+value opencascade size 0 10.0
+value formula size 0 10.0
+end
+case by_layer
+why One name stands in two layers with other sizes: the layer says which.
+param file dims.dxf
+param words depth
+param origin 0.0 0.0
+param scale 1.0
+param layer other
+kind numbers
+how openscad exact
+value opencascade size 0 12.0
+value openscad size 0 12.0
+value formula size 0 12.0
+end
+case cross
+why Two lines that cross inside their ends.
+param file cross.dxf
+param origin 0.0 0.0
+param scale 1.0
+kind numbers
+how openscad exact
+value opencascade x 0 8.0
+value opencascade y 0 8.0
+value openscad x 0 8.0
+value openscad y 0 8.0
+value formula x 0 8.0
+value formula y 0 8.0
+end
+case cross_extended
+why Lines that have to be made longer to meet.
+param file cross_extended.dxf
+param origin 0.0 0.0
+param scale 1.0
+kind numbers
+how openscad exact
+value opencascade x 0 20.0
+value opencascade y 0 10.000000000000002
+value openscad x 0 20.0
+value openscad y 0 10.0
+value formula x 0 20.0
+value formula y 0 10.0
+end
+case cross_slant
+why Two slanted lines.
+param file cross_slant.dxf
+param origin 0.0 0.0
+param scale 1.0
+kind numbers
+how openscad exact
+value opencascade x 0 10.129032258064516
+value opencascade y 0 29.387096774193548
+value openscad x 0 10.129032135009766
+value openscad y 0 29.387096405029297
+value formula x 0 10.129032258064516
+value formula y 0 29.387096774193548
+end
+case cross_moved
+why The crossing comes with the origin and the scale.
+param file cross_extended.dxf
+param origin 5.0 -2.0
+param scale 2.0
+kind numbers
+how openscad exact
+value opencascade x 0 30.0
+value opencascade y 0 24.000000000000004
+value openscad x 0 30.0
+value openscad y 0 24.0
+value formula x 0 30.0
+value formula y 0 24.0
+end
+case no_such_name
+why No dimension has these words.
+param file dims.dxf
+param words missing
+kind refused
+refused nothing settles the answer
+cannot openscad OpenSCAD gives undef and a warning, which is no judgement
+end
+case two_sizes
+why Two dimensions with one name and other sizes, and no layer to choose.
+param file dims.dxf
+param words depth
+kind refused
+refused nothing settles the answer
+cannot openscad OpenSCAD gives undef and a warning, which is no judgement
+end
+case parallel
+why Two parallel lines cross nowhere.
+param file cross_parallel.dxf
+kind refused
+refused OpenCascade finds 0 crossings
+cannot openscad OpenSCAD gives undef and a warning, which is no judgement
+end
+case three_lines
+why Three lines do not say which crossing is meant.
+param file cross_three.dxf
+kind refused
+refused nothing settles the answer
+cannot openscad OpenSCAD gives undef and a warning, which is no judgement
+end

@@ -3,6 +3,8 @@
 
 //! Free forms by hand. The examples lie in the folders of the operations.
 
+mod tspline;
+
 use crate::{Group, Operation};
 
 pub(crate) const GROUP: Group = Group {
@@ -12,12 +14,12 @@ pub(crate) const GROUP: Group = Group {
         id: "tspline",
         folder: "tspline",
         name: "Sculpted bodies",
-        about: "",
-        built: &[],
-        missing: &[
+        about: tspline::ABOUT,
+        built: &[
             "control cage with smooth surface (subdivision): start shapes, pull, divide, crease, mirror",
             "as an exact body of spline faces",
         ],
-        examples: &[],
+        missing: &[],
+        examples: tspline::EXAMPLES,
     }],
 };

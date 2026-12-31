@@ -4,8 +4,30 @@
 //! Boxes, cylinders, cones, balls and rings.
 //!
 //! Sizes and places that are not finite, or 1e9 mm and more, are an argument error.
+//!
+//! The parts of round bodies are measured in a frame: its z is the axis, and angles count from its x axis, right-handed
+//! around z, in radians. A part of a whole turn is the whole body, without a seam. An angle that leaves less than
+//! 1e-6 mm of material or of gap at the widest place is refused.
 
-use crate::checks::{missing, sized};
+mod cone_slice;
+mod elliptical;
+mod half_space;
+mod pyramid;
+mod sphere_part;
+mod torus_slice;
+mod twisted;
+mod wedge;
+
+pub use cone_slice::cone_slice;
+pub use elliptical::elliptical_cone;
+pub use half_space::half_space;
+pub use pyramid::pyramid;
+pub use sphere_part::sphere_part;
+pub use torus_slice::{torus_part, torus_slice};
+pub use twisted::twisted_wedge;
+pub use wedge::{Wedge, wedge};
+
+use crate::checks::{finite, is_left_handed, sized};
 use crate::outline::SAME;
 use crate::turned::turned;
 use crate::{Axis, Extrude, extrude};
@@ -14,6 +36,9 @@ use geom::{Curve, Frame, Segment};
 use num::{Error, Result, Vec3};
 use sketch::Border;
 use std::f64::consts::{FRAC_PI_2, TAU};
+
+/// Angles this close to a whole turn, in radians, are one. `revolve` has the same limit.
+const WHOLE: f64 = 1e-9;
 
 /// One end of a cylinder or cone.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -57,12 +82,6 @@ pub fn cone(shapes: &mut Shapes, bottom: End, top: End) -> Result<Body> {
     turned(shapes, &around, &[polygon(&corners)], None, true)
 }
 
-/// The same over an ellipse: `major` points along its longer axis, the radii of the ends lie there, and `minor` is the
-/// shorter radius at the bottom. Its side will be a spline surface, because `geom` has no elliptical one. Missing.
-pub fn elliptical_cone(_shapes: &mut Shapes, _bottom: End, _top: End, _major: Vec3, _minor: f64) -> Result<Body> {
-    Err(missing("an elliptical cone"))
-}
-
 /// A ball. Its radius is above 1e-6 mm.
 pub fn sphere(shapes: &mut Shapes, centre: Vec3, radius: f64) -> Result<Body> {
     sized("a sphere", &[centre.x, centre.y, centre.z, radius])?;
@@ -82,6 +101,34 @@ pub fn torus(shapes: &mut Shapes, axis: &Axis, major: f64, minor: f64) -> Result
     let around = around.filter(|_| major - minor > SAME);
     let around = around.ok_or_else(|| Error::refused(format!("a torus with the radii {major} mm and {minor} mm")))?;
     turned(shapes, &around, &[vec![(0, circle(major, minor))]], None, true)
+}
+
+/// Refuses sizes that nobody can compute with, and frames that are no place for a solid. `what` begins the text.
+fn check(what: &str, place: &Frame, sizes: &[f64]) -> Result<()> {
+    let Vec3 { x, y, z } = place.origin;
+    sized(what, &[sizes, &[x, y, z]].concat())?;
+    if ![place.x, place.y, place.z].into_iter().all(finite) {
+        return Err(Error::argument(format!("{what} in a frame whose axes are not finite")));
+    }
+    if is_left_handed(place) {
+        return Err(Error::argument(format!("{what} in a left-handed frame would be turned inside out")));
+    }
+    Ok(())
+}
+
+/// The angles for `turned`: none for a whole turn. `radius` is the farthest place from the axis.
+fn turn(what: &str, angle: f64, radius: f64) -> Result<Option<(f64, f64)>> {
+    if !(angle * radius > SAME && angle < TAU + WHOLE) {
+        return Err(Error::refused(format!("{what} of {angle} radians; it must be above 0 and at most a turn")));
+    }
+    if angle > TAU - WHOLE {
+        return Ok(None);
+    }
+    let gap = (TAU - angle) * radius;
+    if gap <= SAME {
+        return Err(Error::refused(format!("{what} of {angle} radians, which leaves a gap of only {gap} mm")));
+    }
+    Ok(Some((0.0, angle)))
 }
 
 fn line(a: (f64, f64), b: (f64, f64)) -> Segment {

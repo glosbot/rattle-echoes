@@ -48,3 +48,37 @@ for name, content in [(b'IHDR', struct.pack('>IIBBBBB', WIDTH, HEIGHT, 8, 2, 0, 
     file += struct.pack('>I', len(content)) + name + content + struct.pack('>I', zlib.crc32(name + content))
 (pathlib.Path(sys.argv[1]) / 'ways.png').write_bytes(file)
 assert Image.open(pathlib.Path(sys.argv[1]) / 'ways.png').tobytes() == picture.convert('RGB').tobytes()
+
+# The other kinds, 11 x 10 dots each, made with Pillow 12 or later. tests/png.rs works out the same dots again
+folder = pathlib.Path(sys.argv[1])
+SIZE = (11, 10)
+places = [(x, y) for y in range(SIZE[1]) for x in range(SIZE[0])]
+
+picture = Image.new('1', SIZE)
+for x, y in places:
+    picture.putpixel((x, y), 1 if (x * y + x) % 3 == 0 else 0)
+picture.save(folder / 'bits.png')
+
+# A list of five colours, 4 bits for each dot, the first two partly clear
+picture = Image.new('P', SIZE)
+picture.putpalette([255, 0, 0, 0, 255, 0, 0, 0, 255, 9, 8, 7, 200, 100, 50])
+for x, y in places:
+    picture.putpixel((x, y), (x + 2 * y) % 5)
+picture.save(folder / 'list.png', bits=4, transparency=bytes([0, 128]))
+
+picture = Image.new('I;16', SIZE)
+for x, y in places:
+    picture.putpixel((x, y), (x * 6007 + y * 257 * 3) % 65536)
+picture.save(folder / 'deep.png')
+
+# Pillow reads interlaced pictures and writes none, so this one is put together here after section 8.2
+data = b''
+for x0, y0, right, down in [(0, 0, 8, 8), (4, 0, 8, 8), (0, 4, 4, 8), (2, 0, 4, 4), (0, 2, 2, 4), (1, 0, 2, 2), (0, 1, 1, 2)]:
+    for y in range(y0, SIZE[1], down):
+        row = bytes(v for x in range(x0, SIZE[0], right) for v in (x * 23, y * 25, (x + y) * 12))
+        data += b'\0' + row if row else b''
+file = b'\x89PNG\r\n\x1a\n'
+for name, content in [(b'IHDR', struct.pack('>IIBBBBB', *SIZE, 8, 2, 0, 0, 1)), (b'IDAT', zlib.compress(data)), (b'IEND', b'')]:
+    file += struct.pack('>I', len(content)) + name + content + struct.pack('>I', zlib.crc32(name + content))
+(folder / 'laced.png').write_bytes(file)
+assert Image.open(folder / 'laced.png').convert('RGB').tobytes() == bytes(v for x, y in places for v in (x * 23, y * 25, (x + y) * 12))

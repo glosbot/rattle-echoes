@@ -90,6 +90,12 @@ impl Scene<'_> {
         if self.items.is_empty() {
             return wrong(self.name, "there is nothing to write");
         }
+        for look in &self.looks {
+            let [r, g, b] = look.color.rgb;
+            if ![r, g, b, look.color.opacity, look.metalness, look.roughness].iter().all(|x| x.is_finite()) {
+                return wrong(&look.color.name, "a number of this look is not a number");
+            }
+        }
         for part in &self.parts {
             part.check(self.looks.len())?;
         }

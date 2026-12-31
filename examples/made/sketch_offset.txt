@@ -11,7 +11,7 @@ NOTE  sketch_offset_cookie_cutter | Raisin of radius 2.2 mm 30.410617 mm³, expe
 NOTE  sketch_offset_cookie_cutter | Thickness of the cutting wall 1.000000 mm, expected 1.000000
 NOTE  sketch_offset_cookie_cutter | Width of the rim 4.000000 mm, expected 4.000000
 OK    sketch_offset_garden_pond | Lawn | result solid, 30180.247719 mm3, 16443.185789 mm2, 10 faces, 24 edges
-OK    sketch_offset_garden_pond | Curves as drawn | mark solid, 68.052391 mm3, 453.682621 mm2, 2 faces, 0 edges
+OK    sketch_offset_garden_pond | Curves as drawn | mark solid, 68.052400 mm3, 453.682687 mm2, 2 faces, 0 edges
 OK    sketch_offset_garden_pond | Water | result solid, 3162.339229 mm3, 4577.481492 mm2, 4 faces, 4 edges
 OK    sketch_offset_garden_pond | Stone edge of the pond | result solid, 2742.718413 mm3, 2938.626871 mm2, 4 faces, 4 edges
 OK    sketch_offset_garden_pond | Gravel path | result solid, 1120.913960 mm3, 2690.193505 mm2, 4 faces, 4 edges
@@ -55,14 +55,14 @@ NOTE  sketch_offset_open_theatre | Row 1 from the wall 6.000000 mm, expected 6.0
 NOTE  sketch_offset_open_theatre | Row 2 from the wall 12.000000 mm, expected 12.000000
 NOTE  sketch_offset_open_theatre | Row 3 from the wall 18.000000 mm, expected 18.000000
 OK    sketch_offset_marble_lanes | Board without lanes | before solid, 41992.778684 mm3, 12751.787566 mm2, 10 faces, 24 edges
-OK    sketch_offset_marble_lanes | Middle lines as drawn | mark solid, 74.687053 mm3, 376.451161 mm2, 9 faces, 6 edges
+OK    sketch_offset_marble_lanes | Middle lines as drawn | mark solid, 74.687053 mm3, 376.451180 mm2, 9 faces, 6 edges
 OK    sketch_offset_marble_lanes | What cuts the lanes | tool solid, 6668.475955 mm3, 4671.267888 mm2, 22 faces, 48 edges
-OK    sketch_offset_marble_lanes | Board | result solid, 36806.186275 mm3, 14079.843740 mm2, 29 faces, 72 edges
+OK    sketch_offset_marble_lanes | Board | result solid, 36806.186274 mm3, 14079.843740 mm2, 29 faces, 72 edges
 OK    sketch_offset_marble_lanes | Flat ends: floor | result solid, 356.604345 mm3, 985.156273 mm2, 6 faces, 12 edges
 OK    sketch_offset_marble_lanes | Round ends: floor | result solid, 407.498146 mm3, 1120.610243 mm2, 6 faces, 12 edges
 OK    sketch_offset_marble_lanes | Square ends: floor | result solid, 421.404345 mm3, 1161.556273 mm2, 10 faces, 24 edges
 OK    sketch_offset_marble_lanes | Marbles | result solid, 745.424538 mm3, 573.403491 mm2, 3 faces, 0 edges
-NOTE  sketch_offset_marble_lanes | Wood that the lanes take away 5186.592409 mm³, expected 5186.592406
+NOTE  sketch_offset_marble_lanes | Wood that the lanes take away 5186.592410 mm³, expected 5186.592406
 NOTE  sketch_offset_marble_lanes | Area of the Flat lane 445.755431 mm², expected 445.755431
 NOTE  sketch_offset_marble_lanes | Area of the Round lane 509.372683 mm², expected 509.372682
 NOTE  sketch_offset_marble_lanes | Area of the Square lane 526.755431 mm², expected 526.755431

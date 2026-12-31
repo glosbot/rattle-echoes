@@ -10,6 +10,30 @@ use geom::{Curve, Frame, Segment};
 use num::{Error, Result, Vec2, Vec3};
 use std::f64::consts::{FRAC_PI_2, TAU};
 
+/// Nothing in a flat area lies farther from the origin than this, in millimetres: beyond it the sums lose their meaning.
+const REACH: f64 = 1e9;
+
+/// Refuses a curve with a number that is none or beyond [`REACH`], and a spline whose knots, points and weights do not
+/// fit each other. Everything else expects a curve that passes.
+pub fn sound(segment: &Segment) -> Result<()> {
+    let near = |p: Vec3| p.x.abs() <= REACH && p.y.abs() <= REACH && p.z.abs() <= REACH;
+    let size = |r: f64| r.abs() <= REACH;
+    let fits = match &segment.curve {
+        Curve::Line { origin, direction } => near(*origin) && near(*direction),
+        Curve::Circle { frame, radius } => near(frame.origin) && size(*radius),
+        Curve::Ellipse { frame, major, minor } => near(frame.origin) && size(*major) && size(*minor),
+        Curve::Spline(spline) => {
+            spline.check().map_err(|wrong| Error::refused(format!("a spline in a flat area: {wrong}")))?;
+            spline.points.iter().all(|&p| near(p))
+        }
+    };
+    if fits && size(segment.start) && size(segment.end) {
+        Ok(())
+    } else {
+        Err(Error::refused(format!("a curve in a flat area is infinite, not a number or beyond {REACH:e} mm")))
+    }
+}
+
 /// A piece of a curve, walked from `start` to `end`. The functions that look for a parameter want start <= end.
 #[derive(Clone, Copy, Debug)]
 pub struct Flat<'a> {
@@ -67,6 +91,7 @@ fn upright(v: Vec2) -> Vec3 {
 /// The same segment exactly in the plane z = 0, with start <= end whichever way it ran. One that leaves this plane by
 /// more than `touch` is refused.
 pub fn level(segment: &Segment, touch: f64) -> Result<Segment> {
+    sound(segment)?;
     let (mut start, mut end) = (segment.start.min(segment.end), segment.start.max(segment.end));
     if !(start.is_finite() && end.is_finite()) {
         return Err(Error::refused("a curve in a flat area is infinite or not a number"));

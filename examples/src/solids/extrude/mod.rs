@@ -7,6 +7,9 @@ mod cafe_sign;
 mod machine_frame;
 mod pavilion;
 mod sandcastle;
+mod twisted_gears;
+mod twisted_tower;
+mod twisted_vase;
 mod wall_lamp;
 
 use crate::Example;
@@ -18,8 +21,16 @@ use echoes_kernel::{
 pub(super) const ABOUT: &str = "Pushes a flat outline along a direction and makes a body of it: to a distance, up to a face \
                                 or another body, straight or with leaning sides.";
 
-pub(super) const EXAMPLES: &[Example] =
-    &[machine_frame::EXAMPLE, sandcastle::EXAMPLE, cafe_sign::EXAMPLE, pavilion::EXAMPLE, wall_lamp::EXAMPLE];
+pub(super) const EXAMPLES: &[Example] = &[
+    machine_frame::EXAMPLE,
+    sandcastle::EXAMPLE,
+    cafe_sign::EXAMPLE,
+    pavilion::EXAMPLE,
+    wall_lamp::EXAMPLE,
+    twisted_gears::EXAMPLE,
+    twisted_vase::EXAMPLE,
+    twisted_tower::EXAMPLE,
+];
 
 /// An extrusion that says nothing yet. The designs name only what is different from it.
 const PLAIN: Extrusion = Extrusion {

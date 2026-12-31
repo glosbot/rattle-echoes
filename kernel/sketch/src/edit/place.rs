@@ -4,6 +4,8 @@
 //! Curves in another place: moved, turned, mirrored, scaled and stretched, as copies or themselves.
 
 use super::piece::Run;
+use crate::drawing::sound;
+use crate::plane::{REACH, given};
 use crate::solver::Entity;
 use crate::{Curve, CurveKind, Drawing};
 use geom::{Frame, Segment};
@@ -69,6 +71,7 @@ pub fn copy(drawing: &mut Drawing, what: &[Entity], by: &Matrix) -> Result<Copie
         let number = if (new - old).length() <= SAME { point } else { drawing.point(new) };
         copies.points.push((point, number));
     }
+    let first = drawing.curves.len();
     for (number, mut kind) in curves {
         renumber(&mut kind, |point| copies.points.iter().find(|(own, _)| *own == point).map_or(point, |copy| copy.1));
         let construction = drawing.curves[number as usize].construction;
@@ -76,14 +79,16 @@ pub fn copy(drawing: &mut Drawing, what: &[Entity], by: &Matrix) -> Result<Copie
         copies.curves.push((number, drawing.curves.len() as u32 - 1));
     }
     copies.points.retain(|(own, copy)| own != copy);
-    drop_unused(drawing, what, &mut copies);
+    drop_unused(drawing, what, &mut copies, first);
     Ok(copies)
 }
 
 /// Copies of the inner points of a spline that has become an exact curve hang on nothing.
-fn drop_unused(drawing: &mut Drawing, what: &[Entity], copies: &mut Copies) {
+fn drop_unused(drawing: &mut Drawing, what: &[Entity], copies: &mut Copies, first: usize) {
+    // Only the new curves can hang on a new point. To look through all of them makes a long pattern quadratic.
+    let used: Vec<u32> = drawing.curves[first..].iter().flat_map(|curve| curve.kind.points()).collect();
     copies.points.retain(|&(own, copy)| {
-        let stays = drawing.uses(copy) > 0 || what.contains(&Entity::Point(own as usize));
+        let stays = own == copy || used.contains(&copy) || what.contains(&Entity::Point(own as usize));
         if !stays {
             drawing.gone.push(copy);
         }
@@ -156,6 +161,21 @@ fn drawn(drawing: &Drawing, what: &[Entity], by: &Matrix) -> Result<Vec<(u32, Cu
             && curves.iter().all(|(known, _)| *known as usize != number)
         {
             curves.push((number as u32, changed(drawing, number as u32, by)?));
+        }
+    }
+    // Nothing may land where nothing can be drawn.
+    for point in named(drawing, what)? {
+        given(by.point(drawing.points[point as usize]))?;
+    }
+    for (number, kind) in &curves {
+        let fits = match kind {
+            CurveKind::Circle { radius, .. } => *radius <= REACH,
+            CurveKind::Ellipse { major, minor, .. } => major.length() <= REACH && *minor <= REACH,
+            CurveKind::Exact { curve, .. } => sound(*number, curve.clone()).is_ok(),
+            _ => true,
+        };
+        if !fits {
+            return Err(Error::refused(format!("curve {number} would reach beyond {REACH:e} mm")));
         }
     }
     Ok(curves)

@@ -6,7 +6,10 @@
 use super::{missing, shared, volume};
 use crate::draw::{block, rod};
 use crate::{Example, Look, Setting, Stage, Values};
-use echoes_kernel::{Body, Result, Vec3, join, measure};
+use echoes_kernel::{
+    Body, Matrix, Result, Vec3, join, measure,
+    measures::{ClashKind, ClashOptions, clashes},
+};
 use std::f64::consts::PI;
 
 pub(super) const EXAMPLE: Example = Example {
@@ -14,10 +17,11 @@ pub(super) const EXAMPLE: Example = Example {
     name: "Pipes that clash in a building",
     about: "The corner of a cellar, one to twenty: water pipes, a drain, an air duct and a steel beam under the ceiling, each \
             drawn by somebody else. Before they are built, the operation takes them two by two and asks for their common \
-            room. Whatever is red has to be drawn anew.",
+            room. Whatever is red has to be drawn anew. The whole list can also be asked at once, and then it names the \
+            pairs that come too near as well.",
     look_at: "All parts are clear, so that the red clashes shine through. Move the drain, the duct or the riser until \
               nothing is red any more.",
-    variants: &["common room of two solids, with its volume"],
+    variants: &["common room of two solids, with its volume", "clashes of a whole assembly"],
     settings: &[
         Setting::length("drain", "Height of the drain", 84.0, 60.0, 100.0),
         Setting::length("riser", "Riser, from the wall", 34.0, 20.0, 60.0),
@@ -27,6 +31,8 @@ pub(super) const EXAMPLE: Example = Example {
     build,
 };
 
+/// Parts nearer to each other than this leave no room for a hand or for insulation, in mm.
+const NEAR: f64 = 10.0;
 /// The cellar: length, depth and height.
 const ROOM: Vec3 = Vec3::new(200.0, 120.0, 140.0);
 
@@ -68,7 +74,7 @@ fn build(stage: &mut Stage, values: &Values) -> Result<()> {
     ];
 
     stage.step("Ask every pair", "Six parts are fifteen pairs. Each answer is a body with its volume, or nothing.");
-    let (mut clashes, mut total, mut expected) = (Vec::new(), 0.0, 0.0);
+    let (mut rooms, mut total, mut expected) = (Vec::new(), 0.0, 0.0);
     for (number, (name, _, one)) in parts.iter().enumerate() {
         for (other, _, two) in &parts[..number] {
             let Some(room) = shared(&stage.shapes, one, two)? else { continue };
@@ -79,11 +85,23 @@ fn build(stage: &mut Stage, values: &Values) -> Result<()> {
             }
             total += size;
             expected += missing(&stage.shapes, one, two)?;
-            clashes.push((format!("{name} in {}", other.to_lowercase()), room));
+            rooms.push((format!("{name} in {}", other.to_lowercase()), room));
         }
     }
-    stage.note("Clashes", clashes.len() as f64, "");
+    stage.note("Clashes", rooms.len() as f64, "");
     stage.proof("All common rooms, beside what is lost when the pairs are joined", total, "mm³", expected);
+
+    let (list, options) =
+        (parts.iter().map(|part| (&part.2, Matrix::IDENTITY)), ClashOptions { clearance: NEAR, touching: false });
+    let (mut at_once, mut near) = (0.0, 0);
+    for clash in clashes(&stage.shapes, &list.collect::<Vec<_>>(), options)? {
+        match clash.kind {
+            ClashKind::Overlap { volume, .. } => at_once += volume,
+            _ => near += 1,
+        }
+    }
+    stage.proof("The same rooms when the whole list is asked at once", at_once, "mm³", total);
+    stage.note("Pairs that do not clash but are nearer than 10 mm", f64::from(near), "");
     let water = measure(&stage.shapes, &parts[0].2)?.volume;
     stage.proof("Volume of a water pipe", water, "mm³", PI * r * r * (ROOM.x - 1.0));
 
@@ -91,7 +109,7 @@ fn build(stage: &mut Stage, values: &Values) -> Result<()> {
     for (name, look, body) in parts {
         stage.show(name, look, body)?;
     }
-    for (name, room) in clashes {
+    for (name, room) in rooms {
         stage.show(name, Look::Red, room)?;
     }
     Ok(())

@@ -6,7 +6,7 @@
 use super::join::seamless;
 use super::piece::{Run, WHOLE, nearest_on};
 use crate::Drawing;
-use crate::plane::TOUCH;
+use crate::plane::{TOUCH, given};
 use crate::solver::Entity;
 use geom::crossing::curve_and_curve;
 use geom::{Curve, Segment};
@@ -29,6 +29,7 @@ pub struct Cut {
 ///
 /// Refused: a reference curve, and a place where two parts meet, because it does not say which of them goes.
 pub fn trim(drawing: &mut Drawing, curve: u32, near: Vec3) -> Result<Cut> {
+    given(near)?;
     let run = Run::to_change(drawing, curve)?;
     let cuts = cuts(drawing, &run)?;
     let own = nearest_on(&run.segment, near);
@@ -89,6 +90,7 @@ pub fn break_up(drawing: &mut Drawing, curve: u32) -> Result<Cut> {
 /// Breaks a curve at the place that is nearest to `at`. A closed one becomes an open one that begins and ends there.
 /// Refused at the ends of a curve.
 pub fn split(drawing: &mut Drawing, curve: u32, at: Vec3) -> Result<Cut> {
+    given(at)?;
     let run = Run::to_change(drawing, curve)?;
     let t = nearest_on(&run.segment, at);
     let place = run.point(t);
@@ -264,6 +266,7 @@ pub fn extend_to(drawing: &mut Drawing, curve: u32, to: Vec3) -> Result<u32> {
 }
 
 fn open(drawing: &Drawing, curve: u32, near: Vec3) -> Result<(Run, bool)> {
+    given(near)?;
     let run = Run::to_change(drawing, curve)?;
     if run.closed || run.ends.is_none() {
         return Err(Error::refused("a curve that goes around has no end that could go on"));

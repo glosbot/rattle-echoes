@@ -14,7 +14,7 @@ mod search;
 pub use centres::centres;
 pub use lines::{LineDemand, Tangent, lines};
 
-use crate::plane::{TOUCH, is_level};
+use crate::plane::{REACH, TOUCH, given, is_level};
 use geom::{Curve, Segment};
 use num::{Error, Result, Vec3};
 use std::f64::consts::TAU;
@@ -176,7 +176,7 @@ fn things(demands: &[Demand]) -> Result<(Vec<(usize, Thing)>, f64)> {
             }
             Demand::Passes(p) | Demand::Centre(p) => Some(*p),
             Demand::Radius(radius) => {
-                if !(*radius > 0.0 && radius.is_finite()) {
+                if !(*radius > 0.0 && *radius <= REACH) {
                     return Err(Error::refused(format!("a circle has the radius {radius}")));
                 }
                 None
@@ -206,9 +206,7 @@ fn things(demands: &[Demand]) -> Result<(Vec<(usize, Thing)>, f64)> {
 
 /// All things have to lie at one height.
 fn level(height: &mut Option<f64>, p: Vec3) -> Result<()> {
-    if !(p.x.is_finite() && p.y.is_finite() && p.z.is_finite()) {
-        return Err(Error::refused("a place is not a number"));
-    }
+    given(p)?;
     if (p.z - *height.get_or_insert(p.z)).abs() > TOUCH {
         return Err(Error::missing("touching curves at different heights", "sketch"));
     }

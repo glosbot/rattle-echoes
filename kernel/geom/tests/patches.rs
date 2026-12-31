@@ -442,3 +442,32 @@ fn surfaces_at_a_distance() {
     };
     assert!(offset(&Surface::Spline(Arc::new(roof)), 1.0, 1e-6).unwrap_err().text.contains("kink"));
 }
+
+/// A fitted curve can have pieces 1e-11 of its length long, each end with all the knots that a kink has. In a surface beside
+/// a curve without them they go, and the curve stays.
+#[test]
+fn a_curve_with_hair_short_pieces_becomes_a_border() {
+    let bow = |t: f64| Vec3::new(10.0 * t, 0.0, 3.0 * t * (1.0 - t));
+    let hair = 1e-11;
+    let stops = [0.0, hair, 0.5, 0.5 + hair, 1.0 - hair, 1.0];
+    // Pieces of degree 3 through the parabola, each with its own four points
+    let slope = |t: f64| Vec3::new(10.0, 0.0, 3.0 - 6.0 * t);
+    let (mut knots, mut points) = (vec![0.0], vec![bow(0.0)]);
+    for ends in stops.windows(2) {
+        let third = (ends[1] - ends[0]) / 3.0;
+        points.extend([bow(ends[0]) + slope(ends[0]) * third, bow(ends[1]) - slope(ends[1]) * third, bow(ends[1])]);
+        knots.extend([ends[0]; 3]);
+    }
+    knots.extend([1.0; 4]);
+    let curve = Spline { degree: 3, knots, points, weights: Vec::new() };
+    let one = Segment { curve: Curve::Spline(curve.into()), start: 0.0, end: 1.0 };
+    let two = Segment { curve: Curve::Line { origin: Vec3::Y * 5.0, direction: Vec3::X }, start: 0.0, end: 10.0 };
+    for (near, far) in [(&one, &two), (&two, &one)] {
+        let made = ruled(near, far, Pairing::Parameter).expect("a ruled surface");
+        for i in 0..=100 {
+            let t = f64::from(i) / 100.0;
+            let v = if std::ptr::eq(near, &one) { 0.0 } else { 1.0 };
+            assert!((made.point(t, v) - bow(t)).length() < 1e-9, "{t}: {:?}", made.point(t, v));
+        }
+    }
+}

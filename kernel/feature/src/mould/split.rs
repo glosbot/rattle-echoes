@@ -4,17 +4,20 @@
 //! Faces divided along the line that somebody sees as their outline.
 
 use super::silhouette::silhouettes;
-use crate::checks::{finite, missing};
+use crate::checks::{finite, known, missing};
 use crate::draft::divide::divide;
 use crate::draft::net::Net;
 use body::measure::Patch;
 use body::{Body, Border, Shapes, Topology};
-use geom::{Segment, Surface};
+use geom::{Curve, Segment, Surface};
 use num::{Error, Result, Vec3};
 use std::collections::BTreeMap;
 
 /// A corner of the triangles that is this close to a line lies on it, in millimetres.
 const ON: f64 = 2e-6;
+
+/// Chords of a spline line this close to it say which places cannot lie on it, in millimetres.
+const CHORDS: f64 = 0.01;
 
 /// Divides faces of a solid along their silhouette: the line where their normal stands across `pull`. In front of it a face
 /// looks along the pull, behind it against it. The shape stays the same, but the part behind becomes a face of its own.
@@ -33,6 +36,7 @@ pub fn split_silhouette(
     faces: &[u32],
     pull: Vec3,
 ) -> Result<Body> {
+    known(shapes, Some(body), Some(topology))?;
     let pull = pull.unit().filter(|pull| finite(*pull));
     let pull = pull.ok_or_else(|| Error::refused("a silhouette needs a direction to look along"))?;
     if !body.solid || body.mesh.triangles.is_empty() {
@@ -121,9 +125,13 @@ fn apart(shapes: &mut Shapes, body: &mut Body, surface: u32, lines: &[Segment], 
     let mut steps: Vec<[u32; 2]> = Vec::new();
     for line in lines {
         let place = |t: f64| line.curve.point(t);
+        let chords = Chords::new(line)?;
         let mut on: Vec<(f64, u32)> = Vec::new();
         for point in &points {
             let p = mesh.points[*point as usize];
+            if chords.as_ref().is_some_and(|chords| !chords.near(p)) {
+                continue;
+            }
             let t = line.nearest(p);
             if (place(t) - p).length() < ON {
                 on.push((t, *point));
@@ -200,4 +208,45 @@ fn apart(shapes: &mut Shapes, body: &mut Body, surface: u32, lines: &[Segment], 
     let lines = lines.iter().map(|line| Border { surfaces: [surface, number], curve: line.clone() });
     shapes.borders.extend(lines);
     Ok(())
+}
+
+/// How many chords share one box.
+const RUN: usize = 16;
+
+/// A spline line as chords in boxes. The nearest place on a long spline takes a tenth of a millisecond to find, and most
+/// corners of a surface are far from every line.
+struct Chords {
+    /// Each run of chords: the corners of its box, widened by the reach, and the ends of the chords.
+    runs: Vec<(Vec3, Vec3, Vec<Vec3>)>,
+}
+
+impl Chords {
+    /// None for lines whose nearest place is quick to find.
+    fn new(line: &Segment) -> Result<Option<Chords>> {
+        if !matches!(line.curve, Curve::Spline(_)) {
+            return Ok(None);
+        }
+        let ends: Vec<Vec3> = line.facets(CHORDS, &[])?.into_iter().map(|t| line.curve.point(t)).collect();
+        let reach = Vec3::new(2.0 * CHORDS, 2.0 * CHORDS, 2.0 * CHORDS);
+        let run = |first: usize| {
+            let own = ends[first..ends.len().min(first + RUN + 1)].to_vec();
+            let low = own.iter().fold(own[0], |a, b| Vec3::new(a.x.min(b.x), a.y.min(b.y), a.z.min(b.z)));
+            let high = own.iter().fold(own[0], |a, b| Vec3::new(a.x.max(b.x), a.y.max(b.y), a.z.max(b.z)));
+            (low - reach, high + reach, own)
+        };
+        Ok(Some(Chords { runs: (0..ends.len().saturating_sub(1)).step_by(RUN).map(run).collect() }))
+    }
+
+    /// Whether a place can lie on the line: it is within twice the sag of one of the chords.
+    fn near(&self, p: Vec3) -> bool {
+        let close = |pair: &[Vec3]| {
+            let way = pair[1] - pair[0];
+            let along = if way.dot(way) > 0.0 { ((p - pair[0]).dot(way) / way.dot(way)).clamp(0.0, 1.0) } else { 0.0 };
+            (p - pair[0] - way * along).length() <= 2.0 * CHORDS
+        };
+        let inside = |low: Vec3, high: Vec3| {
+            p.x >= low.x && p.y >= low.y && p.z >= low.z && p.x <= high.x && p.y <= high.y && p.z <= high.z
+        };
+        self.runs.iter().any(|(low, high, ends)| inside(*low, *high) && ends.windows(2).any(close))
+    }
 }

@@ -1,7 +1,7 @@
 OK    revolve_carafe | Tray | result solid, 526484.912187 mm3, 115611.536166 mm2, 6 faces, 5 edges
 OK    revolve_carafe | Carafe | result solid, 76969.936007 mm3, 51601.212644 mm2, 13 faces, 33 edges
 OK    revolve_carafe | Wine | result solid, 227968.558032 mm3, 22763.732550 mm2, 5 faces, 9 edges
-OK    revolve_carafe | Collar | result solid, 3300.395712 mm3, 2242.738547 mm2, 2 faces, 2 edges
+OK    revolve_carafe | Collar | result solid, 3300.395712 mm3, 2242.738549 mm2, 2 faces, 2 edges
 OK    revolve_carafe | Stopper | result solid, 18332.214763 mm3, 4524.837402 mm2, 6 faces, 5 edges
 OK    revolve_carafe | Glass 1 | result solid, 15991.437940 mm3, 19441.981061 mm2, 9 faces, 8 edges
 OK    revolve_carafe | Glass 2 | result solid, 15991.437940 mm3, 19441.981061 mm2, 9 faces, 8 edges
@@ -55,12 +55,12 @@ OK    revolve_desk | Phone | result solid, 71034.291735 mm3, 18742.743158 mm2, 1
 OK    revolve_desk | Lamp foot | result solid, 9757.397287 mm3, 4119.545335 mm2, 3 faces, 2 edges
 OK    revolve_desk | Post | result solid, 1201.219367 mm3, 1122.428223 mm2, 3 faces, 2 edges
 OK    revolve_desk | Bulb | result solid, 2144.660585 mm3, 804.247719 mm2, 1 faces, 0 edges
-OK    revolve_desk | Shade | result surface, 0.000000 mm3, 5142.767662 mm2, 1 faces, 2 edges
+OK    revolve_desk | Shade | result surface, 0.000000 mm3, 5142.767661 mm2, 1 faces, 2 edges
 NOTE  revolve_desk | Volume of the back bend 384.845100 mm³, expected 384.845100
 NOTE  revolve_desk | Volume of the top bend 780.685774 mm³, expected 780.685774
 NOTE  revolve_desk | Volume of the front bend 494.800843 mm³, expected 494.800843
 NOTE  revolve_desk | Volume of the stand 46180.360965 mm³, expected 46180.360965
-NOTE  revolve_desk | Area of the shade 5142.767662 mm², expected 5142.767661
+NOTE  revolve_desk | Area of the shade 5142.767661 mm², expected 5142.767661
 OK    revolve_fruit | Board | result solid, 658279.644737 mm3, 120581.238597 mm2, 10 faces, 24 edges
 OK    revolve_fruit | The arc of the lemon, a whole turn | before solid, 122668.958769 mm3, 12184.830670 mm2, 1 faces, 0 edges
 OK    revolve_fruit | Lemon, piece 1 | result solid, 24557.175964 mm3, 5846.140250 mm2, 6 faces, 12 edges
@@ -90,13 +90,7 @@ NOTE  revolve_fruit | All pieces of the apple 215661.126893 mm³, expected 21566
 NOTE  revolve_fruit | Depth of its hollow 3.913207 mm
 NOTE  revolve_fruit | Volume of the quarter of the lemon 30696.469955 mm³, expected 30696.469955
 NOTE  revolve_fruit | Volume of the quarter of the apple 53915.281723 mm³, expected 53915.281723
-STEP  revolve_fruit | Apple, piece 1: other programs read 1 faces as another part of their surface, the first at 85.4689, 109.4344, 39.0000: the body has 3731.4325 mm² for them instead of 7308.2207 mm²
-STEP  revolve_fruit | Apple, piece 2: no place for a seam on 1 faces, the first at 38.3238, 119.4554, 39.0000; other programs can take them for another part of their surface
-STEP  revolve_fruit | Apple, piece 3: other programs read 1 faces as another part of their surface, the first at 14.2246, 77.7143, 39.0000: the body has 3731.4325 mm² for them instead of 7308.2207 mm²
-STEP  revolve_fruit | Apple, piece 4: no place for a seam on 1 faces, the first at 46.4756, 41.8959, 39.0000; other programs can take them for another part of their surface
-STEP  revolve_fruit | Apple, piece 5: other programs read 1 faces as another part of their surface, the first at 97.8283, 45.0562, 39.0000: the body has 3731.4325 mm² for them instead of 7308.2207 mm²
-STEP  revolve_fruit | Quarter of the apple: no place for a seam on 1 faces, the first at 55.0000, -48.0000, 12.0000; other programs can take them for another part of their surface
-EQUAL   revolve_carafe | 8 solids, 903360.540934 mm3, 240038.834298 mm2
+EQUAL   revolve_carafe | 8 solids, 903369.009038 mm3, 240039.987228 mm2
 EQUAL   revolve_desk | 5 solids, 130317.929940 mm3, 57315.310630 mm2
 EQUAL   revolve_fruit | 14 solids, 1081481.659754 mm3, 201217.771921 mm2
 EQUAL   revolve_kettle | 10 solids, 2068759.790527 mm3, 232325.514793 mm2

@@ -6,7 +6,8 @@
 use super::meet::Groups;
 use num::{Vec2, side_of_line};
 use std::cmp::Ordering::{Equal, Greater, Less};
-use std::collections::VecDeque;
+use std::cmp::Reverse;
+use std::collections::{BinaryHeap, VecDeque};
 
 /// A piece of border between two points. The area lies to its left, `count` times; a negative count is a border that
 /// runs the other way. With 0 it is a wall inside: the triangles on both sides have it as an edge.
@@ -22,8 +23,8 @@ type Triangles = Vec<([u32; 3], i32)>;
 
 /// At every point as many borders must arrive as leave, counted with `count`. Each pair of points has one border.
 ///
-/// If borders cross each other, the triangles still use every border exactly, but some of them overlap. Then the answer
-/// is false.
+/// If borders cross each other, the triangles still use every border exactly, but some of them overlap, only near the
+/// borders that cross. Then the answer is false.
 pub fn fill_or_overlap(points: &[Vec2], borders: &[Border]) -> (Triangles, bool) {
     if let [a, b, c] = borders
         && let Some(t) = single(a, b, c)
@@ -43,6 +44,7 @@ pub fn fill_or_overlap(points: &[Vec2], borders: &[Border]) -> (Triangles, bool)
         }
     }
     clean &= left.is_empty();
+    net.go_around(&left);
     net.improve();
     let (mut triangles, fits) = net.covered();
     clean &= fits;
@@ -347,6 +349,84 @@ impl Net {
         true
     }
 
+    /// Gives what borders count that cannot be edges to the edges beside them, from one end to the other. A gap in the
+    /// borders would turn over everything around it; so only the strip between a border and its way is left for `close`.
+    fn go_around(&mut self, borders: &[Border]) {
+        if borders.iter().all(|border| border.count == 0) {
+            return;
+        }
+        let outside = self.points.len() - 3;
+        let mut beside: Vec<Vec<u32>> = vec![Vec::new(); outside];
+        for t in &self.triangles {
+            for k in 0..3 {
+                let (from, to) = (t.corners[k] as usize, t.corners[(k + 1) % 3]);
+                if from < outside && (to as usize) < outside {
+                    beside[from].push(to);
+                }
+            }
+        }
+        for border in borders.iter().filter(|border| border.count != 0) {
+            for (from, to) in self.way(&beside, border.from, border.to) {
+                for (a, b, count) in [(from, to, border.count), (to, from, -border.count)] {
+                    if let Some((t, k)) = self.edge(a, b) {
+                        let own = &mut self.triangles[t as usize].border[k];
+                        *own = Some(own.unwrap_or(0) + count);
+                    }
+                }
+            }
+        }
+    }
+
+    /// The edges from one point to another between which and the straight line there is the least room. Empty when there is
+    /// no way.
+    fn way(&self, beside: &[Vec<u32>], from: u32, to: u32) -> Vec<(u32, u32)> {
+        let place = |i: u32| self.points[i as usize];
+        let (start, along) = (place(from), place(to) - place(from));
+        let square = along.dot(along);
+        // From the straight line, and beyond its ends from them
+        let off = |i: u32| {
+            let own = place(i) - start;
+            let part = if square > 0.0 { (own.dot(along) / square).clamp(0.0, 1.0) } else { 0.0 };
+            let across = own - along * part;
+            across.dot(across).sqrt()
+        };
+        let mut least = vec![f64::INFINITY; beside.len()];
+        let mut back = vec![NONE; beside.len()];
+        let mut waiting = BinaryHeap::from([Reverse((0, from))]);
+        least[from as usize] = 0.0;
+        while let Some(Reverse((bits, i))) = waiting.pop() {
+            if i == to {
+                break;
+            }
+            // Bits of numbers from 0 upwards have the order of the numbers.
+            let so_far = f64::from_bits(bits);
+            if so_far > least[i as usize] {
+                continue;
+            }
+            for &next in &beside[i as usize] {
+                let step = place(next) - place(i);
+                // Of ways without any room between, the shortest
+                let room = step.dot(step).sqrt() * (off(i) + off(next) + 1e-9 * square.sqrt());
+                if so_far + room < least[next as usize] {
+                    least[next as usize] = so_far + room;
+                    back[next as usize] = i;
+                    waiting.push(Reverse(((so_far + room).to_bits(), next)));
+                }
+            }
+        }
+        let mut found = Vec::new();
+        let mut now = to;
+        while now != from {
+            let before = back[now as usize];
+            if before == NONE {
+                return Vec::new();
+            }
+            found.push((before, now));
+            now = before;
+        }
+        found
+    }
+
     /// The edges between two points, in their order. `None` if a border or a point is in the way.
     fn crossed(&self, from: u32, to: u32) -> Option<VecDeque<(u32, u32)>> {
         let start = self.of[from as usize];
@@ -589,6 +669,34 @@ mod tests {
         assert!(!clean && exact(&filled, &borders));
         // No triangle reaches from one place to the other.
         assert!(filled.iter().all(|(t, _)| t.iter().all(|corner| corner / 4 == t[0] / 4)), "{filled:?}");
+    }
+
+    /// What the triangles cover that look the wrong way.
+    fn turned(points: &[Vec2], filled: &Triangles) -> f64 {
+        filled.iter().map(|triangle| (-area(points, &vec![*triangle])).max(0.0)).sum()
+    }
+
+    #[test]
+    fn a_small_crossing_turns_over_only_what_lies_beside_it() {
+        // A plate of 100 x 100 with 81 square holes. A corner of the first and of the second hole go through each other by
+        // 0.01: together they are the area of two triangles, 0.01 wide and 0.02 high.
+        let mut points =
+            [(0.0, 0.0), (100.0, 0.0), (100.0, 100.0), (0.0, 100.0)].map(|(x, y)| Vec2::new(x, y)).to_vec();
+        let mut sizes = vec![4];
+        for i in 0..81 {
+            let middle = Vec2::new(10.0 + 10.0 * f64::from(i % 9), 10.0 + 10.0 * f64::from(i / 9));
+            let long = if i < 2 { 5.005 } else { 3.0 };
+            points.extend([(0.0, -3.0), (-long, 0.0), (0.0, 3.0), (long, 0.0)].map(|(x, y)| middle + Vec2::new(x, y)));
+            sizes.push(4);
+        }
+        let borders = loops(&sizes);
+        let (filled, clean) = fill_or_overlap(&points, &borders);
+        assert!(!clean && exact(&filled, &borders));
+        let holes = 79.0 * 18.0 + 2.0 * 2.0 * 5.005 * 3.0;
+        assert!((area(&points, &filled) - (10_000.0 - holes)).abs() < 1e-9);
+        // Triangles between a border and its way go from corner to corner, so they are as long as a side of a hole.
+        let over = turned(&points, &filled);
+        assert!(over < 0.01 * 5.9, "{over}");
     }
 
     #[test]

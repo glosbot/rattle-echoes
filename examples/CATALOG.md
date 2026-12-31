@@ -1,6 +1,6 @@
 # Catalog: what the kernel can do, shown by designs
 
-Written by `examples/catalog.rs`, never by hand. 414 designs for 123 of 155 operations.
+Written by `examples/catalog.rs`, never by hand. 629 designs for 157 of 157 operations.
 
 To learn an operation: read its paragraph, then the source of the design that is nearest to your task. *Calls* names the functions of the kernel in that file; `cargo doc` and the README of their crate tell the rest. What stands under *Not built yet* is refused by the kernel with an error, so do not plan with it.
 
@@ -8,7 +8,7 @@ To learn an operation: read its paragraph, then the source of the design that is
 - [Sketch: changing curves](#sketch-changing-curves): `sketch_fillet` `sketch_chamfer` `sketch_trim` `sketch_offset` `sketch_shift` `sketch_pattern` `sketch_project` `project_to_surface` `spun_profile` `sketch_auto`
 - [Sketch: rules and dimensions](#sketch-rules-and-dimensions): `constraints` `dimensions` `sketch_solve`
 - [Flat areas](#flat-areas): `areas` `area_boolean` `area_offset` `area_hull` `medial_axis`
-- [Making solids](#making-solids): `extrude` `revolve` `sweep` `sweep_solid` `pipe` `loft` `rib` `hole` `thread` `coil` `emboss` `boss` `box` `wedge` `cylinder` `sphere` `torus` `elliptical` `half_space` `polyhedron` `from_faces` `hull` `minkowski` `evolved` `mould` `snap` `lip` `rest` `grille`
+- [Making solids](#making-solids): `extrude` `revolve` `sweep` `sweep_solid` `pipe` `loft` `rib` `hole` `thread` `coil` `emboss` `boss` `box` `wedge` `cylinder` `sphere` `torus` `elliptical` `half_space` `polyhedron` `from_faces` `hull` `minkowski` `evolved` `mould` `snap` `lip` `rest` `grille` `deform`
 - [Rounding, bevelling, hollowing](#rounding-bevelling-hollowing): `fillet` `fillet_face` `chamfer` `shell` `draft` `round_all`
 - [Joining and cutting](#joining-and-cutting): `boolean` `split_body` `split_face` `section_curve` `contact` `general_fuse` `periodic`
 - [Pulling and repairing faces](#pulling-and-repairing-faces): `history` `offset_face` `move_face` `replace_face` `delete_face` `merge_faces` `feature_find` `heal` `check` `convert_shape` `open_face`
@@ -19,7 +19,7 @@ To learn an operation: read its paragraph, then the source of the design that is
 - [Views and drawings](#views-and-drawings): `hidden_lines` `silhouette` `section_view` `wire_projection`
 - [Triangle meshes](#triangle-meshes): `mesh_make` `mesh_boolean` `mesh_cut` `mesh_to_body` `mesh_repair` `mesh_reduce` `mesh_parts` `mesh_shell` `lattice`
 - [Files](#files): `step` `stl` `3mf` `gltf` `dxf` `other_files`
-- [Sheet metal](#sheet-metal): `flange` `lofted_flange` `hem` `fold` `sheet_corner`
+- [Sheet metal](#sheet-metal): `flange` `lofted_flange` `hem` `fold` `sheet_corner` `sheet_form`
 - [Free forms by hand](#free-forms-by-hand): `tspline`
 - [Other steps of a document](#other-steps-of-a-document): `base_feature` `remove`
 
@@ -245,8 +245,7 @@ Draws a piece of an ellipse, a parabola or a hyperbola. A parabola and a hyperbo
 
 Draws a smooth curve that goes exactly through a row of points. At a point one can also say in which direction the curve has to run.
 
-- Built: open, ends free; closed; with a given direction at an end; closed with a given direction; open with directions at any point
-- Not built yet: with a given curvature at an end
+- Built: open, ends free; closed; with a given direction at an end; closed with a given direction; with a given curvature at an end; open with directions at any point
 
 **[Table lamp](src/sketch_curves/fitted_spline/lamp.rs)** (`fitted_spline_lamp`). A lamp whose foot and shade are turned from two profiles. Each profile is a spline that goes through a few points. The foot is free at its ends; at the lower rim of the shade a direction says how the curve sets off.
 
@@ -266,12 +265,17 @@ Draws a smooth curve that goes exactly through a row of points. At a point one c
 - Settings: Lean of a frame at the deck edge -12 to 30 deg; Direction at the bow, from the middle line 35 to 90 deg; Depth of the hull 30 to 48 mm; Width of the hull 0.8 to 1.25
 - Calls: `echoes_kernel::sketch::areas` `echoes_kernel::solid::loft`
 
+**[Playground slide](src/sketch_curves/fitted_spline/slide.rs)** (`fitted_spline_slide`). The side profile of the chute is a spline from the platform to the arc. It leaves the platform straight and is told to arrive at the run-out arc with the very bend of that arc, so a child feels no jerk where they meet.
+
+- Shows: with a given curvature at an end
+- Settings: Radius of the run-out arc 500 to 1600 mm; Fall of the chute where the arc begins 15 to 30 deg; Height of the platform 1000 to 1500 mm
+- Calls: 
+
 ### Spline pulled by its points (`control_spline`)
 
 Draws a smooth curve that is pulled towards a row of points, without going through most of them. Moving one point changes only the part of the curve near it.
 
-- Built: degree 3 and 5, open; an exact NURBS curve put into a sketch
-- Not built yet: as a sketch curve whose length and nearest point can be asked by a program
+- Built: degree 3 and 5, open; an exact NURBS curve put into a sketch; as a sketch curve whose length and nearest point can be asked by a program
 
 **[Computer mouse](src/sketch_curves/control_spline/mouse.rs)** (`control_spline_mouse`). A mouse whose whole shape comes from three sketches: seen from the side, from the front and from above. Each is a spline of degree 3 that is pulled by a few points. Where the three prisms overlap is the shell, with buttons and a wheel.
 
@@ -291,9 +295,35 @@ Draws a smooth curve that is pulled towards a row of points, without going throu
 - Settings: Turn of the cam 0 to 360 deg; Lift of the follower 6 to 14 mm; Radius of the nose 6 to 12 mm
 - Calls: `echoes_kernel::cut` `echoes_kernel::join` `echoes_kernel::measure` `echoes_kernel::sketch::areas` `echoes_kernel::sketch::shapes` `echoes_kernel::solid::extrude`
 
+**[Curved light rail](src/sketch_curves/control_spline/light_rail.rs)** (`control_spline_light_rail`). The rail over a long table is one control spline in a sketch. The sketch tells its length, so the right length can be ordered; it says where each lamp hangs at even steps along the curve, and where the stay from every ceiling hook has to meet the rail, which is the nearest place to the hook.
+
+- Shows: as a sketch curve whose length and nearest point can be asked by a program
+- Settings: How far the rail swings out 60 to 320 mm; Lamps 3 to 8; How far the rail hangs below the ceiling 150 to 400 mm
+- Calls: `echoes_kernel::sketch::ask` `echoes_kernel::solid::cone` `echoes_kernel::solid::sphere` `echoes_kernel::solid::sweep`
+
 ### Curve that joins two curves smoothly (`blend_curve`)
 
-- Not built yet: same direction at both ends (G1); same bend at both ends (G2)
+Draws one curve that joins the ends of two others, in the same direction there or with the same bend as well, so that nobody sees the joint.
+
+- Built: same direction at both ends (G1); same bend at both ends (G2)
+
+**[Disc cam with smooth flanks](src/sketch_curves/blend_curve/cam_disc.rs)** (`blend_curve_cam_disc`). A cam whose two flanks are curves that join the base arc to the nose arc. With the same direction only, the bend of the outline jumps where a flank meets an arc and the roller gets a knock. With the same bend the curvature runs on without a break. Beside the cam both outlines carry a comb of teeth: each tooth is as long as the outline bends at its foot.
+
+- Shows: same direction at both ends (G1); same bend at both ends (G2)
+- Settings: Flanks of the cam (same bend at both ends (G2), same direction at both ends (G1)); Pull of the flanks 0.9 to 1.4; Radius of the nose 6 to 11 mm; Lift of the follower 9 to 16 mm; Turn of the cam 0 to 360 deg
+- Calls: `echoes_kernel::curve::blend` `echoes_kernel::cut` `echoes_kernel::join` `echoes_kernel::measure` `echoes_kernel::moved` `echoes_kernel::turn`
+
+**[Coolant tubes from pump to heat exchanger](src/sketch_curves/blend_curve/coolant_line.rs)** (`blend_curve_coolant_line`). Every port of the pump, the heat exchanger and the tank points its own way. Each tube leaves its port straight and is one joining curve in space to the next port. The two wide tubes go on with the same bend as the straight stubs, which are flat; the thin vent only goes on in the same direction, so it starts to bend at once.
+
+- Shows: same bend at both ends (G2); same direction at both ends (G1)
+- Settings: Pull at the ports 0.8 to 1.4; Sideways offset of the exchanger -10 to 60 mm; Height of the exchanger 45 to 90 mm
+- Calls: `echoes_kernel::curve::blend` `echoes_kernel::cut` `echoes_kernel::join` `echoes_kernel::solid::pipe`
+
+**[Carafe with a handle](src/sketch_curves/blend_curve/carafe.rs)** (`blend_curve_carafe`). The outline of a carafe is drawn as a flat floor, the arc of the belly and the straight neck. Joining curves flow from one to the next with the same bend, so that light slides over the glass without a break. The outline is turned around the axis. The handle is one curve from the neck to the belly that only goes on in the same direction.
+
+- Shows: same bend at both ends (G2); same direction at both ends (G1)
+- Settings: Pull at the shoulder 0.8 to 1.4; Pull at the foot 0.7 to 1.1; Pull of the handle 0.9 to 1.5; Thickness of the glass 1.5 to 3.5 mm
+- Calls: `echoes_kernel::curve::blend` `echoes_kernel::cut` `echoes_kernel::join` `echoes_kernel::moved` `echoes_kernel::solid::pipe` `echoes_kernel::solid::revolve`
 
 ### Helix and spiral (`helix`)
 
@@ -323,8 +353,7 @@ Makes a curve that winds around an axis: up a cylinder or a cone like a screw, o
 
 Draws a curve flat, as on a map, and lays it onto a face: the two directions of the drawing become the two directions of the surface.
 
-- Built: drawn in the parameters of the surface
-- Not built yet: line of constant parameter through a point of a face, linked to it
+- Built: drawn in the parameters of the surface; line of constant parameter through a point of a face, linked to it
 
 **[Ball with a stitched seam](src/sketch_curves/curve_on_surface/stitched_ball.rs)** (`curve_on_surface_stitched_ball`). Two equal pieces of leather cover this ball. Their seam is drawn flat, with the angle around the ball to the right and the angle above its middle upwards, and then laid onto the ball. The groove follows it, and every red stitch goes from one place of the drawing to another.
 
@@ -343,6 +372,18 @@ Draws a curve flat, as on a map, and lays it onto a face: the two directions of 
 - Shows: drawn in the parameters of the surface
 - Settings: Height of the mountain 15 to 45 mm; Width of the bends 0.3 to 1.2; Width of the trail 1 to 3 mm; Height of the map above the land 60 to 110 mm
 - Calls: `echoes_kernel::cut` `echoes_kernel::file::faces::sew` `echoes_kernel::join` `echoes_kernel::solid::cone` `echoes_kernel::solid::pipe`
+
+**[Lantern with glazed lines](src/sketch_curves/curve_on_surface/banded_lantern.rs)** (`curve_on_surface_banded_lantern`). A stoneware lantern with round windows. Its coloured lines are lines of the round wall itself: circles around it and straight lines up it, each through a chosen place. A window that lies in the way divides a line into pieces. The places are chosen on the plain pot and kept, so the lines are found again after the windows are cut.
+
+- Shows: line of constant parameter through a point of a face, linked to it
+- Settings: Windows 3 to 6; Size of a window 10 to 20 mm; Radius of the lantern 26 to 38 mm; Height of the lantern 50 to 80 mm; Width of a line 1.4 to 2.4 mm
+- Calls: `echoes_kernel::curve::face_lines` `echoes_kernel::curve::face_lines_at` `echoes_kernel::curve::face_place` `echoes_kernel::cut` `echoes_kernel::solid::revolve` `echoes_kernel::topology`
+
+**[Greenhouse with hoops and bars](src/sketch_curves/curve_on_surface/grow_tunnel.rs)** (`curve_on_surface_grow_tunnel`). A small model and a larger house with the same arched roof. Its hoops and bars are lines of the roof. Their places were chosen on the model and kept as two numbers each, over the arch and along the house.
+
+- Shows: line of constant parameter through a point of a face, linked to it
+- Settings: Width of the house 62 to 90 mm; Height of the house 30 to 50 mm; Length of the house 90 to 140 mm; Size of a vent 8 to 18 mm; Thickness of a bar 1.4 to 2.4 mm
+- Calls: `echoes_kernel::curve::face_lines_at` `echoes_kernel::curve::face_place` `echoes_kernel::cut` `echoes_kernel::moved` `echoes_kernel::solid::extrude` `echoes_kernel::topology`
 
 ### Letters (`text`)
 
@@ -376,7 +417,45 @@ Sets words in any font of the computer and gives the exact outline of every lett
 
 ### Drawing from a file (`import_svg`)
 
-- Not built yet: SVG paths as sketch curves; DXF lines, arcs, polylines, splines as sketch curves
+Takes the outlines of an SVG or a DXF drawing for a sketch in millimetres. Circles, arcs, splines and Bézier curves stay exact; layers, blocks, copies, units and small gaps are taken care of on the way. Closed outlines, or what the file paints, become areas with their holes.
+
+- Built: SVG paths as sketch curves; DXF lines, arcs, polylines, splines as sketch curves
+
+**[Weather vane with a whale](src/sketch_curves/import_svg/weather_vane.rs)** (`import_svg_weather_vane`). A whale drawn with Bézier curves turns with the wind over the four quarters of the sky. Whale, arrow and letters are elements of one SVG file; each is taken by its name and cut out of sheet metal.
+
+- Shows: SVG paths as sketch curves
+- Settings: Size of the whale 0.7 to 1.3; Thickness of the sheet 2 to 8 mm; Where the wind comes from 0 to 360 deg; Letters for the quarters on or off
+- Calls: `echoes_kernel::cut` `echoes_kernel::file::svg` `echoes_kernel::join` `echoes_kernel::measure` `echoes_kernel::moved` `echoes_kernel::solid::sphere` `echoes_kernel::turn`
+
+**[Electric guitar body](src/sketch_curves/import_svg/guitar.rs)** (`import_svg_guitar`). The plan of a guitar as a drawing program saves it: one layer with the outline of the body, one with the pockets that a router takes out, one with the holes that go through, one with the neck. Every layer is read by its name and gets its own depth.
+
+- Shows: SVG paths as sketch curves
+- Settings: Pickups 1 to 3; Thickness of the body 34 to 50 mm; Depth of the pockets 12 to 24 mm; Neck, pickups and strings on or off
+- Calls: `echoes_kernel::cut` `echoes_kernel::file::svg` `echoes_kernel::measure`
+
+**[Cast trivet with leaves](src/sketch_curves/import_svg/trivet.rs)** (`import_svg_trivet`). A stand for hot pots, cast from an ornament. The SVG file draws one leaf and one berry and uses them again and again, each time turned a little further. A leaf with its opening is one path under the even-odd rule.
+
+- Shows: SVG paths as sketch curves
+- Settings: Leaves 5 to 10; Width of the drawing 160 to 240 mm; Height of the casting 6 to 14 mm
+- Calls: `echoes_kernel::file::svg` `echoes_kernel::join` `echoes_kernel::measure`
+
+**[Violin front from a drawing](src/sketch_curves/import_svg/violin.rs)** (`import_svg_violin`). The front of a violin, as a maker would draw it: the outline in splines and arcs, two f shaped sound holes, the groove of the edge inlay, and the footprints of neck, fingerboard, tailpiece and bridge. The design writes these curves into a DXF file, reads it back and makes the instrument from the layers.
+
+- Shows: DXF lines, arcs, polylines, splines as sketch curves
+- Settings: Length of the body 200 to 356 mm; Thickness of the front 4 to 7 mm; Depth of the inlay groove 0.6 to 2 mm; Neck, fingerboard, tailpiece and bridge on or off
+- Calls: `echoes_kernel::cut` `echoes_kernel::measure`
+
+**[Pipe flanges from an inch drawing](src/sketch_curves/import_svg/flange.rs)** (`import_svg_flange`). Two flanges, a gasket, bolts and the foot plate of an upright pipe. The draughtsman worked in inches, drew the bolt hole once and placed it around the circle, and placed the anchor slot in rows and columns. The reader turns all of it into millimetres.
+
+- Shows: DXF lines, arcs, polylines, splines as sketch curves
+- Settings: Bolts around the flange 4 to 8; Diameter of the flange in the drawing (times 25.4) 146 to 178 mm; Rows of anchor slots 2 to 3; Parts moved apart 0 to 55 mm
+- Calls: `echoes_kernel::join` `echoes_kernel::measure` `echoes_kernel::moved`
+
+**[Pepper mill from half outlines](src/sketch_curves/import_svg/mill.rs)** (`import_svg_mill`). A turned pepper mill: wooden body and cap, brass ring and knob, steel shaft and grinder. A turner needs only one side of each part, so the drawing holds half outlines of splines, ellipse pieces, arcs and lines. Some lines stop short of the next curve; the reader closes these gaps before the parts are turned.
+
+- Shows: DXF lines, arcs, polylines, splines as sketch curves
+- Settings: Radius of the waist in the drawing 16 to 23 mm; Gaps that the drawing leaves 0 to 0.6 mm; Height of the mill 160 to 240 mm; Cut a quarter open on or off
+- Calls: `echoes_kernel::measure` `echoes_kernel::solid::revolve`
 
 ## Sketch: changing curves
 
@@ -544,10 +623,9 @@ Mirrors curves of a sketch at a line, or repeats them in rows or around a point.
 
 ### Edges and faces as sketch curves (`sketch_project`)
 
-Takes the outline of a flat face into a sketch that lies on that face. A part drawn there fits the face exactly, and more curves can be added beside the outline.
+Takes edges, faces and whole bodies into a sketch: straight onto its plane or along a direction, with the silhouettes of round bodies, as the cut of the plane through them, or as they lie in space. What is drawn from them fits the body exactly.
 
-- Built: the outline of the face on which the sketch lies
-- Not built yet: project an edge onto the plane: lines, circles level and slanted, ellipses, splines; project a whole face or body, with its silhouette; cut of the sketch plane through a body; take a curve of the body into the sketch as it lies in space
+- Built: the outline of the face on which the sketch lies; project an edge onto the plane: lines, circles level and slanted, ellipses, splines; project a whole face or body, with its silhouette; cut of the sketch plane through a body; take a curve of the body into the sketch as it lies in space
 
 **[Lid for an electronics box](src/sketch_changes/sketch_project/box_lid.rs)** (`sketch_project_box_lid`). A small box for a sensor, with a lid for its display. The sketch of the lid lies on the rim of the box and begins with the outline of that face, screw holes and all. So the lid has its holes exactly over the posts, without a single size being typed twice. Only the window and the buttons are drawn new.
 
@@ -566,6 +644,30 @@ Takes the outline of a flat face into a sketch that lies on that face. A part dr
 - Shows: the outline of the face on which the sketch lies
 - Settings: Slope of the front 20 to 45 deg; Width of the console 100 to 160 mm; Length of the slope 70 to 95 mm; Knobs 2 to 5
 - Calls: `echoes_kernel::sketch::shapes::circle as whole` `echoes_kernel::sketch::shapes::rectangle as frame_of`
+
+**[Pen stand with a plate above its base](src/sketch_changes/sketch_project/pen_stand.rs)** (`sketch_project_pen_stand`). The base has a sloping top with holes square to it, so the pens lean. The plate above is drawn from the edges of the base. The wavy outline and the four round posts are projected straight up. The rims of the pen holes are projected along the pens: slanted circles become ellipses there, and every pen goes through both parts.
+
+- Shows: project an edge onto the plane: lines, circles level and slanted, ellipses, splines
+- Settings: How far the pens lean 12 to 30 deg; Pens 3 to 5; Radius of the pen holes 6.5 to 9 mm; Height of the plate 66 to 90 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::sketch::project_edges` `echoes_kernel::sketch::straight` `echoes_kernel::topology`
+
+**[Foam insert for a tool drawer](src/sketch_changes/sketch_project/tool_drawer.rs)** (`sketch_project_tool_drawer`). A hammer, a screwdriver and a ring spanner float over the foam. Each is projected onto it as a whole body. Round tools have no edge where they end to the side, so their silhouettes are taken as well. The outline of each shadow, a little wider, is cut into the foam as a pocket.
+
+- Shows: project a whole face or body, with its silhouette
+- Settings: Room around the tools 0.8 to 3 mm; Depth of the pockets 8 to 20 mm; Length of the hammer 170 to 220 mm; How the spanner lies -6 to 6 deg
+- Calls: `echoes_kernel::cut` `echoes_kernel::join` `echoes_kernel::sketch::offset_areas` `echoes_kernel::sketch::project_body` `echoes_kernel::sketch::project_outline` `echoes_kernel::sketch::straight` `echoes_kernel::solid::revolve` `echoes_kernel::solid::sphere` `echoes_kernel::topology`
+
+**[Ribs of a model wing](src/sketch_changes/sketch_project/wing_ribs.rs)** (`sketch_project_wing_ribs`). The wing is made first, as one full body. Then the plane of each rib cuts it, and the curves of the cut are the sketch of that rib. The same plane also cuts the two tubes that carry the wing, which gives their holes. The outline moves inwards by the thickness of the skin, and only the round hole in the middle is drawn new.
+
+- Shows: cut of the sketch plane through a body
+- Settings: Ribs 3 to 6; How far the ribs are turned 0 to 20 deg; Thickness of the skin 1.2 to 2 mm; Length of the wing section at the tip 98 to 135 mm
+- Calls: `echoes_kernel::area` `echoes_kernel::cut` `echoes_kernel::sketch::cut_body` `echoes_kernel::sketch::offset_areas` `echoes_kernel::solid::loft` `echoes_kernel::topology`
+
+**[Pipe branch with its weld seam](src/sketch_changes/sketch_project/weld_seam.rs)** (`sketch_project_weld_seam`). A branch pipe meets a main pipe at an angle. The edge between them bends in all directions and lies in no plane. The sketch takes it as it lies in space, without flattening it, and the weld bead is a pipe along that curve.
+
+- Shows: take a curve of the body into the sketch as it lies in space
+- Settings: Angle between the pipes 50 to 90 deg; Radius of the branch 20 to 32 mm; Width of the weld bead 6 to 10 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::join` `echoes_kernel::sketch::include_edges` `echoes_kernel::sketch::paths` `echoes_kernel::solid::pipe` `echoes_kernel::topology`
 
 ### Curves of a sketch thrown onto a face (`project_to_surface`)
 
@@ -593,11 +695,51 @@ Takes curves that were drawn flat, or freely in space, and brings them onto the 
 
 ### Outline of a body turned around an axis (`spun_profile`)
 
-- Not built yet: largest outline of a turned body, for lathes
+The largest outline of a body that turns around an axis: at every height the greatest distance from it. Turned back around the axis it is the smallest blank for a lathe, or the room that a turning part needs.
+
+- Built: largest outline of a turned body, for lathes
+
+**[Crankshaft and its blank](src/sketch_changes/spun_profile/crankshaft.rs)** (`spun_profile_crankshaft`). A two-throw crankshaft with counterweights. Before a lathe can start, one has to know how thick the blank has to be at every place along the shaft: that is the largest outline of the finished part turned around its main axis. The clear body is the blank with the allowance that is machined off, open by a quarter.
+
+- Shows: largest outline of a turned body, for lathes
+- Settings: Distance of the crank pins from the axis 18 to 32 mm; Radius of the counterweights 32 to 48 mm; Diameter of the crank pins 16 to 26 mm; Allowance of the blank 0.5 to 3 mm
+- Calls: `echoes_kernel::join` `echoes_kernel::measure`
+
+**[Turbine runner in its ring](src/sketch_changes/spun_profile/stirrer.rs)** (`spun_profile_stirrer`). The runner of a small water turbine turns inside a ring that guides the water. The ring has to come as close to the tilted blades as it can without touching them. Its bore is the largest outline of the turning runner, moved outwards by the gap: the tips of the blades are ground round, so the outline is an arc.
+
+- Shows: largest outline of a turned body, for lathes
+- Settings: Blades 3 to 6; Pitch of the blades 20 to 60 deg; Gap between blade and ring 1 to 5 mm; Radius of the blade tips 42 to 60 mm
+- Calls: `echoes_kernel::common` `echoes_kernel::join` `echoes_kernel::measure` `echoes_kernel::moved` `echoes_kernel::solid::revolve` `echoes_kernel::solid::sphere` `echoes_kernel::turn`
+
+**[Room of a robot arm](src/sketch_changes/spun_profile/robot_room.rs)** (`spun_profile_robot_room`). A robot arm turns all the way round on its base. A guard around it has to keep clear of every place that any part of it can reach: that room is the largest outline of the arm, turned around the base axis. The upper arm and the forearm are at a slant, so their outlines are curved.
+
+- Shows: largest outline of a turned body, for lathes
+- Settings: Upper arm from the vertical 10 to 70 deg; Forearm from the vertical 60 to 140 deg; Length of the forearm 60 to 110 mm
+- Calls: `echoes_kernel::join`
 
 ### Find constraints by itself (`sketch_auto`)
 
-- Not built yet: proposes constraints and dimensions that fix a drawn sketch
+Takes a sketch that was drawn a little inaccurately and proposes constraints and dimensions with round numbers, until nothing in it is free.
+
+- Built: proposes constraints and dimensions that fix a drawn sketch
+
+**[Strike plate of a door lock](src/sketch_changes/sketch_auto/strike_plate.rs)** (`sketch_auto_strike_plate`). The steel plate in a door frame that the latch and the bolt snap into. Its outline with two openings and two screw holes is drawn by hand; the kernel finds the rules and sizes that make it exact, and the same sketch then shapes the plate, the openings in the wood and the screw holes.
+
+- Shows: proposes constraints and dimensions that fix a drawn sketch
+- Settings: Length of the plate 70 to 84 mm; Length of each opening 11 to 15 mm; How far the drawing is off 0.02 to 0.08 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::hole::hole` `echoes_kernel::join` `echoes_kernel::solid::cone` `echoes_kernel::topology`
+
+**[Bell crank with two push rods](src/sketch_changes/sketch_auto/bell_crank.rs)** (`sketch_auto_bell_crank`). A three-eyed lever on a pivot: the pull of one rod comes out of the other at a right angle. Its outline of three arcs, three straight flanks and three bores is drawn by hand; the kernel finds that the flanks touch the eyes, that the bores share their centres and which round sizes are meant.
+
+- Shows: proposes constraints and dimensions that fix a drawn sketch
+- Settings: Arm to the first rod 38 to 60 mm; Arm to the second rod 30 to 46 mm; How far the drawing is off 0.02 to 0.08 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::join`
+
+**[Sliding motor plate with slots](src/sketch_changes/sketch_auto/motor_mount.rs)** (`sketch_auto_motor_mount`). A motor hangs under this plate, and the plate slides on two rails to tension the belt. Its sketch has four slots, a bore and four screw holes. It is drawn by hand; the kernel finds the level lines, the arcs that close the slots smoothly, the equal radii and the round sizes.
+
+- Shows: proposes constraints and dimensions that fix a drawn sketch
+- Settings: Travel of the slots 4 to 10 mm; Spacing of the motor screws 30 to 33 mm; How far the drawing is off 0.02 to 0.07 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::join`
 
 ## Sketch: rules and dimensions
 
@@ -605,8 +747,7 @@ Takes curves that were drawn flat, or freely in space, and brings them onto the 
 
 Holds curves to one another by rules: ends meet, lines stay level, circles touch, one side mirrors the other, copies keep step. The solver moves a rough drawing until every rule holds.
 
-- Built: coincident; collinear; concentric; equal; horizontal, vertical; points level or upright to each other; middle of a line; parallel, perpendicular; tangent: line, circle, arc; tangent: a spline at its end; smooth (same bend) between splines; symmetric to a line; polygon; offset, one or two sides; rectangular and circular pattern; fixed in place; a point on a spline; a circle tangent to an ellipse or a spline between its ends; a line tangent to an ellipse or a spline; middle of a line, an arc, a piece of an ellipse or a spline; smooth: equal curvature; symmetric: splines and ellipses; symmetric: an outline with a hole; same length of any two curves; points at one distance from a curve; perpendicular to an ellipse or a spline; parallel, perpendicular, horizontal, vertical, collinear; concentric, with a gap; turned copy; row of copies; grid of copies; ring of copies; offset of lines and arcs
-- Not built yet: to a face: point on a face, line on a plane, line parallel to a plane, square to a face
+- Built: coincident; collinear; concentric; equal; horizontal, vertical; points level or upright to each other; middle of a line; parallel, perpendicular; tangent: line, circle, arc; tangent: a spline at its end; smooth (same bend) between splines; symmetric to a line; polygon; offset, one or two sides; rectangular and circular pattern; fixed in place; a point on a spline; a circle tangent to an ellipse or a spline between its ends; to a face: point on a face, line on a plane, line parallel to a plane, square to a face; a line tangent to an ellipse or a spline; middle of a line, an arc, a piece of an ellipse or a spline; smooth: equal curvature; symmetric: splines and ellipses; symmetric: an outline with a hole; same length of any two curves; points at one distance from a curve; perpendicular to an ellipse or a spline; parallel, perpendicular, horizontal, vertical, collinear; concentric, with a gap; turned copy; row of copies; grid of copies; ring of copies; offset of lines and arcs
 
 **[Belt drive with idler](src/sketch_rules/constraints/belt_drive.rs)** (`constraints_belt_drive`). A small motor pulley drives a large one by a flat belt, and an idler below the middle of the lower run keeps it tight. The belt is not drawn to size: rules make its straight runs touch the pulleys, offset its back by the thickness and put the idler where it belongs.
 
@@ -638,12 +779,17 @@ Holds curves to one another by rules: ends meet, lines stay level, circles touch
 - Settings: Angle of the cam 25 to 155 deg; Long radius of the cam 17 to 23 mm; Short radius of the cam 11 to 15 mm; Radius of the roller 5 to 8 mm
 - Calls: `echoes_kernel::solid::cone`
 
+**[Rib of a chute frame](src/sketch_rules/constraints/chute_rib.rs)** (`constraints_chute_rib`). A stiffening rib between a wall and a sloping roof plate that rests on a round rail, above a sloping floor. Its profile is drawn on a plane through all four: the traces of their faces come into the sketch as fixed curves, and rules hold the corners and edges to them.
+
+- Shows: to a face: point on a face, line on a plane, line parallel to a plane, square to a face
+- Settings: Fall of the roof plate 10 to 30 deg; Slope of the floor -8 to 10 deg; Distance of the rail from the wall 62 to 80 mm; Length of the rib along the roof 60 to 95 mm
+- Calls: `echoes_kernel::sketch::face_trace` `echoes_kernel::topology`
+
 ### Dimensions in a sketch (`dimensions`)
 
 Gives the curves of a drawing their sizes: distances, angles, radii, lengths and more. The solver moves the rough drawing until every size is right; a size that is only measured holds nothing and is read back.
 
-- Built: distance: along, horizontal, vertical; distance from a line; angle; radius, diameter; the two radii of an ellipse; gap between circles, distance to a tangent, diameter across an axis, distance of an offset; only measuring (driven); length of any curve; shortest distance to a curve; longest distance to a curve; distance along any direction; angle at a corner; diameter across an axis
-- Not built yet: from a point or a line to a face
+- Built: distance: along, horizontal, vertical; distance from a line; angle; radius, diameter; the two radii of an ellipse; gap between circles, distance to a tangent, diameter across an axis, distance of an offset; only measuring (driven); from a point or a line to a face; length of any curve; shortest distance to a curve; longest distance to a curve; distance along any direction; angle at a corner; diameter across an axis
 
 **[Turned candle holder](src/sketch_rules/dimensions/candle_holder.rs)** (`dimensions_candle_holder`). A candle holder turned from wood. Its half outline is drawn by eye and then sized by the diameters across the axis, by heights and by the two slopes. The total height and the length of the foot's slope are only measured, and the solver reads them back.
 
@@ -668,6 +814,12 @@ Gives the curves of a drawing their sizes: distances, angles, radii, lengths and
 - Shows: angle; angle at a corner; distance along any direction; distance from a line
 - Settings: Latitude of the place 25 to 65 deg; Length of the hour lines 42 to 55 mm; Length of the pointer's edge 28 to 40 mm
 - Calls: 
+
+**[Cooling channel in a mould](src/sketch_rules/dimensions/mould_cooling.rs)** (`dimensions_mould_cooling`). An insert of an injection mould. Its cooling channel and the bore of a temperature sensor are drawn on a level plane and sized from the sloping wall of the cavity itself: a line and a point, each at its true distance from that face, measured square to it.
+
+- Shows: from a point or a line to a face
+- Settings: Angle of the cavity wall 45 to 75 deg; Steel between channel and cavity 4 to 10 mm; Diameter of the channel 6 to 10 mm; Height of the plane of the drawing 30 to 42 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::sketch::face_trace` `echoes_kernel::topology`
 
 ### Solving (`sketch_solve`)
 
@@ -775,7 +927,27 @@ Moves the border of flat areas outwards or inwards by a distance. Holes shrink o
 
 ### Convex hull and Minkowski sum of flat areas (`area_hull`)
 
-- Not built yet: convex hull of areas; Minkowski sum of two areas
+Makes the smallest convex area around curves and points, and the sum of two areas: every point of one moved by every point of the other. Arcs stay arcs, the straight pieces touch them tangentially, and holes stay where the other area does not fill them.
+
+- Built: convex hull of areas; Minkowski sum of two areas
+
+**[Belt drive with three pulleys](src/flat_areas/area_hull/belt_drive.rs)** (`area_hull_belt_drive`). A motor pulley, a large wheel and an idler on one plate. The belt follows the convex hull of the three circles: straight where it is free, round where it lies on a pulley. The belt has a thickness, which is the sum of that outline and a small disc, and the plate is the hull of the bearing bosses.
+
+- Shows: convex hull of areas; Minkowski sum of two areas
+- Settings: Radius of the large wheel 30 to 55 mm; Radius of the motor pulley 12 to 26 mm; Height of the idler over the middle 45 to 90 mm; Thickness of the belt 1.5 to 5 mm
+- Calls: `echoes_kernel::area`
+
+**[Gear pump with its gasket](src/flat_areas/area_hull/gear_pump.rs)** (`area_hull_gear_pump`). Two gears turn in two bores that overlap. The outline of the housing is the hull of the round bosses around the six screws, and the gasket seals a margin around both bores: the two bores and a disc added give its inner edge.
+
+- Shows: convex hull of areas; Minkowski sum of two areas
+- Settings: Radius of the bores 20 to 28 mm; Distance of the two shafts 32 to 46 mm; Margin around the bores 1.5 to 6 mm; Cover lifted 0 to 60 mm
+- Calls: `echoes_kernel::area`
+
+**[Where a robot foot can stand](src/flat_areas/area_hull/keep_out.rs)** (`area_hull_keep_out`). A work table with a vise, two posts, an angle bracket and a ring. The centre of the foot may not come closer to any of them than the foot reaches: each fixture plus the outline of the foot is its keep-out area. What the table has left is the area in which the foot can be set down.
+
+- Shows: Minkowski sum of two areas; convex hull of areas
+- Settings: Width of the foot 16 to 56 mm; Round foot on or off; Gap between the two posts 20 to 80 mm
+- Calls: `echoes_kernel::area`
 
 ### Middle line of an area (`medial_axis`)
 
@@ -807,7 +979,7 @@ Finds the middle line of a flat area: all places that are equally far from two s
 
 Pushes a flat outline along a direction and makes a body of it: to a distance, up to a face or another body, straight or with leaning sides.
 
-- Built: to one side; to two sides, or symmetric; from a plane beside the sketch; outline of lines; outline with arcs or circles; outline with an ellipse; outline with splines; letters; several areas at once; of a face of a body; up to a flat face or plane, through everything; with a taper: lines; with a taper: arcs and circles; open outline, gives a surface; with a taper: ellipses and splines; with a taper: sides that vanish beside an arc or meet before the end, an arc that grows beyond a circle; open outline with a taper; up to a curved face or a chain of faces, with a distance beyond it; up to the next body; thin walls along an outline, open or closed, to one or both sides; a different taper for single sides; along any direction, from a plane beside the outline, one or two sides, symmetric; several areas with holes in one step, areas that touch; open or closed outline as a surface, up to a face or a chain of faces
+- Built: to one side; to two sides, or symmetric; from a plane beside the sketch; outline of lines; outline with arcs or circles; outline with an ellipse; outline with splines; letters; several areas at once; of a face of a body; up to a flat face or plane, through everything; with a taper: lines; with a taper: arcs and circles; open outline, gives a surface; with a taper: ellipses and splines; with a taper: sides that vanish beside an arc or meet before the end, an arc that grows beyond a circle; open outline with a taper; up to a curved face or a chain of faces, with a distance beyond it; up to the next body; thin walls along an outline, open or closed, to one or both sides; a different taper for single sides; along any direction, from a plane beside the outline, one or two sides, symmetric; several areas with holes in one step, areas that touch; open or closed outline as a surface, up to a face or a chain of faces; with twist, scale and steps
 
 **[Corner of a machine frame](src/solids/extrude/machine_frame.rs)** (`extrude_machine_frame`). Rails with slots for screws, as machines and work benches are built from. All four parts are the same outline, pushed to another length. The two rails on the floor stop at the plane of their mitre, and the brace is pushed from its middle to both sides until it meets the rail below and the post.
 
@@ -838,6 +1010,24 @@ Pushes a flat outline along a direction and makes a body of it: to a distance, u
 - Shows: open outline, gives a surface; open outline with a taper
 - Settings: Folds of the shade 6 to 14; Lean of the shade 0 to 10 deg; Height of the shade 100 to 160 mm
 - Calls: `echoes_kernel::cut` `echoes_kernel::join` `echoes_kernel::measure` `echoes_kernel::solid::extrusion` `echoes_kernel::solid::sphere`
+
+**[Helical gear pair](src/solids/extrude/twisted_gears.rs)** (`extrude_twisted_gears`). Two gears with slanted teeth. Each is one step: the outline with its teeth and the bore is pushed up while it turns. The teeth of the small gear and of the large one slant opposite ways, so that they mesh at every height.
+
+- Shows: with twist, scale and steps; outline with arcs or circles
+- Settings: Slant of the teeth 0 to 30 deg; Width of the gears 14 to 34 mm; Teeth of the small gear 12 to 18
+- Calls: `echoes_kernel::measure` `echoes_kernel::solid::twisted`
+
+**[Twisted vase](src/solids/extrude/twisted_vase.rs)** (`extrude_twisted_vase`). A star-shaped outline of flat pleats, pushed up while it turns and grows wider, so that the ridges wind around the vase. The hollow is a round hole in the same outline, and the floor is the start of the same motion without the hole.
+
+- Shows: with twist, scale and steps; outline of lines
+- Settings: Turn from foot to mouth 0 to 140 deg; Height 50 to 90 mm; Size of the mouth 0.8 to 1.5; Pleats 5 to 12
+- Calls: `echoes_kernel::measure` `echoes_kernel::solid::twisted`
+
+**[Twisted tower](src/solids/extrude/twisted_tower.rs)** (`extrude_twisted_tower`). A tower of glass storeys, each turned a little further and a little narrower than the one below, with a floor slab between two of them. Each storey is one layer: straight from the outline below to the one above, its walls two flat triangles. The crown is a smooth twist to a point.
+
+- Shows: with twist, scale and steps; outline of lines
+- Settings: Floors 8 to 24; Turn from street to roof 0 to 180 deg; Size at the roof 0.4 to 1; Height of the crown 20 to 70 mm
+- Calls: `echoes_kernel::measure` `echoes_kernel::solid::twisted`
 
 ### Revolve (`revolve`)
 
@@ -879,7 +1069,7 @@ Turns a flat outline around an axis and makes a body of it: all the way round, p
 
 Carries a flat outline along a path and makes a body of it: the path can bend, turn corners or wind, and the outline can turn and grow on its way.
 
-- Built: circle along a line, an arc or a spline; any outline along a smooth path; path with sharp corners, mitred; outline that keeps its direction; outline that turns on its way; outline that grows on its way; open outline, gives a surface; path with corners rounded by the outline; path with corners and an outline that turns or grows; path with a corner beside a curve; closed path that comes back turned; along a helix (needs the helix); guided by a second curve, stretching or not; guided by a face (keeps its angle to it); only a part of the path; path that touches or crosses itself: say so; path with corners, cut half way; outline with holes
+- Built: circle along a line, an arc or a spline; any outline along a smooth path; path with sharp corners, mitred; outline that keeps its direction; outline that turns on its way; outline that grows on its way; open outline, gives a surface; path with corners rounded by the outline; path with corners and an outline that turns or grows; path with a corner beside a curve; closed path that comes back turned; along a helix (needs the helix); guided by a second curve, stretching or not; guided by a face (keeps its angle to it); only a part of the path; path that touches or crosses itself: say so; path with corners, cut half way; outline with holes; outline that keeps its direction on a tight bend; corner between an arc and a line; outline that shrinks or turns, measured quickly
 
 **[Model of a stair with an iron balustrade](src/solids/sweep/stair.rs)** (`sweep_stair`). A model, one to ten, of a stair that turns at a landing. The hand rail is one tube carried along a single path with a curl, slopes and corners. A second rail has its corners rounded, and three of the balusters are square bars that turn on their way up.
 
@@ -939,7 +1129,7 @@ Makes the room that a body passes through while it moves along a path, so that o
 
 Carries a round, square or triangular section, full or hollow, along lines and curves and makes a tube or a bar of it.
 
-- Built: round, square and triangular section, hollow or full, along edges and curves with corners
+- Built: round, square and triangular section, hollow or full, along edges and curves with corners; along a smooth closed spline; along a large helix; hollow, along many bends; along conics; along a curve beside a spline
 
 **[Bicycle with a tube frame](src/solids/pipe/bicycle.rs)** (`pipe_bicycle`). A road bicycle built almost wholly of pipes. Every frame tube is a hollow pipe of its own, the drop bar is one pipe along a path with rounded corners, the rims are hollow squares and the tyres round rings.
 
@@ -969,8 +1159,7 @@ Carries a round, square or triangular section, full or hollow, along lines and c
 
 Lays a smooth or straight skin through outlines in a row and makes a body or a surface of it: a hull, a sail, a duct from square to round, a twisted ring.
 
-- Built: two outlines of lines, same number of corners; two outlines, bent or different; many outlines; with holes; to a point at an end; back to the first outline (closed); along rails; along a centre line; open outlines, gives a surface; rails together with holes, in a closed loft, or around a corner; closed centre line; closed loft whose outline comes back turned to another corner; ends that begin in a given direction or with a given strength; ends that go on smoothly from the faces beside them (G1, G2); round tip at a point; straight (ruled) between all outlines; corners of the outlines joined by hand; outlines with different numbers of corners; an edge as the first or last section; centre line around a corner
-- Not built yet: says when the skin crosses itself between two outlines
+- Built: two outlines of lines, same number of corners; two outlines, bent or different; many outlines; with holes; to a point at an end; back to the first outline (closed); along rails; along a centre line; open outlines, gives a surface; rails together with holes, in a closed loft, or around a corner; closed centre line; closed loft whose outline comes back turned to another corner; ends that begin in a given direction or with a given strength; ends that go on smoothly from the faces beside them (G1, G2); round tip at a point; straight (ruled) between all outlines; corners of the outlines joined by hand; says when the skin crosses itself between two outlines; outlines with different numbers of corners; an edge as the first or last section; centre line around a corner; where a loft begins on an outline
 
 **[Model sailing boat](src/solids/loft/sailing_boat.rs)** (`loft_sailing_boat`). A boat for a shelf. The hull is one loft through five frames that ends in the sharp edge of the stem. The two sails are surfaces through curved lines that follow mast, stay and the curved back edge. Keel, cabin and bulb are lofts, too.
 
@@ -995,6 +1184,18 @@ Lays a smooth or straight skin through outlines in a row and makes a body or a s
 - Shows: along rails; rails together with holes, in a closed loft, or around a corner; with holes; closed centre line; along a centre line; back to the first outline (closed); round tip at a point; to a point at an end
 - Settings: Belly of the bottle 11 to 18 mm; Height of the glass 26 to 40 mm; Height of the stopper 9 to 20 mm; Cut open on or off
 - Calls: `echoes_kernel::cut` `echoes_kernel::solid::loft_with`
+
+**[Air ducts on a roof](src/solids/loft/roof_ducts.rs)** (`loft_roof_ducts`). Two ducts of sheet metal come out of a roof and bend to the side. Each is a straight loft through five frames. In the front duct somebody turned the third frame: when its walls would go through each other, the loft makes no body but says so, with a place and the frames between which it happens.
+
+- Shows: says when the skin crosses itself between two outlines; with holes
+- Settings: Tilt of the third frame of the front duct -60 to 60 deg; Width of the ducts 40 to 70 mm; Height of the ducts 30 to 46 mm
+- Calls: `echoes_kernel::crosses_itself` `echoes_kernel::cut` `echoes_kernel::measure` `echoes_kernel::solid::loft_with`
+
+**[Door knocker with a twisted ring](src/solids/loft/door_knocker.rs)** (`loft_door_knocker`). Square outlines with round corners stand across an oval line, each turned by 30 degrees more than the one before. The loft follows the line all around, joins every outline to the next one where it twists least, and arrives at the corner where it began.
+
+- Shows: closed centre line; back to the first outline (closed); many outlines
+- Settings: Whole turns of the outline 1 to 3; Thickness of the ring 6 to 9 mm; Half width of the ring 20 to 28 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::measure` `echoes_kernel::solid::loft_with` `echoes_kernel::solid::pipe` `echoes_kernel::solid::sphere`
 
 ### Rib and web (`rib`)
 
@@ -1054,8 +1255,7 @@ Makes holes as a drill does: through everything, to a depth, or up to a face, wi
 
 Cuts a screw thread by the name it has on a drawing into a pin or a hole, or makes a whole threaded rod: metric, inch, pipe and the forms of lead screws.
 
-- Built: table of sizes: ISO metric, UN, pipe, trapezoid; cut into the body: outside and inside, left and right, with run-out; ACME, square with one and two starts, buttress, round; a rod that is all thread, with chamfers; bolt in its nut with a gap for printing, cut open
-- Not built yet: shown only by its data
+- Built: table of sizes: ISO metric, UN, pipe, trapezoid; shown only by its data; cut into the body: outside and inside, left and right, with run-out; ACME, square with one and two starts, buttress, round; a rod that is all thread, with chamfers; bolt in its nut with a gap for printing, cut open
 
 **[Bolted joint for printing](src/solids/thread/bolted_joint.rs)** (`thread_bolted_joint`). A hexagon bolt clamps two plates with a washer and a nut. The thread is cut into the bolt from outside, with a run-out towards the smooth shank, and into the nut from inside. Both have the same gap, so that the parts can be printed and still turn.
 
@@ -1080,6 +1280,12 @@ Cuts a screw thread by the name it has on a drawing into a pin or a hole, or mak
 - Shows: table of sizes: ISO metric, UN, pipe, trapezoid; cut into the body: outside and inside, left and right, with run-out; a rod that is all thread, with chamfers
 - Settings: Size (5/8-11 UNC, 1/2-13 UNC, 3/4-10 UNC); Turns taken up 0 to 3; Chamfer at the ends of the bolts 0.5 to 2 mm
 - Calls: `echoes_kernel::cut` `echoes_kernel::join` `echoes_kernel::measure` `echoes_kernel::solid::torus` `echoes_kernel::thread::find`
+
+**[Valve body with marked threads](src/solids/thread/valve_body.rs)** (`thread_valve_body`). A valve body with two pipe ports, four screw holes, a threaded neck and its gland nut. No thread is cut: every wall stays smooth and only carries data, with size, pitch and length, which drawings, parts lists and files can read. Thin wires show where the data lies.
+
+- Shows: shown only by its data
+- Settings: Threads shown as (rings, drawing lines); Thread of the screw holes (M6, M8); Gland nut lifted 13 to 34 mm; Body shown clear on or off; A really cut neck beside it on or off
+- Calls: `echoes_kernel::cut` `echoes_kernel::join` `echoes_kernel::measure` `echoes_kernel::moved` `echoes_kernel::solid::torus` `echoes_kernel::thread::find` `echoes_kernel::thread::mark` `echoes_kernel::topology`
 
 ### Coil (`coil`)
 
@@ -1119,7 +1325,33 @@ Winds an outline around an axis: a spring of round, square or triangular wire, a
 
 ### Emboss and engrave on a face (`emboss`)
 
-- Not built yet: on a flat face, raised or sunk; wrapped around a cylinder or a cone; on a free face
+Raises outlines or a relief from a face or sinks them into it: flat, around a cylinder or a cone without stretching, or onto a free face. The walls can lean, as a mould needs it.
+
+- Built: on a flat face, raised or sunk; wrapped around a cylinder or a cone; on a free face
+
+**[Embossing rolling pin](src/solids/emboss/dough_roller.rs)** (`emboss_dough_roller`). A wooden rolling pin for biscuits. Stars, diamonds or leaves go all around the barrel, without a seam and without stretching: the flat drawing is wrapped around the cylinder. Raised motifs press hollows into the dough, sunk ones leave raised shapes on it.
+
+- Shows: wrapped around a cylinder or a cone
+- Settings: Motif (Stars, Diamonds, Leaves); Motifs around the barrel 5 to 8; Motifs (Raised, Sunk); Height or depth 1 to 2.5 mm; Lean of the walls 0 to 25 deg
+- Calls: `echoes_kernel::deform::emboss` `echoes_kernel::join` `echoes_kernel::measure`
+
+**[Measuring beaker](src/solids/emboss/measuring_beaker.rs)** (`emboss_measuring_beaker`). A beaker with a scale in millilitres on its conical wall. The marks are drawn on the unrolled cone, as arcs around its tip, so every mark is level and keeps its length. Each stands where the beaker holds that much.
+
+- Shows: wrapped around a cylinder or a cone
+- Settings: Radius at the top 31 to 40 mm; A mark every (10 ml, 20 ml); Marks (Raised, Cut in); Height or depth of the marks 0.6 to 1 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::deform::emboss` `echoes_kernel::join` `echoes_kernel::solid::cone` `echoes_kernel::solid::torus`
+
+**[Instrument dial and knob](src/solids/emboss/dial_knob.rs)** (`emboss_dial_knob`). The setting dial of an instrument. Its flat ring carries a scale over three quarters of a turn, sunk in or raised, with numbers; the knob on it carries a raised arrow. The walls of the marks lean, so that a mould would let go of them.
+
+- Shows: on a flat face, raised or sunk
+- Settings: Scale (Sunk, Raised); Numbered steps 4 to 10; Depth or height of the scale 0.6 to 1.4 mm; Height of the pointer 0.6 to 3 mm; Lean of the walls 0 to 20 deg
+- Calls: `echoes_kernel::cut` `echoes_kernel::deform::emboss` `echoes_kernel::join`
+
+**[Remote control for a gate](src/solids/emboss/remote.rs)** (`emboss_remote`). The case is a smooth pebble: a loft through five outlines. Onto its free back go a raised arrow, the button that opens the gate, a sunk line that parts it from the front, and sunk dimples for the thumb. Seen from where each mark sits, its lengths and directions are true.
+
+- Shows: on a free face
+- Settings: Diameter of the thumb dimples 1.8 to 3.2 mm; Thumb dimples 2 to 4; Depth of the dimples and the line 0.4 to 1 mm; Height of the arrow 0.4 to 1.4 mm
+- Calls: `echoes_kernel::deform::emboss` `echoes_kernel::solid::loft` `echoes_kernel::topology`
 
 ### Screw boss (`boss`)
 
@@ -1171,14 +1403,39 @@ Makes a box from the place of its middle, the directions of its three sides and 
 
 ### Wedge (`wedge`)
 
-- Not built yet: box whose upper end is smaller or shifted
+Makes a block between two rectangles: the upper end may be smaller or larger than the lower one, shifted to the side, turned, or shrunk to a ridge or a tip.
+
+- Built: box whose upper end is smaller or shifted; upper end turned against the lower one; regular prism or pyramid
+
+**[Grain hopper](src/solids/wedge/hopper.rs)** (`wedge_hopper`). A steel bin whose funnel leads to a small outlet at one side. The funnel is a wedge with a larger upper end that is shifted against the lower one, hollowed out by a second wedge. The legs are wedges as well, and the heap of grain is one that ends in a tip.
+
+- Shows: box whose upper end is smaller or shifted
+- Settings: Length of the bin 240 to 360 mm; Width of the outlet 40 to 110 mm; Outlet beside the middle 0 to 120 mm; Height of the funnel 130 to 260 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::join` `echoes_kernel::measure` `echoes_kernel::moved` `echoes_kernel::solid::half_space` `echoes_kernel::solid::wedge`
+
+**[Chapel with a crooked spire](src/solids/wedge/chapel.rs)** (`wedge_chapel`). A roof is a block that ends in a ridge, a spire one that ends in a tip, and a buttress leans against its wall because its upper end is thinner and shifted. The choir behind has eight corners, and so has its roof.
+
+- Shows: box whose upper end is smaller or shifted; regular prism or pyramid
+- Settings: Length of the ridge 40 to 196 mm; Height of the roof 30 to 90 mm; Height of the spire 70 to 180 mm; Tip of the spire to the side 0 to 30 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::join` `echoes_kernel::measure` `echoes_kernel::solid::pyramid` `echoes_kernel::solid::sphere` `echoes_kernel::solid::wedge`
+
+**[Number pad](src/solids/wedge/keypad.rs)** (`wedge_keypad`). The cap of a key is a block with a smaller upper end, and a second, thinner block hollows it out from below. The upper ends are shifted by another amount in each row, so that the rows bow towards the hand.
+
+- Shows: box whose upper end is smaller or shifted
+- Settings: Width of the top of a key 9 to 16 mm; Shift from row to row 0 to 1.5 mm; Height of a key 6 to 13 mm; Rows 3 to 6
+- Calls: `echoes_kernel::cut` `echoes_kernel::join` `echoes_kernel::measure` `echoes_kernel::moved` `echoes_kernel::solid::wedge`
+
+**[Twisted tower](src/solids/wedge/twisted_tower.rs)** (`wedge_twisted_tower`). Every storey is a block whose upper end is a little smaller than the lower one and turned against it. The glass on its four sides is twisted, yet made of straight lines only. Flat plates lie between the storeys.
+
+- Shows: box whose upper end is smaller or shifted; upper end turned against the lower one
+- Settings: Turn from the foot to the top 0 to 180 deg; Width of the top as a part of the foot 0.4 to 1; Storeys 6 to 18; Height of a storey 12 to 24 mm
+- Calls: `echoes_kernel::join` `echoes_kernel::measure` `echoes_kernel::solid::cuboid` `echoes_kernel::solid::pyramid` `echoes_kernel::solid::twisted_wedge` `echoes_kernel::solid::wedge`
 
 ### Cylinder and cone (`cylinder`)
 
-Makes a round bar between two points, each end with a radius of its own. With the same radius at both ends it is a cylinder, with two it is a cone, and with 0 it ends in a tip.
+Makes a round bar between two points, each end with a radius of its own. With the same radius at both ends it is a cylinder, with two it is a cone, and with 0 it ends in a tip. It may also be only a slice, by an angle.
 
-- Built: cylinder; cone, with or without a tip
-- Not built yet: only a slice of it by an angle
+- Built: cylinder; cone, with or without a tip; only a slice of it by an angle
 
 **[Lathe spindle with centre and pulley](src/solids/cylinder/spindle.rs)** (`cylinder_spindle`). The turning heart of a small lathe. Every step is a cylinder and every slope a cone. The nose holds a pointed centre in a conical seat, and the pulley at the back has V grooves made of two cones each.
 
@@ -1198,12 +1455,17 @@ Makes a round bar between two points, each end with a radius of its own. With th
 - Settings: Angle of the crank 0 to 360 deg; Diameter of the piston 60 to 80 mm; Way of the piston 40 to 60 mm; Cooling fins 3 to 9
 - Calls: `echoes_kernel::cut` `echoes_kernel::join` `echoes_kernel::measure` `echoes_kernel::solid::cone`
 
+**[Cake with a piece pulled out](src/solids/cylinder/layer_cake.rs)** (`cylinder_layer_cake`). Sponge, cream and icing are cylinders of which only a slice is made, by an angle. The cake takes all of the turn but one piece, and that piece is made by the same call with the rest of the angle.
+
+- Shows: only a slice of it by an angle
+- Settings: Angle of a piece 20 to 180 deg; Radius of the cake 85 to 130 mm; Layers of sponge 1 to 5; How far the piece is pulled out 0.5 to 110 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::join` `echoes_kernel::measure` `echoes_kernel::solid::cone` `echoes_kernel::solid::cone_slice` `echoes_kernel::solid::sphere`
+
 ### Ball (`sphere`)
 
-Makes a ball from its middle and its radius. Balls are parts of their own, and they are the tools that hollow out sockets, pockets and dishes.
+Makes a ball from its middle and its radius. Balls are parts of their own, and they are the tools that hollow out sockets, pockets and dishes. A slice by an angle and a zone between two planes are parts of a ball.
 
-- Built: whole
-- Not built yet: a slice or a zone of it
+- Built: whole; a slice or a zone of it
 
 **[Deep groove ball bearing with cage](src/solids/sphere/bearing.rs)** (`sphere_bearing`). Balls run in a groove between an inner and an outer ring. A cage keeps them apart. Its pockets are made by taking balls out of a ring, a little larger than the balls that sit in them.
 
@@ -1223,12 +1485,23 @@ Makes a ball from its middle and its radius. Balls are parts of their own, and t
 - Settings: Distance between two atoms 14 to 26 mm; Size of an atom, in distances 0.2 to 0.4; Size of a rod, in distances 0.05 to 0.15; Stand on or off
 - Calls: `echoes_kernel::cut` `echoes_kernel::measure` `echoes_kernel::solid::cone` `echoes_kernel::solid::sphere`
 
+**[Globe cut open](src/solids/sphere/earth_layers.rs)** (`sphere_earth_layers`). A model of the earth with a slice left out. Mantle and outer core are slices of a ball by an angle, each hollowed out by the next. The skin is made of five zones between parallel planes: two of them are caps.
+
+- Shows: a slice or a zone of it
+- Settings: Angle of the opening 30 to 180 deg; Latitude of the tropic 10 to 40 deg; Latitude of the polar circle 50 to 80 deg; Tilt of the axis 0 to 30 deg
+- Calls: `echoes_kernel::cut` `echoes_kernel::join` `echoes_kernel::measure` `echoes_kernel::solid::cone` `echoes_kernel::solid::sphere` `echoes_kernel::solid::sphere_part`
+
+**[Rod end with a swivelling ring](src/solids/sphere/rod_end.rs)** (`sphere_rod_end`). A joint at the end of a push rod. The ring inside is a zone of a ball, the part between two parallel planes, with a bore for a bolt. So it can lean in its socket to every side and still carries.
+
+- Shows: a slice or a zone of it
+- Settings: Lean of the ring 0 to 14 deg; Radius of the ball 18 to 24 mm; Width of the ring 18 to 24 mm; Radius of the bore 6 to 11 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::intersect` `echoes_kernel::join` `echoes_kernel::measure` `echoes_kernel::moved` `echoes_kernel::solid::half_space` `echoes_kernel::solid::sphere` `echoes_kernel::solid::sphere_part`
+
 ### Ring (`torus`)
 
-Makes a ring with a round cross-section from its axis and two radii: that of the circle and that of the tube. It is the shape of seals, rims and lifting eyes.
+Makes a ring with a round cross-section from its axis and two radii: that of the circle and that of the tube. It is the shape of seals, rims and lifting eyes, and a slice of it is the bend of a pipe.
 
-- Built: whole
-- Not built yet: a slice of it
+- Built: whole; a slice of it; a part of its tube
 
 **[Steering wheel](src/solids/torus/steering_wheel.rs)** (`torus_steering_wheel`). A wheel with a leather rim, tapered spokes and a horn button. The rim is one ring. The spokes are trimmed where they meet it, and a small brass ring lies on the button.
 
@@ -1248,12 +1521,17 @@ Makes a ring with a round cross-section from its axis and two radii: that of the
 - Settings: Turn of the first ring -90 to 90 deg; Tilt of the second ring -90 to 90 deg; Thickness of the rings 6 to 9 mm; Thickness of the rim of the wheel 9 to 17 mm
 - Calls: `echoes_kernel::cut` `echoes_kernel::join` `echoes_kernel::measure` `echoes_kernel::moved` `echoes_kernel::solid::cone` `echoes_kernel::solid::torus`
 
+**[Tap with a swan neck](src/solids/torus/swan_neck_tap.rs)** (`torus_swan_neck_tap`). The bend of the pipe is a ring of which only a slice is made, hollowed out by a thinner slice of the same angle. The rosette is a disc with the rim of a ring, and the collar above it a hub with the groove of a ring.
+
+- Shows: a slice of it; a part of its tube
+- Settings: Angle of the bend 90 to 215 deg; Radius of the bend 34 to 60 mm; Radius of the pipe 7 to 12 mm; Height of the straight pipe 100 to 150 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::intersect` `echoes_kernel::join` `echoes_kernel::measure` `echoes_kernel::moved` `echoes_kernel::solid::cone` `echoes_kernel::solid::half_space` `echoes_kernel::solid::sphere` `echoes_kernel::solid::torus_part` `echoes_kernel::solid::torus_slice`
+
 ### Elliptical cylinder and cone (`elliptical`)
 
-Makes a bar with an oval cross-section: an ellipse with a long and a short radius, pushed straight along its axis. The kernel does it by extruding an ellipse.
+Makes a bar with an oval cross-section: an ellipse with a long and a short radius, pushed straight along its axis. With another size at its upper end it is an elliptical cone, which may end in a tip.
 
-- Built: elliptical cylinder
-- Not built yet: elliptical cone
+- Built: elliptical cylinder; elliptical cone
 
 **[Oval tin of pastilles](src/solids/elliptical/oval_tin.rs)** (`elliptical_oval_tin`). A small oval tin with a lid that slides over its rim. The tin is an elliptical cylinder with a smaller one taken out, and so is the lid. The pastilles inside are flat elliptical cylinders too.
 
@@ -1273,12 +1551,17 @@ Makes a bar with an oval cross-section: an ellipse with a long and a short radiu
 - Settings: Turn of the first wheel 0 to 360 deg; Short radius, in long radii 0.65 to 0.9; Long radius of a wheel 45 to 75 mm; Thickness of the wheels 8 to 22 mm
 - Calls: `echoes_kernel::cut` `echoes_kernel::join` `echoes_kernel::measure` `echoes_kernel::solid::cone` `echoes_kernel::solid::extrude`
 
+**[Oval wash tub with a jug](src/solids/elliptical/wash_tub.rs)** (`elliptical_wash_tub`). The wall of the tub is a cone over an ellipse, hollowed out by a second one, and the water in it is a third. The jug is made of two such cones: one opens upwards, and the one above it closes.
+
+- Shows: elliptical cone
+- Settings: Long radius at the floor 120 to 180 mm; How much wider the top is 0 to 70 mm; Short radius as a part of the long one 0.5 to 1; Filling with water 0.2 to 0.9
+- Calls: `echoes_kernel::cut` `echoes_kernel::join` `echoes_kernel::measure` `echoes_kernel::solid::elliptical_cone` `echoes_kernel::solid::torus_slice`
+
 ### Half space (`half_space`)
 
-Divides a body with an endless flat plane. Everything behind the plane and everything in front of it become bodies of their own.
+Divides a body with an endless flat plane. Everything behind the plane and everything in front of it become bodies of their own. The half space itself can be a body too, which other bodies are cut with.
 
-- Built: as a knife that divides a body
-- Not built yet: as a body of its own in a cut
+- Built: as a knife that divides a body; as a body of its own in a cut
 
 **[Garden sundial](src/solids/half_space/sundial.rs)** (`half_space_sundial`). A sundial that lies parallel to the equator. A round stone column is cut with one plane, at the slant that the place on earth asks for. The cut face carries the hour lines, and the rod stands square on it.
 
@@ -1298,11 +1581,17 @@ Divides a body with an endless flat plane. Everything behind the plane and every
 - Settings: Slices cut off 2 to 6; Thickness of a slice 10 to 18 mm; Slant of the cut 0 to 40 deg; Gap between the slices 12 to 40 mm
 - Calls: `echoes_kernel::cut` `echoes_kernel::intersect` `echoes_kernel::measure` `echoes_kernel::moved` `echoes_kernel::split::split` `echoes_kernel::surface::sew`
 
+**[Vacuum flask cut open](src/solids/half_space/thermos.rs)** (`half_space_thermos`). Everything below a level plane is a body of its own here. The tea is what the room of the flask has in common with it, so it stays level however the flask leans. A second half space opens flask, cup and tea at once.
+
+- Shows: as a body of its own in a cut
+- Settings: Lean of the flask 0 to 60 deg; Height of the tea below the mouth 0.2 to 0.95; Cut before the middle 0 to 25 mm; Length of the straight wall 130 to 200 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::intersect` `echoes_kernel::join` `echoes_kernel::measure` `echoes_kernel::solid::cone` `echoes_kernel::solid::cone_slice` `echoes_kernel::solid::half_space`
+
 ### Body from flat faces (`polyhedron`)
 
 Makes a body from flat faces, each given by its corners. Faces that share their corners close up into one solid; a face can have holes.
 
-- Built: corners and faces given
+- Built: corners and faces given; from a table of heights; from the grey values of a picture
 
 **[Brilliant-cut diamond in a claw ring](src/solids/polyhedron/diamond.rs)** (`polyhedron_diamond`). The classic round brilliant: table, eight star facets, eight kites, sixteen small facets to the girdle and twenty-four below it. Each facet is a face given by its corners, and sewn together they are one solid stone.
 
@@ -1322,12 +1611,23 @@ Makes a body from flat faces, each given by its corners. Faces that share their 
 - Settings: Turn of the head towards you -10 to 55 deg; Lift of the tail 0 to 50 deg; Height of the ears 16 to 34 mm; Width of the body 0.8 to 1.25
 - Calls: `echoes_kernel::cut` `echoes_kernel::intersect` `echoes_kernel::join` `echoes_kernel::measure`
 
+**[Mountain relief model](src/solids/polyhedron/heights_relief.rs)** (`polyhedron_heights_relief`). A landscape as a table of heights: a mountain with two summits, a ridge and a lake in a hollow. The body is made as OpenSCAD makes one from a table: four flat triangles in every cell, upright walls and a flat floor.
+
+- Shows: from a table of heights
+- Settings: Height of the main summit above the plain 12 to 32 mm; Cells along the long side 20 to 48; Level of the lake 5 to 8 mm
+- Calls: `echoes_kernel::common` `echoes_kernel::cut` `echoes_kernel::measure` `echoes_kernel::solid::heights_facets`
+
+**[Lithophane of a sailing boat](src/solids/polyhedron/heights_lithophane.rs)** (`polyhedron_heights_lithophane`). A picture of a boat before hills, computed dot by dot, turned into a table of heights: white becomes thin, black thick. Held against the light, the plate shows the picture. It stands in a wooden frame.
+
+- Shows: from the grey values of a picture
+- Settings: Dots across the picture 60 to 120; Height from white to black 1.4 to 3 mm; Thick where the picture is dark on or off
+- Calls: `echoes_kernel::cut` `echoes_kernel::measure` `echoes_kernel::moved` `echoes_kernel::solid::heights_facets` `echoes_kernel::solid::picture_heights` `echoes_kernel::turn`
+
 ### Body from curved faces (`from_faces`)
 
 Makes a body from single faces, each a piece of a plane or a curved surface with its borders: from the faces of a file, or from loose faces that are sewn together.
 
-- Built: from the exact faces and edges of a file; from single faces with outlines, sewn within a limit; faces whose borders are divided differently: a circle beside two halves of one; several shells from one heap of faces, with cavities
-- Not built yet: a face over almost all of a sphere, a face around both tips of a surface
+- Built: from the exact faces and edges of a file; from single faces with outlines, sewn within a limit; faces whose borders are divided differently: a circle beside two halves of one; several shells from one heap of faces, with cavities; a face over almost all of a sphere, a face around both tips of a surface; smooth surface through a table of heights
 
 **[Vacuum flask, cut open](src/solids/from_faces/flask.rs)** (`from_faces_flask`). A steel bottle with a double wall. The empty space between the walls keeps the tea hot. All faces of bottle, space and cap go in as one heap, in any order; out come two solids, one with a cavity.
 
@@ -1344,7 +1644,7 @@ Makes a body from single faces, each a piece of a plane or a curved surface with
 **[Faceted lamp](src/solids/from_faces/lamp.rs)** (`from_faces_lamp`). A lamp shade folded from flat triangles. Every face is drawn alone, with its corners a little off, as if measured by hand. Sewing joins borders that lie within the allowed gap of each other.
 
 - Shows: from single faces with outlines, sewn within a limit
-- Settings: Corners of every ring 5 to 10; Allowed gap, in millimetres 0.05 to 0.4; Width of the shade, as a share 0.8 to 1.3; Height of the shade 100 to 170 mm
+- Settings: Corners of every ring 5 to 10; Allowed gap, in millimetres 0.05 to 1; Width of the shade, as a share 0.8 to 1.3; Height of the shade 100 to 170 mm
 - Calls: `echoes_kernel::cut` `echoes_kernel::file::faces::sew` `echoes_kernel::join` `echoes_kernel::measure` `echoes_kernel::moved` `echoes_kernel::solid::sphere` `echoes_kernel::surface::stitch_pieces` `echoes_kernel::topology`
 
 **[Bearing housing read from its file](src/solids/from_faces/housing.rs)** (`from_faces_housing`). A part is written to a STEP file, the way it would be sent to a workshop. The file holds only exact faces and edges. The solid at the front is built again from those, and every face of the file is shown on its own.
@@ -1353,13 +1653,83 @@ Makes a body from single faces, each a piece of a plane or a curved surface with
 - Settings: Bolt holes 3 to 10; Radius of the bore 12 to 24 mm; Height of the neck 20 to 50 mm; Space between the faces 10 to 34 mm
 - Calls: `echoes_kernel::cut` `echoes_kernel::file::faces` `echoes_kernel::file::step::bodies` `echoes_kernel::file::step::read` `echoes_kernel::file::step::write` `echoes_kernel::join` `echoes_kernel::measure` `echoes_kernel::moved` `echoes_kernel::solid::cone`
 
+**[Stool with a shaped seat](src/solids/from_faces/heights_seat.rs)** (`from_faces_heights_seat`). A seat hollowed for the two sit bones, with a raised front and back. Its top is one smooth surface of degree 3 through a small table of heights, with a flat floor and upright walls, cut to a rounded outline.
+
+- Shows: smooth surface through a table of heights
+- Settings: Depth of the two hollows 4 to 16 mm; Rise at the back 4 to 24 mm; Heights along each side 7 to 13
+- Calls: `echoes_kernel::common` `echoes_kernel::measure` `echoes_kernel::solid::heights_smooth`
+
+**[Pierced pendant with a stone](src/solids/from_faces/pendant.rs)** (`from_faces_pendant`). A silver cage shaped like a lemon, with a red stone inside. Its outer skin is a single face that runs around both pointed ends, with all the windows as holes in it; the inner skin is a second such face, and four small faces line every window. All of them are sewn into one solid.
+
+- Shows: a face over almost all of a sphere, a face around both tips of a surface
+- Settings: Radius at the widest place 8.5 to 12 mm; Half of the height 14 to 19 mm; Windows in a row 4 to 7; Rows of windows 2 to 3; Thickness of the silver 1 to 1.6 mm
+- Calls: `echoes_kernel::examine` `echoes_kernel::file::faces::sew` `echoes_kernel::solid::sphere` `echoes_kernel::solid::torus`
+
+**[Ball valve](src/solids/from_faces/valve.rs)** (`from_faces_valve`). The ball of a tap, bored through and slotted for its stem. What is left of the sphere is one face with three holes; a cylinder lines the bore and three flat faces the slot.
+
+- Shows: a face over almost all of a sphere, a face around both tips of a surface
+- Settings: Radius of the ball 10 to 16 mm; Bore, as a share of the ball 0.4 to 0.62; Width of the slot 3 to 5 mm; Turned from open 0 to 90 deg
+- Calls: `echoes_kernel::cut` `echoes_kernel::file::faces::sew` `echoes_kernel::join` `echoes_kernel::measure` `echoes_kernel::moved` `echoes_kernel::solid::sphere` `echoes_kernel::surface::stitch_pieces` `echoes_kernel::topology`
+
 ### Convex hull (`hull`)
 
-- Not built yet: of points and of flat-faced bodies, exact; of round bodies (balls, cylinders), with exact round faces
+Makes the smallest convex solid around bodies and points, as a sheet of rubber pulled tight around them. Flat faces stay exact; parts of balls, cylinders and cones stay round, and where it runs from one to another they meet without a kink.
+
+- Built: of points and of flat-faced bodies, exact; of round bodies (balls, cylinders), with exact round faces
+
+**[Bell crank of a linkage](src/solids/hull/bell_crank.rs)** (`hull_bell_crank`). A lever that turns a push into a pull at an angle. Each arm is the hull of the pivot boss and the boss of an eye: the sides touch both circles exactly. A second, smaller hull is milled out of each face and leaves a thin web, which saves weight where the arm carries little.
+
+- Shows: of round bodies (balls, cylinders), with exact round faces
+- Settings: Length of the first arm 55 to 90 mm; Length of the second arm 45 to 75 mm; Angle between the arms 70 to 140 deg; Radius of the pivot boss 13 to 19 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::join` `echoes_kernel::measure` `echoes_kernel::solid::hull`
+
+**[Square to round duct transition](src/solids/hull/duct.rs)** (`hull_duct`). A sheet of air duct that changes its cross section. Outside it is the convex hull of a square plate and a disc above it: four flat triangles and four slanted round cones that pass into them without a kink. The inside is the same, a wall's thickness smaller, and both flanges have their screw holes.
+
+- Shows: of points and of flat-faced bodies, exact; of round bodies (balls, cylinders), with exact round faces
+- Settings: Side of the square duct 70 to 120 mm; Radius of the round pipe 18 to 32 mm; Height of the transition 45 to 100 mm; Thickness of the wall 1.5 to 4 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::join` `echoes_kernel::moved` `echoes_kernel::solid::hull`
+
+**[Computer mouse](src/solids/hull/mouse.rs)** (`hull_mouse`). An ergonomic mouse shaped by seven things only: four low discs make the flat foot, three balls the palm and the fingers. The hull spans them with cones and tubes that meet without a kink. A dark base and a light top are cut from it, with a wheel between the two keys.
+
+- Shows: of round bodies (balls, cylinders), with exact round faces
+- Settings: Height of the palm 30 to 44 mm; Width 54 to 72 mm; Length 95 to 125 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::intersect` `echoes_kernel::measure` `echoes_kernel::solid::hull` `echoes_kernel::solid::sphere` `echoes_kernel::solid::torus`
+
+**[Ring with a brilliant-cut stone](src/solids/hull/gem_ring.rs)** (`hull_gem_ring`). The stone is nothing but its corners: a flat table, a ring of crown points, a round girdle, the pavilion and a point at the bottom. The hull puts a facet wherever a plane can lie on them. The corners are placed so that all of them stay corners, and the crown and the pavilion add up to the whole stone.
+
+- Shows: of points and of flat-faced bodies, exact
+- Settings: Sides of the table 6 to 12; Radius of the stone 4 to 6.5 mm; Size of the table 0.45 to 0.7; Prongs 4 to 6
+- Calls: `echoes_kernel::join` `echoes_kernel::measure` `echoes_kernel::solid::cone` `echoes_kernel::solid::hull` `echoes_kernel::solid::sphere` `echoes_kernel::solid::torus`
 
 ### Minkowski sum (`minkowski`)
 
-- Not built yet: of two flat-faced bodies; of a body with a ball (same as an offset with round edges)
+Moves one body to every point of another and takes all of it. With a ball this grows a body by the radius and rounds every edge and corner; two flat-faced bodies give a body with flat faces, such as a chamfered one or the room that a gripper must not enter. The result is exact.
+
+- Built: of two flat-faced bodies; of a body with a ball (same as an offset with round edges)
+
+**[Handheld remote control](src/solids/minkowski/remote.rs)** (`minkowski_remote`). The stepped core of a remote, a grip, a wider head and a battery hump, summed with a ball. The sum is the core grown by the radius with every edge round. The same sum with a ball smaller by the wall is taken out, so the wall is the same everywhere. A cross of two bars summed with a small ball is the direction pad.
+
+- Shows: of a body with a ball (same as an offset with round edges)
+- Settings: Radius of the round edges 3.5 to 6.5 mm; Wall 1.2 to 2.4 mm; Rows of keys 2 to 4; How far the top is lifted 0 to 45 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::intersect` `echoes_kernel::join` `echoes_kernel::measure` `echoes_kernel::moved` `echoes_kernel::solid::minkowski` `echoes_kernel::solid::sphere`
+
+**[Star hand knob](src/solids/minkowski/knob.rs)** (`minkowski_knob`). A star with flat sides is summed with a ball, which rounds every edge and tip so that it lies well in the hand. A hub is joined under it, and a hole for a screw with a pocket for its hex head is cut through.
+
+- Shows: of a body with a ball (same as an offset with round edges)
+- Settings: Lobes 4 to 7; Radius of the tips of the star 26 to 40 mm; Radius of the ball 2 to 7 mm; Diameter of the screw 5 to 10 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::join` `echoes_kernel::measure` `echoes_kernel::moved` `echoes_kernel::solid::minkowski` `echoes_kernel::solid::sphere`
+
+**[Faceted plant pot with saucer](src/solids/minkowski/planter.rs)** (`minkowski_planter`). A prism with a wider rim is summed with a small octahedron: the sum of two flat bodies has a chamfer on every edge and is exact, with flat faces only. The pocket for the soil and the drain holes are cut afterwards. The saucer is a flat prism summed the same way.
+
+- Shows: of two flat-faced bodies
+- Settings: Sides 4 to 9; Radius of the pot 30 to 55 mm; Height of the pot 45 to 100 mm; Size of the octahedron 1 to 5 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::join` `echoes_kernel::measure` `echoes_kernel::moved` `echoes_kernel::solid::hull` `echoes_kernel::solid::minkowski`
+
+**[Keep-out room of a robot gripper](src/solids/minkowski/keep_out.rs)** (`minkowski_keep_out`). A gripper moves past a fixture with a wall and a shelf. Its middle must stay outside the sum of the fixture and the box around the gripper: then the gripper never meets the fixture. The path planner needs only to keep one point out of one body.
+
+- Shows: of two flat-faced bodies
+- Settings: Gripper along X 16 to 44 mm; Gripper along Y 12 to 32 mm; Gripper along Z 24 to 56 mm; Length of the shelf 45 to 100 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::intersect` `echoes_kernel::join` `echoes_kernel::measure` `echoes_kernel::moved` `echoes_kernel::solid::minkowski`
 
 ### Outline carried around another outline (`evolved`)
 
@@ -1517,14 +1887,55 @@ Cuts many equal openings into a wall, only where each one lies wholly inside an 
 - Settings: Side of a square hole 5 to 14 mm; Width of the bars 2 to 5 mm; Rim without holes 6 to 20 mm; Height of the grate above the pot 0 to 90 mm
 - Calls: `echoes_kernel::cut` `echoes_kernel::join` `echoes_kernel::measure` `echoes_kernel::plastic::grille` `echoes_kernel::plastic::openings` `echoes_kernel::solid::cone`
 
+### Change the shape of a body (`deform`)
+
+Changes the shape of a finished body as a whole: bends it around an axis, twists it, makes it narrower or longer between two heights, pulls it with a net of points, or lays it around a face. Flat and round faces stay exact where that is possible; the others keep within a distance that is asked for.
+
+- Built: bend around an axis; twist; taper; stretch a middle part; move with a net of control points; lay a flat relief around a face
+
+**[Saddle clamp for a pipe](src/solids/deform/clamp.rs)** (`deform_clamp`). A strap of sheet steel with holes is cut flat and then bent three times: up at the first foot, over the pipe in a half circle, and out again at the second foot. Holes in the bent part bend with it.
+
+- Shows: bend around an axis
+- Settings: Diameter of the pipe 26 to 48 mm; Thickness of the strap 1.5 to 3 mm; Width of the strap 18 to 30 mm; Holes over the pipe 0 to 5
+- Calls: `echoes_kernel::cut` `echoes_kernel::deform::bend` `echoes_kernel::measure` `echoes_kernel::moved`
+
+**[Twisted garden gate](src/solids/deform/gate.rs)** (`deform_gate`). The bars of a wrought gate are square steel rods, twisted while hot in their middle part. A twist only turns each cross-section, so a bar keeps its volume, and its two ends stay square to the rails.
+
+- Shows: twist
+- Settings: Quarter turns 2 to 6; Length of the twisted part 160 to 300 mm; Side of the square bars 9 to 14 mm; Bars 3 to 7
+- Calls: `echoes_kernel::cut` `echoes_kernel::deform::twist` `echoes_kernel::measure` `echoes_kernel::moved` `echoes_kernel::solid::cone` `echoes_kernel::solid::sphere`
+
+**[Connecting rods of two lengths](src/solids/deform/rods.rs)** (`deform_rods`). An engine with a longer stroke needs a longer connecting rod with the same two bearings. Only the middle of the shank is stretched: both eyes, their bores and their bolts stay exactly as they are and move apart.
+
+- Shows: stretch a middle part
+- Settings: Length of the middle part 0.5 to 2.2; Holes in the middle part 0 to 3; Length of the part that is stretched 20 to 36 mm; Colour the part that is stretched on or off
+- Calls: `echoes_kernel::common` `echoes_kernel::cut` `echoes_kernel::deform::stretch` `echoes_kernel::join` `echoes_kernel::measure` `echoes_kernel::moved`
+
+**[Cooling fan with twisted blades](src/solids/deform/fan.rs)** (`deform_fan`). Each blade begins as a flat plate. A taper makes it narrower towards the tip, and a twist turns its cross-sections more and more from the hub outwards, because the tip moves faster through the air than the root.
+
+- Shows: taper; twist
+- Settings: Twist from root to tip 15 to 55 deg; Width of the tip beside the root 0.45 to 1; Blades 5 to 9; Angle of the blade at the root 30 to 50 deg
+- Calls: `echoes_kernel::cut` `echoes_kernel::deform::taper` `echoes_kernel::deform::twist` `echoes_kernel::join` `echoes_kernel::measure` `echoes_kernel::moved` `echoes_kernel::turn`
+
+**[Pressed metal seat](src/solids/deform/seat.rs)** (`deform_seat`). A seat of the kind that old farm machines have. It begins as a flat sheet with drain holes. A net of control points around it is pulled up at the back and the sides and down in the middle, and the sheet follows.
+
+- Shows: move with a net of control points
+- Settings: Height of the back 60 to 130 mm; Depth of the hollow 15 to 42 mm; Height of the sides 20 to 60 mm; The net of control points on or off
+- Calls: `echoes_kernel::cut` `echoes_kernel::deform::reshape` `echoes_kernel::measure` `echoes_kernel::moved` `echoes_kernel::turn`
+
+**[Flower pot with a frieze](src/solids/deform/pot.rs)** (`deform_pot`). A band of ornament is drawn flat, then laid around the wall of a pot. On a cone or a cylinder, laying around is the reverse of unrolling, so nothing in the ornament is stretched.
+
+- Shows: lay a flat relief around a face
+- Settings: Lean of the wall 0 to 14 deg; Pieces around the pot 8 to 12; Height of the relief 1 to 3 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::deform::wrap` `echoes_kernel::measure` `echoes_kernel::moved` `echoes_kernel::solid::cone` `echoes_kernel::topology` `echoes_kernel::turn`
+
 ## Rounding, bevelling, hollowing
 
 ### Round edges (`fillet`)
 
 Rolls a ball along the edges that you choose and makes them round: outer edges lose material, inner ones get some. The radius can be the same everywhere or change on the way.
 
-- Built: straight edge between flat faces, outer; straight edge, inner (adds material); straight edge beside bent faces; circle: rim of a pin or hole; ellipse, or edge between two round faces; spline edge; chain of edges that go on into each other; two roundings that meet in a mitre; corner of three, same radius, ball; outer edge that goes on as an inner one, both rounded flat; corner of three with different radii; radius that changes along the edge: two ends, several places; radius larger than that of the corner around which it runs; chain that is outer in one part and inner in another
-- Not built yet: corner of three beside a round face, or with a very sharp angle; corner of three as a soft patch (setback); one rounding that ends in a corner of four or more faces; as wide as a given chord instead of a radius; same bend as the neighbours (G2); different radii on edges that go on into each other; rounding wide enough to cover a whole face beside it, or a hole in it; the ball runs into another part of the body, over a corner of it or into a narrow hollow; end where one face beside the edge goes on into another, or in a face along the edge; beside an almost flat cone, or a face that turns or bends away along the edge; arc whose rounding ends in a slanted face; edges that branch; edge that is almost smooth or almost a knife; without the edges that go on from it (tangent chain switched off)
+- Built: straight edge between flat faces, outer; straight edge, inner (adds material); straight edge beside bent faces; circle: rim of a pin or hole; ellipse, or edge between two round faces; spline edge; chain of edges that go on into each other; two roundings that meet in a mitre; corner of three, same radius, ball; outer edge that goes on as an inner one, both rounded flat; corner of three with different radii; corner of three beside a round face, or with a very sharp angle; corner of three as a soft patch (setback); one rounding that ends in a corner of four or more faces; radius that changes along the edge: two ends, several places; as wide as a given chord instead of a radius; same bend as the neighbours (G2); different radii on edges that go on into each other; radius larger than that of the corner around which it runs; rounding wide enough to cover a whole face beside it, or a hole in it; the ball runs into another part of the body, over a corner of it or into a narrow hollow; end where one face beside the edge goes on into another, or in a face along the edge; beside an almost flat cone, or a face that turns or bends away along the edge; arc whose rounding ends in a slanted face; edges that branch; chain that is outer in one part and inner in another; edge that is almost smooth or almost a knife; without the edges that go on from it (tangent chain switched off)
 
 **[Cast bearing bracket](src/edges/fillet/bracket.rs)** (`fillet_bracket`). A bracket that carries a shaft. Molten metal does not flow into sharp corners, and a sharp inner corner cracks under load, so nearly every edge of a casting is round. At outer edges the rounding takes material away, at inner ones it adds some.
 
@@ -1562,16 +1973,107 @@ Rolls a ball along the edges that you choose and makes them round: outer edges l
 - Settings: Radius around the grip 0.5 to 3 mm; Radius at the rim of the lid 1 to 6 mm; How far the grip hangs over 10 to 18 mm
 - Calls: `echoes_kernel::join` `echoes_kernel::measure` `echoes_kernel::moved`
 
+**[Pen stand with roundings of one width](src/edges/fillet/pen_stand.rs)** (`fillet_pen_stand`). A stand for pens whose five upright edges have angles from 40 to 160 degrees. With one radius a sharp corner gets a broad rounding and a flat one hardly any. Given as a chord, the width, all five look equally wide, and the radius is worked out for each edge.
+
+- Shows: as wide as a given chord instead of a radius
+- Settings: Width of the roundings, as a chord 3 to 10 mm; Height of the stand 24 to 45 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::edge::fillet` `echoes_kernel::measure` `echoes_kernel::topology`
+
+**[Keyboard wrist rest](src/edges/fillet/wrist_rest.rs)** (`fillet_wrist_rest`). A wooden rest for the wrists. Only its front edge, where the hands lie, shall be soft; the rounded corners stay crisp. The top edge goes on from the front into the corners without a kink, so the usual choice would take all of it. With the tangent chain switched off the rounding takes the named edge only and ends flat.
+
+- Shows: without the edges that go on from it (tangent chain switched off)
+- Settings: Radius of the rounding 6 to 14 mm; Radius of the corners of the board 15 to 30 mm; Thickness of the board 18 to 28 mm
+- Calls: `echoes_kernel::edge::fillet` `echoes_kernel::edge::tangent_chain` `echoes_kernel::measure` `echoes_kernel::moved` `echoes_kernel::topology`
+
+**[Mouthpiece of a recorder](src/edges/fillet/recorder.rs)** (`fillet_recorder`). The head joint of a recorder. The player takes the beak between the lips: it is a round bar that was ground aslant, so only an arc of its rim is left. That arc is made round. The rounding does not stop short of the slanted face: it runs into it and ends there, as if the rim had been rounded before the beak was ground.
+
+- Shows: arc whose rounding ends in a slanted face
+- Settings: Radius of the lip 0.5 to 2.5 mm; Slant of the beak 35 to 62 deg; Where the slanted cut meets the end, behind the middle -2 to 5 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::join` `echoes_kernel::measure` `echoes_kernel::moved` `echoes_kernel::turn`
+
+**[Garden fence with pointed posts](src/edges/fillet/fence.rs)** (`fillet_fence`). Two posts and some pickets of a garden fence. Each is a square bar whose end is sawn to a point with four faces. The upright edges are made round, so that nobody gets a splinter. At the top each of them runs into a corner where four faces meet: two sides and two slopes of the point. The rounding goes on into that corner and ends on both slopes.
+
+- Shows: one rounding that ends in a corner of four or more faces
+- Settings: Radius of the edges of the posts 3 to 12 mm; Radius of the edges of the pickets 2 to 7 mm; Height of the points of the posts 16 to 50 mm; Pickets between the posts 2 to 5
+- Calls: `echoes_kernel::intersect` `echoes_kernel::measure` `echoes_kernel::moved`
+
+**[Lever handle of a door](src/edges/fillet/lever.rs)** (`fillet_lever`). The handle of a door. Where the hand lies, the two side faces lean inwards under it, so that the fingers find a hold, and the upper edges are very round. Near the neck the sides stand upright and the edges are slim. Each upper edge is one straight line with one face beside it here and another one there, and it takes two radii. Both roundings end flat where they meet: a small step that one can feel.
+
+- Shows: different radii on edges that go on into each other; end where one face beside the edge goes on into another, or in a face along the edge
+- Settings: Radius near the neck 1 to 2.5 mm; Radius where the hand lies 3.5 to 6 mm; How far the sides go in under the grip 2 to 6 mm; Where the grip begins 25 to 60 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::join` `echoes_kernel::measure` `echoes_kernel::moved` `echoes_kernel::turn`
+
+**[Wedge of cheese](src/edges/fillet/cheese.rs)** (`fillet_cheese`). A wedge cut from a round cheese, on a small board. Its tip is very sharp and its back is the round rind. All nine edges get the same radius. Where three of them meet, a ball of this radius comes to rest and leaves a part of its surface: at the two sharp corners of the tip and at the four corners beside the rind.
+
+- Shows: corner of three beside a round face, or with a very sharp angle
+- Settings: Angle of the tip 15 to 50 deg; Radius of all edges 1.5 to 6 mm; Height of the wedge 24 to 44 mm; Holes of the cheese on or off
+- Calls: `echoes_kernel::cut` `echoes_kernel::measure` `echoes_kernel::moved` `echoes_kernel::solid::sphere`
+
+**[Power bank with soft corners](src/edges/fillet/power_bank.rs)** (`fillet_power_bank`). The case of a power bank. Its long edges, its short edges and its upright edges get three different radii. Where three of them meet, no ball would fit all three: a soft patch takes its place. It begins at a distance from the corner, the setback, and goes over into the three roundings and the three flat faces without a kink. The bottom stays sharp, so that it stands well.
+
+- Shows: corner of three as a soft patch (setback)
+- Settings: Radius of the long edges 3 to 6 mm; Radius of the short edges 3.5 to 7 mm; Radius of the upright edges 7 to 10 mm; Setback beyond where the other two roundings cross 2 to 6 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::edge::fillet_soft` `echoes_kernel::intersect` `echoes_kernel::measure` `echoes_kernel::moved` `echoes_kernel::topology`
+
+**[Remote control with a smooth rim](src/edges/fillet/remote.rs)** (`fillet_remote`). Two cases of a remote control. The rim of the upper face, straight lines and arcs that go on into each other, is rounded on both. On the left one the rounding has the same bend as its neighbours where it meets them: light runs over it without a sharp line. On the right one it is the ordinary arc of a circle, whose bend begins all at once.
+
+- Shows: same bend as the neighbours (G2)
+- Settings: Radius of the rounding 2 to 6.5 mm; Radius of the corners in the outline 8 to 22 mm; Height of the case 12 to 22 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::edge::fillet` `echoes_kernel::intersect` `echoes_kernel::measure` `echoes_kernel::moved` `echoes_kernel::topology`
+
+**[Clamping bar with a soft front](src/edges/fillet/stop_bar.rs)** (`fillet_stop_bar`). The bar of a bench vice stop. The front edge is rounded so widely that a hand lies on it, although two screw holes, a dowel pin and the end stop stand in the way. The ball rolls as if they were not there, and they stay as they were: the holes open into the round face, the pin and the stop grow out of it.
+
+- Shows: rounding wide enough to cover a whole face beside it, or a hole in it; the ball runs into another part of the body, over a corner of it or into a narrow hollow
+- Settings: Radius of the front edge 8 to 14 mm; Holes from the front edge 5 to 9 mm; Diameter of the dowel pin 6 to 10 mm; End stop behind the front face 3 to 6 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::join` `echoes_kernel::measure` `echoes_kernel::moved`
+
+**[Pot lid with a flat cone](src/edges/fillet/pan_lid.rs)** (`fillet_pan_lid`). The lid of a small pot. Its top rises by a few degrees only, so that water runs off and the metal stays stiff. The rim and the foot of the handle boss are rounded, both against this almost flat cone. The rim loses material, the foot of the boss gets some.
+
+- Shows: beside an almost flat cone, or a face that turns or bends away along the edge
+- Settings: Slope of the top 1 to 4 deg; Radius at the rim 2 to 5 mm; Radius at the foot of the boss 2 to 6 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::join` `echoes_kernel::measure` `echoes_kernel::moved` `echoes_kernel::solid::cone`
+
+**[Key tray for the wall](src/edges/fillet/wall_tray.rs)** (`fillet_wall_tray`). A small shelf in the shape of half an ellipse, with a hollow for keys and coins. Everything that a hand touches is round: all edges outside, and inside the floor and the upright corners, so that a coin slides out. Three edges meet in every corner, and one of them is part of an ellipse.
+
+- Shows: edges that branch
+- Settings: Radius of the outer edges 2 to 5 mm; Radius in the hollow 3 to 10 mm; Height of the tray 26 to 40 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::measure` `echoes_kernel::moved`
+
+**[Splitting wedge for logs](src/edges/fillet/log_wedge.rs)** (`fillet_log_wedge`). A wedge that is driven into a log. The edge that cuts is thin, and a very small rounding keeps it from breaking out. Behind it the flanks go on with a bend of a few degrees, which a very large radius smooths so that wood does not catch there. Both roundings are at the limits of what an edge can be.
+
+- Shows: edge that is almost smooth or almost a knife
+- Settings: Angle of the cutting edge 14 to 25 deg; Bend of the flanks 2 to 7 deg; Radius at the cutting edge 0.5 to 1.5 mm; Radius at the bends 60 to 200 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::measure` `echoes_kernel::moved`
+
 ### Round between faces (`fillet_face`)
 
-- Not built yet: a whole face becomes round (full round); between two faces that do not touch; all edges by a rule: of a face, between faces, all outer or inner ones
+Rounds faces instead of single edges: a whole face becomes round, a ball lies between two faces over whatever is between them, or a rule says which edges are meant.
+
+- Built: a whole face becomes round (full round); between two faces that do not touch; all edges by a rule: of a face, between faces, all outer or inner ones
+
+**[Heat sink with round fin tips](src/edges/fillet_face/heat_sink.rs)** (`fillet_face_heat_sink`). A finned block that carries heat away from a power part under it. Sharp fin tips cut fingers and break off, so each flat tip becomes one half round: the ball touches both sides of the fin and the tip at once and takes the place of the tip. No radius is given, it follows from the fin.
+
+- Shows: a whole face becomes round (full round)
+- Settings: Fins 4 to 9; Width of a fin at the tip 1.5 to 4 mm; Height of the fins 14 to 30 mm; Lean of the outermost fins 0 to 18 deg; Length 30 to 70 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::edge::full_round` `echoes_kernel::measure` `echoes_kernel::topology`
+
+**[Shelf bracket](src/edges/fillet_face/shelf_bracket.rs)** (`fillet_face_shelf_bracket`). A bracket for a shelf, sawn from a profile that has a stepped inner corner and bevels at the other corners. A ball rolls between the two faces beside each of them, which do not touch each other. The steps and bevels go away under it and the corner is one smooth round, as if it had been drawn so.
+
+- Shows: between two faces that do not touch
+- Settings: Radius of the inner corner 5 to 12 mm; Radius of the heel 5 to 14 mm; Size of the old bevels and step 1 to 3.5 mm; Width 24 to 50 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::edge::round_between` `echoes_kernel::face::open_face` `echoes_kernel::measure` `echoes_kernel::moved` `echoes_kernel::topology`
+
+**[Cast bearing block](src/edges/fillet_face/bearing_block.rs)** (`fillet_face_bearing_block`). A block that holds a shaft, as it comes from the mould. Nobody picks its edges one by one: one rule takes all inner edges, one the edges around one face, and one the edges between two sets of faces. Each rule gets its own radius and its own colour.
+
+- Shows: all edges by a rule: of a face, between faces, all outer or inner ones
+- Settings: Radius of all inner edges 1 to 4 mm; Radius around the ring face 0.5 to 2 mm; Radius of the rim of the foot 1 to 5 mm; Diameter of the bore 20 to 32 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::edge::edges_by_rule` `echoes_kernel::edge::fillet` `echoes_kernel::join` `echoes_kernel::measure` `echoes_kernel::topology`
 
 ### Bevel edges (`chamfer`)
 
 Cuts a flat or cone-shaped slope along the edges that you choose: outer edges lose material, inner ones get some. The size is one distance, two distances, or a distance and an angle.
 
-- Built: same distance on both sides, straight edge; circle: rim of a pin or hole; two distances; distance and angle; chain of edges that go on into each other; corner of three, flat faces; two bevels that meet in a mitre
-- Not built yet: along an ellipse or a spline; beside a face that bends away from the edge, beside a flat cone; corner of three with a round face; end at a round wall, along an arc in a slanted face, or in a corner of four or more faces; corner kinds: mitre, soft patch; different sizes on edges that go on into each other
+- Built: same distance on both sides, straight edge; circle: rim of a pin or hole; two distances; distance and angle; chain of edges that go on into each other; corner of three, flat faces; two bevels that meet in a mitre; along an ellipse or a spline; beside a face that bends away from the edge, beside a flat cone; corner of three with a round face; end at a round wall, along an arc in a slanted face, or in a corner of four or more faces; corner kinds: mitre, soft patch; different sizes on edges that go on into each other
 
 **[Emerald-cut gem in a ring](src/edges/chamfer/emerald.rs)** (`chamfer_emerald`). A gem in the step cut, made only with bevels from a plain block: first the four upright edges, then two flat steps around the top and one deep slope around the bottom. The ring it sits in has bevelled rims too.
 
@@ -1591,12 +2093,41 @@ Cuts a flat or cone-shaped slope along the edges that you choose: outer edges lo
 - Settings: Bevel of the key edges 0.5 to 2 mm; Front slope, measured on top 2 to 5 mm; Bevel around the plate 1 to 2.5 mm; Bevel at the screw holes 0.5 to 1.5 mm
 - Calls: `echoes_kernel::cut` `echoes_kernel::measure` `echoes_kernel::moved`
 
+**[Oval watch case](src/edges/chamfer/stopwatch.rs)** (`chamfer_stopwatch`). The case of a pocket watch with an elliptical outline. Its outer rims and the rim of the window carry wide bevels, which a polisher would make shine. A bevel along an ellipse is one smooth slope that follows the curve all the way around.
+
+- Shows: along an ellipse or a spline; same distance on both sides, straight edge; distance and angle; circle: rim of a pin or hole
+- Settings: Width of the top bevel, measured on the face 1.5 to 3 mm; Angle of the top bevel 30 to 50 deg; Bevel of the window 1 to 2 mm; Half width of the case 17 to 21 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::measure`
+
+**[Split bearing with a conical cover](src/edges/chamfer/bearing.rs)** (`chamfer_bearing`). A half-round bearing cap over a shaft. All its edges are bevelled: straight ones beside the round wall, the arcs of the ends and of the bore, and the corners where three bevels meet, one face of which is round. The cover in front of it is a very flat cone.
+
+- Shows: beside a face that bends away from the edge, beside a flat cone; corner of three with a round face; chain of edges that go on into each other; circle: rim of a pin or hole
+- Settings: Bevel of the cap 1 to 2 mm; Rise of the conical cover 2 to 10 deg; Bevel of the cover rim 1 to 1.8 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::hole::hole` `echoes_kernel::join` `echoes_kernel::measure` `echoes_kernel::moved` `echoes_kernel::solid::revolve` `echoes_kernel::topology`
+
+**[Pyramid paperweight with corner samples](src/edges/chamfer/paperweight.rs)** (`chamfer_paperweight`). A pyramid on a plinth whose edges are all bevelled, up to the tip where four bevels meet. The three cubes in front show what can stand in a corner where three bevels meet: a flat face, sharp edges (mitre) or a soft patch that runs smoothly into the bevels.
+
+- Shows: corner kinds: mitre, soft patch; end at a round wall, along an arc in a slanted face, or in a corner of four or more faces; corner of three, flat faces; same distance on both sides, straight edge
+- Settings: Plinth corners: 1 flat face, 2 mitre, 3 soft patch 1 to 3; Bevel of the plinth 1.5 to 3.5 mm; Bevel of the pyramid edges 1 to 2 mm; Bevel of the three cubes 2 to 4 mm
+- Calls: `echoes_kernel::edge::chamfer_with` `echoes_kernel::measure` `echoes_kernel::solid::pyramid` `echoes_kernel::topology`
+
+**[Latch pull plate](src/edges/chamfer/latch.rs)** (`chamfer_latch`). The pull of a sliding latch. Its straight edges get a large bevel for the fingers, the round corners a small one, and where the two meet a small flat step closes the gap. A finger notch bites into one edge, and the bevel runs up to its round wall. The thumb stop beside it has a slanted back.
+
+- Shows: different sizes on edges that go on into each other; end at a round wall, along an arc in a slanted face, or in a corner of four or more faces; same distance on both sides, straight edge; circle: rim of a pin or hole
+- Settings: Bevel of the straight edges 2 to 4 mm; Bevel of the round corners 1 to 1.8 mm; Radius of the finger notch 5 to 10 mm; Bevel of the thumb stop 1 to 3 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::measure` `echoes_kernel::moved`
+
+**[Leaf-shaped box with lid](src/edges/chamfer/leaf_box.rs)** (`chamfer_leaf_box`). A small box whose outline is a leaf: two free curves that meet in two points. The bevels follow the curves and meet in a sharp edge at both points, outside at the rim, inside at the mouth of the pocket, and at the foot of the grip on the lid, where a bevel adds material.
+
+- Shows: along an ellipse or a spline; two bevels that meet in a mitre; two distances
+- Settings: Bevel of the outer rim 1 to 2.2 mm; Bevel of the mouth of the pocket 0.5 to 1.6 mm; Height of the bevel at the foot of the grip 1 to 3 mm; How far the leaf bulges to each side 21 to 27 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::join` `echoes_kernel::measure` `echoes_kernel::moved`
+
 ### Hollow out (`shell`)
 
 Turns a solid into walls of a thickness that you choose. The faces that you take away become openings; without any, the body gets a closed cavity.
 
-- Built: flat faces, one or more openings; round faces: cylinder, cone, ball, ring; spline faces; inwards, outwards, both; a different thickness for single faces; no opening (closed hollow); roundings that vanish inside
-- Not built yet: faces that vanish inside, corners of four faces that fall apart; round outer edges
+- Built: flat faces, one or more openings; round faces: cylinder, cone, ball, ring; spline faces; inwards, outwards, both; a different thickness for single faces; no opening (closed hollow); roundings that vanish inside; faces that vanish inside, corners of four faces that fall apart; round outer edges
 
 **[Bottle](src/edges/shell/bottle.rs)** (`shell_bottle`). A bottle is first drawn and turned as a solid. Then the shell operation hollows it out in one step: the face of the mouth is taken away and all others become a wall of the same thickness. The green bottle is cut open so that you see the wall.
 
@@ -1621,6 +2152,18 @@ Turns a solid into walls of a thickness that you choose. The faces that you take
 - Shows: flat faces, one or more openings; spline faces; inwards, outwards, both; a different thickness for single faces
 - Settings: Thickness of the wall 1.2 to 2.4 mm; Thickness of the floor 2.5 to 6 mm; Depth of the waves 1 to 2.4 mm
 - Calls: `echoes_kernel::face::shell` `echoes_kernel::measure` `echoes_kernel::moved`
+
+**[Stone garden lamp](src/edges/shell/stone_lamp.rs)** (`shell_stone_lamp`). A garden lamp of cast stone: a hollow body with bevelled upright edges under a pointed roof. Its walls are thicker than the bevels, so inside they vanish into sharp corners, and the four faces that meet in the roof tip can not meet in one point inside: there they form a short ridge.
+
+- Shows: faces that vanish inside, corners of four faces that fall apart
+- Settings: Thickness of the walls 18 to 24 mm; Bevel of the upright edges 5 to 10 mm; Height of the roof 65 to 100 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::face::shell` `echoes_kernel::measure` `echoes_kernel::moved` `echoes_kernel::surface::sew` `echoes_kernel::topology`
+
+**[Rubber caps for fence posts](src/edges/shell/post_caps.rs)** (`shell_post_caps`). The head of a square post with a pointed tip is shelled outwards with round corners. Inside, the cap is as sharp as the post and fits on it; outside, every edge is a piece of a cylinder and every corner a piece of a ball, also the tip where four faces meet.
+
+- Shows: round outer edges; inwards, outwards, both
+- Settings: Thickness of the rubber 3 to 9 mm; Height of the pointed tip 25 to 70 mm; Width of the post 60 to 90 mm
+- Calls: `echoes_kernel::face::shell` `echoes_kernel::measure` `echoes_kernel::moved` `echoes_kernel::surface::sew`
 
 ### Slant faces (`draft`)
 
@@ -1660,7 +2203,27 @@ Turns walls of a solid by an angle around a line that stays, so that the part co
 
 ### Round all edges of a body at once (`round_all`)
 
-- Not built yet: every outer edge and corner, as rolled over by a ball
+Rounds every outer edge and corner of a body in one call, as if a ball had rolled over it inside. Inner edges stay sharp.
+
+- Built: every outer edge and corner, as rolled over by a ball
+
+**[Set of tumbled dice](src/edges/round_all/dice.rs)** (`round_all_dice`). Dice with four, six, eight, ten, twelve and twenty faces for a board game. Sharp dice hurt and land badly, so they are tumbled until every edge and every corner is round. One call does that for a whole die, whether three, four or five faces meet in its corners.
+
+- Shows: every outer edge and corner, as rolled over by a ball
+- Settings: Radius of all edges and corners 0.5 to 2.5 mm; Size of the dice 0.85 to 1.3
+- Calls: `echoes_kernel::cut` `echoes_kernel::edge::round_all` `echoes_kernel::measure` `echoes_kernel::moved` `echoes_kernel::solid::half_space` `echoes_kernel::topology`
+
+**[Wooden building blocks](src/edges/round_all/toy_blocks.rs)** (`round_all_toy_blocks`). Building blocks for small children must not have sharp edges or points. A ball rolls over each of them: straight edges, the rims of the round ones, the curved edges of the arch and even the tip of the cone become round. The flat faces stay where they were, so the blocks still stand and stack.
+
+- Shows: every outer edge and corner, as rolled over by a ball
+- Settings: Radius of all edges and corners 1 to 3.5 mm; Edge of the cube 24 to 36 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::edge::round_all` `echoes_kernel::measure` `echoes_kernel::moved` `echoes_kernel::solid::cone` `echoes_kernel::topology`
+
+**[Hexagon dumbbell](src/edges/round_all/dumbbell.rs)** (`round_all_dumbbell`). A dumbbell with heads of six sides, so that it does not roll away. All edges of the heads are rounded so that they neither cut the hand nor the floor. The edge where the handle enters a head is an inner one: a ball inside the metal does not round it, and it stays as it was.
+
+- Shows: every outer edge and corner, as rolled over by a ball
+- Settings: Radius of all edges and corners 1 to 4 mm; Width of a head across its flats 36 to 50 mm; Diameter of the handle 18 to 26 mm
+- Calls: `echoes_kernel::edge::round_all` `echoes_kernel::join` `echoes_kernel::measure` `echoes_kernel::moved` `echoes_kernel::topology`
 
 ## Joining and cutting
 
@@ -1846,10 +2409,9 @@ Divides bodies, surfaces and curves by each other into all their pieces at once.
 
 ### Bodies that repeat or share their faces (`periodic`)
 
-Takes solids that touch and gives every pair of neighbours one common face with the same edges and the same net of triangles, as a simulation needs it.
+Takes solids that touch and gives every pair of neighbours one common face with the same edges and the same net of triangles, as a simulation needs it. Or cuts one solid so that copies of it fit to each other without a gap: what sticks out on one side comes in on the other.
 
-- Built: neighbours that share one common face, for simulation
-- Not built yet: cut so that copies fit without a gap
+- Built: cut so that copies fit without a gap; neighbours that share one common face, for simulation
 
 **[Brick wall in running bond](src/booleans/periodic/brick_wall.rs)** (`periodic_brick_wall`). The bricks of a wall are separate solids that only touch. For a simulation of the wall, each pair of neighbours needs one face in common: where a brick lies on two others, its underside is divided between them.
 
@@ -1875,14 +2437,25 @@ Takes solids that touch and gives every pair of neighbours one common face with 
 - Settings: Side of a cell 16 to 28 mm; Diameter of a fibre 7 to 14 mm; How far the fibres stick out 0 to 10 mm; Cells in a row 3 to 5; Rows 2 to 4
 - Calls: `echoes_kernel::cut` `echoes_kernel::split::partition::common_face`
 
+**[Concrete that goes on for ever](src/booleans/periodic/concrete.rs)** (`periodic_concrete`). To find out how strong concrete is, a simulation takes one small cube of cement with stones in it and lets it repeat in all directions. A stone in the side of the cube is cut there, and the rest of it comes in from the opposite side. So cubes beside each other fit without a gap, and every stone is whole again.
+
+- Shows: cut so that copies fit without a gap
+- Settings: Stones in a cell 3 to 9; Size of the stones 0.7 to 1.1; What sticks out (comes back, is cut off); Cells along each side 1 to 3
+- Calls: `echoes_kernel::cut` `echoes_kernel::measure` `echoes_kernel::meshes::groups` `echoes_kernel::pattern::periodic_together` `echoes_kernel::pattern::repeated_cell` `echoes_kernel::solid::sphere` `echoes_kernel::topology`
+
+**[Trivet with a pattern of rings](src/booleans/periodic/trivet.rs)** (`periodic_trivet`). Rings that reach to the middle of their neighbours make a pattern of petals. One ring is six times as large as the cell in which it stands. Cut so that everything outside comes back in, that small cell holds the whole pattern, and its copies stand beside each other without a seam. The two steps have 60 degrees between them.
+
+- Shows: cut so that copies fit without a gap
+- Settings: From ring to ring 24 to 36 mm; Width of a ring 2 to 4 mm; Height 4 to 12 mm; Gap between the four copies 1 to 10 mm
+- Calls: `echoes_kernel::intersect` `echoes_kernel::join` `echoes_kernel::measure` `echoes_kernel::pattern::periodic` `echoes_kernel::pattern::repeated_cell`
+
 ## Pulling and repairing faces
 
 ### Which face became which (`history`)
 
 Tells for every face of a finished part from which face of the parts before it comes. So paint, names and sizes stay with their faces when the part is worked on.
 
-- Built: faces known again by their surface
-- Not built yet: for every step a list: new, changed and lost faces and edges, by number
+- Built: faces known again by their surface; for every step a list: new, changed and lost faces and edges, by number
 
 **[Bearing bracket, cast and machined](src/faces/history/bracket.rs)** (`history_bracket`). A cast bracket for a shaft goes to the machine shop: its foot, its two ends and the oil nipple are milled flat, the cored hole is bored to size, and the bolts get their holes. The faces of the finished part are compared with those of the casting, and every face is painted by what became of it.
 
@@ -1901,6 +2474,12 @@ Tells for every face of a finished part from which face of the parts before it c
 - Shows: faces known again by their surface
 - Settings: Leather (Black, Red, Green, Wood); Grooves in the grip 0 to 6; Diameter of the lens mount 34 to 45 mm; Distance of lens, dial and button 8 to 50 mm
 - Calls: `echoes_kernel::cut` `echoes_kernel::edge::fillet` `echoes_kernel::join` `echoes_kernel::moved` `echoes_kernel::solid::cone` `echoes_kernel::topology`
+
+**[Bearing cover, step by step](src/faces/history/cover_steps.rs)** (`history_cover_steps`). The cover of a bearing is a list of six steps: a disc, a hub on it, a bore, a circle of bolt holes, a rounding at the foot of the hub, and at last its top is milled off. After every step the list says by number which faces and edges came through whole, which changed, which are new and which are lost.
+
+- Shows: for every step a list: new, changed and lost faces and edges, by number
+- Settings: Bolt holes 3 to 8; Diameter of the bore 16 to 34 mm; Rounding at the foot of the hub 1.5 to 6 mm; Milled off the hub 1 to 8 mm
+- Calls: `echoes_kernel::measure` `echoes_kernel::moved`
 
 ### Push and pull faces (`offset_face`)
 
@@ -2000,10 +2579,9 @@ Takes chosen faces away from a body. The neighbours grow until the gap is closed
 
 ### One face out of several on the same surface (`merge_faces`)
 
-Joining and cutting leave one face where several lay on the same plane or cylinder and touched, so no lines are left where the pieces met. Nobody has to ask for it.
+Joining and cutting leave one face where several lay on the same plane or cylinder and touched, so no lines are left where the pieces met; nobody has to ask for it. Faces on different surfaces become one free surface on request, within a tolerance.
 
-- Built: after joining and cutting, by itself
-- Not built yet: neighbours on different surfaces become one free surface within a tolerance
+- Built: after joining and cutting, by itself; neighbours on different surfaces become one free surface within a tolerance
 
 **[Stepped gable of bricks](src/faces/merge_faces/gable.rs)** (`merge_faces_gable`). The end wall of a model house is built brick by brick and then joined. All the small fronts lie in one plane and touch, so they become one face, even after a door and a round window are cut through the wall.
 
@@ -2023,20 +2601,71 @@ Joining and cutting leave one face where several lay on the same plane or cylind
 - Settings: Passes of the cutter 2 to 7; Diameter of the cutter 12 to 22 mm; Depth of the tray 5 to 14 mm
 - Calls: `echoes_kernel::cut` `echoes_kernel::measure` `echoes_kernel::moved` `echoes_kernel::topology`
 
+**[Chisel with a handle of one free surface](src/faces/merge_faces/chisel.rs)** (`merge_faces_chisel`). The handle of a chisel was turned in straight pieces, so six cones lie one behind the other and the hand feels every edge. One free surface takes their place. It stays within a tolerance of the cones, and its two ends stay the same circles.
+
+- Shows: neighbours on different surfaces become one free surface within a tolerance
+- Settings: Largest distance from the cones 0.15 to 0.8 mm; Radius of the belly 9 to 11.5 mm; Radius of the waist 7 to 8.5 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::face::merge_faces` `echoes_kernel::join` `echoes_kernel::measure` `echoes_kernel::solid::revolve` `echoes_kernel::topology`
+
 ### Recognise holes, roundings and pockets of a foreign body (`feature_find`)
 
-- Not built yet: lists of holes, roundings, bevels, pockets with their sizes
+Looks at a body from a file, which has no history, only faces and edges, and names what a person would see in it: holes with their steps, pins that stand on it, roundings, bevels, pockets and ribs, each with its sizes.
+
+- Built: lists of holes, roundings, bevels, pockets with their sizes
+
+**[Pump foot from a file](src/faces/feature_find/pump_housing.rs)** (`feature_find_pump_housing`). A supplier sends the foot of a small pump as a STEP file, so nothing is known about how it was drawn. From its faces alone come the screw holes with their counterbores, the spigot with its bore, the ribs, the seal pocket and the rounded and bevelled edges, each with its sizes.
+
+- Shows: lists of holes, roundings, bevels, pockets with their sizes
+- Settings: Diameter of the screw holes 5.5 to 9 mm; Depth of the seal pocket 3 to 7 mm; Height of the spigot 18 to 28 mm; Thickness of the ribs 3 to 5 mm; Width of the bevels 1 to 2 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::edge::chamfer` `echoes_kernel::hole::hole` `echoes_kernel::join` `echoes_kernel::topology`
+
+**[Milled camera plate from a file](src/faces/feature_find/camera_plate.rs)** (`feature_find_camera_plate`). A milled aluminium plate for a camera arrives as a STEP file. The lists tell a shop what to do: which pockets to mill and how deep, which cutter fits their corners, which screw holes to countersink, and that the walls left between the pockets are thin ribs.
+
+- Shows: lists of holes, roundings, bevels, pockets with their sizes
+- Settings: Depth of the pockets 4 to 6 mm; Radius of the cutter 3 to 6 mm; Thickness of the walls between pockets 2 to 3.5 mm; Diameter of the screw holes 3 to 5.5 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::edge::chamfer` `echoes_kernel::hole::hole` `echoes_kernel::topology`
+
+**[Wheel hub from a file](src/faces/feature_find/wheel_hub.rs)** (`feature_find_wheel_hub`). A turned wheel hub comes as a STEP file. Its bolt holes are found as equal holes on a circle, its bore with the recess for the bearing as a counterbore, the grease hole as a hole that opens into the bore, and the rounded foot and bevelled rims with their sizes.
+
+- Shows: lists of holes, roundings, bevels, pockets with their sizes
+- Settings: Bolts on the circle 4 to 8; Diameter of the bolt holes 9 to 13 mm; Radius at the foot of the hub 3 to 7 mm; Height of the hub 24 to 36 mm; Bevel of the rims 0.8 to 2 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::hole::hole` `echoes_kernel::inspect::hole_groups` `echoes_kernel::solid::revolve` `echoes_kernel::topology`
 
 ### Repair a damaged body from a file (`heal`)
 
-- Not built yet: order and direction of edges, missing seams, gaps in outlines; faces that look the wrong way; edges and faces that are too small; outlines that cross themselves
+Repairs a body that came from a file in pieces that do not fit together. It puts the sides of outlines in order, closes gaps and lost seams, turns faces that look the wrong way, takes out faces and edges that are too small and takes apart outlines that cross. Nothing moves farther than the reach that is allowed, and the answer names each fault with its place and size.
+
+- Built: order and direction of edges, missing seams, gaps in outlines; faces that look the wrong way; edges and faces that are too small; outlines that cross themselves
+
+**[Bearing block with open outlines](src/faces/heal/bearing.rs)** (`heal_bearing`). A bearing block comes from a file in which every face has edges of its own that stop short of each other, some stand in the wrong order or run backwards, and the bore has lost its seam. The repair closes all of it into one solid again.
+
+- Shows: order and direction of edges, missing seams, gaps in outlines
+- Settings: Each edge stops short by 0.015 to 0.03 mm; Sides out of order and backwards on or off; Bore and screw holes lost their seam on or off; How far the faces float apart 0.3 to 0.6
+- Calls: `echoes_kernel::cut` `echoes_kernel::file::exact` `echoes_kernel::repair::heal` `echoes_kernel::repair::look`
+
+**[Gear pump housing with turned faces](src/faces/heal/pump.rs)** (`heal_pump`). A gear pump housing with its two gear pockets, ports, screw holes and a closed cast-in hollow comes from a file in which some faces look into the material instead of out of it. The repair turns them back.
+
+- Shows: faces that look the wrong way
+- Settings: What is turned (Some faces, The whole body inside out); How many faces are turned 1 to 9; The faces of the hollow are turned too on or off; How far the faces float apart 0.6 to 0.9
+- Calls: `echoes_kernel::cut` `echoes_kernel::examine` `echoes_kernel::file::exact` `echoes_kernel::file::faces` `echoes_kernel::repair::heal`
+
+**[Camera plate with slivers at its corners](src/faces/heal/plate.rs)** (`heal_plate`). A quick release plate for a camera comes from a file in which its corners are cut off by a few thousandths of a millimetre: faces and edges far too small to mill or to mesh. The repair takes them out and lets the walls beside them meet again.
+
+- Shows: edges and faces that are too small
+- Settings: How much is cut off each corner 0.002 to 0.006 mm; How many corners are cut 1 to 8; Thickness of the plate 5 to 12 mm
+- Calls: `echoes_kernel::file::exact` `echoes_kernel::file::faces` `echoes_kernel::repair::heal`
+
+**[Gasket whose outlines cross themselves](src/faces/heal/gasket.rs)** (`heal_gasket`). The outline of a pump cover gasket was drawn carelessly: its sides shoot past the corners, two screw holes lie over each other and one reaches over the edge. No part can be cut from that. The repair takes the outlines apart where they cross and makes a sound face of them.
+
+- Shows: outlines that cross themselves
+- Settings: How far the sides shoot past the corners 2 to 6 mm; Distance of the two holes over each other 4 to 8 mm; A hole reaches over the upper edge on or off; The sides of the window shoot past, too on or off
+- Calls: `echoes_kernel::file::exact` `echoes_kernel::repair::heal` `echoes_kernel::repair::look`
 
 ### Is a body valid (`check`)
 
-Looks whether a body is sound: whether it is closed, with two faces at every edge, and whether its edges lie where its faces and triangles are.
+Looks whether a body is sound: whether it is closed, with two faces at every edge, whether its edges lie where its faces and triangles are, whether it goes through itself somewhere, and which faces, edges and borders break the limits of a design office.
 
-- Built: closed, every edge with two faces; edges that lie beside their faces
-- Not built yet: a body that crosses itself; small faces, short edges, open borders as a list
+- Built: closed, every edge with two faces; edges that lie beside their faces; a body that crosses itself; small faces, short edges, open borders as a list
 
 **[Toolbox with a missing wall](src/faces/check/toolbox.rs)** (`check_toolbox`). Before a part is printed or milled, it has to be closed. The check walks every edge: a sound toolbox has two faces at each, and a toolbox that lost a face in a file has edges with one face only, which are drawn in red.
 
@@ -2056,9 +2685,59 @@ Looks whether a body is sound: whether it is closed, with two faces at every edg
 - Settings: Edges stored wrong 1 to 7; How far a wrong edge swings 3 to 10 mm; Fins 7 to 9; Length of the fins 40 to 70 mm
 - Calls: `echoes_kernel::astray` `echoes_kernel::join` `echoes_kernel::moved` `echoes_kernel::topology`
 
+**[Imported gearbox cover with planted faults](src/faces/check/gearbox_cover.rs)** (`check_gearbox_cover`). A cover comes from a file before it goes to the machine. The check lists every place that a mill would trip over: open borders, faces narrower than 0.01 mm and edges shorter than 0.01 mm, each with its size.
+
+- Shows: small faces, short edges, open borders as a list
+- Settings: Face that is lost (top of the large boss, bore of the large boss); Width of the step along the side 0.004 to 0.016 mm; Size of the notch at the corner 0.006 to 0.024 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::inspect::weak_spots` `echoes_kernel::join` `echoes_kernel::moved` `echoes_kernel::topology`
+
+**[Perfume bottle skin with an open seam](src/faces/check/bottle.rs)** (`check_bottle`). A designer hands over the skin of a bottle. Before it can get a wall, it has to be closed: the check finds where it is not, chains the open sides into whole borders and gives the length of each.
+
+- Shows: small faces, short edges, open borders as a list
+- Settings: Width of the open seam 1 to 30 deg; Width of the missing patch 8 to 24 mm; Height of the missing patch 10 to 30 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::inspect::weak_spots` `echoes_kernel::moved` `echoes_kernel::solid::revolve` `echoes_kernel::topology`
+
+**[Bracket with slivers from a cut a hair beside a face](src/faces/check/bracket_slivers.rs)** (`check_bracket_slivers`). A pocket is meant to go through the whole side of a bracket, but the tool stops a hair before the outer face. What is left is thinner than any mill can make and breaks the next program that reads the part.
+
+- Shows: small faces, short edges, open borders as a list
+- Settings: How far beside the face the tool stops 0.002 to 0.02 mm; Height of the upright wall 36 to 60 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::inspect::weak_spots` `echoes_kernel::join` `echoes_kernel::moved` `echoes_kernel::topology`
+
+**[Crossover over three hydraulic lines](src/faces/check/pipe_run.rs)** (`check_pipe_run`). A crossover jumps over three hydraulic lines. All four are one body, as a file brings them, and every face of it is sound by itself. The check finds where the body goes through itself, and where it only touches.
+
+- Shows: a body that crosses itself
+- Settings: Jump over the first line 5 to 18 mm; Jump over the second line 5 to 18 mm; Jump over the third line 5 to 18 mm; Diameter of all pipes 9 to 13 mm
+- Calls: `echoes_kernel::crosses_itself` `echoes_kernel::cut` `echoes_kernel::moved` `echoes_kernel::solid::pipe` `echoes_kernel::topology` `echoes_kernel::view::crossings`
+
 ### Other form of the same body (`convert_shape`)
 
-- Not built yet: all faces as NURBS or Bezier patches; faces divided by angle, area, at a seam or at a kink; NURBS faces recognised as planes, cylinders, cones, balls, rings
+Gives a body other faces and other surfaces without moving its skin: faces divided by angle, by area, in rows, where they close or fold; all faces as splines or as Bezier patches; and planes, cylinders, cones, balls and rings found again in splines.
+
+- Built: all faces as NURBS or Bezier patches; faces divided by angle, area, at a seam or at a kink; NURBS faces recognised as planes, cylinders, cones, balls, rings
+
+**[Ball tank in plates](src/faces/convert_shape/ball_tank.rs)** (`convert_shape_ball_tank`). A tank for gas is a ball, welded from bent plates. A press takes plates up to a size, so the one face of the ball is divided: by the angle that a plate may bend, by its area, or in rows. The parts lie exactly on the ball.
+
+- Shows: faces divided by angle, area, at a seam or at a kink
+- Settings: Divided by (area, angle, rows); Largest plate by area, in 1000 mm² 0.3 to 1.2; Largest bend of a plate by angle 36 to 90 deg; Rows from pole to pole 2 to 6; Opened by 1 to 8 mm
+- Calls: `echoes_kernel::convert::divided` `echoes_kernel::convert::exact` `echoes_kernel::cut` `echoes_kernel::solid::sphere`
+
+**[Valve body from a spline file](src/faces/convert_shape/valve.rs)** (`convert_shape_valve`). Some programs write every face as a spline. Such a valve body looks right, but no face knows that it is a bore, so nothing can be measured or bored to size. Each face is compared with the simple shapes and gets the name and sizes it really has.
+
+- Shows: NURBS faces recognised as planes, cylinders, cones, balls, rings; all faces as NURBS or Bezier patches
+- Settings: Diameter of the bore 8 to 17 mm; Radius of the housing 16.5 to 21 mm; Rounding behind the flanges 1.5 to 2.5 mm; Bolt holes 4 to 8
+- Calls: `echoes_kernel::convert::recognised` `echoes_kernel::convert::splines` `echoes_kernel::cut` `echoes_kernel::edge::fillet` `echoes_kernel::file::exact` `echoes_kernel::join` `echoes_kernel::solid::cone` `echoes_kernel::solid::sphere` `echoes_kernel::topology`
+
+**[Pawn in Bezier patches](src/faces/convert_shape/pawn.rs)** (`convert_shape_pawn`). A turned pawn has planes, cylinders, cones, rings and a ball. Drawing programs and older machines often know one shape only: the Bezier patch, a small net of points that pulls a surface into form. Every face becomes such patches, without any error.
+
+- Shows: all faces as NURBS or Bezier patches
+- Settings: Radius of the head 7 to 10 mm; Radius of the foot 13 to 17 mm; Patches pulled apart by 1 to 6 mm
+- Calls: `echoes_kernel::convert::beziers` `echoes_kernel::convert::body` `echoes_kernel::convert::exact` `echoes_kernel::convert::recognised` `echoes_kernel::measure` `echoes_kernel::solid::revolve`
+
+**[Gaiter of a drive shaft](src/faces/convert_shape/gaiter.rs)** (`convert_shape_gaiter`). The rubber gaiter of a joint comes as one single spline face, although it folds a dozen times and goes all around. Many programs cannot work with such a face. It is divided at each fold into plain rings, and each ring into halves that have no seam.
+
+- Shows: faces divided by angle, area, at a seam or at a kink; NURBS faces recognised as planes, cylinders, cones, balls, rings
+- Settings: Folds 3 to 7; Depth of a fold 5 to 12 mm; Rings pulled apart by 3 to 12 mm; Parts around 2 to 4
+- Calls: `echoes_kernel::convert::divided` `echoes_kernel::convert::exact` `echoes_kernel::convert::recognised` `echoes_kernel::measure` `echoes_kernel::solid::revolve` `echoes_kernel::surface::thicken`
 
 ### Take faces away and leave the gap (`open_face`)
 
@@ -2150,8 +2829,7 @@ Makes surfaces out of straight lines: between two curves, or as strips that leav
 
 Copies faces of a body to a given distance. The new faces stay joined, also where flat, round and freely curved ones meet.
 
-- Built: flat and round faces, several that meet; spline faces
-- Not built yet: borders that come to a sharp edge at a slant
+- Built: flat and round faces, several that meet; spline faces; borders that come to a sharp edge at a slant
 
 **[Phone case](src/surfaces/surface_offset/phone_case.rs)** (`surface_offset_phone_case`). A case that fits because it is made from the phone. The back, the sides and the bevelled edges of the phone are taken as one surface and moved outwards by a small gap. The wall of the case is then added to that surface.
 
@@ -2170,6 +2848,12 @@ Copies faces of a body to a given distance. The new faces stay joined, also wher
 - Shows: flat and round faces, several that meet
 - Settings: Thickness of the insulation 8 to 18 mm; Air gap under the jacket 2 to 6 mm; Radius of the tank 55 to 75 mm; Height of the straight part 80 to 160 mm
 - Calls: `echoes_kernel::cut` `echoes_kernel::measure` `echoes_kernel::solid::revolve` `echoes_kernel::solid::torus` `echoes_kernel::surface::offset` `echoes_kernel::surface::thicken` `echoes_kernel::topology`
+
+**[Porch roof and its lining](src/surfaces/surface_offset/porch_roof.rs)** (`surface_offset_porch_roof`). A roof with one steep and one flat slope, and a gable that leans forward. The lining is the two faces of the roof moved inwards. At the ridge both new faces end where they cross; because their gable borders run at different slants, a small piece of free border stays along the ridge: the red step.
+
+- Shows: borders that come to a sharp edge at a slant
+- Settings: Distance of the lining 10 to 18 mm; Lean of the gable 30 to 45 deg; Pitch of the steep slope 52 to 65 deg; Pitch of the flat slope 15 to 30 deg
+- Calls: `echoes_kernel::cut` `echoes_kernel::measure` `echoes_kernel::moved` `echoes_kernel::surface::offset` `echoes_kernel::topology`
 
 ### Thicken a surface to a solid (`thicken`)
 
@@ -2195,12 +2879,29 @@ Gives a surface body a wall thickness and so turns it into a solid: to one side 
 - Settings: Height of the knee hump 10 to 26 mm; Thickness of the board 2 to 6 mm; Where the wall grows (upwards, downwards, half to each side); Width of the chair 50 to 100 mm
 - Calls: `echoes_kernel::cut` `echoes_kernel::measure` `echoes_kernel::moved` `echoes_kernel::solid::extrude` `echoes_kernel::surface::patches::whole` `echoes_kernel::surface::thicken`
 
+**[Moulded shell chair](src/surfaces/thicken/moulded_chair.rs)** (`thicken_moulded_chair`). A chair whose seat and back are one moulded shell. It is drawn as a single free-form surface through a grid of points and cut to a curved outline with a waist. This thin surface gets the wall in one step.
+
+- Shows: one side, both sides
+- Settings: Thickness of the shell 2 to 5 mm; Where the wall grows (underneath, towards the sitter, half to each side); How far the back wraps around 4 to 18 mm; How deep the waist is 0 to 10 mm
+- Calls: `echoes_kernel::join` `echoes_kernel::measure` `echoes_kernel::solid::sphere` `echoes_kernel::surface::stitch_pieces` `echoes_kernel::surface::thicken` `echoes_kernel::surface::trim` `echoes_kernel::topology`
+
+**[Wheelbarrow tray](src/surfaces/thicken/wheelbarrow.rs)** (`thicken_wheelbarrow`). The tray of a wheelbarrow is folded from one plate: a floor and four walls that lean outwards, the front one the most. It is drawn as a thin surface, five flat faces with sharp folds, and one step gives it the gauge of the plate.
+
+- Shows: one side, both sides; closed or open sheets of several free faces with sharp folds
+- Settings: Thickness of the plate 1 to 6 mm; Where the wall grows (outwards, inwards, half to each side); How far the front wall leans out 30 to 85 mm; How far the side walls lean out 8 to 40 mm; Depth of the tray 35 to 75 mm
+- Calls: `echoes_kernel::join` `echoes_kernel::measure` `echoes_kernel::solid::pipe` `echoes_kernel::solid::torus` `echoes_kernel::surface::thicken`
+
+**[Football lantern](src/surfaces/thicken/lantern.rs)** (`thicken_lantern`). A table lantern shaped like a football: twelve pentagons and twenty hexagons, some of them left out as windows. It is drawn as a thin surface of flat faces, and one step gives it its wall, with a sharp mitre at every fold.
+
+- Shows: one side, both sides; closed or open sheets of several free faces with sharp folds
+- Settings: Which faces are windows (the pentagons, five hexagons, an open crown); Length of an edge 22 to 40 mm; Thickness of the wall 1 to 5 mm; Where the wall grows (inwards, outwards, half to each side)
+- Calls: `echoes_kernel::join` `echoes_kernel::measure` `echoes_kernel::solid::cone` `echoes_kernel::solid::sphere` `echoes_kernel::surface::thicken`
+
 ### Make a surface larger (`extend`)
 
 Lets a surface go on beyond its free edges by a length: either in its own shape, so that an arc goes on as an arc and a ball as a ball, or straight on, smoothly where it ends.
 
-- Built: in its own shape, or straight on
-- Not built yet: up to a given face
+- Built: in its own shape, or straight on; up to a given face
 
 **[Three pendant lamps](src/surfaces/extend/pendant_lamps.rs)** (`extend_pendant_lamps`). The shade of the left lamp is a small cap of a ball. The other two begin with the same cap and make its rim longer. In the middle the surface goes on in its own shape, so the shade closes like a globe. On the right it goes straight on, so the shade flares out like a bell.
 
@@ -2219,6 +2920,12 @@ Lets a surface go on beyond its free edges by a length: either in its own shape,
 - Shows: in its own shape, or straight on
 - Settings: Way of going on (straight on, in its own shape); Width of the added margin 22 to 40 mm; Radius of the curved back 70 to 140 mm
 - Calls: `echoes_kernel::cut` `echoes_kernel::join` `echoes_kernel::measure` `echoes_kernel::moved` `echoes_kernel::solid::extrude` `echoes_kernel::split::split` `echoes_kernel::surface::trim`
+
+**[Tank with chute and duct](src/surfaces/extend/tank_chute.rs)** (`extend_tank_chute`). Only short stubs are drawn for the chute into a round tank and for the duct from its lid. Their plates then grow until they arrive: the chute at the curved wall of the tank, the duct at the slanted roof above. Each new border lies exactly in the face that it grew up to.
+
+- Shows: up to a given face
+- Settings: Chute off the middle of the tank 0 to 35 mm; Fall of the chute 15 to 35 deg; Slope of the roof 8 to 30 deg
+- Calls: `echoes_kernel::measure` `echoes_kernel::solid::cuboid` `echoes_kernel::surface::extend_to` `echoes_kernel::surface::offset` `echoes_kernel::topology`
 
 ### Trim and untrim a surface (`trim_surface`)
 
@@ -2442,8 +3149,7 @@ Makes the mirror image of a body, a step or some faces at a plane, as a body of 
 
 Puts a body somewhere else by a matrix, such as a turn about an axis, or leaves it and makes a moved copy; solids and surface bodies alike.
 
-- Built: by a matrix, around an axis; copy; surface bodies: move, turn, mirror, scale, repeat
-- Not built yet: from point to point, two points on two points, align faces
+- Built: by a matrix, around an axis; copy; from point to point, two points on two points, align faces; surface bodies: move, turn, mirror, scale, repeat
 
 **[Robot arm](src/patterns/move_body/robot_arm.rs)** (`move_robot_arm`). An arm with four joints. Its parts are modelled in one straight pose. Each is then moved by one matrix: the turn of its own joint, followed by the turns of all joints below it. The gripper ends up where the angles say, and a formula with those angles gives the same place.
 
@@ -2469,12 +3175,17 @@ Puts a body somewhere else by a matrix, such as a turn about an axis, or leaves 
 - Settings: Size of the small tent 0.4 to 0.7; Pairs of gores on the parasol 3 to 7; Flags 8 to 18; Turn of the small tent -10 to 70 deg
 - Calls: `echoes_kernel::measure` `echoes_kernel::mirror` `echoes_kernel::moved` `echoes_kernel::pattern::circle` `echoes_kernel::pattern::copies` `echoes_kernel::pattern::rows` `echoes_kernel::scale` `echoes_kernel::solid::cone` `echoes_kernel::solid::revolve` `echoes_kernel::surface::patch` `echoes_kernel::turn`
 
+**[Finger post](src/patterns/move_body/signpost.rs)** (`move_signpost`). A finger post built from parts that lie ready on the ground. The cap is moved from point to point, each brace is laid with its two ball centres on two points, and each board is brought with its back face against a face of the post, screw hole on screw hole, and turned about it.
+
+- Shows: from point to point, two points on two points, align faces
+- Settings: Boards 2 to 4; Tilt of the boards -10 to 10 deg; Parts held off their places 0 to 40 mm; Feet of the braces from the middle 44 to 62 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::helpers::align` `echoes_kernel::helpers::from_point_to_point` `echoes_kernel::helpers::two_points` `echoes_kernel::join` `echoes_kernel::moved` `echoes_kernel::solid::extrude` `echoes_kernel::solid::sphere` `echoes_kernel::topology`
+
 ### Scale (`scale`)
 
-Makes a body larger or smaller by one factor about a point that stays. Every length changes by the factor, every area by its square and every volume by its cube.
+Makes a body larger or smaller by one factor about a point that stays. Every length changes by the factor, every area by its square and every volume by its cube. With a factor of its own along each direction, circles become ellipses.
 
-- Built: evenly, smaller, or up to 1.25 times as large
-- Not built yet: evenly, curved bodies more than 1.25 times as large; unevenly: cylinders become elliptical, faces become splines
+- Built: evenly, smaller, or up to 1.25 times as large; evenly, curved bodies more than 1.25 times as large; unevenly: cylinders become elliptical, faces become splines
 
 **[Nesting dolls](src/patterns/scale/dolls.rs)** (`scale_dolls`). A set of hollow dolls, each one inside the next larger one. Only the largest doll is drawn, with dress, shawl, face and eyes; every other one is the same doll scaled down by one factor. The hollow inside is a scaled copy of the doll as well. One set has a wedge cut away to show how they sit in each other.
 
@@ -2494,16 +3205,53 @@ Makes a body larger or smaller by one factor about a point that stays. Every len
 - Settings: Size of a storey beside the one below 0.65 to 0.85; Storeys 3 to 7; Lines to the point that stays on or off
 - Calls: `echoes_kernel::cut` `echoes_kernel::join` `echoes_kernel::measure` `echoes_kernel::moved` `echoes_kernel::scale` `echoes_kernel::solid::cone` `echoes_kernel::solid::extrude`
 
+**[Oval soap dishes](src/patterns/scale/stretched_dishes.rs)** (`scale_stretched_dishes`). A round dish turned from one outline is stretched to an oval: round walls become elliptical ones and the slanted ones spline surfaces. A tray is the same oval dish made larger, and the cake of soap is a round one with soft edges brought to an oval.
+
+- Shows: unevenly: cylinders become elliptical, faces become splines; evenly, curved bodies more than 1.25 times as large
+- Settings: Length of the small dish 70 to 110 mm; Width of the small dish 48 to 78 mm; Size of the tray beside the dish 1.3 to 2
+- Calls: `echoes_kernel::deform::transformed` `echoes_kernel::edge::fillet` `echoes_kernel::measure` `echoes_kernel::moved` `echoes_kernel::solid::cone` `echoes_kernel::solid::resized` `echoes_kernel::solid::revolve` `echoes_kernel::topology`
+
+**[Ball bearing at 1:1, 3:1 and 10:1](src/patterns/scale/bearing.rs)** (`scale_bearing`). A small ball bearing, 4 mm bore and 13 mm across, is drawn once at its real size. A model for a lesson is the same bearing scaled up: the grooves and the balls grow with it and stay round.
+
+- Shows: evenly, curved bodies more than 1.25 times as large
+- Settings: Size of the large model 5 to 12; Balls 6 to 9; Cut a quarter out of the rings on or off
+- Calls: `echoes_kernel::cut` `echoes_kernel::measure` `echoes_kernel::moved` `echoes_kernel::scale` `echoes_kernel::solid::revolve` `echoes_kernel::solid::sphere`
+
+**[Oval table lamp](src/patterns/scale/lamp.rs)** (`scale_lamp`). A round table lamp, turned from its outlines, is made wider and narrower at the same time. The oval lamp is the same lamp with other factors along x and y: circles become ellipses, the round walls of the foot and the shade become free surfaces, and the volume grows by the product of the factors.
+
+- Shows: unevenly: cylinders become elliptical, faces become splines
+- Settings: Factor along the width 1.2 to 1.8; Factor along the depth 0.55 to 0.9; Factor along the height 0.85 to 1.2; The round lamp beside it on or off
+- Calls: `echoes_kernel::deform::scale_along` `echoes_kernel::deform::transformed` `echoes_kernel::measure` `echoes_kernel::moved` `echoes_kernel::solid::revolve` `echoes_kernel::solid::sphere` `echoes_kernel::solid::torus`
+
 ### Lay parts out on a plate (`arrange`)
 
-- Not built yet: outlines or boxes packed on a plane or in a box, with a gap
+Lays flat parts out on a plate as laser, water jet and router cutting need it. Parts keep their true outlines: they are turned as allowed, keep a gap to each other and to the edge, and small ones go into the holes and bays of large ones. Boxes are packed into a larger box in the same way. What one plate or box does not hold goes on the next one.
+
+- Built: outlines or boxes packed on a plane or in a box, with a gap
+
+**[Laser-cut plate](src/patterns/arrange/laser_plate.rs)** (`arrange_laser_plate`). Flanges, gears, angle brackets, gussets, tabs and washers on one strip of 6 mm steel. The outlines are laid out as they are: the small parts go into the bores of the flanges and into the bays of the brackets. What is left of the strip is shown as the skeleton with a cut slot around every part.
+
+- Shows: outlines or boxes packed on a plane or in a box, with a gap
+- Settings: Gap between the parts 3 to 9 mm; Angle brackets 2 to 6; Washers 4 to 12; Parts may be turned by quarters on or off; Height of the cut parts over the skeleton 0 to 40 mm
+- Calls: `echoes_kernel::area::cut` `echoes_kernel::area::join` `echoes_kernel::arrange::arrange` `echoes_kernel::arrange::turns_every` `echoes_kernel::measure` `echoes_kernel::moved`
+
+**[Flat-pack chair on plywood sheets](src/patterns/arrange/chair_sheets.rs)** (`arrange_chair_sheets`). A child's chair of 12 mm plywood: two sides, a seat, two rails, two back boards and eight wedges that hold the tongues. The router cuts them from half sheets of 800 x 600 mm; one sheet is not enough, so a second one is opened. The long sides interlock, one upright and one upside down.
+
+- Shows: outlines or boxes packed on a plane or in a box, with a gap
+- Settings: Chairs 1 to 2; Width of the router bit 6 to 10 mm; Height of the cut parts over the offcuts 0 to 40 mm
+- Calls: `echoes_kernel::area::cut` `echoes_kernel::area::join` `echoes_kernel::arrange::arrange` `echoes_kernel::arrange::turns_every` `echoes_kernel::moved`
+
+**[Delivery van with a trailer](src/patterns/arrange/parcel_van.rs)** (`arrange_parcel_van`). Cartons of six sizes are packed into the cargo room of a van, and what finds no room there goes into the trailer. Every carton stands on the floor or on others, nothing stands on the glassware, and between neighbours a gap stays free. What finds no room waits on the road behind.
+
+- Shows: outlines or boxes packed on a plane or in a box, with a gap
+- Settings: Cartons, as a share of the order 0.6 to 1.15; Gap between cartons and to the walls 2 to 20 mm; Cartons may lie on their sides on or off; Nothing stands on the glassware on or off
+- Calls: `echoes_kernel::arrange::arrange_boxes` `echoes_kernel::cut` `echoes_kernel::join` `echoes_kernel::measure` `echoes_kernel::moved`
 
 ### Helping planes, axes and points (`construction`)
 
 Planes, axes and points that are no part of any body, only a help: they are placed beside a face, turned around a line, laid through points or across a path, and bodies are then built on them.
 
-- Built: plane beside a plane or face; plane turned around a line; plane through three points; plane by a point and a direction; axis by a line; plane across a path at a distance; axis where two planes meet, axis square to a face at a point
-- Not built yet: plane in the middle between two faces, through two edges; plane touching a round face, at an angle or at a point; axis of a cylinder, cone or ring; point at a corner, where two edges, three planes, or an edge and a plane meet; centre of a circle, ball or ring
+- Built: plane beside a plane or face; plane turned around a line; plane through three points; plane by a point and a direction; axis by a line; plane in the middle between two faces, through two edges; plane touching a round face, at an angle or at a point; plane across a path at a distance; axis where two planes meet, axis square to a face at a point; axis of a cylinder, cone or ring; point at a corner, where two edges, three planes, or an edge and a plane meet; centre of a circle, ball or ring
 
 **[Bent pipe with a flange joint](src/patterns/construction/flange.rs)** (`construction_flange`). A pipe line is parted at a chosen distance along its way. A plane across the path there carries the first flange. A second plane beside its face carries the gasket, and one more the second flange. Each bolt hole is drilled along an axis that stands square to a flange face at a point.
 
@@ -2522,6 +3270,18 @@ Planes, axes and points that are no part of any body, only a help: they are plac
 - Shows: plane through three points; plane by a point and a direction; axis by a line
 - Settings: Top of the left post 35 to 70 mm; Top of the right post 35 to 70 mm; Top of the back post 80 to 125 mm; Height of the sun above the ground 20 to 70 deg
 - Calls: `echoes_kernel::solid::cone`
+
+**[Oil tank with its ports](src/patterns/construction/oil_tank.rs)** (`construction_oil_tank`). A welded tank of a cone, a shell and a dome. A plane that touches the shell at an angle carries the filler port, one that touches the cone the drain, and one that touches the dome at a point the breather nozzle. The axes of its round faces and the centres of dome, ring and flange are found from the faces.
+
+- Shows: plane touching a round face, at an angle or at a point; axis of a cylinder, cone or ring; point at a corner, where two edges, three planes, or an edge and a plane meet; centre of a circle, ball or ring
+- Settings: Filler port, angle around the shell -50 to 50 deg; Height of the filler port 62 to 75 mm; Nozzle, tilt from the top of the dome 0 to 28 deg; Height of the stiffening ring 100 to 118 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::helpers::axis_of` `echoes_kernel::helpers::axis_square_to` `echoes_kernel::helpers::centre_of` `echoes_kernel::helpers::centre_of_curve` `echoes_kernel::helpers::plane_beside` `echoes_kernel::helpers::touching` `echoes_kernel::helpers::touching_at_angle` `echoes_kernel::join` `echoes_kernel::moved` `echoes_kernel::solid::half_space` `echoes_kernel::solid::revolve` `echoes_kernel::solid::torus` `echoes_kernel::topology`
+
+**[Truss node with a gusset plate](src/patterns/construction/truss_node.rs)** (`construction_truss_node`). Two square struts rise from a square chord. A gusset plate sits slotted into them, in the plane in the middle of the chord. Its corners are found where edges and planes meet, and a tie plate rests on the two highest edges of the struts.
+
+- Shows: plane in the middle between two faces, through two edges; point at a corner, where two edges, three planes, or an edge and a plane meet; centre of a circle, ball or ring
+- Settings: Angle of the left strut 38 to 65 deg; Angle of the right strut 38 to 65 deg; Height of the gusset over the chord 40 to 70 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::helpers::centre_of_curve` `echoes_kernel::helpers::corner_near` `echoes_kernel::helpers::middle_plane` `echoes_kernel::helpers::plane_beside` `echoes_kernel::helpers::plane_of_two_lines` `echoes_kernel::helpers::where_edge_meets` `echoes_kernel::helpers::where_edges_meet` `echoes_kernel::helpers::where_planes_meet` `echoes_kernel::solid::half_space` `echoes_kernel::topology`
 
 ### Copies on given places (`pattern_places`)
 
@@ -2551,14 +3311,33 @@ Copies a body to places that are given one by one: on points, into frames that t
 
 ### Plane and middle line of given things (`best_plane`)
 
-- Not built yet: plane that lies best between many points; the plane in which some edges lie; middle line of a body that looks like a pipe
+Reads a plane or a line out of what is there: the plane that lies best between many measured points and the largest distance left, the plane in which some edges lie, and the middle line of a body that looks like a pipe, as lines and arcs.
+
+- Built: plane that lies best between many points; the plane in which some edges lie; middle line of a body that looks like a pipe
+
+**[Machine foot with probed pads](src/curves/best_plane/bearing_foot.rs)** (`best_plane_bearing_foot`). The four pads of a cast foot are rough and stand crooked. Their tops were probed at 64 points, and the plane that lies best between them tells how much to mill away and what wedge shim brings the bearing level again.
+
+- Shows: plane that lies best between many points; the plane in which some edges lie
+- Settings: Tilt of the cast pads 1 to 5 deg; Direction of the tilt 0 to 90 deg; Pads higher and lower by 0.5 to 1.5 mm; Milled below the lowest point 0.5 to 1.5 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::helpers::best_plane` `echoes_kernel::helpers::plane_beside` `echoes_kernel::helpers::plane_of_edges` `echoes_kernel::hole::hole` `echoes_kernel::join` `echoes_kernel::moved` `echoes_kernel::solid::half_space` `echoes_kernel::topology`
+
+**[Exhaust pipe, read back](src/curves/best_plane/exhaust.rs)** (`best_plane_exhaust`). A bent pipe comes as a finished solid, as from a file without history. Its middle line is found as straight pieces and arcs, which give the bending table. Flanges are set across its ends and a heat wrap is run along the line, over both bends.
+
+- Shows: middle line of a body that looks like a pipe
+- Settings: First bend 30 to 90 deg; Second bend 30 to 90 deg; Second bend turned around the pipe by 0 to 180 deg; Radius of the bends 28 to 50 mm
+- Calls: `echoes_kernel::helpers::centre_of_curve` `echoes_kernel::helpers::middle_line` `echoes_kernel::helpers::plane_across` `echoes_kernel::hole::hole` `echoes_kernel::measure` `echoes_kernel::moved` `echoes_kernel::solid::pipe` `echoes_kernel::topology` `echoes_kernel::turn`
+
+**[Feed hopper with a hinged lid](src/curves/best_plane/hopper.rs)** (`best_plane_hopper`). A hopper with flaring walls whose mouth was sawn off at a slant. The plane in which the eight edges of its rim lie is found, and on it the seal and the lid are built. The lid turns on a hinge along the lowest edge.
+
+- Shows: plane that lies best between many points; the plane in which some edges lie
+- Settings: Slant of the mouth 5 to 30 deg; Direction of the slant 0 to 80 deg; Thickness of the wall 2 to 4 mm; Lid opened by 0 to 100 deg
+- Calls: `echoes_kernel::cut` `echoes_kernel::face::shell` `echoes_kernel::helpers::axis_through` `echoes_kernel::helpers::plane_beside` `echoes_kernel::helpers::plane_of_edges` `echoes_kernel::hole::hole` `echoes_kernel::join` `echoes_kernel::moved` `echoes_kernel::solid::extrude` `echoes_kernel::solid::half_space` `echoes_kernel::topology` `echoes_kernel::turn`
 
 ### Work on NURBS curves and surfaces (`nurbs_edit`)
 
 Works on the points that pull a curve or a surface: adds knots or a higher degree without changing the shape, cuts, turns around, joins and splits into Bezier pieces, or takes knots out within a tolerance.
 
-- Built: points, derivatives, cut, reversed, with more knots, with a higher degree; circles, ellipses, extruded and revolved surfaces as NURBS; take knots out, lower the degree, within a tolerance; several curves into one; into Bezier pieces and back
-- Not built yet: periodic curves and surfaces as such
+- Built: points, derivatives, cut, reversed, with more knots, with a higher degree; circles, ellipses, extruded and revolved surfaces as NURBS; take knots out, lower the degree, within a tolerance; several curves into one; into Bezier pieces and back; periodic curves and surfaces as such
 
 **[Car bonnet and its control net](src/curves/nurbs_edit/bonnet.rs)** (`nurbs_edit_bonnet`). A bonnet is one smooth surface, shaped by a net of control points. A designer who wants to change a small spot first needs more points there: adding knots or raising the degree gives a finer net and leaves every point of the surface where it was. The nose is cut off where the front panel begins, and the surface falls into the Bezier patches between its knots, shown as panels.
 
@@ -2584,12 +3363,17 @@ Works on the points that pull a curve or a surface: adds knots or a higher degre
 - Settings: Tolerance 0.02 to 0.5 mm; Chord of the wing 140 to 220 mm; Ribs 3 to 7; Thickness as a share of the chord 0.1 to 0.18
 - Calls: `echoes_kernel::surface::thicken`
 
+**[Steering wheel with a seamless rim](src/curves/nurbs_edit/steering_wheel.rs)** (`nurbs_edit_steering_wheel`). The whole rim is one spline surface that knows that it goes around, both around the wheel and around the tube. Its finger waves, its flat bottom and the two thumb rests are only moved points; one thumb rest lies right where the surface begins, and still no crease appears there. The hub cover is a closed curve of the same kind.
+
+- Shows: periodic curves and surfaces as such
+- Settings: How far the thumb rests stand out 0 to 10 mm; Depth of the finger waves 0 to 3.2 mm; Finger waves around the rim 10 to 14; How much the bottom is flattened 0 to 34 mm
+- Calls: `echoes_kernel::solid::sphere`
+
 ### Simpler curve near a curve (`approximate`)
 
 Lays a smooth curve near many points, or makes a curve or surface with fewer control points, never farther from the given one than a tolerance.
 
-- Built: curve near many points, within a tolerance; curve or surface with fewer points, within a tolerance
-- Not built yet: smoothest curve with given ends
+- Built: curve near many points, within a tolerance; curve or surface with fewer points, within a tolerance; smoothest curve with given ends
 
 **[Guitar body from traced points](src/curves/approximate/guitar.rs)** (`approximate_guitar`). The outline of an old guitar is traced as many single points, each a little off. A smooth curve is laid near them that misses none by more than the tolerance, and the new body is cut along it. A small tolerance follows every slip of the hand, a larger one gives fewer control points and a calm edge.
 
@@ -2609,12 +3393,17 @@ Lays a smooth curve near many points, or makes a curve or surface with fewer con
 - Settings: Tolerance 2 to 4 mm; Recorded positions 30 to 42
 - Calls: `echoes_kernel::examine` `echoes_kernel::solid::cone` `echoes_kernel::solid::pipe`
 
+**[Insect tent for the table](src/curves/approximate/tent.rs)** (`approximate_tent`). A little tent that keeps insects off the food on a table. Each pole is a thin rod of a fixed length, bent between two feet: it takes the shape with the least bend, the elastica that Euler found. Two such hoops lean together, a bow of even bend joins their tops, and the round frame of the opening stands in the front.
+
+- Shows: smoothest curve with given ends
+- Settings: Length of each pole 450 to 570 mm; Distance between the feet of a pole 325 to 400 mm; How far the hoops lean together 6 to 20 deg
+- Calls: `echoes_kernel::curve::fairest` `echoes_kernel::cut`
+
 ### Recognise simple shapes (`recognise`)
 
-Tells whether two descriptions mean one and the same surface: another starting point, the other direction or the other side of a cone's tip make no difference, a shift, a tilt or another size of more than 0.000001 mm does.
+Tells whether two descriptions mean one and the same surface: another starting point, the other direction or the other side of a cone's tip make no difference, a shift, a tilt or another size of more than 0.000001 mm does. And finds the line, circle, ellipse, plane, cylinder, cone, ball or ring that a spline is.
 
-- Built: two descriptions of one surface
-- Not built yet: a NURBS curve that is a line, circle or ellipse; a NURBS surface that is a plane, cylinder, cone, ball or ring
+- Built: two descriptions of one surface; a NURBS curve that is a line, circle or ellipse; a NURBS surface that is a plane, cylinder, cone, ball or ring
 
 **[Pipe run on supports](src/curves/recognise/pipeline.rs)** (`recognise_pipeline`). Six pieces of a pipe run come with six descriptions of their walls: each with its own point on the axis, some pointing forwards and some backwards. Pieces whose walls are one cylinder get one colour. One piece sits a little high, one is tilted and one is wider, so each of these is a cylinder of its own.
 
@@ -2633,6 +3422,18 @@ Tells whether two descriptions mean one and the same surface: another starting p
 - Shows: two descriptions of one surface
 - Settings: Angle error of the middle taper 0 to 4 deg; Right taper pulled out by 0 to 14 mm
 - Calls: `echoes_kernel::cut` `echoes_kernel::solid::cone`
+
+**[Gasket from a spline file](src/curves/recognise/gasket_file.rs)** (`recognise_gasket_file`). A cutting machine needs lines and circles, but the file of this gasket holds splines only. Each curve is compared with a line, a circle and an ellipse. The answer comes with a proven distance, and a curve that is none of them stays a spline.
+
+- Shows: a NURBS curve that is a line, circle or ellipse
+- Settings: Distance allowed in mm 0.05 to 1; Height of the drawn belly 5 to 12 mm; Half the width of the oval ports 11 to 17 mm
+- Calls: `echoes_kernel::convert::recognise`
+
+**[Worn ball stud](src/curves/recognise/ball_stud.rs)** (`recognise_ball_stud`). The ball stud of a steering rod was measured and comes back as spline surfaces. Asked for its simple shape, each wall answers with a plane, a cylinder, a cone, a ball or a ring and its sizes, or says that it is none of them. A ball worn flat by a few hundredths is no ball any more.
+
+- Shows: a NURBS surface that is a plane, cylinder, cone, ball or ring
+- Settings: Wear at the top in mm 0 to 1.5; Distance allowed in mm 0.05 to 1; Radius of the ball 14 to 20 mm; Walls apart by 5 to 14 mm
+- Calls: `echoes_kernel::convert::recognise` `echoes_kernel::file::exact` `echoes_kernel::moved` `echoes_kernel::solid::revolve`
 
 ### Nearest points (`nearest`)
 
@@ -2908,10 +3709,9 @@ Says how a surface bends at a point: the radius of the strongest and of the weak
 
 ### Volume, area, centre, inertia (`mass`)
 
-Measures a body: its volume, the area of its faces, its centre of mass, its moments of inertia and the main axes about which it spins without wobbling.
+Measures a body: its volume, the area of its faces, its centre of mass, its moments of inertia and the main axes about which it spins without wobbling. Each number can come with the largest error that it has.
 
-- Built: volume, area, centre of flat and round bodies; the same with spline faces; moments and main axes of inertia
-- Not built yet: a warranted error for each number
+- Built: volume, area, centre of flat and round bodies; the same with spline faces; moments and main axes of inertia; a warranted error for each number
 
 **[Flywheel on its stand](src/measuring/mass/flywheel.rs)** (`mass_flywheel`). A steel flywheel stores energy: the harder it is to spin up, the more it holds. The operation measures its volume, its centre of mass and its moment of inertia about the shaft. The orange circle shows the radius at which all the mass could sit and spin the same way. It lies far out, because the heavy part is the rim.
 
@@ -2931,12 +3731,17 @@ Measures a body: its volume, the area of its faces, its centre of mass, its mome
 - Settings: Counterweights, in parts of what balances 0 to 1.4; Second crankpin (on the other side, on the same side); Crankpins, from the shaft 26 to 42 mm
 - Calls: `echoes_kernel::join` `echoes_kernel::measure` `echoes_kernel::measures::inertia`
 
+**[Set of test weights](src/measuring/mass/test_weights.rs)** (`mass_test_weights`). Scales are checked with weights whose mass is known together with its largest error. The operation does the same for a body: volume, centre and moments come with a bound that the true value cannot leave. Here it sets the height of each weight. The best class of real weights may be 0.5 mg wrong on a kilogram; the measured mass is sure to less than a thousandth of that.
+
+- Shows: a warranted error for each number
+- Settings: Density of the metal, g/cm³ 7.8 to 8.9 mm; Depth of the hole in the foot, % of the radius 10 to 150 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::measures::warranted` `echoes_kernel::moved` `echoes_kernel::solid::revolve`
+
 ### Box around a body (`box_around`)
 
-Finds the smallest box around a body whose sides run along the axes, or along any other three axes that are given, from the exact edges and surfaces.
+Finds the smallest box around a body whose sides run along the axes, or along any other three axes that are given, from the exact edges and surfaces. It also turns the box until it is as small as it can be.
 
-- Built: along the axes, exact; along any given axes
-- Not built yet: the smallest box in any direction
+- Built: along the axes, exact; along any given axes; the smallest box in any direction
 
 **[Tilted bracket in two boxes](src/measuring/box_around/bracket.rs)** (`box_around_bracket`). A wall bracket lies at a slant, as a part often does in a drawing. The operation puts a box around it twice: along the axes of the room, and along the axes of the bracket itself. The second box is the size of the stock it is cut from, however the bracket is turned.
 
@@ -2956,11 +3761,23 @@ Finds the smallest box around a body whose sides run along the axes, or along an
 - Settings: Gap between the boxes 7 to 20 mm; Turn of the hex nut 0 to 60 deg; Radius of the hand wheel 24 to 46 mm
 - Calls: `echoes_kernel::cut` `echoes_kernel::join` `echoes_kernel::moved` `echoes_kernel::solid::cone` `echoes_kernel::solid::pipe`
 
+**[Lever packed in its smallest box](src/measuring/box_around/packed_lever.rs)** (`box_around_packed_lever`). A cast bell crank lies at a slant in the room. The box along x, y and z has a lot of air in it. The operation turns the box until it is as small as it can be, and that box is the packing case that is milled for the casting.
+
+- Shows: the smallest box in any direction
+- Settings: Angle between the arms 100 to 160 deg; Length of the long arm 90 to 150 mm; Length of the short arm 60 to 90 mm; Turn on the table -90 to 90 deg; Lean of the casting 0 to 40 deg
+- Calls: `echoes_kernel::cut` `echoes_kernel::join` `echoes_kernel::moved`
+
+**[Crank throw and its smallest stock](src/measuring/box_around/crank_throw.rs)** (`box_around_crank_throw`). A forged crank throw with its pin at any angle round the shaft. The smallest box turns with the pin, so it keeps its size. The thinnest cylinder around the part is the bar it can be turned from, and the smallest ball shows how much room it needs to tumble in a blasting drum.
+
+- Shows: the smallest box in any direction
+- Settings: Angle of the pin 0 to 180 deg; Throw of the pin 24 to 50 mm; Radius of the webs 20 to 30 mm; Length of a journal 20 to 45 mm
+- Calls: `echoes_kernel::join` `echoes_kernel::solid::cone`
+
 ### Smallest distance (`distance`)
 
-Tells how near two things come to each other, and at which two places. Things are whole bodies, single faces, edges or points. Of flat faces and straight edges it also tells the angle between them.
+Tells how near two things come to each other, and at which two places. Things are whole bodies, single faces, edges or points. Of flat faces and straight edges it also tells the angle between them, and of any two things the largest distance.
 
-- Built: between bodies, faces, edges, points; angle between faces and edges
+- Built: between bodies, faces, edges, points; angle between faces and edges; the largest distance between two things
 
 **[Gear pump and the gaps in it](src/measuring/distance/gear_pump.rs)** (`distance_gear_pump`). Two gears turn in a housing and carry oil from below to above. The gaps have to be small, but nothing may touch. The operation finds the smallest distance from each gear to the round wall, and from gear to gear. Each orange ring stands around the place where the two are nearest, with a short bar across the gap.
 
@@ -2968,11 +3785,11 @@ Tells how near two things come to each other, and at which two places. Things ar
 - Settings: Room between teeth and wall 2.5 to 7 mm; Gears turned by 0 to 36 deg; Blue gear hangs lower by 0 to 2 mm
 - Calls: `echoes_kernel::cut` `echoes_kernel::join` `echoes_kernel::solid::torus`
 
-**[Drone in a cage of wire](src/measuring/distance/drone_cage.rs)** (`distance_drone_cage`). A small drone flies inside a ball of wires, so that its rotors hurt nobody. The discs are the room in which the blades turn. The operation measures from every disc, a body, to the middle line of every wire, an edge, and gives the smallest distance and its two places. The thick orange bar connects them; that rotor is yellow and that wire red.
+**[Drone in a cage of wire](src/measuring/distance/drone_cage.rs)** (`distance_drone_cage`). A small drone flies inside a ball of wires, so that its rotors hurt nobody. The discs are the room in which the blades turn. The operation measures from every disc, a body, to the middle line of every wire, an edge, and gives the smallest distance and its two places. The thick orange bar connects them; that rotor is yellow and that wire red. The largest distance can be asked as well: the thin blue bar goes from the far rim of one rotor to that of the opposite one.
 
-- Shows: between bodies, faces, edges, points
+- Shows: between bodies, faces, edges, points; the largest distance between two things
 - Settings: Drone pushed to the front 0 to 14 mm; Drone turned by 0 to 90 deg; Radius of the rotors 24 to 36 mm; Upright wires 6 to 16
-- Calls: `echoes_kernel::join` `echoes_kernel::moved` `echoes_kernel::solid::revolve` `echoes_kernel::solid::sphere` `echoes_kernel::solid::torus` `echoes_kernel::turn`
+- Calls: `echoes_kernel::join` `echoes_kernel::measures::farthest` `echoes_kernel::moved` `echoes_kernel::solid::revolve` `echoes_kernel::solid::sphere` `echoes_kernel::solid::torus` `echoes_kernel::turn`
 
 **[Desk lamp and its angles](src/measuring/distance/desk_lamp.rs)** (`distance_desk_lamp`). A lamp with two arms stands on a desk. The operation gives the angle between the desk and the lower arm, from two flat faces, and the angle between the arms, from one straight edge of each. It also tells how far the middle of the bulb and the rim of the shade are above the desk. Orange bows and lines show all four.
 
@@ -3006,13 +3823,33 @@ Says of any point whether it lies inside the material of a body, outside of it o
 
 ### Shoot a ray at a body (`ray`)
 
-- Not built yet: all faces that a ray meets, in order, exactly
+Sends a straight line into a body and lists every face that it meets, in order, on the exact surfaces: how far away each place is, whether the line goes into the material there, comes out of it or only touches, and where it runs along a face. The quick form gives the first place only, with the direction of the face, so that a ray can be reflected there.
+
+- Built: all faces that a ray meets, in order, exactly
+
+**[Light barrier through a ball valve](src/measuring/ray/ball_valve.rs)** (`ray_ball_valve`). A valve with a bored ball, cut open along the plane of the beams. A beam along the pipe tells whether the valve is open: it comes through the bore only then. A second beam through the wall lists every face that it meets, one beam runs down the face of the flange and one passes exactly through its outer edge.
+
+- Shows: all faces that a ray meets, in order, exactly
+- Settings: Ball turned from open 0 to 90 deg; Height of the low beam 0 to 9 mm; Tilt of the beams -4 to 4 deg
+- Calls: `echoes_kernel::cut` `echoes_kernel::join` `echoes_kernel::moved` `echoes_kernel::solid::sphere` `echoes_kernel::topology` `echoes_kernel::turn`
+
+**[Scanner bench with an engine piston](src/measuring/ray/piston_scan.rs)** (`ray_piston_scan`). A source sends a fan of rays through a piston on to a row of detectors. Each ray lists all places where it goes into the metal and comes out again; the bar behind the detector shows how long its way in the metal is. A second fan through the plain wall above the pin proves the lengths against the formula of a ring.
+
+- Shows: all faces that a ray meets, in order, exactly
+- Settings: Height of the scan 8 to 56 mm; Piston turned by 0 to 90 deg; Rays in the fan 9 to 33
+- Calls: `echoes_kernel::cut` `echoes_kernel::join` `echoes_kernel::moved` `echoes_kernel::topology` `echoes_kernel::turn`
+
+**[Solar cooker with a parabolic dish](src/measuring/ray/solar_dish.rs)** (`ray_solar_dish`). Parallel rays of the sun meet a dish whose section is a parabola. At the first place that each ray meets, the direction of the face turns it back, and all of them arrive in one point, where the receiver hangs. One more ray through the side of the dish lists the four faces that it meets on its way.
+
+- Shows: all faces that a ray meets, in order, exactly
+- Settings: Focal length 32 to 60 mm; Rays of the sun 4 to 14; Sun off the axis 0 to 6 deg
+- Calls: `echoes_kernel::cut` `echoes_kernel::solid::revolve` `echoes_kernel::solid::sphere` `echoes_kernel::topology`
 
 ### Do bodies overlap (`interference`)
 
-Tells whether two bodies want to be in the same place, and gives the room that both of them take, as a body with its volume. Bodies that only touch share nothing.
+Tells whether two bodies want to be in the same place, and gives the room that both of them take, as a body with its volume. Bodies that only touch share nothing. A whole list of parts can be asked at once.
 
-- Built: common room of two solids, with its volume
+- Built: common room of two solids, with its volume; clashes of a whole assembly
 
 **[Shaft that is too thick for its bearing](src/measuring/interference/tight_bearing.rs)** (`interference_tight_bearing`). A bearing block with a brass bush, and the shaft that shall turn in it. The bush has a hole of 30 mm. The operation asks whether the shaft and the bush want to be in the same place, and gives the room that both take: a thin tube when the shaft is too thick, two crescents when it only stands askew.
 
@@ -3026,15 +3863,41 @@ Tells whether two bodies want to be in the same place, and gives the room that b
 - Settings: Axes too close by 0 to 6 mm; Small gear turned by 0 to 20 deg; Teeth of the small gear 12 to 16; Thickness of the gears 6 to 16 mm
 - Calls: `echoes_kernel::join` `echoes_kernel::moved` `echoes_kernel::turn`
 
-**[Pipes that clash in a building](src/measuring/interference/plant_room.rs)** (`interference_plant_room`). The corner of a cellar, one to twenty: water pipes, a drain, an air duct and a steel beam under the ceiling, each drawn by somebody else. Before they are built, the operation takes them two by two and asks for their common room. Whatever is red has to be drawn anew.
+**[Pipes that clash in a building](src/measuring/interference/plant_room.rs)** (`interference_plant_room`). The corner of a cellar, one to twenty: water pipes, a drain, an air duct and a steel beam under the ceiling, each drawn by somebody else. Before they are built, the operation takes them two by two and asks for their common room. Whatever is red has to be drawn anew. The whole list can also be asked at once, and then it names the pairs that come too near as well.
 
-- Shows: common room of two solids, with its volume
+- Shows: common room of two solids, with its volume; clashes of a whole assembly
 - Settings: Height of the drain 60 to 100 mm; Riser, from the wall 20 to 60 mm; Depth of the air duct 16 to 40 mm; Thickness of the water pipes 8 to 16 mm
-- Calls: `echoes_kernel::join` `echoes_kernel::measure`
+- Calls: `echoes_kernel::join` `echoes_kernel::measure` `echoes_kernel::measures::clashes`
 
 ### Quality of a surface (`curvature_map`)
 
-- Not built yet: draft angle, bend and smoothness of borders over a whole body; thinnest wall
+Reads a value in every place of a body and shows it in colours: how much a face leans, how it bends, how thick the wall behind it is, what a tool can reach, and how smoothly two faces go on into each other.
+
+- Built: draft angle, bend and smoothness of borders over a whole body; thinnest wall
+
+**[Moulded cover, ready for its mould?](src/measuring/curvature_map/housing.rs)** (`curvature_map_housing`). Every wall of a moulded cover has to lean a little, or it scrapes along the steel when the mould opens. The angle to the pull is read all over the cover, outside for the upper half of the mould and inside for the lower one.
+
+- Shows: draft angle, bend and smoothness of borders over a whole body
+- Settings: Angle that the mould needs 1 to 4 deg; Lean of the walls 2 to 6 deg; Two posts without a lean on or off; Snap windows on or off
+- Calls: `echoes_kernel::cut` `echoes_kernel::join` `echoes_kernel::moved` `echoes_kernel::solid::cone` `echoes_kernel::solid::extrude` `echoes_kernel::topology`
+
+**[Cast pipe elbow with a moved core](src/measuring/curvature_map/elbow.rs)** (`curvature_map_elbow`). The hollow of a cast elbow comes from a core of sand. When the hot metal lifts it, the wall gets thinner above and thicker below. The thickness is measured all over the skin, and from the thinnest places the search goes on to the very thinnest one.
+
+- Shows: thinnest wall
+- Settings: How far the core has moved up 0 to 2.5 mm; Wall as it was drawn 4 to 7 mm; Thinnest wall allowed 2.5 to 5 mm; Measured with (a ball in the wall, a ray straight back)
+- Calls: `echoes_kernel::cut` `echoes_kernel::join` `echoes_kernel::moved` `echoes_kernel::solid::torus_slice` `echoes_kernel::topology`
+
+**[Two speakers under striped light](src/measuring/curvature_map/speakers.rs)** (`curvature_map_speakers`). Lacquer shows every border between two faces. Left the corners are plain round roundings: they go on in one direction, but the bend starts at once. Right they begin to bend slowly. The stripes are what a polished body would mirror of a room with striped walls.
+
+- Shows: draft angle, bend and smoothness of borders over a whole body
+- Settings: Radius of the corners 8 to 15 mm; Stripes in the room 16 to 48; Turn of the light 0 to 60 deg
+- Calls: `echoes_kernel::cut` `echoes_kernel::moved` `echoes_kernel::topology`
+
+**[Which cutter for the mould of a door knob?](src/measuring/curvature_map/knob_mould.rs)** (`curvature_map_knob_mould`). A ball mill cuts a hollow only where the hollow bends less than its ball, and where its shaft has room. Both are read off the mould: the bend in every place, and whether the ball reaches it from above.
+
+- Shows: draft angle, bend and smoothness of borders over a whole body
+- Settings: Diameter of the ball mill 8 to 32 mm; Radius of the hollow of the neck 6 to 14 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::join` `echoes_kernel::moved` `echoes_kernel::solid::revolve` `echoes_kernel::solid::sphere` `echoes_kernel::topology`
 
 ### Slopes and undercuts of faces (`measure`)
 
@@ -3064,7 +3927,33 @@ Tells how far every face of a part leans, seen from one direction, and which fac
 
 ### View with hidden lines (`hidden_lines`)
 
-- Not built yet: visible and hidden edges of a body from any direction, as exact curves; outlines of round faces (silhouettes); quick version on triangles
+Shows bodies from any direction as lines: the edges and the outlines of round faces, each cut where something comes before it, so that one knows which piece is seen and which is hidden. The lines are exact curves. A quick version works on triangles.
+
+- Built: visible and hidden edges of a body from any direction, as exact curves; outlines of round faces (silhouettes); quick version on triangles; sections with hatching: whole, half, stepped, turned, broken out
+
+**[Bearing block and its three views](src/views/hidden_lines/bearing.rs)** (`hidden_lines_bearing`). A pedestal bearing stands inside three boards. On each board lies what one sees when one looks at the block straight towards that board: seen edges and outlines as thick black lines, hidden ones as thin blue dashes. The operation gives these lines as exact curves, so the holes are true circles.
+
+- Shows: visible and hidden edges of a body from any direction, as exact curves; outlines of round faces (silhouettes)
+- Settings: Turn the bearing on the table 0 to 90 deg; Diameter of the bore 24 to 44 mm; Hidden lines on or off
+- Calls: `echoes_kernel::cut` `echoes_kernel::drawing::hidden_lines` `echoes_kernel::join` `echoes_kernel::moved`
+
+**[Teapot seen through a pane](src/views/hidden_lines/teapot.rs)** (`hidden_lines_teapot`). One eye looks at a teapot through a clear pane. On the pane lies the picture it sees, in perspective. The operation finds the outlines of the round faces, where the look only just touches them, and cuts them and the edges where the pot itself comes before them. The same outlines lie in orange on the pot.
+
+- Shows: outlines of round faces (silhouettes); visible and hidden edges of a body from any direction, as exact curves
+- Settings: Eye to the left or the right -70 to 10 deg; Eye above the table 5 to 50 deg; Distance of the eye 280 to 600 mm; Hidden lines on or off
+- Calls: `echoes_kernel::cut` `echoes_kernel::drawing::hidden_lines` `echoes_kernel::join` `echoes_kernel::solid::pipe` `echoes_kernel::solid::revolve` `echoes_kernel::solid::sphere`
+
+**[One-cylinder engine, exact and quick view](src/views/hidden_lines/engine.rs)** (`hidden_lines_engine`). Piston, connecting rod, crankshaft, flywheel, bearings and a finned cylinder hide each other. The left board shows their lines as exact curves. The right board shows the quick version, which works on the triangles of the parts: it is made of straight pieces, and coarse triangles give coarse rings.
+
+- Shows: quick version on triangles; visible and hidden edges of a body from any direction, as exact curves
+- Settings: Turn of the crank 0 to 360 deg; Direction of the look (from the front, from above at a slant); How far the triangles may be from the round faces 0.1 to 2 mm; Hidden lines on or off
+- Calls: `echoes_kernel::drawing::hidden_lines` `echoes_kernel::drawing::quick_lines`
+
+**[Bearing housing cut in five ways](src/views/hidden_lines/housing.rs)** (`hidden_lines_housing`). A bearing housing with a flange and five screw holes. Clear planes show where it is cut. Beside it stands what is left of it, and on the board behind that the section as a drawing shows it: cut faces are hatched, holes stay white. The view from above carries the sign of the cut with its arrows.
+
+- Shows: sections with hatching: whole, half, stepped, turned, broken out
+- Settings: Kind of cut (Whole, Half, Stepped, Turned, Broken out); Diameter of the bore 20 to 32 mm; Distance of the hatch lines 3 to 8 mm; Hidden lines in the section on or off
+- Calls: `echoes_kernel::drawing::cut_sign` `echoes_kernel::drawing::hidden_lines` `echoes_kernel::drawing::section_view` `echoes_kernel::measure` `echoes_kernel::moved`
 
 ### Outline seen from a direction (`silhouette`)
 
@@ -3144,8 +4033,7 @@ Throws curves onto the faces of a body: along a direction, from a point or squar
 
 Every body carries a closed mesh of triangles that stays within 0.002 mm of its exact surfaces. It is what one sees on the screen and what a printer is given.
 
-- Built: within 0.002 mm, closed
-- Not built yet: with a chosen distance, angle or longest side, coarser and finer
+- Built: within 0.002 mm, closed; with a chosen distance, angle or longest side, coarser and finer
 
 **[Drawer knob under the magnifier](src/meshes/mesh_make/knob.rs)** (`mesh_make_knob`). A knob of a doll's house drawer, less than a millimetre high. The kernel covers it with triangles that stay within 0.002 mm; here they are made forty times as large, so that one can count them.
 
@@ -3165,12 +4053,29 @@ Every body carries a closed mesh of triangles that stays within 0.002 mm of its 
 - Settings: Diameter of the outlet in mm 0.1 to 0.4; Width across the flats of the hex in mm 2 to 2.6; Diameter of the neck in mm 1.3 to 1.8
 - Calls: `echoes_kernel::cut` `echoes_kernel::join` `echoes_kernel::solid::cone`
 
+**[Handwheel in triangles, three ways](src/meshes/mesh_make/handwheel_three_ways.rs)** (`mesh_make_handwheel_three_ways`). The handwheel of a valve: a rounded rim, spokes and a bored hub. The same exact body is turned into triangles three times: within a chosen distance, with a chosen angle between neighbouring pieces, and with no side longer than chosen.
+
+- Shows: with a chosen distance, angle or longest side, coarser and finer
+- Settings: Distance from the exact surface in mm (blue) 0.15 to 1.5; Angle between neighbouring pieces in degrees (yellow) 22 to 60; Longest side (green) 7 to 12 mm; Spokes 3 to 6
+- Calls: `echoes_kernel::cut` `echoes_kernel::join` `echoes_kernel::solid::revolve` `echoes_kernel::topology` `echoes_kernel::triangles::triangles`
+
+**[Lifting lug meshed for a strength calculation](src/meshes/mesh_make/lifting_lug_strength.rs)** (`mesh_make_lifting_lug_strength`). A lug that is welded or bolted to a load and carries it on a shackle. The stresses are highest around the eye. For their calculation the triangles have to be even, small there and growing gently away from it.
+
+- Shows: with a chosen distance, angle or longest side, coarser and finer
+- Settings: Longest side away from the eye 5 to 10 mm; Longest side around the eye 1.2 to 3.5 mm; How much longer a side may be than its neighbour 1.15 to 1.8; Diameter of the eye 18 to 30 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::join` `echoes_kernel::topology` `echoes_kernel::triangles::triangles`
+
+**[Lamp foot with levels of detail](src/meshes/mesh_make/lamp_foot_levels.rs)** (`mesh_make_lamp_foot_levels`). A turned foot for a table lamp with a bore for its cable. For a calculation or for further modelling it becomes four-sided pieces; for a picture it is made in three levels of detail, and the coarsest one that still looks exact from the chosen distance is taken.
+
+- Shows: with a chosen distance, angle or longest side, coarser and finer
+- Settings: Longest side of the four-sided pieces 5 to 12 mm; Distance of the finest level in mm 0.05 to 0.2; How much coarser each level is than the one before 3 to 6; Viewing distance in metres 0.5 to 20
+- Calls: `echoes_kernel::solid::revolve` `echoes_kernel::topology` `echoes_kernel::triangles::level_within` `echoes_kernel::triangles::levels` `echoes_kernel::triangles::triangles`
+
 ### Join, cut, intersect meshes (`mesh_boolean`)
 
 Joins bodies of flat facets into one, cuts one out of another, or keeps only what two of them share. The result is a closed mesh again.
 
-- Built: flat facets
-- Not built yet: meshes from files that are not clean
+- Built: flat facets; meshes from files that are not clean
 
 **[Model railway mountain with a tunnel](src/meshes/mesh_boolean/mountain.rs)** (`mesh_boolean_mountain`). A mountain for a model railway, made of flat facets. Two peaks are joined into one mountain, a tunnel is cut through it for the track, and a jagged cloud splits it: what the two share is snow, what is left is rock.
 
@@ -3190,12 +4095,17 @@ Joins bodies of flat facets into one, cuts one out of another, or keeps only wha
 - Settings: Flutes along the handle 3 to 8; Depth of the flutes 1 to 3 mm; Thickness of the blade 7 to 10 mm; Width of the flat tip 1 to 3 mm
 - Calls: `echoes_kernel::common` `echoes_kernel::cut` `echoes_kernel::join` `echoes_kernel::measure` `echoes_kernel::moved` `echoes_kernel::turn`
 
+**[Climbing rock with a cave](src/meshes/mesh_boolean/boulder.rs)** (`mesh_boolean_boulder`). A rock for a model, made quickly from rough lumps that simply go through each other in one file. The exact operations make one skin of it, trim its foot flat, and cut a cave through it with a tool that crosses itself.
+
+- Shows: meshes from files that are not clean
+- Settings: Lumps 6 to 11; Width of the cave 12 to 23 mm; Holds on the face 8 to 24; Where two lumps overlap (is rock, is hollow)
+- Calls: `echoes_kernel::meshes::to_body::flat` `echoes_kernel::meshes::unclean::common` `echoes_kernel::meshes::unclean::cut` `echoes_kernel::meshes::unclean::join` `echoes_kernel::meshes::unclean::touches`
+
 ### Cut a mesh with a plane (`mesh_cut`)
 
-Cuts a mesh of flat facets with a plane into two meshes. Each half is closed again by new flat faces where the plane went through.
+Cuts a mesh of flat facets with a plane into two meshes. Each half is closed again by new flat faces where the plane went through. A mesh can also be cut into outlines: the lines in which one plane or a stack of them goes through it, with their lengths and areas.
 
-- Built: into two closed meshes
-- Not built yet: as outlines
+- Built: into two closed meshes; as outlines
 
 **[Globe opened to show its layers](src/meshes/mesh_cut/globe.rs)** (`mesh_cut_globe`). A teaching globe of the earth in facets. One plane cuts the crust, the mantle and the core; each of the two halves of every layer is a closed mesh, and the halves are swung open like a book.
 
@@ -3215,29 +4125,167 @@ Cuts a mesh of flat facets with a plane into two meshes. Each half is closed aga
 - Settings: Height of the cut 30 to 54 mm; Diameter of the pins 3 to 5 mm; Play between pin and hole 0 to 1 mm
 - Calls: `echoes_kernel::common` `echoes_kernel::cut` `echoes_kernel::join` `echoes_kernel::measure` `echoes_kernel::moved` `echoes_kernel::turn`
 
+**[Frames of a boat, lofted from its hull](src/meshes/mesh_cut/hull.rs)** (`mesh_cut_hull`). A boat builder has the hull as a mesh and needs the frames that carry the planks. A stack of planes cuts the mesh into outlines, and each outline becomes a sketch of lines and splines that is pushed to the thickness of the plywood.
+
+- Shows: as outlines
+- Settings: Frames 5 to 11; Thickness of the frames 1.5 to 3.5 mm; Depth of the hull 18 to 30 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::measure` `echoes_kernel::meshes::outlines::curves` `echoes_kernel::meshes::outlines::regions` `echoes_kernel::meshes::outlines::slices` `echoes_kernel::moved`
+
+**[Island as a model of stacked sheets](src/meshes/mesh_cut/island.rs)** (`mesh_cut_island`). A volcano island is given as a terrain mesh. Level planes cut it into outlines, which are the contour lines of a map, and each outline cut from a sheet of the same height gives a layer model of the island.
+
+- Shows: as outlines
+- Settings: Thickness of a sheet 3 to 6 mm; Height of the volcano 20 to 40 mm; Sheets lifted apart 0 to 6 mm
+- Calls: `echoes_kernel::measure` `echoes_kernel::meshes::outlines::regions` `echoes_kernel::meshes::outlines::slices`
+
 ### Make a body of a mesh (`mesh_to_body`)
 
-- Not built yet: one flat face for each triangle, neighbours in one plane merged; planes, cylinders, cones, balls recognised; free surfaces laid over it
+Makes a body of a mesh of triangles. Either every triangle becomes a flat face, those in one plane merged, or the planes, cylinders, cones, balls and rings behind the triangles are found and the exact part is built again, with smooth free surfaces over what is left.
+
+- Built: one flat face for each triangle, neighbours in one plane merged; planes, cylinders, cones, balls recognised; free surfaces laid over it
+
+**[Ball pivot from its triangle file](src/meshes/mesh_to_body/pivot.rs)** (`mesh_to_body_pivot`). A ball pivot on a round flange with countersunk screw holes, as a triangle file holds it: only flat triangles with short numbers. The kernel finds the planes, cylinders, cones, the ball and the two rounded rings behind them and builds the exact part again.
+
+- Shows: planes, cylinders, cones, balls recognised
+- Settings: Triangles around in the file 24 to 56; Radius of the ball 12 to 18 mm; Screw holes 3 to 6; Radius of the countersinks 4.5 to 6.5 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::measure` `echoes_kernel::meshes::to_body::body` `echoes_kernel::meshes::to_body::flat` `echoes_kernel::moved`
+
+**[Faceted planter from a mesh](src/meshes/mesh_to_body/planter.rs)** (`mesh_to_body_planter`). A planter with a skin of slanted facets, saved as thousands of small triangles. Triangles that lie in one plane become one flat face, and the result is a true solid: a hollow for the plant and a drain hole are drilled into it, which a mesh could not take.
+
+- Shows: one flat face for each triangle, neighbours in one plane merged
+- Settings: Corners of the planter 5 to 8; Small triangles along each side 2 to 10; Radius of the hollow 20 to 29 mm; Depth of the hollow 30 to 62 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::hole::hole` `echoes_kernel::measure` `echoes_kernel::meshes::repair::repair` `echoes_kernel::meshes::to_body::flat` `echoes_kernel::moved` `echoes_kernel::topology`
+
+**[Hand grip with finger grooves](src/meshes/mesh_to_body/grip.rs)** (`mesh_to_body_grip`). The handle of a tool as a file of triangles: an oval grip with hollows for the fingers and a round bore for the steel rod. The flat ends and the bore are found again, and smooth free surfaces are laid over the grooved skin, so that the result is an exact solid.
+
+- Shows: free surfaces laid over it
+- Settings: Finger grooves 3 to 5; Depth of the grooves 1 to 3.5 mm; Radius of the bore 4 to 8 mm; Corners of the file around 36 to 56
+- Calls: `echoes_kernel::cut` `echoes_kernel::measure` `echoes_kernel::meshes::to_body::body` `echoes_kernel::meshes::to_body::flat` `echoes_kernel::moved`
 
 ### Repair a mesh (`mesh_repair`)
 
-- Not built yet: close holes, join points, turn triangles, remove doubles and self-crossings
+Takes a mesh of triangles as it comes from a file or a scanner and makes a solid of it. It joins points, turns triangles, drops doubles, closes holes and removes crossings.
+
+- Built: close holes, join points, turn triangles, remove doubles and self-crossings
+
+**[Scanned jug with holes](src/meshes/mesh_repair/jug.rs)** (`mesh_repair_jug`). A two-handled jug as a scanner leaves it: every triangle stands alone, some look inwards, some are there twice, the handles go through the wall and the belly has holes. The repair makes one solid of it.
+
+- Shows: close holes, join points, turn triangles, remove doubles and self-crossings
+- Settings: Holes in the belly 1 to 4; Radius of the holes 5 to 10 mm; Corners around the jug 36 to 60; Every how many triangles is turned 4 to 20
+- Calls: `echoes_kernel::meshes::repair::faults` `echoes_kernel::meshes::repair::repair` `echoes_kernel::meshes::to_body::flat`
+
+**[Toy truck made ready to print](src/meshes/mesh_repair/truck.rs)** (`mesh_repair_truck`). A toy truck as a drawing program saved it: blocks, wheels and axles that simply go through each other, some of them inside out. A printer would build all the walls inside; the repair leaves one skin around it all.
+
+- Shows: close holes, join points, turn triangles, remove doubles and self-crossings
+- Settings: Radius of the wheels 7 to 11 mm; Height of the load 8 to 20 mm; Some parts are inside out on or off; Saw plane across the truck -9 to 9 mm
+- Calls: `echoes_kernel::meshes::repair::faults` `echoes_kernel::meshes::repair::repair` `echoes_kernel::meshes::repair::reversed` `echoes_kernel::meshes::to_body::flat` `echoes_kernel::meshes::unclean::join`
+
+**[Chapel built from loose sheets](src/meshes/mesh_repair/chapel.rs)** (`mesh_repair_chapel`). A model of a chapel drawn wall by wall: every wall and roof is a sheet of its own, cut into squares of its own size, so the seams leave gaps and corners end on the sides of others. The repair sews them into one solid.
+
+- Shows: close holes, join points, turn triangles, remove doubles and self-crossings
+- Settings: Gap at the seams 0.5 to 1.6 mm; Size of the squares 6 to 11 mm; Some sheets look inwards on or off; Some triangles are there twice on or off
+- Calls: `echoes_kernel::meshes::repair::faults` `echoes_kernel::meshes::repair::repair` `echoes_kernel::meshes::to_body::flat`
 
 ### Fewer or better triangles (`mesh_reduce`)
 
-- Not built yet: fewer triangles within a tolerance; even triangles; smoother surface
+Works on a mesh of triangles: fewer of them, no farther from the old skin than a stated distance; even ones for a simulation; or a smoother skin with the same volume.
+
+- Built: fewer triangles within a tolerance; even triangles; smoother surface
+
+**[Boat propeller made light](src/meshes/mesh_reduce/propeller.rs)** (`mesh_reduce_propeller`). A propeller with a bored hub, drawn with far more triangles than its shape needs. Flat parts of the skin give up almost all of them, the curved blades keep what the tolerance asks for.
+
+- Shows: fewer triangles within a tolerance
+- Settings: Largest distance between the two skins 0.1 to 0.6 mm; Edges from this angle on stay 25 to 60 deg; Blades 3 to 5; Way of one turn 60 to 110 mm
+- Calls: `echoes_kernel::meshes::reduce::reduce` `echoes_kernel::meshes::unclean::join`
+
+**[Wrench meshed for a simulation](src/meshes/mesh_reduce/wrench.rs)** (`mesh_reduce_wrench`). A wrench with a ring end and an open end. The triangles of the exported part run from one end of a flat side to the other and no simulation likes them. Even triangles of one size replace them on the same skin.
+
+- Shows: even triangles
+- Settings: Wanted length of a side 3.6 to 6 mm; Largest distance from the exported skin 0.1 to 0.3 mm; Thickness of the wrench 5 to 9 mm; Width of the two openings 15 to 19 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::join` `echoes_kernel::meshes::even::even`
+
+**[Scanned angle bracket](src/meshes/mesh_reduce/bracket.rs)** (`mesh_reduce_bracket`). A bracket with two bores, scanned with a rough surface. Gentle smoothing takes the grain away and keeps the form as it is; the way for flat sides also makes its faces flat and its edges crisp. Volume stays.
+
+- Shows: smoother surface
+- Settings: Noise of the scanner 0.5 to 1 mm; Rounds of smoothing 5 to 11; Sides differ from this angle on 30 to 55 deg
+- Calls: `echoes_kernel::cut` `echoes_kernel::meshes::even::even` `echoes_kernel::meshes::smooth::smooth`
+
+**[Scanned duck decoy](src/meshes/mesh_reduce/duck.rs)** (`mesh_reduce_duck`). A carved duck as a hand scanner delivers it, prepared for printing in three steps: the grain goes, the net becomes even, and then only as many triangles stay as the shape needs.
+
+- Shows: smoother surface; even triangles; fewer triangles within a tolerance
+- Settings: Noise of the scanner 0.5 to 1 mm; Rounds of smoothing 4 to 14; Side of the even triangles 3.5 to 5.5 mm; Distance allowed to the light one 0.15 to 0.8 mm
+- Calls: `echoes_kernel::meshes::even::even` `echoes_kernel::meshes::reduce::reduce` `echoes_kernel::meshes::smooth::smooth` `echoes_kernel::meshes::unclean::join`
 
 ### Parts and face groups of a mesh (`mesh_parts`)
 
-- Not built yet: separate pieces, groups of faces by angle, remove some
+Takes a mesh apart: into the pieces that hang together, or into groups of triangles whose directions differ by less than an angle. Any of them can be taken out or away.
+
+- Built: separate pieces, groups of faces by angle, remove some
+
+**[Planetary gear, printed in one go](src/meshes/mesh_parts/planetary.rs)** (`mesh_parts_planetary`). Sun, planets and ring with slanted double teeth, as they are printed: already inside each other, because nobody could put them together later. The file is one mesh without any parts. What hangs together by edges is one piece, so every wheel comes out by itself, and the specks beside them are left out by their size.
+
+- Shows: separate pieces, groups of faces by angle, remove some
+- Settings: Planets 2 to 4; Specks of dust 0 to 16; Gap between the teeth (mm) 0.2 to 0.7; Slant of the teeth 0 to 30 deg
+- Calls: `echoes_kernel::meshes::groups` `echoes_kernel::meshes::unclean::touches` `echoes_kernel::surface::sew`
+
+**[Bearing block, faces found again](src/meshes/mesh_parts/bearing_block.rs)** (`mesh_parts_bearing_block`). A file of triangles knows no faces. Neighbours whose directions differ by less than an angle become one group, and the groups are the faces that a person sees: the wall of a bore is one, however many flat strips it has. Any of them can be chosen, moved or taken away.
+
+- Shows: separate pieces, groups of faces by angle, remove some
+- Settings: Largest angle within a group 3 to 60 deg; Strips around a round wall 24 to 72; Diameter of the bore 20 to 36 mm; How far the groups move apart 4 to 20 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::join` `echoes_kernel::meshes::groups` `echoes_kernel::meshes::repair::repair`
+
+**[Scanned duck, freed from its table](src/meshes/mesh_parts/scanned_duck.rs)** (`mesh_parts_scanned_duck`). A scanner sees everything: the duck, the table on which it stands, and specks in the air that are not there. The table is one flat group that grows from one point on it, the specks are the small pieces. Both are taken away, and the hole that the table leaves is closed.
+
+- Shows: separate pieces, groups of faces by angle, remove some
+- Settings: Largest angle to the table 5 to 30 deg; Specks in the air 0 to 14; Radius of the table that was seen 44 to 56 mm
+- Calls: `echoes_kernel::lattice::join_round` `echoes_kernel::lattice::mesh` `echoes_kernel::meshes::groups` `echoes_kernel::meshes::repair::repair`
 
 ### Hollow a mesh (`mesh_shell`)
 
-- Not built yet: wall of a given thickness inside or outside a mesh
+Gives a mesh of triangles a wall of a given thickness: inside it, so that a solid part becomes hollow; around it, as a mould or a case; or along an open sheet, which becomes a plate.
+
+- Built: wall of a given thickness inside or outside a mesh
+
+**[Computer mouse printed hollow](src/meshes/mesh_shell/mouse.rs)** (`mesh_shell_mouse`). The shape of a computer mouse is modelled as one solid mesh of triangles. A wall inside turns it into a shell of even thickness, which prints faster and leaves room for the electronics. A wheel slot and a drain hole underneath open the shell.
+
+- Shows: wall of a given thickness inside or outside a mesh
+- Settings: Thickness of the wall 1.2 to 4 mm; Diameter of the drain hole 6 to 16 mm; Width of the wheel 5 to 9 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::measure` `echoes_kernel::meshes::to_body::flat` `echoes_kernel::meshes::wall::wall` `echoes_kernel::moved` `echoes_kernel::solid::pipe`
+
+**[Padded case for a flask](src/meshes/mesh_shell/case.rs)** (`mesh_shell_case`). A glass flask travels in a foam case that follows its shape. The mesh of the flask gets a wall outside, which leaves a hollow exactly as large as the flask, and a plane through its axis makes two halves. The outer edges are round or sharp.
+
+- Shows: wall of a given thickness inside or outside a mesh
+- Settings: Thickness of the foam 4 to 10 mm; Sharp outer corners on or off; Facets around the flask 12 to 32
+- Calls: `echoes_kernel::measure` `echoes_kernel::meshes::to_body::flat` `echoes_kernel::meshes::wall::wall` `echoes_kernel::moved`
+
+**[Folded lampshade from a sheet](src/meshes/mesh_shell/shade.rs)** (`mesh_shell_shade`). A lampshade is drawn as a surface without thickness: an open mesh of triangles with folds all around. A wall of a given thickness inside it, outside it or on both sides makes it a plate with straight rims that can be printed.
+
+- Shows: wall of a given thickness inside or outside a mesh
+- Settings: Thickness of the wall 1 to 3 mm; Where the wall lies (on both sides, outside, inside); Folds 6 to 14
+- Calls: `echoes_kernel::measure` `echoes_kernel::meshes::to_body::flat` `echoes_kernel::meshes::wall::wall` `echoes_kernel::moved`
 
 ### Lattices and volume bodies (`lattice`)
 
-- Not built yet: gyroid and strut lattices, by a function in space, as a mesh
+Makes a closed mesh of all points where a function in space is below 0: walls and halves of a gyroid, bars that repeat, or any mixture, alone or as the filling of a solid.
+
+- Built: gyroid and strut lattices, by a function in space, as a mesh
+
+**[Oil cooler with a gyroid core](src/meshes/lattice/cooler.rs)** (`lattice_cooler`). One thin wall in the shape of a gyroid divides the inside of the housing into two rooms that never meet. Hot oil flows through one and water through the other, everywhere only a wall apart.
+
+- Shows: gyroid and strut lattices, by a function in space, as a mesh
+- Settings: Size of a cell 22 to 27 mm; Thickness of the gyroid wall 2.6 to 3.6 mm; Thickness of the housing 2.5 to 4 mm
+- Calls: `echoes_kernel::common` `echoes_kernel::cut` `echoes_kernel::join` `echoes_kernel::lattice::fill_body` `echoes_kernel::lattice::join_round` `echoes_kernel::lattice::mesh` `echoes_kernel::lattice::skin` `echoes_kernel::measure` `echoes_kernel::pieces`
+
+**[Light connecting rod](src/meshes/lattice/rod.rs)** (`lattice_rod`). The rod between a crank and a piston, printed in metal. Its shaft is a frame, and the window in the frame is filled with bars that repeat from cell to cell and grow into the metal around them.
+
+- Shows: gyroid and strut lattices, by a function in space, as a mesh
+- Settings: Kind of cell 1 to 4; Size of a cell 17 to 26 mm; Diameter of the bars 4 to 6 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::join` `echoes_kernel::lattice::bars` `echoes_kernel::lattice::fill_body` `echoes_kernel::lattice::repeat` `echoes_kernel::lattice::struts` `echoes_kernel::measure`
+
+**[Short hip joint with a porous stem](src/meshes/lattice/hip.rs)** (`lattice_hip`). The stem goes into the thigh bone. Its upper part has a coat full of pores, so that bone grows into it and holds it. Stem and coat are functions in space: round bars that flow into each other, and a skin whose cells lie around them.
+
+- Shows: gyroid and strut lattices, by a function in space, as a mesh
+- Settings: Rows of pores along the stem 2 to 4; Pores around the stem 5 to 8; Thickness of the coat 5 to 7 mm; Rounding between neck and stem 3 to 12 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::lattice::bars` `echoes_kernel::lattice::join_round` `echoes_kernel::lattice::mesh` `echoes_kernel::lattice::skin_by` `echoes_kernel::measure` `echoes_kernel::solid::sphere`
 
 ## Files
 
@@ -3245,8 +4293,7 @@ Cuts a mesh of flat facets with a plane into two meshes. Each half is closed aga
 
 Writes bodies with their exact faces, names, colours and parts into a STEP file, the common language of CAD programs, and reads such files back.
 
-- Built: read bodies with exact faces, names, colours, parts; write the same
-- Not built yet: read curves on surfaces, single curves and points; dimensions and tolerances (AP242)
+- Built: read bodies with exact faces, names, colours, parts; write the same; read curves on surfaces, single curves and points; dimensions and tolerances (AP242); damaged files and faces that share no edges; every kind of surface and curve; units; assemblies, mirrored places and copies; faces around the tips of a surface; read layers; read materials; read checking values; read hidden things; read documents; write layers; write materials; write checking values; write single curves and points; write hidden things
 
 **[Swivel caster](src/files/step/caster.rs)** (`step_caster`). A wheel that turns under a trolley. Its parts have names and colours, and the four screws are one part in four places. The whole assembly is written to a STEP file and read again, and the second caster is what came out of the file.
 
@@ -3266,12 +4313,23 @@ Writes bodies with their exact faces, names, colours and parts into a STEP file,
 - Settings: Twist from bottom to top 30 to 90 deg; Points of the star 4 to 6; Height of the glass 36 to 52 mm; Cap of the read bottle lifted 0 to 24 mm
 - Calls: `echoes_kernel::join` `echoes_kernel::measure` `echoes_kernel::moved` `echoes_kernel::solid::cone` `echoes_kernel::solid::loft_with` `echoes_kernel::turn`
 
+**[Bearing flange with its tolerances](src/files/step/bearing_flange.rs)** (`step_bearing_flange`). A flange that carries a shaft, with two gauge pins for its dowel holes. Sizes with fits, positions, flatness, run-out and three datums are written into a STEP file of AP242, and the file is read again. The colours and the drawing signs are made from what was read, not from what was put in.
+
+- Shows: dimensions and tolerances (AP242)
+- Settings: Diameter of the bore and the shaft 20 to 36 mm; Mounting holes 3 to 6; Position tolerance of the mounting holes 0.05 to 0.5 mm; Height of the letters 4 to 6 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::drawing::notes` `echoes_kernel::file::exact` `echoes_kernel::join`
+
+**[Coped branch with its marking-out](src/files/step/coped_branch.rs)** (`step_coped_branch`). A branch is cut so that it sits on a header pipe. The STEP file also holds the cut as a curve on the surface of the branch, centre lines and a scribed line as single curves, and punch marks as single points. The design writes the curve on the surface into the file text itself, then reads all of it.
+
+- Shows: read curves on surfaces, single curves and points; write single curves and points
+- Settings: Outer diameter of the header 56 to 80 mm; Outer diameter of the branch 30 to 50 mm; Punch marks around the cut 4 to 12
+- Calls: `echoes_kernel::cut` `echoes_kernel::file::exact`
+
 ### STL (`stl`)
 
-Writes the triangles of bodies into a binary STL file, the usual input of a 3D printer. The file knows no names or colours, and its unit stands only in the header.
+Writes the triangles of bodies into an STL file, the usual input of a 3D printer, as numbers or as text and as fine as one wants, and reads such files. They know no colours, and their unit stands only in the header.
 
-- Built: write, binary
-- Not built yet: write as text, with chosen fineness; read, binary and text
+- Built: write, binary; write as text, with chosen fineness; read, binary and text
 
 **[Printable coat hook](src/files/stl/coat_hook.rs)** (`stl_coat_hook`). A double coat hook for the wall, lying flat on the print bed so that its layers follow the curves and it does not break. It is written as an STL file, and the second hook has its corners from the triangles of that file.
 
@@ -3291,12 +4349,23 @@ Writes the triangles of bodies into a binary STL file, the usual input of a 3D p
 - Settings: Unit of the file (millimetres, inches); Teeth 12 to 32; Size of a tooth (module) 2 to 4 mm; Thickness 6 to 16 mm
 - Calls: `echoes_kernel::join` `echoes_kernel::measure`
 
+**[Hand bells, coarse and even](src/files/stl/hand_bell.rs)** (`stl_hand_bell`). One brass bell, three times. On the left the exact body. In the middle what comes back out of an STL file that was written as text with a chosen distance and angle, on the right out of one that also limits how long the side of a triangle may be.
+
+- Shows: write as text, with chosen fineness; read, binary and text
+- Settings: Farthest from the surface 0.02 to 2 mm; Largest angle between neighbours 8 to 45 deg; Longest side in the right bell 5 to 25 mm; Written as (text, binary); Handles on or off
+- Calls: `echoes_kernel::file::stl` `echoes_kernel::join` `echoes_kernel::measure` `echoes_kernel::meshes` `echoes_kernel::moved` `echoes_kernel::solid::cone` `echoes_kernel::solid::revolve` `echoes_kernel::solid::sphere`
+
+**[Shelf brackets from an old file](src/files/stl/shelf_bracket.rs)** (`stl_shelf_bracket`). All that is left of a shelf bracket is an STL file in inches, with three bodies that only overlap. It is read, its triangles become flat faces again, the three bodies one solid, and that gets the screw holes that it never had. An STL file alone cannot be drilled.
+
+- Shows: read, binary and text
+- Settings: The old file is (text, binary); Length of the arm 130 to 240 mm; Diameter of the screws 3.5 to 6 mm; Screws in the wall plate 2 to 3; Shelf on or off
+- Calls: `echoes_kernel::file::stl` `echoes_kernel::hole::hole` `echoes_kernel::join` `echoes_kernel::measure` `echoes_kernel::meshes` `echoes_kernel::moved` `echoes_kernel::topology`
+
 ### 3MF (`3mf`)
 
-Writes a 3MF file for a 3D printer: every body once with its name and colour, single faces in a colour of their own, and the places where the bodies stand.
+Writes a 3MF file for a 3D printer: every body once with its name and colour, single faces in a colour of their own, and the places where the bodies stand. Reads such files too, with colours, assemblies, beams and slices.
 
-- Built: write with names and colours
-- Not built yet: read
+- Built: write with names and colours; read
 
 **[House number sign](src/files/three_mf/house_sign.rs)** (`3mf_house_sign`). A sign for a two-colour print. The plate with its rim is one object, the number another one with its own colour, and the single top face of the rim is painted in that colour too. The sign on the screen takes its colours, and the painted face, from what is read back out of the written file.
 
@@ -3316,12 +4385,17 @@ Writes a 3MF file for a 3D printer: every body once with its name and colour, si
 - Settings: Pieces across 2 to 5; Pieces up 2 to 4; Which piece is lifted 1 to 4; How high it is lifted 8 to 45 mm
 - Calls: `echoes_kernel::file` `echoes_kernel::moved` `echoes_kernel::topology`
 
+**[Climbing dome of beams](src/files/three_mf/climbing_dome.rs)** (`3mf_climbing_dome`). The dome of a playground as a 3MF file with a beam lattice: a list of knots, the pairs of them that a bar joins, and one radius each for bars and balls. The coloured panels are closed bodies of triangles, and one foot stands in the file once and is used again under each knot on the ground.
+
+- Shows: read
+- Settings: Steps along each side 1 to 3; Radius of the dome 1100 to 1900 mm; Thickness of the bars 32 to 54 mm; Coloured panels on or off
+- Calls: `echoes_kernel::meshes` `echoes_kernel::moved` `echoes_kernel::solid::sphere`
+
 ### GLB (`gltf`)
 
-Writes the bodies of a design with their names, colours and places into one GLB file for a 3D viewer. A body that stands at many places is stored once. The numbers in it stay in millimetres with z up, and the file says so.
+Writes the bodies of a design with their names, colours and places into one GLB file for a 3D viewer. A body that stands at many places is stored once. The numbers in it stay in millimetres with z up, and the file says so. Reads GLB and glTF files of other programs too.
 
-- Built: write
-- Not built yet: read
+- Built: write; read
 
 **[Chess set](src/files/gltf/chess.rs)** (`gltf_chess`). A board with all its pieces, written as a GLB file. The file holds one pawn in each colour and one square of each shade, and says with a matrix where each copy stands. What is drawn here stands where the matrices read back from the file put it.
 
@@ -3341,12 +4415,17 @@ Writes the bodies of a design with their names, colours and places into one GLB 
 - Settings: Panes of the shade 6 to 14; Radius of the shade below 100 to 170 mm; Colour of the glass (Clear and amber, Green, Blue)
 - Calls: `echoes_kernel::solid::sphere` `echoes_kernel::turn`
 
+**[Robot arm from a glTF file](src/files/gltf/robot_arm.rs)** (`gltf_robot_arm`). An industrial arm as other programs store it: a glTF file in metres with y up, its numbers in a second file, and a chain of nodes in which each link stands in the coordinates of the one before. The reader follows the chain and gives every link its place in millimetres with z up.
+
+- Shows: read
+- Settings: Turn of the base -170 to 170 deg; Shoulder -40 to 80 deg; Elbow 10 to 130 deg; Wrist -90 to 90 deg; Line through the joints on or off
+- Calls: `echoes_kernel::file::glb` `echoes_kernel::meshes` `echoes_kernel::moved`
+
 ### DXF (`dxf`)
 
-Writes flat outlines as a DXF drawing for a laser or water jet cutter. Straight lines and circle arcs stay exact, in millimetres.
+Writes and reads DXF drawings in millimetres or inches: outlines for a laser or water jet cutter, exact arcs and splines, layers, line types, blocks, filled areas and dimensions with their arrows and words.
 
-- Built: write closed outlines with exact arcs
-- Not built yet: write splines, layers, dimensions; read
+- Built: write closed outlines with exact arcs; write splines, layers, dimensions; read
 
 **[Pencil box from plywood](src/files/dxf/pencil_box.rs)** (`dxf_pencil_box`). A box for a laser cutter. The five panels are drawn flat with their finger joints and written as one DXF file. Everything on the screen is made from the outlines read out of that file, and the area proves that the joints fill the walls without a gap and without overlap.
 
@@ -3366,37 +4445,274 @@ Writes flat outlines as a DXF drawing for a laser or water jet cutter. Straight 
 - Settings: Teeth 30 to 48; Spokes 3 to 6; Chain on the wheel on or off
 - Calls: `echoes_kernel::curve` `echoes_kernel::measure`
 
+**[Routing templates of an electric guitar](src/files/dxf/guitar_templates.rs)** (`dxf_guitar_templates`). The drawing from which a solid guitar body is made: the outline as one exact spline, the pockets for neck, pickups and controls with their depths, the holes, a dashed centre line and the dimensions, each kind in its own layer. The guitar is built from the file as it was read back.
+
+- Shows: write splines, layers, dimensions; read
+- Settings: Length of the body 420 to 460 mm; Half width at the waist 92 to 122 mm; Pickups 1 to 3; Knobs 1 to 3; Parts lifted off the body 0 to 80 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::measure` `echoes_kernel::moved` `echoes_kernel::solid::cone`
+
+**[Rear dropout of a bicycle frame](src/files/dxf/bicycle_dropout.rs)** (`dxf_bicycle_dropout`). The small plate that holds the rear wheel and the gear changer. The flat face of the plate is written as a drawing with its holes and slot, centre lines and six kinds of dimension, and the plate on the right is made again from the file as it was read.
+
+- Shows: write splines, layers, dimensions; read
+- Settings: Width of the axle slot 9 to 12 mm; Hanger hole below the axle 25 to 34 mm; Slope of the seat stay 40 to 65 deg; Thickness of the plate 5 to 8 mm; Oldest release of the format on or off
+- Calls: `echoes_kernel::measure` `echoes_kernel::moved` `echoes_kernel::sketch::area_of_face` `echoes_kernel::solid::cone` `echoes_kernel::topology`
+
+**[Clock dial from a sign maker's file](src/files/dxf/clock_dial.rs)** (`dxf_clock_dial`). A wall clock cut from a drawing that came from another program. The file counts in inches. Its roman numbers are blocks made of blocks, the minute marks are turned copies, one hand block is stretched into both hands, the star is a filled area, and every entity has a depth.
+
+- Shows: read
+- Settings: Hour 1 to 12; Minute 0 to 59; Numbers cut into the dial on or off; Size relative to the drawing 0.8 to 1.25 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::measure`
+
 ### Other formats (`other_files`)
 
-- Not built yet: IGES in and out; OBJ, PLY, OFF in and out; SVG and PDF out; OpenCascade's own BREP text in and out; SAT, USD out; Fusion's own archive (F3D)
+Writes a finished sheet, with its views, sections, dimensions, parts list and title block, as an SVG or a PDF file for a printer, a plotter or an engraving machine. Arcs stay arcs, and the words of a PDF can be searched. Writes bodies with their names, looks, places and components as a USD file for programs that light, film or show scenes. Bodies with their exact faces also go out as IGES 5.3, as solids or as trimmed faces that are sewn again when read, with names, colours, parts and loose lines, and as the BREP text of OpenCascade, which keeps faces and parts but no names. Triangles go out and come in as OBJ, PLY and OFF files.
+
+- Built: IGES in and out; OBJ, PLY, OFF in and out; SVG and PDF out; OpenCascade's own BREP text in and out; USD out
+- Not built yet: SAT out; Fusion's own archive (F3D)
+
+**[Workshop drawing of a pump cover](src/files/other_files/pump_cover.rs)** (`other_files_pump_cover`). The drawing that goes to the workshop with the order for a pump cover: the face with its bolt holes, the section through its axis with the bore and the spigot, the sizes, and the title block. It is written as a PDF or an SVG file, and the sheet on the board shows what those bytes hold.
+
+- Shows: SVG and PDF out
+- Settings: Written as (PDF, SVG); Bolt holes 3 to 8; Diameter of the flange 74 to 96 mm; Hidden lines in the front view on or off; Half section instead of a full one on or off
+- Calls: `echoes_kernel::cut` `echoes_kernel::drawing::cut_sign` `echoes_kernel::drawing::hidden_lines` `echoes_kernel::drawing::notes::centre_mark` `echoes_kernel::drawing::notes::chain` `echoes_kernel::drawing::notes::diameter` `echoes_kernel::drawing::notes::hole_note` `echoes_kernel::drawing::notes::linear` `echoes_kernel::drawing::notes::pitch_circle` `echoes_kernel::drawing::section_view` `echoes_kernel::join` `echoes_kernel::moved` `echoes_kernel::solid`
+
+**[Assembly sheet of a pulley block](src/files/other_files/pulley_block.rs)** (`other_files_pulley_block`). The sheet that goes into the box with a pulley block: every part moved along the axle, a trail back to where it belongs, a balloon with its number, and the list that says what each number is and how many there are. It is written as an SVG or a PDF file.
+
+- Shows: SVG and PDF out
+- Settings: Written as (SVG, PDF); Distance between the parts 17 to 24 mm; Trails on or off; Balloons and parts list on or off
+- Calls: `echoes_kernel::drawing::exploded` `echoes_kernel::moved`
+
+**[Sundial dial plate](src/files/other_files/sundial.rs)** (`other_files_sundial`). A horizontal sundial for a garden. Where each hour line lies depends on the latitude of the garden, so the plate is drawn for it and written as an SVG or a PDF file that the engraver feeds to the machine. The lines and numerals on the brass are read back out of that file.
+
+- Shows: SVG and PDF out
+- Settings: Latitude of the garden 35 to 62 deg; Marks between the hours (half hours, quarter hours, none); Written as (SVG, PDF); Motto below on or off
+- Calls: 
+
+**[Model lighthouse with painted bands](src/files/other_files/lighthouse.rs)** (`other_files_lighthouse`). A lighthouse for a model landscape, written as a USD file for a program that lights and films scenes. The tower is one body; every second band of it is a face with a look of its own, which the file keeps as a set of triangles of the one mesh. A railing post and a window are stored once and stand in many places.
+
+- Shows: USD out
+- Settings: Bands of the tower 3 to 9; Height of the tower 140 to 210 mm; Posts of the railing 8 to 20; Colour of the bands (Red, Blue, Black)
+- Calls: `echoes_kernel::file::usd` `echoes_kernel::solid::cuboid` `echoes_kernel::solid::sphere` `echoes_kernel::solid::torus` `echoes_kernel::topology` `echoes_kernel::turn`
+
+**[Skateboard in components](src/files/other_files/skateboard.rs)** (`other_files_skateboard`). A skateboard for a film scene. The USD file keeps its build: the board has two trucks, each truck has two wheels, and each wheel a tyre, two bearings and a nut. Every one of these groups has a name and a place, so that somebody can turn a wheel or take a truck away. The tape on the deck is one face with its own look.
+
+- Shows: USD out
+- Settings: Deck raised by 0 to 90 mm; Radius of a wheel 25 to 32 mm; Distance between the axles 320 to 400 mm; Colour of the tyres (Yellow, Red, Green)
+- Calls: `echoes_kernel::file::usd` `echoes_kernel::topology` `echoes_kernel::turn`
+
+**[Spectacles for trying on](src/files/other_files/spectacles.rs)** (`other_files_spectacles`). Spectacles as a shop sends them to a phone, where one tries them on with the camera: packed as one USDZ file. Rim, lens, temple, hinge and nose pad are in it once. The other side of the face is the same five bodies at mirrored places, and the lenses are see-through.
+
+- Shows: USD out
+- Settings: Width of a lens 44 to 56 mm; Width of the bridge 14 to 22 mm; Length of a temple up to the ear 85 to 110 mm; Frame (Black, Red, Wood); Sunglasses on or off
+- Calls: `echoes_kernel::cut` `echoes_kernel::file::usd` `echoes_kernel::join` `echoes_kernel::mirror` `echoes_kernel::moved` `echoes_kernel::solid::cuboid` `echoes_kernel::solid::pipe`
+
+**[Universal joint sent in inches](src/files/other_files/cardan_joint.rs)** (`other_files_cardan_joint`). Two forks, a cross and four bearing caps carry a turning shaft around a bend. The assembly is written as an IGES file of solids in inches, with names, colours and the centre lines of the shafts and journals, and read again. All that you see came out of the file.
+
+- Shows: IGES in and out
+- Settings: Bend of the joint 0 to 30 deg; Diameter of the journals 10 to 14 mm; Bore of the shaft ends 12 to 18 mm; Bearing caps pulled out 0 to 30 mm
+- Calls: `echoes_kernel::file::iges` `echoes_kernel::moved` `echoes_kernel::turn`
+
+**[Pump impeller sent as loose faces](src/files/other_files/impeller.rs)** (`other_files_impeller`). The wheel of a water pump with backward-curved, twisted blades on a disc. It is written to IGES as trimmed faces, each with borders of its own, as older programs read them. The reader sews them into a solid again.
+
+- Shows: IGES in and out
+- Settings: Blades 5 to 8; Radius of the wheel 50 to 70 mm; Sweep of a blade 30 to 75 deg; Lean of a blade at the eye 0 to 25 deg
+- Calls: `echoes_kernel::cut` `echoes_kernel::file::iges` `echoes_kernel::join` `echoes_kernel::moved` `echoes_kernel::solid::loft`
+
+**[Bench vice sent as BREP text](src/files/other_files/bench_vice.rs)** (`other_files_bench_vice`). A vice with a sliding jaw, a screw with a sliding handle, two jaw plates held by four countersunk screws and two bolt-on feet, the right one the mirror image of the left. It is written as the BREP text of OpenCascade and read again. The format keeps exact faces and places, but no names or colours.
+
+- Shows: OpenCascade's own BREP text in and out
+- Settings: Opening of the jaws 0 to 50 mm; Width of the jaws 60 to 100 mm; Turn of the screw -90 to 90 deg; Handle slid to one side -28 to 28 mm
+- Calls: `echoes_kernel::file::brep` `echoes_kernel::moved`
+
+**[Toy sailing boat out of three files](src/files/other_files/sailing_boat.rs)** (`other_files_sailing_boat`). The hull goes out as an OFF file and comes in again, the sails as a PLY file, and everything on deck as an OBJ file with its materials beside it. Only the OBJ file knows names and colours; the other two are one heap of triangles each. What one sees is made from what was read.
+
+- Shows: OBJ, PLY, OFF in and out
+- Settings: Length of the hull 170 to 280 mm; Height of the mast 180 to 270 mm; Belly of the sails 4 to 28 mm; Numbers in the files (millimetres, inches); PLY file as (numbers, text)
+- Calls: `echoes_kernel::file::obj` `echoes_kernel::file::off` `echoes_kernel::file::ply` `echoes_kernel::join` `echoes_kernel::measure` `echoes_kernel::meshes`
 
 ## Sheet metal
 
 ### Flanges (`flange`)
 
-- Not built yet: flat sheet from an outline; along an open line with bends (contour flange); at an edge, with angle, height, relief and corner
+A flange turns up a strip of a flat sheet. One can make it at an edge, along a whole line at once, or at several edges with the corners closed, and the flat pattern follows.
+
+- Built: flat sheet from an outline; along an open line with bends (contour flange); at an edge, with angle, height, relief and corner
+
+**[Electronics enclosure](src/sheet_metal/flange/enclosure.rs)** (`flange_enclosure`). A case for a circuit board made of two sheets. Each starts as a flat outline with vent slots, and one step turns up all four walls, shortens them at the corners and closes the corners. The plugs go through openings that are cut in one of the walls.
+
+- Shows: flat sheet from an outline; at an edge, with angle, height, relief and corner
+- Settings: Height of the walls 22 to 45 mm; Corners of the walls (overlap, meet); Cut at the corners of the floor (none, round, square); Thickness of the sheet 1 to 2 mm; Lift of the lid 0 to 80 mm
+- Calls: `echoes_kernel::examine` `echoes_kernel::moved`
+
+**[Cable tray](src/sheet_metal/flange/tray.rs)** (`flange_tray`). A tray that carries cables under a ceiling. The whole cross section is drawn as one open line, and one contour flange makes the sheet along it: every corner becomes a bend. Slots for cable ties are cut through the floor and the walls in the flat pattern.
+
+- Shows: along an open line with bends (contour flange)
+- Settings: Width of the floor 50 to 100 mm; Height of the walls 18 to 45 mm; Lip that turns in at the top 6 to 14 mm; Rows of slots 2 to 7; Thickness of the sheet 1 to 2 mm
+- Calls: `echoes_kernel::examine` `echoes_kernel::moved`
+
+**[Motor bracket](src/sheet_metal/flange/bracket.rs)** (`flange_bracket`). A bracket for a small motor, bent from one sheet. The base has round corners and slots for screws, the motor hangs on an upright flange, and two low flanges stiffen the sides. None of the flanges takes a whole edge, so a relief cut beside each bend keeps the sheet next to it flat.
+
+- Shows: flat sheet from an outline; at an edge, with angle, height, relief and corner
+- Settings: Form of the relief cuts (round, straight, pointed, tear); Width of the relief cuts 3 to 7 mm; Angle of the side flanges 45 to 120 deg; Height of the upright flange 56 to 75 mm; Thickness of the sheet 1.5 to 3 mm
+- Calls: `echoes_kernel::examine`
 
 ### Sheet between two outlines (`lofted_flange`)
 
-- Not built yet: bent or folded in facets
+A lofted flange is one sheet between two outlines in parallel planes, rolled or folded in facets: transition ducts, hoods, hoppers and chutes. It unrolls into its flat pattern without any stretching.
+
+- Built: bent or folded in facets
+
+**[Square to round duct transition](src/sheet_metal/lofted_flange/duct_transition.rs)** (`lofted_flange_duct_transition`). The piece of a ventilation duct that leads from a square opening into a round pipe. It is one sheet: flat triangles between narrow facets, each crease one stroke of the press brake, and one seam down the front.
+
+- Shows: bent or folded in facets
+- Settings: Facets in each corner 3 to 8; Height of the transition 120 to 280 mm; Diameter of the round pipe 100 to 220 mm; Width of the open seam 0 to 8 mm
+- Calls: 
+
+**[Extractor hood](src/sheet_metal/lofted_flange/cooker_hood.rs)** (`lofted_flange_cooker_hood`). The canopy of an extractor hood is one rolled sheet: it leads from a wide rectangle with round corners to a round pipe that sits near the wall, so the front is shallow and the back is steep. A straight rim below and the pipe above are lofted flanges too.
+
+- Shows: bent or folded in facets
+- Settings: How far the pipe sits behind the middle 0 to 130 mm; Height of the canopy 160 to 320 mm; Diameter of the pipe 120 to 180 mm; Width of the open seam 0 to 8 mm
+- Calls: 
+
+**[Grain scoop](src/sheet_metal/lofted_flange/grain_scoop.rs)** (`lofted_flange_grain_scoop`). The shovel of a scoop for flour or grain is one sheet between two open outlines: a U with low sides at the mouth and a narrower one with high sides at the back. It is rolled smooth, or folded on a press brake.
+
+- Shows: bent or folded in facets
+- Settings: How the round bottom is made (rolled, folded); Facets in each quarter when folded 2 to 6; Radius of the bottom at the mouth 40 to 60 mm; Height of the sides at the back 20 to 45 mm; Length of the shovel 130 to 220 mm
+- Calls: `echoes_kernel::solid::sphere`
 
 ### Hem (`hem`)
 
-- Not built yet: flat, open, rolled, teardrop, rope, double
+A hem turns the edge of a sheet back on itself. It makes the edge stiff and safe to touch, and a rolled or rope hem holds a pin or a wire.
+
+- Built: flat, open, rolled, teardrop, rope, double
+
+**[Door hinge](src/sheet_metal/hem/hinge.rs)** (`hem_hinge`). A hinge of two leaves of sheet metal. A rolled hem curls one edge of each leaf into a tube, and notches cut the tube into knuckles. The knuckles of the two leaves interlock, and a steel pin holds them together.
+
+- Shows: flat, open, rolled, teardrop, rope, double
+- Settings: Knuckles 3 to 7; How far a knuckle is rolled 240 to 295 deg; How far the hinge is open 0 to 110 deg; How far the pin is pulled out 0 to 50 mm; Thickness of the sheet 1 to 2 mm
+- Calls: `echoes_kernel::examine` `echoes_kernel::moved` `echoes_kernel::turn`
+
+**[The six hems side by side](src/sheet_metal/hem/samples.rs)** (`hem_samples`). Six strips of sheet, each held by a block of wood and each with another hem at its end: flat, open, rolled, teardrop, rope and double. The hems are short pieces, so that one looks straight into their sections; the rolled and the rope hem hold a wire.
+
+- Shows: flat, open, rolled, teardrop, rope, double
+- Settings: Inner radius of the round hems 2 to 4 mm; Gap between the layers 0.3 to 1.5 mm; Thickness of the sheet 1 to 2 mm; Turn the hems up on or off; Wires in the rolled and the rope hem on or off
+- Calls: `echoes_kernel::examine`
+
+**[Dustpan](src/sheet_metal/hem/dustpan.rs)** (`hem_dustpan`). A dustpan from one sheet. Its three walls are flanges whose side walls slope down to the front. Every rim that a hand can touch is turned back: a hem along the top of each wall, and a flat hem at the mouth that sweeps up dirt.
+
+- Shows: flat, open, rolled, teardrop, rope, double
+- Settings: Hem at the rim of the walls (open, flat, rolled); Radius of the open or rolled hem 1 to 3 mm; Turn the rim hems outwards on or off; Height of the back wall 36 to 65 mm; Thickness of the sheet 0.8 to 1.6 mm
+- Calls: `echoes_kernel::examine`
 
 ### Fold and unfold (`fold`)
 
-- Not built yet: bend along a line; unfold with K factor, fold back; flat pattern with bend lines; join two sheets by a bend; marks for a press brake
+Bends a flat sheet along lines and unfolds it again into the pattern that is cut out, with its bend lines and marks for the press brake. Cuts made in the flat sheet run on across the bends.
+
+- Built: bend along a line; unfold with K factor, fold back; flat pattern with bend lines; join two sheets by a bend; marks for a press brake; solid of even thickness to sheet metal
+
+**[Folded phone stand](src/sheet_metal/fold/phone_stand.rs)** (`fold_phone_stand`). A phone stand bent from one strip of aluminium sheet with four bends. The cable slot is cut while the strip is flat and runs on across two of the bends, and the flat strip beside it shows where each bend line lies.
+
+- Shows: bend along a line; unfold with K factor, fold back; flat pattern with bend lines
+- Settings: Share of the fold that is made 0 to 1; K factor 0.3 to 0.5; Angle of the backrest 55 to 72 deg; Thickness of the sheet 1 to 2 mm
+- Calls: `echoes_kernel::measure`
+
+**[Slotted cable tray](src/sheet_metal/fold/cable_tray.rs)** (`fold_cable_tray`). A cable tray with inward lips whose sheet is bent along four lines. It is unfolded, the slots and the screw holes are cut into the flat sheet, and folded back the slots lie across the corners without a distorted edge.
+
+- Shows: bend along a line; unfold with K factor, fold back; flat pattern with bend lines
+- Settings: Length of the tray 160 to 300 mm; Straight height of the walls 28 to 50 mm; Inner radius of the bends 1 to 5 mm; K factor 0.3 to 0.5
+- Calls: `echoes_kernel::measure`
+
+**[Wall shelf from two sheets](src/sheet_metal/fold/wall_shelf.rs)** (`fold_wall_shelf`). A shelf board and a back plate, drawn as two separate sheets, are joined into one bent part with a front lip. The flat pattern gets V notches at the ends of its bend lines and engraved marks, so that it can be laid into a press brake.
+
+- Shows: bend along a line; join two sheets by a bend; marks for a press brake; flat pattern with bend lines
+- Settings: Depth of the board before the lip is bent 80 to 150 mm; Height of the back plate 60 to 120 mm; Gap between the two sheets before joining 8 to 40 mm; Marks on the flat pattern (ends of the lines, lines across, whole lines); Depth of the notches 1.5 to 5 mm
+- Calls: `echoes_kernel::measure`
+
+**[Parts bin from a solid](src/sheet_metal/fold/from_solid.rs)** (`fold_from_solid`). A bin with a low front for small parts is first drawn as a plain solid: a block, hollowed, with a lower front and two holes to hang it up. Its four upright corners are ripped, and the solid becomes a bent sheet with a flat pattern.
+
+- Shows: unfold with K factor, fold back
+- Settings: Thickness of the walls 1 to 2 mm; Inner radius of the bends 0.5 to 4 mm; K factor 0.3 to 0.5; Height of the front wall 24 to 60 mm; Width of the rips 0.3 to 2 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::measure` `echoes_kernel::moved` `echoes_kernel::sheet_metal::rip_edge` `echoes_kernel::sheet_metal::wall_thickness` `echoes_kernel::topology`
 
 ### Corners and rips (`sheet_corner`)
 
-- Not built yet: close or overlap a corner; rip along an edge, a face or between two points; round and bevel corners of the sheet
+Closes or overlaps the corner between two walls, rips a thin-walled body open along an edge, a face or between two points, and rounds or bevels the corners of a sheet.
+
+- Built: close or overlap a corner; rip along an edge, a face or between two points; round and bevel corners of the sheet
+
+**[Junction box with closed corners](src/sheet_metal/sheet_corner/junction_box.rs)** (`sheet_corner_junction_box`). A box for terminals folded from one sheet: four walls are bent up at once, and at each corner the two walls are left open, brought together with a gap, or laid one over the other. A lid with round corners lies beside it.
+
+- Shows: close or overlap a corner; round and bevel corners of the sheet
+- Settings: Corners of the walls (overlap, meet, open); Gap at the corners 0.6 to 3 mm; Relief in the corners of the floor (round, square, plain); Height of the walls 20 to 45 mm; Radius of the lid corners 3 to 14 mm
+- Calls: `echoes_kernel::measure` `echoes_kernel::moved`
+
+**[Feed chute ripped from a duct](src/sheet_metal/sheet_corner/feed_chute.rs)** (`sheet_corner_feed_chute`). A tapered duct with thin walls is ripped open: the whole top face is taken off to make a trough, a seam along one lower edge lets the sheet be unrolled, and a slit across the floor lets fine dust fall through.
+
+- Shows: rip along an edge, a face or between two points
+- Settings: Width of the rips 2 to 6 mm; Thickness of the walls 1 to 3 mm; Taper of the walls 0 to 6 deg; Slope of the chute 10 to 30 deg
+- Calls: `echoes_kernel::cut` `echoes_kernel::measure` `echoes_kernel::moved` `echoes_kernel::sheet_metal::rip_between` `echoes_kernel::sheet_metal::rip_edge` `echoes_kernel::sheet_metal::rip_face` `echoes_kernel::solid::extrude` `echoes_kernel::solid::sphere` `echoes_kernel::topology`
+
+**[Sensor bracket with shaped corners](src/sheet_metal/sheet_corner/sensor_bracket.rs)** (`sheet_corner_sensor_bracket`). A small bracket that holds a round proximity sensor: its upright is bent up from the base, the corners of the upright are rounded so that nothing catches on them, and the corners of the base are bevelled for the screws.
+
+- Shows: round and bevel corners of the sheet
+- Settings: Radius of the upright corners 3 to 18 mm; Bevel along the base 4 to 22 mm; Bevel across the base 4 to 14 mm; Diameter of the sensor 12 to 24 mm
+- Calls: 
+
+### Punches and pressed forms (`sheet_form`)
+
+A punching machine cuts holes of common shapes, one by one or in rows, and presses louvres, beads, domes, bridges, dimples and collars into the flat sheet before it is bent.
+
+- Built: louvre, bead, dome, bridge, dimple, collar; punches, one by one and in rows
+
+**[Door of an electrical cabinet](src/sheet_metal/sheet_form/cabinet_door.rs)** (`sheet_form_cabinet_door`). The door is punched and pressed while flat: louvres in two fields let the air through and keep dripping water out, dimples sink the screws of the hinges, bridges behind the door hold cable ties, and collars carry the threads for the plate of the lock. Then its four sides are bent back.
+
+- Shows: louvre, bead, dome, bridge, dimple, collar; punches, one by one and in rows
+- Settings: How far the door is open 0 to 100 deg; Louvres in each field 2 to 5; Height of the louvres 3 to 7 mm; Depth of the bent sides 12 to 20 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::measure` `echoes_kernel::moved` `echoes_kernel::sheet_metal::rows`
+
+**[Loudspeaker grille](src/sheet_metal/sheet_form/speaker_grille.rs)** (`sheet_form_speaker_grille`). A square sheet covers a loudspeaker. Rows of holes in a round field let the sound through, a dome keeps the middle away from the cone, four beads make a stiff frame, and the screws sit sunk in dimples.
+
+- Shows: louvre, bead, dome, bridge, dimple, collar; punches, one by one and in rows
+- Settings: Shape of the holes (round, hexagon, square); Step between the holes 8 to 12 mm; Height of the beads 1.5 to 3.5 mm; Height of the dome 3 to 8 mm; Lift of the grille 0 to 70 mm
+- Calls: `echoes_kernel::join` `echoes_kernel::measure` `echoes_kernel::sheet_metal::rows` `echoes_kernel::solid::cone`
+
+**[Ventilated cabinet cover](src/sheet_metal/sheet_form/ventilated_cover.rs)** (`sheet_form_ventilated_cover`). The cover of a control cabinet, punched and pressed while flat and then bent: louvres let warm air out, a bead stiffens the middle, two collars give a screw thread something to hold, and a perforated field lets the air in.
+
+- Shows: louvre, bead, dome, bridge, dimple, collar; punches, one by one and in rows
+- Settings: Number of louvres 3 to 5; Height of the louvres 3 to 6 mm; Height of the walls 14 to 36 mm; Angle of the walls 60 to 90 deg
+- Calls: `echoes_kernel::measure` `echoes_kernel::moved` `echoes_kernel::sheet_metal::rows`
 
 ## Free forms by hand
 
 ### Sculpted bodies (`tspline`)
 
-- Not built yet: control cage with smooth surface (subdivision): start shapes, pull, divide, crease, mirror; as an exact body of spline faces
+A rough cage of points and flat faces carries a smooth surface, as if a cloth were pulled tight inside of it. One begins with a simple cage, pulls points, divides faces, makes edges sharp, mirrors one half, and the surface follows. The result is an exact body of spline faces, which every other operation takes.
+
+- Built: control cage with smooth surface (subdivision): start shapes, pull, divide, crease, mirror; as an exact body of spline faces
+
+**[Milk jug](src/free_forms/tspline/jug.rs)** (`tspline_jug`). A jug sculpted from one cage. An outline turned in twelve steps is the start; two points of the rim are pulled out for the spout, the skin gets a wall, the edge of the foot is made sharp, and a handle grows out of two faces of the outer wall until a bridge joins them.
+
+- Shows: control cage with smooth surface (subdivision): start shapes, pull, divide, crease, mirror; as an exact body of spline faces
+- Settings: Radius of the belly 40 to 58 mm; Reach of the spout 8 to 36 mm; Distance of the handle 30 to 48 mm; Thickness of the wall 3 to 6 mm; Sharp edge at the foot on or off
+- Calls: `echoes_kernel::cut` `echoes_kernel::form::bridge` `echoes_kernel::form::crease` `echoes_kernel::form::extrude_faces` `echoes_kernel::form::faces_with` `echoes_kernel::form::move_faces` `echoes_kernel::form::pull_soft` `echoes_kernel::form::smooth_body` `echoes_kernel::form::thicken` `echoes_kernel::form::turned` `echoes_kernel::moved` `echoes_kernel::scale` `echoes_kernel::turn`
+
+**[Bicycle saddle](src/free_forms/tspline/saddle.rs)** (`tspline_saddle`). Only the left half of the saddle is shaped, from a flat sheet of 6 by 3 faces. The mirror adds the right half, so both meet without a seam. The groove and the raised tail are pulled afterwards on one side only, and the other side follows.
+
+- Shows: control cage with smooth surface (subdivision): start shapes, pull, divide, crease, mirror; as an exact body of spline faces
+- Settings: Width at the back 130 to 180 mm; Depth of the groove 0 to 14 mm; Height of the tail 0 to 25 mm; Thickness 4 to 7 mm; Sharp edge below on or off
+- Calls: `echoes_kernel::form::crease_border` `echoes_kernel::form::mirrored_half` `echoes_kernel::form::sheet` `echoes_kernel::form::smooth_body` `echoes_kernel::form::thicken` `echoes_kernel::form::unsharp_points` `echoes_kernel::measure` `echoes_kernel::moved`
+
+**[Side table with a branching foot](src/free_forms/tspline/table.rs)** (`tspline_table`). The foot is drawn as straight links between points with a radius each. A skin of flat faces grows around them, and its smooth surface runs from every leg over the trunk into every branch without an edge. The exact body is then cut flat, for the floor and for the glass.
+
+- Shows: control cage with smooth surface (subdivision): start shapes, pull, divide, crease, mirror; as an exact body of spline faces
+- Settings: Legs 3 to 5; Branches 3 to 5; Height 400 to 560 mm; Spread of the legs 150 to 220 mm; Half width of the trunk 18 to 28 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::form::along_normals` `echoes_kernel::form::pipe` `echoes_kernel::form::smooth_body`
+
+**[Chair with a moulded shell](src/free_forms/tspline/chair.rs)** (`tspline_chair`). One flat sheet of 10 by 6 faces is bent into seat and back. The support for the small of the back needs finer points, but only there: rows of points that end in the middle of faces, T-junctions, are added without moving the surface, and then pulled forward. A slot as a grip is cut into the exact body.
+
+- Shows: control cage with smooth surface (subdivision): start shapes, pull, divide, crease, mirror; as an exact body of spline faces
+- Settings: Support of the back 0 to 35 mm; Raised sides of the seat 0 to 45 mm; Width of the seat 380 to 480 mm; Thickness of the shell 6 to 12 mm; Length of the grip 90 to 150 mm
+- Calls: `echoes_kernel::cut` `echoes_kernel::form::pipe` `echoes_kernel::form::sheet` `echoes_kernel::form::smooth_body` `echoes_kernel::form::thicken` `echoes_kernel::form::unsharp_points` `echoes_kernel::measure`
 
 ## Other steps of a document
 
@@ -3404,8 +4720,7 @@ Writes flat outlines as a DXF drawing for a laser or water jet cutter. Straight 
 
 Takes a body that a program has computed, point by point, into the design. From then on it is a body like any other: it can be drilled, cut, joined and measured.
 
-- Built: a body made by a program, put into the design
-- Not built yet: a step of one's own with its own settings; parts of another design, linked
+- Built: a body made by a program, put into the design; a step of one's own with its own settings; parts of another design, linked
 
 **[Mountain lake for the desk](src/document/base_feature/mountain.rs)** (`base_feature_mountain`). A small landscape on a wooden board. A few lines of code work out how high the ground is at every point of a grid and make a body of the triangles between them. The design takes that body in as it is, and the usual steps go on with it: a lake is cut by the ground, and a hole for a flag is drilled into the top.
 
@@ -3424,6 +4739,18 @@ Takes a body that a program has computed, point by point, into the design. From 
 - Shows: a body made by a program, put into the design
 - Settings: Play around the stone 0.5 to 3 mm; How deep it lies, as a share of its height 0.2 to 0.5; Distance between stone and tray 0 to 50 mm; Points between two measured ones 1 to 5
 - Calls: `echoes_kernel::cut` `echoes_kernel::measure` `echoes_kernel::moved` `echoes_kernel::scale` `echoes_kernel::surface::sew`
+
+**[Circuit board with coolers from a step of our own](src/document/base_feature/cooled_board.rs)** (`base_feature_cooled_board`). No kernel has a step that makes a cooler. This design brings one along: a name, seven settings with units, limits and defaults, and a function. The board uses it three times, between ordinary blocks and rods. It stands in the list of steps like any other, and is built again when a formula changes one of its settings.
+
+- Shows: a step of one's own with its own settings
+- Settings: Fins of the large cooler 6 to 16; Height of the large cooler 12 to 40 mm; Thickness of a fin 1 to 1.5 mm; Capacitors 2 to 5
+- Calls: `echoes_kernel::measure`
+
+**[Hand cart with linked wheels](src/document/base_feature/linked_wheels.rs)** (`base_feature_linked_wheels`). Three designs that lie in three files. The hub is one; the wheel takes the hub out of its file; the cart takes tyre, rim and hub, and the radius of the wheel as a value. Then the wheel gets a new version. The cart is told of it and stays as it was, until the link is updated: then its axles, its tray and its handle go up with the larger wheels.
+
+- Shows: parts of another design, linked
+- Settings: Diameter of the new wheel 150 to 240 mm; Holes in the new rim 3 to 8; Take the new version on or off
+- Calls: `echoes_kernel::measure` `echoes_kernel::moved`
 
 ### Take a body out of the design (`remove`)
 

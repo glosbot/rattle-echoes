@@ -1,6 +1,6 @@
 OK    split_face_beach_ball | Plain ball | before solid, 44602.238101 mm3, 6082.123377 mm2, 1 faces, 0 edges
 OK    split_face_beach_ball | Ball with divided face | result solid, 44602.238101 mm3, 6082.123377 mm2, 8 faces, 18 edges
-OK    split_face_beach_ball | Edges on the ball | mark solid, 117.872177 mm3, 795.993275 mm2, 54 faces, 36 edges
+OK    split_face_beach_ball | Edges on the ball | mark solid, 117.871543 mm3, 795.989046 mm2, 54 faces, 36 edges
 OK    split_face_beach_ball | Lower cap | result surface, 0.000000 mm3, 221.438390 mm2, 1 faces, 1 edges
 OK    split_face_beach_ball | Gore 6 | result surface, 0.000000 mm3, 939.874433 mm2, 1 faces, 4 edges
 OK    split_face_beach_ball | Gore 1 | result surface, 0.000000 mm3, 939.874433 mm2, 1 faces, 4 edges
@@ -39,7 +39,7 @@ OK    split_face_dumbbell | Upper half | result surface, 0.000000 mm3, 2356.1944
 OK    split_face_dumbbell | Lower half | result surface, 0.000000 mm3, 2356.194490 mm2, 3 faces, 7 edges
 OK    split_face_dumbbell | Way of the mould | mark solid, 80.723223 mm3, 197.164661 mm2, 4 faces, 3 edges
 NOTE  split_face_dumbbell | Area of the faces that look along the mould 2356.194490 mm², expected 2356.194491
-EQUAL   split_face_beach_ball | 1 solids, 44602.243698 mm3, 6082.124221 mm2
-EQUAL   split_face_dumbbell | 1 solids, 19896.807737 mm3, 4712.388436 mm2
-EQUAL   split_face_label | 7 solids, 133214.266495 mm3, 21710.981395 mm2
+EQUAL   split_face_beach_ball | 1 solids, 44602.253160 mm3, 6082.125536 mm2
+EQUAL   split_face_dumbbell | 1 solids, 19896.810133 mm3, 4712.388907 mm2
+EQUAL   split_face_label | 7 solids, 133214.266493 mm3, 21710.981395 mm2
 EQUAL   split_face_tennis_ball | 1 solids, 44602.238101 mm3, 6082.123377 mm2

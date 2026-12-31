@@ -14,6 +14,7 @@ use std::f64::consts::TAU;
 ///
 /// Refused: a range that is empty or longer than a turn, a sphere beyond its poles, a spline surface beyond its end.
 pub fn as_spline(surface: &Surface, u: (f64, f64), v: (f64, f64)) -> Result<SplineSurface> {
+    surface.check().map_err(refused)?;
     let rises = |(from, to): (f64, f64)| (to - from).is_finite() && from < to;
     if !rises(u) || !rises(v) {
         return Err(Error::refused("a piece of a surface needs a rising range in both directions"));

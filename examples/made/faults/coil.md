@@ -1,13 +1,6 @@
 # coil
 
-No body came out wrong. Two things are slow, and one measurement of OpenCascade is off.
-
-## Springs of round wire are slow to measure
-
-- Smallest input: `compression(shapes, &Spring { axis: Frame::WORLD, wire: 4.0, diameter: 40.0, left: false }, 3.0, 80.0, SpringEnd::Open, false)`, then `measure`.
-- What came out: the right volume, but the body has 0.4 to 1.1 million triangles, depending on the ends; `measure` takes 11 to 29 s and `examine` about as long.
-- What should have: a second or so. Square and triangular wire and flat spirals take less than 1 s.
-- Way round: the designs have small springs (wire of 0.5 to 1.2 mm, 4 to 12 mm across), which are made in 4 to 6 s.
+No body came out wrong. One measurement of OpenCascade is off, and slow.
 
 ## `judge.py` says NEAR for the flat spirals of `coil_clock`
 

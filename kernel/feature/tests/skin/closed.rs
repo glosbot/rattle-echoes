@@ -140,3 +140,48 @@ fn where_the_centre_line_changes_its_bend() {
         assert!((found - exact).abs() < 1e-5 * 16.0 * (long + 16.0), "{found} instead of {exact}");
     }
 }
+
+/// Squares across a ring, each turned a little more than the one before.
+fn turning(count: usize, half: f64, whole: f64) -> Vec<Place> {
+    let place = |i: usize| {
+        let part = i as f64 / count as f64;
+        let flat = around(17.0, part * TAU);
+        let (sin, cos) = (part * whole).sin_cos();
+        let frame = Frame::new(flat.origin, flat.z, flat.x * cos + flat.y * sin).expect("a frame");
+        (frame, vec![square(half)])
+    };
+    (0..count).map(place).collect()
+}
+
+/// The area across the skin between two sections, in the mean. In the plane that the line carries, a corner runs from
+/// one section to the next on a curve of degree 3, whose ways at both ends are half the chord over the two neighbours.
+fn mean_area(half: f64, step: f64) -> f64 {
+    let square = |t: f64| {
+        let (sin, cos) = step.sin_cos();
+        let (from, to) = ((1.0 - t) * (1.0 - t) * (1.0 + 2.0 * t), t * t * (3.0 - 2.0 * t));
+        let (leave, enter) = (t * (1.0 - t) * (1.0 - t), -t * t * (1.0 - t));
+        let x = from + to * cos - enter * sin * sin;
+        let y = to * sin + leave * sin + enter * sin * cos;
+        4.0 * half * half * (x * x + y * y)
+    };
+    let count = 1000;
+    (0..count).map(|k| square((f64::from(k) + 0.5) / f64::from(count))).sum::<f64>() / f64::from(count)
+}
+
+/// An outline that turns evenly on its way around and comes back on another corner of itself. Its middle runs along the
+/// line, so it holds its mean area times the length of the line.
+#[test]
+fn a_twisted_ring_along_its_centre_line() {
+    let line = [arc(Vec3::ZERO, Vec3::Z, Vec3::X * 17.0, TAU)];
+    for (count, whole) in [(8, PI), (6, -FRAC_PI_2)] {
+        let places = turning(count, 4.0, whole);
+        let mut shapes = Shapes::default();
+        let body =
+            closed(&mut shapes, &places, &[], Some(&line)).unwrap_or_else(|why| panic!("{count} {whole}: {why}"));
+        sound(&shapes, &body);
+        assert!(body::crosses_itself(&shapes, &body).expect("an answer").is_empty());
+        let found = measure(&shapes, &body).expect("a size").volume;
+        let exact = TAU * 17.0 * mean_area(4.0, whole / count as f64);
+        assert!((found - exact).abs() < 1e-5 * exact, "{count} {whole}: {found} instead of {exact}");
+    }
+}

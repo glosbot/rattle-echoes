@@ -106,8 +106,8 @@ fn build(stage: &mut Stage, values: &Values) -> Result<()> {
             };
             let (wide, deep) = (size(&|p| p.x), size(&|p| p.y));
             if wide < 0.9 * LONG && deep < 0.9 * DEEP {
-                // A corner piece is a cone with its tip in the corner. It stays a surface: the kernel cannot thicken
-                // it there, see made/faults/ruled.md.
+                // A corner piece is a cone with its tip in the corner. It stays a surface here, so
+                // that it can be told from the plates.
                 corners.push(one);
                 continue;
             }

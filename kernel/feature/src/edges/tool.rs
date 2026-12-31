@@ -188,8 +188,8 @@ pub(crate) fn closed(mut mesh: Mesh) -> Result<Body> {
     Ok(Body { mesh, solid: true })
 }
 
-/// Where a straight piece crosses an angle.
-fn between(piece: &Piece, at: f64) -> Vec2 {
+/// Where a straight piece crosses an angle, or would do so if it were a little longer.
+pub(crate) fn between(piece: &Piece, at: f64) -> Vec2 {
     let [p, q] = piece.q;
     // Distances across the direction of the angle.
     let (one, other) = (p.x * (at - piece.at[0]).sin(), q.x * (piece.at[1] - at).sin());

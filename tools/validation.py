@@ -40,6 +40,12 @@ def read(kernel):
     return {name: file.read_bytes() for name, file in names.items() if WANTED.fullmatch(name) and file.is_file()}
 
 
+def is_empty(files, crate):
+    """Whether a crate has a place, but no code yet: nothing but comments. A proof of it says nothing."""
+    sources = [text.decode('utf-8') for name, text in files.items() if name.startswith(f'{crate}/src/') and name.endswith('.rs')]
+    return not any(line.strip() and not line.lstrip().startswith('//') for text in sources for line in text.splitlines())
+
+
 def lines_of(text):
     """The list of operations, out of its tables."""
     group = operation = needed = ''
@@ -154,7 +160,8 @@ def to_write(lines):
 def report(lines, files, places=PLACES, more=(), notes=0):
     """The text of the report. `files` are those of the kernel that WANTED fits. `more` stands after the summary. `notes` is the
     number of files in which the faults are written down that were met while the examples were made."""
-    lines, state = list(lines), list(proved.state(files))
+    lines, state = list(lines), [it for it in proved.state(files) if not is_empty(files, it[0])]
+    empty = [f'`{crate}`' for crate, _, _ in proved.state(files) if is_empty(files, crate)]
     count = collections.Counter(line.state for line in lines)
     unchecked = [[line.operation, line.variant] for line in lines if line.state == READ]
     version = tomllib.loads(files['Cargo.toml'].decode())['workspace']['package']['version']
@@ -182,6 +189,7 @@ def report(lines, files, places=PLACES, more=(), notes=0):
         *proofs(files, state),
         "A proof rests on Rattle's compiler and logic, on the contracts of Rattle's library, which are not checked here, and on the crates below. Times are those of a laptop with six threads, and the memory counts what lay in its swap file. "
         'It speaks about exactly the code it was made for: when that changes, this table says "out of date".', '',
+        *([f'Places without code yet, not counted: {", ".join(empty)}.', ''] if empty else []),
         '## Validated operations', '',
         f'How many variants of each operation are validated, and by what. Which ones, and by which test: [the list]({places["list"]}).', '',
         *validated(lines),

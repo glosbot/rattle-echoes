@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 
 use super::*;
+use geom::SplineSurface;
 use geom::patches::{Blend, coons, whole};
 use num::Fault;
 use std::f64::consts::PI;
@@ -102,7 +103,11 @@ fn a_part_of_a_closed_spline_that_runs_over_its_beginning() {
     let stored = [Curve::Spline(Arc::new(ring))];
     let level = Surface::Plane { frame: at(0.0, 0.0, 1.0) };
     let round = Surface::Cylinder { frame: Frame::WORLD, radius: 3.0 };
-    for surfaces in [&[][..], &[level, round]] {
+    // The same wall as a free surface
+    let upright = Segment { curve: Curve::Line { origin: Vec3::X * 3.0, direction: Vec3::Z }, start: 0.0, end: 2.0 };
+    let free = SplineSurface::revolved(&upright.to_spline(), &Frame::WORLD, 0.0, TAU);
+    let free = Surface::Spline(Arc::new(free));
+    for surfaces in [&[][..], &[level.clone(), round], &[level, free]] {
         for [from, to] in PARTS {
             let points: Vec<Vec3> = (0..=50).map(|i| place(from + (to - from) * f64::from(i) / 50.0)).collect();
             let found = traced(surfaces, &points, Some([points[0], points[50]]), &stored);
@@ -123,6 +128,20 @@ fn a_part_of_a_closed_spline_that_runs_over_its_beginning() {
             }
         }
     }
+}
+
+/// A stored curve that goes through all points of the mesh, but leaves the edge between them, is not the edge.
+#[test]
+fn a_stored_wave_is_not_the_straight_edge() {
+    let wave: Vec<Vec3> =
+        (0..=200).map(|i| f64::from(i) / 20.0).map(|x| Vec3::new(x, 0.0, 0.05 * (PI * x).sin())).collect();
+    let wave = Curve::Spline(Arc::new(Spline::through(&wave, None, None).unwrap()));
+    let points: Vec<Vec3> = (0..=10).map(|i| Vec3::X * f64::from(i)).collect();
+    let edge = Segment { curve: Curve::Line { origin: Vec3::ZERO, direction: Vec3::X }, start: 0.0, end: 10.0 };
+    let wall = Surface::Spline(Arc::new(SplineSurface::extruded(&edge.to_spline(), Vec3::Z)));
+    let surfaces = [Surface::Plane { frame: Frame::WORLD }, wall];
+    let found = traced(&surfaces, &points, Some([points[0], points[10]]), &[wave]);
+    assert!(matches!(found[..], [Traced { segment: Segment { curve: Curve::Line { .. }, .. }, .. }]));
 }
 
 #[test]
@@ -500,5 +519,23 @@ fn a_straight_side_between_the_ends_of_a_bent_one() {
         let along: Vec<Vec3> = (0..=200).map(|i| bent.point(f64::from(i) / 200.0)).collect();
         let found = traced(&[plane.clone()], &along, Some([start, end]), &[bent]);
         assert!(matches!(found[0].segment.curve, Curve::Spline(_)));
+    }
+}
+
+#[test]
+fn a_closed_spline_that_begins_a_hair_before_a_knot() {
+    let (ring, _) = stored_ring();
+    // 100 mm away, as in a part: there a piece as short as the hair holds no direction
+    let ring = Spline { points: ring.points.iter().map(|p| *p * 30.0).collect(), ..ring };
+    let (first, last) = ring.domain();
+    let knot = ring.knots.iter().copied().find(|knot| *knot > first).unwrap();
+    for hair in [2e-12, 2e-11] {
+        let mut at = [knot - hair * (last - first), last + knot - first - hair * (last - first)];
+        let longer = beyond_its_end(&ring, &mut at).unwrap();
+        let mut knots = longer.knots.clone();
+        knots.dedup();
+        assert!(knots.windows(2).all(|pair| pair[1] - pair[0] > 1e-6 * (last - first)), "{knots:?}");
+        // The hair is 570 mm times 2e-11 at most
+        assert!((longer.point(at[0]) - longer.point(at[1])).length() < 2e-8);
     }
 }

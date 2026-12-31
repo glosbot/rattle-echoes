@@ -1,0 +1,27 @@
+OK    sheet_form_cabinet_door | Door | result solid, 94261.152688 mm3, 162215.310294 mm2, 214 faces, 546 edges
+OK    sheet_form_cabinet_door | Window | result solid, 10120.000000 mm3, 8776.000000 mm2, 6 faces, 12 edges
+OK    sheet_form_cabinet_door | Lock | result solid, 1995.036999 mm3, 882.724704 mm2, 3 faces, 2 edges
+OK    sheet_form_cabinet_door | Screws | result solid, 346.077847 mm3, 465.961022 mm2, 12 faces, 8 edges
+OK    sheet_form_cabinet_door | Hinge pins | result solid, 3418.052807 mm3, 1910.088333 mm2, 6 faces, 4 edges
+OK    sheet_form_cabinet_door | Cabinet | result solid, 539412.000000 mm3, 362776.000000 mm2, 11 faces, 24 edges
+OK    sheet_form_cabinet_door | Rail | result solid, 56448.000000 mm3, 17824.000000 mm2, 6 faces, 12 edges
+OK    sheet_form_cabinet_door | Switches | result solid, 547200.000000 mm3, 97520.000000 mm2, 48 faces, 96 edges
+NOTE  sheet_form_cabinet_door | Area of the slots 726.796447 mm², expected 726.796447
+NOTE  sheet_form_cabinet_door | Volume added by the collars 108.070787 mm³, expected 108.070787
+OK    sheet_form_speaker_grille | Grille | result solid, 23868.656887 mm3, 50211.838373 mm2, 158 faces, 302 edges
+OK    sheet_form_speaker_grille | Basket and cone | result solid, 154786.911184 mm3, 31163.234090 mm2, 7 faces, 6 edges
+OK    sheet_form_speaker_grille | Dust cap | result solid, 4181.564542 mm3, 1662.605885 mm2, 3 faces, 2 edges
+OK    sheet_form_speaker_grille | Magnet | result solid, 81430.081581 mm3, 12666.901579 mm2, 3 faces, 2 edges
+OK    sheet_form_speaker_grille | Screws | result solid, 837.758041 mm3, 1067.771582 mm2, 16 faces, 12 edges
+NOTE  sheet_form_speaker_grille | Area punched out 2512.268813 mm², expected 2512.268813
+NOTE  sheet_form_speaker_grille | Volume added by the dome 78.539816 mm³, expected 78.539816
+OK    sheet_form_ventilated_cover | Punched blank | before solid, 47591.522240 mm3, 80800.832010 mm2, 18 faces, 36 edges
+OK    sheet_form_ventilated_cover | Cover | result solid, 69926.278018 mm3, 119086.657764 mm2, 110 faces, 256 edges
+OK    sheet_form_ventilated_cover | Flat pattern | result solid, 68782.559207 mm3, 116357.376355 mm2, 50 faces, 132 edges
+OK    sheet_form_ventilated_cover | Bend lines | result solid, 900.254791 mm3, 3009.897090 mm2, 12 faces, 8 edges
+OK    sheet_form_ventilated_cover | Borders of the forms | result solid, 640.884901 mm3, 2579.247569 mm2, 30 faces, 20 edges
+NOTE  sheet_form_ventilated_cover | Area punched out 1140.398133 mm², expected 1140.398133
+NOTE  sheet_form_ventilated_cover | Volume added by one louvre 134.212565 mm³, expected 134.212565
+EQUAL   sheet_form_cabinet_door | 19 solids, 1253200.319460 mm3, 652370.084933 mm2
+EQUAL   sheet_form_speaker_grille | 8 solids, 265104.968821 mm3, 96772.301893 mm2
+EQUAL   sheet_form_ventilated_cover | 16 solids, 140249.976575 mm3, 241033.178064 mm2

@@ -182,13 +182,20 @@ fn a_pin_on_a_floor_with_a_slight_bend() {
     }
 }
 
-/// The ball rolls on behind the end of the edge, around the pin and back to where it began.
+/// The edge goes on around the pin into the other half, which is not named: the rounding ends flat between them. Both
+/// halves by themselves add what they add together.
 #[test]
 fn a_rounding_without_a_face_across_its_end() {
-    let mut part = pin_on_a_bend(1.5e-6);
-    let edges = ellipses(&part);
-    let error = part.try_round(edges[..1].to_vec(), 1.0).err().expect("not written yet");
-    assert_eq!(error.fault, Fault::Missing, "{error}");
+    let part = pin_on_a_bend(1.5e-6);
+    let whole =
+        rising_by_hand(SLOPE, [-PI / 2.0, PI / 2.0], 1.0, 1.0) + rising_by_hand(SLOPE, [PI / 2.0, 1.5 * PI], 1.0, 1.0);
+    let mut sum = 0.0;
+    for edge in ellipses(&part) {
+        let mut part = pin_on_a_bend(1.5e-6);
+        let round = part.round(vec![edge], 1.0);
+        sum += round.volume() - part.volume();
+    }
+    assert!((sum - whole).abs() < 1e-3 * whole, "{sum} and by hand {whole}");
 }
 
 #[test]
@@ -228,6 +235,30 @@ fn a_pin_with_a_slanted_end() {
     }
 }
 
+/// What a ball takes away from the five edges of a blade: summed over sections beside each other. Every one is the space
+/// between a floor, two walls and a slanted roof. In it the ball leaves everything up to a certain distance from wall and
+/// roof, and the corner between them rounded by the circle that the ball has in this section.
+fn blade_by_hand(wide: f64, radius: f64) -> f64 {
+    let angle = PI / 2.0 - SLOPE;
+    let corner = (angle / 2.0).tan().recip() - (PI - angle) / 2.0;
+    let wall = |y: f64| (PIN * PIN - y * y).sqrt();
+    // The centre of the ball that touches the side of the blade
+    let y = wide / 2.0 - radius;
+    let centre = ((PIN - radius).powi(2) - y * y).sqrt();
+    let section = |depth: f64| {
+        let circle = (radius * radius - (radius - depth).powi(2)).max(0.0).sqrt();
+        let x = wall(wide / 2.0 - depth);
+        // From the roof, and from the wall
+        let (a, b) = (radius - circle, x - centre - circle);
+        let (roof, high) = (2.0 * x / SLOPE.cos(), 10.0 + x * SLOPE.tan());
+        // Both strips reach the corner, and at the other end of the roof its strip stops at a wall that leans
+        let (from, up) = ((b + a * angle.cos()) / angle.sin(), (a + b * angle.cos()) / angle.sin());
+        let twice = (from * a + up * b + a * a * (PI - angle).tan().recip()) / 2.0;
+        a * roof + b * high - twice + corner * circle * circle
+    };
+    2.0 * few(0.0, 1.0, 200, |t| section(radius * t * t) * 2.0 * radius * t) + 2.0 * y * corner * radius * radius
+}
+
 /// A blade cut out of a pin with a slanted end. Three edges meet at both ends of its narrow edge.
 #[test]
 fn edges_that_leave_nothing_of_the_one_between_them() {
@@ -244,8 +275,12 @@ fn edges_that_leave_nothing_of_the_one_between_them() {
     assert_eq!(edges.len(), 5);
     let error = part.try_round(edges.clone(), 0.3).err().expect("nothing is left of the narrow edge");
     assert_eq!((error.fault, part.chosen(&edges, 0.3)), (Fault::Refused, 1), "{error}");
-    let error = part.try_round(edges, 0.05).err().expect("not written yet");
-    assert_eq!(error.fault, Fault::Missing, "{error}");
+    // With room on it, it is rounded together with the others, and a part of a ball lies in each of the two corners
+    let done = part.round(edges.clone(), 0.05);
+    assert_eq!(done.topology.faces.len(), part.topology.faces.len() + 7);
+    adds(&part, &done, -blade_by_hand(WIDE, 0.05));
+    let done = part.round(edges, 0.15);
+    adds(&part, &done, -blade_by_hand(WIDE, 0.15));
 }
 
 /// A pin on a round plate with this radius. Its axis stands `beside` the middle of the plate, and its wall is a spline

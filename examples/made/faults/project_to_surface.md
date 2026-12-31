@@ -1,6 +1,14 @@
 # Curves of a sketch thrown onto a face
 
 The curves themselves were always right: wrapped lengths stay, checked for 26 curves on one cone and 14 on another,
+also far around it and wound more than once.
+
+## OpenCascade reads grooves along such curves inside out
+
+The first version of the designs laid the cords into grooves (`cut` with the cords). `Mesh::check` and the measure of the
+kernel found nothing wrong, but OpenCascade called faces of the grooves not valid in all three designs, for example one
+face of the balcony of the lighthouse with 186.69 mm². It looks like the fault described in curve_on_surface.md. A second
+proof of these volumes was NOT RUN. In the designs the cords now lie on the faces and touch them, without grooves.
 also far around it and wound more than once. Two things about cords along such curves (`feature::pipe`, round section) are slow.
 
 ## Very slow around corners
@@ -19,10 +27,3 @@ Along a smooth curve through points of it, every 0.6 mm, it is much faster.
 
 The designs therefore have no sharp corners in their cords, and the cords follow a smooth curve through many points beside
 the exact answer. The lengths that are proven are those of the exact answer.
-
-## OpenCascade reads grooves along such curves inside out
-
-The first version of the designs laid the cords into grooves (`cut` with the cords). `Mesh::check` and the measure of the
-kernel found nothing wrong, but OpenCascade called faces of the grooves not valid in all three designs, for example one
-face of the balcony of the lighthouse with 186.69 mm². It looks like the fault described in curve_on_surface.md. A second
-proof of these volumes was NOT RUN. In the designs the cords now lie on the faces and touch them, without grooves.

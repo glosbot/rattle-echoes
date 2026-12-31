@@ -53,7 +53,23 @@ NOTE  dimensions_sundial | End of the line 5 hours after noon, to the east 43.27
 NOTE  dimensions_sundial | Directions that can still move 0.000000 , expected 0.000000
 NOTE  dimensions_sundial | Height of the tip 26.753214 mm, expected 26.753214
 NOTE  dimensions_sundial | Length of the base 24.088702 mm, expected 24.088702
+OK    dimensions_mould_cooling | Insert without its bores | before solid, 388866.768824 mm3, 36830.635063 mm2, 12 faces, 22 edges
+OK    dimensions_mould_cooling | Insert, cut open | result solid, 192295.530611 mm3, 24281.846738 mm2, 13 faces, 28 edges
+OK    dimensions_mould_cooling | Water | result solid, 1254.626442 mm3, 848.481344 mm2, 3 faces, 2 edges
+OK    dimensions_mould_cooling | Temperature sensor | result solid, 179.598569 mm3, 308.378735 mm2, 3 faces, 2 edges
+OK    dimensions_mould_cooling | Distances | mark solid, 39.886020 mm3, 187.343654 mm2, 20 faces, 16 edges
+OK    dimensions_mould_cooling | Helping lines | mark solid, 8.482300 mm3, 113.662822 mm2, 12 faces, 8 edges
+OK    dimensions_mould_cooling | Sketch points | mark solid, 14.476459 mm3, 36.191147 mm2, 2 faces, 0 edges
+OK    dimensions_mould_cooling | Drawing: trace of the wall, channel line and edges | mark solid, 170.902641 mm3, 859.539751 mm2, 15 faces, 10 edges
+OK    dimensions_mould_cooling | Drawing: sizes in the sketch | mark solid, 21.108459 mm3, 99.577278 mm2, 10 faces, 8 edges
+OK    dimensions_mould_cooling | Drawing: sensor point | mark solid, 17.157285 mm3, 32.169909 mm2, 1 faces, 0 edges
+NOTE  dimensions_mould_cooling | Channel axis from the wall, square to it 11.000000 mm, expected 11.000000
+NOTE  dimensions_mould_cooling | The same in the sketch 12.970962 mm, expected 12.970962
+NOTE  dimensions_mould_cooling | Sensor point from the wall, square to it 18.000000 mm, expected 18.000000
+NOTE  dimensions_mould_cooling | The same in the sketch 21.225211 mm, expected 21.225211
+NOTE  dimensions_mould_cooling | Directions that can still move 0.000000 , expected 0.000000
 EQUAL   dimensions_candle_holder | 4 solids, 52419.320494 mm3, 15393.095974 mm2
+EQUAL   dimensions_mould_cooling | 3 solids, 193729.755623 mm3, 25438.706816 mm2
 EQUAL   dimensions_oval_mirror | 5 solids, 43644.503873 mm3, 27626.854771 mm2
-EQUAL   dimensions_porthole | 14 solids, 103483.487723 mm3, 81462.866077 mm2
+EQUAL   dimensions_porthole | 14 solids, 103483.487724 mm3, 81462.866077 mm2
 EQUAL   dimensions_sundial | 27 solids, 98762.754628 mm3, 53280.965928 mm2

@@ -1,0 +1,42 @@
+OK    best_plane_bearing_foot | Casting as it came | result solid, 552709.287003 mm3, 65332.332042 mm2, 31 faces, 64 edges
+OK    best_plane_bearing_foot | Probed points | mark solid, 195.432196 mm3, 651.440653 mm2, 64 faces, 0 edges
+OK    best_plane_bearing_foot | Best plane | result solid, 3916.800000 mm3, 26251.200000 mm2, 6 faces, 12 edges
+OK    best_plane_bearing_foot | Room of the milling cutter | tool solid, 903280.725557 mm3, 91963.956763 mm2, 6 faces, 12 edges
+OK    best_plane_bearing_foot | Foot, milled | result solid, 548635.398959 mm3, 64750.348036 mm2, 31 faces, 64 edges
+OK    best_plane_bearing_foot | Wedge shim | result solid, 131153.817625 mm3, 26804.278127 mm2, 10 faces, 24 edges
+OK    best_plane_bearing_foot | Bearing housing | result solid, 147911.396174 mm3, 27837.822188 mm2, 16 faces, 38 edges
+OK    best_plane_bearing_foot | Shaft | result solid, 66060.907665 mm3, 10303.418594 mm2, 3 faces, 2 edges
+OK    best_plane_bearing_foot | Collar | result solid, 6659.171116 mm3, 3514.562533 mm2, 4 faces, 4 edges
+NOTE  best_plane_bearing_foot | Largest distance of a point from the plane 1.150000 mm, expected 1.150000
+NOTE  best_plane_bearing_foot | Tilt of the plane 4.000000 deg, expected 4.000000
+NOTE  best_plane_bearing_foot | Plane beside the true one -0.000000 mm, expected 0.000000
+NOTE  best_plane_bearing_foot | Plane within 0.001 mm through the rough pad rims 0.000000 , expected 0.000000
+NOTE  best_plane_bearing_foot | Tilt of the plane of the milled rims 4.000000 deg, expected 4.000000
+NOTE  best_plane_bearing_foot | Shim at its thickest 17.131262 mm
+OK    best_plane_exhaust | Exhaust pipe | result solid, 15786.977578 mm3, 21223.661829 mm2, 12 faces, 12 edges
+OK    best_plane_exhaust | First flange | result solid, 8505.076711 mm3, 4211.304952 mm2, 8 faces, 12 edges
+OK    best_plane_exhaust | Last flange | result solid, 8505.076711 mm3, 4211.304952 mm2, 8 faces, 12 edges
+OK    best_plane_exhaust | Heat wrap | result solid, 31994.941812 mm3, 16600.656696 mm2, 8 faces, 8 edges
+OK    best_plane_exhaust | Middle line found | result solid, 1280.025209 mm3, 1777.386113 mm2, 15 faces, 10 edges
+OK    best_plane_exhaust | Joints and centres | mark solid, 904.778684 mm3, 904.778684 mm2, 8 faces, 0 edges
+OK    best_plane_exhaust | Radii of the bends | mark solid, 109.955743 mm3, 446.106157 mm2, 12 faces, 8 edges
+NOTE  best_plane_exhaust | Length of the middle line 181.086524 mm, expected 181.086524
+NOTE  best_plane_exhaust | Pieces of the line 5.000000 , expected 5.000000
+NOTE  best_plane_exhaust | Straight piece 40.000000 mm
+NOTE  best_plane_exhaust | Bend 1, radius 35.000000 mm, expected 35.000000
+NOTE  best_plane_exhaust | Bend 1, angle 55.000000 deg, expected 55.000000
+NOTE  best_plane_exhaust | Straight piece 45.000000 mm
+NOTE  best_plane_exhaust | Bend 2, radius 35.000000 mm, expected 35.000000
+NOTE  best_plane_exhaust | Bend 2, angle 45.000000 deg, expected 45.000000
+NOTE  best_plane_exhaust | Straight piece 35.000000 mm
+NOTE  best_plane_exhaust | Turn between the bend planes 120.000000 deg, expected 120.000000
+OK    best_plane_hopper | Hopper | result solid, 260012.538220 mm3, 149737.419989 mm2, 39 faces, 80 edges
+OK    best_plane_hopper | Seal | result solid, 3487.559173 mm3, 5667.749260 mm2, 10 faces, 24 edges
+OK    best_plane_hopper | Lid | result solid, 96960.331966 mm3, 51142.684500 mm2, 19 faces, 32 edges
+OK    best_plane_hopper | Plane of the rim | tool solid, 8788.469878 mm3, 58795.770528 mm2, 6 faces, 12 edges
+NOTE  best_plane_hopper | Slant of the plane found 22.000000 deg, expected 22.000000
+NOTE  best_plane_hopper | Edges of the rim 8.000000 , expected 8.000000
+NOTE  best_plane_hopper | A plane holds a bottom edge too 0.000000 , expected 0.000000
+EQUAL   best_plane_bearing_foot | 7 solids, 1457046.778560 mm3, 224793.961696 mm2
+EQUAL   best_plane_exhaust | 9 solids, 66072.098022 mm3, 48024.314543 mm2
+EQUAL   best_plane_hopper | 6 solids, 360460.429359 mm3, 206547.853749 mm2

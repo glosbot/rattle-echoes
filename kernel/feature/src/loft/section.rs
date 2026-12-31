@@ -18,6 +18,9 @@ pub struct FaceSection {
 /// The borders of a flat face, so that a loft can begin or end there. `face` is its number in `topology`. Bent faces
 /// are refused: a section lies in a plane.
 pub fn face_section(shapes: &Shapes, body: &Body, face: usize) -> Result<FaceSection> {
+    if body.mesh.surfaces.iter().any(|surface| *surface as usize >= shapes.surfaces.len()) {
+        return Err(Error::argument("the body names a surface that the table does not have"));
+    }
     let topology = topology(shapes, body)?;
     let found = topology.faces.get(face);
     let found = found.ok_or_else(|| Error::argument(format!("the body has no face {face}")))?;

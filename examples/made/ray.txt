@@ -1,0 +1,48 @@
+OK    ray_ball_valve | Whole valve | before solid, 163606.453070 mm3, 52047.794148 mm2, 35 faces, 53 edges
+OK    ray_ball_valve | Housing, back half | result solid, 73548.567051 mm3, 24961.944023 mm2, 24 faces, 62 edges
+OK    ray_ball_valve | Ball, stem and lever | result solid, 9514.659484 mm3, 5288.113928 mm2, 9 faces, 18 edges
+OK    ray_ball_valve | Light source | result solid, 2800.000000 mm3, 1240.000000 mm2, 6 faces, 12 edges
+OK    ray_ball_valve | Rays | mark solid, 312.853176 mm3, 1273.403854 mm2, 42 faces, 28 edges
+OK    ray_ball_valve | Ways in the material | result solid, 989.961274 mm3, 1749.461113 mm2, 33 faces, 22 edges
+OK    ray_ball_valve | Where a ray goes in | result solid, 185.215737 mm3, 326.851300 mm2, 9 faces, 0 edges
+OK    ray_ball_valve | Where a ray comes out | result solid, 185.215737 mm3, 326.851300 mm2, 9 faces, 0 edges
+OK    ray_ball_valve | Where a ray only touches | result solid, 82.318105 mm3, 145.267244 mm2, 4 faces, 0 edges
+NOTE  ray_ball_valve | Places met by the low beam 4.000000 
+NOTE  ray_ball_valve | Metal on the way of the low beam 15.811947 mm
+NOTE  ray_ball_valve | Places met by the high beam 6.000000 
+NOTE  ray_ball_valve | Metal on the way of the high beam 115.584009 mm
+NOTE  ray_ball_valve | High beam enters the flange 40.000000 mm, expected 40.000000
+NOTE  ray_ball_valve | High beam leaves the housing into the room 86.837553 mm, expected 86.837553
+NOTE  ray_ball_valve | Low beam meets the ball 84.094026 mm, expected 84.094026
+NOTE  ray_ball_valve | Low beam reaches the bore of the ball 92.000000 mm, expected 92.000000
+NOTE  ray_ball_valve | Edge of the flange, distance from the source 28.284271 mm
+OK    ray_piston_scan | Whole piston | before solid, 92463.658486 mm3, 37510.038850 mm2, 25 faces, 26 edges
+OK    ray_piston_scan | Piston, cut at the scan | result solid, 35533.135461 mm3, 15333.308794 mm2, 11 faces, 26 edges
+OK    ray_piston_scan | Source | result solid, 2688.000000 mm3, 1168.000000 mm2, 6 faces, 12 edges
+OK    ray_piston_scan | Detectors | result solid, 7320.000000 mm3, 4268.000000 mm2, 6 faces, 12 edges
+OK    ray_piston_scan | Metal crossed by each ray | result solid, 2487.064365 mm3, 4032.996548 mm2, 126 faces, 252 edges
+OK    ray_piston_scan | Rays | mark solid, 2019.550125 mm3, 10168.122299 mm2, 210 faces, 140 edges
+OK    ray_piston_scan | Ways in the material | result solid, 1000.107922 mm3, 2367.296766 mm2, 147 faces, 98 edges
+OK    ray_piston_scan | Where a ray goes in | result solid, 516.299155 mm3, 1138.895195 mm2, 49 faces, 0 edges
+OK    ray_piston_scan | Where a ray comes out | result solid, 516.299155 mm3, 1138.895195 mm2, 49 faces, 0 edges
+NOTE  ray_piston_scan | Places met by all rays 98.000000 
+NOTE  ray_piston_scan | Metal on the ways of all rays 345.425606 mm
+NOTE  ray_piston_scan | Metal on the ways through the plain wall 356.636350 mm, expected 356.636350
+OK    ray_solar_dish | Whole dish | before solid, 56548.667765 mm3, 27436.575841 mm2, 3 faces, 2 edges
+OK    ray_solar_dish | Dish, back half | result solid, 28274.333882 mm3, 14318.287921 mm2, 4 faces, 6 edges
+OK    ray_solar_dish | Arms | result solid, 781.108858 mm3, 1328.991458 mm2, 9 faces, 6 edges
+OK    ray_solar_dish | Receiver | result solid, 523.598776 mm3, 314.159265 mm2, 1 faces, 0 edges
+OK    ray_solar_dish | Sunlight | result solid, 726.818008 mm3, 3250.659779 mm2, 48 faces, 32 edges
+OK    ray_solar_dish | Rays | mark solid, 148.425988 mm3, 501.539134 mm2, 9 faces, 6 edges
+OK    ray_solar_dish | Ways in the material | result solid, 122.227287 mm3, 195.817746 mm2, 6 faces, 4 edges
+OK    ray_solar_dish | Where a ray goes in | result solid, 71.122843 mm3, 104.592416 mm2, 2 faces, 0 edges
+OK    ray_solar_dish | Where a ray comes out | result solid, 71.122843 mm3, 104.592416 mm2, 2 faces, 0 edges
+NOTE  ray_solar_dish | Rays that reach the receiver 8.000000 
+NOTE  ray_solar_dish | Height where the last ray crosses the axis 40.000000 mm, expected 40.000000
+NOTE  ray_solar_dish | Faces met by the probe 4.000000 
+NOTE  ray_solar_dish | Probe enters the wall 27.671362 mm, expected 27.671362
+NOTE  ray_solar_dish | Probe leaves it on the inside 37.052668 mm, expected 37.052668
+NOTE  ray_solar_dish | Probe leaves the far side 122.328638 mm, expected 122.328638
+EQUAL   ray_ball_valve | 36 solids, 87305.954409 mm3, 34038.492165 mm2
+EQUAL   ray_piston_scan | 171 solids, 50060.906068 mm3, 29447.392497 mm2
+EQUAL   ray_solar_dish | 27 solids, 30570.333890 mm3, 19617.102887 mm2

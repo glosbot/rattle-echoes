@@ -9,8 +9,11 @@ use super::matching::{Joint, Stop, Track};
 use super::pins::NEAR;
 use super::surface::Face;
 use body::{Mesh, Shapes};
-use geom::Segment;
+use geom::{Curve, Segment, Surface};
 use num::Vec3;
+
+/// An edge of so many pieces between two free faces is found again at once.
+const FEW: usize = 2;
 
 /// The faces of one border of the loft with their numbers in `Shapes`.
 pub(super) struct Wall<'a> {
@@ -207,7 +210,8 @@ impl Wall<'_> {
         }
     }
 
-    /// Where two faces touch without a corner, nobody finds the border afterwards.
+    /// Where two faces touch without a corner, nobody finds the border afterwards. Between two free faces with a corner
+    /// it can be found, but point by point. For one of many pieces that takes longer than the whole loft, so it is stored.
     pub fn store_borders(&self, shapes: &mut Shapes) {
         let count = self.bands[0].faces.len();
         for (band, numbers) in self.bands.iter().zip(&self.numbers) {
@@ -216,7 +220,12 @@ impl Wall<'_> {
                 let reach = if self.track.closed { count } else { i + 1 };
                 let Some(back) = (1..reach).find(|n| !band.faces[(i + count - n) % count].is_empty) else { continue };
                 let touches = (0..back).any(|n| band.faces[(i + count - n) % count].joint == Joint::Touch);
-                if touches && let Some(curve) = face.start() {
+                let before = &band.faces[(i + count - back) % count];
+                let free = [before, face].iter().all(|face| matches!(face.surface, Surface::Spline(_)));
+                if (touches || free)
+                    && let Some(curve) = face.start()
+                    && (touches || pieces(&curve) > FEW)
+                {
                     store(shapes, [numbers[(i + count - back) % count], numbers[i]], curve);
                 }
             }
@@ -258,6 +267,13 @@ impl Wall<'_> {
             store(shapes, [self.numbers[one[0]][one[1]], self.numbers[two[0]][two[1]]], curve);
         }
     }
+}
+
+/// How many pieces a curve has.
+fn pieces(segment: &Segment) -> usize {
+    let Curve::Spline(spline) = &segment.curve else { return 1 };
+    let (first, last) = spline.domain();
+    spline.knots.windows(2).filter(|ends| ends[0] < ends[1] && ends[0] >= first && ends[1] <= last).count()
 }
 
 /// The border of a face at the start or the end of its band, and a point of it.

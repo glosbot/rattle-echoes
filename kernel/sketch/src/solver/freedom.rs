@@ -13,6 +13,11 @@ use super::{State, Trouble, parts};
 
 /// A direction counts as free when more than this of it is left, from 0 to 1.
 const FREE: f64 = 1e-9;
+/// An equation follows from the others when less than this part of it says something new.
+const FOLLOWS: f64 = 1e-7;
+/// An equation of which less than this part says something new holds a sketch only loosely: where it holds, it may well
+/// follow from the others, and a slight error in it moves the sketch far.
+const LOOSELY: f64 = 1e-3;
 
 /// One thing that can still move in a sketch.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -33,7 +38,7 @@ struct Part {
     basis: Basis,
 }
 
-fn examined(system: &System, numbers: &[f64]) -> Vec<Part> {
+fn examined(system: &System, numbers: &[f64], tolerance: f64) -> Vec<Part> {
     let space = system.space();
     let view = View::new(&system.known, &space, numbers);
     let mut column = vec![usize::MAX; numbers.len()];
@@ -48,7 +53,7 @@ fn examined(system: &System, numbers: &[f64]) -> Vec<Part> {
                 slopes.iter().map(|&(slot, slope)| (column[slot], slope)).collect()
             })
             .collect();
-        let basis = Basis::new(&rows, slots.len(), 1e-7);
+        let basis = Basis::new(&rows, slots.len(), tolerance);
         Part { equations, slots, basis }
     };
     parts(system, numbers).into_iter().map(part).collect()
@@ -57,7 +62,7 @@ fn examined(system: &System, numbers: &[f64]) -> Vec<Part> {
 pub fn state(system: &System, numbers: &[f64]) -> State {
     let mut loose = system.free.clone();
     let mut state = State { free: loose.iter().filter(|&&free| free).count(), ..State::default() };
-    for Part { equations, slots, basis } in examined(system, numbers) {
+    for Part { equations, slots, basis } in examined(system, numbers, FOLLOWS) {
         for (&slot, free) in slots.iter().zip(basis.freedom()) {
             loose[slot] = free > FREE;
         }
@@ -93,6 +98,13 @@ pub fn state(system: &System, numbers: &[f64]) -> State {
 }
 
 impl Sketch {
+    /// How many directions the equations hold firmly in the sketch as it is.
+    pub(crate) fn firmly_held(&self) -> Result<usize, Trouble> {
+        let mut system = System::new(self)?;
+        system.write()?;
+        Ok(examined(&system, &system.start, LOOSELY).iter().map(|part| part.basis.kept.len()).sum())
+    }
+
     /// What can still move in the sketch as it is, first the points and then the sizes of the curves; nothing when it is
     /// fully defined. Constraints that do not hold yet count as if they did.
     pub fn movements(&self) -> Result<Vec<Movement>, Trouble> {
@@ -105,7 +117,7 @@ impl Sketch {
             .map(|[x, y]| [x, y, 0.0])
             .collect();
         let mut loose = system.free.clone();
-        for Part { slots, basis, .. } in examined(&system, &numbers) {
+        for Part { slots, basis, .. } in examined(&system, &numbers, FOLLOWS) {
             for (i, (&slot, free)) in slots.iter().zip(basis.freedom()).enumerate() {
                 loose[slot] = free > FREE;
                 if slot < 2 * self.points.len() {

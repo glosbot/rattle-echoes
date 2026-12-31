@@ -3,23 +3,52 @@
 
 //! The solid between two moved copies of a surface body.
 //!
-//! The copies are its two skins. Along its free border stand rims, square to the surface body: the normals at an edge of
-//! the border make the surface of its rim. Two rims share the line between the two places of a corner.
+//! The copies are its two skins. Along its free border stand rims, square to the surface body: the straight lines between
+//! the two places to which each place of the border goes. Two rims share the line between the two places of a corner.
 
-use super::face::faces;
-use super::ribbon::Ribbon;
-use super::{Exact, at, missing, shells, shifted};
+use super::face::{faces, name};
+use super::ribbon::{End, Ribbon};
+use super::{Exact, Moved, Slant, at, missing, shells, shifted, told};
 use body::exact::{self, Loop, Side};
 use body::{Body, Shapes, Topology};
 use geom::{Curve, Segment};
 use num::{Error, Result, Vec3};
 use std::collections::BTreeMap;
 
+/// A solid made from a surface body.
+pub(crate) struct Thick {
+    /// Its triangles; `Moved::faces` holds for each the number of its face in `names`.
+    pub solid: Moved,
+    /// Which face of the solid is what. First come the faces of the lower skin, then those of the upper one, then the
+    /// rims.
+    pub names: Vec<Part>,
+}
+
+/// What a face of the solid was made from.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum Part {
+    /// A face of the surface body on the lower or on the upper skin.
+    Skin { face: usize, upper: bool },
+    /// The rim at a free edge of this face.
+    Rim { face: usize },
+}
+
+impl Part {
+    /// The face of the surface body.
+    pub fn face(self) -> usize {
+        match self {
+            Part::Skin { face, .. } | Part::Rim { face } => face,
+        }
+    }
+}
+
 /// The solid between the copies of a surface body moved by `low` and by `high`, the larger one, along its normals.
-pub(crate) fn thick(shapes: &mut Shapes, sheet: &Body, topology: &Topology, [low, high]: [f64; 2]) -> Result<Body> {
+pub(crate) fn thick(shapes: &mut Shapes, sheet: &Body, topology: &Topology, [low, high]: [f64; 2]) -> Result<Thick> {
     let count = topology.faces.len();
-    let below = shifted(shapes, sheet, topology, &vec![low; count])?;
-    let above = shifted(shapes, sheet, topology, &vec![high; count])?;
+    let below = skin(shapes, sheet, topology, low)?;
+    let above = skin(shapes, sheet, topology, high)?;
+    let part = |upper: bool| move |face: &usize| Part::Skin { face: *face, upper };
+    let mut names: Vec<Part> = below.faces.iter().map(part(false)).chain(above.faces.iter().map(part(true))).collect();
     let mut all = exact::Body { solid: true, ..exact::Body::default() };
     let below = add(&mut all, below, true);
     let above = add(&mut all, above, false);
@@ -59,23 +88,91 @@ pub(crate) fn thick(shapes: &mut Shapes, sheet: &Body, topology: &Topology, [low
             }
             None => loops.extend(lower.into_iter().chain(upper).map(|side| vec![side])),
         }
-        let curves: Vec<&Segment> = loops.iter().flatten().map(|side| &all.edges[side.edge as usize].curve).collect();
-        let normal = |place: Vec3| {
-            let look = faces[face as usize].look(place, 0.0, None);
-            look.map(|look| look.normal).ok_or_else(|| missing(&format!("a thick surface with a tip at {}", at(place))))
+        let old = &edge.curve;
+        let curve = |edge: u32| &all.edges[edge as usize].curve;
+        let point = |skin: &Skin| {
+            let corner = edge.corners.map(|ends| all.corners[skin.corners[ends[0] as usize] as usize]);
+            corner.ok_or_else(|| {
+                missing(&format!("a thick surface whose round border vanishes near {}", at(old.start_point())))
+            })
         };
-        let ribbon = Ribbon { edge, way: &normal, low, high };
-        let surface = ribbon.surface(&curves)?;
-        let flipped = ribbon.is_flipped(&surface, &|place| {
-            let way = edge.curve.curve.derivatives(edge.curve.nearest(place))[1];
-            // Seen from outside the face lies on the left of its border
-            Ok(way.cross(normal(place)?) * if backwards { -1.0 } else { 1.0 })
-        })?;
+        let ribbon = match skins {
+            [Some(lower), Some(upper)] => Ribbon { near: curve(lower), far: End::Curve(curve(upper)) },
+            [Some(lower), None] => Ribbon { near: curve(lower), far: End::Point(point(&above)?) },
+            [None, Some(upper)] => Ribbon { near: curve(upper), far: End::Point(point(&below)?) },
+            [None, None] => {
+                let near = at(old.start_point());
+                return Err(missing(&format!("a thick surface whose border vanishes on both sides near {near}")));
+            }
+        };
+        let surface = ribbon.surface()?;
+        // Seen from outside the face lies on the left of its border. A curve can run from its larger parameter to its
+        // smaller one
+        let [place, way, _] = old.curve.derivatives((old.start + old.end) / 2.0);
+        let look = faces[face as usize].look(place, 0.0, None);
+        let look = look.ok_or_else(|| missing(&format!("a thick surface with a tip at {}", at(place))))?;
+        let way = if (old.end < old.start) != backwards { -way } else { way };
+        let flipped = ribbon.is_flipped(&surface, way.cross(look.normal))?;
         let loops = loops.into_iter().map(Loop::Edges).collect();
         all.faces.push(exact::Face { name: String::new(), color: None, surface, flipped, loops });
+        names.push(Part::Rim { face: face as usize });
     }
     all.shells = shells(&all);
-    body::faces::body(shapes, &all)
+    let faces: Vec<usize> = names.iter().map(|part| part.face()).collect();
+    let made = body::faces::body(shapes, &all).map_err(|error| told(error, shapes, topology, &faces, &[low, high]))?;
+    let faces = owners(shapes, &all, &made)?;
+    Ok(Thick { solid: Moved { body: made, faces }, names })
+}
+
+/// What to call a part of the solid in an error.
+pub(crate) fn part_name(shapes: &Shapes, topology: &Topology, part: Part) -> String {
+    let own = name(shapes, topology, part.face());
+    match part {
+        Part::Skin { .. } => own,
+        Part::Rim { .. } => format!("the rim of {own}"),
+    }
+}
+
+/// A copy of a surface body, moved by one distance.
+fn skin(shapes: &Shapes, sheet: &Body, topology: &Topology, out: f64) -> Result<Exact> {
+    if out != 0.0 {
+        return shifted(shapes, sheet, topology, &vec![out; topology.faces.len()], Slant::Shared);
+    }
+    let mut body = exact::Body { corners: topology.corners.clone(), ..exact::Body::default() };
+    for edge in &topology.edges {
+        let [start, end] = edge.corners.unwrap_or_else(|| {
+            body.corners.push(edge.curve.start_point());
+            [body.corners.len() as u32 - 1; 2]
+        });
+        body.edges.push(exact::Edge { curve: edge.curve.clone(), start, end });
+    }
+    for face in &topology.faces {
+        let side = |(edge, back): &(u32, bool)| Side { edge: *edge, forward: !back };
+        body.faces.push(exact::Face {
+            name: String::new(),
+            color: None,
+            surface: shapes.surfaces[face.surface as usize].clone(),
+            flipped: face.reversed,
+            loops: face.loops.iter().map(|border| Loop::Edges(border.edges.iter().map(side).collect())).collect(),
+        });
+    }
+    Ok(Exact {
+        body,
+        faces: (0..topology.faces.len()).collect(),
+        edges: (0..topology.edges.len() as u32).map(Some).collect(),
+        corners: (0..topology.corners.len() as u32).collect(),
+    })
+}
+
+/// The face of each triangle, by its surface. Of several faces on one surface the first stands for all.
+fn owners(shapes: &mut Shapes, all: &exact::Body, made: &Body) -> Result<Vec<u32>> {
+    let mut face_of: BTreeMap<u32, u32> = BTreeMap::new();
+    for (number, face) in all.faces.iter().enumerate() {
+        face_of.entry(shapes.number(face.surface.clone())).or_insert(number as u32);
+    }
+    let owner = |surface: &u32| face_of.get(surface).copied();
+    let faces: Option<Vec<u32>> = made.mesh.surfaces.iter().map(owner).collect();
+    faces.ok_or_else(|| Error::broken("a face of a thick surface lies on a surface that none was given"))
 }
 
 /// Which numbers a skin has in the whole body.

@@ -4,8 +4,9 @@
 //! Curves of a plane wrapped around a cylinder or a cone, like a label around a bottle.
 
 use super::{smooth, unfollowed};
-use body::{Body, Piece, Shapes, Topology, Trimmed, Wire, by_parameter, together};
-use geom::{Frame, Segment, Surface};
+use crate::checks::{in_reach, sound_place};
+use body::{Body, Piece, Shapes, Topology, Trimmed, Wire, by_parts, together};
+use geom::{Curve, Frame, Segment, Surface};
 use num::{Error, Result, Vec3};
 
 /// How far a plane may lean against the surface, as a sine: 1e-6 mm on 1 mm.
@@ -54,6 +55,10 @@ pub fn wrap_on(
     curves: &[Segment],
     place: &Frame,
 ) -> Result<Vec<Wire>> {
+    sound_place("wrap_on", place)?;
+    if !curves.iter().all(in_reach) {
+        return Err(Error::argument("wrap_on: a curve with numbers that are not finite or beyond 1e9 mm"));
+    }
     let trimmed = Trimmed::new(shapes, body, topology, Some(&[face]))?;
     let centre = topology.faces[face as usize].centre;
     let sheet = Sheet::new(trimmed.surface(face), place, centre)?;
@@ -61,12 +66,32 @@ pub fn wrap_on(
     for curve in curves {
         for part in smooth(curve)? {
             let at = |t: f64| sheet.wrapped(part.curve.point(t));
-            let found = by_parameter(&at, part.start, part.end).ok_or_else(|| unfollowed(part.start_point()))?;
+            let found = by_parts(&at, &stops(&part)).ok_or_else(|| unfollowed(part.start_point()))?;
             let own = trimmed.on_face(face, &found)?;
             pieces.extend(own.into_iter().map(|curve| Piece { curve, faces: vec![face], others: Vec::new() }));
         }
     }
     Ok(together(pieces, Vec::new()).wires)
+}
+
+/// Where a curve begins, where its bend can jump, and where it ends.
+fn stops(part: &Segment) -> Vec<f64> {
+    let (low, high) = (part.start.min(part.end), part.start.max(part.end));
+    let mut stops = vec![low];
+    if let Curve::Spline(spline) = &part.curve {
+        // Knots as close together as this part of the curve are one
+        let near = 1e-6 * (high - low);
+        for &knot in spline.knots.iter().filter(|&&knot| knot < high - near) {
+            if knot > stops[stops.len() - 1] + near {
+                stops.push(knot);
+            }
+        }
+    }
+    stops.push(high);
+    if part.start > part.end {
+        stops.reverse();
+    }
+    stops
 }
 
 impl Sheet {

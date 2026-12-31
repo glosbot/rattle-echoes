@@ -45,7 +45,7 @@ pub(super) fn region(curves: &[(u32, Segment)], is_in: impl Fn(Vec3) -> bool) ->
 }
 
 /// A place with much room around it.
-pub(super) fn a_place_inside(area: &Area) -> Result<Vec3> {
+pub(crate) fn a_place_inside(area: &Area) -> Result<Vec3> {
     let place = places_inside(area).first().map(|&(place, _)| place);
     place.ok_or_else(|| Error::broken("an area between curves has no inside"))
 }

@@ -4,30 +4,31 @@
 //! Straight faces ahead of a border.
 
 use super::super::face::faces;
-use super::super::ribbon::{Ribbon, holds};
-use super::super::{Exact, SAME, at, fit, missing, shells, shifted};
+use super::super::ribbon::{End, Ribbon, holds};
+use super::super::{Exact, SAME, Slant, at, fit, missing, shells, shifted};
 use super::front::{Front, fronts};
+use super::until::Reach;
 use body::exact::{self, Loop, Side};
 use body::{Body, Shapes, Topology};
 use geom::{Curve, Segment};
-use num::{Result, Vec3};
+use num::Result;
 use std::collections::BTreeMap;
 
-/// Beside each of the free edges in `chosen` a new face of straight lines, `distance` millimetres long, that go on in
+/// Beside each of the free edges in `chosen` a new face of straight lines that go on in
 /// the direction in which the old face ends.
 pub(crate) fn ahead(
     shapes: &mut Shapes,
     sheet: &Body,
     topology: &Topology,
     chosen: &[u32],
-    distance: f64,
+    reach: Reach,
 ) -> Result<Body> {
     let none = vec![0.0; topology.faces.len()];
-    let Exact { body: mut result, .. } = shifted(shapes, sheet, topology, &none)?;
+    let Exact { body: mut result, .. } = shifted(shapes, sheet, topology, &none, Slant::Apart)?;
     let faces = faces(shapes, sheet, topology, &none, &[])?;
     // For each old corner the line that starts there
     let mut lines: BTreeMap<u32, u32> = BTreeMap::new();
-    for front in fronts(topology, &faces, chosen, distance, true)? {
+    for front in fronts(topology, &faces, chosen, reach, true)? {
         let old = front.rail.curve;
         front.is_ahead(old.start, old.end)?;
         let (sides, new) = if let Some([start, end]) = front.edge.corners {
@@ -54,15 +55,15 @@ pub(crate) fn ahead(
         };
         let curves: Vec<&Segment> =
             loops.iter().flatten().map(|side| &result.edges[side.edge as usize].curve).collect();
-        let normal = |place: Vec3| {
-            front.normal(place).ok_or_else(|| missing(&format!("{} going on from a tip", front.face.name)))
-        };
-        let start = |place: Vec3| Ok(front.start(old.nearest(place))?.1);
-        let ribbon = Ribbon { edge: front.edge, way: &start, low: 0.0, high: distance };
+        let middle = old.curve.point((old.start + old.end) / 2.0);
+        let normal = front.normal(middle);
+        let normal = normal.ok_or_else(|| missing(&format!("{} going on from a tip", front.face.name)))?;
+        let new = &result.edges[far.edge as usize].curve;
+        let ribbon = Ribbon { near: old, far: End::Curve(new) };
         // Where the old surface is straight in this direction the new face lies on it
         let own = front.face.surface();
-        let surface = if holds(own, &curves) { own.clone() } else { ribbon.surface(&curves)? };
-        let flipped = ribbon.is_flipped(&surface, &normal)?;
+        let surface = if holds(own, &curves) { own.clone() } else { ribbon.surface()? };
+        let flipped = ribbon.is_flipped(&surface, normal)?;
         let loops = loops.into_iter().map(Loop::Edges).collect();
         result.faces.push(exact::Face { name: String::new(), color: None, surface, flipped, loops });
     }
@@ -74,7 +75,8 @@ pub(crate) fn ahead(
 fn line(body: &mut exact::Body, lines: &mut BTreeMap<u32, u32>, front: &Front, corner: u32, t: f64) -> Result<u32> {
     let (_, way) = front.start(t)?;
     let from = body.corners[corner as usize];
-    let to = from + way * front.distance;
+    let far = front.far(t)?;
+    let to = from + way * far;
     if let Some(&known) = lines.get(&corner) {
         if (body.corners[body.edges[known as usize].end as usize] - to).length() < SAME {
             return Ok(known);
@@ -86,7 +88,7 @@ fn line(body: &mut exact::Body, lines: &mut BTreeMap<u32, u32>, front: &Front, c
     }
     body.corners.push(to);
     let end = body.corners.len() as u32 - 1;
-    let curve = Segment { curve: Curve::Line { origin: from, direction: way }, start: 0.0, end: front.distance };
+    let curve = Segment { curve: Curve::Line { origin: from, direction: way }, start: 0.0, end: far };
     body.edges.push(exact::Edge { curve, start: corner, end });
     let number = body.edges.len() as u32 - 1;
     lines.insert(corner, number);

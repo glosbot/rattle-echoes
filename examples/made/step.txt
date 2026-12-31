@@ -31,13 +31,13 @@ OK    step_valve_body | Valve body as drawn | result solid, 239568.986997 mm3, 5
 OK    step_valve_body | The body as it came from the file | before solid, 239568.986997 mm3, 58384.251326 mm2, 19 faces, 22 edges
 OK    step_valve_body | Cutting block | tool solid, 4000000.000000 mm3, 160000.000000 mm2, 6 faces, 12 edges
 OK    step_valve_body | Read, drilled and cut | result solid, 115712.989419 mm3, 33761.099018 mm2, 40 faces, 110 edges
-NOTE  step_valve_body | Size of the file 20078.000000 bytes
+NOTE  step_valve_body | Size of the file 19895.000000 bytes
 NOTE  step_valve_body | Round faces in the file 10.000000 
 NOTE  step_valve_body | Volume of the read body 239568.986997 mm³, expected 239568.986997
 NOTE  step_valve_body | Volume by formula 239568.986997 mm³, expected 239568.986997
 NOTE  step_valve_body | Volume after drilling 231425.978839 mm³, expected 231425.978839
 NOTE  step_valve_body | Volume of the half 115712.989419 mm³, expected 115712.989419
-OK    step_twisted_bottle | Glass | result solid, 22310.176759 mm3, 5265.916920 mm2, 12 faces, 30 edges
+OK    step_twisted_bottle | Glass | result solid, 22310.176759 mm3, 5265.916921 mm2, 12 faces, 30 edges
 OK    step_twisted_bottle | Shoulder | result solid, 1570.168008 mm3, 1043.322921 mm2, 3 faces, 2 edges
 OK    step_twisted_bottle | Neck | result solid, 706.858347 mm3, 439.822972 mm2, 3 faces, 2 edges
 OK    step_twisted_bottle | Cap | result solid, 3464.925370 mm3, 1633.842257 mm2, 6 faces, 5 edges
@@ -49,7 +49,42 @@ NOTE  step_twisted_bottle | Size of the file 31949.000000 bytes
 NOTE  step_twisted_bottle | Spline surfaces in the file 10.000000 , expected 10.000000
 NOTE  step_twisted_bottle | Volume of the read parts 28052.128484 mm³, expected 28052.128484
 NOTE  step_twisted_bottle | Area of the glass as read 5265.916921 mm²
-NOTE  step_twisted_bottle | Area of the glass as drawn 5265.916920 mm²
+NOTE  step_twisted_bottle | Area of the glass as drawn 5265.916921 mm²
+OK    step_bearing_flange | Flange | result solid, 160591.933266 mm3, 30982.386750 mm2, 12 faces, 18 edges
+OK    step_bearing_flange | Shaft | result solid, 44814.819203 mm3, 8752.477133 mm2, 7 faces, 6 edges
+OK    step_bearing_flange | Gauge pin left | result solid, 1206.371579 mm3, 703.716754 mm2, 3 faces, 2 edges
+OK    step_bearing_flange | Gauge pin right | result solid, 1206.371579 mm3, 703.716754 mm2, 3 faces, 2 edges
+OK    step_bearing_flange | Datum faces A, B, C | result solid, 3961.705416 mm3, 26733.696845 mm2, 18 faces, 24 edges
+OK    step_bearing_flange | Dowel holes and pins: a fit | result solid, 578.681367 mm3, 3918.194358 mm2, 16 faces, 16 edges
+OK    step_bearing_flange | Holes with a position | result solid, 459.175182 mm3, 3126.764336 mm2, 16 faces, 16 edges
+OK    step_bearing_flange | Face with a run-out | result solid, 379.818552 mm3, 2590.557302 mm2, 4 faces, 4 edges
+OK    step_bearing_flange | Bore: size, squareness, datum B | mark solid, 59.790614 mm3, 603.939029 mm2, 394 faces, 274 edges
+OK    step_bearing_flange | Dowel holes: size and position | mark solid, 54.973128 mm3, 580.010408 mm2, 419 faces, 285 edges
+OK    step_bearing_flange | Mounting holes: size and position | mark solid, 58.299071 mm3, 614.526472 mm2, 434 faces, 295 edges
+OK    step_bearing_flange | Flange: flatness, datum A, thickness | mark solid, 57.397111 mm3, 562.650762 mm2, 302 faces, 224 edges
+OK    step_bearing_flange | Shaft: size, datum C, run-out | mark solid, 58.003466 mm3, 585.684733 mm2, 447 faces, 315 edges
+OK    step_bearing_flange | Gauge pins: size | mark solid, 15.485260 mm3, 163.768898 mm2, 164 faces, 115 edges
+NOTE  step_bearing_flange | Size of the file 35365.000000 bytes
+NOTE  step_bearing_flange | Datum features in the file 3.000000 
+NOTE  step_bearing_flange | Datums, sizes and tolerances read, as one number 563.000000 , expected 563.000000
+NOTE  step_bearing_flange | Records that were left out 0.000000 , expected 0.000000
+NOTE  step_bearing_flange | Bore as read 30.000000 mm, expected 30.000000
+NOTE  step_bearing_flange | Position tolerance as read 0.200000 mm, expected 0.200000
+NOTE  step_bearing_flange | Largest bore by its fit 30.021000 mm
+OK    step_coped_branch | Header | result solid, 75209.728127 mm3, 51214.243439 mm2, 4 faces, 4 edges
+OK    step_coped_branch | Branch | result solid, 13050.386980 mm3, 9501.304669 mm2, 4 faces, 4 edges
+OK    step_coped_branch | Cut, from u and v | result solid, 211.336775 mm3, 603.818951 mm2, 1 faces, 0 edges
+OK    step_coped_branch | Template: the branch unrolled | result solid, 2858.664725 mm3, 9728.822613 mm2, 6 faces, 12 edges
+OK    step_coped_branch | Template: the cut | result solid, 211.336793 mm3, 606.897844 mm2, 3 faces, 2 edges
+OK    step_coped_branch | Single curves: axes and scribed line | result solid, 609.594639 mm3, 1750.935250 mm2, 9 faces, 6 edges
+OK    step_coped_branch | Single points: punch marks | result solid, 301.592895 mm3, 452.389342 mm2, 9 faces, 0 edges
+OK    step_coped_branch | Punch marks on the template | result solid, 113.097336 mm3, 226.194671 mm2, 8 faces, 0 edges
+NOTE  step_coped_branch | Curves on surfaces read 1.000000 , expected 1.000000
+NOTE  step_coped_branch | Farthest that one lies beside its edge 0.000000 mm, expected 0.000000
+NOTE  step_coped_branch | Single curves and points read 12.000000 , expected 12.000000
+NOTE  step_coped_branch | Lowest v of the cut -40.575715 mm, expected -40.575715
+EQUAL   step_bearing_flange | 16 solids, 213198.876144 mm3, 77511.510232 mm2
 EQUAL   step_caster | 24 solids, 289897.128253 mm3, 121364.636299 mm2
+EQUAL   step_coped_branch | 25 solids, 92565.738175 mm3, 74084.606782 mm2
 EQUAL   step_twisted_bottle | 8 solids, 56104.256968 mm3, 16765.810140 mm2
 EQUAL   step_valve_body | 2 solids, 355281.980835 mm3, 92145.351863 mm2

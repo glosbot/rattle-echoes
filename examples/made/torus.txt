@@ -15,7 +15,6 @@ OK    torus_cylinder_seals | Piston seal 2 | result solid, 2398.313869 mm3, 1655
 OK    torus_cylinder_seals | Rod seal | result solid, 1510.049473 mm3, 1063.248317 mm2, 3 faces, 2 edges
 OK    torus_cylinder_seals | Wiper | result solid, 344.202453 mm3, 473.073772 mm2, 3 faces, 2 edges
 NOTE  torus_cylinder_seals | Rubber in one piston seal 4796.627739 mm³, expected 4796.627739
-STEP  torus_cylinder_seals | Barrel: no place for a seam on 1 faces, the first at -58.0000, 0.0000, -0.0000; other programs can take them for another part of their surface
 OK    torus_gyroscope | Outer ring | result solid, 25897.841948 mm3, 12948.920974 mm2, 1 faces, 0 edges
 OK    torus_gyroscope | First swinging ring | result solid, 20844.604495 mm3, 10422.302248 mm2, 1 faces, 0 edges
 OK    torus_gyroscope | Second swinging ring | result solid, 15791.367042 mm3, 7895.683521 mm2, 1 faces, 0 edges
@@ -28,6 +27,17 @@ NOTE  torus_gyroscope | Volume of the ring of 164 mm 25897.841948 mm³, expected
 NOTE  torus_gyroscope | Volume of the ring of 132 mm 20844.604495 mm³, expected 20844.604495
 NOTE  torus_gyroscope | Volume of the ring of 100 mm 15791.367042 mm³, expected 15791.367042
 NOTE  torus_gyroscope | Volume of the rim 29983.858171 mm³, expected 29983.858171
-EQUAL   torus_cylinder_seals | 7 solids, 411830.662630 mm3, 93881.809856 mm2
+OK    torus_swan_neck_tap | Neck, still solid | before solid, 68693.116854 mm3, 15774.075089 mm2, 5 faces, 4 edges
+OK    torus_swan_neck_tap | Room for the water | tool solid, 41555.095381 mm3, 12180.760475 mm2, 5 faces, 4 edges
+OK    torus_swan_neck_tap | Rosette and collar | result solid, 27950.448653 mm3, 10232.083471 mm2, 6 faces, 6 edges
+OK    torus_swan_neck_tap | Neck | result solid, 27138.021473 mm3, 27339.083403 mm2, 8 faces, 8 edges
+OK    torus_swan_neck_tap | Lever | result solid, 12875.655267 mm3, 5648.260120 mm2, 4 faces, 4 edges
+OK    torus_swan_neck_tap | Basin | result solid, 94146.371941 mm3, 20689.646003 mm2, 7 faces, 14 edges
+OK    torus_swan_neck_tap | Neck, cut open | result solid, 13569.010737 mm3, 14749.329267 mm2, 10 faces, 24 edges
+OK    torus_swan_neck_tap | Water | result solid, 20777.547691 mm3, 9869.636718 mm2, 6 faces, 12 edges
+NOTE  torus_swan_neck_tap | Neck, still solid 68693.116854 mm³, expected 68693.116854
+NOTE  torus_swan_neck_tap | Rosette 25677.473153 mm³, expected 25677.473153
+EQUAL   torus_cylinder_seals | 7 solids, 411830.662618 mm3, 93881.809857 mm2
 EQUAL   torus_gyroscope | 11 solids, 193364.084881 mm3, 65635.176624 mm2
 EQUAL   torus_steering_wheel | 5 solids, 1777942.987592 mm3, 221539.989284 mm2
+EQUAL   torus_swan_neck_tap | 6 solids, 196457.067947 mm3, 88528.037592 mm2

@@ -12,8 +12,8 @@ OK    trim_surface_mask | Drill 7 | tool solid, 5701.990666 mm3, 2263.517507 mm2
 OK    trim_surface_mask | Drill 8 | tool solid, 5701.990666 mm3, 2263.517507 mm2, 3 faces, 2 edges
 OK    trim_surface_mask | Mask | result surface, 0.000000 mm3, 38423.663658 mm2, 1 faces, 14 edges
 OK    trim_surface_mask | Chin | result surface, 0.000000 mm3, 15583.980033 mm2, 1 faces, 14 edges
-OK    trim_surface_mask | Glass | result surface, 0.000000 mm3, 7030.422463 mm2, 1 faces, 1 edges
-OK    trim_surface_mask | Glass frame | result surface, 0.000000 mm3, 3635.806506 mm2, 1 faces, 2 edges
+OK    trim_surface_mask | Glass | result surface, 0.000000 mm3, 7027.936932 mm2, 1 faces, 8 edges
+OK    trim_surface_mask | Glass frame | result surface, 0.000000 mm3, 3636.866724 mm2, 1 faces, 16 edges
 OK    trim_surface_mask | Left pin | result solid, 1385.442360 mm3, 703.716754 mm2, 3 faces, 2 edges
 OK    trim_surface_mask | Right pin | result solid, 1385.442360 mm3, 703.716754 mm2, 3 faces, 2 edges
 OK    trim_surface_mask | Headband | result solid, 41452.338485 mm3, 16580.935394 mm2, 1 faces, 0 edges
@@ -67,7 +67,7 @@ OK    trim_surface_door | Punch 1 | tool solid, 2261946.710585 mm3, 123150.43202
 OK    trim_surface_door | Punch 2 | tool solid, 3534291.735289 mm3, 157079.632679 mm2, 3 faces, 2 edges
 OK    trim_surface_door | Punch 3 | tool solid, 1108353.888186 mm3, 84094.152151 mm2, 3 faces, 2 edges
 OK    trim_surface_door | Punch 4 | tool solid, 1634256.498397 mm3, 103396.097415 mm2, 3 faces, 2 edges
-OK    trim_surface_door | Damaged door | result surface, 0.000000 mm3, 694186.409880 mm2, 1 faces, 25 edges
+OK    trim_surface_door | Damaged door | result surface, 0.000000 mm3, 694186.409881 mm2, 1 faces, 25 edges
 OK    trim_surface_door | Handle of the damaged door | result solid, 81724.458948 mm3, 14850.052807 mm2, 10 faces, 24 edges
 OK    trim_surface_door | Repaired door | result surface, 0.000000 mm3, 713328.466093 mm2, 1 faces, 21 edges
 OK    trim_surface_door | Handle of the repaired door | result solid, 81724.458948 mm3, 14850.052807 mm2, 10 faces, 24 edges

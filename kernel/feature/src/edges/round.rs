@@ -4,90 +4,214 @@
 //! Roundings: the surface that a ball leaves behind when it rolls along an edge and touches both faces.
 
 use super::ball::Rest;
-use super::corner::{Corners, Stop};
+use super::corner::{Corners, End, Stop};
 use super::cut::{Ball, Cut, crossing, too_large};
+use super::ending;
 use super::halved::halve;
 use super::path::Path;
+use super::resting::{Dome, ruled};
 use super::seam::Found;
 use super::site::{Site, sharp};
+use super::smooth::Profile;
+use super::soft::Soft;
 use super::step::run;
+use super::touching::settled;
 use super::wall::touch;
-use super::{SAME, inward, missing, seam, unequal};
-use crate::{Radius, Rounding};
+use super::{SAME, inward, missing, seam, soft, unequal, wide};
+use crate::{Radius, Rounding, Setback};
 use body::{Body, Shapes, Topology};
 use geom::{Curve, DISTANCE, Frame, Segment, Surface};
-use num::{Error, Result, Vec2};
+use num::{Error, Fault, Result, Vec2};
 
 /// How near the points across a rounding follow its arc. Around an axis the points along it use up the rest.
 const ACROSS: f64 = 0.8 * DISTANCE;
 
-/// `ball` says that a ball rolls through the corners of three roundings. `found` keeps what `chosen` needs again.
+/// What becomes of a corner in which three or more roundings meet.
+#[derive(Clone, Copy, Debug)]
+pub(crate) enum Tip<'a> {
+    /// The ball rolls through it.
+    Ball,
+    /// A patch that is tangent to everything around it, with the distances that the caller chose.
+    Soft(&'a [Setback]),
+}
+
+/// `tip` says what becomes of corners of three and more roundings. `found` keeps what `chosen` needs again.
 pub(crate) fn round(
     shapes: &mut Shapes,
     body: &Body,
     topology: &Topology,
     roundings: &[Rounding],
-    ball: bool,
+    tip: Tip,
     found: &mut Found,
 ) -> Result<Body> {
     let roundings = plain(topology, sharp(shapes, topology, roundings)?)?;
-    if seam::needed(shapes, topology, &roundings) {
+    if seam::is_only_way(shapes, topology, &roundings) {
+        if matches!(tip, Tip::Soft(_)) && seam::branches(shapes, topology, &roundings)? {
+            return Err(missing("a soft corner of three roundings"));
+        }
         return seam::round(shapes, body, topology, &roundings, &[], found);
     }
+    if matches!(tip, Tip::Soft(_)) || !seam::rests_on_round(shapes, topology, &roundings) {
+        return by_tools(shapes, body, topology, roundings, tip, found);
+    }
+    // In a corner beside a round face the tools here give exact faces, but some of them are missing
+    let (mut own, mut tried) = (shapes.clone(), Found::default());
+    let made = by_tools(&mut own, body, topology, roundings.clone(), tip, &mut tried);
+    let Err(error) = made.as_ref() else {
+        (*shapes, *found) = (own, tried);
+        return made;
+    };
+    match seam::round(shapes, body, topology, &roundings, &[], found) {
+        Err(other) if other.fault == Fault::Missing => {
+            *found = tried;
+            Err(error.clone())
+        }
+        made => made,
+    }
+}
+
+/// Roundings whose tools are cut off or put on. Each is a prism along its edge, and the corners get their own.
+fn by_tools(
+    shapes: &mut Shapes,
+    body: &Body,
+    topology: &Topology,
+    roundings: Vec<Rounding>,
+    tip: Tip,
+    found: &mut Found,
+) -> Result<Body> {
+    let again = roundings.clone();
     let mut sites = Vec::new();
     let mut radii = Vec::new();
+    let mut smooth = Vec::new();
     for rounding in roundings {
         let Radius::Constant(radius) = rounding.radius else {
             return Err(Error::broken("a changing radius on the way of the constant ones"));
         };
-        if rounding.smooth {
-            return Err(missing("a rounding that bends as much as its neighbours"));
-        }
         for edge in &rounding.edges {
             if sites.iter().any(|site: &Site| site.edge == *edge) {
                 return Err(Error::argument(format!("edge {edge} is there twice")));
             }
             sites.push(Site::new(shapes, topology, *edge)?);
             radii.push(radius);
+            smooth.push(rounding.smooth);
         }
     }
     if sites.is_empty() {
         return Err(Error::argument("a rounding needs an edge"));
     }
-    let mut corners = Corners::new(shapes, topology, &sites)?;
-    if !corners.tips.is_empty() && !ball {
-        return Err(missing("a soft corner of three roundings"));
+    let sizes = radii.into_iter().zip(smooth).collect();
+    let (sites, sizes) = wide::bridged(shapes, topology, sites, sizes);
+    let (radii, smooth): (Vec<f64>, Vec<bool>) = sizes.iter().copied().unzip();
+    if let Some(body) = covered(shapes, body, topology, (&sites, &sizes), tip, found)? {
+        return Ok(body);
     }
-    if unequal::needed(&radii, &corners) {
+    let mut corners = Corners::new(shapes, topology, &sites)?;
+    if let Some((body, topology)) = settled(shapes, body, topology, &sites, &corners) {
+        return round(shapes, &body, &topology, &again, tip, found);
+    }
+    if matches!(tip, Tip::Ball) && !smooth.contains(&true) && unequal::needed(&radii, &corners) {
         return unequal::round_in_turn(shapes, body, topology, (&sites, &radii), &corners);
     }
+    corners.halve_bends(shapes, topology, &sites, &sizes);
     let mut cuts = Vec::new();
     for (number, (site, radius)) in sites.into_iter().zip(radii).enumerate() {
         let chained = corners.joints.iter().any(|joint| joint.ends.iter().any(|end| end.0 == number));
-        cuts.push(cut(shapes, topology, site, radius, chained)?);
+        cuts.push(cut(shapes, topology, site, (radius, smooth[number]), chained)?);
     }
     for number in halve(shapes, topology, &cuts, &mut corners) {
         let cut = &mut cuts[number];
-        cut.between = cut.ball.map_or(Ok(Vec::new()), |ball| even(ball, cut.contact))?;
+        if let (Some(ball), None) = (cut.ball, cut.smooth) {
+            cut.between = even(ball, cut.contact)?;
+        }
     }
-    let rests = corners.tips.iter().map(|ends| Rest::new(shapes, topology, &cuts, *ends));
-    let mut rests = rests.collect::<Result<Vec<Rest>>>()?;
+    ending::steps(shapes, &cuts, &mut corners)?;
+    let mut rests = Vec::new();
+    let mut crowns = std::mem::take(&mut corners.crowns);
+    let setbacks = if let Tip::Soft(setbacks) = tip { setbacks } else { &[] };
+    // No ball fits into a corner of roundings that have the bend of their neighbours.
+    let soft = |ends: &[End]| matches!(tip, Tip::Soft(_)) || ends.iter().any(|(number, _)| smooth[*number]);
+    let tips: Vec<Vec<End>> = corners.tips.iter().map(|ends| ends.to_vec()).chain(crowns.drain(..)).collect();
+    for ends in tips.iter().filter(|ends| soft(ends)) {
+        corners.softs.push(Soft::new(shapes, topology, &cuts, ends, setbacks)?);
+    }
+    soft::checked(&cuts, &corners.softs, setbacks)?;
+    for ends in tips.iter().filter(|ends| !soft(ends)) {
+        let Ok(three) = <[End; 3]>::try_from(ends.as_slice()) else {
+            crowns.push(ends.clone());
+            continue;
+        };
+        match Rest::new(shapes, topology, &cuts, three) {
+            Err(error) if error.fault == Fault::Missing => crowns.push(ends.clone()),
+            rest => rests.push(rest?),
+        }
+    }
+    let domes = crowns.iter().map(|ends| Dome::new(shapes, topology, &cuts, ends));
+    corners.domes = domes.collect::<Result<Vec<Dome>>>()?;
     for rest in &rests {
         for ((number, end), at) in rest.ends.into_iter().zip(rest.stops) {
             corners.stops[number][end] = Stop::At(at);
         }
     }
-    if !rests.is_empty() {
+    for dome in &corners.domes {
+        for ((number, end), at) in dome.ends.iter().zip(&dome.stops) {
+            corners.stops[*number][*end] = Stop::At(*at);
+        }
+    }
+    for soft in &corners.softs {
+        for ((number, end), at) in soft.ends.iter().zip(&soft.stops) {
+            corners.stops[*number][*end] = Stop::At(*at);
+        }
+    }
+    if !rests.is_empty() || !corners.domes.is_empty() || !corners.softs.is_empty() {
         // The balls and all roundings have the same points where they meet.
         let own = cuts.iter().map(|cut| cut.between.len() + 1).fold(1, usize::max);
         let steps = rests.iter().fold(own, |steps, rest| rest.needs(steps));
+        let steps = corners.domes.iter().fold(steps, |steps, dome| dome.needs(shapes, topology, steps));
+        let steps = corners.softs.iter().fold(steps, |steps, soft| soft.needs(steps));
         rests.iter_mut().for_each(|rest| rest.steps = steps);
         for cut in &mut cuts {
-            cut.between = cut.ball.map_or(Vec::new(), |ball| divided(ball, cut.contact, steps));
+            cut.between = cut.divided(steps);
         }
     }
     inward::tips(&mut cuts, &corners, &mut rests)?;
-    run(shapes, body, topology, &cuts, &corners, Vec::new(), &rests)
+    let mut places = ending::places(shapes, topology, &cuts, &corners);
+    places.extend(corners.domes.iter().flat_map(Dome::touches));
+    let ruled = ruled(shapes, body, topology, &places)?;
+    let (body, topology) = ruled.as_ref().map_or((body, topology), |(body, topology)| (body, topology));
+    let (result, spared) = run(shapes, body, topology, &cuts, &corners, Vec::new(), &rests)?;
+    if spared {
+        found.wide.insert(wide::SPARED);
+    }
+    Ok(result)
+}
+
+/// The step on the body without the faces that its balls cover as a whole. Each time one more face is gone, so this comes
+/// to an end. `None` if there is no such face, or if something of it would be left, and for soft corners with distances of
+/// their own: these name edges of the body as it is.
+fn covered(
+    shapes: &mut Shapes,
+    body: &Body,
+    topology: &Topology,
+    step: (&[Site], &[(f64, bool)]),
+    tip: Tip,
+    found: &mut Found,
+) -> Result<Option<Body>> {
+    if matches!(tip, Tip::Soft(setbacks) if !setbacks.is_empty()) {
+        return Ok(None);
+    }
+    let mut table = shapes.clone();
+    let Some(healed) = wide::covered(&mut table, body, topology, step)? else { return Ok(None) };
+    let mut own = Found::default();
+    let Ok(result) = round(&mut table, &healed.body, &healed.topology, &healed.roundings, tip, &mut own) else {
+        return Ok(None);
+    };
+    if !healed.gone(&table, &result)? {
+        return Ok(None);
+    }
+    *shapes = table;
+    found.wide.extend(own.wide);
+    found.wide.insert(wide::COVERED);
+    Ok(Some(result))
 }
 
 /// The same roundings with their radii checked. One that has the same radius at all places does not change.
@@ -116,20 +240,25 @@ pub(super) fn turns_inward(shapes: &Shapes, topology: &Topology, roundings: &[Ro
         let Radius::Constant(radius) = rounding.radius else { return false };
         rounding.edges.iter().any(|edge| {
             let known = Site::new(shapes, topology, *edge);
-            known.and_then(|site| cut(&mut own, topology, site, radius, true)).is_ok_and(|cut| inward::needed(&cut))
+            known
+                .and_then(|site| cut(&mut own, topology, site, (radius, false), true))
+                .is_ok_and(|cut| inward::needed(&cut))
         })
     })
 }
 
-/// The cross-section of a rounding. `chained` says that other roundings go on from its ends.
-fn cut(shapes: &mut Shapes, topology: &Topology, site: Site, radius: f64, chained: bool) -> Result<Cut> {
+/// The cross-section of a rounding. `smooth` gives it the bend of its neighbours. `chained` says that other roundings go on from its ends.
+fn cut(
+    shapes: &mut Shapes,
+    topology: &Topology,
+    site: Site,
+    (radius, smooth): (f64, bool),
+    chained: bool,
+) -> Result<Cut> {
     let bent = [0, 1].map(|side| !site.straight(shapes, topology, side));
     for side in 0..2 {
         if bent[side] && !site.wall(shapes, topology, side) {
             return Err(missing("a rounding beside a face that bends away from the edge"));
-        }
-        if site.almost_flat(shapes, topology, side) {
-            return Err(missing("a rounding beside a cone that is almost flat"));
         }
     }
     // At an outer edge the ball lies in the material, at an inner one in the air.
@@ -159,9 +288,15 @@ fn cut(shapes: &mut Shapes, topology: &Topology, site: Site, radius: f64, chaine
         }
     }
     let ball = Ball { centre, radius };
+    if smooth {
+        let profile = Profile::new(shapes, topology, &site, ball, contact)?;
+        let surface = shapes.number(profile.surface(topology, &site)?);
+        let between = profile.divided(profile.steps());
+        return Ok(Cut { site, reach, contact, between, ball: Some(ball), smooth: Some(profile), surface });
+    }
     let surface = shapes.number(surface(&site, ball)?);
     let between = if chained || around { even(ball, contact)? } else { shared(&site.path, ball, contact)? };
-    Ok(Cut { site, reach, contact, between, ball: Some(ball), surface })
+    Ok(Cut { site, reach, contact, between, ball: Some(ball), smooth: None, surface })
 }
 
 /// The cylinder, torus or sphere along which the ball rolls.
@@ -212,7 +347,7 @@ fn even(ball: Ball, contact: [Vec2; 2]) -> Result<Vec<Vec2>> {
     Ok(divided(ball, contact, whole.facets(ACROSS, &[])?.len() - 1))
 }
 
-fn divided(ball: Ball, contact: [Vec2; 2], steps: usize) -> Vec<Vec2> {
+pub(super) fn divided(ball: Ball, contact: [Vec2; 2], steps: usize) -> Vec<Vec2> {
     let (start, width) = sweep(ball, contact);
     (1..steps).map(|i| on(ball, start + width * i as f64 / steps as f64)).collect()
 }

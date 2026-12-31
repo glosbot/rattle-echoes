@@ -12,7 +12,7 @@ NOTE  measure_casting | Faces: leans too little 4.000000
 NOTE  measure_casting | Faces: upright or hanging over 5.000000 
 NOTE  measure_casting | Faces: looks down, for the lower half 1.000000 
 OK    measure_phone_cover | Cover | result solid, 57694.043835 mm3, 41669.645702 mm2, 48 faces, 132 edges
-OK    measure_phone_cover | Hangs over, is caught | result surface, 0.000000 mm3, 1781.188530 mm2, 4 faces, 14 edges
+OK    measure_phone_cover | Hangs over, is caught | result surface, 0.000000 mm3, 1835.061930 mm2, 4 faces, 28 edges
 OK    measure_phone_cover | Gaps where they are widest | mark solid, 146.986994 mm3, 322.950912 mm2, 16 faces, 12 edges
 NOTE  measure_phone_cover | Places that are caught 4.000000 , expected 4.000000
 NOTE  measure_phone_cover | Widest gap, from the floor to the lip 14.000000 mm, expected 14.000000

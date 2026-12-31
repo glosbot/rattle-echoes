@@ -11,7 +11,7 @@ NOTE  stl_coat_hook | Volume of the exact body 28168.120008 mm³
 OK    stl_planter | Pot from the triangles | result solid, 76720.810091 mm3, 39541.579970 mm2, 67 faces, 112 edges
 OK    stl_planter | Sides of the triangles | mark solid, 2899.407926 mm3, 13061.841064 mm2, 414 faces, 276 edges
 OK    stl_planter | Soil | result solid, 21155.484929 mm3, 8333.216167 mm2, 3 faces, 2 edges
-OK    stl_planter | Leaves | result solid, 17882.218552 mm3, 11080.821324 mm2, 79 faces, 152 edges
+OK    stl_planter | Leaves | result solid, 17882.732894 mm3, 11089.188909 mm2, 79 faces, 156 edges
 NOTE  stl_planter | Size of the file 4684.000000 bytes
 NOTE  stl_planter | Triangles in the file 92.000000 , expected 92.000000
 NOTE  stl_planter | Volume read from the file 76720.810091 mm³, expected 76720.826963
@@ -25,6 +25,31 @@ NOTE  stl_gear_units | Bytes: header and 50 per triangle 334684.000000 bytes, ex
 NOTE  stl_gear_units | Volume in the numbers of the file 28080.327866 
 NOTE  stl_gear_units | Times the size of the unit cubed 28080.327866 mm³, expected 28080.327173
 NOTE  stl_gear_units | Volume of the exact gear 28079.229171 mm³
+OK    stl_hand_bell | Exact bell | result solid, 32144.276412 mm3, 22250.856911 mm2, 7 faces, 6 edges
+OK    stl_hand_bell | Chosen fineness | result solid, 31923.311530 mm3, 22235.780764 mm2, 1962 faces, 2945 edges
+OK    stl_hand_bell | Even triangles | result solid, 31923.311486 mm3, 22235.780773 mm2, 1962 faces, 2945 edges
+OK    stl_hand_bell | Left handle | result solid, 11909.492468 mm3, 3568.474154 mm2, 5 faces, 4 edges
+OK    stl_hand_bell | Middle handle | result solid, 11909.492468 mm3, 3568.474154 mm2, 5 faces, 4 edges
+OK    stl_hand_bell | Right handle | result solid, 11909.492468 mm3, 3568.474154 mm2, 5 faces, 4 edges
+NOTE  stl_hand_bell | Volume of the exact bell 32144.276412 mm³
+NOTE  stl_hand_bell | Chosen fineness: size of the file 346.523000 kB
+NOTE  stl_hand_bell | Chosen fineness: triangles 1966.000000 
+NOTE  stl_hand_bell | Chosen fineness: volume of the body 31923.311530 mm³, expected 31923.311529
+NOTE  stl_hand_bell | Even triangles: size of the file 470.526000 kB
+NOTE  stl_hand_bell | Even triangles: triangles 2662.000000 
+NOTE  stl_hand_bell | Even triangles: volume of the body 31923.311486 mm³, expected 31923.311450
+NOTE  stl_hand_bell | Even triangles: longest side, limit 9 mm 8.998792 mm
+OK    stl_shelf_bracket | Triangles of the old file | mark solid, 5799.071553 mm3, 19452.383632 mm2, 162 faces, 108 edges
+OK    stl_shelf_bracket | Old bracket | result solid, 180914.666693 mm3, 50333.387705 mm2, 12 faces, 30 edges
+OK    stl_shelf_bracket | New bracket | result solid, 179686.009437 mm3, 50706.025345 mm2, 22 faces, 45 edges
+OK    stl_shelf_bracket | Left bracket | result solid, 179686.009437 mm3, 50706.025345 mm2, 22 faces, 45 edges
+OK    stl_shelf_bracket | Right bracket | result solid, 179686.009437 mm3, 50706.025345 mm2, 22 faces, 45 edges
+OK    stl_shelf_bracket | Shelf | result solid, 1794000.000000 mm3, 205600.000001 mm2, 6 faces, 12 edges
+NOTE  stl_shelf_bracket | Triangles in the file 36.000000 , expected 36.000000
+NOTE  stl_shelf_bracket | Length of the arm in the file 180.000000 mm, expected 180.000000
+NOTE  stl_shelf_bracket | Volume of the three bodies 187664.000045 mm³, expected 187664.000000
 EQUAL   stl_coat_hook | 12 solids, 166907.399937 mm3, 72634.504968 mm2
 EQUAL   stl_gear_units | 3 solids, 64565.797006 mm3, 30204.440218 mm2
-EQUAL   stl_planter | 8 solids, 115758.530404 mm3, 58955.617402 mm2
+EQUAL   stl_hand_bell | 6 solids, 131719.377343 mm3, 77427.840911 mm2
+EQUAL   stl_planter | 8 solids, 115759.044788 mm3, 58963.985037 mm2
+EQUAL   stl_shelf_bracket | 5 solids, 2513972.695070 mm3, 408051.463743 mm2

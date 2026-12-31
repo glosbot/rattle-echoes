@@ -4,7 +4,8 @@
 //! Writes a model as STEP text (AP214, automotive design).
 
 use super::chart::is_across;
-use super::{FACET, Header, ends, tree};
+use super::extra::{Extra, Spot, Thing};
+use super::{FACET, Header, attributes, ends, pmi, tree};
 use crate::Error;
 use crate::exact::{Body, Color, Edge, Face, Loop, Model, Product, Shell};
 use crate::json::number_text;
@@ -14,6 +15,8 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::f64::consts::FRAC_PI_2;
 
 const SCHEMA: &str = "AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }";
+/// Of AP242, its first edition: the one that most programs read.
+const SCHEMA_242: &str = "AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF { 1 0 10303 442 1 1 4 }";
 
 /// The same model and header give the same bytes. There is a time in the file only when `header.time` has one, and the
 /// schema is always that of AP214.
@@ -21,7 +24,8 @@ const SCHEMA: &str = "AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }";
 /// Other programs take `header.accuracy` as the size of the errors that they may make: with 1e-6 in place of the 0.01 of
 /// a file from Fusion, OpenCascade's edges came 30 times closer to their faces. But a file that is less exact than it
 /// says is read as an open shell. 0 writes 1e-6 for each product, or how far the edges of its bodies are from their faces
-/// and corners when that is more.
+/// and corners when that is more; so does an accuracy that a product does not keep. An edge that lies more than 0.02 mm
+/// beside its faces or its corners is an error that names the place.
 ///
 /// Faces called `FACET` are flat pieces that stand for a curved face. The header counts them, and the products that have
 /// some say so.
@@ -29,11 +33,28 @@ const SCHEMA: &str = "AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }";
 /// An instance must be moved and turned only: a STEP file has no place that mirrors or enlarges. Curves on surfaces are
 /// not written; programs find them from the curves in space.
 pub fn write(model: &Model, header: &Header) -> Result<Vec<u8>, Error> {
+    write_with(model, header, &Extra::default())
+}
+
+/// The same with what stands beside the bodies: single curves and points, layers, materials, properties, dimensions and
+/// tolerances. A file with dimensions, tolerances or datums is one of AP242, all others are of AP214. `Extra::traces` are
+/// left out: programs find them from the curves in space.
+///
+/// An error for a `Spot` that the model does not have.
+pub fn write_with(model: &Model, header: &Header, extra: &Extra) -> Result<Vec<u8>, Error> {
     check(model)?;
-    let mut writer = Writer::new();
+    if !(header.accuracy.is_finite() && header.accuracy >= 0.0) {
+        let what = format!("an accuracy of {} mm: it is 0 or more", header.accuracy);
+        return Err(Error::new("the header", what));
+    }
+    let mut writer = Writer::new(!extra.pmi.is_empty());
     let mut shapes = Vec::with_capacity(model.products.len());
-    for product in &model.products {
-        let accuracy = if header.accuracy == 0.0 { ends::accuracy(product) } else { header.accuracy };
+    for (number, product) in model.products.iter().enumerate() {
+        writer.now = number;
+        let least = ends::accuracy(product).map_err(|(gap, p)| Error::new(&product.name, ends::too_far(gap, p)))?;
+        // What the header asks for counts as long as it is true
+        let is_true = header.accuracy >= least || ends::farthest(&product.bodies).0 <= header.accuracy;
+        let accuracy = if header.accuracy > 0.0 && is_true { header.accuracy } else { least };
         shapes.push(writer.shape(product, accuracy)?);
     }
     let mut definitions = Vec::with_capacity(model.products.len());
@@ -43,7 +64,10 @@ pub fn write(model: &Model, header: &Header) -> Result<Vec<u8>, Error> {
         let count = names.entry(&product.name).or_default();
         *count += 1;
         let id = if *count == 1 { product.name.clone() } else { format!("{} ({count})", product.name) };
-        definitions.push(writer.product(product, &id, shape.main));
+        let own = writer.product(product, &id, shape.main);
+        writer.spots.insert(Spot { product: definitions.len(), thing: Thing::Product }, own);
+        writer.mains.push(shape.main);
+        definitions.push(own);
     }
     let mut count = 0;
     for (i, (product, shape)) in model.products.iter().zip(&shapes).enumerate() {
@@ -53,6 +77,8 @@ pub fn write(model: &Model, header: &Header) -> Result<Vec<u8>, Error> {
             writer.instance(count, &part.name, ends, [shape.main, shapes[part.product].main], place);
         }
     }
+    attributes::write(&mut writer, extra)?;
+    pmi::write(&mut writer, extra)?;
     writer.finish(model, header)
 }
 
@@ -82,7 +108,8 @@ fn check(model: &Model) -> Result<(), Error> {
     if tree::has_circle(model) { wrong("the parts", "a product is inside itself") } else { Ok(()) }
 }
 
-fn check_body(body: &Body) -> Result<(), &'static str> {
+/// The same for one body.
+pub fn check_body(body: &Body) -> Result<(), &'static str> {
     if body.shells.is_empty() || body.shells.iter().any(|shell| shell.faces.is_empty()) {
         return Err("the body has no faces");
     }
@@ -97,6 +124,9 @@ fn check_body(body: &Body) -> Result<(), &'static str> {
     }
     if body.shells.iter().any(|shell| shell.faces.iter().collect::<BTreeSet<_>>().len() < shell.faces.len()) {
         return Err("a shell names a face twice");
+    }
+    if !body.edges.iter().all(|edge| edge.curve.start.is_finite() && edge.curve.end.is_finite()) {
+        return Err("an edge does not begin or end at a number");
     }
     let corner = |number: u32| (number as usize) < body.corners.len();
     if !body.edges.iter().all(|edge| corner(edge.start) && corner(edge.end)) {
@@ -128,11 +158,21 @@ struct Shape {
     places: Vec<u64>,
 }
 
-struct Writer {
+pub(super) struct Writer {
     text: String,
     count: u64,
+    /// Whether the file is one of AP242.
+    newer: bool,
+    /// The product whose bodies are being written.
+    now: usize,
+    /// The record of everything that something else can name; of a product its PRODUCT_DEFINITION.
+    pub(super) spots: BTreeMap<Spot, u64>,
+    /// The representation of each product.
+    pub(super) mains: Vec<u64>,
+    /// The PRODUCT_DEFINITION_SHAPE of each product.
+    pub(super) described: Vec<u64>,
     /// Those of length, angle and solid angle.
-    units: [u64; 3],
+    pub(super) units: [u64; 3],
     /// The units with an accuracy, under the bits of this number.
     contexts: BTreeMap<u64, u64>,
     /// The origin with its axes.
@@ -141,17 +181,24 @@ struct Writer {
     definition_context: u64,
     /// Under name, color and opacity.
     styles: BTreeMap<(String, [u64; 4]), u64>,
-    /// The bodies and faces that have a color.
-    styled: Vec<u64>,
+    /// The STYLED_ITEM records: of all that has a color, and of what is hidden.
+    pub(super) styled: Vec<u64>,
+    /// The same by the record that they style.
+    pub(super) styled_of: BTreeMap<u64, u64>,
     /// A number that a file cannot hold, found on the way.
     broken: bool,
 }
 
 impl Writer {
-    fn new() -> Writer {
+    fn new(newer: bool) -> Writer {
         let mut writer = Writer {
             text: String::new(),
             count: 0,
+            newer,
+            now: 0,
+            spots: BTreeMap::new(),
+            mains: Vec::new(),
+            described: Vec::new(),
             units: [0; 3],
             contexts: BTreeMap::new(),
             world: 0,
@@ -159,11 +206,17 @@ impl Writer {
             definition_context: 0,
             styles: BTreeMap::new(),
             styled: Vec::new(),
+            styled_of: BTreeMap::new(),
             broken: false,
         };
         let w = &mut writer;
-        let app = w.add("APPLICATION_CONTEXT('core data for automotive mechanical design processes')");
-        w.add(&format!("APPLICATION_PROTOCOL_DEFINITION('international standard','automotive_design',2000,#{app})"));
+        let (about, name, year) = if newer {
+            ("managed model based 3d engineering", "ap242_managed_model_based_3d_engineering", 2014)
+        } else {
+            ("core data for automotive mechanical design processes", "automotive_design", 2000)
+        };
+        let app = w.add(&format!("APPLICATION_CONTEXT('{about}')"));
+        w.add(&format!("APPLICATION_PROTOCOL_DEFINITION('international standard','{name}',{year},#{app})"));
         let length = w.add("(LENGTH_UNIT()NAMED_UNIT(*)SI_UNIT(.MILLI.,.METRE.))");
         let angle = w.add("(NAMED_UNIT(*)PLANE_ANGLE_UNIT()SI_UNIT($,.RADIAN.))");
         let solid_angle = w.add("(NAMED_UNIT(*)SI_UNIT($,.STERADIAN.)SOLID_ANGLE_UNIT())");
@@ -192,14 +245,14 @@ impl Writer {
     }
 
     /// Returns the number of the record.
-    fn add(&mut self, record: &str) -> u64 {
+    pub(super) fn add(&mut self, record: &str) -> u64 {
         self.count += 1;
         self.text.push_str(&format!("#{}={record};\n", self.count));
         self.count
     }
 
     /// The fewest digits that give the same number back, always with a point.
-    fn real(&mut self, number: f64) -> String {
+    pub(super) fn real(&mut self, number: f64) -> String {
         self.broken |= !number.is_finite();
         let text = number_text(number);
         let (digits, power) = text.split_once('e').unwrap_or((&text, ""));
@@ -207,22 +260,22 @@ impl Writer {
         if power.is_empty() { format!("{digits}{point}") } else { format!("{digits}{point}E{power}") }
     }
 
-    fn reals(&mut self, numbers: impl IntoIterator<Item = f64>) -> String {
+    pub(super) fn reals(&mut self, numbers: impl IntoIterator<Item = f64>) -> String {
         let texts: Vec<String> = numbers.into_iter().map(|number| self.real(number)).collect();
         format!("({})", texts.join(","))
     }
 
-    fn point(&mut self, p: Vec3) -> u64 {
+    pub(super) fn point(&mut self, p: Vec3) -> u64 {
         let numbers = self.reals([p.x, p.y, p.z]);
         self.add(&format!("CARTESIAN_POINT('',{numbers})"))
     }
 
-    fn direction(&mut self, v: Vec3) -> u64 {
+    pub(super) fn direction(&mut self, v: Vec3) -> u64 {
         let numbers = self.reals([v.x, v.y, v.z]);
         self.add(&format!("DIRECTION('',{numbers})"))
     }
 
-    fn frame(&mut self, frame: &Frame) -> u64 {
+    pub(super) fn frame(&mut self, frame: &Frame) -> u64 {
         let (origin, z, x) = (self.point(frame.origin), self.direction(frame.z), self.direction(frame.x));
         self.add(&format!("AXIS2_PLACEMENT_3D('',#{origin},#{z},#{x})"))
     }
@@ -231,8 +284,9 @@ impl Writer {
     fn shape(&mut self, product: &Product, accuracy: f64) -> Result<Shape, Error> {
         let context = self.context(accuracy);
         let (mut solids, mut sheets) = (Vec::new(), Vec::new());
-        for body in &product.bodies {
-            let id = self.body(body).map_err(|what| Error::new(format!("{}/{}", product.name, body.name), what))?;
+        for (number, body) in product.bodies.iter().enumerate() {
+            let id =
+                self.body(body, number).map_err(|what| Error::new(format!("{}/{}", product.name, body.name), what))?;
             if body.solid { solids.push(id) } else { sheets.push(id) }
         }
         let mut places = Vec::with_capacity(product.parts.len());
@@ -274,6 +328,7 @@ impl Writer {
         let context = self.definition_context;
         let definition = self.add(&format!("PRODUCT_DEFINITION('design','',#{formation},#{context})"));
         let own = self.add(&format!("PRODUCT_DEFINITION_SHAPE('','',#{definition})"));
+        self.described.push(own);
         self.add(&format!("SHAPE_DEFINITION_REPRESENTATION(#{own},#{shape})"));
         definition
     }
@@ -293,7 +348,7 @@ impl Writer {
         self.add(&format!("CONTEXT_DEPENDENT_SHAPE_REPRESENTATION(#{relation},#{own})"));
     }
 
-    fn body(&mut self, body: &Body) -> Result<u64, &'static str> {
+    fn body(&mut self, body: &Body, number: usize) -> Result<u64, &'static str> {
         let corners: Vec<u64> = body.corners.iter().map(|&corner| self.vertex(corner)).collect();
         let edges: Vec<u64> = body.edges.iter().map(|edge| self.edge(edge, &corners)).collect();
         let mut faces = Vec::with_capacity(body.faces.len());
@@ -319,7 +374,29 @@ impl Writer {
             self.add(&format!("BREP_WITH_VOIDS({name},#{},{})", shells[0], references(&hollows)))
         };
         self.style(own, body.color.as_ref());
+        let product = self.now;
+        let mut note = |thing: Thing, id: u64| self.spots.insert(Spot { product, thing }, id);
+        note(Thing::Body(number), own);
+        faces.iter().enumerate().for_each(|(i, id)| _ = note(Thing::Face(number, i as u32), *id));
+        edges.iter().enumerate().for_each(|(i, id)| _ = note(Thing::Edge(number, i as u32), *id));
+        corners.iter().enumerate().for_each(|(i, id)| _ = note(Thing::Corner(number, i as u32), *id));
         Ok(own)
+    }
+
+    /// The record of something that is written already.
+    pub(super) fn spot(&self, spot: &Spot) -> Result<u64, Error> {
+        let missing = || Error::new(format!("{spot:?}"), "the model does not have this, so nothing can belong to it");
+        self.spots.get(spot).copied().ok_or_else(missing)
+    }
+
+    /// The record of the origin with its axes.
+    pub(super) fn world(&self) -> u64 {
+        self.world
+    }
+
+    /// The context of the representations that are written already.
+    pub(super) fn any_context(&self) -> u64 {
+        self.contexts.values().next().copied().unwrap_or(0)
     }
 
     fn vertex(&mut self, corner: Vec3) -> u64 {
@@ -328,9 +405,17 @@ impl Writer {
     }
 
     fn edge(&mut self, edge: &Edge, corners: &[u64]) -> u64 {
-        let Segment { curve, start, end } = &edge.curve;
+        let forward = edge.curve.start < edge.curve.end;
+        let curve = self.curve(&edge.curve);
+        let (from, to) = (corners[edge.start as usize], corners[edge.end as usize]);
+        self.add(&format!("EDGE_CURVE('',#{from},#{to},#{curve},{})", flag(forward)))
+    }
+
+    /// The curve of a segment; of a spline only the piece that is used.
+    pub(super) fn curve(&mut self, segment: &Segment) -> u64 {
+        let Segment { curve, start, end } = segment;
         let forward = start < end;
-        let curve = match curve {
+        match curve {
             Curve::Line { origin, direction } => {
                 let (origin, direction) = (self.point(*origin), self.direction(*direction));
                 let vector = self.add(&format!("VECTOR('',#{direction},1.)"));
@@ -355,9 +440,7 @@ impl Writer {
                     self.spline(&spline.piece(low, high))
                 }
             }
-        };
-        let (from, to) = (corners[edge.start as usize], corners[edge.end as usize]);
-        self.add(&format!("EDGE_CURVE('',#{from},#{to},#{curve},{})", flag(forward)))
+        }
     }
 
     fn face(&mut self, face: &Face, body: &Body, corners: &[u64], edges: &[u64]) -> Result<u64, &'static str> {
@@ -425,7 +508,7 @@ impl Writer {
         }
     }
 
-    fn spline(&mut self, spline: &Spline) -> u64 {
+    pub(super) fn spline(&mut self, spline: &Spline) -> u64 {
         let points: Vec<u64> = spline.points.iter().map(|&p| self.point(p)).collect();
         let closed = flag(spline.points.first() == spline.points.last());
         let base = format!("{},{},.UNSPECIFIED.,{closed},.F.", spline.degree, references(&points));
@@ -510,6 +593,7 @@ impl Writer {
         };
         let own = self.add(&format!("STYLED_ITEM('',(#{style}),#{item})"));
         self.styled.push(own);
+        self.styled_of.insert(item, own);
     }
 
     fn finish(mut self, model: &Model, header: &Header) -> Result<Vec<u8>, Error> {
@@ -528,9 +612,10 @@ impl Writer {
             flat => format!("{flat} of {all} faces are {FACETED}"),
         };
         let (name, time, program) = (quoted(&header.name), quoted(&header.time), quoted(&header.system));
+        let schema = if self.newer { SCHEMA_242 } else { SCHEMA };
         let mut text = format!(
             "ISO-10303-21;\nHEADER;\nFILE_DESCRIPTION(({},'length unit millimetre'),'2;1');\n\
-             FILE_NAME({name},{time},(''),(''),{program},{program},'');\nFILE_SCHEMA(('{SCHEMA}'));\nENDSEC;\nDATA;\n",
+             FILE_NAME({name},{time},(''),(''),{program},{program},'');\nFILE_SCHEMA(('{schema}'));\nENDSEC;\nDATA;\n",
             quoted(&about)
         );
         text.push_str(&self.text);
@@ -547,7 +632,7 @@ fn facets(body: &Body) -> usize {
 
 /// The border around a face, where there is one: the only one, the one with a seam, or on a plane the one that encloses
 /// the most.
-fn outer(face: &Face, body: &Body) -> Option<usize> {
+pub fn outer(face: &Face, body: &Body) -> Option<usize> {
     if let [Loop::Edges(_)] = &face.loops[..] {
         return Some(0);
     }
@@ -587,7 +672,7 @@ fn outer(face: &Face, body: &Body) -> Option<usize> {
 
 /// A cone as a STEP file wants it: wider along the axis, and with the face on the side of the tip where the radius
 /// grows.
-fn upright(frame: &Frame, radius: f64, half_angle: f64, face: &Face, body: &Body) -> (Frame, f64, f64) {
+pub fn upright(frame: &Frame, radius: f64, half_angle: f64, face: &Face, body: &Body) -> (Frame, f64, f64) {
     let slope = half_angle.tan();
     let mut out = (0.0f64, 0.0);
     for border in &face.loops {
@@ -623,17 +708,17 @@ fn upright(frame: &Frame, radius: f64, half_angle: f64, face: &Face, body: &Body
     (frame, radius, half_angle)
 }
 
-fn flag(yes: bool) -> &'static str {
+pub(super) fn flag(yes: bool) -> &'static str {
     if yes { ".T." } else { ".F." }
 }
 
-fn references(ids: &[u64]) -> String {
+pub(super) fn references(ids: &[u64]) -> String {
     let ids: Vec<String> = ids.iter().map(|id| format!("#{id}")).collect();
     format!("({})", ids.join(","))
 }
 
 /// A text in quotes, with letters beyond ASCII as `\X2\00E9\X0\`.
-fn quoted(text: &str) -> String {
+pub(super) fn quoted(text: &str) -> String {
     let mut out = String::from("'");
     for c in text.chars() {
         match c {

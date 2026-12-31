@@ -1,4 +1,4 @@
-OK    delete_face_enclosure | Housing: stays | result surface, 0.000000 mm3, 37975.179852 mm2, 19 faces, 84 edges
+OK    delete_face_enclosure | Housing: stays | result surface, 0.000000 mm3, 37993.494505 mm2, 19 faces, 182 edges
 OK    delete_face_enclosure | Housing: holes | result surface, 0.000000 mm3, 1064.161012 mm2, 61 faces, 178 edges
 OK    delete_face_enclosure | Housing: pockets | result surface, 0.000000 mm3, 2119.200000 mm2, 10 faces, 24 edges
 OK    delete_face_enclosure | Housing: bosses | result surface, 0.000000 mm3, 2956.238687 mm2, 16 faces, 16 edges
@@ -7,8 +7,8 @@ OK    delete_face_enclosure | Cleared housing | result solid, 60199.565979 mm3, 
 NOTE  delete_face_enclosure | Volume of the cleared housing 60199.565979 mm³, expected 60199.565979
 NOTE  delete_face_enclosure | Faces before 106.000000 
 NOTE  delete_face_enclosure | Faces after 19.000000 
-OK    delete_face_knob | With all: other faces | result surface, 0.000000 mm3, 15235.066921 mm2, 30 faces, 126 edges
-OK    delete_face_knob | With all: roundings | result surface, 0.000000 mm3, 3352.583444 mm2, 101 faces, 302 edges
+OK    delete_face_knob | With all: other faces | result surface, 0.000000 mm3, 15034.095402 mm2, 30 faces, 206 edges
+OK    delete_face_knob | With all: roundings | result surface, 0.000000 mm3, 3352.524509 mm2, 101 faces, 302 edges
 OK    delete_face_knob | With all: bevels | result surface, 0.000000 mm3, 3064.191907 mm2, 26 faces, 102 edges
 OK    delete_face_knob | No roundings: other faces | result surface, 0.000000 mm3, 18454.483956 mm2, 30 faces, 155 edges
 OK    delete_face_knob | No roundings: bevels | result surface, 0.000000 mm3, 3919.721580 mm2, 26 faces, 102 edges

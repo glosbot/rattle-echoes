@@ -3,6 +3,7 @@
 
 //! A flat face of a body, turned around one of its edges.
 
+use crate::checks::known;
 use crate::{Axis, Revolve, revolve};
 use body::{Body, Shapes, Topology};
 use geom::Curve;
@@ -16,6 +17,10 @@ use sketch::area_of_face;
 /// Refused: a face that is not flat, an edge that is bent or belongs to another face, an edge that the face reaches
 /// over on its line, and more than one turn.
 pub fn revolve_face(shapes: &mut Shapes, topology: &Topology, face: u32, edge: u32, angles: [f64; 2]) -> Result<Body> {
+    known(shapes, None, Some(topology))?;
+    if face as usize >= topology.faces.len() {
+        return Err(Error::argument(format!("the body has no face {face}")));
+    }
     let (place, area) = area_of_face(shapes, topology, face)?;
     let own = area.borders.iter().flatten().find(|(number, _)| *number == edge);
     let (_, piece) = own.ok_or_else(|| Error::refused("the edge does not belong to the face"))?;

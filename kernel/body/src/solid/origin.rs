@@ -5,6 +5,7 @@
 
 use crate::measure::Patch;
 use crate::{Body, Mesh, Shapes, Topology, topology};
+use geom::DISTANCE;
 use num::{Error, Result, Vec3};
 
 /// A face of one of the bodies: the number of the body in the list, and that of the face in its `Topology::faces`.
@@ -38,18 +39,37 @@ pub struct Origins {
 pub fn origins(shapes: &Shapes, bodies: &[&Body], result: &Body) -> Result<Origins> {
     let made = topology(shapes, result)?;
     let given: Vec<Topology> = bodies.iter().map(|body| topology(shapes, body)).collect::<Result<_>>()?;
+    let bodies: Vec<(&Body, &Topology)> = bodies.iter().copied().zip(&given).collect();
+    let all = traced(shapes, &bodies, (result, &made))?;
+    if let Some(face) = all.sources.iter().position(Vec::is_empty) {
+        return Err(Error::refused(format!("origins: face {face} of the result lies on no face of these bodies")));
+    }
+    Ok(all)
+}
+
+/// As `origins`, for any step that makes one body out of others, also one that makes faces of its own: a rounding, a
+/// shell. Such a face has no `sources`. Each body comes with its `topology`.
+pub fn traced(shapes: &Shapes, bodies: &[(&Body, &Topology)], result: (&Body, &Topology)) -> Result<Origins> {
+    let (result, made) = result;
+    let given: Vec<&Topology> = bodies.iter().map(|(_, own)| *own).collect();
     let mut all = Origins {
         sources: vec![Vec::new(); made.faces.len()],
         left: given.iter().map(|own| vec![Vec::new(); own.faces.len()]).collect(),
         unchanged: given.iter().map(|own| vec![false; own.faces.len()]).collect(),
         crossings: Vec::new(),
     };
-    for (i, (body, own)) in bodies.iter().zip(&given).enumerate() {
+    let places: Vec<Vec<Vec3>> = made.faces.iter().map(|face| inner_points(&result.mesh, &face.triangles)).collect();
+    for (i, (body, own)) in bodies.iter().enumerate() {
         for (k, face) in own.faces.iter().enumerate() {
             let patch = Patch::new(shapes, &body.mesh, own, k)?;
+            let (low, high) = around(&body.mesh, &face.triangles);
             for (j, _) in made.faces.iter().enumerate().filter(|(_, other)| other.surface == face.surface) {
-                if inner_points(&result.mesh, &made.faces[j].triangles).into_iter().any(|p| {
-                    let foot = patch.surface().nearest(p);
+                // Most faces on one surface are far apart, as with copies in a row: the box tells it at once
+                let near = |p: &&Vec3| {
+                    p.x > low.x && p.y > low.y && p.z > low.z && p.x < high.x && p.y < high.y && p.z < high.z
+                };
+                if places[j].iter().filter(near).any(|p| {
+                    let foot = patch.surface().nearest(*p);
                     patch.has(foot.u, foot.v)
                 }) {
                     all.sources[j].push(Source { body: i as u32, face: k as u32 });
@@ -57,9 +77,6 @@ pub fn origins(shapes: &Shapes, bodies: &[&Body], result: &Body) -> Result<Origi
                 }
             }
         }
-    }
-    if let Some(face) = all.sources.iter().position(Vec::is_empty) {
-        return Err(Error::refused(format!("origins: face {face} of the result lies on no face of these bodies")));
     }
     for (i, own) in given.iter().enumerate() {
         for (k, face) in own.faces.iter().enumerate() {
@@ -84,6 +101,18 @@ pub fn origins(shapes: &Shapes, bodies: &[&Body], result: &Body) -> Result<Origi
         })
         .collect();
     Ok(all)
+}
+
+/// The box around these triangles, wider by more than triangles lie beside their surface.
+fn around(mesh: &Mesh, triangles: &[u32]) -> (Vec3, Vec3) {
+    let mut low = Vec3::new(f64::INFINITY, f64::INFINITY, f64::INFINITY);
+    let mut high = -low;
+    for p in triangles.iter().flat_map(|t| mesh.triangles[*t as usize]).map(|corner| mesh.points[corner as usize]) {
+        low = Vec3::new(low.x.min(p.x), low.y.min(p.y), low.z.min(p.z));
+        high = Vec3::new(high.x.max(p.x), high.y.max(p.y), high.z.max(p.z));
+    }
+    let more = Vec3::new(1.0, 1.0, 1.0) * (10.0 * DISTANCE);
+    (low - more, high + more)
 }
 
 /// The middles of the triangles that are wide enough to tell a face from its neighbour, or that of the largest one.

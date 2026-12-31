@@ -33,6 +33,17 @@ OK    cylinder_engine | Head, cut open | result solid, 85807.890944 mm3, 19541.7
 OK    cylinder_engine | Spark plug | result solid, 7429.604826 mm3, 2655.375046 mm2, 10 faces, 9 edges
 NOTE  cylinder_engine | Steel in the pin 12867.963509 mm³, expected 12867.963509
 NOTE  cylinder_engine | Metal of liner and fins 123803.883293 mm³, expected 123803.883293
+OK    cylinder_layer_cake | Plate | result solid, 1035079.381135 mm3, 264950.848260 mm2, 3 faces, 2 edges
+OK    cylinder_layer_cake | Sponge of the cake | result solid, 1995696.733193 mm3, 249055.068468 mm2, 15 faces, 27 edges
+OK    cylinder_layer_cake | Cream in the cake | result solid, 399139.346639 mm3, 142943.527909 mm2, 10 faces, 18 edges
+OK    cylinder_layer_cake | Icing of the cake | result solid, 404430.966764 mm3, 166803.614313 mm2, 7 faces, 15 edges
+OK    cylinder_layer_cake | Sponge of the piece | result solid, 285099.533313 mm3, 46893.581210 mm2, 15 faces, 27 edges
+OK    cylinder_layer_cake | Cream in the piece | result solid, 57019.906663 mm3, 22683.361130 mm2, 10 faces, 18 edges
+OK    cylinder_layer_cake | Icing of the piece | result solid, 57775.852395 mm3, 25431.944902 mm2, 7 faces, 15 edges
+OK    cylinder_layer_cake | Whirls of cream | result solid, 33197.325374 mm3, 12874.427663 mm2, 32 faces, 24 edges
+OK    cylinder_layer_cake | Cherries | result solid, 17825.235159 mm3, 7145.173258 mm2, 24 faces, 16 edges
+NOTE  cylinder_layer_cake | Sponge of cake and piece 2280796.266506 mm³, expected 2280796.266506
 EQUAL   cylinder_engine | 10 solids, 396574.429885 mm3, 140577.653847 mm2
+EQUAL   cylinder_layer_cake | 29 solids, 4285264.280899 mm3, 938781.546935 mm2
 EQUAL   cylinder_spindle | 8 solids, 1481699.756256 mm3, 239972.167891 mm2
-EQUAL   cylinder_table_lamp | 6 solids, 498865.028053 mm3, 159969.667133 mm2
+EQUAL   cylinder_table_lamp | 6 solids, 498865.037011 mm3, 159969.667091 mm2

@@ -103,6 +103,12 @@ pub(crate) fn touch(shapes: &Shapes, topology: &Topology, site: &Site, way: f64)
             tries += 1;
         }
     }
+    // To the last digits: circles that touch with an error of 1e-12 mm cross 2e-6 mm beside the contact, and there the
+    // next rounding would not go on.
+    for _ in 0..2 {
+        centre = centre + both(out, off.map(|off| -way - off)).ok_or_else(refused)?;
+        (off, out) = look(centre)?;
+    }
     let contact = out.map(|out| centre + out * way);
     if (0..2).any(|side| out[side].dot(site.out[side]) <= 0.0) {
         return Err(missing("a rounding that reaches a quarter turn around a face beside it"));

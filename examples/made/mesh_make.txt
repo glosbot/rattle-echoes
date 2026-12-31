@@ -1,7 +1,7 @@
 OK    mesh_make_knob | Smooth knob, forty times as large | result solid, 2674.094824 mm3, 1305.679879 mm2, 5 faces, 4 edges
 OK    mesh_make_knob | Triangles, blue | result surface, 0.000000 mm3, 633.181476 mm2, 939 faces, 2817 edges
-OK    mesh_make_knob | Triangles, light | result surface, 0.000000 mm3, 596.026616 mm2, 919 faces, 2753 edges
-OK    mesh_make_knob | Triangles, yellow | result surface, 0.000000 mm3, 74.516216 mm2, 108 faces, 315 edges
+OK    mesh_make_knob | Triangles, light | result surface, 0.000000 mm3, 596.151874 mm2, 919 faces, 2757 edges
+OK    mesh_make_knob | Triangles, yellow | result surface, 0.000000 mm3, 72.836999 mm2, 108 faces, 324 edges
 NOTE  mesh_make_knob | Triangles 1966.000000 
 NOTE  mesh_make_knob | Largest distance from the exact surface 0.000854 mm
 NOTE  mesh_make_knob | Points - edges + triangles 2.000000 , expected 2.000000
@@ -20,10 +20,10 @@ NOTE  mesh_make_pinion | Volume inside the triangles 0.696066 mm³, expected 0.6
 NOTE  mesh_make_pinion | Volume of the exact body 0.695739 mm³
 NOTE  mesh_make_pinion | Difference of the two volumes, in parts of the exact one 0.047029 %
 OK    mesh_make_nozzle | Smooth nozzle, eight times as large | result solid, 2908.813597 mm3, 1920.860299 mm2, 16 faces, 27 edges
-OK    mesh_make_nozzle | Triangles, blue | result surface, 0.000000 mm3, 733.520216 mm2, 633 faces, 1887 edges
+OK    mesh_make_nozzle | Triangles, blue | result surface, 0.000000 mm3, 733.481948 mm2, 633 faces, 1899 edges
 OK    mesh_make_nozzle | Triangles, light | result surface, 0.000000 mm3, 804.501156 mm2, 627 faces, 1881 edges
-OK    mesh_make_nozzle | Triangles, yellow | result surface, 0.000000 mm3, 372.710003 mm2, 286 faces, 846 edges
-OK    mesh_make_nozzle | Triangles, red | result surface, 0.000000 mm3, 10.002434 mm2, 14 faces, 41 edges
+OK    mesh_make_nozzle | Triangles, yellow | result surface, 0.000000 mm3, 372.562501 mm2, 286 faces, 858 edges
+OK    mesh_make_nozzle | Triangles, red | result surface, 0.000000 mm3, 9.939485 mm2, 14 faces, 42 edges
 OK    mesh_make_nozzle | Nozzle cut open | result solid, 1454.406799 mm3, 1151.322157 mm2, 15 faces, 39 edges
 NOTE  mesh_make_nozzle | Triangles 1560.000000 
 NOTE  mesh_make_nozzle | Largest distance from the exact surface 0.000963 mm
@@ -31,6 +31,110 @@ NOTE  mesh_make_nozzle | Points - edges + triangles 0.000000 , expected 0.000000
 NOTE  mesh_make_nozzle | Volume inside the triangles 5.682537 mm³, expected 5.682537
 NOTE  mesh_make_nozzle | Volume of the exact body 5.681277 mm³
 NOTE  mesh_make_nozzle | Difference of the two volumes, in parts of the exact one 0.022193 %
-EQUAL   mesh_make_knob | 1 solids, 2674.094824 mm3, 1305.679879 mm2
+OK    mesh_make_handwheel_three_ways | Exact handwheel | result solid, 68822.805330 mm3, 20775.878731 mm2, 15 faces, 18 edges
+OK    mesh_make_handwheel_three_ways | By distance | result surface, 0.000000 mm3, 20478.246692 mm2, 870 faces, 2610 edges
+OK    mesh_make_handwheel_three_ways | By angle | result surface, 0.000000 mm3, 21499.708877 mm2, 1120 faces, 3360 edges
+OK    mesh_make_handwheel_three_ways | By longest side | result surface, 0.000000 mm3, 20520.015122 mm2, 1796 faces, 5388 edges
+NOTE  mesh_make_handwheel_three_ways | By distance: triangles 870.000000 
+NOTE  mesh_make_handwheel_three_ways | By distance: largest distance reached 0.594187 mm
+NOTE  mesh_make_handwheel_three_ways | By distance: longest side 30.427819 mm
+NOTE  mesh_make_handwheel_three_ways | By distance: smallest angle 4.638099 deg
+NOTE  mesh_make_handwheel_three_ways | By distance: sides not shared by two pieces 0.000000 , expected 0.000000
+NOTE  mesh_make_handwheel_three_ways | By distance: points - sides + pieces -6.000000 , expected -6.000000
+NOTE  mesh_make_handwheel_three_ways | By distance: volume differs by 1688.530229 mm³
+NOTE  mesh_make_handwheel_three_ways | By distance: area times distance 12344.752746 mm³
+NOTE  mesh_make_handwheel_three_ways | By distance: volume beyond area times distance 0.000000 mm³, expected 0.000000
+NOTE  mesh_make_handwheel_three_ways | By angle: triangles 1120.000000 
+NOTE  mesh_make_handwheel_three_ways | By angle: largest distance reached 2.789779 mm
+NOTE  mesh_make_handwheel_three_ways | By angle: longest side 36.124889 mm
+NOTE  mesh_make_handwheel_three_ways | By angle: smallest angle 1.379725 deg
+NOTE  mesh_make_handwheel_three_ways | By angle: sides not shared by two pieces 0.000000 , expected 0.000000
+NOTE  mesh_make_handwheel_three_ways | By angle: points - sides + pieces -6.000000 , expected -6.000000
+NOTE  mesh_make_handwheel_three_ways | By angle: volume differs by 4016.145270 mm³
+NOTE  mesh_make_handwheel_three_ways | By angle: area times distance 57960.101280 mm³
+NOTE  mesh_make_handwheel_three_ways | By angle: volume beyond area times distance 0.000000 mm³, expected 0.000000
+NOTE  mesh_make_handwheel_three_ways | By longest side: triangles 1796.000000 
+NOTE  mesh_make_handwheel_three_ways | By longest side: largest distance reached 0.803848 mm
+NOTE  mesh_make_handwheel_three_ways | By longest side: longest side 8.995378 mm
+NOTE  mesh_make_handwheel_three_ways | By longest side: smallest angle 6.442165 deg
+NOTE  mesh_make_handwheel_three_ways | By longest side: sides not shared by two pieces 0.000000 , expected 0.000000
+NOTE  mesh_make_handwheel_three_ways | By longest side: points - sides + pieces -6.000000 , expected -6.000000
+NOTE  mesh_make_handwheel_three_ways | By longest side: volume differs by 1332.729896 mm³
+NOTE  mesh_make_handwheel_three_ways | By longest side: area times distance 16700.639784 mm³
+NOTE  mesh_make_handwheel_three_ways | By longest side: volume beyond area times distance 0.000000 mm³, expected 0.000000
+OK    mesh_make_lifting_lug_strength | Exact lug | result solid, 66260.884671 mm3, 18615.562418 mm2, 24 faces, 52 edges
+OK    mesh_make_lifting_lug_strength | For a printer | result surface, 0.000000 mm3, 18611.956466 mm2, 972 faces, 2916 edges
+OK    mesh_make_lifting_lug_strength | For strength, small | result surface, 0.000000 mm3, 3636.630151 mm2, 3912 faces, 11736 edges
+OK    mesh_make_lifting_lug_strength | For strength, medium | result surface, 0.000000 mm3, 9623.189552 mm2, 2236 faces, 6708 edges
+OK    mesh_make_lifting_lug_strength | For strength, large | result surface, 0.000000 mm3, 5345.553061 mm2, 520 faces, 1560 edges
+NOTE  mesh_make_lifting_lug_strength | For a printer: triangles 972.000000 
+NOTE  mesh_make_lifting_lug_strength | For a printer: largest distance reached 0.048308 mm
+NOTE  mesh_make_lifting_lug_strength | For a printer: longest side 88.459030 mm
+NOTE  mesh_make_lifting_lug_strength | For a printer: smallest angle 0.784789 deg
+NOTE  mesh_make_lifting_lug_strength | For a printer: sides not shared by two pieces 0.000000 , expected 0.000000
+NOTE  mesh_make_lifting_lug_strength | For a printer: points - sides + pieces -4.000000 , expected -4.000000
+NOTE  mesh_make_lifting_lug_strength | For a printer: volume differs by 5.492883 mm³
+NOTE  mesh_make_lifting_lug_strength | For a printer: area times distance 899.289377 mm³
+NOTE  mesh_make_lifting_lug_strength | For a printer: volume beyond area times distance 0.000000 mm³, expected 0.000000
+NOTE  mesh_make_lifting_lug_strength | For strength: triangles 6668.000000 
+NOTE  mesh_make_lifting_lug_strength | For strength: largest distance reached 0.098606 mm
+NOTE  mesh_make_lifting_lug_strength | For strength: longest side 6.764060 mm
+NOTE  mesh_make_lifting_lug_strength | For strength: smallest angle 19.316013 deg
+NOTE  mesh_make_lifting_lug_strength | For strength: sides not shared by two pieces 0.000000 , expected 0.000000
+NOTE  mesh_make_lifting_lug_strength | For strength: points - sides + pieces -4.000000 , expected -4.000000
+NOTE  mesh_make_lifting_lug_strength | For strength: volume differs by 43.748169 mm³
+NOTE  mesh_make_lifting_lug_strength | For strength: area times distance 1835.603977 mm³
+NOTE  mesh_make_lifting_lug_strength | For strength: volume beyond area times distance 0.000000 mm³, expected 0.000000
+NOTE  mesh_make_lifting_lug_strength | Points in the corners 3330.000000 
+NOTE  mesh_make_lifting_lug_strength | Points in the middles of the sides, on the exact shape 10002.000000 
+OK    mesh_make_lamp_foot_levels | Exact lamp foot | result solid, 143968.724263 mm3, 26309.777223 mm2, 12 faces, 12 edges
+OK    mesh_make_lamp_foot_levels | Four-sided pieces | result surface, 0.000000 mm3, 26117.110148 mm2, 4888 faces, 18714 edges
+OK    mesh_make_lamp_foot_levels | Triangles between them | result surface, 0.000000 mm3, 134.958050 mm2, 36 faces, 108 edges
+OK    mesh_make_lamp_foot_levels | Level 1 | result surface, 0.000000 mm3, 26241.349492 mm2, 4114 faces, 12342 edges
+OK    mesh_make_lamp_foot_levels | Level 2 | result surface, 0.000000 mm3, 25969.650404 mm2, 1000 faces, 3000 edges
+OK    mesh_make_lamp_foot_levels | Level 3 | result surface, 0.000000 mm3, 25025.509562 mm2, 292 faces, 876 edges
+NOTE  mesh_make_lamp_foot_levels | Four-sided: triangles 36.000000 
+NOTE  mesh_make_lamp_foot_levels | Four-sided: four-sided pieces 4469.000000 
+NOTE  mesh_make_lamp_foot_levels | Four-sided: largest distance reached 0.186224 mm
+NOTE  mesh_make_lamp_foot_levels | Four-sided: longest side 6.705091 mm
+NOTE  mesh_make_lamp_foot_levels | Four-sided: smallest angle 26.151002 deg
+NOTE  mesh_make_lamp_foot_levels | Four-sided: sides not shared by two pieces 0.000000 , expected 0.000000
+NOTE  mesh_make_lamp_foot_levels | Four-sided: points - sides + pieces 0.000000 , expected 0.000000
+NOTE  mesh_make_lamp_foot_levels | Four-sided: volume differs by 380.658424 mm³
+NOTE  mesh_make_lamp_foot_levels | Four-sided: area times distance 4899.505065 mm³
+NOTE  mesh_make_lamp_foot_levels | Four-sided: volume beyond area times distance 0.000000 mm³, expected 0.000000
+NOTE  mesh_make_lamp_foot_levels | Allowed distance for this viewer 0.750000 mm
+NOTE  mesh_make_lamp_foot_levels | Chosen level (1 is the finest) 2.000000 
+NOTE  mesh_make_lamp_foot_levels | Level 1: triangles 4114.000000 
+NOTE  mesh_make_lamp_foot_levels | Level 1: largest distance reached 0.099655 mm
+NOTE  mesh_make_lamp_foot_levels | Level 1: longest side 82.016867 mm
+NOTE  mesh_make_lamp_foot_levels | Level 1: smallest angle 1.162032 deg
+NOTE  mesh_make_lamp_foot_levels | Level 1: sides not shared by two pieces 0.000000 , expected 0.000000
+NOTE  mesh_make_lamp_foot_levels | Level 1: points - sides + pieces 0.000000 , expected 0.000000
+NOTE  mesh_make_lamp_foot_levels | Level 1: volume differs by 391.389827 mm³
+NOTE  mesh_make_lamp_foot_levels | Level 1: area times distance 2621.893703 mm³
+NOTE  mesh_make_lamp_foot_levels | Level 1: volume beyond area times distance 0.000000 mm³, expected 0.000000
+NOTE  mesh_make_lamp_foot_levels | Level 2: triangles 1000.000000 
+NOTE  mesh_make_lamp_foot_levels | Level 2: largest distance reached 0.493989 mm
+NOTE  mesh_make_lamp_foot_levels | Level 2: longest side 82.073433 mm
+NOTE  mesh_make_lamp_foot_levels | Level 2: smallest angle 2.423890 deg
+NOTE  mesh_make_lamp_foot_levels | Level 2: sides not shared by two pieces 0.000000 , expected 0.000000
+NOTE  mesh_make_lamp_foot_levels | Level 2: points - sides + pieces 0.000000 , expected 0.000000
+NOTE  mesh_make_lamp_foot_levels | Level 2: volume differs by 1516.100389 mm³
+NOTE  mesh_make_lamp_foot_levels | Level 2: area times distance 12996.743271 mm³
+NOTE  mesh_make_lamp_foot_levels | Level 2: volume beyond area times distance 0.000000 mm³, expected 0.000000
+NOTE  mesh_make_lamp_foot_levels | Level 3: triangles 292.000000 
+NOTE  mesh_make_lamp_foot_levels | Level 3: largest distance reached 2.412295 mm
+NOTE  mesh_make_lamp_foot_levels | Level 3: longest side 82.073433 mm
+NOTE  mesh_make_lamp_foot_levels | Level 3: smallest angle 2.423890 deg
+NOTE  mesh_make_lamp_foot_levels | Level 3: sides not shared by two pieces 0.000000 , expected 0.000000
+NOTE  mesh_make_lamp_foot_levels | Level 3: points - sides + pieces 0.000000 , expected 0.000000
+NOTE  mesh_make_lamp_foot_levels | Level 3: volume differs by 8360.200775 mm³
+NOTE  mesh_make_lamp_foot_levels | Level 3: area times distance 63466.948482 mm³
+NOTE  mesh_make_lamp_foot_levels | Level 3: volume beyond area times distance 0.000000 mm³, expected 0.000000
+EQUAL   mesh_make_handwheel_three_ways | 1 solids, 68822.805300 mm3, 20775.878735 mm2
+EQUAL   mesh_make_knob | 1 solids, 2674.094803 mm3, 1305.679445 mm2
+EQUAL   mesh_make_lamp_foot_levels | 1 solids, 143968.724263 mm3, 26309.777223 mm2
+EQUAL   mesh_make_lifting_lug_strength | 1 solids, 66260.884674 mm3, 18615.562418 mm2
 EQUAL   mesh_make_nozzle | 2 solids, 4363.220396 mm3, 3072.182456 mm2
 EQUAL   mesh_make_pinion | 1 solids, 695.738778 mm3, 970.787702 mm2

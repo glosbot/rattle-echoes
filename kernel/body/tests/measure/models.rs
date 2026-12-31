@@ -194,22 +194,29 @@ fn along(shapes: &Shapes, body: &Body, t: &Topology, edge: &Edge) {
     }
 }
 
-/// The place at a parameter of a curve and the first derivative there. Splines are taken apart by hand: those of an
-/// edge are of degree 3 and have every knot three times, so their pieces are Bézier curves.
+/// The place at a parameter of a curve and the first derivative there. Splines are computed here by de Boor's rule, for
+/// an edge on a line of a spline surface has the degree of that surface.
 fn place(curve: &Curve, t: f64) -> [Vec3; 2] {
     let Curve::Spline(spline) = curve else {
         let [point, first, ..] = curve.derivatives(t);
         return [point, first];
     };
-    assert!(spline.degree == 3 && spline.weights.is_empty() && spline.knots.len() == spline.points.len() + 4);
-    let ends: Vec<f64> = spline.knots[1..spline.knots.len() - 1].iter().step_by(3).copied().collect();
-    let piece = ends.partition_point(|&end| end <= t).clamp(1, ends.len() - 1) - 1;
-    let long = ends[piece + 1] - ends[piece];
-    let (s, p) = ((t - ends[piece]) / long, &spline.points[3 * piece..]);
-    let r = 1.0 - s;
-    let point = p[0] * (r * r * r) + p[1] * (3.0 * r * r * s) + p[2] * (3.0 * r * s * s) + p[3] * (s * s * s);
-    let first = (p[1] - p[0]) * (r * r) + (p[2] - p[1]) * (2.0 * r * s) + (p[3] - p[2]) * (s * s);
-    [point, first * (3.0 / long)]
+    let (degree, knots, count) = (spline.degree, &spline.knots, spline.points.len());
+    assert!(spline.weights.is_empty() && knots.len() == count + degree + 1);
+    let span = knots.partition_point(|&knot| knot <= t).clamp(degree + 1, count) - 1;
+    let mut row = spline.points[span - degree..=span].to_vec();
+    let mut first = Vec3::ZERO;
+    for level in 1..=degree {
+        if level == degree {
+            first = (row[degree] - row[degree - 1]) * (degree as f64 / (knots[span + 1] - knots[span]));
+        }
+        for i in (level..=degree).rev() {
+            let (low, high) = (knots[span - degree + i], knots[span + 1 + i - level]);
+            let part = (t - low) / (high - low);
+            row[i] = row[i - 1] * (1.0 - part) + row[i] * part;
+        }
+    }
+    [row[degree], first]
 }
 
 /// The distance from a point to a triangle, slowly: to its plane when the foot lies in it, otherwise to its sides.

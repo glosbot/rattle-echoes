@@ -27,13 +27,13 @@ OK    draft_door_stop | Block before the draft | result solid, 92000.000000 mm3,
 NOTE  draft_door_stop | Volume of the wedge 53473.735191 mm³, expected 53473.735191
 OK    draft_roof_vent | Straight pipe | before solid, 64644.552033 mm3, 9072.919584 mm2, 3 faces, 2 edges
 OK    draft_roof_vent | Roof | result solid, 204604.100676 mm3, 27193.622724 mm2, 7 faces, 14 edges
-OK    draft_roof_vent | Flue | result solid, 29770.035562 mm3, 7598.894006 mm2, 4 faces, 4 edges
+OK    draft_roof_vent | Flue | result solid, 29770.034993 mm3, 7598.894251 mm2, 4 faces, 4 edges
 OK    draft_roof_vent | Cap | result solid, 1296.671424 mm3, 1183.702403 mm2, 2 faces, 1 edges
 OK    draft_roof_vent | Pin 1 | result solid, 22.116812 mm3, 59.313269 mm2, 3 faces, 2 edges
 OK    draft_roof_vent | Pin 2 | result solid, 22.116812 mm3, 59.313269 mm2, 3 faces, 2 edges
 OK    draft_roof_vent | Pin 3 | result solid, 22.116812 mm3, 59.313269 mm2, 3 faces, 2 edges
 OK    draft_roof_vent | Roof with a straight pipe | result solid, 254834.051721 mm3, 33484.149358 mm2, 10 faces, 16 edges
-NOTE  draft_roof_vent | Volume of roof and flue, together and shared 255886.328138 mm³, expected 255886.328561
+NOTE  draft_roof_vent | Volume of roof and flue, together and shared 255886.327562 mm³, expected 255886.327635
 EQUAL   draft_buckets | 5 solids, 33243.973698 mm3, 48922.285773 mm2
 EQUAL   draft_casting | 3 solids, 504000.000000 mm3, 88764.779716 mm2
 EQUAL   draft_door_stop | 4 solids, 195073.735191 mm3, 50712.665357 mm2

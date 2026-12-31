@@ -9,6 +9,9 @@ use std::f64::consts::TAU;
 
 /// The plane through three points: the first is the origin, the second lies on x.
 fn plane(points: [Vec3; 3]) -> Result<Frame> {
+    if !points.iter().all(|p| p.is_finite()) {
+        return Err(Error::refused("a point is infinite or not a number"));
+    }
     let (one, two) = (points[1] - points[0], points[2] - points[0]);
     let across = one.cross(two);
     let wide = one.length() * two.length();
@@ -57,6 +60,9 @@ impl Segment {
     /// The arc that leaves its first point in a direction and ends in another point. When that lies straight ahead it is a
     /// line.
     pub fn arc_from(start: Vec3, direction: Vec3, end: Vec3) -> Result<Segment> {
+        if !(start.is_finite() && end.is_finite()) {
+            return Err(Error::refused("an end of the arc is infinite or not a number"));
+        }
         let ahead = direction.unit().ok_or_else(|| Error::refused("the direction of the arc has no length"))?;
         let way = end - start;
         let across = way - ahead * way.dot(ahead);
@@ -72,6 +78,9 @@ impl Segment {
         };
         let radius = long * long / (2.0 * across.length());
         let frame = Frame { origin: start + inwards * radius, x: -inwards, y: ahead, z: ahead.cross(inwards) };
+        if !(radius.is_finite() && frame.origin.is_finite()) {
+            return Err(Error::refused("the circle of the arc is too large"));
+        }
         let curve = Curve::Circle { frame, radius };
         let end = curve.nearest(end).rem_euclid(TAU);
         Ok(Segment { curve, start: 0.0, end })

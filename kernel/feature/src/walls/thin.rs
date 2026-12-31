@@ -96,8 +96,8 @@ fn nearest_facets(
 ) -> Result<Option<Gap>> {
     let limit = least - 2.0 * DISTANCE - LIMIT;
     let smallest = |trees: &[Tree]| {
-        let all = trees.iter().flat_map(|a| two.trees.iter().map(move |b| a.gap(b)));
-        all.min_by(|a, b| a.distance.total_cmp(&b.distance)).filter(|gap| gap.distance < limit)
+        let all = trees.iter().flat_map(|a| two.trees.iter().filter_map(move |b| a.gap_within(b, limit)));
+        all.min_by(|a, b| a.distance.total_cmp(&b.distance))
     };
     let Some(gap) = smallest(&one.trees) else { return Ok(None) };
     if thin(&gap) {
@@ -169,8 +169,7 @@ fn nearest_facets(
     Ok(None)
 }
 
-/// Refuses a body parts of whose skin lie on each other or have passed each other: just below a facet there has to be
-/// material, and just above it none.
+/// Refuses a body parts of whose skin lie on each other or have passed each other.
 fn touches_itself(skin: &Moved, name: &impl Fn(usize) -> String) -> Result<()> {
     let mesh = &skin.body.mesh;
     if let Some(Crossing { triangles, place }) = crossing(mesh) {
@@ -180,6 +179,13 @@ fn touches_itself(skin: &Moved, name: &impl Fn(usize) -> String) -> Result<()> {
             at(place)
         )));
     }
+    touches(skin, name)
+}
+
+/// Refuses a body parts of whose skin lie on each other: just below a facet there has to be material, and just above it
+/// none.
+pub(super) fn touches(skin: &Moved, name: &dyn Fn(usize) -> String) -> Result<()> {
+    let mesh = &skin.body.mesh;
     let tree = Tree::new(mesh)?;
     // A surface body has no inside: there every face is asked for itself
     let mut faces = Vec::new();

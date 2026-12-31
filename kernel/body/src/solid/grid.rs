@@ -18,6 +18,7 @@ use super::beside::{Beside, exchange};
 use super::bounds::{Bounds, Tree};
 use super::cap::sink;
 use super::kiss::kiss;
+use super::poles;
 use super::refine::refine;
 use super::rim::match_rims;
 use super::ring::{self, Ring};
@@ -236,6 +237,13 @@ pub type Own = BTreeMap<u32, (usize, Vec<Bounds>)>;
 
 /// The bodies with common facets on their common round surfaces. `None` for a body that stays as it is.
 pub fn share(surfaces: &[Surface], bodies: &[&Mesh], tolerance: f64) -> Vec<Option<Mesh>> {
+    let turned = poles::turned(surfaces, bodies, tolerance);
+    let bodies: Vec<&Mesh> = turned.iter().zip(bodies).map(|(turned, body)| turned.as_ref().unwrap_or(body)).collect();
+    let made = share_turned(surfaces, &bodies, tolerance);
+    made.into_iter().zip(turned).map(|(made, turned)| made.or(turned)).collect()
+}
+
+fn share_turned(surfaces: &[Surface], bodies: &[&Mesh], tolerance: f64) -> Vec<Option<Mesh>> {
     let walls = walls(surfaces, bodies);
     let pairs = neighbours(&walls, tolerance);
     let besides: Vec<Beside> =

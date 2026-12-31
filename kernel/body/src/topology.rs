@@ -76,6 +76,10 @@ pub struct Measure {
 /// The faces, edges and corners. Lengths and areas are those of the exact surfaces and curves, not of the facets: right
 /// to about a millionth where the facets are as fine as they should be. An empty body has none of them.
 ///
+/// An edge has two faces, never more. Where a solid touches itself along a line, or two solids of one body touch each other
+/// there, four faces meet: that line is two edges, one for each pair of faces, or none where each of the walls runs smoothly
+/// through it. A face that something else touches along a line stays whole.
+///
 /// A body whose facets lie more than 0.01 mm beside their surface is `broken`, and so is a solid with a free border.
 pub fn topology(shapes: &Shapes, body: &Body) -> Result<Topology> {
     if body.mesh.triangles.is_empty() {

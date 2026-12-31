@@ -34,6 +34,7 @@ impl Look {
     /// Refused for a plane along which one looks, and for a curve that is not wholly before the viewer.
     pub fn throw(self, place: &Frame, curve: &Segment) -> Result<Vec<Segment>> {
         let screen = Screen::new(self.checked()?, place)?;
+        curve.check().map_err(Error::refused)?;
         let before = curve.to_spline().points.iter().all(|&p| screen.is_before(p));
         if !before {
             return Err(Error::refused("a curve reaches behind the place from which one looks"));

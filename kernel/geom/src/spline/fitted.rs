@@ -47,6 +47,9 @@ impl Spline {
     /// Refused: neighbours that lie on one another, a closed curve with a direction or with fewer than three points, and
     /// points at such uneven distances that no curve of this kind passes all of them.
     pub fn fitted(points: &[Vec3], closed: bool, ends: [Option<Vec3>; 2]) -> Result<Spline, &'static str> {
+        if !(points.iter().all(|p| p.is_finite()) && ends.iter().flatten().all(|way| way.is_finite())) {
+            return Err("a point or an end direction is infinite or not a number");
+        }
         if ends == [None, None] {
             return least(points, closed, [None, None]);
         }

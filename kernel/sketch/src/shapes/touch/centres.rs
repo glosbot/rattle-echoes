@@ -9,7 +9,7 @@
 //! line it is a parabola in the same way.
 
 use super::{Demand, Thing, things};
-use crate::plane::TOUCH;
+use crate::plane::{REACH, TOUCH};
 use crate::shapes::left;
 use geom::{Curve, Frame, Segment, Spline};
 use num::{Error, Result, Vec3};
@@ -26,7 +26,7 @@ use std::sync::Arc;
 /// Refused: twice the same thing, and other demands than [`Demand::Touches`] and [`Demand::Passes`]. Missing: ellipses
 /// and splines, beside which these curves have no formula.
 pub fn centres(one: &Demand, two: &Demand, reach: f64) -> Result<Vec<Segment>> {
-    if !(reach > TOUCH && reach.is_finite()) {
+    if !(reach > TOUCH && reach <= REACH) {
         return Err(Error::refused(format!("a curve cannot reach {reach} mm")));
     }
     let (things, z) = things(&[*one, *two])?;

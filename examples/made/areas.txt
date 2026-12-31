@@ -1,4 +1,4 @@
-OK    areas_stained_glass | Curves of the sketch | mark solid, 10744.882952 mm3, 26942.631987 mm2, 62 faces, 40 edges
+OK    areas_stained_glass | Curves of the sketch | mark solid, 10744.882951 mm3, 26942.632041 mm2, 62 faces, 40 edges
 OK    areas_stained_glass | Pane 1 | result solid, 1498.831277 mm3, 1250.694606 mm2, 4 faces, 6 edges
 OK    areas_stained_glass | Pane 2 | result solid, 2686.578287 mm3, 1893.501115 mm2, 4 faces, 6 edges
 OK    areas_stained_glass | Pane 3 | result solid, 11138.254952 mm3, 6586.414998 mm2, 4 faces, 6 edges
@@ -45,7 +45,7 @@ OK    areas_floor_plan | Bedroom 3 | result solid, 6678.000000 mm3, 9315.000000 
 OK    areas_floor_plan | Grass in the court | result solid, 4100.956510 mm3, 3657.288441 mm2, 3 faces, 2 edges
 OK    areas_floor_plan | Tree in the court | result solid, 5788.874997 mm3, 1788.070975 mm2, 3 faces, 2 edges
 OK    areas_floor_plan | Walls | result solid, 309098.530525 mm3, 136426.258125 mm2, 110 faces, 324 edges
-OK    areas_floor_plan | Glass of the court | result solid, 11592.476884 mm3, 13138.907289 mm2, 4 faces, 4 edges
+OK    areas_floor_plan | Glass of the court | result solid, 11592.476892 mm3, 13138.907288 mm2, 4 faces, 4 edges
 OK    areas_floor_plan | Windows | result solid, 64281.522069 mm3, 26981.923896 mm2, 54 faces, 108 edges
 NOTE  areas_floor_plan | Number of areas 37.000000 
 NOTE  areas_floor_plan | Ground of the house 58035.752040 mm², expected 58035.752040
@@ -73,11 +73,11 @@ OK    areas_lantern | Roof 15 | result solid, 1708.116777 mm3, 2376.641706 mm2, 
 OK    areas_lantern | Coloured pane 16 | result solid, 1462.857052 mm3, 2036.513194 mm2, 6 faces, 12 edges
 OK    areas_lantern | Pane 17 | result solid, 4469.650925 mm3, 5954.274014 mm2, 6 faces, 12 edges
 OK    areas_lantern | Roof 18 | result solid, 1708.116777 mm3, 2376.641706 mm2, 5 faces, 9 edges
-OK    areas_lantern | Frame | result solid, 33006.807316 mm3, 26858.407374 mm2, 69 faces, 204 edges
+OK    areas_lantern | Frame | result solid, 33006.807316 mm3, 26858.407373 mm2, 69 faces, 204 edges
 OK    areas_lantern | Floor | result solid, 4918.669314 mm3, 5287.871376 mm2, 8 faces, 18 edges
 OK    areas_lantern | Candle | result solid, 16725.839288 mm3, 3801.327111 mm2, 3 faces, 2 edges
 NOTE  areas_lantern | Glass and roof 37855.650159 mm², expected 37855.650159
-EQUAL   areas_floor_plan | 22 solids, 811850.175693 mm3, 399923.764826 mm2
-EQUAL   areas_lantern | 21 solids, 100495.135533 mm3, 98152.177506 mm2
+EQUAL   areas_floor_plan | 22 solids, 811850.175750 mm3, 399923.764783 mm2
+EQUAL   areas_lantern | 21 solids, 100495.135691 mm3, 98152.177508 mm2
 EQUAL   areas_pump_gasket | 5 solids, 600635.567618 mm3, 124212.854503 mm2
 EQUAL   areas_stained_glass | 32 solids, 536440.480986 mm3, 307135.379771 mm2

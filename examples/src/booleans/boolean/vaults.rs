@@ -147,8 +147,7 @@ fn shifted(stage: &mut Stage, body: &Body, by: Vec3) -> Result<Body> {
     echoes_kernel::moved(&mut stage.shapes, body, &echoes_kernel::Matrix { origin: by, ..Matrix::IDENTITY })
 }
 
-/// The one body of a list that has to hang together. What `join_sheets` leaves of the corners where the arches start,
-/// bodies of no area, is left out, see `made/faults/boolean.md`.
+/// The one body of a list that has to hang together. Bodies of no area would be left out.
 fn one(stage: &Stage, all: Vec<Body>) -> Result<Body> {
     let mut real = Vec::new();
     for body in all {

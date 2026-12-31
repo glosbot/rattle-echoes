@@ -5,8 +5,10 @@
 
 mod brick_wall;
 mod composite;
+mod concrete;
 mod foam;
 mod honeycomb;
+mod trivet;
 
 use crate::Stage;
 use crate::draw::together;
@@ -16,10 +18,12 @@ use echoes_kernel::{
 };
 
 pub(super) const ABOUT: &str = "Takes solids that touch and gives every pair of neighbours one common face with the \
-                                same edges and the same net of triangles, as a simulation needs it.";
+                                same edges and the same net of triangles, as a simulation needs it. Or cuts one solid \
+                                so that copies of it fit to each other without a gap: what sticks out on one side \
+                                comes in on the other.";
 
 pub(super) const EXAMPLES: &[crate::Example] =
-    &[brick_wall::EXAMPLE, honeycomb::EXAMPLE, foam::EXAMPLE, composite::EXAMPLE];
+    &[brick_wall::EXAMPLE, honeycomb::EXAMPLE, foam::EXAMPLE, composite::EXAMPLE, concrete::EXAMPLE, trivet::EXAMPLE];
 
 /// How far a drawn common face stands in front of the face of the neighbour, so that it is seen.
 const LIFT: f64 = 0.05;

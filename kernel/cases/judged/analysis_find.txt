@@ -1,0 +1,283 @@
+# Written by judges/judge.py on 2026-12-30. Do not change it by hand.
+operation analysis_find
+about Find: holes, bosses, roundings, bevels, pockets and ribs of a part, from its faces alone.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case through_hole
+why A hole right through a plate: one wall, both ends open.
+param d 8
+kind numbers
+cannot openscad OpenSCAD has no faces to ask
+value opencascade holes 0 1.0
+value opencascade diameter 0 8.0
+value opencascade depth 0 10.0
+value opencascade wall 0 251.32741228718345
+value formula depth 0 10.0
+value formula wall 0 251.32741228718345
+end
+case blind_hole
+why A flat floor closes one end.
+param d 6
+param depth 7
+kind numbers
+cannot openscad OpenSCAD has no faces to ask
+value opencascade holes 0 1.0
+value opencascade diameter 0 6.0
+value opencascade depth 0 7.0
+value opencascade wall 0 131.94689145077132
+value opencascade floor 0 28.274333882308145
+value formula wall 0 131.94689145077132
+value formula floor 0 28.274333882308138
+end
+case drill_point
+why A drill point of 118 degrees under the wall.
+param d 6
+param depth 7
+param tip 118
+kind numbers
+cannot openscad OpenSCAD has no faces to ask
+value opencascade holes 0 1.0
+value opencascade depth 0 8.80258185708268
+value opencascade tip 0 118.00000000000001
+value opencascade wall 0 131.94689145077132
+value opencascade point 0 32.98578219111767
+value formula depth 0 8.80258185708268
+value formula tip 0 118.0
+end
+case counterbore
+why A wider cylinder with a flat step.
+param d 5
+param bore 10
+param sunk 4
+kind numbers
+cannot openscad OpenSCAD has no faces to ask
+value opencascade holes 0 1.0
+value opencascade diameter 0 5.0
+value opencascade mouth 0 10.0
+value opencascade sunk 0 4.0
+value opencascade depth 0 10.0
+value formula depth 0 10.0
+end
+case countersink
+why A countersink of 90 degrees is a bevel too.
+param d 6
+param head 10
+param angle 90
+kind numbers
+cannot openscad OpenSCAD has no faces to ask
+value opencascade holes 0 1.0
+value opencascade mouth 0 10.0
+value opencascade angle 0 89.99999999999999
+value opencascade sunk 0 2.0000000000000004
+value opencascade bevels 0 1.0
+value opencascade width 0 2.8284271247461903
+value opencascade cone 0 71.08612701053386
+value formula sunk 0 2.0
+value formula width 0 2.8284271247461903
+end
+case slanted_mouth
+why The mouth lies on a slanted face: the depth counts on the axis.
+param d 6
+kind numbers
+cannot openscad OpenSCAD has no faces to ask
+value opencascade holes 0 1.0
+value opencascade diameter 0 6.0
+value opencascade depth 0 20.00000001006112
+value opencascade wall 0 376.99111862042287
+value formula depth 0 20.0
+value formula wall 0 376.99111843077515
+end
+case crossed_holes
+why A wide bore cuts the wall of a narrow hole apart: two holes, not three.
+param d 6
+param wide 10
+kind numbers
+cannot openscad OpenSCAD has no faces to ask
+value opencascade holes 0 2.0
+value opencascade narrow 0 6.0
+value opencascade wide 0 10.0
+value opencascade narrow_area 0 395.3169128211939
+value opencascade wide_area 0 882.9589549842997
+value formula holes 0 2.0
+end
+case two_lugs
+why One pin hole through both arms of a fork: two holes on one axis.
+param d 8
+kind numbers
+cannot openscad OpenSCAD has no faces to ask
+value opencascade holes 0 2.0
+value opencascade aligned 0 1.0
+value opencascade diameter 0 8.0
+value opencascade depth 0 10.0
+value opencascade wall 0 502.6548245743669
+value formula holes 0 2.0
+value formula depth 0 10.0
+value formula wall 0 502.6548245743669
+end
+case boss_with_hole
+why A pin on a plate with a blind hole in it.
+param d 8
+param high 12
+param bore 4
+kind numbers
+cannot openscad OpenSCAD has no faces to ask
+value opencascade bosses 0 1.0
+value opencascade holes 0 1.0
+value opencascade diameter 0 8.0
+value opencascade height 0 12.0
+value opencascade bore 0 4.0
+value opencascade depth 0 8.0
+value formula height 0 12.0
+value formula depth 0 8.0
+end
+case rounded_box
+why Twelve edges and eight corners are one chain.
+param size 30 20 10
+param r 2
+kind numbers
+cannot openscad OpenSCAD has no faces to ask
+value opencascade chains 0 1.0
+value opencascade pieces 0 20.0
+value opencascade radius 0 2.0
+value opencascade length 0 192.0
+value opencascade area 0 653.451271946677
+value formula pieces 0 20.0
+value formula length 0 192.0
+value formula area 0 653.451271946677
+end
+case rounded_rim
+why The rim of a hole rounded: part of the hole and a rounding.
+param d 10
+param r 2
+kind numbers
+cannot openscad OpenSCAD has no faces to ask
+value opencascade holes 0 1.0
+value opencascade chains 0 1.0
+value opencascade radius 0 2.0
+value opencascade area 0 113.04172038653266
+value opencascade diameter 0 10.0
+value formula radius 0 2.0
+value formula area 0 113.04172038653266
+end
+case chamfered_box
+why All twelve edges bevelled, triangles in the corners.
+param size 30 20 10
+param c 1.5
+kind numbers
+cannot openscad OpenSCAD has no faces to ask
+value opencascade bevels 0 12.0
+value opencascade width 0 2.121320343559643
+value opencascade area 0 432.7493500861671
+value formula bevels 0 12.0
+value formula width 0 2.121320343559643
+end
+case slot
+why A slot with round ends is a pocket and no hole.
+param r 4
+param depth 4
+kind numbers
+cannot openscad OpenSCAD has no faces to ask
+value opencascade holes 0 0.0
+value opencascade pockets 0 1.0
+value opencascade depth 0 4.0
+value opencascade opening 0 210.2654824574367
+value opencascade corner 0 4.0
+value opencascade chains 0 2.0
+value formula opening 0 210.2654824574367
+end
+case nested_pockets
+why A pocket in the floor of another one.
+param outer 8
+param inner 14
+kind numbers
+cannot openscad OpenSCAD has no faces to ask
+value opencascade pockets 0 2.0
+value opencascade deep 0 6.0
+value opencascade shallow 0 8.0
+value opencascade small 0 399.99999999999994
+value opencascade large 0 2000.0
+value formula deep 0 6.0
+value formula shallow 0 8.0
+value formula small 0 400.0
+value formula large 0 2000.0
+end
+case window
+why A rectangular window right through: a pocket without floor.
+param a 20
+param b 12
+param thick 6
+kind numbers
+cannot openscad OpenSCAD has no faces to ask
+value opencascade pockets 0 1.0
+value opencascade through 0 1.0
+value opencascade depth 0 6.0
+value opencascade opening 0 240.0
+value opencascade walls 0 384.0
+value formula walls 0 384.0
+end
+case rib
+why A thin plate standing on another.
+param long 30
+param thick 2
+param high 10
+kind numbers
+cannot openscad OpenSCAD has no faces to ask
+value opencascade ribs 0 1.0
+value opencascade thickness 0 2.0
+value opencascade height 0 9.999999999999998
+value opencascade length 0 30.0
+value formula thickness 0 2.0
+value formula height 0 10.0
+end
+case grid_of_holes
+why Six equal holes in two rows of three.
+param dx 10
+param dy 15
+kind numbers
+cannot openscad OpenSCAD has no faces to ask
+value opencascade holes 0 6.0
+value opencascade groups 0 1.0
+value opencascade across 0 3.0
+value opencascade down 0 2.0
+value opencascade dx 0 10.0
+value opencascade dy 0 15.0
+value opencascade wall 0 753.9822368615503
+value formula wall 0 753.9822368615503
+end
+case bolt_circle
+why Five holes evenly on a circle.
+param r 12
+param n 5
+kind numbers
+cannot openscad OpenSCAD has no faces to ask
+value opencascade holes 0 5.0
+value opencascade count 0 5.0
+value opencascade radius 0 12.0
+value formula radius 0 12.0
+end
+case ball_end
+why A hole that ends in half a ball.
+param d 6
+kind numbers
+cannot openscad OpenSCAD has no faces to ask
+value opencascade holes 0 1.0
+value opencascade depth 0 9.0
+value opencascade ball 0 6.0
+value opencascade area 0 169.64600329384882
+value formula depth 0 9.0
+value formula area 0 169.64600329384882
+end
+case plain_block
+why A block has no feature at all.
+param size 10 20 30
+kind numbers
+cannot openscad OpenSCAD has no faces to ask
+value opencascade holes 0 0.0
+value opencascade bosses 0 0.0
+value opencascade chains 0 0.0
+value opencascade bevels 0 0.0
+value opencascade pockets 0 0.0
+value opencascade ribs 0 0.0
+value opencascade plain 0 6.0
+value formula plain 0 6.0
+end

@@ -4,11 +4,23 @@
 //! Round edges.
 
 mod bracket;
+mod cheese;
 mod controller;
 mod cross_handle;
 mod dial;
+mod fence;
+mod lever;
+mod log_wedge;
+mod pan_lid;
+mod pen_stand;
+mod power_bank;
+mod recorder;
+mod remote;
 mod soap_dish;
+mod stop_bar;
 mod tab_lid;
+mod wall_tray;
+mod wrist_rest;
 
 use crate::Example;
 use echoes_kernel::{
@@ -27,6 +39,18 @@ pub(super) const EXAMPLES: &[Example] = &[
     cross_handle::EXAMPLE,
     dial::EXAMPLE,
     tab_lid::EXAMPLE,
+    pen_stand::EXAMPLE,
+    wrist_rest::EXAMPLE,
+    recorder::EXAMPLE,
+    fence::EXAMPLE,
+    lever::EXAMPLE,
+    cheese::EXAMPLE,
+    power_bank::EXAMPLE,
+    remote::EXAMPLE,
+    stop_bar::EXAMPLE,
+    pan_lid::EXAMPLE,
+    wall_tray::EXAMPLE,
+    log_wedge::EXAMPLE,
 ];
 
 /// The edges whose middle this function chooses.

@@ -37,7 +37,7 @@ NOTE  check_inspection | Spacer: bad edges 0.000000 , expected 0.000000
 NOTE  check_inspection | Parts with a red lamp 3.000000 
 OK    check_heat_sink | Heat sink as drawn | result solid, 72128.000000 mm3, 31696.000000 mm2, 34 faces, 96 edges
 OK    check_heat_sink | Heat sink from the file | result solid, 72128.000000 mm3, 31696.000000 mm2, 34 faces, 96 edges
-OK    check_heat_sink | Edges astray | result solid, 490.601729 mm3, 1105.494242 mm2, 9 faces, 6 edges
+OK    check_heat_sink | Edges astray | result solid, 490.601729 mm3, 1105.494257 mm2, 9 faces, 6 edges
 OK    check_heat_sink | As drawn: post | result solid, 122.145122 mm3, 156.074323 mm2, 3 faces, 2 edges
 OK    check_heat_sink | As drawn: green lamp | result solid, 904.778684 mm3, 452.389342 mm2, 1 faces, 0 edges
 OK    check_heat_sink | From the file: post | result solid, 122.145122 mm3, 156.074323 mm2, 3 faces, 2 edges
@@ -46,6 +46,77 @@ NOTE  check_heat_sink | Edges astray as drawn 0.000000 , expected 0.000000
 NOTE  check_heat_sink | Edges astray from the file 3.000000 , expected 3.000000
 NOTE  check_heat_sink | Straight way from end to end of the found edges 168.000000 mm, expected 168.000000
 NOTE  check_heat_sink | Length of the stored curves 192.794308 mm
+OK    check_gearbox_cover | Cover as drawn | result solid, 98443.007555 mm3, 30534.291494 mm2, 18 faces, 32 edges
+OK    check_gearbox_cover | Cover from the file (a skin with faults) | result surface, 0.000000 mm3, 29629.452810 mm2, 22 faces, 47 edges
+OK    check_gearbox_cover | Open borders | result solid, 1023.280584 mm3, 1705.467641 mm2, 2 faces, 0 edges
+OK    check_gearbox_cover | Short edges | result solid, 339.292007 mm3, 339.292007 mm2, 3 faces, 0 edges
+OK    check_gearbox_cover | Sliver face, lifted out | result solid, 400.238904 mm3, 1149.697248 mm2, 6 faces, 4 edges
+OK    check_gearbox_cover | Sliver face, lifted out: where they are | mark solid, 4.241150 mm3, 56.831411 mm2, 6 faces, 4 edges
+OK    check_gearbox_cover | As drawn: post | result solid, 122.145122 mm3, 156.074323 mm2, 3 faces, 2 edges
+OK    check_gearbox_cover | As drawn: green lamp | result solid, 904.778684 mm3, 452.389342 mm2, 1 faces, 0 edges
+OK    check_gearbox_cover | From the file: post | result solid, 122.145122 mm3, 156.074323 mm2, 3 faces, 2 edges
+OK    check_gearbox_cover | From the file: red lamp | result solid, 904.778684 mm3, 452.389342 mm2, 1 faces, 0 edges
+NOTE  check_gearbox_cover | Open borders 2.000000 , expected 2.000000
+NOTE  check_gearbox_cover | Length of the open borders 226.194671 mm, expected 226.194671
+NOTE  check_gearbox_cover | Narrow faces 4.000000 , expected 4.000000
+NOTE  check_gearbox_cover | Short edges 11.000000 , expected 11.000000
+NOTE  check_gearbox_cover | Faces far longer than wide 1.000000 , expected 1.000000
+NOTE  check_gearbox_cover | Narrowest face 0.004000 mm, expected 0.004000
+NOTE  check_gearbox_cover | Shortest edge 0.006000 mm, expected 0.006000
+NOTE  check_gearbox_cover | Weak places of the cover as drawn 0.000000 , expected 0.000000
+OK    check_bottle | Closed bottle | result solid, 103893.524795 mm3, 12404.230951 mm2, 6 faces, 5 edges
+OK    check_bottle | Bottle skin as it came | result surface, 0.000000 mm3, 11737.079593 mm2, 6 faces, 21 edges
+OK    check_bottle | Open borders | result solid, 648.071378 mm3, 1684.518263 mm2, 48 faces, 32 edges
+OK    check_bottle | Closed: post | result solid, 122.145122 mm3, 156.074323 mm2, 3 faces, 2 edges
+OK    check_bottle | Closed: green lamp | result solid, 904.778684 mm3, 452.389342 mm2, 1 faces, 0 edges
+OK    check_bottle | Skin: post | result solid, 122.145122 mm3, 156.074323 mm2, 3 faces, 2 edges
+OK    check_bottle | Skin: red lamp | result solid, 904.778684 mm3, 452.389342 mm2, 1 faces, 0 edges
+NOTE  check_bottle | Open borders 2.000000 , expected 2.000000
+NOTE  check_bottle | Length around the open seam 241.699112 mm, expected 241.699112
+NOTE  check_bottle | Length around the missing patch, on the skin 80.625148 mm
+NOTE  check_bottle | Length around the missing patch, on the cut body 80.624343 mm, expected 80.624343
+NOTE  check_bottle | Weak places beside the borders 0.000000 , expected 0.000000
+NOTE  check_bottle | Weak places of the closed bottle 0.000000 , expected 0.000000
+OK    check_bracket_slivers | Bracket drawn right | result solid, 86081.274605 mm3, 18259.185789 mm2, 14 faces, 34 edges
+OK    check_bracket_slivers | Bracket with the hair left standing | result surface, 0.000000 mm3, 19123.185789 mm2, 18 faces, 46 edges
+OK    check_bracket_slivers | Narrow faces, lifted out | result solid, 221.670778 mm3, 645.660122 mm2, 12 faces, 8 edges
+OK    check_bracket_slivers | Narrow faces, lifted out: where they are | mark solid, 5.089380 mm3, 68.423888 mm2, 12 faces, 8 edges
+OK    check_bracket_slivers | Drawn right: post | result solid, 122.145122 mm3, 156.074323 mm2, 3 faces, 2 edges
+OK    check_bracket_slivers | Drawn right: green lamp | result solid, 904.778684 mm3, 452.389342 mm2, 1 faces, 0 edges
+OK    check_bracket_slivers | With the hair: post | result solid, 122.145122 mm3, 156.074323 mm2, 3 faces, 2 edges
+OK    check_bracket_slivers | With the hair: red lamp | result solid, 904.778684 mm3, 452.389342 mm2, 1 faces, 0 edges
+NOTE  check_bracket_slivers | Faces narrower than 0.01 mm 2.000000 , expected 2.000000
+NOTE  check_bracket_slivers | Edges shorter than 0.01 mm 4.000000 , expected 4.000000
+NOTE  check_bracket_slivers | Narrowest face 0.005000 mm, expected 0.005000
+NOTE  check_bracket_slivers | Shortest edge 0.005000 mm, expected 0.005000
+NOTE  check_bracket_slivers | Walls thinner than 0.01 mm: faces on each other 2.000000 , expected 2.000000
+NOTE  check_bracket_slivers | Weak places in all 12.000000 
+NOTE  check_bracket_slivers | Weak places of the bracket drawn right 0.000000 , expected 0.000000
+OK    check_pipe_run | Plate | result solid, 221760.000000 mm3, 78864.000000 mm2, 6 faces, 12 edges
+OK    check_pipe_run | Saddles | result solid, 24728.495921 mm3, 10374.584013 mm2, 48 faces, 108 edges
+OK    check_pipe_run | Crossover | result solid, 32991.471373 mm3, 11223.351795 mm2, 21 faces, 20 edges
+OK    check_pipe_run | Line 1 | result solid, 11762.122895 mm3, 4146.902303 mm2, 3 faces, 2 edges
+OK    check_pipe_run | Line 1: post | result solid, 70.685835 mm3, 108.384947 mm2, 3 faces, 2 edges
+OK    check_pipe_run | Line 1: green lamp | result solid, 523.598776 mm3, 314.159265 mm2, 1 faces, 0 edges
+OK    check_pipe_run | Line 2 | result solid, 11762.122895 mm3, 4146.902303 mm2, 3 faces, 2 edges
+OK    check_pipe_run | Line 2: post | result solid, 70.685835 mm3, 108.384947 mm2, 3 faces, 2 edges
+OK    check_pipe_run | Line 2: green lamp | result solid, 523.598776 mm3, 314.159265 mm2, 1 faces, 0 edges
+OK    check_pipe_run | Line 3 | result solid, 11762.122895 mm3, 4146.902303 mm2, 3 faces, 2 edges
+OK    check_pipe_run | Line 3: post | result solid, 70.685835 mm3, 108.384947 mm2, 3 faces, 2 edges
+OK    check_pipe_run | Line 3: red lamp | result solid, 523.598776 mm3, 314.159265 mm2, 1 faces, 0 edges
+OK    check_pipe_run | Line 3: where it crosses | result solid, 211.735287 mm3, 352.892155 mm2, 1 faces, 0 edges
+OK    check_pipe_run | Line 3: the crossing, lifted out | result solid, 211.735287 mm3, 352.892155 mm2, 1 faces, 0 edges
+OK    check_pipe_run | Line 3: way of the copy | result solid, 32.986723 mm3, 133.517688 mm2, 3 faces, 2 edges
+OK    check_pipe_run | Line 3: named place | result solid, 113.097336 mm3, 113.097336 mm2, 1 faces, 0 edges
+NOTE  check_pipe_run | Line 1: length of the crossing 0.000000 mm
+NOTE  check_pipe_run | Line 2: length of the crossing 0.000000 mm
+NOTE  check_pipe_run | Line 3: length of the crossing 46.799550 mm
+NOTE  check_pipe_run | Line 3: length of the exact curve 46.803773 mm, expected 46.803773
+NOTE  check_pipe_run | Lines that the crossover runs through 1.000000 , expected 1.000000
+EQUAL   check_bottle | 21 solids, 106595.443786 mm3, 15305.676544 mm2
+EQUAL   check_bracket_slivers | 9 solids, 88356.792996 mm3, 20121.773242 mm2
+EQUAL   check_gearbox_cover | 12 solids, 102259.666663 mm3, 34945.675719 mm2
 EQUAL   check_heat_sink | 9 solids, 146800.449378 mm3, 65714.421561 mm2
 EQUAL   check_inspection | 27 solids, 95584.477691 mm3, 64739.366038 mm2
+EQUAL   check_pipe_run | 21 solids, 317118.744762 mm3, 115122.674663 mm2
 EQUAL   check_toolbox | 17 solids, 200854.681552 mm3, 27261.098951 mm2

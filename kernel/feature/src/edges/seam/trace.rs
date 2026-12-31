@@ -5,6 +5,7 @@
 
 use super::super::{SAME, missing};
 use super::ball::{Place, Side, settle};
+use super::bevelled;
 use super::law::Law;
 use super::roll::{STEP, Way, reach};
 use geom::{Curve, Segment, Spline};
@@ -131,6 +132,10 @@ impl<'a, 'b> Rolling<'a, 'b> {
     pub fn beside(&mut self, p: Vec3) -> Option<Place> {
         let far = |place: &&Place| (place.centre - p).length();
         let mut place = *self.places.iter().min_by(|a, b| far(a).total_cmp(&far(b)))?;
+        if let Some(law) = self.way.ring.law.as_ref().filter(|law| law.bevel.is_some()) {
+            let at = law.square(place.at, |_| Some(p))?;
+            return law.ball(&mut self.sides, place.centre, at, self.way.ring.sign());
+        }
         if let Some(law) = &self.way.ring.law {
             let (sides, sign) = (&mut self.sides, self.way.ring.sign());
             let mut guess = place.centre;
@@ -160,6 +165,13 @@ impl<'a, 'b> Rolling<'a, 'b> {
         let away = p - place.centre;
         let (off, out) = (away.length() - place.radius, away.unit()?);
         let Some(law) = &self.way.ring.law else { return Some((off, out)) };
+        if law.bevel.is_some() {
+            // The bevel beside a place that moves along the way changes too
+            let step = 1e-4 * place.radius;
+            let next = law.ball(&mut self.sides, place.centre, place.at + step, self.way.ring.sign())?;
+            let ((off, out), (then, _)) = (bevelled::gap(&place, p)?, bevelled::gap(&next, p)?);
+            return Some((off, out + law.at(place.at)?.1 * ((then - off) / step)));
+        }
         // When the place moves along the way, the ball beside it changes too
         let step = 1e-4 * place.radius;
         let next = law.ball(&mut self.sides, place.centre, place.at + step, self.way.ring.sign())?;
@@ -210,7 +222,8 @@ impl<'a, 'b> Rolling<'a, 'b> {
     fn end_on(&mut self, law: &Law, needed: &[Place]) -> Result<()> {
         const MOST: usize = 1000;
         let start = self.places[0].at;
-        let sign = law.sign(start, self.along).ok_or_else(|| Error::broken("an edge stands still"))?;
+        // The way of the last place, compared with the edge there: between the start and the end it may turn far
+        let sign = law.sign(self.last()?.at, self.along).ok_or_else(|| Error::broken("an edge stands still"))?;
         let walked = |place: &Place| law.walked(start, place.at, sign);
         let Some(end) = needed.iter().max_by(|a, b| walked(a).total_cmp(&walked(b))) else { return Ok(()) };
         for _ in 0..MOST {

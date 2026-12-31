@@ -14,7 +14,7 @@
 //! Two surfaces that touch in a straight line are done in `beside`, those that are almost one in `ring`, a ball in a
 //! plane in `cap`.
 
-use super::bounds::Bounds;
+use super::bounds::{Bounds, Tree};
 use super::crescent::crescent;
 use super::faces::Faces;
 use super::sheet::{Change, Sheet};
@@ -40,6 +40,12 @@ pub fn kiss(bodies: &[&Mesh], made: &mut [Option<Mesh>], walls: &[Wall], pairs: 
     let mut faces: Vec<Option<Faces>> = bodies.iter().map(|_| None).collect();
     let mut changes = vec![0; bodies.len()];
     let mut seen = vec![None; wanted.len()];
+    let middle = |wall: &Wall| match wall.surface {
+        Surface::Sphere { frame, .. } => Some(Bounds::of(&[frame.origin]).grown(4.0 * tolerance)),
+        _ => None,
+    };
+    let balls = (0..).zip(walls).filter_map(|(i, wall)| middle(wall).map(|place| (i, place)));
+    let balls = Tree::new(balls.collect());
     for _ in 0..3 {
         for (&[a, b], seen) in wanted.iter().zip(&mut seen) {
             if *seen == Some([changes[a.body], changes[b.body]]) {
@@ -50,7 +56,18 @@ pub fn kiss(bodies: &[&Mesh], made: &mut [Option<Mesh>], walls: &[Wall], pairs: 
                 faces[wall.body].get_or_insert_with(|| Faces::new(mesh));
             }
             let (Some(one), Some(two)) = (&faces[a.body], &faces[b.body]) else { continue };
-            let found = touch(both, [one, two], [a, b], tolerance);
+            let joint = |crossing: Vec3| {
+                let mut found = Vec::new();
+                balls.find(&Bounds::of(&[crossing]), &mut found);
+                if found.is_empty() {
+                    Joint::Bare
+                } else if found.iter().all(|&i| [a.body, b.body].contains(&walls[i as usize].body)) {
+                    Joint::Ball
+                } else {
+                    Joint::Loose
+                }
+            };
+            let found = touch(both, [one, two], [a, b], joint, tolerance);
             for (wall, change) in [a, b].into_iter().zip(found) {
                 if let Some(change) = change {
                     change.apply(made[wall.body].get_or_insert_with(|| bodies[wall.body].clone()));
@@ -78,8 +95,25 @@ fn is_meant(a: &Wall, b: &Wall) -> bool {
     is_known(a.surface) && is_known(b.surface) && !(is_flat(a) && is_flat(b))
 }
 
-/// What becomes of the two faces.
-fn touch(meshes: [&Mesh; 2], faces: [&Faces; 2], walls: [&Wall; 2], tolerance: f64) -> [Option<Change>; 2] {
+/// What lies in the crossing of two rods of one size.
+#[derive(Clone, Copy, PartialEq)]
+enum Joint {
+    /// No ball. Two roundings that meet are such rods, and their own borders have all the corners that they need.
+    Bare,
+    /// A ball that belongs to one of the two bodies: the joint of a bent wire.
+    Ball,
+    /// A ball of a third body. It would have to get everything that the rods get, and does not always.
+    Loose,
+}
+
+/// What becomes of the two faces. `joint` tells what lies in the crossing of two rods.
+fn touch(
+    meshes: [&Mesh; 2],
+    faces: [&Faces; 2],
+    walls: [&Wall; 2],
+    joint: impl Fn(Vec3) -> Joint,
+    tolerance: f64,
+) -> [Option<Change>; 2] {
     let [a, b] = walls;
     let margin = margin(a, b, tolerance);
     let is_flat = |wall: &Wall| matches!(wall.surface, Surface::Plane { .. });
@@ -93,11 +127,20 @@ fn touch(meshes: [&Mesh; 2], faces: [&Faces; 2], walls: [&Wall; 2], tolerance: f
     let (mut circles, mut has_middle) = if is_straight(a) && (is_plane || is_straight(b)) {
         (Vec::new(), false)
     } else {
-        circles(a.surface, b.surface, margin, tolerance)
+        // An edge that runs along the other surface gives that the same edge, however steep they cross.
+        let is_edge = |frame: &Frame, r: f64| {
+            let on = |p: Vec3| {
+                let p = frame.local(p);
+                p.z.abs() <= 2.0 * tolerance && (p.x.hypot(p.y) - r).abs() <= 2.0 * tolerance
+            };
+            walls.iter().any(|wall| wall.sides().any(|side| side.into_iter().all(on)))
+        };
+        circles(a.surface, b.surface, margin, tolerance, is_edge)
     };
     if circles.is_empty() && !is_plane {
-        circles.extend(dent(a.surface, b.surface, margin, tolerance));
-        has_middle = true;
+        circles.extend(dent(a.surface, b.surface, &joint, margin, tolerance));
+        // With the ellipses of two rods there are more
+        has_middle = circles.len() <= 2;
     }
     if circles.is_empty() {
         let find = |i: usize| {
@@ -112,8 +155,16 @@ fn touch(meshes: [&Mesh; 2], faces: [&Faces; 2], walls: [&Wall; 2], tolerance: f
         circles = find(0).or_else(|| find(1)).unwrap_or_default();
         has_middle = true;
     }
+    // Two rods and the ball between them meet in two points, which lie on the borders of all three faces
+    let is_ball = |wall: &Wall| matches!(wall.surface, Surface::Sphere { .. });
+    let is_joint = is_ball(a) || is_ball(b) || {
+        let touch = [circles.first(), circles.get(1)];
+        matches!(touch, [Some(Circle::Line(p)), Some(Circle::Line(q))]
+            if p.len() == 1 && q.len() == 1 && joint((p[0] + q[0]) * 0.5) != Joint::Bare)
+    };
     let own = [0, 1].map(|i| {
-        if is_plane || is_straight(a) && is_straight(b) {
+        // The rods have to agree about the corners around these points, too
+        if is_plane || is_straight(a) && is_straight(b) && !is_joint {
             return Vec::new();
         }
         near(meshes[i], faces[i], walls[i], walls[1 - i], margin, tolerance)
@@ -138,7 +189,10 @@ fn touch(meshes: [&Mesh; 2], faces: [&Faces; 2], walls: [&Wall; 2], tolerance: f
         let mut last: Vec<Option<[u32; 2]>> = Vec::new();
         for &(p, is_end) in &points {
             let [p, q] = [&one, &two].map(|sheet| if is_end { p } else { sheet.foot(p, tolerance) });
-            let add = |sheet: &mut Sheet, p| if is_end { sheet.add_also_at_the_end(p) } else { sheet.add(p) };
+            let add = |sheet: &mut Sheet, p| {
+                let inside = if is_end { None } else { sheet.add(p) };
+                if is_end || is_joint { inside.or_else(|| sheet.add_also_at_the_end(p)) } else { inside }
+            };
             let corners = [add(&mut one, p), if is_plane { None } else { add(&mut two, q) }];
             last.push(match corners {
                 [Some(i), Some(j)] => {
@@ -336,6 +390,11 @@ pub fn roundness(surface: &Surface, p: Vec3) -> f64 {
     }
 }
 
+/// The angle between two corners on a circle whose edges are as far beside it as facets may be.
+fn round_step(radius: f64) -> f64 {
+    (2.0 * (1.0 - (geom::DISTANCE / radius).min(1.0)).acos()).min(TAU / LEAST)
+}
+
 /// A circle around the common axis of two surfaces, or a point on the axis; or any line on both surfaces.
 enum Circle {
     Round { frame: Frame, radius: f64 },
@@ -354,7 +413,7 @@ impl Circle {
         if r <= 10.0 * tolerance {
             return vec![(frame.origin, false)];
         }
-        let step = (2.0 * (1.0 - (geom::DISTANCE / r).min(1.0)).acos()).min(TAU / LEAST);
+        let step = round_step(r);
         let angle = |p: Vec3| {
             let local = frame.local(p);
             local.y.atan2(local.x)
@@ -466,9 +525,15 @@ fn outline(surface: &Surface, frame: &Frame, size: f64, tolerance: f64) -> Optio
 }
 
 /// The circles in which two surfaces with a common axis touch, or cross at a small angle: the place where they are
-/// deepest, unless that is out of reach, and the borders. And whether the first
-/// one is that place.
-fn circles(a: &Surface, b: &Surface, margin: f64, tolerance: f64) -> (Vec<Circle>, bool) {
+/// deepest, unless that is out of reach, and the borders. Of those in which they cross at another angle the ones for
+/// which `is_edge` says that one of the faces has an edge there. And whether the first one is the deepest place.
+fn circles(
+    a: &Surface,
+    b: &Surface,
+    margin: f64,
+    tolerance: f64,
+    is_edge: impl Fn(&Frame, f64) -> bool,
+) -> (Vec<Circle>, bool) {
     let nothing = (Vec::new(), false);
     let (one, two) = (axis(a), axis(b));
     let frame = match (one, two) {
@@ -515,17 +580,20 @@ fn circles(a: &Surface, b: &Surface, margin: f64, tolerance: f64) -> (Vec<Circle
         }
         _ => return nothing,
     };
-    if deep < -2.0 * tolerance || deep > margin && turn < SHALLOW {
+    if deep < -2.0 * tolerance {
         return nothing;
     }
+    let is_steep = deep > margin && turn < SHALLOW;
     let mut places = if deep > margin { Vec::new() } else { vec![at] };
     if deep > 4.0 * tolerance {
         places.extend(borders);
     }
     let circle = |place: Vec2| -> Option<Circle> {
         let origin = frame.point(Vec3::new(0.0, 0.0, place.y));
-        let circle = Circle::Round { frame: Frame::new(origin, frame.z, frame.x)?, radius: place.x };
-        if place.x < -10.0 * tolerance { None } else { Some(circle) }
+        let own = Frame::new(origin, frame.z, frame.x)?;
+        let is_none =
+            place.x < -10.0 * tolerance || is_steep && !(place.x > 10.0 * tolerance && is_edge(&own, place.x));
+        if is_none { None } else { Some(Circle::Round { frame: own, radius: place.x }) }
     };
     (places.into_iter().filter_map(circle).collect(), deep <= margin)
 }
@@ -544,7 +612,7 @@ fn band(
 
 /// Where two surfaces without a common axis go into each other by less than `margin`: the deepest place, and the closed
 /// line around it in which they cross. A ball is known for that, and two rods across each other.
-fn dent(a: &Surface, b: &Surface, margin: f64, tolerance: f64) -> Vec<Circle> {
+fn dent(a: &Surface, b: &Surface, joint: impl Fn(Vec3) -> Joint, margin: f64, tolerance: f64) -> Vec<Circle> {
     let deepest = |ball: &Surface, other: &Surface| -> Option<Vec3> {
         let Surface::Sphere { frame, radius } = ball else { return None };
         let foot = other.nearest(frame.origin);
@@ -560,7 +628,22 @@ fn dent(a: &Surface, b: &Surface, margin: f64, tolerance: f64) -> Vec<Circle> {
             && way.dot(up).abs() + (r - s).abs() <= 4.0 * tolerance
         {
             let on = one.origin + one.z * (way.cross(two.z).dot(across) / across.dot(across));
-            return [*r, -r].map(|height| Circle::Line(vec![on + up * height])).into();
+            let mut found = Vec::from([*r, -r].map(|height| Circle::Line(vec![on + up * height])));
+            // At a small angle also the two ellipses in which they cross. They lie in the planes between the axes.
+            let same_way = if one.z.dot(two.z) < 0.0 { -two.z } else { two.z };
+            if let [Some(along), Some(aside)] = [one.z + same_way, one.z - same_way].map(|way| way.unit())
+                && one.z.dot(same_way) > SHALLOW
+                && joint(on) == Joint::Ball
+            {
+                let count = 2 * (PI / round_step(*r)).ceil() as usize;
+                for (way, slope) in [(aside, one.z.dot(along)), (along, one.z.dot(aside).abs())] {
+                    let place = |(sine, cosine): (f64, f64)| on + up * (r * cosine) + way * (r / slope * sine);
+                    found.push(Circle::Line(
+                        (0..count).map(|i| place((TAU * i as f64 / count as f64).sin_cos())).collect(),
+                    ));
+                }
+            }
+            return found;
         }
     }
     let place = match (a, b) {

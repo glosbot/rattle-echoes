@@ -28,11 +28,11 @@ impl Dice {
         low + (high - low) * (self.next() >> 11) as f64 / (1u64 << 53) as f64
     }
 
-    fn whole(&mut self, low: i64, high: i64) -> f64 {
+    pub(crate) fn whole(&mut self, low: i64, high: i64) -> f64 {
         (low + self.below((high - low + 1) as usize) as i64) as f64
     }
 
-    fn pick<T: Copy>(&mut self, from: &[T]) -> T {
+    pub(crate) fn pick<T: Copy>(&mut self, from: &[T]) -> T {
         from[self.below(from.len())]
     }
 
@@ -43,7 +43,7 @@ impl Dice {
         Vec3::new(r * angle.cos(), r * angle.sin(), z)
     }
 
-    fn axis(&mut self) -> Vec3 {
+    pub(crate) fn axis(&mut self) -> Vec3 {
         self.pick(&[Vec3::X, Vec3::Y, Vec3::Z, -Vec3::X, -Vec3::Y, -Vec3::Z])
     }
 }
@@ -94,13 +94,13 @@ pub fn of(family: &str, seed: u64, i: usize) -> Trial {
         "sliver" => sliver(&mut dice),
         "several" => several(&mut dice),
         "hundreds" => hundreds(&mut dice),
-        other => panic!("there is no family {other}"),
+        other => crate::beyond::of(other, &mut dice),
     };
     Trial { name: format!("{family}_{i}"), solids }
 }
 
 /// Any solid between about 4 and 20 mm, standing at the origin.
-fn any(dice: &mut Dice) -> Solid {
+pub(crate) fn any(dice: &mut Dice) -> Solid {
     let mut size = |low: f64, high: f64| dice.between(low, high);
     let (a, b, c) = (size(4.0, 20.0), size(4.0, 20.0), size(4.0, 20.0));
     match dice.below(9) {
@@ -284,7 +284,7 @@ fn tangent(dice: &mut Dice) -> Vec<Solid> {
 }
 
 /// Between 1e-3 and 1e-7 mm, and either way.
-fn hair(dice: &mut Dice) -> f64 {
+pub(crate) fn hair(dice: &mut Dice) -> f64 {
     let size = 10f64.powf(dice.between(-7.0, -3.0));
     let size = if dice.below(2) == 0 { size } else { dice.pick(&[1e-3, 1e-4, 1e-5, 1e-6, 1e-7]) };
     if dice.below(2) == 0 { size } else { -size }

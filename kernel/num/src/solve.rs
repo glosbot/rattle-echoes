@@ -42,8 +42,17 @@ pub fn solve<const N: usize>(mut matrix: [[f64; N]; N], mut right: [f64; N]) -> 
 /// Newton's method, but never outside of the range: where a step would leave it, or is not much shorter than the one
 /// before, the middle comes next instead. So it always ends. When there are several such places it finds one of them.
 ///
-/// `None` when the values at both ends have the same sign, or when a value is not a number.
+/// `None` when the values at both ends have the same sign, when a value is not a number, or when an end of the range is
+/// infinite or not a number.
 pub fn root(function: impl Fn(f64) -> (f64, f64), low: f64, high: f64) -> Option<f64> {
+    if !(low.is_finite() && high.is_finite()) {
+        return None;
+    }
+    // Half of the way from one place to another one. The difference of two huge numbers can be none.
+    let halfway = |from: f64, to: f64| {
+        let way = to - from;
+        if way.is_finite() { from + way / 2.0 } else { from / 2.0 + to / 2.0 }
+    };
     let (first, last) = (function(low).0, function(high).0);
     if first == 0.0 || last == 0.0 {
         return Some(if first == 0.0 { low } else { high });
@@ -53,7 +62,7 @@ pub fn root(function: impl Fn(f64) -> (f64, f64), low: f64, high: f64) -> Option
     }
     // The value is below 0 at one end of what is left and above 0 at the other one.
     let (mut below, mut above) = if first < 0.0 { (low, high) } else { (high, low) };
-    let mut place = below + (above - below) / 2.0;
+    let mut place = halfway(below, above);
     let mut width = f64::INFINITY;
     loop {
         let (value, slope) = function(place);
@@ -67,7 +76,7 @@ pub fn root(function: impl Fn(f64) -> (f64, f64), low: f64, high: f64) -> Option
         let step = -value / slope;
         let next = place + step;
         let inside = below.min(above) < next && next < below.max(above);
-        let middle = below + (above - below) / 2.0;
+        let middle = halfway(below, above);
         // Each step has to be at most half as long as the one before.
         let next = if inside && step != 0.0 && step.abs() <= width / 2.0 { next } else { middle };
         if next == place || next == below || next == above {

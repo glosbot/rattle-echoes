@@ -14,7 +14,7 @@ pub(crate) mod net;
 mod place;
 mod step;
 
-use crate::checks::{finite, missing};
+use crate::checks::{finite, known, missing, sound_place};
 use body::measure::Patch;
 use body::{Body, Shapes, Topology};
 use geom::crossing::{Area, surfaces as crossing};
@@ -102,6 +102,10 @@ struct Wall<'a> {
 /// walls that run into another part of the body, that divide a face or close a hole, a wall around an edge that is no
 /// line, and roundings whose radius cannot stay.
 pub fn draft(shapes: &mut Shapes, body: &Body, topology: &Topology, draft: &Draft) -> Result<Body> {
+    if let Around::Plane(plane) = draft.around {
+        sound_place("a draft around a plane", plane)?;
+    }
+    known(shapes, Some(body), Some(topology))?;
     let pull = draft.pull.unit().filter(|pull| finite(*pull));
     let pull = pull.ok_or_else(|| Error::refused("a slant needs a pull with a direction"))?;
     if !body.solid || body.mesh.triangles.is_empty() {

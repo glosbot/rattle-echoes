@@ -26,6 +26,7 @@ impl Surface {
     /// Refused: a drawn curve that leaves the range of a spline surface, or that is not flat; a limit below 1e-9 mm. A
     /// `Limit`: one that stands still on the surface, for instance in a pole, or that cannot be followed so closely.
     pub fn drawn(&self, path: &Segment, limit: f64) -> Result<Segment> {
+        self.check().map_err(Error::refused)?;
         if limit.is_nan() || limit < 1e-9 {
             return Err(Error::refused("a curve on a surface needs a limit of at least 1e-9 mm"));
         }

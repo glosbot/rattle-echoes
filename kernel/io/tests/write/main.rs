@@ -6,7 +6,9 @@
 mod across;
 mod assembly;
 mod bodies;
+mod doll;
 mod dxf;
+mod ellipses;
 mod glb;
 mod meshes;
 mod parse;

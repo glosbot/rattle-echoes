@@ -4,8 +4,11 @@
 //! Volume, centre and inertia of what a closed mesh encloses.
 
 use super::axes::Symmetric;
+use super::borders::borders;
 use super::check::{check, closed, corners, neighbours};
-use crate::{Body, Mesh};
+use super::facet::{Amount, sheets};
+use super::net::Net;
+use crate::{Body, Mesh, Shapes};
 use num::{Error, Result, Vec3};
 
 /// Moments of inertia about the centre of mass, for axes through it along x, y and z, in mm⁵ for a density of 1. They
@@ -45,6 +48,71 @@ pub fn inertia(body: &Body) -> Result<Inertia> {
     Ok(enclosed(&body.mesh)?.inertia)
 }
 
+/// The moments of inertia of the solid within its exact surfaces, for a density of 1: the facets of [`inertia`], and
+/// what lies between them and the surfaces, as in `measure`. Right to about a millionth part, where the facets alone
+/// are off by up to some thousandths on a small round body. A surface body and an empty one are refused; a mesh that is
+/// not closed or does not lie on its surfaces is `broken`, and a surface that `shapes` does not have as well.
+pub fn exact_inertia(shapes: &Shapes, body: &Body) -> Result<Inertia> {
+    if !body.solid {
+        return Err(Error::refused("a surface body has no mass"));
+    }
+    let net = Net::new(shapes, body)?;
+    let mut sums = sums(&body.mesh);
+    let base = base(&body.mesh);
+    // Which way a face looks changes only the areas beside its edges
+    let found = borders(&net, &vec![false; net.first.len()], base)?;
+    sums.add(&found.wedges, &found.spread, 1.0);
+    for sheet in sheets(&net, base)? {
+        // Where the facets lie outside of the surface, they enclose too much.
+        sums.add(&sheet.above, &sheet.spread, -1.0);
+    }
+    Ok(sums.enclosed()?.inertia)
+}
+
+/// The integrals of 1, of the place and of the products of the place with itself over a volume, counted from a base.
+struct Sums {
+    volume: f64,
+    moment: Vec3,
+    second: Symmetric,
+}
+
+impl Sums {
+    fn add(&mut self, amount: &Amount, spread: &Symmetric, sign: f64) {
+        self.volume += sign * amount.size;
+        self.moment = self.moment + amount.moment * sign;
+        let all = &mut self.second;
+        all.xx += sign * spread.xx;
+        all.yy += sign * spread.yy;
+        all.zz += sign * spread.zz;
+        all.xy += sign * spread.xy;
+        all.yz += sign * spread.yz;
+        all.zx += sign * spread.zx;
+    }
+
+    fn enclosed(&self) -> Result<Enclosed> {
+        let Sums { volume, moment, second } = *self;
+        if volume <= 0.0 {
+            return Err(Error::broken("the solid encloses no volume, or its triangles face inwards"));
+        }
+        if !(volume.is_finite() && second.xx.is_finite() && second.yy.is_finite() && second.zz.is_finite()) {
+            return Err(Error::argument("the body is too large to measure: its moments are no numbers"));
+        }
+        let centre = moment / volume;
+        let mut about = Symmetric::default();
+        about.add(centre, -volume);
+        let (x, y, z) = (second.xx + about.xx, second.yy + about.yy, second.zz + about.zz);
+        let inertia = Inertia {
+            xx: y + z,
+            yy: z + x,
+            zz: x + y,
+            xy: -(second.xy + about.xy),
+            yz: -(second.yz + about.yz),
+            zx: -(second.zx + about.zx),
+        };
+        Ok(Enclosed { volume, centre, inertia })
+    }
+}
+
 /// What a closed mesh encloses.
 pub(crate) struct Enclosed {
     pub volume: f64,
@@ -54,6 +122,11 @@ pub(crate) struct Enclosed {
 }
 
 pub(crate) fn enclosed(mesh: &Mesh) -> Result<Enclosed> {
+    sums(mesh).enclosed()
+}
+
+/// The sums over the tetrahedra that the triangles span with a point of the body.
+fn sums(mesh: &Mesh) -> Sums {
     // Counted from a point of the body, so that a body far from the origin keeps its digits.
     let base = base(mesh);
     let mut volume = 0.0;
@@ -71,24 +144,10 @@ pub(crate) fn enclosed(mesh: &Mesh) -> Result<Enclosed> {
             second.add(v, six);
         }
     }
-    volume /= 6.0;
-    if volume <= 0.0 {
-        return Err(Error::broken("the solid encloses no volume, or its triangles face inwards"));
-    }
-    let centre = first / (24.0 * volume);
-    let mut about = Symmetric::default();
-    about.add(centre, -120.0 * volume);
-    let part = |all: f64, shift: f64| (all + shift) / 120.0;
-    let (x, y, z) = (part(second.xx, about.xx), part(second.yy, about.yy), part(second.zz, about.zz));
-    let inertia = Inertia {
-        xx: y + z,
-        yy: z + x,
-        zz: x + y,
-        xy: -part(second.xy, about.xy),
-        yz: -part(second.yz, about.yz),
-        zx: -part(second.zx, about.zx),
-    };
-    Ok(Enclosed { volume, centre, inertia })
+    let part = |all: f64| all / 120.0;
+    let Symmetric { xx, yy, zz, xy, yz, zx } = second;
+    let second = Symmetric { xx: part(xx), yy: part(yy), zz: part(zz), xy: part(xy), yz: part(yz), zx: part(zx) };
+    Sums { volume: volume / 6.0, moment: first / 24.0, second }
 }
 
 /// A point of the body from which amounts are counted.

@@ -5,12 +5,20 @@
 //! that a surface can run through them.
 
 use super::matching::{Stop, Track};
+use super::ring::Side;
 use geom::Spline;
 use num::{Error, Result, Vec3};
 
 /// Outlines that no common spline describes exactly are followed within this distance, in millimetres: a hundredth of
 /// what facets may be off. The round corners in Fusion's lofted rings (see `skin`) are off by up to 0.0014 mm.
 pub(crate) const FOLLOW: f64 = 1e-5;
+/// Places where pieces of outlines begin that are closer together than this, in millimetres, get one node: so far beside
+/// a jump of the curvature k a curve is off by k times the square of it.
+const MARK: f64 = 1e-4;
+/// Nodes between 0 and 1 closer than this are one.
+const SAME_NODE: f64 = 1e-9;
+/// After so many rounds the strips of a skin that comes back turned have to agree about their nodes.
+const ROUNDS: usize = 32;
 
 /// For each section the curve through all strips of a run, None where the skin is a point. `ends` are the places
 /// between 0 and 1 where the strips begin and end. `whole` says that the last strip goes over into the first one.
@@ -24,7 +32,7 @@ pub(crate) fn curves(
 ) -> Result<Vec<Option<Spline>>> {
     let parts = match exact(track, run, whole).filter(|_| !even) {
         Some(parts) => parts,
-        None => followed(track, run, whole, 1)?.0,
+        None => followed(track, run, whole, &[0.0, 1.0])?.0,
     };
     Ok((0..track.stops.len())
         .map(|section| parts.iter().map(|part| part[section].clone()).collect::<Option<Vec<Spline>>>())
@@ -39,26 +47,29 @@ pub(super) fn single(track: &Track) -> Result<Vec<Vec<Option<Spline>>>> {
     let one = |mut parts: Vec<Vec<Option<Spline>>>| parts.remove(0);
     let own: Vec<Option<Vec<Option<Spline>>>> = (0..count).map(|k| exact(track, &[k], false).map(one)).collect();
     if track.turn.is_none() {
-        let known = |(k, own): (usize, Option<_>)| own.map_or_else(|| Ok(one(followed(track, &[k], false, 1)?.0)), Ok);
+        let known = |(k, own): (usize, Option<_>)| {
+            own.map_or_else(|| Ok(one(followed(track, &[k], false, &[0.0, 1.0])?.0)), Ok)
+        };
         return own.into_iter().enumerate().map(known).collect();
     }
     if let Some(all) = own.into_iter().collect::<Option<Vec<_>>>() {
         return Ok(all);
     }
-    let mut steps = 1;
-    loop {
-        let mut most = steps;
+    let mut nodes = vec![0.0, 1.0];
+    for _ in 0..ROUNDS {
+        let mut needed = nodes.clone();
         let mut all = Vec::new();
         for k in 0..count {
-            let (parts, needed) = followed(track, &[k], false, steps)?;
-            most = most.max(needed);
+            let (parts, own) = followed(track, &[k], false, &nodes)?;
+            needed = merged(needed.into_iter().chain(own).collect(), SAME_NODE);
             all.push(one(parts));
         }
-        if most == steps {
+        if needed.len() == nodes.len() {
             return Ok(all);
         }
-        steps = most;
+        nodes = needed;
     }
+    Err(too_rough())
 }
 
 /// Do the pieces of a run meet smoothly behind piece k? The last one meets the first one when the outline is closed.
@@ -128,9 +139,16 @@ pub(crate) fn evened(curve: &Spline) -> Spline {
     result
 }
 
+/// For each section the curves of all strips, and the nodes that they have.
+type Followed = (Vec<Vec<Option<Spline>>>, Vec<f64>);
+
 /// The same with curves of degree 3 that follow the outlines and run on smoothly from piece to piece. Each of them has
-/// at least `least` steps; the largest number of steps comes back, too.
-fn followed(track: &Track, run: &[usize], whole: bool, least: usize) -> Result<(Vec<Vec<Option<Spline>>>, usize)> {
+/// at least the nodes of `least`, places between 0 and 1; the nodes of all of them come back, too.
+///
+/// Where a line of an outline goes over into an arc, its curvature jumps, and one cubic step over that place misses it by
+/// as much as the square of the step. So the curves of all sections get a node where a piece begins in any of them, and
+/// between two such nodes they have as many even steps as they need there.
+fn followed(track: &Track, run: &[usize], whole: bool, least: &[f64]) -> Result<Followed> {
     let sections = track.stops.len();
     let long = |k: usize, section: usize| {
         let (from, to) = track.strips[run[k]].ends[section];
@@ -145,7 +163,7 @@ fn followed(track: &Track, run: &[usize], whole: bool, least: usize) -> Result<(
         2.0 * one * two / (one + two)
     };
     let mut parts = Vec::new();
-    let mut most = least;
+    let mut all = least.to_vec();
     for (k, &strip) in run.iter().enumerate() {
         let share = track.strips[strip].share;
         let paces: Vec<Pace> = (0..sections)
@@ -157,30 +175,68 @@ fn followed(track: &Track, run: &[usize], whole: bool, least: usize) -> Result<(
                 Pace { long, start: before, end: behind }
             })
             .collect();
-        let mut steps = least;
-        let curves = loop {
-            let mut curves = Vec::new();
-            for (section, pace) in paces.iter().enumerate() {
-                if matches!(track.stops[section], Stop::Point(_)) || track.is_shut(section, strip) {
-                    curves.push(None);
-                } else if let Some(curve) = follow(track, section, strip, pace, steps) {
-                    curves.push(Some(curve));
-                } else {
-                    break;
+        let has_curve =
+            |section: usize| !matches!(track.stops[section], Stop::Point(_)) && !track.is_shut(section, strip);
+        let mut marks = least.to_vec();
+        let mut shortest = f64::INFINITY;
+        for (section, pace) in paces.iter().enumerate().filter(|(section, _)| has_curve(*section)) {
+            marks.extend(begins(track, section, strip).into_iter().map(|share| pace.when(share)));
+            shortest = shortest.min(pace.long);
+        }
+        let marks = merged(marks, (MARK / shortest).clamp(SAME_NODE, 0.01));
+        let mut nodes = vec![0.0];
+        for ends in marks.windows(2) {
+            let mut steps = 1;
+            let place = |i: usize, steps: usize| {
+                if i == steps { ends[1] } else { ends[0] + (ends[1] - ends[0]) * i as f64 / steps as f64 }
+            };
+            let fits = |steps: usize| {
+                paces.iter().enumerate().filter(|(section, _)| has_curve(*section)).all(|(section, pace)| {
+                    (0..steps)
+                        .all(|i| step(track, section, strip, pace, [place(i, steps), place(i + 1, steps)]).is_some())
+                })
+            };
+            while !fits(steps) {
+                steps *= 2;
+                if steps > 4096 {
+                    return Err(too_rough());
                 }
             }
-            if curves.len() == sections {
-                break curves;
-            }
-            steps *= 2;
-            if steps > 4096 {
-                return Err(Error::limit(format!("an outline is too rough to be followed within {FOLLOW} mm")));
-            }
+            nodes.extend((1..=steps).map(|i| place(i, steps)));
+        }
+        let curve = |section: usize| match has_curve(section) {
+            true => follow(track, section, strip, &paces[section], &nodes).map(Some).ok_or_else(too_rough),
+            false => Ok(None),
         };
-        most = most.max(steps);
-        parts.push(curves);
+        parts.push((0..sections).map(curve).collect::<Result<Vec<_>>>()?);
+        all = merged(all.into_iter().chain(nodes).collect(), SAME_NODE);
     }
-    Ok((parts, most))
+    Ok((parts, all))
+}
+
+fn too_rough() -> Error {
+    Error::limit(format!("an outline is too rough to be followed within {FOLLOW} mm"))
+}
+
+/// Places between 0 and 1 in their order, one for those closer together than `near`. The ends stay.
+fn merged(mut places: Vec<f64>, near: f64) -> Vec<f64> {
+    places.sort_by(f64::total_cmp);
+    let mut result = vec![0.0];
+    result.extend(places.into_iter().filter(|&place| place > near && place < 1.0 - near));
+    result.dedup_by(|next, before| *next - *before <= near);
+    result.push(1.0);
+    result
+}
+
+/// Where pieces of an outline begin inside a strip, as parts of its length.
+fn begins(track: &Track, section: usize, strip: usize) -> Vec<f64> {
+    let Stop::Ring(ring) = &track.stops[section] else { return Vec::new() };
+    let (from, to) = track.strips[strip].ends[section];
+    let part = |piece: &super::ring::Piece| {
+        let place = if ring.closed { from + (piece.from - from).rem_euclid(ring.length) } else { piece.from };
+        (place - from) / (to - from)
+    };
+    ring.pieces.iter().map(part).filter(|part| *part > 0.0 && *part < 1.0).collect()
 }
 
 /// How a curve runs along a piece of an outline: its length, and the speed at both ends when the whole takes one unit.
@@ -199,6 +255,19 @@ impl Pace {
         let speed = start + t * (2.0 * (3.0 - 2.0 * start - end) + 3.0 * t * bend);
         (share.clamp(0.0, 1.0), speed.max(0.0))
     }
+
+    /// The place t at which a share of the length lies behind.
+    fn when(&self, share: f64) -> f64 {
+        if self.start == self.long && self.end == self.long {
+            return share;
+        }
+        let (mut low, mut high) = (0.0, 1.0);
+        for _ in 0..50 {
+            let half = (low + high) / 2.0;
+            if self.at(half).0 < share { low = half } else { high = half }
+        }
+        (low + high) / 2.0
+    }
 }
 
 /// The point at t between 0 and 1 of a curve with four control points.
@@ -207,37 +276,44 @@ pub(crate) fn cubic(points: &[Vec3; 4], t: f64) -> Vec3 {
     points[0] * (s * s * s) + points[1] * (3.0 * s * s * t) + points[2] * (3.0 * s * t * t) + points[3] * (t * t * t)
 }
 
-/// The curve through even steps with the right direction at each. None when it is too far from the outline.
-fn follow(track: &Track, section: usize, strip: usize, pace: &Pace, steps: usize) -> Option<Spline> {
-    let at = |t: f64| {
+/// One cubic step of a curve from one place to another one, with the right direction at both. None when it is too far
+/// from the outline.
+fn step(track: &Track, section: usize, strip: usize, pace: &Pace, [from, to]: [f64; 2]) -> Option<[Vec3; 4]> {
+    let at = |t: f64, side: Side| {
         let (share, speed) = pace.at(t);
-        let (point, way) = track.at(section, strip, share);
+        let (point, way) = track.beside(section, strip, share, side);
         (point, way * speed)
     };
-    let nodes: Vec<(Vec3, Vec3)> = (0..=steps).map(|i| at(i as f64 / steps as f64)).collect();
-    let third = 1.0 / (3 * steps) as f64;
-    let mut points = vec![nodes[0].0];
-    let mut knots = vec![0.0; 4];
-    for i in 0..steps {
-        let (one, two) = (nodes[i], nodes[i + 1]);
-        let piece = [one.0, one.0 + one.1 * third, two.0 - two.1 * third, two.0];
-        for quarter in 1..4 {
-            let t = quarter as f64 / 4.0;
-            let near = cubic(&piece, t);
-            let (point, way) = at((i as f64 + t) / steps as f64);
-            let off = near - point;
-            let along = way.unit().map_or(0.0, |way| off.dot(way));
-            // Beside the outline it must be exact; to run a little ahead of it changes nothing
-            if (off.dot(off) - along * along).max(0.0).sqrt() > FOLLOW || along.abs() > 100.0 * FOLLOW {
-                return None;
-            }
-        }
-        points.extend([piece[1], piece[2]]);
-        if i + 1 < steps {
-            knots.extend([(i + 1) as f64 / steps as f64; 2]);
+    let (one, two) = (at(from, Side::Ahead), at(to, Side::Behind));
+    let third = (to - from) / 3.0;
+    let piece = [one.0, one.0 + one.1 * third, two.0 - two.1 * third, two.0];
+    for quarter in 1..4 {
+        let t = quarter as f64 / 4.0;
+        let near = cubic(&piece, t);
+        let (point, way) = at(from + (to - from) * t, Side::Ahead);
+        let off = near - point;
+        let along = way.unit().map_or(0.0, |way| off.dot(way));
+        // Beside the outline it must be exact; to run a little ahead of it changes nothing
+        if (off.dot(off) - along * along).max(0.0).sqrt() > FOLLOW || along.abs() > 100.0 * FOLLOW {
+            return None;
         }
     }
-    points.push(nodes[steps].0);
+    Some(piece)
+}
+
+/// The curve through the nodes with the right direction at each. None when it is too far from the outline.
+fn follow(track: &Track, section: usize, strip: usize, pace: &Pace, nodes: &[f64]) -> Option<Spline> {
+    let mut points = vec![track.at(section, strip, 0.0).0];
+    let mut knots = vec![0.0; 4];
+    for ends in nodes.windows(2) {
+        let [_, one, two, last] = step(track, section, strip, pace, [ends[0], ends[1]])?;
+        points.extend([one, two]);
+        if ends[1] < 1.0 {
+            knots.extend([ends[1]; 2]);
+        } else {
+            points.push(last);
+        }
+    }
     knots.extend([1.0; 4]);
     Some(Spline { degree: 3, knots, points, weights: Vec::new() })
 }

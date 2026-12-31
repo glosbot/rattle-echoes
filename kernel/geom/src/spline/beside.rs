@@ -7,8 +7,9 @@
 //! is measured: pieces are halved until it is small enough.
 
 use super::basis::{shares, span, spans};
+use super::function::laid;
 use super::make::solve;
-use super::net::{Rows, Weighted, join, part};
+use super::net::{Rows, Weighted, join};
 use crate::{Derivatives, SplineSurface};
 use num::{Error, Result, Vec3};
 
@@ -18,7 +19,7 @@ pub(super) const DEGREE: usize = 5;
 /// Where the distance is measured in a piece, as shares of its length: between the places through which it goes.
 pub(super) const LOOKS: [f64; 5] = [0.07, 0.3, 0.5, 0.7, 0.93];
 /// So many pieces along one direction are no longer a surface to work with.
-const MOST: usize = 1000;
+pub(super) const MOST: usize = 1000;
 /// How often the limit along the single directions is lowered, each time to a quarter.
 const ROUNDS: usize = 5;
 /// The least number of steps along u and v in which the curvature is looked at, before the place where it is largest is
@@ -162,26 +163,9 @@ impl SplineSurface {
             spans(knots, degree).iter().flat_map(each).collect()
         };
         let (us, vs) = (samples(&self.knots_u, self.degree_u), samples(&self.knots_v, self.degree_v));
-        let knots_u = pieces(&self.knots_u, self.degree_u, limit, &|u| vs.iter().map(|&v| place(u, v)).collect())?;
-        let knots_v = pieces(&self.knots_v, self.degree_v, limit, &|v| us.iter().map(|&u| place(u, v)).collect())?;
-        let across = greville(&knots_v);
-        let along_u = through(&knots_u, &|u| across.iter().map(|&v| place(u, v)).collect())?;
-        let net = Rows::turned(&along_u.net, along_u.width);
-        let along_v = Rows {
-            degree: DEGREE,
-            net: settle(&knots_v, net, along_u.count())?,
-            width: along_u.count(),
-            knots: knots_v,
-        };
-        let points = part(&Rows::turned(&along_v.net, along_v.width), false).0;
-        Ok(SplineSurface {
-            degree_u: DEGREE,
-            degree_v: DEGREE,
-            knots_u,
-            knots_v: along_v.knots,
-            points,
-            weights: Vec::new(),
-        })
+        let knots_u = pieces(&self.knots_u, self.degree_u, 1, limit, &|u| vs.iter().map(|&v| place(u, v)).collect())?;
+        let knots_v = pieces(&self.knots_v, self.degree_v, 1, limit, &|v| us.iter().map(|&u| place(u, v)).collect())?;
+        laid(knots_u, knots_v, &place)
     }
 
     /// The largest distance between a surface and the places beside this one at the same u and v, measured at 25 places
@@ -242,7 +226,7 @@ fn left_of_radius(d: &Derivatives, distance: f64, clear: [f64; 2]) -> f64 {
 }
 
 /// The places where the points of a spline of `DEGREE` count most: through values there it always finds its way.
-fn greville(knots: &[f64]) -> Vec<f64> {
+pub(super) fn greville(knots: &[f64]) -> Vec<f64> {
     let count = knots.len() - DEGREE - 1;
     (0..count)
         .map(|i| {
@@ -268,7 +252,7 @@ pub(super) fn through(knots: &[f64], row: Places) -> Result<Rows> {
 }
 
 /// The points of a spline from its rows at the places of `greville`.
-fn settle(knots: &[f64], rows: Vec<Weighted>, width: usize) -> Result<Vec<Weighted>> {
+pub(super) fn settle(knots: &[f64], rows: Vec<Weighted>, width: usize) -> Result<Vec<Weighted>> {
     let places = greville(knots);
     let line = |&t: &f64| {
         let s = span(knots, DEGREE, t);
@@ -280,17 +264,18 @@ fn settle(knots: &[f64], rows: Vec<Weighted>, width: usize) -> Result<Vec<Weight
 }
 
 /// Knots for a spline of `DEGREE` that stays within `limit` of the rows that a function gives, at first those of the
-/// surface beside which it lies.
+/// surface from which it comes.
 ///
-/// The parallel surface has one derivative less than the surface, because its places need the normal. So each knot is
-/// there once more often than the degree alone would ask for, and a knot in the middle of a piece once.
-fn pieces(old: &[f64], degree: usize, limit: f64, row: Places) -> Result<Vec<f64>> {
+/// `less` is how many derivatives the rows have less than that surface: 1 for a parallel surface, because its places need
+/// the normal. So often more is each knot there than the degree alone would ask for. A new knot in the middle of a piece
+/// is there once.
+pub(super) fn pieces(old: &[f64], degree: usize, less: usize, limit: f64, row: Places) -> Result<Vec<f64>> {
     let (first, last) = (old[0], old[old.len() - 1]);
     let mut knots = vec![first; DEGREE + 1];
     let mut i = degree + 1;
     while old[i] < last {
         let times = old[i..].iter().take_while(|knot| **knot == old[i]).count();
-        let wanted = (DEGREE + 1 + times).saturating_sub(degree).clamp(1, DEGREE);
+        let wanted = (DEGREE + less + times).saturating_sub(degree).clamp(1, DEGREE);
         knots.extend(std::iter::repeat_n(old[i], wanted));
         i += times;
     }

@@ -9,7 +9,7 @@
 use super::parts::{Part, part, walks};
 use super::stitch::{joined, place};
 use super::trim::CLOSE;
-use crate::checks::{finite, missing};
+use crate::checks::{finite, known, missing};
 use body::{Body, Shapes, Topology};
 use geom::{Curve, Ends, Frame, Segment, SplineSurface, Surface, Way};
 use num::{Error, Result, Vec3};
@@ -69,6 +69,7 @@ pub struct Ruled<'a> {
 /// each other and still run into each other. Missing: strips beside a bent edge that run into each other or go on until
 /// they meet.
 pub fn ruled(shapes: &mut Shapes, body: &Body, topology: &Topology, what: &Ruled) -> Result<Vec<Body>> {
+    known(shapes, Some(body), Some(topology))?;
     let Ruled { face, edges, lean, length, bend } = *what;
     let Some(own) = topology.faces.get(face as usize) else {
         return Err(Error::refused(format!("ruled: there is no face {face}, the body has {}", topology.faces.len())));

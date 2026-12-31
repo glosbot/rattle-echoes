@@ -10,6 +10,7 @@ use super::{SAME, at, missing};
 use body::{Body, Mesh};
 use num::{Result, Vec3};
 use std::collections::BTreeMap;
+use std::ops::Range;
 
 /// A side of a triangle that goes through another one.
 pub(super) struct Crossing {
@@ -24,8 +25,8 @@ const STRAIGHT: f64 = 0.9;
 /// The lowest and the highest corner of a box.
 type Extent = [[f64; 3]; 2];
 
-/// So many boxes of each kind are compared one by one.
-const FEW: usize = 16;
+/// So many boxes are not halved any more.
+const FEW: usize = 8;
 
 /// A place where the mesh crosses itself by more than a millionth of a millimetre. Triangles that share a corner are
 /// not compared.
@@ -59,8 +60,7 @@ pub(super) fn crossing(mesh: &Mesh) -> Option<Crossing> {
         found = place.map(|place| Crossing { triangles: [from, t], place });
         found.is_some()
     };
-    let all = [(0..lines.len() as u32).collect(), (0..boxes.len() as u32).collect()];
-    pairs([&line_boxes, &boxes], &all, &mut look);
+    pairs([&line_boxes, &boxes], &mut look);
     found
 }
 
@@ -105,33 +105,84 @@ fn extent(points: &[Vec3]) -> Extent {
     result
 }
 
-/// Shows `look` the pairs, one of each list, whose boxes meet, until it is content. A pair can come more than once.
-fn pairs(boxes: [&[Extent]; 2], lists: &[Vec<u32>; 2], look: &mut dyn FnMut(u32, u32) -> bool) -> bool {
-    let of = |list: usize, i: u32| &boxes[list][i as usize];
-    let work = |lists: &[Vec<u32>; 2]| lists[0].len() * lists[1].len();
-    let halves = (0..3).map(|k| {
-        let mut middles: Vec<f64> = lists[1].iter().map(|i| (of(1, *i)[0][k] + of(1, *i)[1][k]) / 2.0).collect();
-        middles.sort_unstable_by(f64::total_cmp);
-        let cut = middles.get(middles.len() / 2).copied().unwrap_or(0.0);
-        let part = |list: usize, low: bool| -> Vec<u32> {
-            let there = |i: &u32| if low { of(list, *i)[0][k] <= cut } else { of(list, *i)[1][k] >= cut };
-            lists[list].iter().copied().filter(there).collect()
-        };
-        [true, false].map(|low| [part(0, low), part(1, low)])
-    });
-    let best = (work(lists) > FEW * FEW)
-        .then(|| halves.min_by_key(|halves| halves.iter().map(work).sum::<usize>()))
-        .flatten()
-        // Long boxes lie in both halves. Where that saves too little, halving would never end
-        .filter(|halves| 10 * halves.iter().map(work).sum::<usize>() < 9 * work(lists));
-    if let Some(halves) = best {
-        return halves.iter().any(|half| pairs(boxes, half, look));
+/// Shows `look` the pairs, one of each list, whose boxes meet, until it is content.
+fn pairs(boxes: [&[Extent]; 2], look: &mut dyn FnMut(u32, u32) -> bool) -> bool {
+    let [one, two] = boxes.map(Heap::new);
+    let mut open = vec![(0, 0)];
+    while let Some((a, b)) = open.pop() {
+        let (Some(first), Some(second)) = (one.nodes.get(a), two.nodes.get(b)) else { continue };
+        if !meet(&first.extent, &second.extent) {
+            continue;
+        }
+        match (first.below, second.below) {
+            (None, None) => {
+                for i in &one.order[first.range.clone()] {
+                    for j in &two.order[second.range.clone()] {
+                        if meet(&boxes[0][*i as usize], &boxes[1][*j as usize]) && look(*i, *j) {
+                            return true;
+                        }
+                    }
+                }
+            }
+            (Some(next), None) => open.extend(next.map(|a| (a, b))),
+            (None, Some(next)) => open.extend(next.map(|b| (a, b))),
+            // The larger heap is halved, so both get small together
+            (Some(_), Some(next)) if second.range.len() > first.range.len() => open.extend(next.map(|b| (a, b))),
+            (Some(next), Some(_)) => open.extend(next.map(|a| (a, b))),
+        }
     }
-    lists[0].iter().any(|i| {
-        let one = of(0, *i);
-        lists[1].iter().any(|j| {
-            let other = of(1, *j);
-            (0..3).all(|k| one[0][k] <= other[1][k] && other[0][k] <= one[1][k]) && look(*i, *j)
-        })
-    })
+    false
+}
+
+fn meet(one: &Extent, two: &Extent) -> bool {
+    (0..3).all(|k| one[0][k] <= two[1][k] && two[0][k] <= one[1][k])
+}
+
+/// Boxes in larger boxes: each holds half of those in the one above it.
+struct Heap {
+    /// The numbers of the boxes; every node has a range of them.
+    order: Vec<u32>,
+    nodes: Vec<Node>,
+}
+
+struct Node {
+    extent: Extent,
+    range: Range<usize>,
+    /// The nodes of its two halves; none when it holds `FEW` boxes at most.
+    below: Option<[usize; 2]>,
+}
+
+impl Heap {
+    fn new(boxes: &[Extent]) -> Heap {
+        let mut order: Vec<u32> = (0..boxes.len() as u32).collect();
+        let around = |order: &[u32]| {
+            let mut all = [[f64::INFINITY; 3], [f64::NEG_INFINITY; 3]];
+            for i in order {
+                let own = &boxes[*i as usize];
+                for k in 0..3 {
+                    all[0][k] = all[0][k].min(own[0][k]);
+                    all[1][k] = all[1][k].max(own[1][k]);
+                }
+            }
+            all
+        };
+        let mut nodes = vec![Node { extent: around(&order), range: 0..order.len(), below: None }];
+        let mut next = 0;
+        while next < nodes.len() {
+            let Node { extent, range, .. } = &nodes[next];
+            let (range, long) = (range.clone(), |k: usize| extent[1][k] - extent[0][k]);
+            if range.len() > FEW {
+                let k = (1..3).fold(0, |best, k| if long(k) > long(best) { k } else { best });
+                let middle = |i: &u32| boxes[*i as usize][0][k] + boxes[*i as usize][1][k];
+                let half = range.len() / 2;
+                order[range.clone()].select_nth_unstable_by(half, |a, b| middle(a).total_cmp(&middle(b)));
+                nodes[next].below = Some([nodes.len(), nodes.len() + 1]);
+                for part in [range.start..range.start + half, range.start + half..range.end] {
+                    nodes.push(Node { extent: around(&order[part.clone()]), range: part, below: None });
+                }
+            }
+            next += 1;
+        }
+        Heap { order, nodes }
+    }
 }

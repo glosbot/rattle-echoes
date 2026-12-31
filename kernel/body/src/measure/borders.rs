@@ -4,18 +4,23 @@
 //! The loops, edges and corners of a body.
 
 use super::SAME;
+use super::axes::Symmetric;
 use super::check::NONE;
 use super::facet::{Amount, FAR};
 use super::ground::Ground;
+use super::guess::touching;
 use super::net::Net;
-use super::settle::settle;
-use super::stored::meeting;
-use super::trace::trace;
+use super::settle::{FLAT, amid, settle};
+use super::stored::meeting_near;
+use super::trace::{BARELY, trace};
 use crate::{Edge, Loop};
 use geom::{Curve, Segment, Surface, angle_near};
 use num::{Result, Vec3};
 use std::collections::BTreeMap;
 use std::f64::consts::PI;
+
+/// A place this close to a surface, in millimetres, lies on it: stored borders are right to that.
+const EXACT: f64 = 1e-6;
 
 pub(crate) struct Borders {
     /// Of each face, the outer ones first.
@@ -30,23 +35,38 @@ pub(crate) struct Borders {
     pub strips: Vec<Amount>,
     /// The volume of the body beside its edges that no facet has under it, see `Work::strip`.
     pub wedges: Amount,
+    /// The second moments of `wedges`, as `Sheet::spread`.
+    pub spread: Symmetric,
 }
+
+/// So far beside its place, in mm, a point of the mesh is at most where two surfaces touch: a facet 0.002 mm beside a
+/// tube of a metre comes as near to a plane there.
+const BESIDE: f64 = 0.1;
 
 /// `reversed` tells for each face whether its outside lies against the normal of its surface. `base` is the point
 /// from which amounts are counted.
 pub(crate) fn borders(net: &Net, reversed: &[bool], base: Vec3) -> Result<Borders> {
     let mut meeting = vec![0u32; net.mesh.points.len()];
     let mut faces_at = Vec::new();
+    let mut free_at = Vec::new();
+    let mut next_to = Vec::new();
     for side in (0..net.across.len() as u32).filter(|&side| net.is_border(side)) {
-        faces_at.push((net.from(side), net.face(side)));
+        let (from, to) = (net.from(side), net.to(side));
+        faces_at.push((from, net.face(side)));
+        next_to.extend([(from, to), (to, from)]);
+        if net.across[side as usize] == NONE {
+            free_at.extend([from, to].map(|point| (point, net.face(side))));
+        }
         // Of the two sides on an edge only one counts. `NONE` is larger than any side.
         if side < net.across[side as usize] {
-            meeting[net.from(side) as usize] += 1;
-            meeting[net.to(side) as usize] += 1;
+            meeting[from as usize] += 1;
+            meeting[to as usize] += 1;
         }
     }
-    faces_at.sort_unstable();
-    faces_at.dedup();
+    for at in [&mut faces_at, &mut free_at, &mut next_to] {
+        at.sort_unstable();
+        at.dedup();
+    }
     let mut known: BTreeMap<[u32; 2], Vec<&Segment>> = BTreeMap::new();
     for border in &net.shapes.borders {
         known.entry(border.surfaces).or_default().push(&border.curve);
@@ -57,6 +77,8 @@ pub(crate) fn borders(net: &Net, reversed: &[bool], base: Vec3) -> Result<Border
         base,
         meeting,
         faces_at,
+        free_at,
+        next_to,
         known,
         edge_of: vec![(NONE, false); net.across.len()],
         corner_of: vec![NONE; net.mesh.points.len()],
@@ -66,6 +88,7 @@ pub(crate) fn borders(net: &Net, reversed: &[bool], base: Vec3) -> Result<Border
         corners: Vec::new(),
         strips: vec![Amount::default(); net.first.len()],
         wedges: Amount::default(),
+        spread: Symmetric::default(),
     };
     let mut loops = Vec::with_capacity(net.first.len());
     for (face, own) in net.loops().into_iter().enumerate() {
@@ -75,8 +98,8 @@ pub(crate) fn borders(net: &Net, reversed: &[bool], base: Vec3) -> Result<Border
         let own = own.into_iter().map(|(outer, sides)| Ok(Loop { outer, edges: work.walk(sides)? }));
         loops.push(own.collect::<Result<_>>()?);
     }
-    let Work { edges, lengths, lines, corners, strips, wedges, .. } = work;
-    Ok(Borders { loops, edges, lengths, lines, corners, strips, wedges })
+    let Work { edges, lengths, lines, corners, strips, wedges, spread, .. } = work;
+    Ok(Borders { loops, edges, lengths, lines, corners, strips, wedges, spread })
 }
 
 struct Work<'a> {
@@ -87,6 +110,10 @@ struct Work<'a> {
     meeting: Vec<u32>,
     /// Points on borders, each with every face that it belongs to, sorted.
     faces_at: Vec<(u32, u32)>,
+    /// Points on free borders, each with every face whose border is free there, sorted.
+    free_at: Vec<(u32, u32)>,
+    /// Points on borders, each with every point that a side of a border joins it to, sorted.
+    next_to: Vec<(u32, u32)>,
     known: BTreeMap<[u32; 2], Vec<&'a Segment>>,
     /// The edge on which a side lies, and whether the side runs against it.
     edge_of: Vec<(u32, bool)>,
@@ -97,6 +124,7 @@ struct Work<'a> {
     corners: Vec<Vec3>,
     strips: Vec<Amount>,
     wedges: Amount,
+    spread: Symmetric,
 }
 
 impl Work<'_> {
@@ -183,21 +211,61 @@ impl Work<'_> {
             let surfaces: Vec<&Ground> = here.map(|entry| self.net.ground(entry.1)).collect();
             let place = self.net.point(point);
             self.corner_of[point as usize] = self.corners.len() as u32;
-            let settled = settle(&surfaces, place, 0.0).map_or(place, |settled| settled.point);
-            self.corners.push(self.on_stored(point, settled).unwrap_or(settled));
+            let found = settle(&surfaces, place, 0.0);
+            // One that is as good as an edge has to be stays, so that it is the end of the lines and arcs that were drawn
+            let is_near = surfaces.iter().all(|ground| ground.nearest(place).distance.abs() <= BARELY);
+            let between = || if is_near { None } else { amid(&surfaces, place) };
+            let settled = on_touching(&surfaces, place).or(found.map(|settled| settled.point)).or_else(between);
+            let settled = settled.unwrap_or(place);
+            // Surfaces that touch each other are close together far around the place where their borders meet
+            let touches = surfaces.len() > 2 && found.is_none_or(|found| found.sine <= FLAT);
+            let exact = if touches { self.where_they_touch(point, &surfaces, settled) } else { None };
+            self.corners.push(exact.or_else(|| self.on_stored(point, settled)).unwrap_or(settled));
         }
         self.corner_of[point as usize]
     }
 
+    /// Where a border that is stored for two of the faces at a point meets another one or a further face: two roundings
+    /// that end on a flat face touch it and each other in the corner between them, and one that is cut off touches it in
+    /// the plane of the cut, so the surfaces alone hardly tell where it is.
+    fn where_they_touch(&self, point: u32, surfaces: &[&Ground], place: Vec3) -> Option<Vec3> {
+        let from = self.faces_at.partition_point(|entry| entry.0 < point);
+        let here = self.faces_at[from..].iter().take_while(|entry| entry.0 == point);
+        let numbers: Vec<u32> = here.map(|entry| self.net.number(entry.1)).collect();
+        let fits = |p: &Vec3| surfaces.iter().all(|ground| ground.nearest(*p).distance.abs() <= EXACT);
+        let mut curves: Vec<(&Curve, [u32; 2])> = Vec::new();
+        for (i, a) in numbers.iter().enumerate() {
+            for b in numbers[i + 1..].iter().filter(|b| *b != a) {
+                let all = self.known.get(&[*a.min(b), *a.max(b)]).into_iter().flatten().map(|border| &border.curve);
+                let near = all.filter(|curve| (curve.point(curve.nearest(place)) - place).length() <= FAR);
+                curves.extend(near.map(|curve| (curve, [*a, *b])));
+            }
+        }
+        let together: Vec<&Curve> = curves.iter().map(|(curve, _)| *curve).collect();
+        let at_further = |(curve, own): &(&Curve, [u32; 2])| {
+            let further = numbers.iter().zip(surfaces).filter(|(number, _)| !own.contains(number));
+            let further: Vec<&Ground> = further.map(|(_, ground)| *ground).collect();
+            meeting_near(&[*curve], &further, place, &[]).filter(fits)
+        };
+        meeting_near(&together, &[], place, &[]).filter(fits).or_else(|| curves.iter().find_map(at_further))
+    }
+
     /// Where a stored border between parts of one surface, or at its free end, meets another one or a further surface.
     /// The surfaces of the faces do not tell that place: they are the same on both sides of such a border.
+    ///
+    /// Other bodies store their borders in the same shapes, some of them a hair beside. A curve under one surface twice
+    /// counts only where the face has a free border, and a curve through the point comes before one beside it. Where the
+    /// border has a step shorter than the way at which a curve counts as near, that of the next corner is no place either.
     fn on_stored(&self, point: u32, place: Vec3) -> Option<Vec3> {
         let from = self.faces_at.partition_point(|entry| entry.0 < point);
         let here = self.faces_at[from..].iter().take_while(|entry| entry.0 == point);
-        let faces: Vec<(u32, &Ground)> = here.map(|e| (self.net.number(e.1), self.net.ground(e.1))).collect();
+        let is_free = |face: u32| self.free_at.binary_search(&(point, face)).is_ok();
+        let faces: Vec<(u32, &Ground, bool)> =
+            here.map(|e| (self.net.number(e.1), self.net.ground(e.1), is_free(e.1))).collect();
         let mut curves: Vec<(&Surface, &Curve)> = Vec::new();
-        for (i, (a, ground)) in faces.iter().enumerate() {
-            for (b, _) in faces[i..].iter().filter(|other| other.1.surface == ground.surface) {
+        for (i, (a, ground, free)) in faces.iter().enumerate() {
+            let beside = faces[if *free { i } else { i + 1 }..].iter();
+            for (b, ..) in beside.filter(|other| other.1.surface == ground.surface) {
                 let all = self.known.get(&[*a.min(b), *a.max(b)]).into_iter().flatten().map(|border| &border.curve);
                 let near = all.filter(|curve| (curve.point(curve.nearest(place)) - place).length() <= FAR);
                 curves.extend(near.map(|curve| (ground.surface, curve)));
@@ -206,7 +274,11 @@ impl Work<'_> {
         let is_further = |other: &Surface| curves.iter().any(|(own, _)| *own != other);
         let others: Vec<&Ground> =
             faces.iter().map(|face| face.1).filter(|ground| is_further(ground.surface)).collect();
-        meeting(&curves.iter().map(|(_, curve)| *curve).collect::<Vec<_>>(), &others, place)
+        let curves: Vec<&Curve> = curves.into_iter().map(|(_, curve)| curve).collect();
+        let from = self.next_to.partition_point(|entry| entry.0 < point);
+        let next = self.next_to[from..].iter().take_while(|entry| entry.0 == point);
+        let next: Vec<Vec3> = next.map(|entry| self.net.point(entry.1)).collect();
+        meeting_near(&curves, &others, place, &next)
     }
 
     /// Adds to a face what lies between a side of a triangle and the exact edge: its places at the start of the
@@ -242,7 +314,20 @@ impl Work<'_> {
             + ((w0 + w2) * h + (h0 + h2) * w) / 3.0
             + 8.0 / 15.0 * w * h;
         self.wedges.put(mean / 2.0, places[1] - self.base);
+        self.spread.add(places[1] - self.base, mean / 2.0);
     }
+}
+
+/// The corner on the circle on which two of the surfaces touch. A third one crosses that circle there; beside it a point
+/// is as good as on all three for 0.0005 mm and more.
+fn on_touching(surfaces: &[&Ground], place: Vec3) -> Option<Vec3> {
+    let pairs = (0..surfaces.len()).flat_map(|i| (i + 1..surfaces.len()).map(move |k| (i, k)));
+    pairs.into_iter().find_map(|(i, k)| {
+        let circle = touching(&[surfaces[i], surfaces[k]])?;
+        let others = surfaces.iter().enumerate().filter(|(n, _)| *n != i && *n != k).map(|(_, ground)| *ground);
+        meeting_near(&[&circle], &others.collect::<Vec<_>>(), place, &[])
+            .filter(|found| (*found - place).length() <= BESIDE)
+    })
 }
 
 /// The least and the greatest length of a curve through the places of mesh points on an edge. No way between two places is

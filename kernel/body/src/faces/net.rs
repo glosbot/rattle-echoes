@@ -4,11 +4,12 @@
 //! The triangles of one face: cut from its flat map, then divided and turned until they lie on the surface.
 
 use super::outline::Outline;
+use super::queue::{Long, Queue};
 use super::sheet::Sheet;
 use geom::DISTANCE;
 use num::{Error, Result, Vec2, Vec3, side_of_line};
 use std::cmp::Ordering;
-use std::collections::{BTreeMap, BinaryHeap};
+use std::collections::BTreeMap;
 
 /// A number with this bit is a point of the face alone, the others are points on edges of the body.
 pub(super) const OWN: u32 = 1 << 31;
@@ -21,8 +22,12 @@ const EVENER: f64 = 0.01;
 /// A triangle on the map is flat when its height is less than this part of its longest side.
 const FLAT: f64 = 0.02;
 /// A triangle is folded over when twice its area, seen against the normal of the surface, is more than this part of the
-/// square of its longest side.
-const FOLDED: f64 = 1e-4;
+/// square of its longest side. On a cone of two metres that is a fold of a fiftieth of a millimetre.
+const FOLDED: f64 = 1e-5;
+
+/// Three places on the map lie in one line when twice the area between them is less than this part of the square of the
+/// longer side.
+const IN_LINE: f64 = 1e-9;
 
 /// A corner of an edge that is farther beside the surface than this, in millimetres, counts as it is. Closer ones differ
 /// by rounding alone, and farther away than `DISTANCE` it is the file that is inexact.
@@ -77,7 +82,7 @@ pub(super) struct Net<'a> {
     triangles: Vec<Triangle>,
     own: Vec<Vec3>,
     /// Sides that may be too far from the surface, the longest first.
-    waiting: BinaryHeap<Waiting>,
+    waiting: Queue<Waiting>,
 }
 
 /// A finished net without its map. Cutting a long face on a spline surface takes seconds, dividing a few of its sides
@@ -98,6 +103,12 @@ struct Waiting {
 
 impl Eq for Waiting {}
 
+impl Long for Waiting {
+    fn length(&self) -> f64 {
+        self.length
+    }
+}
+
 impl PartialOrd for Waiting {
     fn partial_cmp(&self, other: &Waiting) -> Option<Ordering> {
         Some(self.cmp(other))
@@ -108,6 +119,18 @@ impl Ord for Waiting {
     fn cmp(&self, other: &Waiting) -> Ordering {
         self.length.total_cmp(&other.length).then(other.side.cmp(&self.side))
     }
+}
+
+/// Whether `d` lies inside of the circle through the corners of a triangle that runs counter-clockwise, and the other
+/// way across the four corners is possible.
+fn in_circle([a, b, c]: [Vec2; 3], d: Vec2) -> bool {
+    let [a1, b1, c1] = [a - d, b - d, c - d];
+    let square = |v: Vec2| v.dot(v);
+    let inside = square(a1) * b1.cross(c1) + square(b1) * c1.cross(a1) + square(c1) * a1.cross(b1);
+    let size = square(a1).max(square(b1)).max(square(c1));
+    let across = d - c;
+    let opens = |p: Vec2, way: f64| across.cross(p - c) * way > 1e-9 * across.dot(across);
+    inside > 1e-9 * size * size && opens(b, 1.0) && opens(a, -1.0)
 }
 
 fn next(side: Side) -> Side {
@@ -121,10 +144,15 @@ fn longest(t: &Triangle) -> usize {
 }
 
 impl<'a> Net<'a> {
-    /// The area cut into triangles. `None` when its borders cross each other. `places` are the points on edges by their
-    /// numbers.
-    pub fn new(sheet: &'a Sheet<'a>, outline: &Outline, places: &BTreeMap<u32, Vec3>) -> Result<Option<Net<'a>>> {
-        let Some(cut) = area2d::triangulate_within(&outline.at, &outline.loops, 1e-9)? else { return Ok(None) };
+    /// The area cut into triangles. `None` when its borders cross each other deeper than `under`. `places` are the
+    /// points on edges by their numbers.
+    pub fn new(
+        sheet: &'a Sheet<'a>,
+        outline: &Outline,
+        places: &BTreeMap<u32, Vec3>,
+        under: f64,
+    ) -> Result<Option<Net<'a>>> {
+        let Some(cut) = area2d::triangulate_within(&outline.at, &outline.loops, under)? else { return Ok(None) };
         // Three surfaces, two of which only touch, meet in an older body up to a facet's error beside their common place.
         // The facets there begin at that corner, so their distance from the surface counts from it, too.
         let foot = |(at, number): (&Vec2, &u32)| {
@@ -133,9 +161,9 @@ impl<'a> Net<'a> {
             places.get(number).filter(is_beside).copied().unwrap_or(foot)
         };
         let feet: Vec<Vec3> = outline.at.iter().zip(&outline.points).map(foot).collect();
-        let mut triangles: Vec<Triangle> = Vec::with_capacity(cut.len());
-        let mut sides: Vec<([u32; 2], Side)> = Vec::with_capacity(3 * cut.len());
-        for corners in &cut {
+        let mut triangles: Vec<Triangle> = Vec::with_capacity(cut.len() + outline.cells.len());
+        let mut sides: Vec<([u32; 2], Side)> = Vec::with_capacity(3 * (cut.len() + outline.cells.len()));
+        for corners in cut.iter().chain(&outline.cells) {
             let number = triangles.len() as u32 * 4;
             for k in 0..3 {
                 sides.push(([corners[k], corners[(k + 1) % 3]], number + k as u32));
@@ -160,8 +188,24 @@ impl<'a> Net<'a> {
             triangles[one as usize / 4].beyond[one as usize % 4] = other;
             triangles[other as usize / 4].beyond[other as usize % 4] = one;
         }
-        let own = outline.own.iter().map(|at| sheet.foot(*at)).collect();
-        Ok(Some(Net { sheet, triangles, own, waiting: BinaryHeap::new() }))
+        // Sides between two points of the face alone that still miss the other side of theirs, by these points
+        let mut open: Vec<([u32; 2], Side)> = Vec::new();
+        for (t, k) in (0..triangles.len()).flat_map(|t| (0..3).map(move |k| (t, k))) {
+            let Triangle { points, beyond, .. } = &triangles[t];
+            let ends = [points[k], points[(k + 1) % 3]];
+            if beyond[k] == NONE && ends.iter().all(|end| *end >= OWN) && !outline.cells.is_empty() {
+                open.push((ends, (4 * t + k) as u32));
+            }
+        }
+        open.sort_unstable();
+        for &([a, b], side) in &open {
+            let Ok(other) = open.binary_search_by_key(&[b, a], |side| side.0) else {
+                return Err(Error::broken("the grid of a face is open"));
+            };
+            triangles[side as usize / 4].beyond[side as usize % 4] = open[other].1;
+        }
+        let own = outline.own.clone();
+        Ok(Some(Net { sheet, triangles, own, waiting: Queue::new() }))
     }
 
     fn of(&self, side: Side) -> (&Triangle, usize) {
@@ -177,14 +221,13 @@ impl<'a> Net<'a> {
     fn way(&self, [a, b]: [Vec2; 2], [from, to]: [Vec3; 2]) -> Way {
         let place = |t: f64| a + (b - a) * t;
         let (middle, normal) = self.sheet.point(place(0.5));
-        let away = |t: f64, point: Vec3| {
-            let away = point - (from + (to - from) * t);
-            normal.map_or(away.length(), |normal| normal.dot(away).abs())
-        };
+        let long = (to - from).length();
+        let away = |t: f64, point: Vec3| self.sheet.off(from + (to - from) * t, place(t), point, normal, long);
         let beside = [0.25, 0.75].map(|t| away(t, self.sheet.foot(place(t))));
         // Along the surface: on most of a ball the straight way between two far places is the shorter, the farther apart
         // they are
-        let length = (middle - from).length() + (to - middle).length();
+        let long = |way: Vec3| way.dot(way).sqrt();
+        let length = long(middle - from) + long(to - middle);
         Way { off: away(0.5, middle).max(beside[0]).max(beside[1]), length }
     }
 
@@ -295,10 +338,19 @@ impl<'a> Net<'a> {
         if !closer {
             return false;
         }
+        self.swap(side, made, Some(new));
+        true
+    }
+
+    /// Puts the two triangles beside a side the other way across their four corners, and notes their sides to be looked
+    /// at. `made` are the two new ones and `new` what is known of the way between them.
+    fn swap(&mut self, side: Side, mut made: [Triangle; 2], new: Option<Way>) {
+        let other = self.of(side).0.beyond[side as usize % 4];
+        let (from, to) = (side / 4, other / 4);
         let sides = [next(side), next(next(side)), next(other), next(next(other))];
         let outer = sides.map(|side| self.of(side).0.beyond[side as usize % 4]);
         let [bc, ca, ad, db] = sides.map(|side| self.of(side).0.ways[side as usize % 4]);
-        (made[0].ways, made[1].ways) = ([db, bc, Some(new)], [ca, ad, Some(new)]);
+        (made[0].ways, made[1].ways) = ([db, bc, new], [ca, ad, new]);
         [self.triangles[from as usize], self.triangles[to as usize]] = made;
         self.link(4 * from, self.after(outer[3], side, other, [4 * from + 1, 4 * to, 4 * to + 1, 4 * from]));
         self.link(4 * from + 1, self.after(outer[0], side, other, [4 * from + 1, 4 * to, 4 * to + 1, 4 * from]));
@@ -308,7 +360,6 @@ impl<'a> Net<'a> {
         for s in [4 * from, 4 * from + 1, 4 * from + 2, 4 * to, 4 * to + 1] {
             self.wait(s);
         }
-        true
     }
 
     /// Where a side went that was an outer side of the two triangles beside `side` before they were turned: around the
@@ -322,28 +373,34 @@ impl<'a> Net<'a> {
     /// Puts a new point on a side that has a triangle on both sides.
     fn divide(&mut self, side: Side) -> Result<()> {
         let Some((_, at, _)) = self.around(side) else { return Ok(()) };
-        let other = self.of(side).0.beyond[side as usize % 4];
         let part = self.sheet.cut(at[0], at[1])?;
         let middle = at[0] + (at[1] - at[0]) * part;
         let foot = self.sheet.foot(middle);
         let point = self.put(foot);
+        self.divide_at(side, point, middle, foot);
+        Ok(())
+    }
+
+    /// Cuts the two triangles beside a side at the place `at` of the one that the side belongs to.
+    fn divide_at(&mut self, side: Side, point: u32, at: Vec2, foot: Vec3) {
+        let (t, k) = self.of(side);
+        let (from, to, other) = (t.at[k], t.at[(k + 1) % 3], t.beyond[k]);
         let (o, l) = self.of(other);
         let l1 = (l + 1) % 3;
-        let shift = (o.at[l1] - at[0] + o.at[l] - at[1]) * 0.5;
-        let there = if o.at[l1] == at[0] { middle } else { middle + shift };
+        let shift = (o.at[l1] - from + o.at[l] - to) * 0.5;
+        let there = if o.at[l1] == from { at } else { at + shift };
         // Each triangle keeps the part at the beginning of its side, and a new one gets the rest
-        let near = self.halve(side, point, middle, foot);
+        let near = self.halve(side, point, at, foot);
         let far = self.halve(other, point, there, foot);
         self.link(side, far);
         self.link(other, near);
         self.wait_around(&[side / 4, near / 4, other / 4, far / 4]);
-        Ok(())
     }
 
     /// Divides a side that is too far from the surface. In a flat triangle beside it the longest side is divided instead:
     /// where the surface bends to both sides, a long way can be close to it and its parts are not. Then dividing the
     /// parts brings back the same triangle, flatter each time, without end.
-    /// False when that longest side lies on a border, which has to get closer points.
+    /// False when that longest side lies on a border of a surface that bends to both sides: it has to get closer points.
     fn split(&mut self, side: Side) -> Result<bool> {
         let (t, k) = self.of(side);
         for side in [side, t.beyond[k]] {
@@ -356,6 +413,10 @@ impl<'a> Net<'a> {
             }
             let other = t.beyond[longest];
             if other == NONE {
+                // A wall that is straight in one way has no such places: the parts of a side are always closer
+                if self.sheet.is_ruled() {
+                    break;
+                }
                 return Ok(false);
             }
             self.divide(other)?;
@@ -437,6 +498,42 @@ impl<'a> Net<'a> {
         self.wait_around(&numbers.map(|side| side / 4));
     }
 
+    /// Puts a point of the surface into the area, unless a border passes it closer than `clear`: a triangle between the two
+    /// would have no width.
+    pub fn insert_beside(&mut self, at: Vec2, point: Vec3, clear: f64) {
+        let is_far = |t: &Triangle| {
+            (0..3).filter(|&k| t.beyond[k] == NONE).all(|k| {
+                let (a, b) = (t.foot[k], t.foot[(k + 1) % 3]);
+                let along = b - a;
+                let part = ((point - a).dot(along) / along.dot(along).max(f64::MIN_POSITIVE)).clamp(0.0, 1.0);
+                (a + along * part - point).length() > clear
+            })
+        };
+        if !self.triangles.iter().all(is_far) {
+            return;
+        }
+        // How far a place lies to the left of a side. Far from the middle the map of a ball is much larger than the ball
+        let (step, near) = (Vec2::new(clear, 0.0), self.sheet.foot(at));
+        let clear = clear * (clear / (self.sheet.foot(at + step) - near).length().max(f64::MIN_POSITIVE)).max(1.0);
+        let left = |a: Vec2, b: Vec2, p: Vec2| (b - a).cross(p - a) / (b - a).length().max(f64::MIN_POSITIVE);
+        let sides = |t: &Triangle| [0, 1, 2].map(|k| left(t.at[k], t.at[(k + 1) % 3], at));
+        let Some(index) = self.triangles.iter().position(|t| sides(t).iter().all(|far| *far >= 0.0)) else { return };
+        let t = self.triangles[index];
+        if t.at.iter().any(|corner| (*corner - at).length() <= clear) {
+            return;
+        }
+        let far = sides(&t);
+        let Some(k) = (0..3).find(|&k| far[k] <= clear) else { return self.insert(at, point) };
+        // On a side or almost: the side is divided. The other triangle can lie on the next copy of the map
+        let side = 4 * index as u32 + k as u32;
+        let Some((_, [a, b, c, d], _)) = self.around(side) else { return };
+        if [(b, c), (c, a), (a, d), (d, b)].iter().any(|&(from, to)| left(from, to, at) <= clear) {
+            return;
+        }
+        let number = self.put(point);
+        self.divide_at(side, number, at, point);
+    }
+
     /// Divides and turns until every triangle lies within `DISTANCE` of the surface. False when that needs closer points
     /// on a border.
     pub fn refine(&mut self) -> Result<bool> {
@@ -445,6 +542,7 @@ impl<'a> Net<'a> {
                 self.wait(side);
             }
         }
+        self.unwind()?;
         loop {
             while let Some(Waiting { side, ends, .. }) = self.waiting.pop() {
                 let (t, k) = self.of(side);
@@ -472,6 +570,55 @@ impl<'a> Net<'a> {
         }
     }
 
+    /// Divides every side on whose way the surface winds, before the surface is asked about any shape: between corners
+    /// that are whole turns apart a triangle has none by which to choose. The corners on the two ends of a long tube are
+    /// joined by thin triangles from one end to the other, so after each new point the sides around it are turned until no
+    /// triangle has another corner inside of its circle on the map (Delaunay).
+    fn unwind(&mut self) -> Result<()> {
+        let mut index = 0;
+        while index < self.triangles.len() {
+            let t = self.triangles[index];
+            let long = |k: usize| (t.at[(k + 1) % 3] - t.at[k]).length();
+            let winds = |k: &usize| t.beyond[*k] != NONE && self.sheet.winds(t.at[*k], t.at[(*k + 1) % 3]);
+            let Some(k) = (0..3).filter(winds).max_by(|a, b| long(*a).total_cmp(&long(*b))) else {
+                index += 1;
+                continue;
+            };
+            let first = self.triangles.len();
+            self.divide(4 * index as u32 + k as u32)?;
+            self.not_too_many()?;
+            let changed: Vec<u32> = (first as u32..self.triangles.len() as u32).chain([index as u32]).collect();
+            index = index.min(self.even(changed));
+        }
+        Ok(())
+    }
+
+    /// Turns sides around these triangles until the map is as Delaunay wants it. The answer is the first triangle that
+    /// has changed.
+    fn even(&mut self, mut changed: Vec<u32>) -> usize {
+        let mut first = changed.iter().copied().min().unwrap_or(0);
+        // Each turn makes the smallest angle larger, so there is an end; the number only guards against rounding
+        let mut turns = 8 * self.triangles.len();
+        while let Some(triangle) = changed.pop() {
+            for side in 4 * triangle..4 * triangle + 3 {
+                let Some((points, at, foot)) = self.around(side) else { continue };
+                let [a, b, c, d] = [0, 1, 2, 3];
+                if turns == 0 || points[c] == points[d] || !in_circle([at[a], at[b], at[c]], at[d]) {
+                    continue;
+                }
+                let make =
+                    |way: [usize; 3]| Triangle::new(way.map(|i| points[i]), way.map(|i| at[i]), way.map(|i| foot[i]));
+                let other = self.of(side).0.beyond[side as usize % 4];
+                self.swap(side, [make([d, b, c]), make([c, a, d])], None);
+                turns -= 1;
+                first = first.min(triangle).min(other / 4);
+                changed.extend([triangle, other / 4]);
+                break;
+            }
+        }
+        first as usize
+    }
+
     fn not_too_many(&self) -> Result<()> {
         if self.triangles.len() > MOST {
             return Err(Error::limit("a face needs more than four million triangles"));
@@ -482,21 +629,33 @@ impl<'a> Net<'a> {
     fn settle_middle(&mut self, index: usize) -> Result<bool> {
         let t = self.triangles[index];
         let third = 1.0 / 3.0;
-        let (point, normal) = self.sheet.point((t.at[0] + t.at[1] + t.at[2]) * third);
-        let away = point - (t.foot[0] + t.foot[1] + t.foot[2]) * third;
-        if normal.map_or(away.length(), |normal| normal.dot(away).abs()) <= DISTANCE {
+        let middle = (t.at[0] + t.at[1] + t.at[2]) * third;
+        let (point, normal) = self.sheet.point(middle);
+        let long = (0..3).map(|k| (t.foot[(k + 1) % 3] - t.foot[k]).length()).fold(0.0, f64::max);
+        if self.sheet.off((t.foot[0] + t.foot[1] + t.foot[2]) * third, middle, point, normal, long) <= DISTANCE {
             // A line on the map can be bent sideways in space. A narrow triangle beside it is then folded over there.
             // Close to a place where the surface itself turns over, smaller triangles would be folded as well
-            let k = longest(&t);
             let across = (t.foot[1] - t.foot[0]).cross(t.foot[2] - t.foot[0]);
+            // Nearly all lie the right way round
+            if normal.is_none_or(|normal| normal.dot(across) >= 0.0) {
+                self.triangles[index].settled = true;
+                return Ok(true);
+            }
+            let k = longest(&t);
             let long = match self.sheet {
                 // Its map is stretched without end towards the point that it leaves out, so this one counts in space
-                Sheet::Ball { .. } => (0..3).map(|k| (t.foot[(k + 1) % 3] - t.foot[k]).length()).fold(0.0, f64::max),
+                Sheet::Ball { .. } | Sheet::Spindle(_) => {
+                    (0..3).map(|k| (t.foot[(k + 1) % 3] - t.foot[k]).length()).fold(0.0, f64::max)
+                }
                 _ => (t.at[(k + 1) % 3] - t.at[k]).length(),
             };
             let folded = normal.is_some_and(|normal| normal.dot(across) < -FOLDED * long * long);
             let small = (0..3).all(|k| (t.foot[(k + 1) % 3] - t.foot[k]).length() < DISTANCE);
-            if folded && !small && t.beyond[k] != NONE {
+            // Three corners in one line of the map stay in one line however often it is divided, and the same places would
+            // come back without end
+            let [one, other] = [t.at[1] - t.at[0], t.at[2] - t.at[0]];
+            let line = one.cross(other).abs() < IN_LINE * one.dot(one).max(other.dot(other));
+            if folded && !small && !line && t.beyond[k] != NONE {
                 self.divide(4 * index as u32 + k as u32)?;
             } else {
                 self.triangles[index].settled = true;
@@ -530,7 +689,7 @@ impl<'a> Net<'a> {
 
     /// Goes on with a net that was finished on the same map.
     pub fn again(sheet: &'a Sheet<'a>, Finished { triangles, own }: Finished) -> Net<'a> {
-        Net { sheet, triangles, own, waiting: BinaryHeap::new() }
+        Net { sheet, triangles, own, waiting: Queue::new() }
     }
 
     pub fn finished(self) -> Finished {
@@ -538,6 +697,9 @@ impl<'a> Net<'a> {
     }
 
     pub fn facets(&self) -> Facets {
-        Facets { triangles: self.triangles.iter().map(|t| t.points).collect(), own: self.own.clone() }
+        // A tip can have many places on the map: what lies between them is a line on the surface or a point
+        let is_real = |t: &[u32; 3]| t[0] != t[1] && t[1] != t[2] && t[2] != t[0];
+        let triangles = self.triangles.iter().map(|t| t.points).filter(is_real).collect();
+        Facets { triangles, own: self.own.clone() }
     }
 }

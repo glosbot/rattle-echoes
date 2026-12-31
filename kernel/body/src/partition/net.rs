@@ -15,12 +15,25 @@ use super::flat::fill;
 use super::pool::{Pool, to_segment};
 use crate::Mesh;
 use crate::solid::bounds::{Bounds, Tree};
+use geom::Surface;
 use num::Vec3;
 use std::collections::{BTreeMap, BTreeSet};
 use std::rc::Rc;
 
 /// After so many rounds it is given up. Two or three are usual; each point where three faces cross can cost one more.
 const ROUNDS: usize = 25;
+/// Each round has fewer new triangles than the one before, until there are none. When there are this many times as many
+/// as there have been already, and `SOME` more, the faces cut each other into ever smaller pieces and come to no end.
+const TIMES: usize = 4;
+const SOME: usize = 500;
+/// The same holds when a later round finds so many points for each triangle: most have none by then.
+const MANY: usize = 8;
+/// Why faces come to no end.
+pub(super) const NEARLY: &str =
+    "dividing bodies whose faces lie beside each other so nearly that they cross over and over";
+/// After so many rounds what counts as near is halved with each further one. Where two faces nearly touch along a strip,
+/// every new point lies just beside other triangles, makes new ones there, and that would go on without an end.
+const CALM: i32 = 3;
 
 /// What a triangle belongs to.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
@@ -42,14 +55,16 @@ pub struct Net {
     pub lists: Vec<Vec<Tag>>,
     known: BTreeMap<Vec<Tag>, u32>,
     /// Made or changed in the last round.
-    fresh: Vec<bool>,
+    pub(super) fresh: Vec<bool>,
     /// Made by some round. Triangles of one body that are as they came do not cross each other.
-    divided: Vec<bool>,
+    pub(super) divided: Vec<bool>,
     solid: Vec<bool>,
+    /// Up to this distance a point of one triangle is on another in this round, in millimetres.
+    eye: f64,
 }
 
 /// The three corners in rising order, and whether that looks the same way.
-fn sorted(t: [u32; 3]) -> ([u32; 3], bool) {
+pub(super) fn sorted(t: [u32; 3]) -> ([u32; 3], bool) {
     let mut corners = t;
     corners.sort_unstable();
     let same = [t, [t[1], t[2], t[0]], [t[2], t[0], t[1]]].contains(&corners);
@@ -93,12 +108,12 @@ impl Shape {
 }
 
 /// The new points of a round.
-struct Found {
+pub(super) struct Found {
     /// The ends of all sides, sorted.
-    sides: Vec<(u32, u32)>,
+    pub sides: Vec<(u32, u32)>,
     /// The sides of each triangle: from its first corner to its second, and so on.
-    of: Vec<[u32; 3]>,
-    on_side: Vec<Vec<u32>>,
+    pub of: Vec<[u32; 3]>,
+    pub on_side: Vec<Vec<u32>>,
     inside: Vec<Vec<u32>>,
 }
 
@@ -122,6 +137,7 @@ impl Net {
             fresh: Vec::new(),
             divided: Vec::new(),
             solid: meshes.iter().map(|(_, solid)| *solid).collect(),
+            eye: reach,
         };
         let mut made = Vec::new();
         for (thing, (mesh, _)) in meshes.iter().enumerate() {
@@ -137,7 +153,7 @@ impl Net {
     }
 
     /// The number of a list of tags. A solid that is there from both sides has a wall without thickness, which is none.
-    fn list(&mut self, mut tags: Vec<Tag>) -> u32 {
+    pub(super) fn list(&mut self, mut tags: Vec<Tag>) -> u32 {
         tags.sort_unstable();
         let mut kept: Vec<Tag> = Vec::with_capacity(tags.len());
         for tag in tags {
@@ -158,13 +174,13 @@ impl Net {
         self.lists.len() as u32 - 1
     }
 
-    fn turned(&mut self, list: u32) -> u32 {
+    pub(super) fn turned(&mut self, list: u32) -> u32 {
         let tags = self.lists[list as usize].iter().map(|tag| Tag { forward: !tag.forward, ..*tag }).collect();
         self.list(tags)
     }
 
     /// Takes over what has stayed and what was made, and makes one triangle of those with the same corners.
-    fn gather(&mut self, kept: Vec<([u32; 3], u32, bool)>, made: Vec<([u32; 3], u32, bool)>) {
+    pub(super) fn gather(&mut self, kept: Vec<([u32; 3], u32, bool)>, made: Vec<([u32; 3], u32, bool)>) {
         let first_made = kept.len();
         let all: Vec<_> = kept.into_iter().chain(made).collect();
         let mut order: Vec<u32> = (0..all.len() as u32).collect();
@@ -203,16 +219,75 @@ impl Net {
     }
 
     /// Divides the triangles until they meet in common corners and sides only.
-    pub fn settle(&mut self) -> Result<(), String> {
-        for _ in 0..ROUNDS {
-            if !self.round()? {
+    pub fn settle(&mut self, surfaces: &[Surface]) -> Result<(), String> {
+        // All new points lie within the reach of triangles of two bodies. So what is away from the other bodies stays as
+        // it is, and the rounds need not look at it.
+        let near = self.near_others();
+        let mut away = Vec::new();
+        let mut rest = Vec::new();
+        for (t, near) in near.into_iter().enumerate() {
+            let own = (self.triangles[t], self.tags[t], self.divided[t]);
+            if near { rest.push(own) } else { away.push(own) }
+        }
+        if rest.is_empty() {
+            return Ok(());
+        }
+        self.gather(Vec::new(), rest);
+        self.level(surfaces)?;
+        let mut fewest = usize::MAX;
+        for round in 0..ROUNDS {
+            // The first rounds bring the bodies together, all of them and then what is new in all of them
+            if round > 1 {
+                let fresh = self.fresh.iter().filter(|fresh| **fresh).count();
+                fewest = fewest.min(fresh);
+                if fresh > TIMES * fewest + SOME {
+                    return Err(NEARLY.to_string());
+                }
+            }
+            self.eye = self.pool.reach * 0.5f64.powi((round as i32 - CALM).max(0));
+            if !self.round(round > 1)? {
+                let done = (0..self.triangles.len()).map(|t| (self.triangles[t], self.tags[t], self.divided[t]));
+                let done = done.collect();
+                self.gather(away, done);
                 return Ok(());
             }
         }
-        Err(format!("the faces still cross after {ROUNDS} rounds"))
+        Err(NEARLY.to_string())
     }
 
-    fn round(&mut self) -> Result<bool, String> {
+    /// For each triangle whether its box comes near one of another body.
+    fn near_others(&self) -> Vec<bool> {
+        // Each round can put a point one reach and a half beside a triangle
+        let margin = 2.0 * ROUNDS as f64 * self.pool.reach;
+        let mut boxes: Vec<Vec<(u32, Bounds)>> = vec![Vec::new(); self.solid.len()];
+        for (t, &list) in self.tags.iter().enumerate() {
+            let own = Bounds::of(&self.place(t)).grown(margin);
+            for tag in &self.lists[list as usize] {
+                boxes[tag.thing as usize].push((t as u32, own));
+            }
+        }
+        let around = |own: &Vec<(u32, Bounds)>| {
+            own.iter().fold(Bounds::NOTHING, |mut all, (_, one)| {
+                all.add(one.low);
+                all.add(one.high);
+                all
+            })
+        };
+        let around: Vec<Bounds> = boxes.iter().map(around).collect();
+        let mut near = vec![false; self.triangles.len()];
+        for (i, own) in boxes.iter().enumerate() {
+            for (j, other) in boxes.iter().enumerate().filter(|(j, _)| *j != i && around[i].meets(&around[*j])) {
+                let close: Vec<_> = other.iter().filter(|(_, one)| one.meets(&around[i])).copied().collect();
+                let tree = Tree::new(close);
+                for (t, one) in own.iter().filter(|(_, one)| one.meets(&around[j])) {
+                    near[*t as usize] = near[*t as usize] || tree.has(one);
+                }
+            }
+        }
+        near
+    }
+
+    fn round(&mut self, is_late: bool) -> Result<bool, String> {
         let reach = self.pool.reach;
         let shapes: Vec<Shape> = (0..self.triangles.len()).map(|t| Shape::new(self.place(t), reach)).collect();
         let boxes = shapes.iter().enumerate().map(|(i, shape)| (i as u32, shape.bounds.grown(reach))).collect();
@@ -241,6 +316,10 @@ impl Net {
             on.dedup();
             on.sort_by(|&i, &j| to_segment(self.pool.at(i), a, b).1.total_cmp(&to_segment(self.pool.at(j), a, b).1));
         }
+        let points = found.on_side.iter().chain(&found.inside).map(Vec::len).sum::<usize>();
+        if is_late && points > MANY * self.triangles.len() + SOME {
+            return Err(NEARLY.to_string());
+        }
         let ties = self.ties(&pairs, &shapes, &found);
         self.divide(&found, &ties)
     }
@@ -256,7 +335,7 @@ impl Net {
 
     /// Finds the points in which two triangles touch or cross. `false` if they are away from each other.
     fn meet(&mut self, pair: [usize; 2], shapes: [&Shape; 2], found: &mut Found) -> bool {
-        let reach = self.pool.reach;
+        let reach = self.eye;
         let own = pair.map(|t| self.triangles[t]);
         let heights = [0, 1].map(|i| shapes[1 - i].heights(&shapes[i].corners));
         for heights in heights.iter().flatten() {
@@ -402,6 +481,7 @@ impl Net {
 
     fn divide(&mut self, found: &Found, ties: &[Vec<(u32, u32)>]) -> Result<bool, String> {
         let (mut kept, mut made) = (Vec::new(), Vec::new());
+        let mut left = None;
         let is_touched = |t: usize| {
             let whole = found.of[t].iter().all(|&side| found.on_side[side as usize].is_empty());
             !(whole && found.inside[t].is_empty() && ties[t].is_empty())
@@ -411,12 +491,7 @@ impl Net {
                 kept.push((self.triangles[t], self.tags[t], self.divided[t]));
                 continue;
             }
-            let border: Vec<(u32, u32)> = (0..3)
-                .flat_map(|k| {
-                    let chain = found.chain(&self.triangles, t, k);
-                    chain.windows(2).map(|ends| (ends[0], ends[1])).collect::<Vec<_>>()
-                })
-                .collect();
+            let border = found.border(&self.triangles, t);
             let on_border: BTreeSet<u32> = border.iter().map(|side| side.0).collect();
             let mut inner = found.inside[t].clone();
             inner.sort_unstable();
@@ -424,7 +499,8 @@ impl Net {
             inner.retain(|point| !on_border.contains(point));
             let [a, b, c] = self.place(t);
             let normal = (b - a).cross(c - a);
-            let triangles = fill(&mut self.pool, normal, &border, &inner, &ties[t])?;
+            let (triangles, why) = fill(&mut self.pool, normal, &border, &inner, &ties[t])?;
+            left = left.or(why);
             let lists = [self.tags[t], self.turned(self.tags[t])];
             for (corners, same) in triangles.into_iter().map(sorted) {
                 made.push((corners, lists[usize::from(!same)], true));
@@ -440,12 +516,20 @@ impl Net {
         };
         let old = touched.then(|| sorted(self));
         self.gather(kept, made);
-        Ok(old.is_some_and(|old| old.len() != self.triangles.len() || old != sorted(self)))
+        if old.is_some_and(|old| old.len() != self.triangles.len() || old != sorted(self)) {
+            return Ok(true);
+        }
+        // A line that is still missing at the end is a gap between two rooms. `Cells` sees it in the skin of a solid; two
+        // surface bodies would hang together there and nobody would know
+        match left {
+            Some(why) if self.solid.iter().filter(|solid| !**solid).count() > 1 => Err(why),
+            _ => Ok(false),
+        }
     }
 }
 
 impl Found {
-    fn new(triangles: &[[u32; 3]]) -> Found {
+    pub fn new(triangles: &[[u32; 3]]) -> Found {
         let ends = |t: &[u32; 3], k: usize| (t[k].min(t[(k + 1) % 3]), t[k].max(t[(k + 1) % 3]));
         let mut sides: Vec<(u32, u32)> = triangles.iter().flat_map(|t| [0, 1, 2].map(|k| ends(t, k))).collect();
         sides.sort_unstable();
@@ -469,6 +553,12 @@ impl Found {
         chain
     }
 
+    /// The border of a triangle, from each point to the next.
+    pub fn border(&self, triangles: &[[u32; 3]], t: usize) -> Vec<(u32, u32)> {
+        let sides = (0..3).map(|k| self.chain(triangles, t, k));
+        sides.flat_map(|chain| chain.windows(2).map(|ends| (ends[0], ends[1])).collect::<Vec<_>>()).collect()
+    }
+
     /// All points of a triangle: its corners, those on its sides and those inside.
     fn points_of(&self, triangles: &[[u32; 3]], t: usize) -> BTreeSet<u32> {
         let on = self.of[t].iter().flat_map(|&side| &self.on_side[side as usize]);
@@ -477,7 +567,7 @@ impl Found {
 }
 
 /// Where the insides of two sides a b and c d come within the reach of each other.
-fn crossing([a, b, c, d]: [Vec3; 4], reach: f64) -> Option<Vec3> {
+pub(super) fn crossing([a, b, c, d]: [Vec3; 4], reach: f64) -> Option<Vec3> {
     let (u, v, w) = (b - a, d - c, c - a);
     let across = u.cross(v);
     let square = across.dot(across);

@@ -1,10 +1,10 @@
-OK    sketch_pattern_spectacles | Frame | result solid, 5628.216799 mm3, 5302.182970 mm2, 6 faces, 10 edges
+OK    sketch_pattern_spectacles | Frame | result solid, 5628.216799 mm3, 5302.182969 mm2, 6 faces, 10 edges
 OK    sketch_pattern_spectacles | Lens on the drawn side | result solid, 2255.663080 mm3, 3042.599620 mm2, 3 faces, 2 edges
 OK    sketch_pattern_spectacles | Lens on the mirrored side | result solid, 2255.663080 mm3, 3042.599620 mm2, 3 faces, 2 edges
 OK    sketch_pattern_spectacles | Right temple | result solid, 1012.988448 mm3, 1282.320515 mm2, 4 faces, 3 edges
 OK    sketch_pattern_spectacles | Left temple | result solid, 1012.988448 mm3, 1282.320515 mm2, 4 faces, 3 edges
 OK    sketch_pattern_spectacles | Round first draft, both sides | mark solid, 141.875919 mm3, 901.542983 mm2, 354 faces, 236 edges
-OK    sketch_pattern_spectacles | The drawn half after the change | result solid, 244.266143 mm3, 978.635367 mm2, 4 faces, 2 edges
+OK    sketch_pattern_spectacles | The drawn half after the change | result solid, 244.266156 mm3, 978.635426 mm2, 4 faces, 2 edges
 OK    sketch_pattern_spectacles | Middle line | mark solid, 15.833627 mm3, 106.123000 mm2, 3 faces, 2 edges
 NOTE  sketch_pattern_spectacles | Area of the mirrored lens, as the drawn one 1423.759639 mm², expected 1423.759639
 OK    sketch_pattern_calculator | Case | result solid, 68579.380400 mm3, 17787.699052 mm2, 15 faces, 36 edges
@@ -15,14 +15,14 @@ OK    sketch_pattern_calculator | Figures | result solid, 18.528000 mm3, 142.560
 OK    sketch_pattern_calculator | Square first draft of every key | mark solid, 132.380611 mm3, 1002.761499 mm2, 960 faces, 640 edges
 OK    sketch_pattern_calculator | The drawn key after the change | result solid, 42.806839 mm3, 160.785038 mm2, 24 faces, 16 edges
 NOTE  sketch_pattern_calculator | Area of all keys 2125.486678 mm², expected 2125.486678
-OK    sketch_pattern_chain_ring | Chain ring | result solid, 25747.422457 mm3, 16912.852775 mm2, 37 faces, 94 edges
+OK    sketch_pattern_chain_ring | Chain ring | result solid, 25747.422459 mm3, 16912.852774 mm2, 37 faces, 94 edges
 OK    sketch_pattern_chain_ring | Crank | result solid, 7762.393738 mm3, 3828.508806 mm2, 10 faces, 24 edges
 OK    sketch_pattern_chain_ring | Pedal axle | result solid, 769.690200 mm3, 516.791992 mm2, 3 faces, 2 edges
 OK    sketch_pattern_chain_ring | Pedal | result solid, 4603.022104 mm3, 1937.230071 mm2, 10 faces, 24 edges
 OK    sketch_pattern_chain_ring | Centre cap | result solid, 763.407015 mm3, 678.584013 mm2, 3 faces, 2 edges
 OK    sketch_pattern_chain_ring | First draft of every copy | mark solid, 152.940660 mm3, 1013.260557 mm2, 543 faces, 362 edges
-OK    sketch_pattern_chain_ring | The drawn originals after the change | result solid, 122.334907 mm3, 410.044958 mm2, 5 faces, 2 edges
+OK    sketch_pattern_chain_ring | The drawn originals after the change | result solid, 122.334905 mm3, 410.044974 mm2, 5 faces, 2 edges
 NOTE  sketch_pattern_chain_ring | Area of the ring 6436.855615 mm², expected 6436.855619
 EQUAL   sketch_pattern_calculator | 44 solids, 76125.735273 mm3, 26986.510800 mm2
-EQUAL   sketch_pattern_chain_ring | 8 solids, 39768.270417 mm3, 24284.012613 mm2
-EQUAL   sketch_pattern_spectacles | 7 solids, 12409.785656 mm3, 14930.658566 mm2
+EQUAL   sketch_pattern_chain_ring | 8 solids, 39768.270416 mm3, 24284.012586 mm2
+EQUAL   sketch_pattern_spectacles | 7 solids, 12409.785517 mm3, 14930.658636 mm2

@@ -4,7 +4,7 @@
 //! The points on the edges of a body. Every edge is divided once, so the faces beside it share its points.
 
 use super::beside::Beside;
-use crate::exact::{Body, Loop, Side};
+use crate::exact::{Body, Face, Loop, Side};
 use geom::{Curve, DISTANCE, Segment};
 use num::{Error, Result, Vec3};
 
@@ -29,6 +29,16 @@ pub(super) struct Edges<'a> {
 }
 
 impl<'a> Edges<'a> {
+    /// The places in the middle of the edges of a face, its seams too.
+    pub fn middles(&self, face: &Face) -> Vec<Vec3> {
+        let sides = face.loops.iter().flat_map(|l| if let Loop::Edges(sides) = l { &sides[..] } else { &[] });
+        let middle = |side: &Side| {
+            let Segment { curve, start, end } = &self.body.edges[side.edge as usize].curve;
+            curve.point((start + end) / 2.0)
+        };
+        sides.map(middle).collect()
+    }
+
     /// `loops` holds the borders of all faces without their seams. Edges that are in none of them get no points, and
     /// those that have `places` already keep them.
     pub fn new(body: &'a Body, loops: &[Vec<Vec<Side>>], places: &[Option<Vec<Vec3>>]) -> Result<Edges<'a>> {
@@ -75,6 +85,23 @@ impl<'a> Edges<'a> {
         self.of[number] = points;
     }
 
+    /// The point of an edge that lies farthest beside the surfaces there, with that distance, and the one that lies
+    /// farthest beside its curve, with that one. In millimetres.
+    pub fn astray(&self, number: usize) -> [(f64, Vec3); 2] {
+        let curve = &self.body.edges[number].curve;
+        let mut most = [(0.0, Vec3::ZERO); 2];
+        for point in &self.of[number] {
+            let p = self.points[*point as usize];
+            let moved = (curve.curve.point(curve.nearest(p)) - p).length();
+            for (most, off) in most.iter_mut().zip([self.beside.apart(number, p), moved]) {
+                if off > most.0 {
+                    *most = (off, p);
+                }
+            }
+        }
+        most
+    }
+
     /// Halves the steps of the edges in these loops. False when they are as fine as they can be.
     pub fn finer(&mut self, loops: &[Vec<Side>]) -> Result<bool> {
         let mut edges: Vec<usize> = loops.iter().flatten().map(|side| side.edge as usize).collect();
@@ -89,6 +116,11 @@ impl<'a> Edges<'a> {
             }
         }
         Ok(changed)
+    }
+
+    /// How often the steps along these loops were halved at least.
+    pub fn halved(&self, loops: &[Vec<Side>]) -> u8 {
+        loops.iter().flatten().map(|side| self.halved[side.edge as usize]).min().unwrap_or(0)
     }
 
     fn divide(&mut self, number: usize) -> Result<()> {
@@ -187,7 +219,7 @@ fn halves(at: &[f64]) -> Vec<f64> {
 
 /// The borders of every face without its seams: where a face meets itself, it goes on. What is left of a loop that
 /// runs along a seam are other loops, or nothing.
-pub(super) fn borders(body: &Body) -> Result<Vec<Vec<Vec<Side>>>> {
+pub(crate) fn borders(body: &Body) -> Result<Vec<Vec<Vec<Side>>>> {
     body.faces.iter().map(|face| without_seams(&face.loops, body.edges.len())).collect()
 }
 

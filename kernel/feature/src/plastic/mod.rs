@@ -9,6 +9,7 @@
 mod bands;
 mod boss;
 mod fill;
+mod foot;
 mod grille;
 mod lip;
 mod rest;

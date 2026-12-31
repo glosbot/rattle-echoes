@@ -3,9 +3,14 @@
 
 //! Bevel edges.
 
+mod bearing;
 mod emerald;
 mod keypad;
+mod latch;
+mod leaf_box;
+mod paperweight;
 mod shaft;
+mod stopwatch;
 
 use crate::Example;
 use echoes_kernel::{
@@ -18,7 +23,16 @@ pub(super) const ABOUT: &str = "Cuts a flat or cone-shaped slope along the edges
                                 material, inner ones get some. The size is one distance, two distances, or a \
                                 distance and an angle.";
 
-pub(super) const EXAMPLES: &[Example] = &[emerald::EXAMPLE, shaft::EXAMPLE, keypad::EXAMPLE];
+pub(super) const EXAMPLES: &[Example] = &[
+    emerald::EXAMPLE,
+    shaft::EXAMPLE,
+    keypad::EXAMPLE,
+    stopwatch::EXAMPLE,
+    bearing::EXAMPLE,
+    paperweight::EXAMPLE,
+    latch::EXAMPLE,
+    leaf_box::EXAMPLE,
+];
 
 /// A rule that picks edges by their middle, and the size of their bevel.
 type Group<'a> = (&'a dyn Fn(Vec3) -> bool, BevelSize);

@@ -5,30 +5,39 @@
 
 mod coat_hook;
 mod gear_units;
+mod hand_bell;
 mod planter;
+mod shelf_bracket;
 
 use crate::Example;
+use crate::draw::{line, wires};
 use echoes_kernel::{Body, Error, Matrix, Result, Shapes, Vec3, file};
 
-pub(super) const ABOUT: &str = "Writes the triangles of bodies into a binary STL file, the usual input of a 3D printer. \
-                                The file knows no names or colours, and its unit stands only in the header.";
+pub(super) const ABOUT: &str = "Writes the triangles of bodies into an STL file, the usual input of a 3D printer, as \
+                                numbers or as text and as fine as one wants, and reads such files. They know no colours, \
+                                and their unit stands only in the header.";
 
-pub(super) const EXAMPLES: &[Example] = &[coat_hook::EXAMPLE, planter::EXAMPLE, gear_units::EXAMPLE];
+pub(super) const EXAMPLES: &[Example] =
+    &[coat_hook::EXAMPLE, planter::EXAMPLE, gear_units::EXAMPLE, hand_bell::EXAMPLE, shelf_bracket::EXAMPLE];
 
 /// A triangle as three corners.
 type Triangle = [Vec3; 3];
 
-/// The STL file of one body, in the unit with this size in millimetres.
-fn file_of(shapes: &Shapes, body: &Body, unit: &str, size: f64) -> Result<Vec<u8>> {
-    let scene = file::Scene {
+/// One body to be written.
+fn scene<'a>(shapes: &'a Shapes, body: &'a Body) -> file::Scene<'a> {
+    file::Scene {
         name: "print",
         program: "rattle",
         shapes,
         looks: Vec::new(),
         parts: vec![file::Part { name: "print", body, look: None, faces: Vec::new() }],
         items: vec![file::Item { name: "print", part: 0, place: None }],
-    };
-    Ok(file::stl::write_in(&scene, unit, size)?)
+    }
+}
+
+/// The STL file of one body, in the unit with this size in millimetres.
+fn file_of(shapes: &Shapes, body: &Body, unit: &str, size: f64) -> Result<Vec<u8>> {
+    Ok(file::stl::write_in(&scene(shapes, body), unit, size)?)
 }
 
 /// What a slicer reads out of the bytes: 80 bytes of header, the number of triangles, and 50 bytes for each of them
@@ -85,4 +94,22 @@ fn body_of(
         }
     }
     Ok(body)
+}
+
+/// Each side of the triangles once, as a wire.
+fn edges(shapes: &mut Shapes, triangles: &[Triangle], thickness: f64) -> Result<Body> {
+    let mut sides: Vec<(Vec3, Vec3)> = Vec::new();
+    for t in triangles {
+        for k in 0..3 {
+            let (a, b) = (t[k], t[(k + 1) % 3]);
+            if !sides.iter().any(|&(c, d)| {
+                ((a - c).length() < 1e-3 && (b - d).length() < 1e-3)
+                    || ((a - d).length() < 1e-3 && (b - c).length() < 1e-3)
+            }) {
+                sides.push((a, b));
+            }
+        }
+    }
+    let lines = sides.iter().map(|&(a, b)| line(a, b)).collect::<Result<Vec<_>>>()?;
+    wires(shapes, &lines, thickness)
 }

@@ -21,6 +21,9 @@ pub(super) type Axes = [Vec3; 3];
 /// How exactly axes of length 1 are known that are carried along a bent path.
 const EXACT: f64 = 1e-13;
 
+/// Places of a path this close together, for each millimetre from the origin, are one but for the rounding.
+const ONE_PLACE: f64 = 1e-10;
+
 /// Between two knots of a path the axes are kept at so many places, and carried on from the nearest one.
 const MARKS: usize = 16;
 
@@ -221,6 +224,10 @@ fn reflected(axes: Axes, from: &Spot, to: &Spot) -> Axes {
         if square > 0.0 { v - normal * (2.0 * normal.dot(v) / square) } else { v }
     };
     let first = to.point - from.point;
+    if first.length() <= ONE_PLACE * (1.0 + to.point.length()) {
+        // Between two places as close together as this only the rounding gives a direction
+        return axes.map(|axis| turned(from.way, to.way, axis));
+    }
     let second = to.way - mirror(from.way, first);
     axes.map(|axis| mirror(mirror(axis, first), second))
 }

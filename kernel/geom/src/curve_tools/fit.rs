@@ -239,6 +239,7 @@ impl Segment {
     /// few points and the same parameters. For programs that take no weights: a circle, an ellipse and a hyperbola are
     /// exact only with them. A spline that has none already only loses what it can within the limit.
     pub fn without_weights(&self, limit: f64) -> Result<Segment> {
+        self.checked()?;
         let (low, high) = (self.start.min(self.end), self.start.max(self.end));
         let plain = match &self.curve {
             Curve::Spline(spline) if spline.weights.is_empty() => spline.piece(low, high).simpler(limit)?,

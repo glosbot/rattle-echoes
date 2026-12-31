@@ -202,7 +202,7 @@ impl Turn {
             TurnUntil::Body(body) => Ok(Stop::Body(body.clone())),
             TurnUntil::Face { body, topology, face } => {
                 let own = topology.faces.get(face as usize);
-                let own = own.ok_or_else(|| Error::broken(format!("the body has no face {face}")))?;
+                let own = own.ok_or_else(|| Error::argument(format!("the body has no face {face}")))?;
                 let surface = shapes.surfaces.get(own.surface as usize);
                 match surface.ok_or_else(|| Error::broken("the face has no surface"))? {
                     Surface::Plane { frame } => match self.through(frame) {

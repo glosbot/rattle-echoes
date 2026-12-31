@@ -4,9 +4,10 @@
 //! The edges of bodies as lines in the picture: where two surfaces meet, and where a surface body ends.
 
 use crate::camera::{NEAREST, View};
+use crate::net::{Net, sides};
 use crate::raster::{Shelves, reach};
 use crate::scene::Scene;
-use body::Mesh;
+use body::{Mesh, Shapes};
 use num::Vec3;
 
 /// Half of the width of a line, in dots. CAD programs draw edges about this thin.
@@ -20,7 +21,7 @@ pub(crate) fn lines(scene: &Scene, view: &View, width: usize, height: usize) -> 
     let mut lines = Shelves::new(width, height);
     for thing in &scene.items {
         let points: Vec<Vec3> = thing.body.mesh.points.iter().map(|&point| thing.place.point(point)).collect();
-        for ends in edges(&thing.body.mesh) {
+        for ends in edges(scene.shapes, &thing.body.mesh) {
             let [from, to] = ends.map(|end| points[end as usize]);
             if let Some(ends) = in_front(from, to, view) {
                 let ends = ends.map(|end| view.place(end));
@@ -35,18 +36,18 @@ pub(crate) fn lines(scene: &Scene, view: &View, width: usize, height: usize) -> 
     lines
 }
 
-/// The sides of triangles at which another surface begins, or nothing at all.
-fn edges(mesh: &Mesh) -> Vec<[u32; 2]> {
-    let mut sides = Vec::with_capacity(mesh.triangles.len() * 3);
-    for (corners, &surface) in mesh.triangles.iter().zip(&mesh.surfaces) {
-        for i in 0..3 {
-            let (from, to) = (corners[i], corners[(i + 1) % 3]);
-            sides.push(([from.min(to), from.max(to)], surface));
-        }
-    }
-    sides.sort_unstable();
+/// The sides of triangles at which another surface begins, or nothing at all. Those inside of a net are left out.
+fn edges(shapes: &Shapes, mesh: &Mesh) -> Vec<[u32; 2]> {
+    let sides = sides(mesh);
     let same = sides.chunk_by(|one, next| one.0 == next.0);
-    same.filter(|same| same.len() == 1 || same[0].1 != same[same.len() - 1].1).map(|same| same[0].0).collect()
+    let net = Net::new(shapes, mesh);
+    let is_seen = |same: &&[([u32; 2], u32)]| {
+        let surface = |at: usize| mesh.surfaces[same[at].1 as usize];
+        let is_between = (1..same.len()).any(|at| surface(at) != surface(0));
+        let is_hidden = || same.len() == 2 && net.as_ref().is_some_and(|net| net.hides([same[0].1, same[1].1]));
+        same.len() == 1 || is_between && !is_hidden()
+    };
+    same.filter(is_seen).map(|same| same[0].0).collect()
 }
 
 /// The part of a line that lies far enough in front of the eye.

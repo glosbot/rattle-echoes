@@ -259,3 +259,20 @@ fn the_neck_on_a_bevel() {
         close(done.volume(), sum(0.0, 3.2, area) + 1.8 * area(2.4));
     }
 }
+
+/// The rim of a pocket with the shape of half a disc: in its two corners the bevels go on until they meet.
+#[test]
+fn the_rim_of_half_a_disc() {
+    let mut part = Part::prism(&[rectangle(40.0, 40.0), hole(half(8.0))], 0.0, 10.0);
+    let edges = part.edges(|p| p.z == 10.0 && p.x.abs() < 10.0 && p.y.abs() < 10.0);
+    assert_eq!(edges.len(), 2);
+    let done = part.bevel(edges, 1.0);
+    // At the distance s from its lower end the slope has the outline of the pocket, wider by s
+    let area = |s: f64| {
+        let r: f64 = 8.0 + s;
+        std::f64::consts::FRAC_PI_2 * r * r + s * (r * r - s * s).sqrt() + r * r * (s / r).asin()
+    };
+    close(part.volume() - done.volume(), sum(0.0, 1.0, |s| area(s) - area(0.0)));
+    assert_eq!(done.topology.faces.len(), part.topology.faces.len() + 2);
+    done.lies_on_its_surfaces();
+}

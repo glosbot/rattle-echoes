@@ -4,6 +4,7 @@
 //! Dimensions in a sketch.
 
 mod candle_holder;
+mod mould_cooling;
 mod oval_mirror;
 mod porthole;
 mod sundial;
@@ -23,7 +24,7 @@ pub(super) const ABOUT: &str = "Gives the curves of a drawing their sizes: dista
                                 measured holds nothing and is read back.";
 
 pub(super) const EXAMPLES: &[crate::Example] =
-    &[candle_holder::EXAMPLE, porthole::EXAMPLE, oval_mirror::EXAMPLE, sundial::EXAMPLE];
+    &[candle_holder::EXAMPLE, porthole::EXAMPLE, oval_mirror::EXAMPLE, sundial::EXAMPLE, mould_cooling::EXAMPLE];
 
 fn flat(at: Vec2) -> Vec3 {
     Vec3::new(at.x, at.y, 0.0)

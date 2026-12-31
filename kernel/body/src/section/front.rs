@@ -9,7 +9,8 @@ use super::look::Look;
 use super::wire::{Piece, Wire, wires};
 use super::{SAME, misses};
 use crate::measure::Net;
-use crate::{Body, Shapes, Topology, lines};
+use crate::topology::lines_near;
+use crate::{Body, Shapes, Topology};
 use geom::{Curve, Segment, Surface, angle_near};
 use num::{Error, Result, Vec3, root};
 use std::collections::BTreeMap;
@@ -19,6 +20,8 @@ use std::collections::BTreeMap;
 const ALONG: f64 = 1e-9;
 /// Places of two faces on their common edge that are this close, in millimetres, are one.
 const ONE: f64 = 1e-6;
+/// How far along an edge beyond the end of a side of a triangle its turning place is looked for, in millimetres.
+const BESIDE: f64 = 0.005;
 
 /// The curves on the round and free faces of a body where a look only touches them: beyond them the face turns away. A
 /// face that lies along the look as a whole, like the side of a round bar seen from its end, has none, and neither has a
@@ -99,12 +102,20 @@ impl<'a> Front<'a> {
     pub fn new(shapes: &'a Shapes, body: &'a Body, topology: &'a Topology, look: Look) -> Result<Front<'a>> {
         let look = look.checked()?;
         let foreign = || Error::argument("the topology does not belong to this body");
-        let mut edge_at = BTreeMap::new();
-        for (line, number) in lines(shapes, body, topology)?.ok_or_else(foreign)?.iter().zip(0..) {
-            edge_at.extend(line.windows(2).map(|ends| (key(ends[0], ends[1]), number)));
-        }
         let net = Net::new(shapes, body)?;
-        let nodes = body.mesh.points.clone();
+        let mut nodes = body.mesh.points.clone();
+        let mut edge_at = BTreeMap::new();
+        // Not bit for bit: on spline surfaces the last digits of an edge depend on what was asked before
+        let found = lines_near(&net, topology)?.ok_or_else(foreign)?;
+        for ((line, edge), number) in found.iter().zip(&topology.edges).zip(0..) {
+            edge_at.extend(line.windows(2).map(|ends| (key(ends[0], ends[1]), number)));
+            // The mesh point at a corner lies where the facets put it, up to some thousandths of a millimetre beside the
+            // corner where surfaces meet at a small angle. Every edge there has to end in the corner itself.
+            if let (Some(_), [first, .., last]) = (edge.corners, line.as_slice()) {
+                nodes[*first as usize] = edge.curve.start_point();
+                nodes[*last as usize] = edge.curve.end_point();
+            }
+        }
         let mut front =
             Front { net, topology, look, nodes, tips: Vec::new(), edge_at, facing: Vec::new(), turns: BTreeMap::new() };
         front.look_at_corners();
@@ -182,7 +193,14 @@ impl<'a> Front<'a> {
         let curve = &self.topology.edges[number as usize].curve;
         let [start, end] = stretch(curve, a, b);
         let value = |t: f64| (self.faces(face, curve.curve.point(t)).unwrap_or(0.0), 0.0);
-        let p = curve.curve.point(root(value, start, end).unwrap_or_else(|| curve.nearest(near)));
+        // A mesh point can lie where the face turns while the edge does so a little before it or after it, as far as the
+        // facets are off: then the place is just outside of this side
+        let beyond = || {
+            let reach = |t: f64| BESIDE.copysign(end - start) / curve.curve.derivatives(t)[1].length();
+            root(value, start - reach(start), start).or_else(|| root(value, end, end + reach(end)))
+        };
+        let t = root(value, start, end).or_else(beyond);
+        let p = curve.curve.point(t.unwrap_or_else(|| curve.nearest(near)));
         Ok((p, share(p)))
     }
 

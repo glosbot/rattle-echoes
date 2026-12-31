@@ -13,7 +13,8 @@
 use super::super::site::Sight;
 use super::super::{SAME, missing};
 use super::ball::{Place, Side};
-use super::band::arc;
+use super::band::across as way_across;
+use super::rest::Rest;
 use super::roll::{STEP, Stop, Stretch, Touch, Walk, Way, reach};
 use super::trace::{Rolling, Slope, common, through};
 use body::Topology;
@@ -36,6 +37,8 @@ pub(super) struct Cap {
     pub begin: Place,
     /// So many places of the way lie behind that.
     pub behind: usize,
+    /// The ball on which it ends, where edges branch. Then there are no faces across.
+    pub rest: Option<Rest>,
 }
 
 pub(super) struct Knot {
@@ -103,11 +106,29 @@ impl<'a> Way<'a, '_> {
             length += places.windows(2).map(|pair| (pair[1].centre - pair[0].centre).length()).sum::<f64>();
             let stop = stop.ok_or_else(|| Error::broken("a ball comes back on a chain with two ends"))?;
             along = self.arriving(&places, along)?;
+            if let (Some(rest), [Touch::Face(left), Touch::Face(right)]) = (&self.ring.rests[1], touches) {
+                let last_faces = self.ring.faces.last() == Some(&[left, right]);
+                let mut rolling = Rolling::new(self, self.sides(touches), places.clone(), along);
+                if last_faces && let Some(cap) = rest.cap(&mut rolling, [left, right], self.ring.radius)? {
+                    stretches.push(Stretch {
+                        touches,
+                        places: rolling.places,
+                        stops: [last, None],
+                        creases: [None, None],
+                    });
+                    return Ok((stretches, cap));
+                }
+            }
             if Sight::new(self.shapes, self.topology, stop.edge, stop.at)?.smooth() {
                 stretches.push(Stretch { touches, places, stops: [last, Some(stop)], creases: [None, None] });
                 touches[stop.side] = self.beyond(touches, &stop)?;
                 (from, last) = (stop.place, Some(stop));
                 continue;
+            }
+            if self.ring.rests[1].is_some() {
+                return Err(missing(
+                    "a rounding along edges that branch, whose ball leaves a face before it comes to rest",
+                ));
             }
             self.fits_beside(&stop, along)?;
             let mut rolling = Rolling::new(self, self.sides(touches), places, along);
@@ -170,7 +191,7 @@ impl<'a> Way<'a, '_> {
             cuts.push((*face, curve));
         }
         rolling.end_at(&needed)?;
-        Ok(Cap { cuts, knots, gone, begin, behind: rolling.places.len().saturating_sub(first) })
+        Ok(Cap { cuts, knots, gone, begin, behind: rolling.places.len().saturating_sub(first), rest: None })
     }
 
     /// The border of a face behind one of its edges, once around, with "walked from its end to its start".
@@ -414,7 +435,7 @@ impl<'a> Way<'a, '_> {
         let [one, other] = [rolling.beside(from).ok_or_else(odd)?, rolling.beside(to).ok_or_else(odd)?];
         if (one.centre - other.centre).length() < 1e-9 {
             // The face may stand square to the way. Then one ball leaves the whole border.
-            let arc = arc(one.centre, [from, to], one.radius)?;
+            let arc = way_across(self.ring, &Place { touch: [from, to], ..one })?;
             let on = |part: f64| across.look(arc.curve.point(arc.end * part)).is_some_and(|(far, _)| far.abs() < 1e-9);
             if [0.25, 0.5, 0.75].into_iter().all(on) {
                 return Ok((arc, vec![one]));

@@ -1,0 +1,63 @@
+OK    mesh_reduce_propeller | Propeller, fine net, sheet 1 | result surface, 0.000000 mm3, 6978.545887 mm2, 2900 faces, 4484 edges
+OK    mesh_reduce_propeller | Propeller, fine net, sheet 2 | result surface, 0.000000 mm3, 8906.979634 mm2, 2900 faces, 4498 edges
+OK    mesh_reduce_propeller | Propeller, fine net, sheet 3 | result surface, 0.000000 mm3, 911.353631 mm2, 296 faces, 458 edges
+OK    mesh_reduce_propeller | Propeller, fewer triangles | result solid, 30187.408418 mm3, 16707.290228 mm2, 440 faces, 660 edges
+NOTE  mesh_reduce_propeller | Triangles before 6096.000000 
+NOTE  mesh_reduce_propeller | Triangles after 440.000000 
+NOTE  mesh_reduce_propeller | Allowed distance 0.500000 mm
+NOTE  mesh_reduce_propeller | Largest distance, new skin from old 0.498680 mm
+NOTE  mesh_reduce_propeller | Largest distance, old skin from new 0.500857 mm
+NOTE  mesh_reduce_propeller | Volume before 30257.786571 mm³
+NOTE  mesh_reduce_propeller | Volume after 30187.408418 mm³
+NOTE  mesh_reduce_propeller | Points - sides + triangles stays 0.000000 , expected 0.000000
+OK    mesh_reduce_wrench | Wrench as exported | result solid, 17755.854718 mm3, 8603.451497 mm2, 456 faces, 684 edges
+OK    mesh_reduce_wrench | Wrench with even triangles | result solid, 17728.951612 mm3, 8593.150151 mm2, 1734 faces, 2601 edges
+NOTE  mesh_reduce_wrench | Exported: triangles 456.000000 
+NOTE  mesh_reduce_wrench | Exported: shortest side 0.485858 mm
+NOTE  mesh_reduce_wrench | Exported: longest side 96.239065 mm
+NOTE  mesh_reduce_wrench | Exported: smallest angle 0.917749 deg
+NOTE  mesh_reduce_wrench | Exported: usual smallest angle 13.637078 deg
+NOTE  mesh_reduce_wrench | Even: triangles 1734.000000 
+NOTE  mesh_reduce_wrench | Even: shortest side 1.319638 mm
+NOTE  mesh_reduce_wrench | Even: longest side 5.420535 mm
+NOTE  mesh_reduce_wrench | Even: smallest angle 20.532610 deg
+NOTE  mesh_reduce_wrench | Even: usual smallest angle 48.264255 deg
+NOTE  mesh_reduce_wrench | Largest distance between the two skins 0.080628 mm
+NOTE  mesh_reduce_wrench | Volume before 17755.854718 mm³
+NOTE  mesh_reduce_wrench | Volume after 17728.951612 mm³
+OK    mesh_reduce_bracket | Bracket before scanning | before solid, 32234.593406 mm3, 9344.952164 mm2, 858 faces, 1287 edges
+OK    mesh_reduce_bracket | Scan | result solid, 32244.957526 mm3, 9400.828298 mm2, 858 faces, 1287 edges
+OK    mesh_reduce_bracket | Smoothed gently | result solid, 32244.957526 mm3, 9327.025128 mm2, 858 faces, 1287 edges
+OK    mesh_reduce_bracket | Smoothed for flat sides | result solid, 32244.957526 mm3, 9341.381189 mm2, 858 faces, 1287 edges
+NOTE  mesh_reduce_bracket | Volume after smoothing gently 32244.957526 mm³, expected 32244.957526
+NOTE  mesh_reduce_bracket | Angle between triangles before, gently 10.675721 deg
+NOTE  mesh_reduce_bracket | Angle between triangles after, gently 5.976419 deg
+NOTE  mesh_reduce_bracket | Farthest a point moved, gently 0.919169 mm
+NOTE  mesh_reduce_bracket | Volume after smoothing for flat sides 32244.957526 mm³, expected 32244.957526
+NOTE  mesh_reduce_bracket | Angle between triangles before, for flat sides 10.675721 deg
+NOTE  mesh_reduce_bracket | Angle between triangles after, for flat sides 2.631082 deg
+NOTE  mesh_reduce_bracket | Farthest a point moved, for flat sides 1.608505 mm
+OK    mesh_reduce_duck | Scan | result solid, 79183.825644 mm3, 11368.171982 mm2, 2282 faces, 3423 edges
+OK    mesh_reduce_duck | Smoothed | result solid, 79183.825644 mm3, 11101.017035 mm2, 2282 faces, 3423 edges
+OK    mesh_reduce_duck | Even | result solid, 78516.682003 mm3, 11015.736288 mm2, 1998 faces, 2997 edges
+OK    mesh_reduce_duck | Light | result solid, 77826.569969 mm3, 10994.400856 mm2, 514 faces, 771 edges
+NOTE  mesh_reduce_duck | Volume after smoothing 79183.825644 mm³, expected 79183.825644
+NOTE  mesh_reduce_duck | Smoothed: triangles 2282.000000 
+NOTE  mesh_reduce_duck | Smoothed: shortest side 0.845014 mm
+NOTE  mesh_reduce_duck | Smoothed: longest side 5.507582 mm
+NOTE  mesh_reduce_duck | Smoothed: smallest angle 24.012610 deg
+NOTE  mesh_reduce_duck | Smoothed: usual smallest angle 50.961560 deg
+NOTE  mesh_reduce_duck | Even: triangles 1998.000000 
+NOTE  mesh_reduce_duck | Even: shortest side 1.005494 mm
+NOTE  mesh_reduce_duck | Even: longest side 5.283956 mm
+NOTE  mesh_reduce_duck | Even: smallest angle 30.727977 deg
+NOTE  mesh_reduce_duck | Even: usual smallest angle 51.763452 deg
+NOTE  mesh_reduce_duck | Triangles of the light duck 514.000000 
+NOTE  mesh_reduce_duck | Distance of the even net from the smoothed skin 0.464689 mm
+NOTE  mesh_reduce_duck | Distance of the light net from the even one 0.399964 mm
+NOTE  mesh_reduce_duck | Volume of the light duck 77826.569969 mm³
+NOTE  mesh_reduce_duck | Points - sides + triangles of the light duck 2.000000 , expected 2.000000
+EQUAL   mesh_reduce_bracket | 3 solids, 96734.872579 mm3, 28069.234615 mm2
+EQUAL   mesh_reduce_duck | 4 solids, 314710.903260 mm3, 44479.326160 mm2
+EQUAL   mesh_reduce_propeller | 1 solids, 30187.408418 mm3, 16707.290228 mm2
+EQUAL   mesh_reduce_wrench | 2 solids, 35484.806330 mm3, 17196.601648 mm2

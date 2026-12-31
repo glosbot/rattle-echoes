@@ -36,6 +36,23 @@ OK    mesh_boolean_grip | Handle cut in half | result solid, 22916.203347 mm3, 6
 NOTE  mesh_boolean_grip | Red and black together 45832.406693 mm³, expected 45832.406693
 NOTE  mesh_boolean_grip | Triangles of the handle 420.000000 
 NOTE  mesh_boolean_grip | Volume of the half 22916.203347 mm³, expected 22916.203347
+OK    mesh_boolean_boulder | Lumps, colour 1 | result surface, 0.000000 mm3, 12605.147639 mm2, 960 faces, 2880 edges
+OK    mesh_boolean_boulder | Lumps, colour 2 | result surface, 0.000000 mm3, 9083.445727 mm2, 640 faces, 1920 edges
+OK    mesh_boolean_boulder | Lumps, colour 3 | result surface, 0.000000 mm3, 8500.661957 mm2, 640 faces, 1920 edges
+OK    mesh_boolean_boulder | Lumps, colour 4 | result surface, 0.000000 mm3, 5959.256976 mm2, 640 faces, 1920 edges
+OK    mesh_boolean_boulder | Where the lumps cross | mark solid, 542.633422 mm3, 3833.507482 mm2, 2856 faces, 1904 edges
+OK    mesh_boolean_boulder | Cave tool | tool surface, 0.000000 mm3, 13634.170408 mm2, 48 faces, 144 edges
+OK    mesh_boolean_boulder | Rock | result solid, 103191.278246 mm3, 16412.057169 mm2, 1248 faces, 2330 edges
+OK    mesh_boolean_boulder | Holds, colour 1 | result solid, 119.996603 mm3, 248.103240 mm2, 54 faces, 136 edges
+OK    mesh_boolean_boulder | Holds, colour 2 | result solid, 58.556004 mm3, 121.531460 mm2, 25 faces, 63 edges
+OK    mesh_boolean_boulder | Holds, colour 3 | result solid, 117.327536 mm3, 237.642294 mm2, 53 faces, 126 edges
+OK    mesh_boolean_boulder | Holds, colour 4 | result solid, 93.882443 mm3, 190.936325 mm2, 42 faces, 102 edges
+NOTE  mesh_boolean_boulder | Pairs of triangles that cross 1137.000000 
+NOTE  mesh_boolean_boulder | Volume of the rock 103191.278246 mm³, expected 103191.278246
+NOTE  mesh_boolean_boulder | Crossings left 0.000000 , expected 0.000000
+NOTE  mesh_boolean_boulder | Triangles of the file 2880.000000 
+NOTE  mesh_boolean_boulder | Triangles of the rock 2360.000000 
+EQUAL   mesh_boolean_boulder | 14 solids, 103581.040833 mm3, 17210.270489 mm2
 EQUAL   mesh_boolean_gem | 3 solids, 2618.103988 mm3, 2332.556223 mm2
 EQUAL   mesh_boolean_grip | 7 solids, 76037.160542 mm3, 23607.075664 mm2
 EQUAL   mesh_boolean_mountain | 40 solids, 146101.253996 mm3, 52087.632365 mm2

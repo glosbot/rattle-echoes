@@ -1,4 +1,4 @@
-# Written by judges/judge.py on 2026-12-25. Do not change it by hand.
+# Written by judges/judge.py on 2026-12-30. Do not change it by hand.
 operation sheet-booleans-split-body
 about Split body: solids and surface bodies divided by surfaces that end inside, alone or several together.
 judge opencascade 7.8.1.1.post1
@@ -192,10 +192,10 @@ value opencascade e2 0 2.0
 value opencascade volume2 0 785.3981633974481
 value opencascade c2 0 0.0
 value openscad parts 2.38e-07 2.0
-value openscad volume1 0.000495 3214.6035285626035
-value openscad area1 0.000219 1757.0796380721692
-value openscad volume2 0.000128 785.3979285428718
-value openscad area2 5.96e-05 471.2388042187438
+value openscad volume1 0.000435 3214.602038127423
+value openscad area1 0.00022 1757.0796326868317
+value openscad volume2 0.000151 785.3979979072167
+value openscad area2 6.87e-05 471.23883184546213
 value formula parts 0 2.0
 value formula volume1 0 3214.601836602552
 value formula volume2 0 785.3981633974482
@@ -226,10 +226,10 @@ value opencascade e2 0 2.0
 value opencascade volume2 0 701.6223593017205
 value opencascade c2 0 0.0
 value openscad parts 2.38e-07 2.0
-value openscad volume1 0.000411 3298.3781475266355
-value openscad area1 0.000213 1749.612245523226
-value openscad volume2 0.000122 701.6223042916132
-value openscad area2 7.16e-05 482.62103109184585
+value openscad volume1 0.000442 3298.377798601324
+value openscad area1 0.000212 1749.6122437681954
+value openscad volume2 0.000136 701.6222153895782
+value openscad area2 7.91e-05 482.6210029848106
 value formula parts 0 2.0
 value formula volume1 0 3298.3776406982797
 value formula volume2 0 701.6223593017205
@@ -260,10 +260,10 @@ value opencascade e2 0 0.0
 value opencascade volume2 0 268.08257310632894
 value opencascade c2 0 0.0
 value openscad parts 2.38e-07 2.0
-value openscad volume1 0.000647 3731.9175844676124
-value openscad area1 0.00026 1801.061871006168
-value openscad volume2 0.000222 268.08247087665256
-value openscad area2 6.24e-05 201.06187738874968
+value openscad volume1 0.000638 3731.9175188640247
+value openscad area1 0.000254 1801.0618806500852
+value openscad volume2 0.000224 268.0824813064817
+value openscad area2 6.33e-05 201.06188109605054
 value formula parts 0 2.0
 value formula volume1 0 3731.917426893671
 value formula volume2 0 268.082573106329
@@ -294,10 +294,10 @@ value opencascade e2 0 0.0
 value opencascade volume2 0 394.78417604357406
 value opencascade c2 0 0.0
 value openscad parts 2.38e-07 2.0
-value openscad volume1 0.000595 3605.215797767734
-value openscad area1 0.000275 1994.784210165628
-value openscad volume2 0.000188 394.7841207074697
-value openscad area2 7.55e-05 394.78413483709556
+value openscad volume1 0.000593 3605.2158636279187
+value openscad area1 0.000276 1994.7841332323214
+value openscad volume2 0.000208 394.784130805879
+value openscad area2 8.46e-05 394.78412968167055
 value formula parts 0 2.0
 value formula volume1 0 3605.2158239564255
 value formula volume2 0 394.78417604357435
@@ -476,10 +476,10 @@ value opencascade e2 0 13.0
 value opencascade volume2 0 1925.6637061435888
 value opencascade c2 0 0.0
 value openscad parts 2.38e-07 2.0
-value openscad volume1 0.000256 2074.336919114922
-value openscad area1 0.000144 1197.6990827425032
-value openscad volume2 0.000258 1925.6631223510822
-value openscad area2 0.000121 927.9643317550507
+value openscad volume1 0.000269 2074.3368435744196
+value openscad area1 0.000144 1197.6990844390364
+value openscad volume2 0.000251 1925.6631564255804
+value openscad area2 0.000118 927.9643470092705
 value formula parts 0 2.0
 value formula volume1 0 2074.3362938564082
 value formula volume2 0 1925.6637061435918
@@ -511,10 +511,10 @@ value opencascade e2 0 2.0
 value opencascade volume2 0 502.6548245743667
 value opencascade c2 0 0.0
 value openscad parts 2.38e-07 2.0
-value openscad volume1 0.000567 3497.3444284100547
-value openscad area1 0.000209 1750.7964933830394
-value openscad volume2 8.57e-05 502.6546980850137
-value openscad area2 4.51e-05 351.85832034619597
+value openscad volume1 0.000454 3497.345353909849
+value openscad area1 0.000215 1750.7964384575855
+value openscad volume2 0.000101 502.65467114606713
+value openscad area2 5.21e-05 351.85830816271294
 value formula parts 0 2.0
 value formula volume1 0 3497.345175425633
 value formula volume2 0 502.6548245743669
@@ -545,10 +545,10 @@ value opencascade e2 0 12.0
 value opencascade volume2 0 1928.776680439759
 value opencascade c2 0 0.0
 value openscad parts 2.38e-07 2.0
-value openscad volume1 0.000262 2071.2229528081325
-value openscad area1 0.00013 1086.9552743584134
-value openscad volume2 0.000306 1928.777558920495
-value openscad area2 0.000144 1047.782485228545
+value openscad volume1 0.000252 2071.222947273171
+value openscad area1 0.000132 1086.9552132595074
+value openscad volume2 0.000235 1928.777052726923
+value openscad area2 0.00013 1047.7827726633363
 value formula parts 0 2.0
 value formula volume1 0 2071.2233194957093
 value formula volume2 0 1928.7766805042907
@@ -671,12 +671,12 @@ count opencascade bodies 1
 count opencascade cavities 0
 count opencascade faces 7
 count opencascade edges 14
-value openscad volume 0.000432 3298.3776957083874
-value openscad area 0.000213 1749.612248484481
-value openscad centre 6.04e-07 2.1368066998463005e-17 1.390320441619265e-16 4.642825278412175
+value openscad volume 0.000446 3298.3777846104217
+value openscad area 0.000212 1749.612244521158
+value openscad centre 6.09e-07 0.0 0.0 4.64282529789808
 value openscad box 1.19e-06 -10.0 -10.0 0.0 10.0 10.0 10.0
-value openscad inertia 0.035 154692.67464447205 154692.67464447205 256126.6250742784 -2.0048358035435542e-13 -1.7387502665674322e-12 -4.113577512152258e-13
-value openscad points 0.000827 0.0008268169485996374
+value openscad inertia 0.0353 154692.676378997 154692.676378997 256126.62718275114 0.0 0.0 0.0
+value openscad points 0.000828 0.0008284778032020502
 count openscad bodies 1
 count openscad cavities 0
 face 387.433629 0.0000000 0.0000000 0.0000000
@@ -949,12 +949,12 @@ count opencascade bodies 1
 count opencascade cavities 0
 count opencascade faces 1
 count opencascade edges 0
-value openscad volume 0.000188 394.7841207074702
-value openscad area 7.55e-05 394.7841348370923
-value openscad centre 6.23e-07 3.668942981195486e-17 -2.062108702909133e-17 4.9999997863500045
+value openscad volume 0.000208 394.7841308058835
+value openscad area 8.46e-05 394.7841296816657
+value openscad centre 5.97e-07 3.848479794175824e-17 6.948666466231514e-17 4.99999953243341
 value openscad box 8.34e-07 -7.0 -7.0 3.0 7.0 7.0 7.0
-value openscad inertia 0.0134 5921.760990435374 5921.760990435374 11053.953768993972 2.511915572664289e-14 -1.0024938571971076e-12 3.725621099428996e-14
-value openscad points 0.00116 0.0011602030022877514
+value openscad inertia 0.0139 5921.760767525725 5921.760767525725 11053.953251177581 1.1437054460644786e-13 3.068473601863384e-14 4.507788760277944e-15
+value openscad points 0.00116 0.0011616069670552912
 count openscad bodies 1
 count openscad cavities 0
 face 394.784176 -0.0000000 -0.0000000 5.0000000
@@ -1219,12 +1219,12 @@ count opencascade bodies 1
 count opencascade cavities 0
 count opencascade faces 9
 count opencascade edges 19
-value openscad volume 0.000275 2074.3368776489174
-value openscad area 0.000143 1197.699082814619
-value openscad centre 5.99e-07 2.8860636041775547 -2.8860636041775547 5.0
+value openscad volume 0.000269 2074.3368435744196
+value openscad area 0.000144 1197.699084439039
+value openscad centre 6e-07 2.8860636069137064 -2.8860636069137064 5.0
 value openscad box 1.19e-06 -10.0 -10.0 0.0 10.0 10.0 10.0
-value openscad inertia 0.0163 84038.91872411579 84038.91872411579 133505.556154083 -34597.90200148541 -1.1249753285880524e-13 4.63170561221571e-14
-value openscad points 0.00052 0.0005202461954305572
+value openscad inertia 0.0162 84038.91841855136 84038.91841855136 133505.55611086238 -34597.90198376691 0.0 0.0
+value openscad points 0.00052 0.0005198300105524607
 count openscad bodies 1
 count openscad cavities 0
 face 207.433629 2.8860637 -2.8860637 0.0000000
@@ -1503,12 +1503,12 @@ count opencascade bodies 1
 count opencascade cavities 0
 count opencascade faces 6
 count opencascade edges 12
-value openscad volume 0.000262 2071.2229528081275
-value openscad area 0.00013 1086.9552743584134
-value openscad centre 6.27e-07 3.7185069460361286 -2.496662833146998 5.0
-value openscad box 1.19e-06 -6.15128 -10.0 0.0 10.0 10.0 10.0
-value openscad inertia 0.0131 72858.01647484004 56634.511159544534 94972.14508758248 -20672.757074252404 -1.3539110488384904e-12 -1.200939244068449e-12
-value openscad points 0.000331 0.00033071058880695047
+value openscad volume 0.000252 2071.222947273171
+value openscad area 0.000132 1086.9552132595052
+value openscad centre 6.16e-07 3.718506901267558 -2.496662975105997 5.0
+value openscad box 1.19e-06 -6.151278018951416 -10.0 0.0 10.0 10.0 10.0
+value openscad inertia 0.012 72858.01523942384 56634.512008138656 94972.14479300962 -20672.75825406126 0.0 0.0
+value openscad points 0.00033 0.0003297264056459307
 count openscad bodies 1
 count openscad cavities 0
 value formula volume 0 2071.2233194957093
@@ -2051,10 +2051,10 @@ value opencascade e2 0 2.0
 value opencascade volume2 0 785.3981633974483
 value opencascade c2 0 0.0
 value openscad parts 2.38e-07 2.0
-value openscad volume1 0.000495 3214.6035285626035
-value openscad area1 0.000219 1757.0796380721692
-value openscad volume2 0.000128 785.3979285428718
-value openscad area2 5.96e-05 471.2388042187438
+value openscad volume1 0.000435 3214.602038127423
+value openscad area1 0.00022 1757.0796326868317
+value openscad volume2 0.000151 785.3979979072167
+value openscad area2 6.87e-05 471.23883184546213
 value formula parts 0 2.0
 value formula volume1 0 3214.601836602552
 value formula volume2 0 785.3981633974482
@@ -2102,14 +2102,14 @@ value opencascade e4 0 6.0
 value opencascade volume4 0 392.6990816987241
 value opencascade c4 0 0.0
 value openscad parts 4.77e-07 4.0
-value openscad volume1 0.000506 1607.302812606204
-value openscad area1 0.000123 978.5399265742795
-value openscad volume2 0.00028 1607.3018298444028
-value openscad area2 0.000122 978.5398189532499
-value openscad volume3 6.42e-05 392.6989642714354
-value openscad area3 4.17e-05 335.61940210937206
-value openscad volume4 0.000102 392.69823571871126
-value openscad area4 5.73e-05 335.61911332356755
+value openscad volume1 0.000217 1607.3010469793962
+value openscad area1 0.000122 978.539816349314
+value openscad volume2 0.000218 1607.3010665684626
+value openscad area2 0.000122 978.5398163549356
+value openscad volume3 7.57e-05 392.69899895360834
+value openscad area3 4.63e-05 335.61941592273075
+value openscad volume4 7.26e-05 392.6989809362885
+value openscad area4 4.51e-05 335.619408717928
 value formula parts 0 4.0
 value formula volume1 0 1607.300918301276
 value formula volume2 0 1607.300918301276
@@ -2130,8 +2130,8 @@ value opencascade x1 0 -3.386613284628105
 value opencascade y1 0 2.4223756913426274e-16
 value opencascade z1 0 5.000000000000003
 value opencascade area1 0 1457.0796326794903
-value opencascade f1 0 7.0
-value opencascade e1 0 16.0
+value opencascade f1 0 8.0
+value opencascade e1 0 17.0
 value opencascade volume1 0 2214.601836602551
 value opencascade c1 0 0.0
 value opencascade x2 0 7.500000000000001
@@ -2151,12 +2151,12 @@ value opencascade e3 0 2.0
 value opencascade volume3 0 785.3981633974481
 value opencascade c3 0 0.0
 value openscad parts 3.58e-07 3.0
-value openscad volume1 0.000278 2214.602419327621
-value openscad area1 0.000184 1457.079638341821
+value openscad volume1 0.000329 2214.6020377082427
+value openscad area1 0.000184 1457.079632689438
 value openscad volume2 0.000119 1000.0
 value openscad area2 8.34e-05 700.0
-value openscad volume3 0.00016 785.3979265785754
-value openscad area3 7.23e-05 471.23880343988355
+value openscad volume3 0.000152 785.3979613984524
+value openscad area3 6.92e-05 471.2388172420394
 value formula parts 0 3.0
 value formula volume1 0 2214.601836602552
 value formula volume2 0 1000.0
@@ -2189,10 +2189,10 @@ value opencascade e2 0 2.0
 value opencascade volume2 0 502.6548245743667
 value opencascade c2 0 0.0
 value openscad parts 2.38e-07 2.0
-value openscad volume1 0.000567 3497.3444284100547
-value openscad area1 0.000209 1750.7964933830394
-value openscad volume2 8.57e-05 502.6546980850137
-value openscad area2 4.51e-05 351.85832034619597
+value openscad volume1 0.000454 3497.345353909849
+value openscad area1 0.000215 1750.7964384575855
+value openscad volume2 0.000101 502.65467114606713
+value openscad area2 5.21e-05 351.85830816271294
 value formula parts 0 2.0
 value formula volume1 0 3497.345175425633
 value formula volume2 0 502.6548245743669

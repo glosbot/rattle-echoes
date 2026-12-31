@@ -1,0 +1,84 @@
+OK    feature_find_pump_housing | Part from the file | result solid, 121898.445177 mm3, 34153.216961 mm2, 51 faces, 108 edges
+OK    feature_find_pump_housing | Recognised: Bevels | result surface, 0.000000 mm3, 1116.884517 mm2, 9 faces, 26 edges
+OK    feature_find_pump_housing | Recognised: Holes | result surface, 0.000000 mm3, 3414.911214 mm2, 13 faces, 18 edges
+OK    feature_find_pump_housing | Recognised: Ribs | result surface, 0.000000 mm3, 1647.430043 mm2, 8 faces, 22 edges
+OK    feature_find_pump_housing | Recognised: Pockets | result surface, 0.000000 mm3, 2625.592895 mm2, 9 faces, 24 edges
+OK    feature_find_pump_housing | Recognised: Roundings | result surface, 0.000000 mm3, 534.070751 mm2, 4 faces, 16 edges
+OK    feature_find_pump_housing | Recognised: Pins standing on a face | result surface, 0.000000 mm3, 3017.254796 mm2, 2 faces, 11 edges
+OK    feature_find_pump_housing | Recognised: Plain faces | result surface, 0.000000 mm3, 21797.072745 mm2, 6 faces, 53 edges
+OK    feature_find_pump_housing | Axes of the holes | mark solid, 72.382295 mm3, 366.938022 mm2, 15 faces, 10 edges
+NOTE  feature_find_pump_housing | Holes, how many 5.000000 
+NOTE  feature_find_pump_housing | Pins standing on a face, how many 1.000000 
+NOTE  feature_find_pump_housing | Rounding chains, how many 8.000000 
+NOTE  feature_find_pump_housing | Bevels, how many 9.000000 
+NOTE  feature_find_pump_housing | Pockets, how many 1.000000 
+NOTE  feature_find_pump_housing | Ribs, how many 2.000000 
+NOTE  feature_find_pump_housing | Faces without a feature, how many 6.000000 
+NOTE  feature_find_pump_housing | Screw hole, diameter 7.000000 mm, expected 7.000000
+NOTE  feature_find_pump_housing | Screw hole, counterbore 12.000000 mm, expected 12.000000
+NOTE  feature_find_pump_housing | Screw hole, depth of the counterbore 5.000000 mm, expected 5.000000
+NOTE  feature_find_pump_housing | Spigot, diameter 36.000000 mm, expected 36.000000
+NOTE  feature_find_pump_housing | Spigot, height above the flange 24.000000 mm, expected 24.000000
+NOTE  feature_find_pump_housing | Pocket, depth 5.000000 mm, expected 5.000000
+NOTE  feature_find_pump_housing | Pocket, smallest corner radius 6.000000 mm, expected 6.000000
+NOTE  feature_find_pump_housing | Pocket, opening 1817.097336 mm², expected 1817.097336
+NOTE  feature_find_pump_housing | Rib, thickness 4.000000 mm, expected 4.000000
+NOTE  feature_find_pump_housing | Rib, height 16.000000 mm, expected 16.000000
+NOTE  feature_find_pump_housing | Bevels of the asked width 9.000000 , expected 9.000000
+NOTE  feature_find_pump_housing | Roundings, four at the corners and four in the pocket 8.000000 , expected 8.000000
+OK    feature_find_camera_plate | Part from the file | result solid, 56456.385903 mm3, 23437.964039 mm2, 65 faces, 152 edges
+OK    feature_find_camera_plate | Recognised: Bevels | result surface, 0.000000 mm3, 530.505293 mm2, 8 faces, 24 edges
+OK    feature_find_camera_plate | Recognised: Holes | result surface, 0.000000 mm3, 914.774739 mm2, 11 faces, 16 edges
+OK    feature_find_camera_plate | Recognised: Ribs | result surface, 0.000000 mm3, 400.000000 mm2, 4 faces, 16 edges
+OK    feature_find_camera_plate | Recognised: Pockets | result surface, 0.000000 mm3, 4555.716754 mm2, 32 faces, 92 edges
+OK    feature_find_camera_plate | Recognised: Roundings | result surface, 0.000000 mm3, 351.858377 mm2, 4 faces, 16 edges
+OK    feature_find_camera_plate | Recognised: Plain faces | result surface, 0.000000 mm3, 16685.108875 mm2, 6 faces, 70 edges
+OK    feature_find_camera_plate | Axes of the holes | mark solid, 55.292031 mm3, 281.486702 mm2, 15 faces, 10 edges
+NOTE  feature_find_camera_plate | Holes, how many 5.000000 
+NOTE  feature_find_camera_plate | Pins standing on a face, how many 0.000000 
+NOTE  feature_find_camera_plate | Rounding chains, how many 20.000000 
+NOTE  feature_find_camera_plate | Bevels, how many 8.000000 
+NOTE  feature_find_camera_plate | Pockets, how many 4.000000 
+NOTE  feature_find_camera_plate | Ribs, how many 2.000000 
+NOTE  feature_find_camera_plate | Faces without a feature, how many 6.000000 
+NOTE  feature_find_camera_plate | Pockets 4.000000 , expected 4.000000
+NOTE  feature_find_camera_plate | Holes 5.000000 , expected 5.000000
+NOTE  feature_find_camera_plate | Walls between pockets 2.000000 , expected 2.000000
+NOTE  feature_find_camera_plate | Pocket, depth 5.000000 mm, expected 5.000000
+NOTE  feature_find_camera_plate | Pocket, cutter radius 4.000000 mm, expected 4.000000
+NOTE  feature_find_camera_plate | Pocket, opening 728.265482 mm², expected 728.265482
+NOTE  feature_find_camera_plate | Wall, thickness 3.000000 mm, expected 3.000000
+NOTE  feature_find_camera_plate | Screw hole, countersink 8.000000 mm, expected 8.000000
+NOTE  feature_find_camera_plate | Screw hole, countersink angle 90.000000 deg, expected 90.000000
+NOTE  feature_find_camera_plate | Bevels around the top 8.000000 , expected 8.000000
+NOTE  feature_find_camera_plate | Roundings, at the corners of plate and pockets 20.000000 , expected 20.000000
+OK    feature_find_wheel_hub | Part from the file | result solid, 166289.487122 mm3, 35936.980706 mm2, 23 faces, 29 edges
+OK    feature_find_wheel_hub | Recognised: Bevels | result surface, 0.000000 mm3, 2600.197242 mm2, 8 faces, 16 edges
+OK    feature_find_wheel_hub | Recognised: Holes | result surface, 0.000000 mm3, 6388.146949 mm2, 9 faces, 16 edges
+OK    feature_find_wheel_hub | Recognised: Roundings | result surface, 0.000000 mm3, 1570.101138 mm2, 1 faces, 2 edges
+OK    feature_find_wheel_hub | Recognised: Pins standing on a face | result surface, 0.000000 mm3, 5567.652104 mm2, 2 faces, 5 edges
+OK    feature_find_wheel_hub | Recognised: Plain faces | result surface, 0.000000 mm3, 19810.883274 mm2, 3 faces, 16 edges
+OK    feature_find_wheel_hub | Axes of the holes | mark solid, 98.520346 mm3, 499.638896 mm2, 21 faces, 14 edges
+NOTE  feature_find_wheel_hub | Holes, how many 7.000000 
+NOTE  feature_find_wheel_hub | Pins standing on a face, how many 1.000000 
+NOTE  feature_find_wheel_hub | Rounding chains, how many 1.000000 
+NOTE  feature_find_wheel_hub | Bevels, how many 8.000000 
+NOTE  feature_find_wheel_hub | Pockets, how many 0.000000 
+NOTE  feature_find_wheel_hub | Ribs, how many 0.000000 
+NOTE  feature_find_wheel_hub | Faces without a feature, how many 3.000000 
+NOTE  feature_find_wheel_hub | Holes 7.000000 , expected 7.000000
+NOTE  feature_find_wheel_hub | Bolt circle, radius 47.000000 mm, expected 47.000000
+NOTE  feature_find_wheel_hub | Bolt circle, holes 5.000000 , expected 5.000000
+NOTE  feature_find_wheel_hub | Bolt hole, diameter 11.000000 mm, expected 11.000000
+NOTE  feature_find_wheel_hub | Bore, diameter 30.000000 mm, expected 30.000000
+NOTE  feature_find_wheel_hub | Bearing seat, diameter 42.000000 mm, expected 42.000000
+NOTE  feature_find_wheel_hub | Bearing seat, depth 8.000000 mm, expected 8.000000
+NOTE  feature_find_wheel_hub | Grease hole, diameter 6.000000 mm, expected 6.000000
+NOTE  feature_find_wheel_hub | Hub, diameter 60.000000 mm, expected 60.000000
+NOTE  feature_find_wheel_hub | Hub, height above the flange 30.000000 mm, expected 30.000000
+NOTE  feature_find_wheel_hub | Foot, radius 5.000000 mm, expected 5.000000
+NOTE  feature_find_wheel_hub | Bevels of the rims, width 2.121320 mm
+NOTE  feature_find_wheel_hub | Bevels of the rims 3.000000 , expected 3.000000
+EQUAL   feature_find_camera_plate | 1 solids, 56456.385903 mm3, 23437.964039 mm2
+EQUAL   feature_find_pump_housing | 1 solids, 121898.445176 mm3, 34153.216961 mm2
+EQUAL   feature_find_wheel_hub | 1 solids, 166289.487130 mm3, 35936.980706 mm2

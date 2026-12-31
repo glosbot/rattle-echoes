@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: The RattleEchoes authors
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 
-use crate::plane::TOUCH;
+use crate::plane::{REACH, TOUCH, given};
 use crate::{Curve, CurveKind, Drawing};
 use num::{Error, Result, Vec3};
 
@@ -25,12 +25,14 @@ const ALONG: f64 = 1e-5;
 /// Refused: a radius that leaves nothing of a curve, curves along each other, a reference, and a crossing whose point
 /// lies on it. Curves that leave the plane of the sketch are missing. After an error the drawing is as it was.
 pub fn round_corner(drawing: &mut Drawing, first: (u32, Vec3), second: (u32, Vec3), radius: f64) -> Result<u32> {
-    if !(radius > 0.0 && radius.is_finite()) {
+    if !(radius > 0.0 && radius <= REACH) {
         return Err(Error::refused(format!("a corner cannot be rounded with a radius of {radius} mm")));
     }
     if first.0 == second.0 {
         return Err(Error::refused("a corner needs two different curves"));
     }
+    given(first.1)?;
+    given(second.1)?;
     let straight =
         |curve: u32| matches!(drawing.curves.get(curve as usize), Some(Curve { kind: CurveKind::Line { .. }, .. }));
     if !(straight(first.0) && straight(second.0)) {

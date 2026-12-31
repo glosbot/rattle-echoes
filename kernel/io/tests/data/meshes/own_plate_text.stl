@@ -1,0 +1,226 @@
+solid units=mm
+facet normal 1 0 0
+outer loop
+vertex 40 0 6
+vertex 40 30 0
+vertex 40 30 6
+endloop
+endfacet
+facet normal 1 0 0
+outer loop
+vertex 40 30 0
+vertex 40 0 6
+vertex 40 0 0
+endloop
+endfacet
+facet normal 0 0 1
+outer loop
+vertex 40 30 6
+vertex 15 13 6
+vertex 40 0 6
+endloop
+endfacet
+facet normal 0 0 1
+outer loop
+vertex 0 30 6
+vertex 15 13 6
+vertex 40 30 6
+endloop
+endfacet
+facet normal 0 0 1
+outer loop
+vertex 0 0 6
+vertex 5 13 6
+vertex 0 30 6
+endloop
+endfacet
+facet normal 0 0 1
+outer loop
+vertex 15 13 6
+vertex 0 30 6
+vertex 5 13 6
+endloop
+endfacet
+facet normal 0 0 1
+outer loop
+vertex 15 5 6
+vertex 40 0 6
+vertex 15 13 6
+endloop
+endfacet
+facet normal 0 0 1
+outer loop
+vertex 0 0 6
+vertex 15 5 6
+vertex 5 5 6
+endloop
+endfacet
+facet normal 0 0 1
+outer loop
+vertex 15 5 6
+vertex 0 0 6
+vertex 40 0 6
+endloop
+endfacet
+facet normal 0 0 1
+outer loop
+vertex 5 13 6
+vertex 0 0 6
+vertex 5 5 6
+endloop
+endfacet
+facet normal 0 0 -1
+outer loop
+vertex 15 13 0
+vertex 40 0 0
+vertex 15 5 0
+endloop
+endfacet
+facet normal 0 0 -1
+outer loop
+vertex 0 0 0
+vertex 15 5 0
+vertex 40 0 0
+endloop
+endfacet
+facet normal 0 0 -1
+outer loop
+vertex 5 5 0
+vertex 0 0 0
+vertex 5 13 0
+endloop
+endfacet
+facet normal 0 0 -1
+outer loop
+vertex 15 5 0
+vertex 0 0 0
+vertex 5 5 0
+endloop
+endfacet
+facet normal 0 0 -1
+outer loop
+vertex 40 0 0
+vertex 15 13 0
+vertex 40 30 0
+endloop
+endfacet
+facet normal 0 0 -1
+outer loop
+vertex 0 30 0
+vertex 15 13 0
+vertex 5 13 0
+endloop
+endfacet
+facet normal 0 0 -1
+outer loop
+vertex 15 13 0
+vertex 0 30 0
+vertex 40 30 0
+endloop
+endfacet
+facet normal 0 0 -1
+outer loop
+vertex 0 30 0
+vertex 5 13 0
+vertex 0 0 0
+endloop
+endfacet
+facet normal -1 0 0
+outer loop
+vertex 0 0 0
+vertex 0 30 6
+vertex 0 30 0
+endloop
+endfacet
+facet normal -1 0 0
+outer loop
+vertex 0 30 6
+vertex 0 0 0
+vertex 0 0 6
+endloop
+endfacet
+facet normal 0 1 0
+outer loop
+vertex 40 30 0
+vertex 0 30 6
+vertex 40 30 6
+endloop
+endfacet
+facet normal 0 1 0
+outer loop
+vertex 0 30 6
+vertex 40 30 0
+vertex 0 30 0
+endloop
+endfacet
+facet normal 0 -1 0
+outer loop
+vertex 0 0 0
+vertex 40 0 6
+vertex 0 0 6
+endloop
+endfacet
+facet normal 0 -1 0
+outer loop
+vertex 40 0 6
+vertex 0 0 0
+vertex 40 0 0
+endloop
+endfacet
+facet normal -1 0 0
+outer loop
+vertex 15 5 0
+vertex 15 13 6
+vertex 15 13 0
+endloop
+endfacet
+facet normal -1 0 0
+outer loop
+vertex 15 13 6
+vertex 15 5 0
+vertex 15 5 6
+endloop
+endfacet
+facet normal 1 0 0
+outer loop
+vertex 5 5 6
+vertex 5 13 0
+vertex 5 13 6
+endloop
+endfacet
+facet normal 1 0 0
+outer loop
+vertex 5 13 0
+vertex 5 5 6
+vertex 5 5 0
+endloop
+endfacet
+facet normal 0 -1 0
+outer loop
+vertex 5 13 0
+vertex 15 13 6
+vertex 5 13 6
+endloop
+endfacet
+facet normal 0 -1 0
+outer loop
+vertex 15 13 6
+vertex 5 13 0
+vertex 15 13 0
+endloop
+endfacet
+facet normal 0 1 0
+outer loop
+vertex 15 5 0
+vertex 5 5 6
+vertex 15 5 6
+endloop
+endfacet
+facet normal 0 1 0
+outer loop
+vertex 5 5 6
+vertex 15 5 0
+vertex 5 5 0
+endloop
+endfacet
+endsolid units=mm

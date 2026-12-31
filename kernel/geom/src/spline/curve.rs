@@ -62,8 +62,13 @@ impl Spline {
         (self.point(first) - self.point(last)).length() <= 1e-7
     }
 
-    /// The same curve with the knot t added `times` times.
+    /// The same curve with the knot t added `times` times. A t outside of the domain, or one that is no number, changes
+    /// nothing.
     pub fn with_knot(&self, t: f64, times: usize) -> Spline {
+        let (first, last) = self.domain();
+        if !(t >= first && t <= last) {
+            return self.clone();
+        }
         let mut rows = self.rows();
         rows.insert(t, times);
         self.with(rows)
@@ -87,10 +92,10 @@ impl Spline {
         self.with(rows)
     }
 
-    /// The same curve with a higher degree.
+    /// The same curve with a higher degree, at most 25.
     pub fn raised(&self, degree: usize) -> Spline {
         let mut rows = self.rows();
-        while rows.degree < degree {
+        while rows.degree < degree.min(MAX_DEGREE) {
             rows.raise();
         }
         self.with(rows)
@@ -120,6 +125,9 @@ impl Spline {
     /// The length between two parameters, right to about 1e-10 of itself, or to the rounding of its points where that is
     /// more: a curve of 8 mm that is 2,000 km from the origin.
     pub fn length(&self, from: f64, to: f64) -> f64 {
+        if !(from.is_finite() && to.is_finite()) {
+            return f64::NAN;
+        }
         if from > to {
             return self.length(to, from);
         }
@@ -154,8 +162,11 @@ impl Spline {
             * half
     }
 
-    /// The parameter of the nearest point.
+    /// The parameter of the nearest point. For a point that is no finite one it is the first parameter.
     pub fn nearest(&self, p: Vec3) -> f64 {
+        if !p.is_finite() {
+            return self.domain().0;
+        }
         let parts = smooth_parts(&self.knots, self.degree);
         let polish = |t: f64, _: f64| {
             let (t, distance) = self.walk(p, t, part_with(&parts, t, true));
@@ -173,6 +184,9 @@ impl Spline {
     /// A kink can be such a place, and an end: behind it the curve does not go on. Where a whole arc is equally near,
     /// several of its points come back.
     pub fn all_near(&self, p: Vec3, limit: f64) -> Vec<f64> {
+        if !p.is_finite() {
+            return Vec::new();
+        }
         let parts = smooth_parts(&self.knots, self.degree);
         let closed = self.is_closed();
         let mut places = parts.clone();

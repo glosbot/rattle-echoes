@@ -6,7 +6,7 @@
 use super::parts::{Parts, Side, place};
 use body::measure::{Place, Tree};
 use body::{Body, Mesh, Shapes, Topology, topology};
-use geom::{Curve, Segment, Surface};
+use geom::{Curve, DISTANCE, Segment, Surface};
 use num::{Error, Result, Vec3, side_of_plane};
 use std::cmp::Ordering;
 use std::collections::BTreeMap;
@@ -351,18 +351,40 @@ impl Triangles<'_> {
         if shared > 1 {
             return None;
         }
-        let through = |own: [u32; 3], other: [u32; 3]| {
-            (0..3).find_map(|k| {
+        let place = |i: u32| self.mesh.points[i as usize];
+        for (own, other) in [(one, two), (two, one)] {
+            for k in 0..3 {
                 let ends = [own[k], own[(k + 1) % 3]];
                 if ends.iter().any(|i| other.contains(i)) {
-                    return None;
+                    continue;
                 }
-                let place = |i: u32| self.mesh.points[i as usize];
-                pierces(ends.map(place), other.map(place))
-            })
-        };
-        through(one, two).or_else(|| through(two, one))
+                let (ends, other) = (ends.map(place), other.map(place));
+                if let Some(at) = pierces(ends, other)
+                    && !hits(ends, other).is_some_and(|hit| self.beside_an_edge(faces, hit))
+                {
+                    return Some(at);
+                }
+            }
+        }
+        None
     }
+
+    /// Does a place lie beside an edge of both faces, not farther than facets may lie beside their surface? Along a bent
+    /// edge the facets of its two faces can go through each other by less than that, between places of the edge that are
+    /// not neighbours on it. The faces themselves do not.
+    fn beside_an_edge(&self, faces: [usize; 2], p: Vec3) -> bool {
+        let near = |edge: &body::Edge| (edge.curve.curve.point(edge.curve.nearest(p)) - p).length() <= DISTANCE;
+        let shared = |edge: &&body::Edge| faces.iter().all(|face| edge.faces.contains(&(*face as u32)));
+        faces[0] != faces[1] && self.topology.edges.iter().filter(shared).any(near)
+    }
+}
+
+/// Where the line between two points goes through the plane of a triangle. `None` when it runs along it.
+fn hits([p, q]: [Vec3; 2], [a, b, c]: [Vec3; 3]) -> Option<Vec3> {
+    let normal = (b - a).cross(c - a);
+    let (one, two) = ((p - a).dot(normal), (q - a).dot(normal));
+    let share = one / (one - two);
+    share.is_finite().then(|| p + (q - p) * share.clamp(0.0, 1.0))
 }
 
 fn least(a: Vec3, b: Vec3) -> Vec3 {

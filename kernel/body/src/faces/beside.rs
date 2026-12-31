@@ -14,6 +14,10 @@ const ON: f64 = 1e-6;
 /// So often a place moves towards the surfaces beside it.
 const ROUNDS: usize = 12;
 
+/// Surfaces that meet in a flatter angle than about 2 degrees count as parallel. Where they go over into each other
+/// smoothly, a small gap would move the place many times as far to the side, and the edge would wave.
+const LEAN: f64 = 1e-3;
+
 /// The faces that meet at every edge and corner, with their surfaces.
 pub(super) struct Beside<'a> {
     grounds: Vec<Ground<'a>>,
@@ -77,11 +81,51 @@ impl<'a> Beside<'a> {
             (best, least, middle) = (middle, far, next);
         }
         if least > ON {
+            // The steps above are short where surfaces meet in a flat angle. This one goes to where their tangent planes meet
+            for _ in 0..ROUNDS {
+                let next = self.meeting(best, faces);
+                let far = look(next).1;
+                if far >= least || far.is_nan() {
+                    break;
+                }
+                (best, least) = (next, far);
+            }
+        }
+        if least > ON {
             for _ in 0..ROUNDS {
                 best = faces.iter().fold(best, |p, face| self.on_plane(*face, p));
             }
         }
         best
+    }
+
+    /// The place near `p` where the planes that touch these surfaces beside it meet, or come closest to it.
+    fn meeting(&self, p: Vec3, faces: &[u32]) -> Vec3 {
+        // The sum of n nᵀ, a little larger on the diagonal so that it has an inverse, and the sum of n times the distance
+        let mut columns = [Vec3::X, Vec3::Y, Vec3::Z].map(|axis| axis * (LEAN * faces.len() as f64));
+        let mut right = Vec3::ZERO;
+        for face in faces {
+            let ground = &self.grounds[*face as usize];
+            let foot = ground.place(p);
+            let Some(normal) = ground.normal(&foot) else { continue };
+            columns[0] = columns[0] + normal * normal.x;
+            columns[1] = columns[1] + normal * normal.y;
+            columns[2] = columns[2] + normal * normal.z;
+            right = right + normal * normal.dot(ground.surface.point(foot.u, foot.v) - p);
+        }
+        let [a, b, c] = columns;
+        let size = a.dot(b.cross(c));
+        p + Vec3::new(right.dot(b.cross(c)), right.dot(c.cross(a)), right.dot(a.cross(b))) * (1.0 / size)
+    }
+
+    /// How far a place on an edge lies beside the surfaces that meet there, in millimetres.
+    pub fn apart(&self, number: usize, place: Vec3) -> f64 {
+        let off = |face: &u32| {
+            let ground = &self.grounds[*face as usize];
+            let foot = ground.place(place);
+            (ground.surface.point(foot.u, foot.v) - place).length()
+        };
+        self.edges[number].iter().map(off).fold(0.0, f64::max)
     }
 
     fn on_plane(&self, face: u32, p: Vec3) -> Vec3 {

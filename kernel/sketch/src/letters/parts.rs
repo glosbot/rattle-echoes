@@ -10,10 +10,22 @@ const TOUCH: f64 = 1e-7;
 /// So near to the corner between two neighbouring pieces, their touching is the corner itself.
 const CORNER: f64 = 1e-3;
 
+/// Whether every point of a contour is made of numbers.
+fn numbers(contour: &Contour) -> bool {
+    let number = |p: Vec2| p.x.is_finite() && p.y.is_finite();
+    number(contour.start)
+        && contour.pieces.iter().all(|piece| match *piece {
+            Piece::Line(end) => number(end),
+            Piece::Quadratic(one, end) => number(one) && number(end),
+            Piece::Cubic(one, two, end) => number(one) && number(two) && number(end),
+        })
+}
+
 /// The parts of a letter that don't hang together, each with its outer border counter-clockwise and then its holes
-/// clockwise. `None` when contours cross or touch, so that they have to be joined first.
+/// clockwise. `None` when contours cross or touch, so that they have to be joined first, and when a number in them is
+/// none.
 pub fn parts(outline: &Outline) -> Option<Vec<Vec<Contour>>> {
-    if touch(outline) {
+    if !outline.contours.iter().all(numbers) || touch(outline) {
         return None;
     }
     let (mut parts, mut holes) = (Vec::new(), Vec::new());

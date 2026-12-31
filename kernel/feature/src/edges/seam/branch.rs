@@ -9,12 +9,14 @@ use super::narrow::{swallowed, width};
 use body::{Shapes, Topology};
 use num::{Error, Result, Vec3};
 
+pub(super) const NO_ROOM: &str = "the roundings that meet at an edge leave nothing of it for its own";
+
 /// What stands against roundings along edges that branch.
 pub(super) fn branch(shapes: &Shapes, topology: &Topology, edges: &[(u32, f64)]) -> Result<Error> {
     if crowded(shapes, topology, edges)? {
-        return Ok(Error::refused("the roundings that meet at an edge leave nothing of it for its own"));
+        return Ok(Error::refused(NO_ROOM));
     }
-    Ok(missing("a rounding along edges that branch"))
+    Ok(missing("a rounding along edges that branch other than three of the same kind and radius"))
 }
 
 /// Is there an edge with no place for its own rounding? Where edges branch, each rounding takes a piece of the edges

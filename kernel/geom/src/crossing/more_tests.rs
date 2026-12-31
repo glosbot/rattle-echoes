@@ -628,3 +628,34 @@ fn the_tip_of_a_cone_lies_in_its_area() {
         assert!((length - 20.0).abs() < 1e-5, "{length}");
     }
 }
+
+/// The border of a face can lie up to `TOUCH` beside its surface. A line that begins on such a border has to end there
+/// when it comes back; it once passed its start by and went around hundreds of times.
+#[test]
+fn a_line_from_a_border_beside_its_surface_goes_around_once() {
+    let ring = torus(v(0.0, 0.0, 0.0), v(0.0, 0.0, 1.0), 18.0, 5.0);
+    let Surface::Torus { frame, .. } = &ring else { unreachable!() };
+    let wall = Area::whole(plane(v(16.0, 0.0, 0.0), v(1.0, 0.0, 0.0)));
+    let whole = cross(&Area::whole(ring.clone()), &wall, 1e-6);
+    let whole: f64 = whole.lines.iter().map(|line| line.segment.length()).sum();
+    for beside in [0.0, 3e-7, -3e-7, 8e-7] {
+        // The part of the ring from the angle of the x axis of the world on, between two circles of its tube
+        let from = v(1.0, 0.0, 0.0).dot(frame.y).atan2(v(1.0, 0.0, 0.0).dot(frame.x));
+        let circle = |u: f64, turn: f64| {
+            let out = frame.x * u.cos() + frame.y * u.sin();
+            let frame = Frame { origin: out * 18.0, x: out, y: frame.z, z: out.cross(frame.z) };
+            vec![Segment { curve: Curve::Circle { frame, radius: 5.0 + beside }, start: 0.0, end: turn * 2.0 * PI }]
+        };
+        let borders = Borders::Loops(vec![circle(from, -1.0), circle(from + 2.0, 1.0)]);
+        let crossing = surfaces(&Area { surface: ring.clone(), borders }, &wall, 1e-6).unwrap();
+        let places = crossing.lines.iter().map(|line| line.on.len()).max();
+        assert!(crossing.unclear.is_empty() && crossing.lines.len() == 1, "{beside:e}: {places:?}");
+        let length = crossing.lines[0].segment.length();
+        let segment = &crossing.lines[0].segment;
+        for i in 0..=500 {
+            let p = segment.curve.point(segment.start + (segment.end - segment.start) * f64::from(i) / 500.0);
+            assert!(off(&ring, p) < 1.5e-6 && (p.x - 16.0).abs() < 1e-6, "{beside:e}: {p:?}");
+        }
+        assert!((length - 0.5 * whole).abs() < 1e-5, "{beside:e}: {length}, half of the whole line is {}", 0.5 * whole);
+    }
+}

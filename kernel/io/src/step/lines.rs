@@ -19,6 +19,14 @@ pub const ON: f64 = 1e-6;
 pub const ON_SPLINE: f64 = 1e-5;
 /// No edge is cut this close to its corners, in millimetres.
 const SHORT: f64 = 1e-4;
+/// A border that stays on a line for more than this part of the surface runs along it.
+const ALONG: f64 = 1e-3;
+/// A line between corners keeps this far from the steps along the borders, as a part of a whole turn.
+const CLEAR: f64 = 1e-6;
+/// A border that leaves a corner less than this beside a line leaves along it, in radians.
+const TURNED: f64 = 0.01;
+/// So much more a line costs that begins or ends along a border: other lines come first.
+const LAST: usize = 100;
 /// So many lines are tried between corners.
 const TRIES: usize = 100;
 
@@ -56,7 +64,8 @@ pub struct Line {
     pub at: f64,
     /// In no order at first, then along the line.
     pub crossings: Vec<Crossing>,
-    /// How many edges it cuts, with four more for each pair of crossings behind the first.
+    /// How many edges it cuts, or has along it on a spline surface, with four more for each pair of crossings behind the
+    /// first.
     pub cost: usize,
     /// A border runs along it or only touches it.
     pub is_touched: bool,
@@ -79,7 +88,8 @@ pub fn borders(pieces: &Pieces, number: usize) -> Vec<&Vec<Side>> {
 
 impl<'a> Outline<'a> {
     pub fn new(pieces: &'a Pieces, number: usize, chart: &'a Chart<'a>) -> Outline<'a> {
-        let traces = borders(pieces, number).iter().map(|sides| chart.trace(pieces, sides)).collect();
+        let flipped = pieces.faces[number].flipped;
+        let traces = borders(pieces, number).iter().map(|sides| chart.trace(pieces, sides, flipped)).collect();
         Outline { pieces, number, chart, traces }
     }
 
@@ -99,9 +109,25 @@ impl<'a> Outline<'a> {
             && (self.traces.is_empty() || (area(&self.traces) < 0.0) != self.is_flipped())
     }
 
+    /// The way around the two tips of a surface, or the two poles of a sphere, when both lie inside the face: its borders
+    /// are those of holes.
+    pub fn holds_both_tips(&self) -> Option<usize> {
+        let chart = self.chart;
+        let way = (0..2).find(|&way| chart.closed[way] && !chart.closed[1 - way])?;
+        let holds = self.runs_around() == [false; 2]
+            && (0..2).all(|end| chart.pole(way, end).is_some())
+            && (area(&self.traces) < 0.0) != self.is_flipped()
+            && self.traces.iter().any(|steps| !steps.is_empty());
+        holds.then_some(way)
+    }
+
     /// In which ways the face needs a seam. Otherwise it is a patch.
     pub fn needs_seam(&self) -> [bool; 2] {
-        if self.is_whole() { [true; 2] } else { self.runs_around() }
+        match self.holds_both_tips() {
+            Some(way) => [way == 0, way == 1],
+            None if self.is_whole() => [true; 2],
+            None => self.runs_around(),
+        }
     }
 
     /// How bad a line is as the beginning of the parameters. When the face needs no seam there, none should cross it.
@@ -129,9 +155,15 @@ impl<'a> Outline<'a> {
 
     /// The line that cuts the fewest edges, or one beside the face when it needs no seam.
     pub fn best(&self, way: usize, needs_seam: bool) -> Option<Line> {
+        self.best_of(way, needs_seam, true)
+    }
+
+    /// The same, with `corners` off only between the corners: a line through a corner can touch a border there instead of
+    /// crossing it, where the border leaves along the line.
+    pub fn best_of(&self, way: usize, needs_seam: bool, corners: bool) -> Option<Line> {
         let (chart, traces) = (self.chart, &self.traces);
         let mut angles = Vec::new();
-        for steps in traces.iter().filter(|steps| chart.turns(way, steps) != 0) {
+        for steps in traces.iter().filter(|steps| corners && chart.turns(way, steps) != 0) {
             let begins = |i: &usize| *i == 0 || steps[*i].side != steps[i - 1].side;
             angles.extend((0..steps.len()).filter(begins).map(|i| steps[i].at[way]));
         }
@@ -145,6 +177,8 @@ impl<'a> Outline<'a> {
         } else {
             angles.push(chart.range[way].0);
         }
+        // Two marks in one place have no gap between them: its middle is that place, which can be a corner
+        gaps.retain(|gap| corners || gap.0 > CLEAR * turn);
         gaps.sort_by(|a, b| b.0.total_cmp(&a.0));
         angles.extend(gaps.iter().take(TRIES).map(|(_, middle)| *middle));
         self.cheapest(way, needs_seam, angles)
@@ -175,6 +209,9 @@ impl<'a> Outline<'a> {
         let cell =
             |step: &Step| if (off(step) - off(step).round()).abs() < SAME { None } else { Some(off(step).floor()) };
         let on = if matches!(chart.surface, Surface::Spline(_)) { ON_SPLINE } else { ON };
+        let beside = |a: &Step, b: &Step| {
+            (chart.surface.point(a.at[0], a.at[1]) - chart.surface.point(b.at[0], b.at[1])).length()
+        };
         let mut line = Line { at, crossings: Vec::new(), cost: 0, is_touched: false };
         for (sides, steps) in borders(pieces, self.number).into_iter().zip(&self.traces) {
             let Some(first) = steps.iter().position(|step| cell(step).is_some()) else {
@@ -185,9 +222,17 @@ impl<'a> Outline<'a> {
                 .map(|way| if chart.closed[way] { f64::from(chart.turns(way, steps)) * chart.turn(way) } else { 0.0 });
             let later = |step: &Step| Step { at: [step.at[0] + turns[0], step.at[1] + turns[1]], ..*step };
             let steps: Vec<Step> = steps[first..].iter().copied().chain(steps[..=first].iter().map(later)).collect();
+            let mut cells: Vec<Option<f64>> = steps.iter().map(cell).collect();
+            // Where a border comes to a seam that is there, the end of its edge can be a little beside the line
+            for i in 1..steps.len() {
+                let (a, b) = (&steps[i - 1], &steps[i]);
+                if a.side != b.side && cells[i - 1].is_some() != cells[i].is_some() && beside(a, b) <= on {
+                    (cells[i - 1], cells[i]) = (None, None);
+                }
+            }
             let mut last = 0;
             for i in 1..steps.len() {
-                let (Some(before), Some(now)) = (cell(&steps[last]), cell(&steps[i])) else { continue };
+                let (Some(before), Some(now)) = (cells[last], cells[i]) else { continue };
                 let run = &steps[last + 1..i];
                 let ends = (steps[last], steps[i]);
                 last = i;
@@ -201,10 +246,17 @@ impl<'a> Outline<'a> {
                 // The face is to the left of its border, or to the right when the surface has its other side out
                 let begins = ((now > before) == (way == 0)) != self.is_flipped();
                 let order = |a: &&Step, b: &&Step| a.at[1 - way].total_cmp(&b.at[1 - way]);
+                // On a spline surface a reader does not know on which side of the seam a border is that runs along it
+                let along = run.iter().map(|step| step.at[1 - way]);
+                let (low, high) = along.fold((f64::INFINITY, f64::NEG_INFINITY), |(a, b), v| (a.min(v), b.max(v)));
+                line.cost += 2 * usize::from(on == ON_SPLINE && high - low > ALONG * chart.turn(1 - way));
                 let on_line = if begins { run.iter().max_by(order) } else { run.iter().min_by(order) };
                 let (side, t) = match on_line {
                     Some(step) => (step.side, step.t),
-                    None if ends.0.side != ends.1.side || (off(&ends.0) - off(&ends.1)).abs() < 1e-7 => {
+                    None if ends.0.side != ends.1.side
+                        || ends.0.t == ends.1.t
+                        || (off(&ends.0) - off(&ends.1)).abs() < 1e-7 =>
+                    {
                         (ends.1.side, ends.1.t)
                     }
                     None => (ends.0.side, self.meet(sides[ends.0.side], way, at, (ends.0.t, ends.1.t))),
@@ -219,6 +271,8 @@ impl<'a> Outline<'a> {
                 };
                 let is_free = sides.len() == 1 && has_own_corner(pieces, edge);
                 let (place, p) = if near < on {
+                    // Of two ways out of a corner that begin alike nobody knows which one comes first
+                    line.cost += if self.leaves_along(sides, corner, way) { LAST } else { 0 };
                     (Place::Corner(corner), pieces.corners[corner as usize])
                 } else if near < SHORT && !is_free {
                     return None;
@@ -226,6 +280,8 @@ impl<'a> Outline<'a> {
                     line.cost += usize::from(!is_free);
                     (Place::Edge(sides[side].edge, t), p)
                 };
+                // OpenCascade takes a seam away that ends in the tip where a border turns
+                line.cost += 2 * usize::from(matches!(place, Place::Corner(_)) && chart.tip_at(p).is_some());
                 line.crossings.push(Crossing { begins, along: chart.place(p)[1 - way], place });
             }
         }
@@ -241,6 +297,19 @@ impl<'a> Outline<'a> {
         line.is_touched |= corners(true).iter().any(|corner| ends.contains(corner));
         line.cost += 4 * (line.crossings.len().max(2) - 2);
         Some(line)
+    }
+
+    /// Whether a border runs into a corner along the line with a fixed u or v there.
+    fn leaves_along(&self, sides: &[Side], corner: u32, way: usize) -> bool {
+        let [u, v] = self.chart.place(self.pieces.corners[corner as usize]);
+        let on = self.chart.surface.derivatives(u, v);
+        let Some(line) = (if way == 0 { on.v } else { on.u }).unit() else { return false };
+        sides.iter().any(|side| {
+            let Edge { curve, start, end } = &self.pieces.edges[side.edge as usize];
+            let is_along =
+                |t: f64| curve.curve.derivatives(t)[1].unit().is_some_and(|d| d.cross(line).length() < TURNED);
+            (*start == corner && is_along(curve.start)) || (*end == corner && is_along(curve.end))
+        })
     }
 
     /// Where the curve of a side crosses the line, between two of its parameters.
@@ -307,6 +376,8 @@ impl<'a> Outline<'a> {
             let (Some(low), Some(high)) = (found.first(), found.last()) else {
                 if is_crossed && has_middle {
                     add((start, Place::Middle), (end, Place::Middle));
+                } else if self.holds_both_tips() == Some(way) {
+                    add((chart.pole(way, 0)?, Place::Pole(0)), (chart.pole(way, 1)?, Place::Pole(1)));
                 }
                 continue;
             };

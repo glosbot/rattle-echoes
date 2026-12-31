@@ -4,6 +4,7 @@
 //! Flat areas. The examples lie in the folders of the operations.
 
 mod area_boolean;
+mod area_hull;
 mod area_offset;
 mod areas;
 mod medial_axis;
@@ -54,10 +55,10 @@ pub(crate) const GROUP: Group = Group {
             id: "area_hull",
             folder: "area_hull",
             name: "Convex hull and Minkowski sum of flat areas",
-            about: "",
-            built: &[],
-            missing: &["convex hull of areas", "Minkowski sum of two areas"],
-            examples: &[],
+            about: area_hull::ABOUT,
+            built: &["convex hull of areas", "Minkowski sum of two areas"],
+            missing: &[],
+            examples: area_hull::EXAMPLES,
         },
         Operation {
             id: "medial_axis",

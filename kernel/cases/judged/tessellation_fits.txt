@@ -1,0 +1,254 @@
+# Written by judges/judge.py on 2026-12-30. Do not change it by hand.
+operation tessellation_fits
+about Tessellation: triangles of whole bodies are closed, keep the topology and tend to the exact volume and area.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case bored_plate
+why A plate with three bores.
+param body plate
+param d 0.05
+param angle 20
+param size 40 30 10
+param x 3 -15 13
+param y 2 10 2
+param radii 5 2 4
+param at 0 0 0
+kind numbers
+cannot openscad OpenSCAD takes no distance, and its triangles tell no faces
+value opencascade volume 0 10586.283305884594
+value opencascade area 0 4208.407044966674
+value opencascade faces 0 9.0
+value opencascade open 0 0.0
+value opencascade pieces 0 1.0
+value opencascade euler 0 -4.0
+value opencascade fits 0 1.0
+value opencascade tends 0 1.0
+end
+case crossing_bores
+why Two bores of different radii cross: their walls meet in a space curve.
+param body crossing
+param d 0.05
+param angle 20
+param size 20
+param r 5
+param other 3
+kind numbers
+cannot openscad OpenSCAD takes no distance, and its triangles tell no faces
+value opencascade volume 0 6133.087323166592
+value opencascade area 0 2961.9911492007873
+value opencascade faces 0 9.0
+value opencascade open 0 0.0
+value opencascade pieces 0 1.0
+value opencascade euler 0 -4.0
+value opencascade fits 0 1.0
+value opencascade tends 0 1.0
+end
+case ball
+why A ball has two poles and a seam.
+param body ball
+param d 0.05
+param angle 20
+param r 8
+param at 1 2 3
+kind numbers
+cannot openscad OpenSCAD takes no distance, and its triangles tell no faces
+value opencascade volume 0 2144.6605848506315
+value opencascade area 0 804.2477193189867
+value opencascade faces 0 1.0
+value opencascade open 0 0.0
+value opencascade pieces 0 1.0
+value opencascade euler 0 2.0
+value opencascade fits 0 1.0
+value opencascade tends 0 1.0
+end
+case ring
+why A ring has one face and no edge.
+param body ring
+param d 0.05
+param angle 20
+param major 20
+param minor 4
+kind numbers
+cannot openscad OpenSCAD takes no distance, and its triangles tell no faces
+value opencascade volume 0 6316.54681669719
+value opencascade area 0 3158.273408348596
+value opencascade faces 0 1.0
+value opencascade open 0 0.0
+value opencascade pieces 0 1.0
+value opencascade euler 0 0.0
+value opencascade fits 0 1.0
+value opencascade tends 0 1.0
+end
+case cone
+why A cone has a tip.
+param body cone
+param d 0.05
+param angle 20
+param r 10
+param h 10
+kind numbers
+cannot openscad OpenSCAD takes no distance, and its triangles tell no faces
+value opencascade volume 0 1047.1975511965975
+value opencascade area 0 758.447559174816
+value opencascade faces 0 2.0
+value opencascade open 0 0.0
+value opencascade pieces 0 1.0
+value opencascade euler 0 2.0
+value opencascade fits 0 1.0
+value opencascade tends 0 1.0
+end
+case rounded_block
+why A block with all edges rounded: ball corners and cylinders meet smoothly.
+param body rounded
+param d 0.05
+param angle 20
+param size 20 12 8
+param r 2
+kind numbers
+cannot openscad OpenSCAD takes no distance, and its triangles tell no faces
+value opencascade volume 0 1793.368698840316
+value opencascade area 0 850.1238596594932
+value opencascade faces 0 26.0
+value opencascade open 0 0.0
+value opencascade pieces 0 1.0
+value opencascade euler 0 2.0
+value opencascade fits 0 1.0
+value opencascade tends 0 1.0
+end
+case bezier_bar
+why A bar with a free curve: its wall is no surface of the simple kinds.
+param body bezier
+param d 0.05
+param angle 20
+param x 0 10 20 2
+param y 0 -6 14 12
+param h 5
+kind numbers
+cannot openscad OpenSCAD takes no distance, and its triangles tell no faces
+wider area 0.0001 OpenCascade measures this free wall 0.03 mm2 too large: a sum of Gauss and Legendre over the curve and OpenSCAD agree on 452.268462
+value opencascade volume 0 612.0
+value opencascade area 0 452.29889081920214
+value opencascade faces 0 4.0
+value opencascade open 0 0.0
+value opencascade pieces 0 1.0
+value opencascade euler 0 2.0
+value opencascade fits 0 1.0
+value opencascade tends 0 1.0
+value formula volume 0 611.9999999999804
+value formula area 0 452.26846216906233
+end
+case half_ball
+why A ball cut through its middle.
+param body half_ball
+param d 0.05
+param angle 20
+param r 10
+kind numbers
+cannot openscad OpenSCAD takes no distance, and its triangles tell no faces
+value opencascade volume 0 2094.3951023931977
+value opencascade area 0 942.4777960769388
+value opencascade faces 0 2.0
+value opencascade open 0 0.0
+value opencascade pieces 0 1.0
+value opencascade euler 0 2.0
+value opencascade fits 0 1.0
+value opencascade tends 0 1.0
+end
+case thin_tube
+why A wall of 0.2 mm, thinner than the coarse triangles lie from it.
+param body tube
+param d 0.3
+param angle 20
+param r 10
+param inner 9.8
+param h 9
+kind numbers
+cannot openscad OpenSCAD takes no distance, and its triangles tell no faces
+value opencascade volume 0 111.96636217393984
+value opencascade area 0 1144.5450355558337
+value opencascade faces 0 4.0
+value opencascade open 0 0.0
+value opencascade pieces 0 1.0
+value opencascade euler 0 0.0
+value opencascade fits 0 1.0
+value opencascade tends 0 1.0
+end
+case tiny_on_huge
+why Two bores below 1 mm in a plate of 300 mm.
+param body plate
+param d 0.05
+param angle 20
+param size 300 200 20
+param x 0 120
+param y 0 30
+param radii 0.2 0.3
+param at 0 0 0
+kind numbers
+cannot openscad OpenSCAD takes no distance, and its triangles tell no faces
+value opencascade volume 0 1199991.8318591006
+value opencascade area 0 140062.01503898183
+value opencascade faces 0 8.0
+value opencascade open 0 0.0
+value opencascade pieces 0 1.0
+value opencascade euler 0 -2.0
+value opencascade fits 0 1.0
+value opencascade tends 0 1.0
+end
+case far_away
+why A bored plate 37 m from the origin.
+param body plate
+param d 0.05
+param angle 20
+param size 20 20 4
+param x 0
+param y 0
+param radii 3
+param at 10000 -20000 30000
+kind numbers
+cannot openscad OpenSCAD takes no distance, and its triangles tell no faces
+value opencascade volume 0 1486.9026644707649
+value opencascade area 0 1138.8495559215387
+value opencascade faces 0 7.0
+value opencascade open 0 0.0
+value opencascade pieces 0 1.0
+value opencascade euler 0 0.0
+value opencascade fits 0 1.0
+value opencascade tends 0 1.0
+end
+case cavity
+why A ball-shaped hole inside a block: two skins.
+param body cavity
+param d 0.05
+param angle 20
+param size 20
+param r 5
+kind numbers
+cannot openscad OpenSCAD takes no distance, and its triangles tell no faces
+value opencascade volume 0 7476.401224401699
+value opencascade area 0 2714.159265358979
+value opencascade faces 0 7.0
+value opencascade open 0 0.0
+value opencascade pieces 0 2.0
+value opencascade euler 0 4.0
+value opencascade fits 0 1.0
+value opencascade tends 0 1.0
+end
+case two_bodies
+why Two pins side by side are two pieces.
+param body two
+param d 0.05
+param angle 20
+param r 3
+param h 8
+param apart 10
+kind numbers
+cannot openscad OpenSCAD takes no distance, and its triangles tell no faces
+value opencascade volume 0 452.3893421169302
+value opencascade area 0 414.6902302738527
+value opencascade faces 0 6.0
+value opencascade open 0 0.0
+value opencascade pieces 0 2.0
+value opencascade euler 0 4.0
+value opencascade fits 0 1.0
+value opencascade tends 0 1.0
+end

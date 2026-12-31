@@ -4,6 +4,8 @@
 //! GLB files, the binary kind of glTF 2.0: what the viewer shows. Coordinates stay as they are, in millimetres with z
 //! up; the file says so, because plain glTF means metres with y up.
 //!
+//! [`read`] takes any glTF file, and [`write_model`] makes one of plain triangles as other programs expect it.
+//!
 //! `write` makes the file of a whole scene. Whoever needs to say more about the bodies fills a `Glb` and calls its `write`.
 //!
 //! glTF keeps `extras` for what a program wants to add. These files tell there what the triangles cannot:
@@ -17,13 +19,18 @@
 //!
 //! Which face a point belongs to is in its attribute `_FACE`, and the edge of a point of a line in `_EDGE`.
 
+mod model;
+mod read;
 mod shape;
+mod values;
 
 use crate::json::Json;
 use crate::{Error, Look, Scene};
 use num::Matrix;
 use std::collections::BTreeMap;
 
+pub use model::{Form, write_model};
+pub use read::read;
 pub use shape::Lighter;
 
 /// What a file holds. The numbers in it say where things are in its lists.
@@ -144,8 +151,6 @@ pub fn write(scene: &Scene) -> Result<Vec<u8>, Error> {
 
 /// A look as a glTF material.
 pub fn material(look: &Look) -> Json {
-    // glTF wants light, not the numbers of a screen
-    let light = |part: f64| if part <= 0.04045 { part / 12.92 } else { ((part + 0.055) / 1.055).powf(2.4) };
     let round = |x: f64| Json::Number((x * 1e6).round() / 1e6);
     let [r, g, b] = look.color.rgb.map(light);
     let surface = Json::object([
@@ -158,6 +163,11 @@ pub fn material(look: &Look) -> Json {
         parts.push(("alphaMode", Json::text("BLEND")));
     }
     Json::object(parts)
+}
+
+/// glTF wants light, not the numbers of a screen (sRGB).
+fn light(part: f64) -> f64 {
+    if part <= 0.04045 { part / 12.92 } else { ((part + 0.055) / 1.055).powf(2.4) }
 }
 
 const FLOAT: f64 = 5126.0;
@@ -188,7 +198,7 @@ impl Numbers {
             ("bufferView", number(self.views.len() - 1)),
             ("componentType", Json::Number(what[0])),
             ("count", number(values.len() / N)),
-            ("type", Json::text(if N == 3 { "VEC3" } else { "SCALAR" })),
+            ("type", Json::text(["SCALAR", "VEC2", "VEC3", "VEC4"][N - 1])),
         ];
         if let Some([low, high]) = limits {
             let list = |values: [f32; N]| Json::List(values.iter().map(|&v| Json::Number(v as f64)).collect());
@@ -197,6 +207,19 @@ impl Numbers {
         }
         self.accessors.push(Json::object(accessor));
         number(self.accessors.len() - 1)
+    }
+
+    /// The number of the view with these bytes, which are no list of numbers.
+    fn bytes(&mut self, bytes: &[u8]) -> Json {
+        let number = |n: usize| Json::Number(n as f64);
+        self.views.push(Json::object([
+            ("buffer", Json::Number(0.0)),
+            ("byteOffset", number(self.data.len())),
+            ("byteLength", number(bytes.len())),
+        ]));
+        self.data.extend_from_slice(bytes);
+        self.data.resize(self.data.len().next_multiple_of(4), 0);
+        number(self.views.len() - 1)
     }
 
     fn points(&mut self, points: &[[f32; 3]]) -> Json {
@@ -327,19 +350,24 @@ impl Glb {
         json.push(("accessors", Json::List(numbers.accessors)));
         json.push(("bufferViews", Json::List(numbers.views)));
         json.push(("buffers", Json::List(vec![Json::object([("byteLength", number(numbers.data.len()))])])));
-        let mut text = Json::object(json).write()?.into_bytes();
-        // Both parts end at a multiple of four bytes
-        text.resize(text.len().next_multiple_of(4), b' ');
-        let size =
-            |bytes: usize| u32::try_from(bytes).map_err(|_| Error::new("the file", "too large for a GLB file (4 GB)"));
-        let mut out: Vec<u8> = b"glTF".to_vec();
-        out.extend_from_slice(&2u32.to_le_bytes());
-        out.extend_from_slice(&size(28 + text.len() + numbers.data.len())?.to_le_bytes());
-        for (name, data) in [(b"JSON", &text), (b"BIN\0", &numbers.data)] {
-            out.extend_from_slice(&size(data.len())?.to_le_bytes());
-            out.extend_from_slice(name);
-            out.extend_from_slice(data);
-        }
-        Ok(out)
+        file(&Json::object(json), &numbers.data)
     }
+}
+
+/// A GLB file of its two parts.
+fn file(json: &Json, numbers: &[u8]) -> Result<Vec<u8>, Error> {
+    let mut text = json.write()?.into_bytes();
+    // Both parts end at a multiple of four bytes
+    text.resize(text.len().next_multiple_of(4), b' ');
+    let size =
+        |bytes: usize| u32::try_from(bytes).map_err(|_| Error::new("the file", "too large for a GLB file (4 GB)"));
+    let mut out: Vec<u8> = b"glTF".to_vec();
+    out.extend_from_slice(&2u32.to_le_bytes());
+    out.extend_from_slice(&size(28 + text.len() + numbers.len())?.to_le_bytes());
+    for (name, data) in [(b"JSON", text.as_slice()), (b"BIN\0", numbers)] {
+        out.extend_from_slice(&size(data.len())?.to_le_bytes());
+        out.extend_from_slice(name);
+        out.extend_from_slice(data);
+    }
+    Ok(out)
 }

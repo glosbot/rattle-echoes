@@ -1,0 +1,37 @@
+OK    area_hull_belt_drive | Plate | result solid, 74491.401140 mm3, 22704.144951 mm2, 11 faces, 24 edges
+OK    area_hull_belt_drive | Shaft of the motor pulley | result solid, 2413.748468 mm3, 1136.062735 mm2, 3 faces, 2 edges
+OK    area_hull_belt_drive | Shaft of the wheel | result solid, 2413.748468 mm3, 1136.062735 mm2, 3 faces, 2 edges
+OK    area_hull_belt_drive | Shaft of the idler | result solid, 2413.748468 mm3, 1136.062735 mm2, 3 faces, 2 edges
+OK    area_hull_belt_drive | Motor pulley | result solid, 15029.379255 mm3, 4190.884600 mm2, 4 faces, 4 edges
+OK    area_hull_belt_drive | Wheel | result solid, 87411.673993 mm3, 15651.414600 mm2, 4 faces, 4 edges
+OK    area_hull_belt_drive | Idler | result solid, 8595.397500 mm3, 2984.513021 mm2, 4 faces, 4 edges
+OK    area_hull_belt_drive | Belt | result solid, 22979.573932 mm3, 18383.659145 mm2, 14 faces, 36 edges
+NOTE  area_hull_belt_drive | Length of the belt at its inner side 501.232421 mm
+NOTE  area_hull_belt_drive | Straight stretches 3.000000 
+NOTE  area_hull_belt_drive | Area of the belt's cross section seen from the front 1531.971595 mm², expected 1531.971595
+OK    area_hull_gear_pump | Housing | result solid, 82460.299386 mm3, 21774.297636 mm2, 22 faces, 54 edges
+OK    area_hull_gear_pump | Floor | result solid, 48001.581309 mm3, 18773.567936 mm2, 20 faces, 48 edges
+OK    area_hull_gear_pump | Driving gear | result solid, 16884.457144 mm3, 6018.815720 mm2, 51 faces, 146 edges
+OK    area_hull_gear_pump | Driven gear | result solid, 16884.457144 mm3, 6018.815720 mm2, 51 faces, 146 edges
+OK    area_hull_gear_pump | Gasket | result solid, 3842.965701 mm3, 8402.055352 mm2, 22 faces, 54 edges
+OK    area_hull_gear_pump | Cover | result solid, 64002.108411 mm3, 19697.914881 mm2, 20 faces, 48 edges
+NOTE  area_hull_gear_pump | Area inside the sealing edge 4157.297851 mm², expected 4157.297851
+OK    area_hull_keep_out | Table | result solid, 702763.893421 mm3, 151146.760921 mm2, 10 faces, 24 edges
+OK    area_hull_keep_out | Vise | result solid, 63000.000000 mm3, 9900.000000 mm2, 6 faces, 12 edges
+OK    area_hull_keep_out | Left post | result solid, 20357.520395 mm3, 4297.698750 mm2, 3 faces, 2 edges
+OK    area_hull_keep_out | Right post | result solid, 20357.520395 mm3, 4297.698750 mm2, 3 faces, 2 edges
+OK    area_hull_keep_out | Bracket | result solid, 55000.000000 mm3, 10900.000000 mm2, 8 faces, 18 edges
+OK    area_hull_keep_out | Ring | result solid, 65144.065265 mm3, 15381.237632 mm2, 4 faces, 4 edges
+OK    area_hull_keep_out | Foot | result solid, 10707.292007 mm3, 3162.743339 mm2, 10 faces, 24 edges
+OK    area_hull_keep_out | Keep-out area 1 | result solid, 2722.858347 mm3, 5635.964474 mm2, 10 faces, 24 edges
+OK    area_hull_keep_out | Keep-out area 2 | result solid, 2722.858347 mm3, 5635.964474 mm2, 10 faces, 24 edges
+OK    area_hull_keep_out | Keep-out area 3 | result solid, 5842.274334 mm3, 11989.398224 mm2, 10 faces, 24 edges
+OK    area_hull_keep_out | Keep-out area 4 | result solid, 6990.342917 mm3, 14354.247780 mm2, 13 faces, 33 edges
+OK    area_hull_keep_out | Keep-out area 5 | result solid, 11792.641730 mm3, 24033.541859 mm2, 14 faces, 36 edges
+OK    area_hull_keep_out | Free area 1 | result solid, 94.054577 mm3, 493.052360 mm2, 6 faces, 12 edges
+OK    area_hull_keep_out | Free area 2 | result solid, 9972.145347 mm3, 50726.704586 mm2, 49 faces, 141 edges
+NOTE  area_hull_keep_out | Separate keep-out areas 5.000000 
+NOTE  area_hull_keep_out | Free area for the centre of the foot 25165.499810 mm²
+EQUAL   area_hull_belt_drive | 8 solids, 215748.671224 mm3, 67322.804524 mm2
+EQUAL   area_hull_gear_pump | 6 solids, 232075.869082 mm3, 80685.467245 mm2
+EQUAL   area_hull_keep_out | 14 solids, 977467.467083 mm3, 311955.013148 mm2

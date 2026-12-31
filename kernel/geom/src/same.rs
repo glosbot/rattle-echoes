@@ -27,6 +27,9 @@ const ROUNDING: f64 = 1e-12;
 impl Surface {
     /// How far apart two surfaces lie at most, when they are the same one. `None` when they are not.
     pub fn same(&self, other: &Surface) -> Option<f64> {
+        if self.check().is_err() || other.check().is_err() {
+            return None;
+        }
         let gap = match (self, other) {
             (Surface::Plane { frame: a }, Surface::Plane { frame: b }) => {
                 let way = b.origin - a.origin;

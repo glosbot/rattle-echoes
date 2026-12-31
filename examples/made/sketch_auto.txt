@@ -1,0 +1,70 @@
+OK    sketch_auto_strike_plate | Hand drawing, errors 20 times enlarged | result solid, 65.516362 mm3, 533.555677 mm2, 74 faces, 48 edges
+OK    sketch_auto_strike_plate | Solved sketch | result solid, 93.215222 mm3, 635.006497 mm2, 74 faces, 48 edges
+OK    sketch_auto_strike_plate | Strike plate | result solid, 3405.326796 mm3, 3571.694300 mm2, 30 faces, 78 edges
+OK    sketch_auto_strike_plate | Door frame | result solid, 76608.573085 mm3, 16718.274274 mm2, 37 faces, 88 edges
+OK    sketch_auto_strike_plate | First screw | result solid, 222.376339 mm3, 282.914173 mm2, 8 faces, 14 edges
+OK    sketch_auto_strike_plate | Second screw | result solid, 222.376339 mm3, 282.914173 mm2, 8 faces, 14 edges
+NOTE  sketch_auto_strike_plate | Directions in which the sketch can still move 0.000000 , expected 0.000000
+NOTE  sketch_auto_strike_plate | Constraints or dimensions that say something twice 0.000000 , expected 0.000000
+NOTE  sketch_auto_strike_plate | Lines found level or upright 11.000000 
+NOTE  sketch_auto_strike_plate | Curves found to touch 24.000000 
+NOTE  sketch_auto_strike_plate | Radii or lengths found equal 11.000000 
+NOTE  sketch_auto_strike_plate | Circles found to have one centre 0.000000 
+NOTE  sketch_auto_strike_plate | Points found level, above each other or mirrored 3.000000 
+NOTE  sketch_auto_strike_plate | Sizes given with round numbers 11.000000 
+NOTE  sketch_auto_strike_plate | Farthest point from where it was meant, after solving 0.000000 mm
+NOTE  sketch_auto_strike_plate | Farthest that any point moved 0.042463 mm
+NOTE  sketch_auto_strike_plate | Area of the sketch of the plate 1385.862833 mm²
+NOTE  sketch_auto_strike_plate | Area by the sizes that were meant 1385.862833 mm²
+OK    sketch_auto_bell_crank | Hand drawing, errors 20 times enlarged | result solid, 51.147465 mm3, 411.535912 mm2, 21 faces, 12 edges
+OK    sketch_auto_bell_crank | Solved sketch | result solid, 73.073598 mm3, 490.550241 mm2, 21 faces, 12 edges
+OK    sketch_auto_bell_crank | Bell crank | result solid, 9973.430438 mm3, 5281.597101 mm2, 11 faces, 24 edges
+OK    sketch_auto_bell_crank | Base plate | result solid, 5120.000000 mm3, 2688.000000 mm2, 6 faces, 12 edges
+OK    sketch_auto_bell_crank | Pivot post | result solid, 1796.755378 mm3, 1250.291044 mm2, 9 faces, 8 edges
+OK    sketch_auto_bell_crank | First push rod | result solid, 767.610881 mm3, 825.055199 mm2, 6 faces, 7 edges
+OK    sketch_auto_bell_crank | First pin | result solid, 439.207219 mm3, 457.730050 mm2, 7 faces, 6 edges
+OK    sketch_auto_bell_crank | Second push rod | result solid, 767.610881 mm3, 825.055199 mm2, 6 faces, 7 edges
+OK    sketch_auto_bell_crank | Second pin | result solid, 439.207219 mm3, 457.730050 mm2, 7 faces, 6 edges
+NOTE  sketch_auto_bell_crank | Directions in which the sketch can still move 0.000000 , expected 0.000000
+NOTE  sketch_auto_bell_crank | Constraints or dimensions that say something twice 0.000000 , expected 0.000000
+NOTE  sketch_auto_bell_crank | Lines found level or upright 0.000000 
+NOTE  sketch_auto_bell_crank | Curves found to touch 6.000000 
+NOTE  sketch_auto_bell_crank | Radii or lengths found equal 2.000000 
+NOTE  sketch_auto_bell_crank | Circles found to have one centre 3.000000 
+NOTE  sketch_auto_bell_crank | Points found level, above each other or mirrored 2.000000 
+NOTE  sketch_auto_bell_crank | Sizes given with round numbers 6.000000 
+NOTE  sketch_auto_bell_crank | Farthest point from where it was meant, after solving 0.000000 mm
+NOTE  sketch_auto_bell_crank | Farthest that any point moved 0.042463 mm
+NOTE  sketch_auto_bell_crank | Area of the sketch of the lever 1994.686088 mm²
+NOTE  sketch_auto_bell_crank | Area by the sizes that were meant 1994.686088 mm²
+OK    sketch_auto_motor_mount | Hand drawing, errors 20 times enlarged | result solid, 96.761768 mm3, 783.518919 mm2, 77 faces, 48 edges
+OK    sketch_auto_motor_mount | Solved sketch | result solid, 140.103073 mm3, 947.592165 mm2, 77 faces, 48 edges
+OK    sketch_auto_motor_mount | Motor plate | result solid, 15691.060319 mm3, 9827.583184 mm2, 31 faces, 82 edges
+OK    sketch_auto_motor_mount | Front rail | result solid, 5430.938070 mm3, 3094.796447 mm2, 8 faces, 16 edges
+OK    sketch_auto_motor_mount | Back rail | result solid, 5430.938070 mm3, 3094.796447 mm2, 8 faces, 16 edges
+OK    sketch_auto_motor_mount | Slot screw 1 | result solid, 277.720193 mm3, 320.930948 mm2, 12 faces, 22 edges
+OK    sketch_auto_motor_mount | Slot screw 2 | result solid, 277.720193 mm3, 320.930948 mm2, 12 faces, 22 edges
+OK    sketch_auto_motor_mount | Slot screw 3 | result solid, 277.720193 mm3, 320.930948 mm2, 12 faces, 22 edges
+OK    sketch_auto_motor_mount | Slot screw 4 | result solid, 277.720193 mm3, 320.930948 mm2, 12 faces, 22 edges
+OK    sketch_auto_motor_mount | Motor | result solid, 60099.645822 mm3, 9343.468915 mm2, 20 faces, 34 edges
+OK    sketch_auto_motor_mount | Motor screw 1 | result solid, 130.405020 mm3, 199.011931 mm2, 12 faces, 22 edges
+OK    sketch_auto_motor_mount | Motor screw 2 | result solid, 130.405020 mm3, 199.011931 mm2, 12 faces, 22 edges
+OK    sketch_auto_motor_mount | Motor screw 3 | result solid, 130.405020 mm3, 199.011931 mm2, 12 faces, 22 edges
+OK    sketch_auto_motor_mount | Motor screw 4 | result solid, 130.405020 mm3, 199.011931 mm2, 12 faces, 22 edges
+OK    sketch_auto_motor_mount | Shaft | result solid, 392.699082 mm3, 353.429174 mm2, 3 faces, 2 edges
+OK    sketch_auto_motor_mount | Pulley | result solid, 1609.280837 mm3, 1382.300768 mm2, 8 faces, 8 edges
+NOTE  sketch_auto_motor_mount | Directions in which the sketch can still move 0.000000 , expected 0.000000
+NOTE  sketch_auto_motor_mount | Constraints or dimensions that say something twice 0.000000 , expected 0.000000
+NOTE  sketch_auto_motor_mount | Lines found level or upright 12.000000 
+NOTE  sketch_auto_motor_mount | Curves found to touch 24.000000 
+NOTE  sketch_auto_motor_mount | Radii or lengths found equal 11.000000 
+NOTE  sketch_auto_motor_mount | Circles found to have one centre 0.000000 
+NOTE  sketch_auto_motor_mount | Points found level, above each other or mirrored 6.000000 
+NOTE  sketch_auto_motor_mount | Sizes given with round numbers 16.000000 
+NOTE  sketch_auto_motor_mount | Farthest point from where it was meant, after solving 0.000000 mm
+NOTE  sketch_auto_motor_mount | Farthest that any point moved 0.042463 mm
+NOTE  sketch_auto_motor_mount | Area of the sketch of the plate 3922.765080 mm²
+NOTE  sketch_auto_motor_mount | Area by the sizes that were meant 3922.765080 mm²
+EQUAL   sketch_auto_bell_crank | 25 solids, 19428.043078 mm3, 12687.544794 mm2
+EQUAL   sketch_auto_motor_mount | 72 solids, 90523.927892 mm3, 30907.257531 mm2
+EQUAL   sketch_auto_strike_plate | 56 solids, 80617.384144 mm3, 22024.359093 mm2

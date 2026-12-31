@@ -5,7 +5,7 @@
 
 use super::corner::{longest, places};
 use super::piece::{Run, at_length, turned_after};
-use crate::plane::TOUCH;
+use crate::plane::{REACH, TOUCH, given};
 use crate::shapes::add;
 use crate::{CurveKind, Drawing};
 use geom::{Curve, Segment, angle_near};
@@ -42,12 +42,14 @@ struct Leg {
 /// reference, and a crossing whose place lies on it.
 pub fn bevel_corner(drawing: &mut Drawing, first: (u32, Vec3), second: (u32, Vec3), size: Bevel) -> Result<u32> {
     let (Bevel::Distances(a, b) | Bevel::Angle(a, b)) = size;
-    if !(a > TOUCH && b > 0.0 && a.is_finite() && b.is_finite()) {
+    if !(a > TOUCH && b > 0.0 && a <= REACH && b <= REACH) {
         return Err(Error::refused(format!("a corner cannot be bevelled by {size:?}")));
     }
     if first.0 == second.0 {
         return Err(Error::refused("a corner needs two different curves"));
     }
+    given(first.1)?;
+    given(second.1)?;
     let [one, two] = legs(drawing, first, second)?;
     let start = one.at(a)?;
     let end = match size {

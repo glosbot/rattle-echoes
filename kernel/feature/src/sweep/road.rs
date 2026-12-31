@@ -6,8 +6,8 @@
 use crate::checks::missing;
 use crate::outline::SAME;
 use crate::skin::curves::evened;
-use crate::skin::motion::{chain, parts, pieces};
-use crate::skin::ring::Piece;
+use crate::skin::motion::{angle, chain, parts, pieces};
+use crate::skin::ring::{Piece, SMOOTH};
 use geom::{Curve, Frame, Segment, Spline};
 use num::{Error, Result, Vec3};
 use std::sync::Arc;
@@ -129,6 +129,12 @@ impl Road {
                 used.push(cut(piece, from, to));
             }
         }
+        // One surface that meets itself in a corner has no edge there: a body has edges between different surfaces only
+        if closed && used.len() == 1 && has_corner_at_its_start(&used[0]) {
+            let whole = pieces(&used);
+            let half = whole[0].length / 2.0;
+            used = vec![cut(&whole[0], 0.0, half), cut(&whole[0], half, whole[0].length)];
+        }
         let stretches = pieces(&used).into_iter().map(Stretch::new).collect::<Result<Vec<Stretch>>>()?;
         let mut road = Road { stretches, length: high - low, closed, from: (0, 0.0) };
         let at = stands - low;
@@ -155,6 +161,15 @@ impl Road {
             _ => k - 1,
         };
         Ok(Some((self.stretches[before].spot(1.0)?.way, self.stretches[k].spot(0.0)?.way)))
+    }
+}
+
+/// Whether a closed curve comes back in another direction than it left.
+fn has_corner_at_its_start(whole: &Segment) -> bool {
+    let way = |t: f64| whole.curve.tangent(t).and_then(Vec3::unit);
+    match (way(whole.start), way(whole.end)) {
+        (Some(from), Some(to)) => angle(from, to) > SMOOTH,
+        _ => false,
     }
 }
 

@@ -11,9 +11,10 @@ use super::net::Net;
 use crate::solid::bounds::Bounds;
 use crate::solid::meet::Groups;
 use crate::solid::part::solid_angle;
-use num::Vec3;
+use num::{Vec3, side_of_plane};
+use std::cmp::Ordering;
 use std::collections::BTreeMap;
-use std::f64::consts::TAU;
+use std::f64::consts::{PI, TAU};
 
 /// The endless room around everything.
 pub const OUTSIDE: u32 = 0;
@@ -89,36 +90,69 @@ impl Cells {
     }
 }
 
+/// Triangles this close to each other around a side, as an angle, are put in order by the exact test.
+const CLOSE: f64 = 1e-3;
+
 /// For each side of the net its triangles by their angle around it: the angle, the number, and whether the triangle runs
-/// from the lower point to the higher one.
+/// from the lower point to the higher one. Where there are two, the angle only says which one is the first.
 pub fn sides(net: &Net) -> Vec<Vec<(f64, u32, bool)>> {
-    let mut all: Vec<(u32, u32, u32, u8)> = Vec::with_capacity(3 * net.triangles.len());
+    // Both ends in one number, the lower one first: that sorts faster
+    let mut all: Vec<(u64, u32, u8)> = Vec::with_capacity(3 * net.triangles.len());
     for (i, t) in net.triangles.iter().enumerate() {
         for k in 0..3 {
             let (a, b) = (t[k], t[(k + 1) % 3]);
-            all.push((a.min(b), a.max(b), i as u32, k as u8));
+            all.push((u64::from(a.min(b)) << 32 | u64::from(a.max(b)), i as u32, k as u8));
         }
     }
     all.sort_unstable();
     let mut sides = Vec::new();
-    for same in all.chunk_by(|a, b| (a.0, a.1) == (b.0, b.1)) {
-        let from = net.pool.at(same[0].0);
-        let way = (net.pool.at(same[0].1) - from).unit().unwrap_or(Vec3::Z);
+    for same in all.chunk_by(|a, b| a.0 == b.0) {
+        let (low, high) = ((same[0].0 >> 32) as u32, same[0].0 as u32);
+        let forward = |t: u32, k: u8| net.triangles[t as usize][k as usize] == low;
+        if let [(_, one, k), (_, two, l)] = *same {
+            // Two have one order only, whatever the angle between them
+            sides.push(vec![(0.0, one, forward(one, k)), (PI, two, forward(two, l))]);
+            continue;
+        }
+        let from = net.pool.at(low);
+        let way = (net.pool.at(high) - from).unit().unwrap_or(Vec3::Z);
+        let tip = |t: u32, k: u8| net.pool.at(net.triangles[t as usize][(k as usize + 2) % 3]);
+        // On which side of the one triangle the other one goes on: above where its angle is greater
+        let exactly = |one: (u64, u32, u8), other: (u64, u32, u8)| {
+            side_of_plane(from, net.pool.at(high), tip(one.1, one.2), tip(other.1, other.2))
+        };
         let mut around = Vec::with_capacity(same.len());
         let (mut u, mut v) = (Vec3::ZERO, Vec3::ZERO);
-        for (n, &(a, _, t, k)) in same.iter().enumerate() {
-            let corners = net.triangles[t as usize];
-            let tip = net.pool.at(corners[(k as usize + 2) % 3]) - from;
+        for (n, &(_, t, k)) in same.iter().enumerate() {
+            let tip = tip(t, k) - from;
             let across = tip - way * tip.dot(way);
             if n == 0 {
                 u = across.unit().unwrap_or(Vec3::X);
                 v = way.cross(u);
             }
             // The first one is at 0, not at a full turn, whatever the rounding says
-            let angle = if n == 0 { 0.0 } else { across.dot(v).atan2(across.dot(u)).rem_euclid(TAU) };
-            around.push((angle, t, corners[k as usize] == a));
+            let mut angle = if n == 0 { 0.0 } else { across.dot(v).atan2(across.dot(u)).rem_euclid(TAU) };
+            if n > 0 && angle.min(TAU - angle) < CLOSE {
+                angle = match exactly(same[0], (0, t, k)) {
+                    Ordering::Greater => angle.min(TAU - angle),
+                    Ordering::Less => angle.max(TAU - angle),
+                    Ordering::Equal => angle,
+                };
+            }
+            around.push((angle, t, forward(t, k), k));
         }
         around.sort_by(|a, b| a.0.total_cmp(&b.0).then(a.1.cmp(&b.1)));
+        // Neighbours that rounding could have exchanged change places until they fit; so few of them need no better way
+        for end in 2..around.len() {
+            for i in (2..=end).rev() {
+                let (a, b) = (around[i - 1], around[i]);
+                if b.0 - a.0 >= CLOSE || exactly((0, a.1, a.3), (0, b.1, b.3)) != Ordering::Less {
+                    break;
+                }
+                around.swap(i - 1, i);
+            }
+        }
+        let around = around.into_iter().map(|(angle, t, forward, _)| (angle, t, forward)).collect();
         sides.push(around);
     }
     sides
@@ -192,6 +226,8 @@ fn depths(net: &Net, beside: &[[u32; 2]], count: usize) -> Result<Vec<Vec<u32>>,
         if front != back {
             doors[front as usize].push((back, t as u32));
             doors[back as usize].push((front, t as u32));
+        } else if net.solids(t).next().is_some() {
+            return Err("a room goes on through the skin of a solid".to_string());
         }
     }
     let mut depth: Vec<Option<BTreeMap<u32, i32>>> = vec![None; count];

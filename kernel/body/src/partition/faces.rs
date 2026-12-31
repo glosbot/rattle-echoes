@@ -7,12 +7,13 @@
 //! `Shapes`, for the same surface, and the line between them is stored as a border, because two equal surfaces do not
 //! tell where it is.
 
-use super::rims::{ALONG, beside};
+use super::follow::joined;
+use super::rims::{ALONG, Course};
 use super::skin::{self, NOBODY, Tile};
 use super::{Partition, broken};
 use crate::measure::Tree;
 use crate::solid::meet::Groups;
-use crate::{Body, Border, Mesh, Shapes, Topology, topology};
+use crate::{Body, Border, Mesh, Shapes, Topology, solid, topology};
 use geom::{Curve, Segment, Surface};
 use num::{Error, Result, Vec3};
 use std::collections::{BTreeMap, BTreeSet};
@@ -51,6 +52,11 @@ pub fn split_faces(
 ) -> Result<Body> {
     if let Some(face) = faces.iter().find(|face| topology.faces.len() <= **face as usize) {
         return Err(Error::argument(format!("split_faces: there is no face {face}")));
+    }
+    solid::sound(&body.mesh).map_err(|what| Error::argument(format!("split_faces: the body {what}")))?;
+    let count = body.mesh.triangles.len();
+    if topology.faces.iter().any(|face| face.triangles.iter().any(|&t| count <= t as usize)) {
+        return Err(Error::argument("split_faces: the topology does not belong to this body"));
     }
     let all: Vec<&Body> = [body].into_iter().chain(knives.iter().copied()).collect();
     let parts = Partition::new(shapes, &all)?;
@@ -142,23 +148,24 @@ impl Partition {
                 lines.entry([a.min(b), a.max(b)]).or_default().push(i);
             }
         }
+        let courses: Vec<Course> = along.iter().map(Course::new).collect();
         let mut stored = Vec::new();
         for (surfaces, line) in lines {
             let mut left: Vec<[u32; 2]> = Vec::new();
             let mut used: BTreeSet<usize> = BTreeSet::new();
             // Edges between parts of a face that was divided before
-            let old: Vec<&Segment> = shapes
+            let old: Vec<Course> = shapes
                 .borders
                 .iter()
                 .filter(|border| border.surfaces == surfaces)
-                .map(|border| &border.curve)
+                .map(|border| Course::new(&border.curve))
                 .collect();
             for ends in line.iter().map(|&i| self.ends(&sides[i])) {
                 let places = ends.map(|i| self.net.pool.at(i));
-                if old.iter().any(|curve| beside(curve, places) <= ALONG) {
+                if old.iter().any(|curve| curve.beside(places) <= ALONG) {
                     continue;
                 }
-                let far = along.iter().enumerate().map(|(i, curve)| (i, beside(curve, places)));
+                let far = courses.iter().enumerate().map(|(i, curve)| (i, curve.beside(places)));
                 match far.min_by(|a, b| a.1.total_cmp(&b.1)).filter(|best| best.1 <= ALONG) {
                     Some((i, _)) => {
                         used.insert(i);
@@ -276,9 +283,12 @@ impl Partition {
                         continue;
                     }
                     let before = open.len();
-                    lines.iter().filter(|ends| beside(&edge.curve, place(**ends)) <= ALONG).for_each(|ends| {
-                        open.remove(ends);
-                    });
+                    let course = Course::new(&edge.curve);
+                    for ends in &lines {
+                        if open.contains(ends) && course.beside(place(*ends)) <= ALONG {
+                            open.remove(ends);
+                        }
+                    }
                     if open.len() < before {
                         found.push(edge.curve.clone());
                     }
@@ -289,7 +299,7 @@ impl Partition {
             let text = "the curve in which two faces divide each other here";
             return Err(Error::missing(text, "sheet-booleans"));
         }
-        Ok(found)
+        Ok(joined(found))
     }
 }
 
@@ -456,6 +466,7 @@ pub fn common_face(shapes: &mut Shapes, body: &Body, shared: &Shared) -> Result<
 /// Some faces of a body as a surface body, with the same triangles. The numbers are those of `topology`. Their edges
 /// are stored in `shapes`, where they become free.
 pub fn faces_alone(shapes: &mut Shapes, body: &Body, topology: &Topology, faces: &[u32]) -> Result<Body> {
+    solid::sound(&body.mesh).map_err(|what| Error::argument(format!("faces_alone: the body {what}")))?;
     let mut triangles = Vec::new();
     for &face in faces {
         let face = topology.faces.get(face as usize);
@@ -464,6 +475,9 @@ pub fn faces_alone(shapes: &mut Shapes, body: &Body, topology: &Topology, faces:
     }
     triangles.sort_unstable();
     triangles.dedup();
+    if triangles.last().is_some_and(|&t| body.mesh.triangles.len() <= t as usize) {
+        return Err(Error::argument("faces_alone: the topology does not belong to this body"));
+    }
     for edge in &topology.edges {
         let own: Vec<u32> = edge.faces.iter().copied().filter(|face| faces.contains(face)).collect();
         if let [face] = own[..]

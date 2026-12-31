@@ -214,3 +214,17 @@ fn needles_do_not_disturb_the_distance() {
         assert!((low.nearest(by.point(p)).distance - expected).abs() < 1e-11, "{p:?}");
     }
 }
+
+#[test]
+fn only_what_is_nearer_than_a_limit() {
+    // Two blocks 3 mm apart
+    let cube = |x: f64| tree(&block(v(x, 0.0, 0.0), v(x + 10.0, 10.0, 10.0)));
+    let (one, two) = (cube(0.0), cube(13.0));
+    for reach in [3.0 + 1e-9, 4.0, 100.0] {
+        let near = one.gap_within(&two, reach).expect("nearer than that");
+        assert!((near.distance - 3.0).abs() < 1e-12, "{reach}: {near:?}");
+    }
+    for reach in [3.0, 2.0, 1e-9, 0.0, -1.0] {
+        assert_eq!(one.gap_within(&two, reach), None, "{reach}");
+    }
+}

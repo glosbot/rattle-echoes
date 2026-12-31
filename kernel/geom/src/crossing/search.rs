@@ -32,7 +32,7 @@ const LEAST: f64 = 1e-4;
 /// Where two areas cross, with lines that are at most `tolerance` from the true ones. An error for surfaces that are none,
 /// such as a ball without a radius; `Surface::check` says which.
 pub fn surfaces(a: &Area, b: &Area, tolerance: f64) -> Result<Crossing, &'static str> {
-    if tolerance.is_nan() || tolerance < 1e-9 {
+    if !tolerance.is_finite() || tolerance < 1e-9 {
         return Err("the tolerance must be at least 1e-9 mm");
     }
     a.check()?;

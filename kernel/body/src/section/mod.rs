@@ -15,7 +15,7 @@ mod shadow;
 mod trimmed;
 mod wire;
 
-pub use follow::by_parameter;
+pub use follow::{by_parameter, by_parts};
 pub use front::silhouette;
 pub use look::Look;
 pub use shadow::{outline, shadow};
@@ -23,6 +23,7 @@ pub use trimmed::{Crossings, Trimmed, crossings, crossings_with, together};
 pub use wire::{Piece, Wire};
 
 use crate::measure::Ground;
+use crate::solid::sound;
 use crate::{Body, Mesh, Shapes};
 use area2d::{Area, Border};
 use geom::{Curve, Frame, Segment, Surface, angle_near};
@@ -112,6 +113,7 @@ impl Sections {
             return Err(Error::refused("only a solid has a section, and this body is open"));
         }
         place.check().map_err(Error::argument)?;
+        sound(&body.mesh).map_err(|what| Error::argument(format!("section: the body {what}")))?;
         let into = into(place);
         let astray = || Error::broken("a surface does not follow its body");
         let mut surfaces = BTreeMap::new();

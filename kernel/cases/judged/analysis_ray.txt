@@ -1,0 +1,256 @@
+# Written by judges/judge.py on 2026-12-30. Do not change it by hand.
+operation analysis_ray
+about What a ray or a circle meets on its way through a body: the places, and the length of the way inside the material.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case block_straight
+why Through two faces of a block.
+param origin -5 4 3
+param way 1 0 0
+kind numbers
+how openscad exact
+value opencascade count 0 2.0
+value opencascade inside 0 40.0
+value opencascade t0 0 5.0
+value opencascade t1 0 45.0
+value openscad inside 0 40.0
+value formula count 0 2.0
+value formula t0 0 5.0
+value formula t1 0 45.0
+value formula inside 0 40.0
+end
+case block_slanted
+why At a slant: the direction (3, 4, 0) leaves through the far side.
+param origin -6 -4 5
+param way 3 4 0
+kind numbers
+how openscad exact
+value opencascade count 0 2.0
+value opencascade inside 0 32.5
+value opencascade t0 0 10.0
+value opencascade t1 0 42.5
+value openscad inside 0 32.49993072809646
+value formula count 0 2.0
+value formula t0 0 10.0
+value formula t1 0 42.5
+value formula inside 0 32.5
+end
+case l_shape_two_runs
+why Through both arms of an L, so four places.
+param origin 36 -3 5
+param way -1 1 0
+kind numbers
+how openscad exact
+value opencascade count 0 4.0
+value opencascade inside 0 19.798989873223334
+value opencascade t0 0 8.48528137423857
+value opencascade t1 0 18.384776310850235
+value opencascade t2 0 36.76955262170047
+value opencascade t3 0 46.66904755831214
+value openscad inside 0 19.79895782470703
+end
+case hollow_box
+why Through a hollow box: two walls, four places.
+param origin -4 7 9
+param way 1 0.1 0.05
+kind numbers
+how openscad exact
+value opencascade count 0 4.0
+value opencascade inside 0 6.037383539249428
+value opencascade t0 0 4.024922359499621
+value opencascade t1 0 7.043614129124337
+value opencascade t2 0 31.193148286122064
+value opencascade t3 0 34.21184005574678
+value openscad inside 0 6.037398556595376
+end
+case slit_of_a_thousandth
+why A slit of 0.001 mm: four places, the two in the middle close together.
+param origin -5 5 5
+param way 1 0 0
+kind numbers
+how openscad exact
+value opencascade count 0 4.0
+value opencascade inside 0 19.999000000000002
+value opencascade t0 0 5.0
+value opencascade t1 0 15.0
+value opencascade t2 0 15.001
+value opencascade t3 0 25.0
+value openscad inside 0 19.999000549316406
+value formula count 0 4.0
+value formula t0 0 5.0
+value formula t1 0 15.0
+value formula t2 0 15.001
+value formula t3 0 25.0
+value formula inside 0 19.999
+end
+case through_a_rod
+why Off the middle of a cylinder.
+param origin -20 3 4
+param way 1 0 0
+kind numbers
+cannot openscad a bar of finite width does not measure a chord of a round face exactly
+value opencascade count 0 2.0
+value opencascade inside 0 8.0
+value opencascade t0 0 16.0
+value opencascade t1 0 24.0
+value formula count 0 2.0
+value formula t0 0 16.0
+value formula t1 0 24.0
+value formula inside 0 8.0
+end
+case grazing_a_rod
+why 0.001 mm inside the side of a cylinder: a short chord.
+param origin -20 4.999 4
+param way 1 0 0
+kind numbers
+cannot openscad a bar of finite width does not measure a chord of a round face exactly
+value opencascade count 0 2.0
+value opencascade inside 0 0.19998999974992415
+value opencascade t0 0 19.900005000125038
+value opencascade t1 0 20.099994999874962
+value formula count 0 2.0
+value formula inside 0 0.19998999974998752
+end
+case ball_off_middle
+why Past the middle of a ball.
+param origin -30 2 3
+param way 1 0 0
+kind numbers
+cannot openscad a bar of finite width does not measure a chord of a round face exactly
+value opencascade count 0 2.0
+value opencascade inside 0 14.0
+value opencascade t0 0 24.0
+value opencascade t1 0 38.0
+value formula count 0 2.0
+value formula inside 0 14.0
+end
+case cone_across
+why Across a cone below its tip.
+param origin -30 0 10
+param way 1 0 0
+kind numbers
+cannot openscad a bar of finite width does not measure a chord of a round face exactly
+value opencascade count 0 2.0
+value opencascade inside 0 10.0
+value opencascade t0 0 25.0
+value opencascade t1 0 35.0
+value formula count 0 2.0
+value formula t0 0 25.0
+value formula t1 0 35.0
+value formula inside 0 10.0
+end
+case ring_four_places
+why Across a ring: four places.
+param origin -30 0 1.5
+param way 1 0 0
+kind numbers
+cannot openscad a bar of finite width does not measure a chord of a round face exactly
+value opencascade count 0 4.0
+value opencascade inside 0 10.392304845413264
+value opencascade t0 0 17.401923788646684
+value opencascade t1 0 22.598076211353316
+value opencascade t2 0 37.401923788646684
+value opencascade t3 0 42.598076211353316
+value formula count 0 4.0
+value formula inside 0 10.392304845413264
+end
+case ring_slanted
+why Slantwise through a ring.
+param origin -30 -4 -3
+param way 1 0.1 0.1
+kind numbers
+cannot openscad a bar of finite width does not measure a chord of a round face exactly
+value opencascade count 0 4.0
+value opencascade inside 0 11.39726694915915
+value opencascade t0 0 17.648791046964128
+value opencascade t1 0 23.35430993843219
+value opencascade t2 0 37.4476346172241
+value opencascade t3 0 43.13938267491518
+end
+case drilled_and_rounded
+why Through roundings, the hole and both walls of it.
+param origin -10 14 18.5
+param way 1 0.02 0
+kind numbers
+cannot openscad a bar of finite width does not measure a chord of a round face exactly
+value opencascade count 0 4.0
+value opencascade inside 0 27.23067654557784
+value opencascade t0 0 10.404003965407536
+value opencascade t1 0 24.02734063867627
+value opencascade t2 0 36.000654962523335
+value opencascade t3 0 49.60799483483244
+end
+case several_lumps
+why Two blocks and a ball, apart from each other.
+param origin -5 5 5
+param way 1 0 0
+kind numbers
+cannot openscad a bar of finite width does not measure a chord of a round face exactly
+value opencascade count 0 6.0
+value opencascade inside 0 16.0
+value opencascade t0 0 5.0
+value opencascade t1 0 10.0
+value opencascade t2 0 15.0
+value opencascade t3 0 20.0
+value opencascade t4 0 27.0
+value opencascade t5 0 33.0
+value formula count 0 6.0
+value formula inside 0 16.0
+end
+case from_inside
+why The ray begins inside: one place in front.
+param origin 10 10 3
+param way 0 0 1
+kind numbers
+cannot openscad the bar would not begin at a point of the ray
+value opencascade count 0 1.0
+value opencascade inside 0 0.0
+value opencascade t0 0 7.0
+value formula count 0 1.0
+value formula t0 0 7.0
+value formula inside 0 0.0
+end
+case through_an_edge
+why Through two opposite edges of a cube, at 45 degrees.
+param origin -5 5 15
+param way 1 0 -1
+kind numbers
+cannot openscad a bar over an edge is cut at another length than the ray
+value opencascade count 0 2.0
+value opencascade inside 0 14.142135623730947
+value opencascade t0 0 7.071067811865475
+value opencascade t1 0 21.213203435596423
+value formula count 0 2.0
+value formula t0 0 7.0710678118654755
+value formula t1 0 21.213203435596427
+value formula inside 0 14.142135623730951
+end
+case curved_top
+why Down through a curved face: the curve goes through its middle point.
+param origin 10 30 4
+param way 0 -1 0
+kind numbers
+cannot openscad a bar of finite width does not measure a chord of a round face exactly
+value opencascade count 0 2.0
+value opencascade inside 0 13.0
+value opencascade t0 0 17.0
+value opencascade t1 0 30.0
+value formula count 0 2.0
+value formula t0 0 17.0
+value formula t1 0 30.0
+value formula inside 0 13.0
+end
+case circle_through_a_plate
+why A circle meets a drilled plate four times.
+param radius 12
+kind numbers
+cannot openscad OpenSCAD has no curves to measure
+value opencascade count 0 4.0
+value opencascade t0 0 0.25268025514207865
+value opencascade t1 0 2.8889123984477143
+value opencascade t2 0 3.394272908731872
+value opencascade t3 0 6.030505052037507
+value formula count 0 4.0
+value formula t0 0 0.25268025514207865
+value formula t1 0 2.8889123984477143
+end

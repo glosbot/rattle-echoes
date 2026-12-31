@@ -25,6 +25,43 @@ OK    sketch_project_console_panel | Pointers | result solid, 19.704069 mm3, 77.
 OK    sketch_project_console_panel | Switch | result solid, 1280.000000 mm3, 736.000000 mm2, 6 faces, 12 edges
 NOTE  sketch_project_console_panel | Area of the slope that was taken 10400.000000 mm², expected 10400.000000
 NOTE  sketch_project_console_panel | Area of the panel 9622.938070 mm², expected 9622.938070
+OK    sketch_project_pen_stand | Base | result solid, 358706.049559 mm3, 49404.166552 mm2, 23 faces, 31 edges
+OK    sketch_project_pen_stand | Plate | result solid, 62184.833776 mm3, 28742.208460 mm2, 14 faces, 28 edges
+OK    sketch_project_pen_stand | Projected edges | result solid, 388.881401 mm3, 1948.428254 mm2, 20 faces, 8 edges
+OK    sketch_project_pen_stand | Posts | result solid, 14137.515658 mm3, 7716.694035 mm2, 12 faces, 8 edges
+OK    sketch_project_pen_stand | Pen 1 | result solid, 10861.669137 mm3, 4024.200400 mm2, 4 faces, 3 edges
+OK    sketch_project_pen_stand | Pen 2 | result solid, 10861.669137 mm3, 4024.200400 mm2, 4 faces, 3 edges
+OK    sketch_project_pen_stand | Pen 3 | result solid, 10861.669137 mm3, 4024.200400 mm2, 4 faces, 3 edges
+OK    sketch_project_pen_stand | Pen 4 | result solid, 10861.669137 mm3, 4024.200400 mm2, 4 faces, 3 edges
+NOTE  sketch_project_pen_stand | Ellipses from slanted circles 4.000000 
+NOTE  sketch_project_pen_stand | Half length of an opening 8.209772 mm, expected 8.209772
+NOTE  sketch_project_pen_stand | Half width of an opening 7.500000 mm, expected 7.500000
+NOTE  sketch_project_pen_stand | Area of the plate 12436.966755 mm², expected 12436.966755
+OK    sketch_project_tool_drawer | Foam without pockets | before solid, 1456000.000000 mm3, 129760.000000 mm2, 6 faces, 12 edges
+OK    sketch_project_tool_drawer | Hammer | result solid, 72929.748403 mm3, 16377.030134 mm2, 11 faces, 10 edges
+OK    sketch_project_tool_drawer | Screwdriver | result solid, 43447.851590 mm3, 9393.524349 mm2, 5 faces, 4 edges
+OK    sketch_project_tool_drawer | Spanner | result solid, 17495.969163 mm3, 8600.755021 mm2, 22 faces, 52 edges
+OK    sketch_project_tool_drawer | Foam | result solid, 1286136.822107 mm3, 150580.055563 mm2, 71 faces, 192 edges
+OK    sketch_project_tool_drawer | Projected edges and silhouettes | result solid, 1019.321096 mm3, 4581.209767 mm2, 122 faces, 80 edges
+NOTE  sketch_project_tool_drawer | Shadow of the hammer 4708.859015 mm²
+NOTE  sketch_project_tool_drawer | Shadow of the screwdriver 2826.463032 mm², expected 2826.462983
+NOTE  sketch_project_tool_drawer | Shadow of the spanner 2367.200891 mm²
+NOTE  sketch_project_tool_drawer | Volume of the foam 1286136.822107 mm³, expected 1286136.822107
+OK    sketch_project_wing_ribs | Full wing | before solid, 356229.060835 mm3, 59806.764580 mm2, 4 faces, 6 edges
+OK    sketch_project_wing_ribs | Cuts through the wing | result solid, 473.995590 mm3, 2716.243161 mm2, 30 faces, 20 edges
+OK    sketch_project_wing_ribs | Ribs | result solid, 15742.478186 mm3, 14588.715525 mm2, 35 faces, 60 edges
+OK    sketch_project_wing_ribs | Tubes | result solid, 13229.067364 mm3, 9056.757034 mm2, 6 faces, 4 edges
+OK    sketch_project_wing_ribs | Strip at the back | result solid, 13617.867587 mm3, 8799.888879 mm2, 6 faces, 12 edges
+OK    sketch_project_wing_ribs | Skin of the nose | result solid, 18127.340239 mm3, 25028.837844 mm2, 6 faces, 12 edges
+NOTE  sketch_project_wing_ribs | Area of the cut in the middle 1538.356996 mm², expected 1538.356990
+OK    sketch_project_weld_seam | Pipes | result solid, 470075.244965 mm3, 196765.546872 mm2, 31 faces, 50 edges
+OK    sketch_project_weld_seam | Weld bead | result solid, 3092.054241 mm3, 3160.206577 mm2, 3 faces, 3 edges
+OK    sketch_project_weld_seam | Curve of the edge | result solid, 379.748174 mm3, 949.370451 mm2, 1 faces, 0 edges
+NOTE  sketch_project_weld_seam | Length of the seam 188.871247 mm, expected 188.871246
 EQUAL   sketch_project_box_lid | 30 solids, 54504.725828 mm3, 37625.897460 mm2
 EQUAL   sketch_project_console_panel | 15 solids, 640437.079843 mm3, 73775.623603 mm2
 EQUAL   sketch_project_grip_tape | 30 solids, 122794.019671 mm3, 58790.647659 mm2
+EQUAL   sketch_project_pen_stand | 22 solids, 478863.953886 mm3, 103908.298303 mm2
+EQUAL   sketch_project_tool_drawer | 46 solids, 1421029.634106 mm3, 189532.591801 mm2
+EQUAL   sketch_project_weld_seam | 3 solids, 473547.047362 mm3, 200875.124035 mm2
+EQUAL   sketch_project_wing_ribs | 19 solids, 61190.749020 mm3, 60190.442329 mm2

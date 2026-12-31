@@ -4,8 +4,9 @@
 //! Circles, arcs, ellipses and conics.
 
 use super::{add, left, level, long, on_circle};
+use crate::drawing::THIN;
 use crate::edit::ends_of;
-use crate::plane::TOUCH;
+use crate::plane::{TOUCH, given};
 use crate::{CurveKind, Drawing};
 use geom::{Segment, Spline};
 use num::{Error, Result, Vec3};
@@ -95,6 +96,7 @@ pub fn arc_swept(drawing: &mut Drawing, centre: Vec3, start: Vec3, sweep: f64) -
 ///
 /// Refused: a place straight ahead or straight behind, where no arc leads, and a curve without ends.
 pub fn arc_onwards(drawing: &mut Drawing, curve: u32, near: Vec3, to: Vec3) -> Result<u32> {
+    given(near)?;
     let end = ends_of(drawing, curve)?.near(near);
     level(&[end.place, to])?;
     let chord = to - end.place;
@@ -165,6 +167,9 @@ fn axes(centre: Vec3, major: Vec3, minor: f64) -> Result<(Vec3, f64)> {
     }
     let length = long(major.length(), "an ellipse has a radius")?;
     long(minor, "an ellipse has a radius")?;
+    if length.max(minor) > THIN * length.min(minor) {
+        return Err(Error::refused(format!("an ellipse of {length} by {minor} mm is thinner than 1 to a million")));
+    }
     Ok(if minor > length { (left(major) * (minor / length), length) } else { (major, minor) })
 }
 

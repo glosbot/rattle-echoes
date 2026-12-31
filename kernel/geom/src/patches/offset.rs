@@ -35,6 +35,7 @@ pub struct Offset {
 /// Refused: a radius that would vanish, a surface with a kink, places without a normal, and a distance at which the
 /// offset folds back because the surface bends more tightly there.
 pub fn offset(surface: &Surface, by: f64, within: f64) -> Result<Offset> {
+    surface.check().map_err(Error::refused)?;
     check_within(within)?;
     if !by.is_finite() {
         return Err(Error::refused("an offset by a distance that is not finite"));

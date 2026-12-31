@@ -1,5 +1,16 @@
 # Faults met while making the revolve designs
 
+## `revolve_aslant` is very slow
+
+One line from (48, 112) to (16, 168), 22 mm beside the axis, full turn, surface: `revolve_aslant` takes 28.7 s and makes
+528 000 triangles (-O3). A solid ring of four lines with 58 mm radius took about 70 s. Expected: well below a second, as
+`revolve`. The lamp shade of `desk` is therefore small (lines at 28 and 10 mm).
+
+## Measuring a turned spline takes long
+
+The glass wall of a carafe of 260 mm, made of splines, turned by 260 degrees: 1.2 million triangles, `measure` takes
+33 s. A spline of four points with 30 mm radius already has 105 000 triangles (3 s). `revolve` itself takes under a
+second. Expected: a second or less. The carafe therefore uses arcs, and one spline only for the bottom.
 ## STEP of an arc whose centre lies across the axis is read as the other part of the ring
 
 A whole turn. `revolve`, outline: the arc with centre (-5, 0) and radius 10 from -60 to 60 degrees, closed along the axis
@@ -18,15 +29,3 @@ warns, for the reason below.
 
 Pieces of an apple are read rightly. The warnings of `make` about them are wrong: in the tips, where all u are one
 place, `io::step` lets the border jump by an unknown angle.
-
-## `revolve_aslant` is very slow
-
-One line from (48, 112) to (16, 168), 22 mm beside the axis, full turn, surface: `revolve_aslant` takes 28.7 s and makes
-528 000 triangles (-O3). A solid ring of four lines with 58 mm radius took about 70 s. Expected: well below a second, as
-`revolve`. The lamp shade of `desk` is therefore small (lines at 28 and 10 mm).
-
-## Measuring a turned spline takes long
-
-The glass wall of a carafe of 260 mm, made of splines, turned by 260 degrees: 1.2 million triangles, `measure` takes
-33 s. A spline of four points with 30 mm radius already has 105 000 triangles (3 s). `revolve` itself takes under a
-second. Expected: a second or less. The carafe therefore uses arcs, and one spline only for the bottom.

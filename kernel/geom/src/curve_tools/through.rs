@@ -31,6 +31,10 @@ impl Spline {
     /// Without a direction it is the curve of `Spline::through` or `Spline::through_closed`. With one in the first point
     /// of a closed curve it is the one that OpenCascade's `GeomAPI_Interpolate` makes of directions with length 1.
     pub fn through_with(points: &[Vec3], closed: bool, directions: &[Option<Vec3>]) -> Result<Spline> {
+        let fine = points.iter().chain(directions.iter().flatten()).all(|p| p.is_finite());
+        if !fine {
+            return Err(Error::refused("a point, a parameter or a direction is infinite or not a number"));
+        }
         if directions.len() != points.len() {
             return Err(Error::refused("there is not one direction, or none, for each point"));
         }
@@ -57,6 +61,11 @@ impl Spline {
     /// The same at given parameters, which rise. For a closed curve there is one more than there are points: where it comes
     /// back to the first one. A direction is here the derivative by the parameter, with its length.
     pub fn through_at(points: &[Vec3], places: &[f64], directions: &[Option<Vec3>]) -> Result<Spline> {
+        let fine = points.iter().chain(directions.iter().flatten()).all(|p| p.is_finite())
+            && places.iter().all(|t| t.is_finite());
+        if !fine {
+            return Err(Error::refused("a point, a parameter or a direction is infinite or not a number"));
+        }
         let count = points.len();
         let closed = places.len() == count + 1;
         if places.len() < count || places.len() > count + 1 || directions.len() != count {

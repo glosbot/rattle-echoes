@@ -19,6 +19,10 @@ use std::f64::consts::{FRAC_PI_2, PI, TAU};
 /// Curves that turn by less than this from one to the next, in radians, go on smoothly.
 const SMOOTH: f64 = 1e-9;
 
+/// A place that is no farther than this from the edge of a filling lies on it, in millimetres. Whoever asks stays
+/// farther away from the border of all that is swept.
+const SEAM: f64 = 1e-9;
+
 /// To the left of the walk, and to the right of it.
 pub(super) const SIDES: [f64; 2] = [1.0, -1.0];
 
@@ -288,7 +292,8 @@ impl Sweep<'_> {
         Ok(())
     }
 
-    /// Whether a point belongs to what is swept. On a border it may be either.
+    /// Whether a point belongs to what is swept. On a border it may be either, but between the parts of what is swept it
+    /// belongs to it.
     pub fn covers(&self, p: Vec3) -> bool {
         let strip = if self.whole {
             let (distance, side) = self.old.nearest(p);
@@ -300,7 +305,14 @@ impl Sweep<'_> {
                 feet(&part.segment, p).into_iter().any(near)
             })
         };
-        strip || self.fills.iter().any(|(border, reach)| reach.distance(p) == 0.0 && rounds(border, p) != 0)
+        // A place exactly on the line between a strip and a filling lies in both, but rounding can deny it to both
+        let on =
+            |border: &[Segment]| border.iter().any(|piece| (piece.curve.point(piece.nearest(p)) - p).length() <= SEAM);
+        strip
+            || self
+                .fills
+                .iter()
+                .any(|(border, reach)| reach.distance(p) <= SEAM && (rounds(border, p) != 0 || on(border)))
     }
 }
 

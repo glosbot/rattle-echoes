@@ -1,0 +1,21 @@
+OK    emboss_dough_roller | Plain barrel | before solid, 180955.736847 mm3, 18698.759474 mm2, 3 faces, 2 edges
+OK    emboss_dough_roller | Barrel | result solid, 187231.999799 mm3, 20960.410712 mm2, 315 faces, 866 edges
+OK    emboss_dough_roller | Left handle | result solid, 15638.848230 mm3, 4655.840313 mm2, 7 faces, 6 edges
+OK    emboss_dough_roller | Right handle | result solid, 15638.848230 mm3, 4655.840313 mm2, 7 faces, 6 edges
+NOTE  emboss_dough_roller | Wood of the motifs 6276.262952 mm³
+NOTE  emboss_dough_roller | Area of the motifs 4412.385880 mm²
+OK    emboss_measuring_beaker | Beaker without scale | before solid, 40526.087826 mm3, 40743.646028 mm2, 5 faces, 4 edges
+OK    emboss_measuring_beaker | Beaker | result solid, 40526.087826 mm3, 40743.646028 mm2, 5 faces, 4 edges
+OK    emboss_measuring_beaker | Scale | result solid, 292.558612 mm3, 1322.740903 mm2, 360 faces, 882 edges
+NOTE  emboss_measuring_beaker | Holds up to the highest mark 210.000000 
+NOTE  emboss_measuring_beaker | Height of that mark 78.154547 mm
+OK    emboss_dial_knob | Blank | before solid, 37401.076830 mm3, 11268.323474 mm2, 29 faces, 75 edges
+OK    emboss_dial_knob | Dial | result solid, 37212.417829 mm3, 11637.679222 mm2, 338 faces, 876 edges
+OK    emboss_dial_knob | Pointer | result solid, 145.734047 mm3, 282.710358 mm2, 9 faces, 21 edges
+OK    emboss_dial_knob | Scale | result solid, 156.865271 mm3, 748.680558 mm2, 336 faces, 780 edges
+OK    emboss_remote | Smooth body | before solid, 8790.934998 mm3, 2882.580886 mm2, 4 faces, 6 edges
+OK    emboss_remote | Remote control | result solid, 8814.777999 mm3, 2948.590547 mm2, 23 faces, 45 edges
+EQUAL   emboss_dial_knob | 40 solids, 37515.017148 mm3, 12669.070129 mm2
+EQUAL   emboss_dough_roller | 3 solids, 218509.696256 mm3, 30272.091291 mm2
+EQUAL   emboss_measuring_beaker | 34 solids, 40818.646491 mm3, 42066.386883 mm2
+EQUAL   emboss_remote | 1 solids, 8814.691099 mm3, 2948.590443 mm2

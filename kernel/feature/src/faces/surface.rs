@@ -15,7 +15,7 @@ const FREE: f64 = 2e-5;
 const MOST: usize = 260;
 
 /// The surface of a face, `by` further out of the body.
-pub(super) fn beside(number: usize, face: &Part, near: Vec3, by: f64) -> Result<Surface> {
+pub(crate) fn beside(number: usize, face: &Part, near: Vec3, by: f64) -> Result<Surface> {
     let along = if face.flipped { -by } else { by };
     let gone = |what: &str| Error::refused(format!("face {number}: {what} would have no radius left"));
     Ok(match &face.surface {
@@ -65,6 +65,17 @@ fn free(number: usize, spline: &Arc<SplineSurface>, along: f64) -> Result<Spline
         Ok(p + normal * along)
     };
     bends(number, spline, along)?;
+    if is_rough(&spline.knots_u, spline.domain_u(), spline.degree_u)
+        || is_rough(&spline.knots_v, spline.domain_v(), spline.degree_v)
+    {
+        let range = [long.domain_u(), long.domain_v()];
+        let made = Surface::Spline(long).parallel(along, range, FREE);
+        let made = made.map_err(|error| Error { text: format!("face {number}: {}", error.text), ..error })?;
+        let Surface::Spline(made) = made.surface else {
+            return Err(Error::broken("a free surface at a distance that is not free"));
+        };
+        return Ok(Arc::unwrap_or_clone(made));
+    }
     let mut parts = [stations(&long.knots_u, long.domain_u(), 3), stations(&long.knots_v, long.domain_v(), 3)];
     let closed = [long.is_closed_u(), long.is_closed_v()];
     if closed.contains(&true) {
@@ -105,6 +116,13 @@ fn free(number: usize, spline: &Arc<SplineSurface>, along: f64) -> Result<Spline
             }
         }
     }
+}
+
+/// Whether the pieces of a spline can meet in a knot where the third derivative jumps. The curvature then has a kink, and
+/// the surface at a distance is only once smooth there: one of degree 3 through its places comes no closer.
+fn is_rough(knots: &[f64], (first, last): (f64, f64), degree: usize) -> bool {
+    let inner = |knot: &&f64| **knot > first && **knot < last;
+    knots.iter().filter(inner).any(|knot| knots.iter().filter(|other| *other == knot).count() + 3 > degree)
 }
 
 /// Refuses a distance at which the surface would fold over: where it is hollow more sharply than that.

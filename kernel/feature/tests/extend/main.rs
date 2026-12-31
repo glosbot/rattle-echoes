@@ -8,15 +8,12 @@
 mod parts;
 
 use body::measure::Tree;
-use body::{Body, Shapes};
+use body::{Body, Mesh, Shapes};
 use feature::{Axis, Beyond, End, Revolve, cone, extend, offset, revolve};
 use geom::{Curve, Frame, Segment, Spline, SplineSurface, Surface};
-use num::{Fault, Result, Vec3};
+use num::{Fault, Matrix, Result, Vec3};
 use parts::{Part, arc, circle, close, line, outline, polygon, rectangle, sum, v};
 use std::f64::consts::{PI, TAU};
-
-/// Places nearer to each other than this are one, in millimetres.
-const SAME: f64 = 1e-6;
 
 const BOTH: [Beyond; 2] = [Beyond::Surface, Beyond::Straight];
 
@@ -249,13 +246,15 @@ fn a_doubly_curved_border() {
     assert!(wide.body.mesh.points.iter().all(|p| saddle(p) < 0.003));
     let old = &sheet.topology.edges[sheet.edges(|p| p.x > 9.9)[0] as usize].curve;
     let new = &wide.topology.edges[wide.edges(|p| p.x > 9.9)[0] as usize].curve;
-    // `topology` finds these curves in the mesh, both of them up to 0.000004 mm beside the saddle
+    // The old border is a line of the surface itself. The new one is none: `topology` finds it in the mesh, up to 0.000004
+    // mm beside the saddle
     let beside = |curve: &Segment, i: i32| {
         saddle(&curve.curve.point(curve.start + (curve.end - curve.start) * f64::from(i) / 200.0))
     };
-    let found = (0..=200).map(|i| beside(old, i)).fold(0.0, f64::max);
-    assert!(found < 5e-6, "{found}");
-    assert!((0..=200).all(|i| beside(new, i) < found + SAME));
+    for (curve, limit) in [(old, 1e-12), (new, 5e-6)] {
+        let most = (0..=200).map(|i| beside(curve, i)).fold(0.0, f64::max);
+        assert!(most < limit, "{most}");
+    }
     for i in 1..20 {
         let place = new.curve.point(new.start + (new.end - new.start) * f64::from(i) / 20.0);
         // A bent way is a little longer than the straight one, by d³ / 24 r² at most, and r is above 10
@@ -342,4 +341,46 @@ fn what_is_refused() {
     let block = Part::prism(&[rectangle(40.0, 30.0)], 0.0, 20.0);
     let error = try_longer(&block, &[0], 1.0, Beyond::Surface).err().expect("a solid has no border");
     assert_eq!(error.fault, Fault::Refused);
+}
+
+/// The wall over the parabola y = x² / 40 from x = 0 to 20, 30 mm high, with nothing but its triangles: its edges are
+/// found again on the surface, and run with the lines of it or against them. `turned` tells which way u and v go.
+fn bow(turned: [bool; 2]) -> Part {
+    let points = [v(0.0, 0.0, 0.0), v(10.0, 0.0, 0.0), v(20.0, 10.0, 0.0)];
+    let ends = vec![0.0, 0.0, 0.0, 1.0, 1.0, 1.0];
+    let line = Spline { degree: 2, knots: ends, points: points.to_vec(), weights: Vec::new() };
+    let line = if turned[0] { line.reversed() } else { line };
+    let up = v(0.0, 0.0, 30.0);
+    let surface = if turned[1] {
+        SplineSurface::extruded(&line.moved(&Matrix { origin: up, ..Matrix::IDENTITY }), -up)
+    } else {
+        SplineSurface::extruded(&line, up)
+    };
+    let ways = (surface.domain_u(), surface.domain_v());
+    let surface = Surface::Spline(surface.into());
+    let patch = surface.facets(ways.0, ways.1, 0.002, (&[], &[])).expect("triangles");
+    let mesh = Mesh { surfaces: vec![0; patch.triangles.len()], points: patch.points, triangles: patch.triangles };
+    Part::new(Shapes { surfaces: vec![surface], ..Shapes::default() }, Body { mesh, solid: false })
+}
+
+/// Length of the parabola from x = 0 to 20: with s = x / 20 it is 10 (s √(1 + s²) + asinh s) at s = 1.
+fn along_the_bow() -> f64 {
+    10.0 * (2.0f64.sqrt() + 1.0f64.asinh())
+}
+
+const TURNS: [[bool; 2]; 4] = [[false, false], [true, false], [false, true], [true, true]];
+
+#[test]
+fn a_sheet_whose_edges_run_against_their_curves() {
+    for turned in TURNS {
+        let sheet = bow(turned);
+        for beyond in BOTH {
+            // The parabolas go on beyond the upper end of the wall as they are
+            close(area(&longer(&sheet, |p| (p.z - 30.0).abs() < 1e-9, 4.0, beyond)), along_the_bow() * 34.0);
+            for x in [0.0, 20.0] {
+                let more = longer(&sheet, |p| (p.x - x).abs() < 1e-9, 4.0, beyond);
+                close(area(&more), (along_the_bow() + 4.0) * 30.0);
+            }
+        }
+    }
 }

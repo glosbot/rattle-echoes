@@ -1,0 +1,55 @@
+OK    deform_clamp | Clamp | result solid, 5860.442610 mm3, 6655.542066 mm2, 27 faces, 70 edges
+OK    deform_clamp | Screws | result solid, 1062.997744 mm3, 959.185955 mm2, 18 faces, 30 edges
+OK    deform_clamp | Pipe | result solid, 21912.608759 mm3, 18017.033868 mm2, 4 faces, 4 edges
+OK    deform_clamp | Wall plate | result solid, 21925.199993 mm3, 9100.169873 mm2, 12 faces, 28 edges
+OK    deform_clamp | Flat blank | result solid, 5860.442566 mm3, 6655.534554 mm2, 15 faces, 34 edges
+NOTE  deform_clamp | Volume of the bent strap 5860.442610 mm³, expected 5860.442566
+NOTE  deform_clamp | Length of the middle line 130.688048 mm
+NOTE  deform_clamp | From the end of one foot to the other 81.500000 mm, expected 81.500000
+NOTE  deform_clamp | Height over the plate 35.500001 mm, expected 35.500000
+OK    deform_gate | Frame and rails | result solid, 900492.080644 mm3, 157918.017281 mm2, 66 faces, 168 edges
+OK    deform_gate | Twisted bars | result solid, 316799.928345 mm3, 107275.989392 mm2, 70 faces, 140 edges
+OK    deform_gate | Collars | result solid, 37584.000000 mm3, 21436.800000 mm2, 100 faces, 240 edges
+OK    deform_gate | Tips | result solid, 15140.566502 mm3, 5857.856518 mm2, 8 faces, 3 edges
+OK    deform_gate | Plain bar, not twisted | result solid, 63360.000000 mm3, 21408.000000 mm2, 6 faces, 12 edges
+NOTE  deform_gate | Volume of a twisted bar 63359.985669 mm³, expected 63360.000000
+OK    deform_rods | Part that is stretched | tool solid, 96000.000000 mm3, 13600.000000 mm2, 6 faces, 12 edges
+OK    deform_rods | Rod as drawn: middle part | result solid, 4992.849592 mm3, 3243.334508 mm2, 16 faces, 40 edges
+OK    deform_rods | Rod as drawn: ends | result solid, 51111.535986 mm3, 16445.431165 mm2, 38 faces, 92 edges
+OK    deform_rods | Rod as drawn: pins | result solid, 49357.939172 mm3, 9030.319587 mm2, 6 faces, 4 edges
+OK    deform_rods | Stretched rod: middle part | result solid, 7988.559347 mm3, 4909.404928 mm2, 16 faces, 40 edges
+OK    deform_rods | Stretched rod: ends | result solid, 51111.535986 mm3, 16445.431165 mm2, 38 faces, 92 edges
+OK    deform_rods | Stretched rod: pins | result solid, 49357.939172 mm3, 9030.319587 mm2, 6 faces, 4 edges
+NOTE  deform_rods | Volume of the stretched rod 59100.095334 mm³, expected 59100.095334
+NOTE  deform_rods | Length of the stretched rod 175.000000 mm, expected 175.000000
+OK    deform_fan | Hub | result solid, 18158.405538 mm3, 3952.123558 mm2, 3 faces, 2 edges
+OK    deform_fan | Cap | result solid, 502.654825 mm3, 527.787566 mm2, 3 faces, 2 edges
+OK    deform_fan | Blades | result solid, 7802.102100 mm3, 11051.323531 mm2, 112 faces, 252 edges
+OK    deform_fan | Housing | result solid, 82295.308467 mm3, 27851.343953 mm2, 22 faces, 44 edges
+OK    deform_fan | Blade: flat | result solid, 1444.063706 mm3, 1996.145115 mm2, 10 faces, 24 edges
+OK    deform_fan | Blade: tapered | result solid, 1215.816203 mm3, 1701.122010 mm2, 12 faces, 30 edges
+OK    deform_fan | Blade: twisted | result solid, 1215.816174 mm3, 1706.139376 mm2, 14 faces, 32 edges
+NOTE  deform_fan | A twist keeps the volume 1215.816174 mm³, expected 1215.816203
+OK    deform_seat | Seat | result solid, 271581.584034 mm3, 161344.260708 mm2, 14 faces, 32 edges
+OK    deform_seat | Pad | result solid, 63617.251014 mm3, 16721.738462 mm2, 3 faces, 2 edges
+OK    deform_seat | Stem | result solid, 109112.195744 mm3, 14852.567712 mm2, 7 faces, 7 edges
+OK    deform_seat | Foot | result solid, 201061.929830 mm3, 45238.934212 mm2, 3 faces, 2 edges
+OK    deform_seat | Flat sheet | result solid, 271581.582766 mm3, 140689.906120 mm2, 14 faces, 32 edges
+OK    deform_seat | Control points | tool solid, 1357.168026 mm3, 1357.168026 mm2, 12 faces, 0 edges
+OK    deform_seat | Net | tool solid, 2559.087980 mm3, 8568.746360 mm2, 51 faces, 34 edges
+NOTE  deform_seat | Largest distance to the exact shape 0.000005 mm
+NOTE  deform_seat | Volume of the flat sheet 271581.582766 mm³
+OK    deform_pot | Pot | result solid, 132855.614630 mm3, 77857.014507 mm2, 5 faces, 4 edges
+OK    deform_pot | Rim | result solid, 12209.274868 mm3, 8950.023545 mm2, 4 faces, 4 edges
+OK    deform_pot | Ornament: keys | result solid, 4738.839589 mm3, 8733.627606 mm2, 200 faces, 540 edges
+OK    deform_pot | Flat key | result solid, 464.960000 mm3, 860.160000 mm2, 20 faces, 54 edges
+OK    deform_pot | Ornament: rosettes | result solid, 3067.742369 mm3, 4614.222244 mm2, 670 faces, 1940 edges
+OK    deform_pot | Flat rosette | result solid, 301.454538 mm3, 454.746044 mm2, 67 faces, 194 edges
+NOTE  deform_pot | Volume of the laid key beside the flat one 1.019193 
+NOTE  deform_pot | Volume of the laid rosette beside the flat one 1.017647 
+EQUAL   deform_clamp | 6 solids, 56621.691675 mm3, 41387.466321 mm2
+EQUAL   deform_fan | 13 solids, 112634.167207 mm3, 48785.985269 mm2
+EQUAL   deform_gate | 27 solids, 1333376.549592 mm3, 313896.655519 mm2
+EQUAL   deform_pot | 24 solids, 153637.885644 mm3, 101469.792897 mm2
+EQUAL   deform_rods | 10 solids, 213920.359198 mm3, 59104.241000 mm2
+EQUAL   deform_seat | 6 solids, 916954.543371 mm3, 378847.407220 mm2

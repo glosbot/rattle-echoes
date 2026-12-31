@@ -6,7 +6,7 @@ use crate::shapes::*;
 use body::{Body, Mesh, Shapes, Topology};
 use geom::Curve;
 use num::{Error, Matrix, Vec3};
-use std::f64::consts::PI;
+use std::f64::consts::{PI, TAU};
 
 #[test]
 fn a_box_has_six_faces_twelve_edges_and_eight_corners() {
@@ -388,6 +388,80 @@ fn open_sheets_have_free_borders() {
 }
 
 #[test]
+fn a_sheet_with_gentle_corners() {
+    // With 13 corners each turns by 27.7 degrees, with 20 by 18, with 90 by 4. They lie on a circle, and are none
+    for count in [13u32, 20, 90] {
+        let step = TAU / f64::from(count);
+        let corner = |i: u32| v(40.0 * (f64::from(i) * step).cos(), 40.0 * (f64::from(i) * step).sin(), 0.0);
+        let mut points: Vec<Vec3> = (0..count).map(corner).collect();
+        points.push(Vec3::ZERO);
+        let triangles: Vec<[u32; 3]> = (0..count).map(|i| [count, i, (i + 1) % count]).collect();
+        let mesh = Mesh { points, surfaces: vec![0; triangles.len()], triangles };
+        for by in places() {
+            let model = Model::new(vec![plane(Vec3::ZERO, Vec3::Z)], mesh.clone()).open().at(&by);
+            let n = count as usize;
+            assert_eq!(counts(&model.topology()), [1, n, n], "{count}");
+            about(model.measure().area, 800.0 * f64::from(count) * step.sin());
+        }
+    }
+}
+
+/// A flat sheet and its area. r = 20 + 40 tan(a / 2) sin(t / 2) comes back to its beginning with a corner of the angle a,
+/// and is smooth elsewhere.
+fn drop(angle: f64, count: u32) -> (Mesh, f64) {
+    let more = 40.0 * (angle.to_radians() / 2.0).tan();
+    let place = |i: u32| {
+        let t = TAU * f64::from(i) / f64::from(count);
+        let r = 20.0 + more * (t / 2.0).sin();
+        v(r * t.cos(), r * t.sin(), 0.0)
+    };
+    let mut points: Vec<Vec3> = (0..count).map(place).collect();
+    points.push(Vec3::ZERO);
+    let triangles: Vec<[u32; 3]> = (0..count).map(|i| [count, i, (i + 1) % count]).collect();
+    let area = 400.0 * PI + 80.0 * more + more * more * PI / 2.0;
+    (Mesh { points, surfaces: vec![0; triangles.len()], triangles }, area)
+}
+
+#[test]
+fn a_round_sheet_with_one_corner() {
+    // From a corner that turns too little for a kink to a sharp one. A curve that goes on smoothly there swings. With
+    // a gentler corner or shorter steps the smooth curve lies within 0.006 mm of the steps, and the points do not tell
+    for (angle, count) in [(15.0, 230), (20.0, 360), (25.0, 500), (60.0, 500), (110.0, 700)] {
+        let (mesh, exact) = drop(angle, count);
+        for by in places() {
+            let model = Model::new(vec![plane(Vec3::ZERO, Vec3::Z)], mesh.clone()).open().at(&by);
+            assert_eq!(counts(&model.topology()), [1, 1, 1], "{angle} {count}");
+            let area = model.measure().area;
+            assert!((area / exact - 1.0).abs() < 1e-7, "{angle} {count}: {area} for {exact}");
+        }
+    }
+}
+
+#[test]
+fn slim_triangles() {
+    // One flat triangle each: a long side, and a corner that is nearly straight at any place beside it
+    // A corner less than about 0.012 mm beside the long side is the same as a flat arc: the points do not tell them apart
+    for (x, y) in [
+        (0.3, 0.1),
+        (0.5, 0.05),
+        (2.0, 0.4),
+        (4.0, 0.2),
+        (4.6, 0.12),
+        (4.9, 0.02),
+        (2.5, 0.06),
+        (2.0, 0.03),
+        (2.5, 0.013),
+    ] {
+        let points = vec![Vec3::ZERO, v(5.0, 0.0, 0.0), v(x, y, 0.0)];
+        let mesh = Mesh { points, triangles: vec![[0, 1, 2]], surfaces: vec![0] };
+        for by in places() {
+            let model = Model::new(vec![plane(Vec3::ZERO, Vec3::Z)], mesh.clone()).open().at(&by);
+            about(model.measure().area, 2.5 * y);
+        }
+    }
+}
+
+#[test]
 fn a_folded_sheet() {
     // Two rectangles, 4 by 3 and 5 by 3, that meet at a slope. The mesh misses the fold by a little.
     let fold = v(0.0006, 0.0, -0.0008);
@@ -493,5 +567,97 @@ fn a_strip_narrower_than_its_facets_looks_where_its_edges_say() {
     for surface in [0, 1] {
         let face = &t.faces[face_on(&t, surface) as usize];
         assert!((face.area / area - 1.0).abs() < 1e-2, "{} instead of {area}", face.area);
+    }
+}
+
+/// Shapes are shared by many bodies. Lines that are stored for another body lie in the same plane, a hair beside.
+#[test]
+fn the_borders_of_another_body_move_no_corner() {
+    let line = |origin: Vec3, direction: Vec3| Curve::Line { origin, direction };
+    let beside = 0.003;
+    // A solid box. Two free borders of a sheet cross beside a corner of its bottom, one ends beside another corner.
+    let own = || box_model(v(0.0, 0.0, 0.0), v(2.0, 3.0, 4.0));
+    let alone = own().topology();
+    for (origin, direction) in [(v(-1.0, beside, 0.0), Vec3::X), (v(2.0 - beside, -1.0, 0.0), Vec3::Y)] {
+        let bottom = alone.faces.iter().find(|face| face.centre.z == 0.0).unwrap().surface;
+        let shared = own().with_border([bottom; 2], line(origin, direction));
+        assert_eq!(shared.topology(), alone, "{origin:?}");
+    }
+    // An open sheet with a gentle corner in its lower side. Its own free borders are stored, and those of a second one.
+    let points = [v(0.0, 0.0, 0.0), v(5.0, 0.0, 0.0), v(9.0, 1.0, 0.0), v(9.0, 8.0, 0.0), v(0.0, 8.0, 0.0)];
+    let sheet = |others: &[f64]| {
+        let mesh =
+            Mesh { points: points.to_vec(), triangles: vec![[0, 1, 4], [1, 2, 3], [1, 3, 4]], surfaces: vec![0; 3] };
+        let mut model = Model::new(vec![plane(Vec3::ZERO, Vec3::Z)], mesh).open();
+        for by in others {
+            for i in 0..points.len() {
+                let (from, to) = (points[i], points[(i + 1) % points.len()]);
+                let way = (to - from).unit().unwrap();
+                model = model.with_border([0; 2], line(from + way.cross(Vec3::Z) * *by, way));
+            }
+        }
+        model.topology()
+    };
+    let alone = sheet(&[0.0]);
+    assert_eq!(counts(&alone), [1, 5, 5]);
+    for others in [[0.0, beside], [beside, 0.0], [-beside, 0.0]] {
+        let shared = sheet(&others);
+        assert_eq!(counts(&shared), [1, 5, 5]);
+        for (a, b) in shared.corners.iter().zip(&alone.corners) {
+            assert!((*a - *b).length() < 1e-9, "{others:?}: {a:?} instead of {b:?}");
+        }
+        assert!((shared.faces[0].area - alone.faces[0].area).abs() < 1e-9, "{others:?}");
+    }
+}
+
+/// The border has a step of 0.008 mm. A stored line that ends at one of its two corners runs past the other one, too.
+#[test]
+fn a_corner_beside_a_short_step_stays_apart_from_the_next_one() {
+    let line = |from: Vec3, to: Vec3| Curve::Line { origin: from, direction: (to - from).unit().unwrap() };
+    let step = 0.008;
+    // Two faces at a right angle. Of the upper one a piece as long as the step reaches beyond the fold.
+    let fold = [
+        v(0.0, 0.0, 0.0),
+        v(0.0, step, 0.0),
+        v(0.0, 60.0, 0.0),
+        v(-20.0, 60.0, 0.0),
+        v(-20.0, 20.0, 0.0),
+        v(0.0, 3.5, -20.0),
+        v(0.0, 60.0, -20.0),
+    ];
+    let upper_and_front = [vec![0, 1, 2, 3, 4], vec![2, 1, 5, 6]];
+    // A flat sheet with a short edge between two long ones. It lies 0.006 mm beside the line that follows: less than
+    // 0.005 mm counts as the inaccuracy of the mesh, and the step would be a part of that line.
+    let (sin, cos) = 40.0f64.to_radians().sin_cos();
+    let next = v(10.0 + step * cos, step * sin, 0.0);
+    let flat = [v(0.0, 0.0, 0.0), v(10.0, 0.0, 0.0), next, next + Vec3::Y * 8.0, v(0.0, 9.0, 0.0)];
+    let cases = [
+        (&fold[..], &upper_and_front[..], vec![[4, 0]], [2, 8, 7]),
+        (&flat[..], &[vec![0, 1, 2, 3, 4]][..], vec![[1, 2], [2, 3]], [1, 5, 5]),
+    ];
+    for (points, faces, stored, expected) in cases {
+        let mut mesh = Mesh { points: points.to_vec(), triangles: Vec::new(), surfaces: Vec::new() };
+        for (number, face) in (0u32..).zip(faces) {
+            for i in 1..face.len() - 1 {
+                mesh.triangles.push([face[0], face[i], face[i + 1]]);
+                mesh.surfaces.push(number);
+            }
+        }
+        let planes = [plane(Vec3::ZERO, Vec3::Z), plane(Vec3::ZERO, Vec3::X)][..faces.len()].to_vec();
+        let mut model = Model::new(planes, mesh).open();
+        for [from, to] in stored {
+            model = model.with_border([0; 2], line(points[from], points[to]));
+        }
+        let found = model.topology();
+        assert_eq!(counts(&found), expected);
+        for corner in points {
+            assert!(found.corners.iter().any(|other| (*other - *corner).length() < 1e-12), "{corner:?} is lost");
+        }
+        for (face, ring) in found.faces.iter().zip(faces) {
+            let first = points[ring[0] as usize];
+            let side = |i: usize| points[ring[i] as usize] - first;
+            let twice: Vec3 = (1..ring.len() - 1).fold(Vec3::ZERO, |sum, i| sum + side(i).cross(side(i + 1)));
+            assert!((face.area - twice.length() / 2.0).abs() < 1e-10, "{} instead of {twice:?}", face.area);
+        }
     }
 }

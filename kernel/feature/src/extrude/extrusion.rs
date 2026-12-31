@@ -223,7 +223,10 @@ impl One<'_> {
             };
         }
         let start = match step.start {
-            Start::At(start) if start.is_finite() => start,
+            Start::At(start) if start.is_finite() => {
+                crate::checks::sized("an extrusion", &[start, lengths[0].unwrap_or(0.0), lengths[1].unwrap_or(0.0)])?;
+                start
+            }
             Start::At(start) => return Err(Error::refused(format!("an extrusion cannot begin at {start}"))),
             Start::Faces { body, topology, faces } => {
                 let reach = Reach::Faces { body, topology, faces, beyond: 0.0 };

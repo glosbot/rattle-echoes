@@ -9,7 +9,7 @@
 //! runs off its face. Raised letters never hang in the air. A cut letter may go right through a thin wall.
 
 use super::{Relief, asked};
-use crate::checks::missing;
+use crate::checks::{known, missing};
 use crate::extrude::{Extrude, extrude};
 use crate::moved::moved;
 use body::measure::{Bounds, bounds};
@@ -52,6 +52,7 @@ pub fn letters_straight(
     relief: Relief,
     end: Ends,
 ) -> Result<Body> {
+    known(shapes, Some(body), None)?;
     asked(areas, height)?;
     if !body.solid || body.mesh.triangles.is_empty() {
         return Err(Error::refused("letters need a solid body"));

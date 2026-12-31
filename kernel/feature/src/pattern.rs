@@ -65,7 +65,12 @@ impl Row {
         if self.count > 1 && self.spacing == 0.0 {
             return Err(same_place());
         }
-        Ok(steps.map(|k| direction * (self.spacing * k as f64)).collect())
+        let steps: Vec<Vec3> = steps.map(|k| direction * (self.spacing * k as f64)).collect();
+        if !steps.iter().all(|step| finite(*step)) {
+            let spacing = self.spacing;
+            return Err(Error::argument(format!("a pattern with the spacing {spacing} goes beyond all numbers")));
+        }
+        Ok(steps)
     }
 }
 

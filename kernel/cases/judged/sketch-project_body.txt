@@ -1,0 +1,460 @@
+# Written by judges/judge.py on 2026-12-30. Do not change it by hand.
+operation sketch-project_body
+about Faces and whole bodies on the plane of a sketch: their edges, and where round faces turn away.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case block
+why A block from above: its bottom and its top lie on each other.
+param parts 1 40 30 20 0 0 0
+param faces 
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param look 0 0 -1
+param from_point 0
+kind numbers
+cannot openscad projection() gives the outline of a body, not its lines
+value opencascade length 0 140.0
+value opencascade centre 0 20.000000000000004 14.999999999999996 0.0
+value opencascade box 0 0.0 0.0 0.0 40.0 30.0 0.0
+value opencascade single 0 0.0
+value formula length 0 140.0
+value formula centre 0 20.0 15.0 0.0
+value formula single 0 0.0
+end
+case block_aslant
+why A block along its diagonal: nine of its twelve edges, and three in the middle.
+param parts 1 10 10 10 0 0 0
+param faces 
+param origin 0 0 0
+param up 1 1 1
+param along 1 -1 0
+param look -1 -1 -1
+param from_point 0
+kind numbers
+cannot openscad projection() gives the outline of a body, not its lines
+value opencascade length 0 97.97958971132714
+value opencascade centre 0 0.0 4.351167857633658e-16 -3.8972273886715275e-16
+value opencascade box 0 -7.071067811865476 -8.16496580927726 -4.532466518368395e-16 7.071067811865476 8.16496580927726 0.0
+value opencascade single 0 0.0
+value formula length 0 97.97958971132712
+end
+case steps
+why A step: long edges below, short ones above; what they share comes once.
+param parts 1 40 30 10 0 0 0
+param parts 1 20 30 10 0 0 10
+param faces 
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param look 0 0 -1
+param from_point 0
+kind numbers
+cannot openscad projection() gives the outline of a body, not its lines
+value opencascade length 0 170.0
+value opencascade centre 0 19.99999999999999 15.000000000000005 0.0
+value opencascade box 0 0.0 0.0 0.0 40.0 30.0 0.0
+value opencascade single 0 0.0
+value formula length 0 170.0
+value formula single 0 0.0
+end
+case drilled
+why A drilled block: a rectangle and one circle.
+param parts 1 40 30 20 0 0 0
+param parts -2 6 6 30 20 15 -5 0 0 1
+param faces 
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param look 0 0 -1
+param from_point 0
+kind numbers
+cannot openscad projection() gives the outline of a body, not its lines
+value opencascade length 0 177.6991118430775
+value opencascade centre 0 20.000000000000004 14.999999999999998 0.0
+value opencascade box 0 0.0 0.0 0.0 40.0 30.0 0.0
+value opencascade single 0 0.0
+value formula length 0 177.6991118430775
+end
+case drilled_side
+why The same from the side: the hole shows its two sides.
+param parts 1 40 30 20 0 0 0
+param parts -2 6 6 30 20 15 -5 0 0 1
+param faces 
+param origin 0 0 0
+param up 0 1 0
+param along 1 0 0
+param look 0 -1 0
+param from_point 0
+kind numbers
+cannot openscad projection() gives the outline of a body, not its lines
+value opencascade length 0 160.0
+value opencascade centre 0 20.0000000000001 -10.000000000000012 0.0
+value opencascade box 0 0.0 -20.0 0.0 40.0 0.0 0.0
+value opencascade single 0 0.0
+value formula length 0 160.0
+end
+case drilled_aslant
+why The same from aslant.
+param parts 1 40 30 20 0 0 0
+param parts -2 6 6 30 20 15 -5 0 0 1
+param faces 
+param origin 0 0 0
+param up 1 0 4
+param along 0 1 0
+param look -1 0 -4
+param from_point 0
+kind numbers
+cannot openscad projection() gives the outline of a body, not its lines
+value opencascade length 0 291.2911371173869
+value opencascade centre 0 15.000000000261586 -16.977493752550885 4.838407602175543e-14
+value opencascade box 0 0.0 -38.80570000581327 -1.0000293969485205e-07 30.0 4.850712500726659 1.000038510802983e-07
+value opencascade single 0 0.0
+end
+case cylinder
+why A cylinder from its side: a rectangle.
+param parts 2 5 5 20 1 2 0 0 0 1
+param faces 
+param origin 0 0 0
+param up 1 0 0
+param along 0 1 0
+param look -1 0 0
+param from_point 0
+kind numbers
+cannot openscad projection() gives the outline of a body, not its lines
+value opencascade length 0 60.0
+value opencascade centre 0 2.00000000000004 10.000000000000073 0.0
+value opencascade box 0 -3.0 0.0 0.0 7.0 20.0 0.0
+value opencascade single 0 0.0
+value formula length 0 60.0
+value formula centre 0 2.0 10.0 0.0
+end
+case cylinder_aslant
+why A cylinder from aslant: two ellipses and two lines.
+param parts 2 5 5 20 0 0 0 0 0 1
+param faces 
+param origin 0 0 0
+param up 3 0 4
+param along 0 1 0
+param look -3 0 -4
+param from_point 0
+kind numbers
+cannot openscad projection() gives the outline of a body, not its lines
+value opencascade length 0 80.72333574824887
+value opencascade centre 0 1.605284290077711e-09 6.0000000019670505 3.60962860443074e-13
+value opencascade box 0 -5.0 -4.000000100000001 -1.0000401643101265e-07 5.0000001 16.00000000887254 1.0000454056812522e-07
+value opencascade single 0 0.0
+value formula length 0 80.72333577794898
+end
+case cone_aslant
+why A blunt cone from aslant.
+param parts 2 9 4 14 0 0 0 1 0 1
+param faces 
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param look 0 0 -1
+param from_point 0
+kind numbers
+cannot openscad projection() gives the outline of a body, not its lines
+value opencascade length 0 89.87075373462217
+value opencascade centre 0 3.820655097454119 4.1977298353716986e-10 0.0
+value opencascade box 0 -6.3639611563094105 -9.000000089909888 -1e-07 12.727922161357853 9.0000001 1e-07
+value opencascade single 0 0.0
+end
+case ball
+why A ball: a circle, although it has no edge.
+param parts 3 10 4 5 6
+param faces 
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param look 0 0 -1
+param from_point 0
+kind numbers
+cannot openscad projection() gives the outline of a body, not its lines
+value opencascade length 0 62.83185307179586
+value opencascade centre 0 3.9999999999999982 4.9999999999999964 0.0
+value opencascade box 0 -6.0 -5.0 0.0 14.0 15.0 0.0
+value opencascade single 0 0.0
+value formula length 0 62.83185307179586
+value formula centre 0 4.0 5.0 0.0
+end
+case ball_from_point
+why A ball in light from a point above its middle.
+param parts 3 10 0 0 15
+param faces 
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param look 0 0 41
+param from_point 1
+kind numbers
+cannot openscad projection() gives the outline of a body, not its lines
+value opencascade length 0 107.33774892761052
+value opencascade centre 0 5.233439825303882e-13 1.6880405927282552e-11 0.0
+value opencascade box 0 -17.083333433333337 -17.083333433333337 -1e-07 17.08333343350491 17.083333433333337 1e-07
+value opencascade single 0 0.0
+value formula length 0 107.33774899765126
+end
+case ring
+why A ring from above.
+param parts 4 20 5 0 0 0 0 0 1
+param faces 
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param look 0 0 -1
+param from_point 0
+kind numbers
+cannot openscad projection() gives the outline of a body, not its lines
+value opencascade length 0 251.32741206484843
+value opencascade centre 0 1.7968799410058807e-08 1.6474094363185053e-09 0.0
+value opencascade box 0 -25.0 -25.0 -1e-07 25.0 25.0 1e-07
+value opencascade single 0 0.0
+value formula length 0 251.32741228718345
+end
+case ring_aslant
+why A ring from aslant: both contours.
+param parts 4 20 5 0 0 0 0 0 1
+param faces 
+param origin 0 0 0
+param up 1 0 2
+param along 0 1 0
+param look -1 0 -2
+param from_point 0
+kind numbers
+cannot openscad projection() gives the outline of a body, not its lines
+value opencascade length 0 238.24560923967866
+value opencascade centre 0 -6.450360704879713e-11 -3.103772288449868e-10 -2.2249494661203827e-17
+value opencascade box 0 -25.000000100006194 -22.88854391999834 -1.0000000296002014e-07 25.000000100006197 22.888543919998124 1.0000000236244668e-07
+value opencascade single 0 0.0
+end
+case vase
+why A body turned from a free curve, from its side.
+param parts 8 3 10 0 22 8 4 16 9 30
+param faces 
+param origin 0 0 0
+param up 0 1 0
+param along 1 0 0
+param look 0 -1 0
+param from_point 0
+kind numbers
+cannot openscad projection() gives the outline of a body, not its lines
+value opencascade length 0 163.77468159333208
+value opencascade centre 0 3.951932926975467e-10 -14.562482655705866 0.0
+value opencascade box 0 -14.207541771289055 -30.00000010000013 -1e-07 14.207541768969621 1e-07 1e-07
+value opencascade single 0 0.0
+end
+case vase_aslant
+why The same from aslant.
+param parts 8 3 10 0 22 8 4 16 9 30
+param faces 
+param origin 0 0 0
+param up 0 2 1
+param along 1 0 0
+param look 0 -2 -1
+param from_point 0
+kind numbers
+cannot openscad projection() gives the outline of a body, not its lines
+value opencascade length 0 240.32233076261085
+value opencascade centre 0 2.822222090252998e-10 -12.230869589403815 -1.2685265339785668e-16
+value opencascade box 0 -14.207541768043598 -30.857738089497104 -1.000000034420731e-07 14.207541771518672 4.47213595499958 1.0000000118152114e-07
+value opencascade single 0 0.0
+end
+case oval_bar
+why A bar over an ellipse in light that falls aslant.
+param parts 5 12 7 18 0 0 3
+param faces 
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param look 1 1 -2
+param from_point 0
+kind numbers
+cannot openscad projection() gives the outline of a body, not its lines
+value opencascade length 0 146.9123072461265
+value opencascade centre 0 6.000000000000008 6.000000000000006 0.0
+value opencascade box 0 -10.5 -5.5 0.0 22.5 17.5 0.0
+value opencascade single 0 0.0
+end
+case block_from_point
+why A block in light from a point: a small top and a large bottom side.
+param parts 1 20 20 10 -10 -10 10
+param faces 
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param look 0 0 40
+param from_point 1
+kind numbers
+cannot openscad projection() gives the outline of a body, not its lines
+value opencascade length 0 304.37902832994916
+value opencascade centre 0 5.042671106369568e-17 -1.1205125235998057e-15 0.0
+value opencascade box 0 -20.0 -20.0 0.0 20.0 20.0 0.0
+value opencascade single 0 0.0
+value formula length 0 304.3790283299492
+end
+case tee_from_above
+why Two pipes with their axes in one level plane: the edge between them covers a hyperbola twice.
+param parts 2 10 10 60 -30 0 0 1 0 0
+param parts 2 6 6 30 0 0 0 0 1 0
+param faces 
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param look 0 0 -1
+param from_point 0
+kind numbers
+cannot openscad projection() gives the outline of a body, not its lines
+value opencascade length 0 212.80814071760736
+value opencascade centre 0 1.0092283808278466e-09 5.412245163572142 0.0
+value opencascade box 0 -30.0 -10.0 -1e-07 30.0 30.0 1e-07
+value opencascade single 0 0.0
+value formula length 0 212.80814070272405
+value formula single 0 0.0
+end
+case tee_aslant
+why The same from aslant: the edge is a loop.
+param parts 2 10 10 60 -30 0 0 1 0 0
+param parts 2 6 6 30 0 0 0 0 1 0
+param faces 
+param origin 0 0 0
+param up 1 2 3
+param along 1 0 0
+param look -1 -2 -3
+param from_point 0
+kind numbers
+cannot openscad projection() gives the outline of a body, not its lines
+value opencascade length 0 291.5814496111552
+value opencascade centre 0 -0.9605861824590124 5.068079046848235 -2.1394088056638069e-13
+value opencascade box 0 -31.581335865442732 -10.000000093741525 -1.0001361688193396e-07 31.581335869054012 28.28971003164758 1.0001007948950392e-07
+value opencascade single 0 0.0
+end
+case face_flat
+why The top of a drilled block alone.
+param parts 1 40 30 20 0 0 0
+param parts -2 6 6 30 20 15 -5 0 0 1
+param faces 20 15 20
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param look 0 0 -1
+param from_point 0
+kind numbers
+cannot openscad projection() gives the outline of a body, not its lines
+value opencascade length 0 177.6991118430775
+value opencascade centre 0 20.000000000000004 14.999999999999998 0.0
+value opencascade box 0 0.0 0.0 0.0 40.0 30.0 0.0
+value opencascade single 0 0.0
+value formula length 0 177.6991118430775
+value formula centre 0 20.0 15.0 0.0
+end
+case face_across
+why A side of a block across the plane: one line.
+param parts 1 40 30 20 0 0 0
+param parts -2 6 6 30 20 15 -5 0 0 1
+param faces 40 15 10
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param look 0 0 -1
+param from_point 0
+kind numbers
+cannot openscad projection() gives the outline of a body, not its lines
+value opencascade length 0 30.0
+value opencascade centre 0 39.99999999999996 15.000000000000007 0.0
+value opencascade box 0 40.0 0.0 0.0 40.0 30.0 0.0
+value opencascade single 0 0.0
+value formula length 0 30.0
+value formula centre 0 40.0 15.0 0.0
+value formula single 0 0.0
+end
+case face_far
+why A face on a slanted plane two metres away.
+param parts 1 40 30 20 2000 -900 700
+param faces 2020 -885 720
+param origin 1990 -890 690
+param up 1 2 2
+param along 2 1 -2
+param look -1 -2 -2
+param from_point 0
+kind numbers
+cannot openscad projection() gives the outline of a body, not its lines
+value opencascade length 0 120.14608287656083
+value opencascade centre 0 1.6666666666665593 -26.666666666666476 -3.796947413031965e-14
+value opencascade box 0 -16.66666666666686 -50.0 -1.1368683772161603e-13 19.999999999999886 -3.333333333332959 0.0
+value opencascade single 0 0.0
+end
+case face_round
+why The round side of a cylinder from aslant: both rims and both sides.
+param parts 2 5 5 20 0 0 0 0 0 1
+param faces 0 0 10
+param origin 0 0 0
+param up 3 0 4
+param along 0 1 0
+param look -3 0 -4
+param from_point 0
+kind numbers
+cannot openscad projection() gives the outline of a body, not its lines
+value opencascade length 0 80.72333574824887
+value opencascade centre 0 1.605284290077711e-09 6.0000000019670505 3.60962860443074e-13
+value opencascade box 0 -5.0 -4.000000100000001 -1.0000401643101265e-07 5.0000001 16.00000000887254 1.0000454056812522e-07
+value opencascade single 0 0.0
+value formula length 0 80.72333577794898
+end
+case face_hole
+why The wall of a hole along the look: one circle.
+param parts 1 40 30 20 0 0 0
+param parts -2 6 6 30 20 15 -5 0 0 1
+param faces 20 15 10
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param look 0 0 -1
+param from_point 0
+kind numbers
+cannot openscad projection() gives the outline of a body, not its lines
+value opencascade length 0 37.69911184307752
+value opencascade centre 0 20.0 15.0 0.0
+value opencascade box 0 14.0 9.0 0.0 26.0 21.0 0.0
+value opencascade single 0 0.0
+value formula length 0 37.69911184307752
+value formula centre 0 20.0 15.0 0.0
+end
+case faces_two
+why Two sides of a block that share an edge, from aslant: the edge comes once.
+param parts 1 40 30 20 0 0 0
+param faces 20 15 20
+param faces 20 30 10
+param origin 0 0 0
+param up 0 1 1
+param along 1 0 0
+param look 0 -1 -1
+param from_point 0
+kind numbers
+cannot openscad projection() gives the outline of a body, not its lines
+value opencascade length 0 190.71067811865476
+value opencascade centre 0 19.999999999999996 4.2770831344941245 0.0
+value opencascade box 0 0.0 -14.142135623730951 0.0 40.0 21.213203435596427 0.0
+value opencascade single 0 0.0
+value formula length 0 190.71067811865476
+end
+case face_tangent
+why A cylinder lies on a line of the plane and touches it.
+param parts 2 5 5 20 0 0 5 1 0 0
+param faces 
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param look 0 0 -1
+param from_point 0
+kind numbers
+cannot openscad projection() gives the outline of a body, not its lines
+value opencascade length 0 60.0
+value opencascade centre 0 10.000000000000073 -2.3684757858670006e-16 0.0
+value opencascade box 0 0.0 -5.0 0.0 20.0 5.0 0.0
+value opencascade single 0 0.0
+value formula length 0 60.0
+value formula centre 0 10.0 0.0 0.0
+end

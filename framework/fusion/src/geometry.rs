@@ -20,6 +20,16 @@ pub(crate) fn to_cm(p: Vec3) -> Vec3 {
     Vec3::new(p.x / CM, p.y / CM, p.z / CM)
 }
 
+/// A place in millimetres to eight digits after the point. The box of a spline is known to nine.
+fn even(p: Vec3) -> Vec3 {
+    const STEPS: f64 = 1e8; // in a millimetre
+    let round = |x: f64| {
+        let even = (x * STEPS).round_ties_even() / STEPS + 0.0; // never -0
+        if even.is_finite() { even } else { x }
+    };
+    Vec3::new(round(p.x), round(p.y), round(p.z))
+}
+
 class!(Point2D: Base, POINT_2D);
 
 pub static POINT_2D: Class = table!(
@@ -295,9 +305,12 @@ pub static BOUNDING_BOX_3D: Class = table!(
 );
 
 impl BoundingBox3D {
-    /// From one that is measured in millimetres.
+    /// From the one of some curves or of a face, measured in millimetres.
+    ///
+    /// Designs choose edges by comparing it with a limit, and a limit is often the very height of an edge. What such a
+    /// box has beyond [`even`] is left over from the calculation: with it, chance would choose.
     pub(crate) fn around(bounds: Bounds) -> Result<BoundingBox3D> {
-        BoundingBox3D::between(&Point3D::from_mm(bounds.min), &Point3D::from_mm(bounds.max))
+        BoundingBox3D::between(&Point3D::from_mm(even(bounds.min)), &Point3D::from_mm(even(bounds.max)))
     }
 
     pub(crate) fn between(low: &Point3D, high: &Point3D) -> Result<BoundingBox3D> {

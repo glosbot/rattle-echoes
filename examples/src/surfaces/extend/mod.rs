@@ -5,6 +5,7 @@
 
 mod mould_parting;
 mod pendant_lamps;
+mod tank_chute;
 mod toboggan;
 
 use crate::{Example, Stage};
@@ -17,7 +18,8 @@ use echoes_kernel::{
 pub(super) const ABOUT: &str = "Lets a surface go on beyond its free edges by a length: either in its own shape, so that \
                                 an arc goes on as an arc and a ball as a ball, or straight on, smoothly where it ends.";
 
-pub(super) const EXAMPLES: &[Example] = &[pendant_lamps::EXAMPLE, toboggan::EXAMPLE, mould_parting::EXAMPLE];
+pub(super) const EXAMPLES: &[Example] =
+    &[pendant_lamps::EXAMPLE, toboggan::EXAMPLE, mould_parting::EXAMPLE, tank_chute::EXAMPLE];
 
 /// The surface with those borders longer whose middle passes the test.
 fn longer(

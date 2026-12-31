@@ -19,7 +19,7 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-echoes_kernel = { git = "https://github.com/glosbot/rattle-echoes", tag = "v0.1.0" }
+echoes_kernel = { git = "https://github.com/glosbot/rattle-echoes", tag = "v0.2.0" }
 
 [profile.dev]
 opt-level = 1       # without it the kernel is slow

@@ -8,9 +8,10 @@
 
 use super::super::SAME;
 use super::ball::{Place, Side, settle};
+use super::bevelled::Size;
 use super::growing::Grown;
 use body::Topology;
-use geom::Curve;
+use geom::{Curve, Frame};
 use num::{Error, Result, Vec3};
 
 /// The radius along a chain.
@@ -24,6 +25,8 @@ pub(super) struct Law {
     /// The radius comes back to where it begins.
     periodic: bool,
     parts: Vec<Part>,
+    /// Not a ball moves along the chain but the two ends of a bevel of this size.
+    pub bevel: Option<Size>,
 }
 
 /// One edge of the chain.
@@ -204,7 +207,7 @@ impl Law {
             length = piece.lengths[1];
             chain.push(piece);
         }
-        Ok(Law { chain, length, closed, periodic: closed, parts: Vec::new() })
+        Ok(Law { chain, length, closed, periodic: closed, parts: Vec::new(), bevel: None })
     }
 
     /// The radius at places along all edges together, from 0 to 1. Between two places it goes straight. Between more it
@@ -231,6 +234,40 @@ impl Law {
         });
         law.parts = parts.collect();
         Ok(law)
+    }
+
+    /// The same radius everywhere.
+    pub fn even(topology: &Topology, edges: &[u32], radius: f64) -> Result<Law> {
+        let mut law = Law::on(topology, edges)?;
+        law.parts = vec![Part { from: 0.0, to: law.length, radii: [radius; 2], slopes: [0.0; 2] }];
+        Ok(law)
+    }
+
+    pub fn with_bevel(&self, size: Size) -> Law {
+        Law { bevel: Some(size), ..self.clone() }
+    }
+
+    /// The law for the way back: the sides of a bevel change places.
+    pub fn turned(&self) -> Law {
+        Law { bevel: self.bevel.map(Size::turned), ..self.clone() }
+    }
+
+    /// The lengths walked where an edge begins and ends.
+    pub fn lengths(&self, edge: u32) -> Option<[f64; 2]> {
+        self.chain.iter().find(|piece| piece.edge == edge).map(|piece| piece.lengths)
+    }
+
+    /// Is the edge between these lengths a line or a circle, which go on beyond their ends as they are?
+    pub fn simple(&self, [from, to]: [f64; 2]) -> bool {
+        self.piece((from + to) / 2.0).table.is_empty()
+    }
+
+    /// The circle around which the edge at a length walked runs, if it is one.
+    pub fn circle(&self, length: f64) -> Option<Frame> {
+        match &self.piece(self.inside(length)).curve {
+            Curve::Circle { frame, .. } => Some(*frame),
+            _ => None,
+        }
     }
 
     /// The same radius on some of the edges, which follow each other. Beyond their ends the way goes on from them, and
@@ -264,7 +301,7 @@ impl Law {
         self.parts.iter().flat_map(|part| part.radii).fold(0.0, f64::max)
     }
 
-    fn inside(&self, length: f64) -> f64 {
+    pub fn inside(&self, length: f64) -> f64 {
         if self.closed { length.rem_euclid(self.length) } else { length }
     }
 
@@ -286,8 +323,11 @@ impl Law {
     /// The place on the edges and the way there.
     pub fn at(&self, length: f64) -> Option<(Vec3, Vec3)> {
         let length = self.inside(length);
-        let next = self.chain.partition_point(|piece| piece.lengths[1] < length).min(self.chain.len() - 1);
-        self.chain[next].at(length)
+        self.piece(length).at(length)
+    }
+
+    fn piece(&self, length: f64) -> &Piece {
+        &self.chain[self.chain.partition_point(|piece| piece.lengths[1] < length).min(self.chain.len() - 1)]
     }
 
     /// How far it is from one length walked to another. On a closed chain it is the shorter way.
@@ -307,7 +347,7 @@ impl Law {
     }
 
     /// The length walked at which a place that may depend on it lies in the plane square to the edge.
-    fn square(&self, start: f64, mut place: impl FnMut(f64) -> Option<Vec3>) -> Option<f64> {
+    pub fn square(&self, start: f64, mut place: impl FnMut(f64) -> Option<Vec3>) -> Option<f64> {
         let mut off = |length: f64| {
             let (point, along) = self.at(length)?;
             Some((place(length)? - point).dot(along))
@@ -353,6 +393,9 @@ impl Law {
 
     /// The ball at a length walked, near a guess. `sign` is that of its reach.
     pub fn ball(&self, sides: &mut [Side; 2], guess: Vec3, length: f64, sign: f64) -> Option<Place> {
+        if let Some(size) = self.bevel {
+            return size.place(self, sides, length, sign);
+        }
         let (point, along) = self.at(length)?;
         let radius = self.radius(length);
         if radius <= SAME {

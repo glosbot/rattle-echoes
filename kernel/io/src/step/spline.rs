@@ -41,6 +41,35 @@ pub fn knots(degree: usize, points: usize, counts: &[usize], values: &[f64]) -> 
     Ok(result)
 }
 
+/// The knots of a spline of a kind that does not write them down, because its name says them: the pieces of a
+/// `BEZIER_CURVE` meet in every `degree`-th point, a `UNIFORM_CURVE` has steps of 1 everywhere, and a `QUASI_UNIFORM_CURVE`
+/// begins and ends in its first and last point.
+pub fn even_knots(kind: &str, degree: usize, points: usize) -> Result<Vec<f64>, &'static str> {
+    if degree == 0 || degree > MAX_DEGREE {
+        return Err("the degree of a spline should be between 1 and 25");
+    }
+    if points <= degree {
+        return Err("a spline needs more points than its degree");
+    }
+    if kind.starts_with("UNIFORM") {
+        return Ok((0..=points + degree).map(|i| i as f64 - degree as f64).collect());
+    }
+    let (inner, times) = if kind.starts_with("BEZIER") {
+        if !(points - 1).is_multiple_of(degree) {
+            return Err("the points of these pieces do not fit their degree");
+        }
+        ((points - 1) / degree - 1, degree)
+    } else {
+        (points - degree - 1, 1)
+    };
+    let mut knots = vec![0.0; degree + 1];
+    for i in 1..=inner {
+        knots.extend(std::iter::repeat_n(i as f64, times));
+    }
+    knots.extend(std::iter::repeat_n((inner + 1) as f64, degree + 1));
+    Ok(knots)
+}
+
 /// Weights that are all the same change nothing, so they are left out.
 pub fn weights(weights: Vec<f64>, points: usize) -> Result<Vec<f64>, &'static str> {
     if weights.len() != points {

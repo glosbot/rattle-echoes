@@ -5,7 +5,7 @@
 
 use super::edge::Meeting;
 use super::face::{Face, Look};
-use super::{SAME, SMOOTH, at, missing};
+use super::{SAME, SMOOTH, at, lean, missing};
 use body::Topology;
 use num::{Result, Vec3, solve};
 
@@ -16,11 +16,15 @@ pub(super) struct Corner {
     faces: Vec<u32>,
     /// The edges that end here and whose faces go on into each other, each with whether it ends or begins here.
     smooth: Vec<(usize, bool)>,
+    /// The free borders of a surface body that end here, in the same way, and the sharp edges beside them.
+    borders: Vec<(usize, bool)>,
+    sharp: Vec<(usize, bool)>,
 }
 
 impl Corner {
     pub fn new(number: u32, place: Vec3, topology: &Topology, meetings: &[Meeting]) -> Corner {
-        let (mut faces, mut smooth): (Vec<u32>, Vec<(usize, bool)>) = (Vec::new(), Vec::new());
+        let mut faces: Vec<u32> = Vec::new();
+        let [mut smooth, mut borders, mut sharp]: [Vec<(usize, bool)>; 3] = Default::default();
         for (i, edge) in topology.edges.iter().enumerate() {
             let Some(end) = edge.corners.and_then(|ends| ends.iter().position(|end| *end == number)) else { continue };
             for face in &edge.faces {
@@ -28,12 +32,15 @@ impl Corner {
                     faces.push(*face);
                 }
             }
-            if meetings[i].smooth {
-                smooth.push((i, end == 1));
-            }
+            let kind = match edge.faces.len() {
+                1 => &mut borders,
+                _ if meetings[i].smooth => &mut smooth,
+                _ => &mut sharp,
+            };
+            kind.push((i, end == 1));
         }
         faces.sort_unstable();
-        Corner { place, faces, smooth }
+        Corner { place, faces, smooth, borders, sharp }
     }
 
     /// Where it goes. Refused when the moved faces have no place in common: three always have one, more only when they
@@ -43,6 +50,9 @@ impl Corner {
         if around.iter().all(|face| face.out == 0.0) {
             return Ok(self.place);
         }
+        if let Some(tip) = self.tip(&around) {
+            return Ok(tip);
+        }
         let mut looks = Vec::with_capacity(around.len());
         for face in &around {
             let look = face.look(self.place, 0.0, None);
@@ -50,11 +60,13 @@ impl Corner {
         }
         let place = match self.across(&around, &looks, meetings) {
             Some((smooth, face)) => self.along(smooth, face, meetings)?,
-            None if !self.smooth.is_empty() => self.place + looks[0].normal * around[0].out,
+            None if self.borders.is_empty() && !self.smooth.is_empty() => self.place + looks[0].normal * around[0].out,
+            None if !self.borders.is_empty() && self.sharp.is_empty() => self.place + looks[0].normal * around[0].out,
+            None if !self.borders.is_empty() && self.sharp.len() == 1 => self.slanted(&around, &looks, meetings)?,
             None => self.crossing(&around, &looks)?,
         };
         // Sharp edges have to end where their faces cross; smooth neighbours do not quite agree
-        let close = if self.smooth.is_empty() { 0.1 * SAME } else { SAME };
+        let close = if self.smooth.is_empty() && self.borders.is_empty() { 0.1 * SAME } else { SAME };
         let mut far = Vec::new();
         for (face, before) in around.iter().zip(&looks) {
             match face.look(place, 1.0, Some(before)) {
@@ -72,6 +84,47 @@ impl Corner {
             at(self.place),
             far.join(" and ")
         )))
+    }
+
+    /// The tip of a cone at the free border goes to the tip of the parallel cone, when that is where all faces meet.
+    fn tip(&self, around: &[&Face]) -> Option<Vec3> {
+        if self.borders.is_empty() {
+            return None;
+        }
+        let cone = around.iter().find(|face| lean::tip(face.surface(), self.place).is_some())?;
+        let tip = lean::moved_tip(cone)?;
+        let holds = |face: &&Face| face.moved.as_ref().is_ok_and(|surface| surface.nearest(tip).distance.abs() < SAME);
+        around.iter().all(holds).then_some(tip)
+    }
+
+    /// Where one sharp edge ends at the free border: the middle between the places where the two borders pass through it.
+    fn slanted(&self, around: &[&Face], looks: &[Look], meetings: &[Meeting]) -> Result<Vec3> {
+        let (&[one, two], &[(ridge, ridge_end)]) = (&self.borders[..], &self.sharp[..]) else {
+            return Err(missing(&format!(
+                "a wall at a corner at which more than two free borders end, at {}",
+                at(self.place)
+            )));
+        };
+        // Each border goes on through the face that lies most across it
+        let mut places = [Vec3::ZERO; 2];
+        for (place, border) in places.iter_mut().zip([one, two]) {
+            let curve = meetings[border.0].rail.curve;
+            let way = meetings[border.0].rail.at(if border.1 { curve.end } else { curve.start });
+            let Some((_, way)) = way else {
+                return Err(missing(&format!("a wall at a border that stands still, at {}", at(self.place))));
+            };
+            let slope = |i: &usize| looks[*i].normal.dot(way).abs();
+            let across = (0..around.len()).max_by(|a, b| slope(a).total_cmp(&slope(b))).filter(|i| slope(i) > SMOOTH);
+            let across = across.ok_or_else(|| {
+                missing(&format!(
+                    "a wall at a free border that runs along the sharp edge at which it ends, at {}",
+                    at(self.place)
+                ))
+            })?;
+            *place = self.along(border, around[across], meetings)?;
+        }
+        let curve = meetings[ridge].rail.curve;
+        lean::middle(&meetings[ridge], if ridge_end { curve.end } else { curve.start }, places)
     }
 
     /// Of the smooth edges and the faces across them, the pair that stands nearest to square.
@@ -95,7 +148,7 @@ impl Corner {
     }
 
     /// Where the moved smooth edge passes through a face.
-    fn along(&self, (edge, end): (usize, bool), face: &Face, meetings: &[Meeting]) -> Result<Vec3> {
+    pub fn along(&self, (edge, end): (usize, bool), face: &Face, meetings: &[Meeting]) -> Result<Vec3> {
         let meeting = &meetings[edge];
         let curve = meeting.rail.curve;
         let mut t = if end { curve.end } else { curve.start };

@@ -4,9 +4,9 @@
 //! From the bodies of a scene to exact faces.
 
 use super::FACET;
-use super::chart::is_across;
+use super::chart::{Chart, is_across};
 use super::facets::flat;
-use super::{borders, ends, reading, seams, slivers};
+use super::{borders, ends, laid, reading, seams, slivers};
 use crate::exact::{Body, Edge, Face, Instance, Loop, Model, Product, Shell, Side};
 use crate::{Error, Look, Part, Scene};
 use body::measure::{Place, Tree};
@@ -19,6 +19,17 @@ use std::collections::BTreeMap;
 const BENT: f64 = 1e-3;
 /// So is an edge that lies farther than this beside one of its faces.
 const ROUGH: f64 = 1e-4;
+
+/// Whether every edge of the mesh is walked as often forwards as back: a solid has no gap.
+pub(crate) fn closed(mesh: &Mesh) -> bool {
+    let mut balance: BTreeMap<(u32, u32), i64> = BTreeMap::new();
+    for &[a, b, c] in &mesh.triangles {
+        for (from, to) in [(a, b), (b, c), (c, a)] {
+            *balance.entry((from.min(to), from.max(to))).or_default() += if from < to { 1 } else { -1 };
+        }
+    }
+    balance.values().all(|&sum| sum == 0)
+}
 
 /// The model of a scene, and what a reader of the file should know about it.
 #[derive(Clone, Debug, PartialEq)]
@@ -40,7 +51,9 @@ pub struct Made {
 /// 0.002 mm beside the true shape, as the triangles are.
 ///
 /// A note tells where an edge takes another way than the triangles, see `body::astray`: the file is wrong there. Another one
-/// tells where an edge lies more than 0.0001 mm beside its faces, because only triangles have given it.
+/// tells where an edge lies more than 0.0001 mm beside its faces, because only triangles have given it. One that lies more
+/// than 0.01 mm beside its faces or its corners, the most that the car industry allows, has that in its note: parts from
+/// other programs can be so. More than 0.02 mm is an error that names the place.
 pub fn model(scene: &Scene) -> Result<Made, Error> {
     scene.check()?;
     let mut made = Made { model: Model::default(), notes: Vec::new() };
@@ -107,6 +120,9 @@ pub(super) fn bodies_on(
                 return Err(wrong(format!("single faces have looks, but {reason}")));
             }
             is_exact = false;
+            if part.body.solid && !closed(&part.body.mesh) {
+                return Err(wrong(format!("the solid is open: {reason}")));
+            }
             let pieces = flat(shapes, part.body).map_err(wrong)?;
             if pieces.faces.iter().any(|face| face.name == FACET) {
                 notes.push(format!("its curved faces are flat facets, because {reason}"));
@@ -135,12 +151,19 @@ pub(super) fn bodies_on(
             ));
         }
         let (gap, p) = ends::meet(&mut pieces);
+        if gap > ends::MOST {
+            return Err(wrong(ends::too_far(gap, p)));
+        }
         if gap > BENT {
             notes.push(format!(
-                "an edge ended {gap:.4} mm beside its corner at {:.4}, {:.4}, {:.4} and is bent to reach it",
-                p.x, p.y, p.z
+                "an edge ended {gap:.4} mm beside its corner at {:.4}, {:.4}, {:.4} and is bent to reach it{}",
+                p.x,
+                p.y,
+                p.z,
+                ends::above(gap)
             ));
         }
+        laid::again(&mut pieces);
         ends::close(&mut pieces).map_err(|p| {
             wrong(format!(
                 "an edge begins and ends in the corner at {:.4}, {:.4}, {:.4}, and its curve does not",
@@ -162,9 +185,13 @@ pub(super) fn bodies_on(
     pieces.faces.iter_mut().for_each(|face| face.flipped ^= is_across(face, &pieces.edges));
     let bodies = split(pieces, &part.body.mesh, part.body.solid).map_err(wrong)?;
     let named = |body| Body { name: part.name.to_string(), color: part.look.map(color), ..body };
-    let farthest = bodies.iter().map(ends::largest).max_by(|a, b| a.0.total_cmp(&b.0));
-    if let Some((far, p)) = farthest.filter(|(far, _)| is_exact && *far > ROUGH) {
-        notes.push(format!("an edge lies {far:.4} mm beside a face at {:.4}, {:.4}, {:.4}", p.x, p.y, p.z));
+    let (far, p) = ends::farthest(&bodies);
+    if far > ends::MOST {
+        return Err(wrong(ends::too_far(far, p)));
+    }
+    if is_exact && far > ROUGH {
+        let above = ends::above(far);
+        notes.push(format!("an edge lies {far:.4} mm beside a face at {:.4}, {:.4}, {:.4}{above}", p.x, p.y, p.z));
     }
     let note = (!notes.is_empty()).then(|| format!("{}: {}", part.name, notes.join("; ")));
     Ok((bodies.into_iter().map(named).collect(), note))
@@ -206,6 +233,15 @@ fn exact(shapes: &Shapes, body: &body::Body, known: Option<&Topology>) -> Result
             pieces.corners.push(tip);
             loops.push(Loop::Corner(pieces.corners.len() as u32 - 1));
         }
+        if loops.is_empty()
+            && let Some(line) = tip_to_tip(&surface, &face.triangles, &body.mesh)
+        {
+            pieces.corners.extend([line.start_point(), line.end_point()]);
+            let corner = pieces.corners.len() as u32 - 2;
+            pieces.edges.push(Edge { curve: line, start: corner, end: corner + 1 });
+            let edge = pieces.edges.len() as u32 - 1;
+            loops.push(Loop::Edges([true, false].map(|forward| Side { edge, forward }).to_vec()));
+        }
         let mut made = Face { name: String::new(), color: None, surface, flipped: face.reversed, loops };
         made.flipped ^= is_across(&made, &pieces.edges);
         pieces.faces.push(made);
@@ -235,6 +271,19 @@ fn tip_inside(surface: &Surface, triangles: &[u32], mesh: &Mesh, loops: &[Loop],
         }),
     });
     (!on_border).then_some(tip)
+}
+
+/// A line between the tips of a lemon or an apple that is a whole face, as the seam of it. Without a border a file would
+/// name the ring as a whole, which goes through itself.
+fn tip_to_tip(surface: &Surface, triangles: &[u32], mesh: &Mesh) -> Option<Segment> {
+    let Surface::Torus { frame, major, minor } = surface else { return None };
+    if major >= minor {
+        return None;
+    }
+    let out = |p: &Vec3| (*p - frame.origin).cross(frame.z).length();
+    let corners = triangles.iter().flat_map(|&t| mesh.triangles[t as usize]).map(|i| mesh.points[i as usize]);
+    let chart = Chart::new(surface, corners.max_by(|a, b| out(a).total_cmp(&out(b)))?)?;
+    chart.line(0, 0.0, chart.range[1])
 }
 
 /// One body for each piece that hangs together: a solid is one shell outside and its hollows.
@@ -324,7 +373,7 @@ fn sides<'a>(pieces: &'a Pieces, faces: &'a [u32]) -> impl Iterator<Item = &'a S
 }
 
 /// The faces that hang together by their edges, in the order of their first faces.
-pub(super) fn shells(pieces: &Pieces) -> Vec<Vec<u32>> {
+pub fn shells(pieces: &Pieces) -> Vec<Vec<u32>> {
     let mut of_edge: Vec<Vec<u32>> = vec![Vec::new(); pieces.edges.len()];
     let all: Vec<u32> = (0..pieces.faces.len() as u32).collect();
     for face in &all {
@@ -360,7 +409,7 @@ pub(super) fn shells(pieces: &Pieces) -> Vec<Vec<u32>> {
 }
 
 /// A body from some of the faces, with only the edges and corners that they need.
-fn take(pieces: &Pieces, shells: &[&Vec<u32>], solid: bool, closed: bool) -> Body {
+pub fn take(pieces: &Pieces, shells: &[&Vec<u32>], solid: bool, closed: bool) -> Body {
     let mut body = Body { solid, ..Body::default() };
     let (mut edges, mut corners): (BTreeMap<u32, u32>, BTreeMap<u32, u32>) = (BTreeMap::new(), BTreeMap::new());
     let mut corner = |body: &mut Body, old: u32| {

@@ -1,14 +1,14 @@
 OK    text_office_stamp | Paper | result solid, 1879.200000 mm3, 6398.400000 mm2, 6 faces, 12 edges
-OK    text_office_stamp | Print | result solid, 127.300892 mm3, 1167.239334 mm2, 487 faces, 1283 edges
-OK    text_office_stamp | Rubber | result solid, 5494.911110 mm3, 5031.611690 mm2, 475 faces, 1285 edges
+OK    text_office_stamp | Print | result solid, 127.300892 mm3, 1167.239335 mm2, 487 faces, 1283 edges
+OK    text_office_stamp | Rubber | result solid, 5494.911110 mm3, 5031.611697 mm2, 475 faces, 1285 edges
 OK    text_office_stamp | Collar | result solid, 10857.344211 mm3, 4523.893421 mm2, 3 faces, 2 edges
 OK    text_office_stamp | Handle | result solid, 15514.872070 mm3, 4298.971007 mm2, 4 faces, 3 edges
 NOTE  text_office_stamp | Area of the mirrored letters 249.695171 mm², expected 249.695171
 NOTE  text_office_stamp | Rubber 5494.911110 mm³, expected 5494.911110
 OK    text_amplifier_panel | Plate without letters | before solid, 44714.159265 mm3, 24162.743339 mm2, 10 faces, 24 edges
 OK    text_amplifier_panel | Case | result solid, 443172.345025 mm3, 39084.778684 mm2, 10 faces, 24 edges
-OK    text_amplifier_panel | Plate | result solid, 44331.688546 mm3, 25477.860482 mm2, 2167 faces, 5976 edges
-OK    text_amplifier_panel | Paint | result solid, 349.004532 mm3, 2156.221187 mm2, 2218 faces, 5952 edges
+OK    text_amplifier_panel | Plate | result solid, 44331.688546 mm3, 25477.860526 mm2, 2167 faces, 5976 edges
+OK    text_amplifier_panel | Paint | result solid, 349.004532 mm3, 2156.221230 mm2, 2218 faces, 5952 edges
 OK    text_amplifier_panel | Volume knob | result solid, 3037.763016 mm3, 1404.606075 mm2, 5 faces, 4 edges
 OK    text_amplifier_panel | Tone knob | result solid, 3037.763016 mm3, 1404.606075 mm2, 5 faces, 4 edges
 OK    text_amplifier_panel | Marks of the knobs | result solid, 3.041062 mm3, 20.734512 mm2, 6 faces, 4 edges
@@ -16,37 +16,33 @@ OK    text_amplifier_panel | Lamp | result solid, 39.269908 mm3, 70.685835 mm2, 
 NOTE  text_amplifier_panel | Area of all letters 478.088399 mm²
 NOTE  text_amplifier_panel | Metal taken away 382.470720 mm³, expected 382.470720
 OK    text_kitchen_jars | Tea jar | result solid, 72043.002732 mm3, 9632.123076 mm2, 3 faces, 2 edges
-OK    text_kitchen_jars | Tea jar, letters | result solid, 319.121586 mm3, 800.825619 mm2, 132 faces, 336 edges
+OK    text_kitchen_jars | Tea jar, letters | result solid, 319.121586 mm3, 800.825616 mm2, 132 faces, 336 edges
 OK    text_kitchen_jars | Salt jar | result solid, 72043.002732 mm3, 9632.123076 mm2, 3 faces, 2 edges
-OK    text_kitchen_jars | Salt jar, letters | result solid, 345.573557 mm3, 841.052303 mm2, 121 faces, 333 edges
+OK    text_kitchen_jars | Salt jar, letters | result solid, 345.573557 mm3, 841.052308 mm2, 121 faces, 333 edges
 OK    text_kitchen_jars | Jam pot | result solid, 44066.072954 mm3, 6056.990638 mm2, 3 faces, 2 edges
-OK    text_kitchen_jars | Jam pot, letters | result solid, 195.465212 mm3, 490.435138 mm2, 40 faces, 102 edges
+OK    text_kitchen_jars | Jam pot, letters | result solid, 195.465212 mm3, 490.435127 mm2, 40 faces, 102 edges
 OK    text_kitchen_jars | Basil pot | result solid, 76617.161637 mm3, 10160.674885 mm2, 3 faces, 2 edges
-OK    text_kitchen_jars | Basil pot, letters | result solid, 283.920755 mm3, 774.440604 mm2, 175 faces, 459 edges
+OK    text_kitchen_jars | Basil pot, letters | result solid, 283.920755 mm3, 774.440608 mm2, 175 faces, 459 edges
 OK    text_kitchen_jars | Lid 1 | result solid, 8337.577463 mm3, 4098.521776 mm2, 4 faces, 3 edges
 OK    text_kitchen_jars | Lid 2 | result solid, 8337.577463 mm3, 4098.521776 mm2, 4 faces, 3 edges
 OK    text_kitchen_jars | Lid 3 | result solid, 3904.161910 mm3, 2042.663544 mm2, 4 faces, 3 edges
 OK    text_kitchen_jars | Basil | result solid, 18420.734489 mm3, 3814.100362 mm2, 4 faces, 4 edges
 NOTE  text_kitchen_jars | Tea jar, clay of the letters 323.285403 mm³, expected 323.285403
 NOTE  text_kitchen_jars | Salt jar, clay of the letters 350.082513 mm³, expected 350.082513
-STEP  text_kitchen_jars | Tea jar, letters: an edge lies 0.0006 mm beside a face at -60.6566, -11.8753, 15.8215
-STEP  text_kitchen_jars | Salt jar, letters: an edge lies 0.0007 mm beside a face at -12.3310, -14.0104, 17.5244
-STEP  text_kitchen_jars | Jam pot, letters: an edge ended 0.0010 mm beside its corner at 24.4808, -22.4156, 14.2642 and is bent to reach it; an edge lies 0.0010 mm beside a face at 24.4808, -22.4156, 14.2642
-STEP  text_kitchen_jars | Basil pot, letters: an edge lies 0.0007 mm beside a face at 91.9288, -18.2784, 21.8496
 OK    text_cafe_sign | Board | result solid, 67712.257291 mm3, 25106.111273 mm2, 7 faces, 15 edges
 OK    text_cafe_sign | Oval plate | result solid, 2243.097155 mm3, 3226.919847 mm2, 3 faces, 2 edges
-OK    text_cafe_sign | Roof line | result solid, 478.569947 mm3, 1528.564014 mm2, 412 faces, 1086 edges
-OK    text_cafe_sign | Line over the oval | result solid, 106.703346 mm3, 615.178950 mm2, 358 faces, 984 edges
-OK    text_cafe_sign | Name | result solid, 336.207802 mm3, 1042.317818 mm2, 287 faces, 777 edges
-OK    text_cafe_sign | Offer | result solid, 219.877159 mm3, 1125.773285 mm2, 558 faces, 1548 edges
+OK    text_cafe_sign | Roof line | result solid, 478.569947 mm3, 1528.564018 mm2, 412 faces, 1086 edges
+OK    text_cafe_sign | Line over the oval | result solid, 106.703346 mm3, 615.178954 mm2, 358 faces, 984 edges
+OK    text_cafe_sign | Name | result solid, 336.207802 mm3, 1042.317822 mm2, 287 faces, 777 edges
+OK    text_cafe_sign | Offer | result solid, 219.877159 mm3, 1125.773286 mm2, 558 faces, 1548 edges
 OK    text_cafe_sign | Path of the roof | mark solid, 54.918868 mm3, 315.361486 mm2, 6 faces, 4 edges
-OK    text_cafe_sign | Path over the oval | mark solid, 33.773130 mm3, 193.759007 mm2, 3 faces, 2 edges
-OK    text_cafe_sign | Path of the wave | mark solid, 49.198485 mm3, 281.903654 mm2, 3 faces, 2 edges
+OK    text_cafe_sign | Path over the oval | mark solid, 33.773130 mm3, 193.759013 mm2, 3 faces, 2 edges
+OK    text_cafe_sign | Path of the wave | mark solid, 49.198485 mm3, 281.903664 mm2, 3 faces, 2 edges
 NOTE  text_cafe_sign | Roof line, volume 478.569947 mm³, expected 478.569947
 NOTE  text_cafe_sign | Line over the oval, volume 106.703346 mm³, expected 106.703346
 NOTE  text_cafe_sign | Name, volume 336.207802 mm³, expected 336.207802
 NOTE  text_cafe_sign | Offer, volume 219.877159 mm³, expected 219.877159
 EQUAL   text_amplifier_panel | 124 solids, 493970.875105 mm3, 69619.492837 mm2
 EQUAL   text_cafe_sign | 77 solids, 71096.712922 mm3, 32644.864192 mm2
-EQUAL   text_kitchen_jars | 37 solids, 304913.440776 mm3, 52442.488676 mm2
+EQUAL   text_kitchen_jars | 37 solids, 304913.191514 mm3, 52442.386518 mm2
 EQUAL   text_office_stamp | 33 solids, 33873.628282 mm3, 21420.115449 mm2

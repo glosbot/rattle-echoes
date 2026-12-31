@@ -17,7 +17,7 @@ use crate::measure::Net;
 use crate::topology::lines_near;
 use crate::{Body, Shapes, Topology};
 use geom::{DISTANCE, Surface};
-use num::{Result, Vec3};
+use num::{Error, Result, Vec3};
 use thin::Thin;
 
 /// Stands for "none" where the number of a point, a triangle or a side is expected.
@@ -65,6 +65,11 @@ pub struct Seen {
 /// Where the mesh of the body is coarser than `coarse` asks for, it stays as it is. `None` when the topology
 /// is an old one. `broken` as for `topology`.
 pub fn light(shapes: &Shapes, body: &Body, topology: &Topology, coarse: &Coarse) -> Result<Option<Light>> {
+    let Coarse { distance, angle, normals } = *coarse;
+    if ![distance, angle, normals].iter().all(|&value| value >= 0.0) {
+        let text = format!("light: a distance of {distance} mm and angles of {angle} and {normals}: none below 0");
+        return Err(Error::argument(text));
+    }
     if body.mesh.triangles.is_empty() {
         return Ok(Some(Light::default()));
     }

@@ -15,14 +15,14 @@ from patterns_features import TOUCH, block, case, hole, pi, pocket, row, sqrt, v
 CASES = [
     case('touching_holes', 'Two round holes that touch in a line.', [block([40, 20, 6], [0, 0, 0])],
          [hole(12, 10, 4, -1, 7)], 'row', row((1, 0, 0), 2, 8),
-         formula=volume_is(4800 - 2 * pi * 16 * 6), no_scad=TOUCH),
+         formula=volume_is(4800 - 2 * pi * 16 * 6, faces=8, edges=17), no_scad=TOUCH),
     case('touching_square_holes', 'Square holes that share one upright edge.', [block([40, 30, 6], [0, 0, 0])],
-         [pocket(8, 6, 7, 7, -1, 7)], 'row', row((1, 1, 0), 2, sqrt(98)), formula=volume_is(7200 - 2 * 49 * 6)),
+         [pocket(8, 6, 7, 7, -1, 7)], 'row', row((1, 1, 0), 2, sqrt(98)), formula=volume_is(7200 - 2 * 49 * 6, faces=14, edges=35)),
     case('touching_bosses', 'Two round bosses that touch in a line.', [block([40, 20, 6], [0, 0, 0])],
          [hole(12, 10, 4, 6, 10, JOIN)], 'row', row((1, 0, 0), 2, 8),
-         formula=volume_is(4800 + 2 * pi * 16 * 4, bodies=1),
+         formula=volume_is(4800 + 2 * pi * 16 * 4, bodies=1, faces=10, edges=17),
          no_scad=TOUCH),
     case('hole_touches_border', 'The last hole touches the side of the plate in a line.',
          [block([40, 20, 6], [0, 0, 0])], [hole(12, 10, 4, -1, 7)], 'row', row((1, 0, 0), 2, 24),
-         formula=volume_is(4800 - 2 * pi * 16 * 6, bodies=1), no_scad=TOUCH),
+         formula=volume_is(4800 - 2 * pi * 16 * 6, bodies=1, faces=9, edges=19), no_scad=TOUCH),
 ]

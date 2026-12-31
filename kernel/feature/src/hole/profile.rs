@@ -19,7 +19,7 @@ struct Shape {
 }
 
 fn size(what: &str, value: f64) -> Result<f64> {
-    if value > SAME && value.is_finite() {
+    if value > SAME && value < 1e9 {
         Ok(value)
     } else {
         Err(Error::refused(format!("a hole cannot have {what} of {value} mm")))
@@ -57,7 +57,7 @@ fn shape(hole: &Hole) -> Result<Shape> {
         }
         Mouth::Sink { diameter, angle, recess } => {
             let (wide, cone) = (wide(diameter, "a countersink")?, cone("a countersink", angle)?);
-            if !(recess >= 0.0 && recess.is_finite()) {
+            if !(0.0..1e9).contains(&recess) {
                 return Err(Error::refused(format!("a countersink cannot begin {recess} mm deep")));
             }
             if cone <= slope {

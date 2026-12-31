@@ -5,6 +5,8 @@
 
 mod car_kit;
 mod car_parts;
+mod climbing_dome;
+mod dome_file;
 mod house_sign;
 mod jigsaw;
 mod read;
@@ -14,9 +16,11 @@ use echoes_kernel::file::{self, exact::Color};
 use read::{Model, Object};
 
 pub(super) const ABOUT: &str = "Writes a 3MF file for a 3D printer: every body once with its name and colour, single \
-                                faces in a colour of their own, and the places where the bodies stand.";
+                                faces in a colour of their own, and the places where the bodies stand. Reads \
+                                such files too, with colours, assemblies, beams and slices.";
 
-pub(super) const EXAMPLES: &[Example] = &[house_sign::EXAMPLE, car_kit::EXAMPLE, jigsaw::EXAMPLE];
+pub(super) const EXAMPLES: &[Example] =
+    &[house_sign::EXAMPLE, car_kit::EXAMPLE, jigsaw::EXAMPLE, climbing_dome::EXAMPLE];
 
 /// The colours that the designs write, each with the look of the view that goes with it.
 const COLOURS: [(Look, &str, [u8; 3]); 7] = [

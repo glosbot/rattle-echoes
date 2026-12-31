@@ -96,12 +96,14 @@ pub(crate) fn bands(track: &Track, course: &Course) -> Result<Vec<Band>> {
         let needed = simple.is_none() || ends.is_some();
         nets.push(if needed { Some(Net::new(track, run, whole, own, course)?) } else { None });
     }
-    // The points one section before the first and behind the last, where the strips go on as other ones
+    // The points one section before the first and behind the last, where the strips go on as other ones. The lines are
+    // drawn as the guide sees them, so these points have to be seen so, too
     let beside: Vec<Option<[Vec<Vec3>; 2]>> = (0..nets.len())
         .map(|k| {
             let turn = track.turn?;
             let points = |net: usize, stop: usize| -> Option<Vec<Vec3>> {
-                Some(nets[net].as_ref()?.points.iter().map(|line| line[stop]).collect())
+                let seen = |point: Vec3| course.guide.map_or(point, |guide| guide.seen(stop, point));
+                Some(nets[net].as_ref()?.points.iter().map(|line| seen(line[stop])).collect())
             };
             Some([points((k + count - turn) % count, last - 1)?, points((k + turn) % count, 1)?])
         })
@@ -341,12 +343,14 @@ impl Net {
         Ok(Net { joint, run: run.to_vec(), ends, curve: first, points, fields, lines: Vec::new(), shares: Vec::new() })
     }
 
-    /// Makes the lines. `beside` are the points of the lines that go on into these where the outline comes back turned.
+    /// Makes the lines. `beside` are the points of the lines that go on into these where the outline comes back turned,
+    /// as the guide sees them.
     fn run_lines(&mut self, course: &Course, beside: Option<&[Vec<Vec3>; 2]>) {
         let &Course { places, around, guide, ends, .. } = course;
         let last = places.len() - 1;
         for (i, points) in self.points.iter().enumerate() {
-            let seen = guide.map_or_else(|| points.clone(), |guide| guide.seen(points));
+            let seen = |(section, &point): (usize, &Vec3)| guide.map_or(point, |guide| guide.seen(section, point));
+            let seen: Vec<Vec3> = points.iter().enumerate().map(seen).collect();
             let free = match beside {
                 Some([before, behind]) => passing(&seen, places, before[i], behind[i]),
                 None => across(&seen, places, around),

@@ -1,0 +1,781 @@
+# Written by judges/judge.py on 2026-12-30. Do not change it by hand.
+operation validate-rest-crossing
+about The lines, touching places and points that two surfaces, or a curve and a surface, have in common.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case plane_sphere
+why A plane through a ball: a circle.
+param a_kind sphere
+param a 0 0 0 0 0 1 1 0 0 5
+param b_kind plane
+param b 0 0 3 0 0 1 1 0 0 -60 60 -60 60
+kind numbers
+cannot openscad OpenSCAD has no curved surfaces and no lines
+value opencascade length 0 25.132741228718345
+value opencascade centre 0 1.887379141862766e-14 1.1102230246251565e-16 3.0000000000000004
+value opencascade box 0 -4.0 -4.0 3.0 4.0 4.0 3.0
+value opencascade chains 0 1.0
+value formula length 0 25.132741228718345
+value formula chains 0 1.0
+value formula centre 0 0.0 0.0 3.0
+value formula box 0 -4.0 -4.0 3.0 4.0 4.0 3.0
+end
+case plane_ball_far
+why The same 10000 mm from the origin.
+param a_kind sphere
+param a 10000 -20000 30000 0 0 1 1 0 0 5
+param b_kind plane
+param b 10000 -20000 30003 0 0 1 1 0 0 -60 60 -60 60
+kind numbers
+cannot openscad OpenSCAD has no curved surfaces and no lines
+value opencascade length 0 25.132741228718345
+value opencascade centre 0 10000.0 -20000.0 30003.0
+value opencascade box 0 9996.0 -20004.0 30003.0 10004.0 -19996.0 30003.0
+value opencascade chains 0 1.0
+value formula length 0 25.132741228718345
+value formula chains 0 1.0
+value formula centre 0 10000.0 -20000.0 30003.0
+value formula box 0 9996.0 -20004.0 30003.0 10004.0 -19996.0 30003.0
+end
+case small_ball
+why A ball of 0.05 mm.
+param a_kind sphere
+param a 0 0 0 0 0 1 1 0 0 0.05
+param b_kind plane
+param b 0 0 0.03 0 0 1 1 0 0 -60 60 -60 60
+kind numbers
+cannot openscad OpenSCAD has no curved surfaces and no lines
+value opencascade length 0 0.25132741228718347
+value opencascade centre 0 1.890577538271598e-16 4.404571325722362e-18 0.03
+value opencascade box 0 -0.04000000000000001 -0.04000000000000001 0.03 0.04000000000000001 0.04000000000000001 0.03
+value opencascade chains 0 1.0
+value formula length 0 0.25132741228718347
+value formula chains 0 1.0
+value formula centre 0 0.0 0.0 0.03
+value formula box 0 -0.04 -0.04 0.03 0.04 0.04 0.03
+end
+case plane_cylinder_square
+why A plane square to a cylinder: a circle.
+param a_kind cylinder
+param a 0 0 0 0 0 1 1 0 0 3 -10 10
+param b_kind plane
+param b 0 0 2 0 0 1 1 0 0 -60 60 -60 60
+kind numbers
+cannot openscad OpenSCAD has no curved surfaces and no lines
+value opencascade length 0 18.849555921538762
+value opencascade centre 0 1.4210854715202e-14 2.5905203907920316e-16 2.0
+value opencascade box 0 -3.0 -3.0 2.0 3.0 3.0 2.0
+value opencascade chains 0 1.0
+value formula length 0 18.84955592153876
+value formula chains 0 1.0
+value formula centre 0 0.0 0.0 2.0
+value formula box 0 -3.0 -3.0 2.0 3.0 3.0 2.0
+end
+case plane_cylinder_tilted
+why A plane at 30 degrees to the level: an ellipse.
+param a_kind cylinder
+param a 0 0 0 0 0 1 1 0 0 3 -10 10
+param b_kind plane
+param b 0 0 1 0 -0.5 0.8660254037844386 1 0 0 -60 60 -60 60
+kind numbers
+cannot openscad OpenSCAD has no curved surfaces and no lines
+value opencascade length 0 20.333592008135646
+value opencascade centre 0 -3.1642714756121074e-06 -3.430646682212474e-17 0.9999999999999997
+value opencascade box 0 -3.0 -3.0 -0.7320508075688776 3.0 3.0 2.7320508075688776
+value opencascade chains 0 1.0
+value formula length 0 20.33375283810531
+value formula chains 0 1.0
+value formula centre 0 0.0 0.0 1.0
+end
+case plane_along_cylinder
+why A plane beside the axis: two straight lines.
+param a_kind cylinder
+param a 0 0 0 0 0 1 1 0 0 3 -10 10
+param b_kind plane
+param b 1 0 0 1 0 0 0 1 0 -60 60 -60 60
+kind numbers
+cannot openscad OpenSCAD has no curved surfaces and no lines
+value opencascade length 0 40.0
+value opencascade centre 0 1.0 0.0 0.0
+value opencascade box 0 1.0 -2.8284271247461903 -10.0 1.0 2.8284271247461903 10.0
+value opencascade chains 0 2.0
+value formula length 0 40.0
+value formula chains 0 2.0
+value formula centre 0 1.0 0.0 0.0
+end
+case plane_misses_cylinder
+why A plane beside a cylinder that does not reach it.
+param a_kind cylinder
+param a 0 0 0 0 0 1 1 0 0 3 -10 10
+param b_kind plane
+param b 3.5 0 0 1 0 0 0 1 0 -50 50 -50 50
+kind numbers
+cannot openscad OpenSCAD has no curved surfaces and no lines
+value opencascade length 0 0.0
+value opencascade chains 0 0.0
+value formula length 0 0.0
+value formula chains 0 0.0
+end
+case plane_cone_circle
+why A plane square to a cone.
+param a_kind cone
+param a 0 0 0 0 0 1 1 0 0 5 30 -3 5
+param b_kind plane
+param b 0 0 1 0 0 1 1 0 0 -60 60 -60 60
+kind numbers
+cannot openscad OpenSCAD has no curved surfaces and no lines
+value opencascade length 0 35.043525264366366
+value opencascade centre 0 2.675355989992385e-14 4.777421410700687e-16 1.0
+value opencascade box 0 -5.577350269189626 -5.577350269189626 1.0 5.577350269189626 5.577350269189626 1.0
+value opencascade chains 0 1.0
+value formula length 0 35.043525264366366
+value formula chains 0 1.0
+value formula centre 0 0.0 0.0 1.0
+value formula box 0 -5.577350269189626 -5.577350269189626 1.0 5.577350269189626 5.577350269189626 1.0
+end
+case plane_cone_tilted
+why A tilted plane through a cone: an ellipse.
+param a_kind cone
+param a 0 0 0 0 0 1 1 0 0 6 -20 -2 8
+param b_kind plane
+param b 0 0 3 0.3 0 1 0 1 0 -60 60 -60 60
+kind numbers
+cannot openscad OpenSCAD has no curved surfaces and no lines
+value opencascade length 0 31.809156170043405
+value opencascade centre 0 0.5423734734992168 0.0 2.8372879579502346
+value opencascade box 0 -4.42492680360565 -4.93761237007374 1.3470902232390027 5.50969925586999 4.93761237007374 4.327478041081695
+value opencascade chains 0 1.0
+end
+case plane_cone_along
+why A plane along the axis of a cone: two straight lines.
+param a_kind cone
+param a 0 0 0 0 0 1 1 0 0 4 45 0 6
+param b_kind plane
+param b 0 0 0 1 0 0 0 1 0 -50 50 -50 50
+kind numbers
+cannot openscad OpenSCAD has no curved surfaces and no lines
+value opencascade length 0 16.970562748477143
+value opencascade centre 0 0.0 0.0 2.9999999999999996
+value opencascade box 0 0.0 -10.0 0.0 0.0 10.0 6.000000000000001
+value opencascade chains 0 2.0
+value formula length 0 16.970562748477143
+value formula chains 0 2.0
+value formula centre 0 0.0 0.0 3.0
+value formula box 0 0.0 -10.0 0.0 0.0 10.0 6.0
+end
+case plane_cone_hyperbola
+why A plane beside the axis of a cone: a hyperbola on both sides.
+param a_kind cone
+param a 0 0 0 0 0 1 1 0 0 4 45 0 6
+param b_kind plane
+param b 2 0 0 1 0 0 0 1 0 -50 50 -50 50
+kind numbers
+cannot openscad OpenSCAD has no curved surfaces and no lines
+value opencascade length 0 17.451286196244133
+value opencascade centre 0 2.0 0.0 2.9728622120445056
+value opencascade box 0 2.0 -9.797958971132713 -8.881784197001252e-16 2.0 9.797958971132713 6.000000000000001
+value opencascade chains 0 2.0
+end
+case plane_torus_level
+why A plane square to the axis of a ring: two circles.
+param a_kind torus
+param a 0 0 0 0 0 1 1 0 0 8 3
+param b_kind plane
+param b 0 0 1 0 0 1 1 0 0 -60 60 -60 60
+kind numbers
+cannot openscad OpenSCAD has no curved surfaces and no lines
+value opencascade length 0 100.53096491487338
+value opencascade centre 0 4.27158308724529e-14 5.967448757360216e-16 1.0
+value opencascade box 0 -10.82842712474619 -10.82842712474619 1.0 10.82842712474619 10.82842712474619 1.0
+value opencascade chains 0 2.0
+value formula length 0 100.53096491487338
+value formula chains 0 2.0
+value formula centre 0 0.0 0.0 1.0
+value formula box 0 -10.82842712474619 -10.82842712474619 1.0 10.82842712474619 10.82842712474619 1.0
+end
+case plane_torus_axis
+why A plane through the axis of a ring: two circles of the tube.
+param a_kind torus
+param a 0 0 0 0 0 1 1 0 0 8 3
+param b_kind plane
+param b 0 0 0 0 1 0 1 0 0 -60 60 -60 60
+kind numbers
+cannot openscad OpenSCAD has no curved surfaces and no lines
+value opencascade length 0 37.699111843077524
+value opencascade centre 0 0.0 0.0 -3.7007434154171876e-17
+value opencascade box 0 -11.0 0.0 -3.0 11.0 0.0 3.0
+value opencascade chains 0 2.0
+value formula length 0 37.69911184307752
+value formula chains 0 2.0
+value formula centre 0 0.0 0.0 0.0
+end
+case villarceau
+why A plane that leans by asin(r/R) through the middle of a ring: two circles that cross twice.
+param a_kind torus
+param a 0 0 0 0 0 1 1 0 0 8 3
+param b_kind plane
+param b 0 0 0 0 -0.375 0.9270248108869579 1 0 0 -60 60 -60 60
+kind numbers
+cannot openscad OpenSCAD has no curved surfaces and no lines
+value opencascade length 0 100.53096456857385
+value opencascade centre 0 -1.650789795250946e-08 1.215425411331825e-08 4.916637818659514e-09
+value opencascade box 0 -11.0000001 -7.416198587687669 -3.000000100239478 11.000000099999992 7.4161985916148065 3.0000001018280833
+value opencascade chains 0 1.0
+value formula length 0 100.53096491487338
+value formula chains 0 1.0
+value formula centre 0 0.0 0.0 0.0
+end
+case plane_torus_beside
+why A plane parallel to the axis of a ring, through its hole: one chain or two.
+param a_kind torus
+param a 0 0 0 0 0 1 1 0 0 8 3
+param b_kind plane
+param b 0 4 0 0 1 0 1 0 0 -60 60 -60 60
+kind numbers
+cannot openscad OpenSCAD has no curved surfaces and no lines
+value opencascade length 0 41.48409369201855
+value opencascade centre 0 0.0 4.0 -1.0112587724215702e-11
+value opencascade box 0 -10.2469508659596 3.9999999 -3.000000100018501 10.246950865959597 4.0000001 3.0000001000251646
+value opencascade chains 0 2.0
+end
+case equal_cylinders
+why Two cylinders of one radius square to each other: two ellipses that cross.
+param a_kind cylinder
+param a 0 0 0 0 0 1 1 0 0 4 -12 12
+param b_kind cylinder
+param b 0 0 0 1 0 0 0 1 0 4 -12 12
+kind numbers
+cannot openscad OpenSCAD has no curved surfaces and no lines
+value opencascade length 0 61.123173440983344
+value opencascade centre 0 -9.166010125679578e-07 5.812384205199646e-17 -9.166010129167009e-07
+value opencascade box 0 -4.0 -4.0 -4.0 4.0 4.0 4.0
+value opencascade chains 0 1.0
+value formula length 0 61.1231646244434
+value formula chains 0 1.0
+value formula centre 0 0.0 0.0 0.0
+end
+case thin_through_thick
+why A thin cylinder through a thick one: two loops.
+param a_kind cylinder
+param a 0 0 0 0 0 1 1 0 0 5 -12 12
+param b_kind cylinder
+param b 0 0 0 1 0 0 0 1 0 3 -12 12
+kind numbers
+cannot openscad OpenSCAD has no curved surfaces and no lines
+value opencascade length 0 38.7254454318895
+value opencascade centre 0 1.4619500460499947e-09 2.0675839052744885e-10 -2.28675646761764e-12
+value opencascade box 0 -5.0000001 -3.0000001 -3.0000001 5.0000001 3.0000001 3.0000001
+value opencascade chains 0 2.0
+value formula length 0 38.72544542635149
+value formula chains 0 2.0
+value formula centre 0 0.0 0.0 0.0
+end
+case parallel_cylinders
+why Two parallel cylinders: two straight lines.
+param a_kind cylinder
+param a 0 0 0 0 0 1 1 0 0 5 0 10
+param b_kind cylinder
+param b 6 0 0 0 0 1 1 0 0 5 0 10
+kind numbers
+cannot openscad OpenSCAD has no curved surfaces and no lines
+value opencascade length 0 20.0
+value opencascade centre 0 3.0 0.0 5.0
+value opencascade box 0 3.0 -4.0 0.0 3.0 4.0 10.0
+value opencascade chains 0 2.0
+value formula length 0 20.0
+value formula chains 0 2.0
+value formula centre 0 3.0 0.0 5.0
+value formula box 0 3.0 -4.0 0.0 3.0 4.0 10.0
+end
+case skew_cylinders_apart
+why Cylinders that pass each other.
+param a_kind cylinder
+param a 0 0 0 0 0 1 1 0 0 2 -10 10
+param b_kind cylinder
+param b 0 4.5 0 1 0 0 0 1 0 2 -10 10
+kind numbers
+cannot openscad OpenSCAD has no curved surfaces and no lines
+value opencascade length 0 0.0
+value opencascade chains 0 0.0
+value formula length 0 0.0
+value formula chains 0 0.0
+end
+case cylinder_in_sphere
+why A cylinder through a ball around its axis: two circles.
+param a_kind sphere
+param a 0 0 0 0 0 1 1 0 0 5
+param b_kind cylinder
+param b 0 0 0 0 0 1 1 0 0 3 -10 10
+kind numbers
+cannot openscad OpenSCAD has no curved surfaces and no lines
+value opencascade length 0 37.699111843077524
+value opencascade centre 0 1.4210854715202e-14 3.7007434154171876e-16 0.0
+value opencascade box 0 -3.0 -3.0 -4.0 3.0 3.0 4.0
+value opencascade chains 0 2.0
+value formula length 0 37.69911184307752
+value formula chains 0 2.0
+value formula centre 0 0.0 0.0 0.0
+value formula box 0 -3.0 -3.0 -4.0 3.0 3.0 4.0
+end
+case viviani
+why A cylinder through the middle of a ball of twice its radius: the window of Viviani, which crosses itself.
+param a_kind sphere
+param a 0 0 0 0 0 1 1 0 0 8
+param b_kind cylinder
+param b 4 0 0 0 0 1 1 0 0 4 -12 12
+kind numbers
+cannot openscad OpenSCAD has no curved surfaces and no lines
+value opencascade length 0 61.12316334472459
+value opencascade centre 0 4.339376368295935 3.207228913846603e-09 0.0
+value opencascade box 0 -9.999999975507064e-08 -4.000000050009359 -8.0000001 8.0000001 4.0000000500099855 8.0000001
+value opencascade chains 0 1.0
+value formula length 0 61.12316462444339
+value formula chains 0 1.0
+value formula centre 0 4.339376197643469 0.0 0.0
+value formula box 0 0.0 -4.0 -8.0 8.0 4.0 8.0
+end
+case two_balls
+why Two balls that overlap: a circle.
+param a_kind sphere
+param a 0 0 0 0 0 1 1 0 0 5
+param b_kind sphere
+param b 6 0 0 0 0 1 1 0 0 5
+kind numbers
+cannot openscad OpenSCAD has no curved surfaces and no lines
+value opencascade length 0 25.132741228718345
+value opencascade centre 0 3.0000000000000004 0.0 -1.3877787807814457e-17
+value opencascade box 0 3.0 -4.0 -4.0 3.0 4.0 4.0
+value opencascade chains 0 1.0
+value formula length 0 25.132741228718345
+value formula chains 0 1.0
+value formula centre 0 3.0 0.0 0.0
+value formula box 0 3.0 -4.0 -4.0 3.0 4.0 4.0
+end
+case balls_apart
+why Two balls 0.001 mm apart.
+param a_kind sphere
+param a 0 0 0 0 0 1 1 0 0 5
+param b_kind sphere
+param b 10.001 0 0 0 0 1 1 0 0 5
+kind numbers
+cannot openscad OpenSCAD has no curved surfaces and no lines
+value opencascade length 0 0.0
+value opencascade chains 0 0.0
+value formula length 0 0.0
+value formula chains 0 0.0
+end
+case ball_inside_ball
+why A small ball wholly inside.
+param a_kind sphere
+param a 0 0 0 0 0 1 1 0 0 5
+param b_kind sphere
+param b 1 0 0 0 0 1 1 0 0 2
+kind numbers
+cannot openscad OpenSCAD has no curved surfaces and no lines
+value opencascade length 0 0.0
+value opencascade chains 0 0.0
+value formula length 0 0.0
+value formula chains 0 0.0
+end
+case cone_cylinder
+why A cylinder through a cone on one axis: a circle.
+param a_kind cone
+param a 0 0 0 0 0 1 1 0 0 6 -30 0 8
+param b_kind cylinder
+param b 0 0 0 0 0 1 1 0 0 4 -2 10
+kind numbers
+cannot openscad OpenSCAD has no curved surfaces and no lines
+value opencascade length 0 25.132741228718345
+value opencascade centre 0 1.8984813721090177e-14 -1.1102230246251565e-16 3.464101615137754
+value opencascade box 0 -4.0 -4.0 3.4641016151377544 4.0 4.0 3.4641016151377544
+value opencascade chains 0 1.0
+value formula length 0 25.132741228718345
+value formula chains 0 1.0
+value formula centre 0 0.0 0.0 3.464101615137755
+value formula box 0 -4.0 -4.0 3.464101615137755 4.0 4.0 3.464101615137755
+end
+case cone_sphere
+why A ball around the tip half of a cone: one circle.
+param a_kind cone
+param a 0 0 0 0 0 1 1 0 0 4 -45 0 4
+param b_kind sphere
+param b 0 0 0 0 0 1 1 0 0 3
+kind numbers
+cannot openscad OpenSCAD has no curved surfaces and no lines
+value opencascade length 0 25.132741228718345
+value opencascade centre 0 1.0554057627842896e-14 -2.0816681711721688e-16 1.750000000000001
+value opencascade box 0 -2.7071067811865466 -2.7071067811865466 1.2928932188134539 2.7071067811865466 2.7071067811865466 2.707106781186547
+value opencascade chains 0 2.0
+value formula length 0 25.132741228718345
+value formula chains 0 2.0
+value formula centre 0 0.0 0.0 1.75
+value formula box 0 -2.7071067811865475 -2.7071067811865475 1.2928932188134525 2.7071067811865475 2.7071067811865475 2.7071067811865475
+end
+case cylinder_torus
+why A cylinder on the axis of a ring through its tube: two circles.
+param a_kind torus
+param a 0 0 0 0 0 1 1 0 0 8 3
+param b_kind cylinder
+param b 0 0 0 0 0 1 1 0 0 9 -10 10
+kind numbers
+cannot openscad OpenSCAD has no curved surfaces and no lines
+value opencascade length 0 113.09733552923255
+value opencascade centre 0 4.2237818181294846e-14 6.908054375445419e-16 0.0
+value opencascade box 0 -9.0 -9.0 -2.8284271247461903 9.0 9.0 2.8284271247461903
+value opencascade chains 0 2.0
+value formula length 0 113.09733552923255
+value formula chains 0 2.0
+value formula centre 0 0.0 0.0 0.0
+value formula box 0 -9.0 -9.0 -2.8284271247461903 9.0 9.0 2.8284271247461903
+end
+case ball_torus
+why A ball at the middle of a ring that cuts its tube.
+param a_kind torus
+param a 0 0 0 0 0 1 1 0 0 8 3
+param b_kind sphere
+param b 0 0 0 0 0 1 1 0 0 8
+kind numbers
+cannot openscad OpenSCAD has no curved surfaces and no lines
+value opencascade length 0 93.46238144429635
+value opencascade centre 0 3.475091363129229e-14 5.970947359328573e-17 0.0
+value opencascade box 0 -7.4375 -7.4375 -2.946793808531571 7.4375 7.4375 2.946793808531571
+value opencascade chains 0 2.0
+value formula length 0 93.46238144429634
+value formula chains 0 2.0
+value formula centre 0 0.0 0.0 0.0
+value formula box 0 -7.4375 -7.4375 -2.946793808531571 7.4375 7.4375 2.946793808531571
+end
+case torus_torus
+why Two rings that run through each other.
+param a_kind torus
+param a 0 0 0 0 0 1 1 0 0 8 2
+param b_kind torus
+param b 14 0 0 0 1 0 1 0 0 8 2
+kind numbers
+cannot openscad OpenSCAD has no curved surfaces and no lines
+value opencascade length 0 19.602470665537616
+value opencascade centre 0 7.000000001012262 -9.061902806584469e-17 -7.022974675102964e-16
+value opencascade box 0 5.666666566676772 -2.0000001020353713 -2.0000001020608926 8.333333433333333 2.0000001020353726 2.000000102060894
+value opencascade chains 0 1.0
+end
+case cone_cone
+why Two cones on one axis that point against each other: a circle.
+param a_kind cone
+param a 0 0 0 0 0 1 1 0 0 6 -30 0 8
+param b_kind cone
+param b 0 0 0 0 0 1 1 0 0 2 30 0 8
+kind numbers
+cannot openscad OpenSCAD has no curved surfaces and no lines
+value opencascade length 0 25.132741228718345
+value opencascade centre 0 1.8984813721090177e-14 -1.1102230246251565e-16 3.464101615137754
+value opencascade box 0 -4.0 -4.0 3.4641016151377544 4.0 4.0 3.4641016151377544
+value opencascade chains 0 1.0
+value formula length 0 25.132741228718345
+value formula chains 0 1.0
+value formula centre 0 0.0 0.0 3.464101615137755
+value formula box 0 -4.0 -4.0 3.464101615137755 4.0 4.0 3.464101615137755
+end
+case cylinder_cone_aslant
+why A cylinder beside the axis of a cone.
+param a_kind cone
+param a 0 0 0 0 0 1 1 0 0 5 -20 0 10
+param b_kind cylinder
+param b 3 0 0 0 0 1 1 0 0 2 -1 11
+kind numbers
+cannot openscad OpenSCAD has no curved surfaces and no lines
+value opencascade length 0 23.571253333404226
+value opencascade centre 0 2.8818789667211218 5.23034891439203e-10 4.597927672881508
+value opencascade box 0 1.1417348527598643 -2.00000010382159 -1e-07 5.0000001 2.000000109941473 10.0000001
+value opencascade chains 0 1.0
+end
+case spline_plane
+why A bent sheet cut by a level plane: a closed line.
+param a_kind patch
+param a 2 2 3 3 0 0 0 0 6 3 0 12 0 6 0 3 6 6 8 6 12 3 12 0 0 12 6 3 12 12 0
+param b_kind plane
+param b 0 0 2.5 0 0 1 1 0 0 -60 60 -60 60
+kind numbers
+cannot openscad OpenSCAD has no curved surfaces and no lines
+value opencascade length 0 26.881906668411734
+value opencascade centre 0 6.000000000282874 5.999999999386715 2.5
+value opencascade box 0 1.7573592128815512 1.7573592128020914 2.4999999 10.242640787112796 10.242640787118562 2.5000001
+value opencascade chains 0 1.0
+end
+case spline_plane_tilted
+why A bent sheet cut by a tilted plane.
+param a_kind patch
+param a 2 2 3 3 0 0 0 0 6 3 0 12 0 6 0 3 6 6 8 6 12 3 12 0 0 12 6 3 12 12 0
+param b_kind plane
+param b 6 6 2 0.3 0.2 1 1 0 0 -30 30 -30 30
+kind numbers
+cannot openscad OpenSCAD has no curved surfaces and no lines
+value opencascade length 0 18.187181098495813
+value opencascade centre 0 5.462479249444235 5.088726342244376 2.343510956717856
+value opencascade box 0 2.5500463946429215 1.581193042582964 0.9358946322856531 12.0000001 12.000000099999964 3.0418820540894336
+value opencascade chains 0 1.0
+end
+case spline_cylinder
+why A bent sheet around a post.
+param a_kind patch
+param a 2 2 3 3 0 0 0 0 6 3 0 12 0 6 0 3 6 6 8 6 12 3 12 0 0 12 6 3 12 12 0
+param b_kind cylinder
+param b 6 6 0 0 0 1 1 0 0 3 -5 10
+kind numbers
+cannot openscad OpenSCAD has no curved surfaces and no lines
+value opencascade length 0 18.849683750755304
+value opencascade centre 0 6.000000000012886 6.000000000004874 3.003906250065052
+value opencascade box 0 2.999999900002781 2.9999999000058057 2.999999899962709 9.0000001 9.000000099998253 3.0078126
+value opencascade chains 0 1.0
+end
+case spline_misses
+why A plane above the sheet.
+param a_kind patch
+param a 2 2 3 3 0 0 0 0 6 3 0 12 0 6 0 3 6 6 8 6 12 3 12 0 0 12 6 3 12 12 0
+param b_kind plane
+param b 0 0 6 0 0 1 1 0 0 -60 60 -60 60
+kind numbers
+cannot openscad OpenSCAD has no curved surfaces and no lines
+value opencascade length 0 0.0
+value opencascade chains 0 0.0
+value formula length 0 0.0
+value formula chains 0 0.0
+end
+case plane_touches_cylinder
+why A plane against a cylinder: they touch in a straight line.
+param a_kind cylinder
+param a 0 0 0 0 0 1 1 0 0 3 -10 10
+param b_kind plane
+param b 3 0 0 1 0 0 0 1 0 -20 20 -20 20
+kind numbers
+cannot openscad OpenSCAD has no curved surfaces and no lines
+value opencascade length 0 20.0
+value opencascade centre 0 3.0 0.0 0.0
+value opencascade box 0 3.0 0.0 -10.0 3.0 0.0 10.0
+value opencascade chains 0 1.0
+value formula length 0 20.0
+value formula chains 0 1.0
+value formula centre 0 3.0 0.0 0.0
+value formula box 0 3.0 0.0 -10.0 3.0 0.0 10.0
+end
+case plane_touches_ball
+why A ball on a plane: one point.
+param a_kind sphere
+param a 0 0 0 0 0 1 1 0 0 4
+param b_kind plane
+param b 0 0 -4 0 0 1 1 0 0 -60 60 -60 60
+kind numbers
+cannot openscad OpenSCAD has no curved surfaces and no lines
+value opencascade length 0 0.0
+value opencascade chains 0 0.0
+value formula length 0 0.0
+value formula chains 0 0.0
+end
+case plane_touches_ring
+why A ring on a plane: they touch in a circle.
+param a_kind torus
+param a 0 0 0 0 0 1 1 0 0 8 3
+param b_kind plane
+param b 0 0 -3 0 0 1 1 0 0 -60 60 -60 60
+kind numbers
+cannot openscad OpenSCAD has no curved surfaces and no lines
+value opencascade length 0 50.26548245743669
+value opencascade centre 0 3.774758283725532e-14 2.220446049250313e-16 -3.0000000000000004
+value opencascade box 0 -8.0 -8.0 -3.0 8.0 8.0 -3.0
+value opencascade chains 0 1.0
+value formula length 0 50.26548245743669
+value formula chains 0 1.0
+value formula centre 0 0.0 0.0 -3.0
+value formula box 0 -8.0 -8.0 -3.0 8.0 8.0 -3.0
+end
+case balls_touch
+why Two balls in one point.
+param a_kind sphere
+param a 0 0 0 0 0 1 1 0 0 5
+param b_kind sphere
+param b 8 0 0 0 0 1 1 0 0 3
+kind numbers
+cannot openscad OpenSCAD has no curved surfaces and no lines
+value opencascade length 0 0.0
+value opencascade chains 0 0.0
+value formula length 0 0.0
+value formula chains 0 0.0
+end
+case cylinder_in_ball
+why A cylinder in a ball of its radius: they touch in a circle.
+param a_kind sphere
+param a 0 0 0 0 0 1 1 0 0 5
+param b_kind cylinder
+param b 0 0 0 0 0 1 1 0 0 5 -8 8
+kind numbers
+cannot openscad OpenSCAD has no curved surfaces and no lines
+value opencascade length 0 31.41592653589793
+value opencascade centre 0 2.3447910280083308e-14 3.9968028886505636e-16 0.0
+value opencascade box 0 -5.0 -5.0 0.0 5.0 5.0 0.0
+value opencascade chains 0 1.0
+value formula length 0 31.41592653589793
+value formula chains 0 1.0
+value formula centre 0 0.0 0.0 0.0
+value formula box 0 -5.0 -5.0 0.0 5.0 5.0 0.0
+end
+case ray_far_ball
+why A ball 10000 mm away, pierced.
+param a_kind line
+param a 9990 0 0 10010 3 0
+param b_kind sphere
+param b 10000 2 0 0 0 1 1 0 0 5
+kind numbers
+cannot openscad OpenSCAD has no search here
+value opencascade n 0 2.0
+value opencascade along 0 0.0
+value opencascade x0 0 9995.15290665098
+value opencascade y0 0 0.7729359976467688
+value opencascade z0 0 0.0
+value opencascade x1 0 10004.993792615525
+value opencascade y1 0 2.2490688923287805
+value opencascade z1 0 0.0
+end
+case spline_and_ball
+why A wave through a ball.
+param a_kind spline
+param a 3 5 0 -6 0 6 14 0 12 -16 0 18 15 0 24 -5 0
+param b_kind sphere
+param b 12 0 0 0 0 1 1 0 0 4
+kind numbers
+cannot openscad OpenSCAD has no search here
+value opencascade n 0 2.0
+value opencascade along 0 0.0
+value opencascade x0 0 8.776066385037549
+value opencascade y0 0 2.36775253063219
+value opencascade z0 0 0.0
+value opencascade x1 0 15.0393754628484
+value opencascade y1 0 2.600422426421344
+value opencascade z1 0 0.0
+end
+case spline_and_cylinder
+why A wave through a post.
+param a_kind spline
+param a 3 5 0 -6 0 6 14 0 12 -16 0 18 15 0 24 -5 0
+param b_kind cylinder
+param b 12 0 0 0 0 1 1 0 0 3 -5 5
+kind numbers
+cannot openscad OpenSCAD has no search here
+value opencascade n 0 2.0
+value opencascade along 0 0.0
+value opencascade x0 0 9.415044986900993
+value opencascade y0 0 1.522500436865065
+value opencascade z0 0 0.0
+value opencascade x1 0 14.450207126905596
+value opencascade y1 0 1.731035827260956
+value opencascade z1 0 0.0
+end
+case arc_and_cone
+why An arc through a cone.
+param a_kind circle
+param a 0 0 0 1 0 0 0 1 0 5 -60 240
+param b_kind cone
+param b 0 0 0 0 0 1 1 0 0 3 20 -6 6
+kind numbers
+cannot openscad OpenSCAD has no search here
+value opencascade n 0 2.0
+value opencascade along 0 0.0
+value opencascade x0 0 0.0
+value opencascade y0 0 4.061440078789644
+value opencascade z0 0 2.9162826485786946
+value opencascade x1 0 0.0
+value opencascade y1 0 -4.0614400787896505
+value opencascade z1 0 2.9162826485786866
+end
+case circle_and_torus
+why A circle of the ring radius through the tube: no places, it lies inside.
+param a_kind circle
+param a 0 0 0 0 0 1 1 0 0 8 0 360
+param b_kind torus
+param b 0 0 0 0 0 1 1 0 0 8 2
+kind numbers
+cannot openscad OpenSCAD has no search here
+value opencascade n 0 0.0
+value opencascade along 0 0.0
+value formula n 0 0.0
+value formula along 0 0.0
+end
+case line_and_ellipse_flat
+why A line through an ellipse in a tilted plane.
+param a_kind line
+param a -12 0 0 12 0 0
+param b_kind ellipse
+param b 0 0 0 0 0 1 1 0 0 10 4 0 360
+kind numbers
+cannot openscad OpenSCAD has no search here
+value opencascade n 0 2.0
+value opencascade along 0 0.0
+value opencascade x0 0 -10.0
+value opencascade y0 0 0.0
+value opencascade z0 0 0.0
+value opencascade x1 0 10.0
+value opencascade y1 0 0.0
+value opencascade z1 0 0.0
+value formula n 0 2.0
+value formula along 0 0.0
+value formula x0 0 -10.0
+value formula y0 0 0.0
+value formula z0 0 0.0
+value formula x1 0 10.0
+value formula y1 0 0.0
+value formula z1 0 0.0
+end
+case splines_in_space
+why Two curves in space, mirror images, with one end in common and two more places.
+param a_kind spline
+param a 3 4 0 0 0 3 5 2 7 -3 4 10 1 1
+param b_kind spline
+param b 3 4 0 0 0 3 -5 2 7 3 4 10 -1 1
+kind numbers
+cannot openscad OpenSCAD has no search here
+value opencascade n 0 3.0
+value opencascade along 0 0.0
+value opencascade x0 0 0.0
+value opencascade y0 0 0.0
+value opencascade z0 0 0.0
+value opencascade x1 0 6.964295721630648
+value opencascade y1 0 8.412714969097124e-14
+value opencascade z1 0 2.4993119960324317
+value opencascade x2 0 8.79967226558537
+value opencascade y2 0 -5.2799123684277305e-09
+value opencascade z2 0 1.9186080111010229
+value formula n 0 3.0
+value formula along 0 0.0
+value formula x0 0 0.0
+value formula y0 0 0.0
+value formula z0 0 0.0
+value formula x1 0 6.964295721630924
+value formula y1 0 1.6653345369377348e-16
+value formula z1 0 2.499311996032402
+value formula x2 0 8.799672278369076
+value formula y2 0 2.498001805406602e-16
+value formula z2 0 1.9186080039675975
+end
+case far_splines
+why Two arches crossing, 10000 mm away.
+param a_kind spline
+param a 3 4 10000 0 0 10004 8 0 10008 8 0 10012 0 0
+param b_kind spline
+param b 3 4 10000 6 0 10004 -1 0 10008 -1 0 10012 6 0
+kind numbers
+cannot openscad OpenSCAD has no search here
+value opencascade n 0 2.0
+value opencascade along 0 0.0
+value opencascade x0 0 10001.901219693213
+value opencascade y0 0 3.199999999443315
+value opencascade z0 0 0.0
+value opencascade x1 0 10010.09878030679
+value opencascade y1 0 3.1999999994426376
+value opencascade z1 0 0.0
+value formula n 0 2.0
+value formula along 0 0.0
+value formula x0 0 10001.901219693616
+value formula y0 0 3.2
+value formula z0 0 0.0
+value formula x1 0 10010.098780306384
+value formula y1 0 3.2
+value formula z1 0 0.0
+end

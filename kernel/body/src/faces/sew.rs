@@ -10,9 +10,10 @@
 //! 3. The pieces are turned, neighbour by neighbour, until every edge is walked once in each direction. Then all look
 //!    outwards or all inwards; the volume tells which.
 
-use super::{Kept, made, sheet};
+use super::edges::{Edges, borders};
+use super::{Kept, flat, made, sheet};
 use crate::exact::{self, Edge, Face, Loop, Shell, Side};
-use crate::{Body, Mesh, Shapes};
+use crate::{Body, Mesh, Shapes, measure};
 use geom::{Curve, DISTANCE, Segment, SplineSurface, Surface};
 use num::{Error, Result, Vec2, Vec3};
 use std::sync::Arc;
@@ -22,6 +23,12 @@ const DRAWN: f64 = 1e-6;
 
 /// The smallest limit that can be asked for, in millimetres. The boxes of the borders are not more exact.
 const LEAST: f64 = 1e-9;
+
+/// How far a corner or an edge may be from the surface of a piece, in millimetres: what every later step takes, see `measure`.
+const FAR: f64 = 0.01;
+
+/// A shell whose volume is this small beside its area, in millimetres, has no room inside.
+const FLAT: f64 = 1e-9;
 
 /// A piece of a surface with its borders.
 #[derive(Clone, Debug, PartialEq)]
@@ -39,6 +46,7 @@ impl Piece {
     /// holes that the other chains go around. Their directions do not matter. The borders lie within 1e-6 mm of what is
     /// drawn, see `Surface::drawn`.
     pub fn outlined(surface: Surface, outline: &[Segment], holes: &[Vec<Segment>]) -> Result<Piece> {
+        surface.check().map_err(Error::refused)?;
         let mut borders = Vec::with_capacity(1 + holes.len());
         for (number, chain) in std::iter::once(outline).chain(holes.iter().map(|hole| &hole[..])).enumerate() {
             let left = area(chain)?;
@@ -108,6 +116,9 @@ pub struct Sewn {
     pub body: Body,
     /// The largest distance between two borders that became one edge, in millimetres.
     pub gap: f64,
+    /// The largest distance between an edge of the solid and the curve that was given for it, in millimetres. Edges move to
+    /// where the surfaces beside them meet.
+    pub moved: f64,
 }
 
 /// Joins the pieces along their borders to one closed solid.
@@ -118,9 +129,15 @@ pub struct Sewn {
 /// edge with two halves. Pieces are turned so that all look outwards. The triangles meet in points that lie as near to
 /// both surfaces as they can, see `faces::body`.
 ///
+/// Flat pieces between straight borders that do not fit exactly come to lie through common corners, so the solid closes
+/// without gaps: a corner moves to where the planes of its pieces meet. Where they do not meet in one point, it moves into
+/// the planes of the larger pieces, and a triangle gets the plane of its corners.
+///
 /// Refused, with the place and the distance that was found: a border without a partner within the limit, one with
-/// several, pieces that cannot all look outwards, pieces that make more than one shell, two closed curves that begin
-/// in different places with other edges at both, a limit below 1e-9 mm.
+/// several, more than three surfaces that miss each other in their common corner by more than 0.01 mm, pieces that cannot all
+/// look outwards, pieces that make more than one shell, two closed curves that begin in different places with other edges at
+/// both, a limit below 1e-9 mm, surfaces that stay more than 0.01 mm apart where an edge joins them, an edge that would have
+/// to move farther than the limit to where its surfaces meet.
 pub fn sew(shapes: &mut Shapes, pieces: &[Piece], limit: f64) -> Result<Sewn> {
     if !(limit >= LEAST && limit.is_finite()) || pieces.is_empty() {
         return Err(Error::refused(format!("sew: there are no pieces, or the limit is below {LEAST} mm")));
@@ -129,7 +146,8 @@ pub fn sew(shapes: &mut Shapes, pieces: &[Piece], limit: f64) -> Result<Sewn> {
     let (edges, gap) = curves.edges(limit)?;
     let flipped = turned(pieces.len(), &curves, &edges)?;
     let mut faces = curves.body(pieces, &edges, &flipped);
-    let (mut body, outwards) = made(shapes, &faces, &Kept::nothing(&Mesh::default()))?;
+    let moved = settled(&mut faces, limit)?;
+    let (mut body, outwards) = made(shapes, &faces, &Kept::nothing(&Mesh::default()), None)?;
     if !outwards {
         for face in &mut faces.faces {
             turn(face);
@@ -138,7 +156,95 @@ pub fn sew(shapes: &mut Shapes, pieces: &[Piece], limit: f64) -> Result<Sewn> {
             t.swap(1, 2);
         }
     }
-    Ok(Sewn { faces, body, gap })
+    check_volume(&body.mesh)?;
+    fits(shapes, &body, pieces)?;
+    Ok(Sewn { faces, body, gap, moved })
+}
+
+/// Lays flat pieces through common corners, unless one of these would have to move farther than the limit allows. Then the
+/// edges have to lie where their surfaces meet. The answer is how far anything moved.
+fn settled(faces: &mut exact::Body, limit: f64) -> Result<f64> {
+    let mut laid = faces.clone();
+    flat::settle(&mut laid, limit.max(DRAWN));
+    let steps = faces.corners.iter().zip(&laid.corners).map(|(from, to)| (*to - *from).length());
+    let most = steps.fold(0.0, f64::max);
+    if most > limit.max(DRAWN) {
+        return meet(faces, limit);
+    }
+    *faces = laid;
+    Ok(meet(faces, limit)?.max(most))
+}
+
+/// Whether the edges lie on both surfaces beside them and near their curves: how far they moved to come there.
+fn meet(faces: &exact::Body, limit: f64) -> Result<f64> {
+    let loops = borders(faces)?;
+    let none: Vec<Option<Vec<Vec3>>> = vec![None; faces.edges.len()];
+    let edges = Edges::new(faces, &loops, &none)?;
+    let mut most: f64 = 0.0;
+    for number in 0..faces.edges.len() {
+        let [(apart, at), (moved, there)] = edges.astray(number);
+        if apart > FAR {
+            return Err(Error::refused(format!(
+                "sew: the surfaces beside the edge at {} do not meet there, one of them is {apart} mm away",
+                place(at)
+            )));
+        }
+        if moved > limit.max(DRAWN) {
+            return Err(Error::refused(format!(
+                "sew: the edge at {} would have to move by {moved} mm to where its surfaces meet, the limit is {limit} mm",
+                place(there)
+            )));
+        }
+        most = most.max(moved);
+    }
+    Ok(most)
+}
+
+/// Refuses a body that no later step would take, because a corner had to move farther from a surface than a triangle may be
+/// from it: where four or more surfaces do not go through one point, their common corner lies on none of them.
+fn fits(shapes: &Shapes, body: &Body, pieces: &[Piece]) -> Result<()> {
+    let mut most = (0.0, 0, Vec3::ZERO);
+    for (corners, surface) in body.mesh.triangles.iter().zip(&body.mesh.surfaces) {
+        // The surface of a spline is slow to ask, and the points on it come from itself
+        let surface = &shapes.surfaces[*surface as usize];
+        if matches!(surface, Surface::Spline(_)) {
+            continue;
+        }
+        for p in corners.map(|corner| body.mesh.points[corner as usize]) {
+            let off = surface.nearest(p).distance.abs();
+            if off > most.0 {
+                let own = |piece: &Piece| {
+                    (off - piece.surface.nearest(p).distance.abs()).abs() < DRAWN && piece.surface == *surface
+                };
+                most = (off, pieces.iter().position(own).unwrap_or(0), p);
+            }
+        }
+    }
+    if most.0 > FAR && measure(shapes, body).is_err() {
+        let (off, piece, p) = most;
+        return Err(Error::refused(format!(
+            "sew: the surfaces of the pieces do not meet in one point at {}: the corner there is {off:.6} mm beside the \
+             surface of piece {piece}, and {FAR} mm is the most",
+            place(p)
+        )));
+    }
+    Ok(())
+}
+
+/// Refuses pieces that lie on each other: their shell is closed, but has no room inside.
+fn check_volume(mesh: &Mesh) -> Result<()> {
+    let Some(&first) = mesh.points.first() else { return Ok(()) };
+    let (mut six, mut twice) = (0.0, 0.0);
+    for t in &mesh.triangles {
+        let [a, b, c] = t.map(|corner| mesh.points[corner as usize] - first);
+        six += a.dot(b.cross(c));
+        twice += (b - a).cross(c - a).length();
+    }
+    // The mean thickness, six times the volume by twice the area times a third
+    if six.abs() <= FLAT * twice {
+        return Err(Error::refused("sew: the pieces lie on each other and enclose no volume"));
+    }
+    Ok(())
 }
 
 /// The face seen from its other side.

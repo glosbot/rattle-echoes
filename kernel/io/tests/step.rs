@@ -117,10 +117,10 @@ fn reads_surface_bodies_in_inches() {
 fn says_where_a_file_is_wrong() {
     assert_eq!(fault("solid cube\n"), "line 1: this is not a STEP file: it does not begin with ISO-10303-21");
     let place = PARTS.lines().position(|line| line.contains("= CYLINDRICAL_SURFACE(")).unwrap() + 1;
-    let error = fault(&PARTS.replace("= CYLINDRICAL_SURFACE(", "= OFFSET_SURFACE("));
+    let error = fault(&PARTS.replace("= CYLINDRICAL_SURFACE(", "= BLENDED_SURFACE("));
     assert!(
         error.starts_with(&format!("line {place}, #"))
-            && error.ends_with("surfaces of the kind OFFSET_SURFACE cannot be read"),
+            && error.ends_with("surfaces of the kind BLENDED_SURFACE cannot be read"),
         "{error}"
     );
 }

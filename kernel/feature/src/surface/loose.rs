@@ -4,6 +4,7 @@
 //! What needs no new surface: faces taken out of a body, and the front of a surface body turned to the other side.
 
 use super::parts::{keep_borders, subset};
+use crate::checks::known;
 use body::{Body, Shapes, Topology, pieces};
 use num::{Error, Result};
 use std::collections::BTreeSet;
@@ -14,6 +15,7 @@ use std::collections::BTreeSet;
 ///
 /// Refused: a face that the body does not have, or one that is named twice.
 pub fn unstitch(shapes: &mut Shapes, body: &Body, topology: &Topology, faces: &[u32]) -> Result<Vec<Body>> {
+    known(shapes, Some(body), Some(topology))?;
     let all: Vec<u32> = (0..topology.faces.len() as u32).collect();
     let faces = if faces.is_empty() { &all[..] } else { faces };
     let chosen = chosen("unstitch", topology, faces)?;
@@ -33,6 +35,7 @@ pub fn unstitch(shapes: &mut Shapes, body: &Body, topology: &Topology, faces: &[
 ///
 /// Refused: a face that the body does not have, or one that is named twice.
 pub fn delete_faces(shapes: &mut Shapes, body: &Body, topology: &Topology, faces: &[u32]) -> Result<Body> {
+    known(shapes, Some(body), Some(topology))?;
     let chosen = chosen("delete faces", topology, faces)?;
     if chosen.is_empty() {
         return Ok(body.clone());

@@ -11,6 +11,7 @@ mod front;
 
 use super::left;
 use crate::Area;
+use crate::plane::given_plane;
 use front::{Front, Lines};
 use geom::{Curve, Frame};
 use num::{Error, Result, Vec3};
@@ -65,6 +66,7 @@ pub struct RoofFace {
 /// Missing: sides that are not straight. Refused: sides that come straight back on each other in a corner, and
 /// borders that touch each other or themselves.
 pub fn roof(area: &Area) -> Result<Roof> {
+    given_plane(&area.place)?;
     area2d::check_lines(&area.borders)?;
     let mut lines = Lines::default();
     let mut nodes = Vec::new();

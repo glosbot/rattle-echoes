@@ -12,7 +12,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 /// Where a point of a face goes, about.
 #[derive(Clone, Copy, Debug, PartialEq)]
-pub(super) enum Way {
+pub(crate) enum Way {
     /// Out of the body by a distance.
     Out(f64),
     /// To another place.
@@ -23,14 +23,14 @@ pub(super) enum Way {
 
 /// The new surface of a face.
 #[derive(Clone, Debug)]
-pub(super) struct Change {
+pub(crate) struct Change {
     pub surface: Surface,
     pub way: Way,
     /// The normal of the new surface points the other way than that of the old one.
     pub turned: bool,
 }
 
-pub(super) type Changes = BTreeMap<usize, Change>;
+pub(crate) type Changes = BTreeMap<usize, Change>;
 
 /// Where a point goes that belongs to these faces.
 fn guess(parts: &Parts, changes: &Changes, faces: &BTreeSet<usize>, p: Vec3) -> Vec3 {
@@ -66,7 +66,54 @@ fn guess(parts: &Parts, changes: &Changes, faces: &BTreeSet<usize>, p: Vec3) -> 
         .0
 }
 
-pub(super) fn tweak(parts: &Parts, changes: &Changes) -> Result<Parts> {
+/// Where a point goes that belongs to faces that change and to others that stay, when it stays on those: with the shortest
+/// steps along them to the new surfaces. Straight to a new surface it could come nearer to another part of the line where
+/// both surfaces meet. `None` where nothing stays, and where the steps lead nowhere.
+fn slid(parts: &Parts, changes: &Changes, faces: &BTreeSet<usize>, p: Vec3) -> Option<Vec3> {
+    /// So many steps at most, and so near is there.
+    const STEPS: usize = 40;
+    const THERE: f64 = 1e-10;
+    let (new, old): (Vec<usize>, Vec<usize>) = faces.iter().partition(|face| changes.contains_key(face));
+    if old.is_empty() || new.iter().any(|face| changes[face].way != Way::Onto) {
+        return None;
+    }
+    let mut at = p;
+    for step in 0..STEPS {
+        // Directions square to each other, and how far to go along each
+        let mut ways: Vec<(Vec3, f64)> = Vec::new();
+        let mut off: f64 = 0.0;
+        for face in new.iter().chain(&old) {
+            let surface = match changes.get(face) {
+                Some(change) => &change.surface,
+                None => &parts.faces.get(*face)?.as_ref()?.surface,
+            };
+            // On the axis of a round surface all its places are equally near: the one in front of the face counts
+            let from = if step == 0 { at + parts.outwards(*face, at)? * 1e-6 } else { at };
+            let foot = surface.nearest(from);
+            let normal = surface.normal(foot.u, foot.v)?;
+            let far = (surface.point(foot.u, foot.v) - at).dot(normal);
+            off = off.max(far.abs());
+            let (mut way, mut far) = (normal, far);
+            for (known, length) in &ways {
+                let share = normal.dot(*known);
+                way = way - *known * share;
+                far -= length * share;
+            }
+            let length = way.length();
+            // Two faces that go on into each other ask for the same
+            if length > 1e-4 {
+                ways.push((way * (1.0 / length), far / length));
+            }
+        }
+        if off <= THERE {
+            return Some(at);
+        }
+        at = ways.iter().fold(at, |at, (way, far)| at + *way * *far);
+    }
+    None
+}
+
+pub(crate) fn tweak(parts: &Parts, changes: &Changes) -> Result<Parts> {
     let mut own = parts.clone();
     for (number, change) in changes {
         let face = own.face_mut(*number)?;
@@ -85,7 +132,8 @@ pub(super) fn tweak(parts: &Parts, changes: &Changes) -> Result<Parts> {
     let touches = |faces: &BTreeSet<usize>| faces.iter().any(|face| changes.contains_key(face));
     let mut moved = BTreeSet::new();
     for (corner, faces) in at_corner.iter().filter(|(_, faces)| touches(faces)) {
-        let near = guess(parts, changes, faces, parts.corners[*corner]);
+        let from = parts.corners[*corner];
+        let near = slid(parts, changes, faces, from).unwrap_or_else(|| guess(parts, changes, faces, from));
         let mut surfaces = Vec::new();
         for face in faces {
             surfaces.push(&own.face(*face)?.surface);
@@ -105,7 +153,8 @@ pub(super) fn tweak(parts: &Parts, changes: &Changes) -> Result<Parts> {
         if touches(faces) {
             let ways: Vec<Option<&Way>> =
                 faces.iter().map(|face| changes.get(face).map(|change| &change.way)).collect();
-            let near = guess(parts, changes, faces, edge.near);
+            let near = slid(parts, changes, faces, edge.near);
+            let near = near.unwrap_or_else(|| guess(parts, changes, faces, edge.near));
             own.edges[*number].near = near;
             own.edges[*number].stale = true;
             // The curve goes along, so that its direction is still known where only one of the faces moves

@@ -148,7 +148,8 @@ pub struct Placed<'a> {
 
 impl Model {
     /// All bodies in place, root by root. `None` when there would be more than `limit`: a small file can describe a
-    /// product with a thousand parts of a thousand parts each.
+    /// product with a thousand parts of a thousand parts each. `None` also for a number of a product that does not exist,
+    /// and for a product inside itself.
     pub fn placed(&self, limit: usize) -> Option<Vec<Placed<'_>>> {
         let mut result = Vec::new();
         let mut steps = 0;
@@ -157,8 +158,12 @@ impl Model {
             waiting.push((root, Matrix::IDENTITY, Vec::new()));
         }
         while let Some((index, place, mut path)) = waiting.pop() {
-            let product = &self.products[index];
+            let product = self.products.get(index)?;
             path.push(&product.name);
+            // Names of products and of their uses take turns, so a longer way has a product twice.
+            if path.len() > 2 * self.products.len() {
+                return None;
+            }
             steps += 1 + product.bodies.len() + product.parts.len();
             if steps > limit {
                 return None;

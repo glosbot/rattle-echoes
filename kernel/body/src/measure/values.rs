@@ -126,7 +126,7 @@ pub fn values_between([one, two]: [(&Thing, &Matrix); 2]) -> Result<Vec<Value>> 
 
 fn keeps_size(place: &Matrix) -> Result<()> {
     let refused = || Error::refused("only things that keep their size are measured");
-    if place.even_scale() == Some(1.0) { Ok(()) } else { Err(refused()) }
+    if place.even_scale() == Some(1.0) && place.origin.is_finite() { Ok(()) } else { Err(refused()) }
 }
 
 fn of_face(patch: &Patch) -> Result<Vec<Value>> {

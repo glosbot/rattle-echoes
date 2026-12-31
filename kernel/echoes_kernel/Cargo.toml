@@ -19,3 +19,10 @@ body = { path = "../body" }
 sketch = { path = "../sketch" }
 feature = { path = "../feature" }
 io = { path = "../io" }
+mesh = { path = "../mesh" }
+lattice = { path = "../lattice" }
+inspect = { path = "../inspect" }
+drawing = { path = "../drawing" }
+sheet = { path = "../sheet" }
+form = { path = "../form" }
+history = { path = "../history" }

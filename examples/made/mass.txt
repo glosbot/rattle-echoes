@@ -13,15 +13,15 @@ NOTE  mass_flywheel | Mass in steel, kg 5.263066
 NOTE  mass_flywheel | Inertia about the shaft, kg cm² 426.380650 
 NOTE  mass_flywheel | The same by formula, kg cm² 426.390075 
 NOTE  mass_flywheel | Radius at which the mass could sit 90.007631 mm
-OK    mass_tumbler | Toy | result solid, 342801.662603 mm3, 26233.789663 mm2, 4 faces, 3 edges
+OK    mass_tumbler | Toy | result solid, 342801.662603 mm3, 26233.789664 mm2, 4 faces, 3 edges
 OK    mass_tumbler | Eyes | result solid, 390.864392 mm3, 325.720326 mm2, 2 faces, 0 edges
 OK    mass_tumbler | Nose | result solid, 310.339089 mm3, 221.670778 mm2, 1 faces, 0 edges
 OK    mass_tumbler | Scarf | result solid, 6091.257058 mm3, 3480.718319 mm2, 1 faces, 0 edges
-OK    mass_tumbler | Toy, cut open | result solid, 29038.043236 mm3, 25514.991848 mm2, 9 faces, 18 edges
+OK    mass_tumbler | Toy, cut open | result solid, 29038.043236 mm3, 25514.991849 mm2, 9 faces, 18 edges
 OK    mass_tumbler | Weight, cut open | result solid, 10139.385570 mm3, 3570.225422 mm2, 3 faces, 3 edges
 OK    mass_tumbler | Centre of mass | mark solid, 523.598776 mm3, 314.159265 mm2, 1 faces, 0 edges
 OK    mass_tumbler | Centre of the round bottom | mark solid, 148.785828 mm3, 375.985809 mm2, 3 faces, 2 edges
-OK    mass_tumbler | Tipped toy | result solid, 29038.043236 mm3, 25514.991848 mm2, 9 faces, 18 edges
+OK    mass_tumbler | Tipped toy | result solid, 29038.043236 mm3, 25514.991849 mm2, 9 faces, 18 edges
 OK    mass_tumbler | Tipped weight | result solid, 10139.385570 mm3, 3570.225422 mm2, 3 faces, 3 edges
 OK    mass_tumbler | Tipped: Centre of mass | mark solid, 523.598776 mm3, 314.159265 mm2, 1 faces, 0 edges
 OK    mass_tumbler | Tipped: Centre of the round bottom | mark solid, 148.785828 mm3, 375.985809 mm2, 3 faces, 2 edges
@@ -55,6 +55,30 @@ NOTE  mass_crankshaft | Centre of mass, above the shaft 0.000000 mm, expected 0.
 NOTE  mass_crankshaft | Mass in steel, kg 3.877303 
 NOTE  mass_crankshaft | In front: lean of the first main axis 0.000083 deg
 NOTE  mass_crankshaft | Behind: lean of the first main axis -8.115743 deg
+OK    mass_test_weights | Weight of 1 kg, cut open | result solid, 59523.809524 mm3, 10727.362618 mm2, 11 faces, 27 edges
+OK    mass_test_weights | Foot of the cut weight | result solid, 27462.929511 mm3, 8802.704463 mm2, 4 faces, 4 edges
+OK    mass_test_weights | Centre of mass | mark solid, 179.594380 mm3, 153.938040 mm2, 1 faces, 0 edges
+OK    mass_test_weights | Block | result solid, 465261.174127 mm3, 53823.491759 mm2, 18 faces, 24 edges
+OK    mass_test_weights | Weight 1, 1000 g | result solid, 119047.619048 mm3, 15418.189338 mm2, 10 faces, 9 edges
+OK    mass_test_weights | Weight 2, 500 g | result solid, 59523.809524 mm3, 9712.850649 mm2, 10 faces, 9 edges
+OK    mass_test_weights | Weight 3, 200 g | result solid, 23809.523810 mm3, 5272.946582 mm2, 10 faces, 9 edges
+OK    mass_test_weights | Weight 4, 200 g | result solid, 23809.523810 mm3, 5272.946582 mm2, 10 faces, 9 edges
+OK    mass_test_weights | Weight 5, 100 g | result solid, 11904.761905 mm3, 3321.748197 mm2, 10 faces, 9 edges
+OK    mass_test_weights | Weight 6, 50 g | result solid, 5952.380952 mm3, 2092.570238 mm2, 10 faces, 9 edges
+NOTE  mass_test_weights | Weight 1 1000.000000 g, expected 1000.000000
+NOTE  mass_test_weights | Moment of the largest about its axis, g mm² 315491.517935 
+NOTE  mass_test_weights | Its largest error, g mm² 0.000442 
+NOTE  mass_test_weights | Largest error of its mass, ng 29.795708 
+NOTE  mass_test_weights | Largest error of its centre, nm 0.002188 
+NOTE  mass_test_weights | Weight 2 500.000000 g, expected 500.000000
+NOTE  mass_test_weights | Weight 3 200.000000 g, expected 200.000000
+NOTE  mass_test_weights | Weight 4 200.000000 g, expected 200.000000
+NOTE  mass_test_weights | Weight 5 100.000000 g, expected 100.000000
+NOTE  mass_test_weights | Weight 6 50.000000 g, expected 50.000000
+NOTE  mass_test_weights | All weights together 2050.000000 g, expected 2050.000000
+NOTE  mass_test_weights | Largest error of that, ng 61.082868 
+NOTE  mass_test_weights | Their common centre above the table 49.109437 mm
 EQUAL   mass_crankshaft | 24 solids, 1475752.838334 mm3, 329537.613347 mm2
 EQUAL   mass_flywheel | 6 solids, 1456541.412800 mm3, 259545.128088 mm2
+EQUAL   mass_test_weights | 9 solids, 796295.532210 mm3, 114444.810426 mm2
 EQUAL   mass_tumbler | 10 solids, 649383.101867 mm3, 168008.461420 mm2

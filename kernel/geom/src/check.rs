@@ -9,6 +9,9 @@ use crate::{Curve, Frame, Segment, Surface};
 /// Axes may miss the length 1 and the right angle by this much: numbers that were written with seven digits do.
 const ROUNDED: f64 = 1e-6;
 
+/// A piece of a round curve goes around at most so often, as a helix does.
+const MOST_TURNS: f64 = 1e5;
+
 impl Frame {
     /// Says what is wrong with a frame: numbers that are none, axes that have not the length 1, are not at right angles
     /// to each other or are left-handed.
@@ -43,16 +46,26 @@ impl Surface {
 }
 
 impl Segment {
+    /// The same as `check`, as an error of the kernel: what the functions that return one ask first.
+    pub(crate) fn checked(&self) -> num::Result<()> {
+        self.check().map_err(num::Error::refused)
+    }
+
     /// Says what is wrong with a piece of a curve: an end that is no number, its frame, or a radius that is not above 0.
     pub fn check(&self) -> Result<(), &'static str> {
         if !(self.start.is_finite() && self.end.is_finite()) {
             return Err("an end of a curve is infinite or not a number");
+        }
+        let round = matches!(self.curve, Curve::Circle { .. } | Curve::Ellipse { .. });
+        if round && (self.end - self.start).abs() > MOST_TURNS * std::f64::consts::TAU {
+            return Err("a piece of a circle or an ellipse with more than 100000 turns");
         }
         match &self.curve {
             Curve::Line { origin, direction } if origin.is_finite() && direction.is_finite() => Ok(()),
             Curve::Line { .. } => Err("a part of a line is infinite or not a number"),
             Curve::Circle { frame, radius } => frame.check().and_then(|()| sizes(&[*radius], &[])),
             Curve::Ellipse { frame, major, minor } => frame.check().and_then(|()| sizes(&[*major, *minor], &[])),
+            Curve::Spline(_) if self.start == self.end => Err("a piece of a spline without a length"),
             Curve::Spline(spline) => spline.check(),
         }
     }

@@ -427,3 +427,26 @@ fn far_away_and_very_different_sizes() {
         assert!((found - expected).abs() < 1e-5 * expected, "{found} instead of {expected}");
     }
 }
+
+/// A spline can be straight. Then the outline around it is that of a line, with all three kinds of ends.
+#[test]
+fn a_straight_spline_is_a_line() {
+    let (long, wide) = (44.0, 9.0);
+    for (from, angle) in [(p(0.0, -22.0), PI / 2.0), (p(3.0, 4.0), 0.0), (p(-7.0, 130.0), 0.7), (p(1.0, 2.0), 3.9)] {
+        let way = p(angle.cos(), angle.sin());
+        for stops in [vec![0.0, 0.25, 0.75, 1.0], vec![0.0, 1.0], vec![0.0, 0.1, 0.35, 0.4, 0.8, 1.0]] {
+            let places: Vec<Vec3> = stops.iter().map(|&stop| from + way * (stop * long)).collect();
+            let more = [(Ends::Flat, 0.0), (Ends::Round, PI * wide * wide / 4.0), (Ends::Square, wide * wide)];
+            for (ends, more) in more {
+                for distances in [[wide / 2.0; 2], [2.0, 7.0]] {
+                    let mut drawing = Drawing::default();
+                    let curve = fitted(&mut drawing, &places, false);
+                    let beside = from + p(-way.y, way.x) * 60.0;
+                    let new = outline_around(&mut drawing, &[curve], beside, distances, Corners::Round, ends).unwrap();
+                    let (size, exact) = (size(&drawing, &new), long * wide + more);
+                    assert!((size - exact).abs() < 1e-7 * exact, "{angle} {stops:?} {ends:?}: {size} for {exact}");
+                }
+            }
+        }
+    }
+}

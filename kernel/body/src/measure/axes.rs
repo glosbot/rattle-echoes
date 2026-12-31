@@ -7,7 +7,7 @@ use num::Vec3;
 
 /// A symmetric 3 x 3 matrix.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
-pub(super) struct Symmetric {
+pub(crate) struct Symmetric {
     pub xx: f64,
     pub yy: f64,
     pub zz: f64,
@@ -25,6 +25,17 @@ impl Symmetric {
         self.xy += weight * v.x * v.y;
         self.yz += weight * v.y * v.z;
         self.zx += weight * v.z * v.x;
+    }
+
+    /// Adds another one.
+    pub fn join(&mut self, other: &Symmetric) {
+        let Symmetric { xx, yy, zz, xy, yz, zx } = other;
+        self.xx += xx;
+        self.yy += yy;
+        self.zz += zz;
+        self.xy += xy;
+        self.yz += yz;
+        self.zx += zx;
     }
 
     /// The three axes at right angles to each other along which the matrix only stretches, with the factors,

@@ -58,7 +58,11 @@ def texts():
         data, place = file.read_bytes(), file.relative_to(TOP).as_posix()
         if b'\0' in data or 'third_party' in file.parts:
             continue
-        text = data.decode('utf-8')
+        try:
+            text = data.decode('latin-1' if file.suffix == '.dxf' else 'utf-8')    # DXF before 2007 knows no UTF-8
+        except UnicodeDecodeError:
+            yield f'{place}: is not UTF-8'
+            continue
         for number, line in enumerate(text.splitlines(), 1):
             for what, pattern in PRIVATE.items():
                 if (found := re.search(pattern, line)) and found.group() not in ADDRESSES:

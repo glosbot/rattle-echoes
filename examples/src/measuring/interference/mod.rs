@@ -14,7 +14,8 @@ use echoes_kernel::{
 };
 
 pub(super) const ABOUT: &str = "Tells whether two bodies want to be in the same place, and gives the room that both of them \
-                                take, as a body with its volume. Bodies that only touch share nothing.";
+                                take, as a body with its volume. Bodies that only touch share nothing. \
+                                A whole list of parts can be asked at once.";
 
 pub(super) const EXAMPLES: &[Example] = &[tight_bearing::EXAMPLE, gears::EXAMPLE, plant_room::EXAMPLE];
 

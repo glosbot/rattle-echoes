@@ -4,10 +4,13 @@
 # The geometry kernel. It stands alone: nothing in here may need anything outside of this folder (see CONTRIBUTING.md).
 [workspace]
 resolver = "2"
-members = ["num", "geom", "area2d", "body", "sketch", "feature", "io", "echoes_kernel"]
+members = [
+    "num", "geom", "area2d", "body", "sketch", "feature", "io", "mesh", "lattice", "inspect", "drawing", "sheet", "form",
+    "history", "echoes_kernel",
+]
 
 [workspace.package]
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 publish = false
 license = "PolyForm-Noncommercial-1.0.0"

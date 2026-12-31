@@ -12,6 +12,7 @@ mod enclosed;
 mod finder;
 mod flat;
 mod groups;
+mod hull;
 mod join;
 mod knots;
 mod lines;
@@ -27,6 +28,7 @@ mod triangulate;
 
 pub use corners::{OPEN, closed};
 pub use enclosed::{Area, Border, enclosed};
+pub use hull::{BRIDGE, hull, minkowski};
 pub use join::{common, cut, join};
 pub use knots::{check_area, check_lines};
 pub use lines::area_of;

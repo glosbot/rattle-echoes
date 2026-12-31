@@ -62,6 +62,31 @@ NOTE  box_around_crate_of_parts | Width of all parts together 268.000000 mm, exp
 NOTE  box_around_crate_of_parts | Depth of all parts together 151.000000 mm, expected 151.000000
 NOTE  box_around_crate_of_parts | Inside width of the crate 288.000000 mm
 NOTE  box_around_crate_of_parts | Inside depth of the crate 171.000000 mm
+OK    box_around_packed_lever | Casting as drawn | before solid, 69034.281232 mm3, 21326.935440 mm2, 28 faces, 60 edges
+OK    box_around_packed_lever | Casting | result solid, 69034.281232 mm3, 21326.935440 mm2, 28 faces, 60 edges
+OK    box_around_packed_lever | Upright box | mark solid, 2929.463601 mm3, 8354.216004 mm2, 30 faces, 72 edges
+OK    box_around_packed_lever | Packing case | result solid, 103325.741278 mm3, 54071.039152 mm2, 11 faces, 24 edges
+NOTE  box_around_packed_lever | Volume of the upright box 1309.764542 cm³
+NOTE  box_around_packed_lever | Longest side 211.408873 mm
+NOTE  box_around_packed_lever | Middle side 69.612191 mm
+NOTE  box_around_packed_lever | Shortest side, the height of the hub 26.000000 mm, expected 26.000000
+NOTE  box_around_packed_lever | Volume of the smallest box 382.632507 cm³
+NOTE  box_around_packed_lever | The upright box is this many times larger 3.423035 
+NOTE  box_around_packed_lever | The exact faces along the same axes give the length again 211.408873 mm, expected 211.408873
+OK    box_around_crank_throw | Crank | result solid, 165779.034279 mm3, 27827.821404 mm2, 17 faces, 30 edges
+OK    box_around_crank_throw | Smallest box | mark solid, 1008.000000 mm3, 4024.000000 mm2, 30 faces, 72 edges
+OK    box_around_crank_throw | Bar it is turned from | result solid, 791.153081 mm3, 3170.895508 mm2, 14 faces, 8 edges
+OK    box_around_crank_throw | Ball, across x | result solid, 199.297463 mm3, 996.487315 mm2, 1 faces, 0 edges
+OK    box_around_crank_throw | Ball, across y | result solid, 199.297463 mm3, 996.487315 mm2, 1 faces, 0 edges
+OK    box_around_crank_throw | Ball, across z | result solid, 199.297463 mm3, 996.487315 mm2, 1 faces, 0 edges
+NOTE  box_around_crank_throw | Length of the box 118.000000 mm, expected 118.000000
+NOTE  box_around_crank_throw | Its second side 84.000000 mm, expected 84.000000
+NOTE  box_around_crank_throw | Its third side, the width of a web 48.000000 mm, expected 48.000000
+NOTE  box_around_crank_throw | Radius of the thinnest bar 42.000000 mm, expected 42.000000
+NOTE  box_around_crank_throw | Length of the bar 118.000000 mm, expected 118.000000
+NOTE  box_around_crank_throw | Radius of the smallest ball 62.503296 mm
 EQUAL   box_around_bracket | 3 solids, 194856.635892 mm3, 78769.021028 mm2
+EQUAL   box_around_crank_throw | 10 solids, 167168.079753 mm3, 33988.178853 mm2
 EQUAL   box_around_crate_of_parts | 9 solids, 592166.982190 mm3, 247662.371220 mm2
+EQUAL   box_around_packed_lever | 2 solids, 172360.022512 mm3, 75397.974592 mm2
 EQUAL   box_around_ring | 10 solids, 62366.930800 mm3, 45938.608492 mm2

@@ -4,7 +4,12 @@
 //! A body and the exact surfaces it lies on.
 
 use crate::Mesh;
+use crate::known::Known;
 use geom::{Segment, Surface};
+use std::collections::BTreeMap;
+
+/// From so many surfaces on it is quicker to sort the table first than to go through all of it for each of them.
+const MANY: usize = 16;
 
 /// A solid or a surface body.
 #[derive(Clone, Debug, PartialEq)]
@@ -50,14 +55,64 @@ impl Shapes {
     /// which the surfaces came which of them are one; otherwise the order decides about the numbers and about the last
     /// digits of what is stored, and about nothing else.
     pub fn number(&mut self, surface: Surface) -> u32 {
-        let surface = surface.plain();
+        self.enter(surface.plain(), None)
+    }
+
+    /// The numbers of many surfaces, the same as from `number` for one after the other. Its time grows with the length of
+    /// the table and of the list, and not with one times the other.
+    pub fn numbers(&mut self, surfaces: impl IntoIterator<Item = Surface>) -> Vec<u32> {
+        let surfaces: Vec<Surface> = surfaces.into_iter().collect();
+        if surfaces.len() < MANY {
+            return surfaces.into_iter().map(|surface| self.number(surface)).collect();
+        }
+        let mut known = Known::default();
+        for (number, surface) in (0..).zip(&self.surfaces) {
+            known.add(surface, number);
+        }
+        let mut numbers = Vec::with_capacity(surfaces.len());
+        for surface in surfaces {
+            let (surface, before) = (surface.plain(), self.surfaces.len());
+            let number = self.enter(surface, Some(&known));
+            if self.surfaces.len() > before {
+                known.add(&self.surfaces[before], number);
+            }
+            numbers.push(number);
+        }
+        numbers
+    }
+
+    /// Keeps borders, each once. Its time grows with the number of all borders, and not with its square.
+    pub fn store(&mut self, borders: impl IntoIterator<Item = Border>) {
+        let mut borders = borders.into_iter().peekable();
+        if borders.peek().is_none() {
+            return;
+        }
+        let mut beside: BTreeMap<[u32; 2], Vec<usize>> = BTreeMap::new();
+        for (place, border) in self.borders.iter().enumerate() {
+            beside.entry(border.surfaces).or_default().push(place);
+        }
+        for border in borders {
+            let own = beside.entry(border.surfaces).or_default();
+            if !own.iter().any(|&place| self.borders[place] == border) {
+                own.push(self.borders.len());
+                self.borders.push(border);
+            }
+        }
+    }
+
+    /// The place of a surface that is plain already, a new one if no entry is the same. `known` says which ones to ask.
+    fn enter(&mut self, surface: Surface, known: Option<&Known>) -> u32 {
         let mut nearest: Option<(f64, usize)> = None;
-        for (number, known) in self.surfaces.iter().enumerate() {
-            if let Some(gap) = known.same(&surface)
+        let mut ask = |number: usize| {
+            if let Some(gap) = self.surfaces[number].same(&surface)
                 && nearest.is_none_or(|(least, _)| gap < least)
             {
                 nearest = Some((gap, number));
             }
+        };
+        match known.and_then(|known| known.like(&surface)) {
+            Some(few) => few.into_iter().for_each(|number| ask(number as usize)),
+            None => (0..self.surfaces.len()).for_each(ask),
         }
         let number = nearest.map(|(_, number)| number).unwrap_or_else(|| {
             self.surfaces.push(surface);

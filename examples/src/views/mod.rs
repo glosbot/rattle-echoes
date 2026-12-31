@@ -3,6 +3,7 @@
 
 //! Views and drawings. The examples lie in the folders of the operations.
 
+mod hidden_lines;
 mod section_view;
 mod silhouette;
 mod wire_projection;
@@ -17,14 +18,15 @@ pub(crate) const GROUP: Group = Group {
             id: "hidden_lines",
             folder: "hidden_lines",
             name: "View with hidden lines",
-            about: "",
-            built: &[],
-            missing: &[
+            about: hidden_lines::ABOUT,
+            built: &[
                 "visible and hidden edges of a body from any direction, as exact curves",
                 "outlines of round faces (silhouettes)",
                 "quick version on triangles",
+                "sections with hatching: whole, half, stepped, turned, broken out",
             ],
-            examples: &[],
+            missing: &[],
+            examples: hidden_lines::EXAMPLES,
         },
         Operation {
             id: "silhouette",

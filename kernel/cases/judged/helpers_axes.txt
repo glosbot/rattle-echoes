@@ -1,0 +1,512 @@
+# Written by judges/judge.py on 2026-12-30. Do not change it by hand.
+operation helpers_axes
+about Helping axes: of round faces and edges, where two planes meet, through two points, square to a round face.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case cylinder_upright
+why The axis of a cylinder along z through the origin.
+param what surface
+param surface cylinder
+param height 20.0
+param origin 0.0 0.0 0.0
+param z 0.0 0.0 1.0
+param x 1.0 0.0 0.0
+param radius 4.0
+kind numbers
+cannot openscad OpenSCAD has no helping axes
+value opencascade dx 0 0.0
+value opencascade dy 0 0.0
+value opencascade dz 0 1.0
+value opencascade px 0 0.0
+value opencascade py 0 0.0
+value opencascade pz 0 0.0
+value formula dx 0 0.0
+value formula dy 0 0.0
+value formula dz 0 1.0
+value formula px 0 0.0
+value formula py 0 0.0
+value formula pz 0 0.0
+end
+case cylinder_aslant
+why The axis of a cylinder moved aslant.
+param what surface
+param surface cylinder
+param height 20.0
+param origin 5.0 -3.0 2.0
+param z 1.0 2.0 2.0
+param x 2.0 -2.0 1.0
+param radius 4.0
+kind numbers
+cannot openscad OpenSCAD has no helping axes
+value opencascade dx 0 0.33333333333333337
+value opencascade dy 0 0.6666666666666667
+value opencascade dz 0 0.6666666666666667
+value opencascade px 0 4.666666666666667
+value opencascade py 0 -3.666666666666667
+value opencascade pz 0 1.333333333333333
+value formula dx 0 0.3333333333333333
+value formula dy 0 0.6666666666666666
+value formula dz 0 0.6666666666666666
+value formula px 0 4.666666666666667
+value formula py 0 -3.6666666666666665
+value formula pz 0 1.3333333333333335
+end
+case cylinder_far
+why A cylinder 5 m away, whose axis passes far from the origin.
+param what surface
+param surface cylinder
+param height 20.0
+param origin 5000.0 -4000.0 3000.0
+param z -3.0 1.0 2.0
+param x 1.0 1.0 1.0
+param radius 4.0
+kind numbers
+cannot openscad OpenSCAD has no helping axes
+value opencascade dx 0 0.8017837257372732
+value opencascade dy 0 -0.2672612419124244
+value opencascade dz 0 -0.5345224838248488
+value opencascade px 0 2214.285714285714
+value opencascade py 0 -3071.4285714285716
+value opencascade pz 0 4857.142857142857
+value formula dx 0 0.8017837257372732
+value formula dy 0 -0.2672612419124244
+value formula dz 0 -0.5345224838248488
+value formula px 0 2214.285714285714
+value formula py 0 -3071.4285714285716
+value formula pz 0 4857.142857142857
+end
+case cone_widening
+why The axis of a widening cone.
+param what surface
+param surface cone
+param height 20.0
+param origin 5.0 -3.0 2.0
+param z 1.0 2.0 2.0
+param x 2.0 -2.0 1.0
+param radius 3.0
+param half 20.0
+kind numbers
+cannot openscad OpenSCAD has no helping axes
+value opencascade dx 0 0.33333333333333337
+value opencascade dy 0 0.6666666666666667
+value opencascade dz 0 0.6666666666666667
+value opencascade px 0 4.666666666666667
+value opencascade py 0 -3.666666666666667
+value opencascade pz 0 1.333333333333333
+value formula dx 0 0.3333333333333333
+value formula dy 0 0.6666666666666666
+value formula dz 0 0.6666666666666666
+value formula px 0 4.666666666666667
+value formula py 0 -3.6666666666666665
+value formula pz 0 1.3333333333333335
+end
+case cone_narrowing
+why A narrowing cone has the same axis.
+param what surface
+param surface cone
+param height 20.0
+param origin 5.0 -3.0 2.0
+param z 1.0 2.0 2.0
+param x 2.0 -2.0 1.0
+param radius 9.0
+param half -15.0
+kind numbers
+cannot openscad OpenSCAD has no helping axes
+value opencascade dx 0 0.33333333333333337
+value opencascade dy 0 0.6666666666666667
+value opencascade dz 0 0.6666666666666667
+value opencascade px 0 4.666666666666667
+value opencascade py 0 -3.666666666666667
+value opencascade pz 0 1.333333333333333
+value formula dx 0 0.3333333333333333
+value formula dy 0 0.6666666666666666
+value formula dz 0 0.6666666666666666
+value formula px 0 4.666666666666667
+value formula py 0 -3.6666666666666665
+value formula pz 0 1.3333333333333335
+end
+case ring_aslant
+why The axis of a ring runs through its middle, square to it.
+param what surface
+param surface ring
+param height 20.0
+param origin 5.0 -3.0 2.0
+param z 1.0 2.0 2.0
+param x 2.0 -2.0 1.0
+param major 15.0
+param minor 4.0
+kind numbers
+cannot openscad OpenSCAD has no helping axes
+value opencascade dx 0 0.33333333333333337
+value opencascade dy 0 0.6666666666666667
+value opencascade dz 0 0.6666666666666667
+value opencascade px 0 4.666666666666667
+value opencascade py 0 -3.666666666666667
+value opencascade pz 0 1.333333333333333
+value formula dx 0 0.3333333333333333
+value formula dy 0 0.6666666666666666
+value formula dz 0 0.6666666666666666
+value formula px 0 4.666666666666667
+value formula py 0 -3.6666666666666665
+value formula pz 0 1.3333333333333335
+end
+case ring_far
+why A ring 5 m away.
+param what surface
+param surface ring
+param height 20.0
+param origin 5000.0 -4000.0 3000.0
+param z -3.0 1.0 2.0
+param x 1.0 1.0 1.0
+param major 15.0
+param minor 4.0
+kind numbers
+cannot openscad OpenSCAD has no helping axes
+value opencascade dx 0 0.8017837257372732
+value opencascade dy 0 -0.2672612419124244
+value opencascade dz 0 -0.5345224838248488
+value opencascade px 0 2214.285714285714
+value opencascade py 0 -3071.4285714285716
+value opencascade pz 0 4857.142857142857
+value formula dx 0 0.8017837257372732
+value formula dy 0 -0.2672612419124244
+value formula dz 0 -0.5345224838248488
+value formula px 0 2214.285714285714
+value formula py 0 -3071.4285714285716
+value formula pz 0 4857.142857142857
+end
+case circle_edge
+why The axis of a full circle edge.
+param what curve
+param curve circle
+param span 0.0 360.0
+param origin 5.0 -3.0 2.0
+param z 1.0 2.0 2.0
+param x 2.0 -2.0 1.0
+param radius 6.0
+kind numbers
+cannot openscad OpenSCAD has no helping axes
+value opencascade dx 0 0.33333333333333337
+value opencascade dy 0 0.6666666666666667
+value opencascade dz 0 0.6666666666666667
+value opencascade px 0 4.666666666666667
+value opencascade py 0 -3.666666666666667
+value opencascade pz 0 1.333333333333333
+value formula dx 0 0.3333333333333333
+value formula dy 0 0.6666666666666666
+value formula dz 0 0.6666666666666666
+value formula px 0 4.666666666666667
+value formula py 0 -3.6666666666666665
+value formula pz 0 1.3333333333333335
+end
+case arc_edge
+why A short arc has its axis through a centre outside of it.
+param what curve
+param curve circle
+param span 20 50
+param origin 5.0 -3.0 2.0
+param z 1.0 2.0 2.0
+param x 2.0 -2.0 1.0
+param radius 6.0
+kind numbers
+cannot openscad OpenSCAD has no helping axes
+value opencascade dx 0 0.33333333333333337
+value opencascade dy 0 0.6666666666666667
+value opencascade dz 0 0.6666666666666667
+value opencascade px 0 4.666666666666667
+value opencascade py 0 -3.666666666666667
+value opencascade pz 0 1.333333333333333
+value formula dx 0 0.3333333333333333
+value formula dy 0 0.6666666666666666
+value formula dz 0 0.6666666666666666
+value formula px 0 4.666666666666667
+value formula py 0 -3.6666666666666665
+value formula pz 0 1.3333333333333335
+end
+case ellipse_edge
+why The axis of an ellipse edge.
+param what curve
+param curve ellipse
+param span 0.0 360.0
+param origin 5.0 -3.0 2.0
+param z 1.0 2.0 2.0
+param x 2.0 -2.0 1.0
+param radius 8.0
+param minor 3.0
+kind numbers
+cannot openscad OpenSCAD has no helping axes
+value opencascade dx 0 0.33333333333333337
+value opencascade dy 0 0.6666666666666667
+value opencascade dz 0 0.6666666666666667
+value opencascade px 0 4.666666666666667
+value opencascade py 0 -3.666666666666667
+value opencascade pz 0 1.333333333333333
+value formula dx 0 0.3333333333333333
+value formula dy 0 0.6666666666666666
+value formula dz 0 0.6666666666666666
+value formula px 0 4.666666666666667
+value formula py 0 -3.6666666666666665
+value formula pz 0 1.3333333333333335
+end
+case two_planes_square
+why The line of two square planes.
+param what planes
+param one 1.0 2.0 3.0 1.0 0.0 0.0
+param other 4.0 5.0 6.0 0.0 1.0 0.0
+kind numbers
+cannot openscad OpenSCAD has no helping axes
+value opencascade dx 0 0.0
+value opencascade dy 0 0.0
+value opencascade dz 0 1.0
+value opencascade px 0 1.0
+value opencascade py 0 5.0
+value opencascade pz 0 0.0
+value formula dx 0 0.0
+value formula dy 0 0.0
+value formula dz 0 1.0
+value formula px 0 1.0
+value formula py 0 5.0
+value formula pz 0 0.0
+end
+case two_planes_aslant
+why The line of two planes at an angle, aslant.
+param what planes
+param one 1.0 2.0 3.0 1.0 2.0 2.0
+param other 7.0 -1.0 4.0 2.0 -1.0 3.0
+kind numbers
+cannot openscad OpenSCAD has no helping axes
+value opencascade dx 0 0.8432740427115678
+value opencascade dy 0 0.10540925533894596
+value opencascade dz 0 -0.5270462766947299
+value opencascade px 0 3.844444444444445
+value opencascade py 0 -2.144444444444445
+value opencascade pz 0 5.722222222222222
+value formula dx 0 0.8432740427115678
+value formula dy 0 0.10540925533894596
+value formula dz 0 -0.5270462766947299
+value formula px 0 3.8444444444444446
+value formula py 0 -2.144444444444445
+value formula pz 0 5.722222222222222
+end
+case two_planes_far
+why Two planes whose line lies 5 m away.
+param what planes
+param one 5000.0 5000.0 1.0 1.0 1.0 0.0
+param other 5000.0 0.0 5000.0 1.0 0.0 1.0
+kind numbers
+cannot openscad OpenSCAD has no helping axes
+value opencascade dx 0 0.5773502691896258
+value opencascade dy 0 -0.5773502691896258
+value opencascade dz 0 -0.5773502691896258
+value opencascade px 0 6666.666666666666
+value opencascade py 0 3333.3333333333335
+value opencascade pz 0 3333.333333333333
+value formula dx 0 0.5773502691896258
+value formula dy 0 -0.5773502691896258
+value formula dz 0 -0.5773502691896258
+value formula px 0 6666.666666666666
+value formula py 0 3333.3333333333335
+value formula pz 0 3333.3333333333326
+end
+case two_planes_narrow
+why Two planes at 1 degree.
+param what planes
+param one 0.0 0.0 5.0 0.0 0.0 1.0
+param other 0.0 0.0 6.0 0.0 0.01745240643728351 0.9998476951563913
+kind numbers
+cannot openscad OpenSCAD has no helping axes
+value opencascade dx 0 1.0
+value opencascade dy 0 -0.0
+value opencascade dz 0 -0.0
+value opencascade px 0 0.0
+value opencascade py 0 57.28996163077291
+value opencascade pz 0 4.999999999999883
+value formula dx 0 1.0
+value formula dy 0 -0.0
+value formula dz 0 -0.0
+value formula px 0 -0.0
+value formula py 0 57.28996163075946
+value formula pz 0 5.0
+end
+case two_points
+why The line through two points.
+param what points
+param start 1.0 2.0 3.0
+param to 4.0 6.0 -9.0
+kind numbers
+cannot openscad OpenSCAD has no helping axes
+value opencascade dx 0 0.23076923076923078
+value opencascade dy 0 0.3076923076923077
+value opencascade dz 0 -0.9230769230769231
+value opencascade px 0 1.4437869822485208
+value opencascade py 0 2.591715976331361
+value opencascade pz 0 1.224852071005917
+value formula dx 0 0.23076923076923078
+value formula dy 0 0.3076923076923077
+value formula dz 0 -0.9230769230769231
+value formula px 0 1.4437869822485208
+value formula py 0 2.591715976331361
+value formula pz 0 1.224852071005917
+end
+case two_points_far
+why Two points 5 m away, close together.
+param what points
+param start 5000.0 5000.0 5000.0
+param to 5000.1 5000.0 5000.2
+kind numbers
+cannot openscad OpenSCAD has no helping axes
+value opencascade dx 0 0.4472135955015849
+value opencascade dy 0 0.0
+value opencascade dz 0 0.8944271909991024
+value opencascade px 0 1999.999999987267
+value opencascade py 0 5000.0
+value opencascade pz 0 -999.999999998181
+value formula dx 0 0.4472135955015849
+value formula dy 0 0.0
+value formula dz 0 0.8944271909991024
+value formula px 0 1999.999999987267
+value formula py 0 5000.0
+value formula pz 0 -999.999999998181
+end
+case square_to_cylinder
+why The line square to a cylinder wall near a point outside.
+param what square
+param surface cylinder
+param height 20.0
+param at 17.0 9.0 4.0
+param origin 5.0 -3.0 2.0
+param z 1.0 2.0 2.0
+param x 2.0 -2.0 1.0
+param radius 7.0
+kind numbers
+cannot openscad OpenSCAD has no helping axes
+value opencascade dx 0 0.7069539097587126
+value opencascade dy 0 0.2910986687241759
+value opencascade dz 0 -0.6445756236035323
+value opencascade px 0 8.474275832252488
+value opencascade py 0 5.489407695633377
+value opencascade pz 0 11.773454388240381
+value formula dx 0 0.7069539097587128
+value formula dy 0 0.2910986687241758
+value formula dz 0 -0.6445756236035323
+value formula px 0 8.474275832252486
+value formula py 0 5.4894076956333775
+value formula pz 0 11.773454388240381
+end
+case square_to_cone
+why The line square to a cone wall.
+param what square
+param surface cone
+param height 20.0
+param at 17.0 9.0 4.0
+param origin 5.0 -3.0 2.0
+param z 1.0 2.0 2.0
+param x 2.0 -2.0 1.0
+param radius 8.0
+param half 17.0
+kind numbers
+cannot openscad OpenSCAD has no helping axes
+value opencascade dx 0 0.5786061512413406
+value opencascade dy 0 0.08346457154027963
+value opencascade dz 0 -0.8113252042450552
+value opencascade px 0 12.75176665447455
+value opencascade py 0 8.387187683320157
+value opencascade pz 0 9.956899661962705
+value formula dx 0 0.5786061512413406
+value formula dy 0 0.08346457154027956
+value formula dz 0 -0.8113252042450552
+value formula px 0 12.751766654474551
+value formula py 0 8.38718768332016
+value formula pz 0 9.956899661962707
+end
+case square_to_ball
+why Square to a ball: the line goes through the centre.
+param what square
+param surface ball
+param height 20.0
+param at 13.0 -5.0 8.0
+param origin 5.0 -3.0 2.0
+param z 1.0 2.0 2.0
+param x 2.0 -2.0 1.0
+param radius 9.0
+kind numbers
+cannot openscad OpenSCAD has no helping axes
+value opencascade dx 0 0.7844645405527361
+value opencascade dy 0 -0.1961161351381839
+value opencascade dz 0 0.5883484054145522
+value opencascade px 0 0.5384615384615383
+value opencascade py 0 -1.8846153846153855
+value opencascade pz 0 -1.3461538461538467
+value formula dx 0 0.7844645405527362
+value formula dy 0 -0.19611613513818404
+value formula dz 0 0.5883484054145521
+value formula px 0 0.5384615384615383
+value formula py 0 -1.8846153846153846
+value formula pz 0 -1.3461538461538463
+end
+case square_to_ring
+why Square to a ring: the line goes through the middle of the tube.
+param what square
+param surface ring
+param height 20.0
+param at 30.0 10.0 3.0
+param origin 5.0 -3.0 2.0
+param z 1.0 2.0 2.0
+param x 2.0 -2.0 1.0
+param major 20.0
+param minor 6.0
+kind numbers
+cannot openscad OpenSCAD has no helping axes
+value opencascade dx 0 0.4278797813605568
+value opencascade dy 0 0.668719080831067
+value opencascade dz 0 0.6080573029207815
+value opencascade px 0 20.865726762623666
+value opencascade py 0 -4.275651875709762
+value opencascade pz 0 -9.980659032776927
+value formula dx 0 0.42787978136055677
+value formula dy 0 0.668719080831067
+value formula dz 0 0.6080573029207816
+value formula px 0 20.86572676262367
+value formula py 0 -4.275651875709761
+value formula pz 0 -9.980659032776927
+end
+case flat_face
+why A flat face has no axis.
+param what surface
+param surface flat
+param height 20.0
+param origin 5.0 -3.0 2.0
+param z 1.0 2.0 2.0
+param x 2.0 -2.0 1.0
+param radius 4.0
+kind refused
+refused Standard_NoSuchObject: no axis
+end
+case ball_face
+why A ball turns around every line through its centre: none is its own.
+param what surface
+param surface ball
+param height 20.0
+param origin 5.0 -3.0 2.0
+param z 1.0 2.0 2.0
+param x 2.0 -2.0 1.0
+param radius 4.0
+kind refused
+refused Standard_NoSuchObject: no axis
+end
+case two_planes_parallel
+why Parallel planes share no line.
+param what planes
+param one 0.0 0.0 0.0 0.0 0.0 1.0
+param other 0.0 0.0 4.0 0.0 0.0 1.0
+kind refused
+refused the planes share no single line
+end
+case two_points_same
+why One point twice gives no axis.
+param what points
+param start 3.0 4.0 5.0
+param to 3.0 4.0 5.0
+kind refused
+refused two points in one place give no line
+end

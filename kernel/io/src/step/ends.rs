@@ -12,7 +12,7 @@
 use super::scene::Pieces;
 use super::start::turned;
 use crate::exact::{Body, Loop, Product};
-use geom::{Curve, Segment, Spline, Surface};
+use geom::{Curve, Finder, Foot, Segment, Spline, SplineSurface, Surface};
 use num::Vec3;
 use std::f64::consts::TAU;
 use std::sync::Arc;
@@ -25,8 +25,16 @@ const ROUNDING: f64 = 1e-12;
 const ROUND: f64 = 1e-5;
 /// A spline bends over so many times the length of its gap.
 const SLOPE: f64 = 200.0;
-/// No file says that it is less exact than this, in millimetres. It is what the files of other programs say.
-const LEAST: f64 = 0.01;
+/// The largest gap that the car industry allows for design data, in millimetres, and what the files of other programs say.
+pub const LEAST: f64 = 0.01;
+/// A body with a larger gap is not written, in millimetres. Parts from other programs can have more than `LEAST`, and other
+/// programs begin to refuse them here.
+pub const MOST: f64 = 0.02;
+/// An edge is held against its faces at so many places at most, and a line or an arc at this many.
+const PLACES: usize = 400;
+const FEW: usize = 16;
+/// A walk along a spline surface that comes this close has found the place; otherwise the whole surface is searched.
+const FOUND: f64 = 1e-6;
 
 /// Moves the ends of curves into the corners. Returns how far the farthest one was from its corner, and where that is.
 pub fn meet(pieces: &mut Pieces) -> (f64, Vec3) {
@@ -152,26 +160,44 @@ fn pushed(segment: &Segment, off: [Vec3; 2]) -> Option<Segment> {
 }
 
 /// The largest distance of an edge from its corners and from its faces in millimetres, as 1, 2 or 5 of a decimal place
-/// from 1e-6 to 0.01.
-pub fn accuracy(product: &Product) -> f64 {
-    let far = product.bodies.iter().map(|body| largest(body).0).fold(0.0, f64::max);
+/// from 1e-6 to 0.02. When it is larger than that: how large, and where.
+pub fn accuracy(product: &Product) -> Result<f64, (f64, Vec3)> {
+    let (far, place) = farthest(&product.bodies);
     let steps = [1e-6, 1e-5, 1e-4, 1e-3].into_iter().flat_map(|place| [1.0, 2.0, 5.0].map(|times| times * place));
-    steps.chain([LEAST]).find(|step| far <= *step).unwrap_or(LEAST)
+    steps.chain([LEAST, MOST]).find(|step| far <= *step).ok_or((far, place))
+}
+
+/// What is wrong with a body that has this gap here.
+pub fn too_far(gap: f64, p: Vec3) -> String {
+    let place = if p == Vec3::ZERO { String::new() } else { format!(" at {:.4}, {:.4}, {:.4}", p.x, p.y, p.z) };
+    format!("an edge is {gap:.4} mm beside its corner or its face{place}, and a file may have gaps up to {MOST} mm")
+}
+
+/// What a note says about a gap that is written, but larger than it should be.
+pub fn above(gap: f64) -> String {
+    if gap > LEAST { format!(", more than the {LEAST} mm that the car industry allows") } else { String::new() }
+}
+
+/// The largest gap of several bodies, and where that is.
+pub fn farthest(bodies: &[Body]) -> (f64, Vec3) {
+    let all = bodies.iter().map(largest);
+    all.fold((0.0, Vec3::ZERO), |most, next| if next.0 > most.0 || next.0.is_nan() { next } else { most })
 }
 
 /// How far the edges of a body are from their corners and from their faces at most, and where that is.
 pub fn largest(body: &Body) -> (f64, Vec3) {
     let mut most = (body.gap, Vec3::ZERO);
+    let mut lines: Vec<Option<Vec<Vec3>>> = vec![None; body.edges.len()];
     for face in &body.faces {
-        let finder = if let Surface::Spline(spline) = &face.surface { Some(spline.finder()) } else { None };
+        let ground = Ground::new(&face.surface);
         for border in &face.loops {
             let Loop::Edges(sides) = border else { continue };
             for side in sides {
-                let Segment { curve, start, end } = &body.edges[side.edge as usize].curve;
-                for part in [0.0, 0.25, 0.5, 0.75, 1.0] {
-                    let p = curve.point(start + (end - start) * part);
-                    let foot = finder.as_ref().map_or_else(|| face.surface.nearest(p), |finder| finder.nearest(p));
-                    let far = (face.surface.point(foot.u, foot.v) - p).length();
+                let segment = &body.edges[side.edge as usize].curve;
+                let line = lines[side.edge as usize].get_or_insert_with(|| places(segment));
+                let mut last = None;
+                for &p in line.iter() {
+                    let far = ground.distance(p, &mut last);
                     if far > most.0 {
                         most = (far, p);
                     }
@@ -180,6 +206,69 @@ pub fn largest(body: &Body) -> (f64, Vec3) {
         }
     }
     most
+}
+
+/// Places along a curve, with both ends. Between two places that a spline was laid through it is farthest off, so it has
+/// some in each of its pieces.
+pub(super) fn places(segment: &Segment) -> Vec<Vec3> {
+    let Segment { curve, start, end } = segment;
+    let even = |count: usize| (0..=count).map(|i| start + (end - start) * i as f64 / count as f64).collect::<Vec<_>>();
+    let at = match curve {
+        Curve::Spline(spline) => {
+            let (low, high) = (start.min(*end), start.max(*end));
+            let mut knots = vec![low];
+            knots.extend(spline.knots.iter().copied().filter(|knot| *knot > low && *knot < high));
+            knots.push(high);
+            knots.dedup();
+            if 4 * knots.len() > PLACES {
+                even(PLACES)
+            } else {
+                let parts = |two: &[f64]| [0.0, 0.25, 0.5, 0.75].map(|part| two[0] + (two[1] - two[0]) * part);
+                knots.windows(2).flat_map(parts).chain([high]).collect()
+            }
+        }
+        _ => even(FEW),
+    };
+    at.into_iter().map(|t| curve.point(t)).collect()
+}
+
+/// A surface that is asked for places beside each other.
+pub(super) struct Ground<'a> {
+    surface: &'a Surface,
+    spline: Option<(&'a SplineSurface, Finder<'a>)>,
+}
+
+impl<'a> Ground<'a> {
+    pub fn new(surface: &'a Surface) -> Ground<'a> {
+        let spline = if let Surface::Spline(spline) = surface { Some((&**spline, spline.finder())) } else { None };
+        Ground { surface, spline }
+    }
+
+    /// How far a place is from the surface. `last` keeps where the place before it was.
+    pub fn distance(&self, p: Vec3, last: &mut Option<(f64, f64)>) -> f64 {
+        let (u, v) = self.foot(p, last);
+        (self.surface.point(u, v) - p).length()
+    }
+
+    /// The normal under a place, and how far the place is along it. `None` where the surface has no normal.
+    pub fn height(&self, p: Vec3, last: &mut Option<(f64, f64)>) -> (Option<Vec3>, f64) {
+        let (u, v) = self.foot(p, last);
+        let normal = self.surface.normal(u, v);
+        (normal, normal.map_or(0.0, |normal| (p - self.surface.point(u, v)).dot(normal)))
+    }
+
+    /// The parameters of the nearest point.
+    fn foot(&self, p: Vec3, last: &mut Option<(f64, f64)>) -> (f64, f64) {
+        let far = |foot: &Foot| (self.surface.point(foot.u, foot.v) - p).length();
+        let Some((spline, finder)) = &self.spline else {
+            let foot = self.surface.nearest(p);
+            return (foot.u, foot.v);
+        };
+        let beside = last.map(|(u, v)| spline.nearest_from(p, u, v)).filter(|foot| far(foot) <= FOUND);
+        let foot = beside.unwrap_or_else(|| finder.nearest(p));
+        *last = Some((foot.u, foot.v));
+        (foot.u, foot.v)
+    }
 }
 
 #[cfg(test)]

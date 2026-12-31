@@ -41,6 +41,37 @@ NOTE  construction_solar | Top 2 beside the plane 0.000000 mm, expected 0.000000
 NOTE  construction_solar | Top 3 beside the plane 0.000000 mm, expected 0.000000
 NOTE  construction_solar | Tilt of the panel 24.078224 deg, expected 24.078224
 NOTE  construction_solar | Angle between the panel and the sun 36.795145 deg
+OK    construction_oil_tank | Common axis | mark solid, 315.572982 mm3, 904.715852 mm2, 3 faces, 2 edges
+OK    construction_oil_tank | Centres | mark solid, 1077.566280 mm3, 923.628240 mm2, 6 faces, 0 edges
+OK    construction_oil_tank | Axes of the ports | mark solid, 238.635378 mm3, 802.237100 mm2, 9 faces, 6 edges
+OK    construction_oil_tank | Ring, cut open | result solid, 9316.906555 mm3, 4758.984242 mm2, 3 faces, 2 edges
+OK    construction_oil_tank | Stiffening ring | result solid, 18633.813109 mm3, 9316.906555 mm2, 1 faces, 0 edges
+OK    construction_oil_tank | Tank | result solid, 183487.040888 mm3, 118309.848884 mm2, 25 faces, 26 edges
+OK    construction_oil_tank | Tank, cut open | result solid, 91743.520444 mm3, 60966.104689 mm2, 28 faces, 78 edges
+NOTE  construction_oil_tank | Axis of the cylinder beside the upright line 0.000000 mm, expected 0.000000
+NOTE  construction_oil_tank | Axis of the cone beside the upright line 0.000000 mm, expected 0.000000
+NOTE  construction_oil_tank | Axis of the ring beside the upright line 0.000000 mm, expected 0.000000
+NOTE  construction_oil_tank | Axis of the boss beside the normal of the plane 0.000000 , expected 0.000000
+NOTE  construction_oil_tank | Axis of the boss beside the normal of the plane 0.000000 , expected 0.000000
+NOTE  construction_oil_tank | Point where the plane touches, from the centre 80.000000 mm, expected 80.000000
+NOTE  construction_oil_tank | Axis of the nozzle beside the centre of the dome 0.000000 mm, expected 0.000000
+NOTE  construction_oil_tank | Height of the centre of the ring 112.000000 mm, expected 112.000000
+NOTE  construction_oil_tank | Centre of the flange rim beside the drill 0.000000 mm, expected 0.000000
+OK    construction_truss_node | Chord | result solid, 270000.000000 mm3, 37800.000000 mm2, 6 faces, 12 edges
+OK    construction_truss_node | Gusset plate | result solid, 34920.123995 mm3, 14022.303287 mm2, 7 faces, 14 edges
+OK    construction_truss_node | Pin | result solid, 2536.396245 mm3, 1085.985748 mm2, 3 faces, 2 edges
+OK    construction_truss_node | Left strut | result solid, 79129.923363 mm3, 17638.866560 mm2, 10 faces, 24 edges
+OK    construction_truss_node | Right strut | result solid, 79129.923363 mm3, 17638.866560 mm2, 10 faces, 24 edges
+OK    construction_truss_node | Tie plate | result solid, 43575.008132 mm3, 14454.252614 mm2, 6 faces, 12 edges
+OK    construction_truss_node | Found points | mark solid, 904.778684 mm3, 904.778684 mm2, 8 faces, 0 edges
+OK    construction_truss_node | Edges carried on | mark solid, 327.237804 mm3, 950.358957 mm2, 15 faces, 10 edges
+NOTE  construction_truss_node | Middle plane beside the middle of the chord 0.000000 mm, expected 0.000000
+NOTE  construction_truss_node | The two feet on the chord, mean height 30.000000 mm, expected 30.000000
+NOTE  construction_truss_node | Centre of the hole beside its place 0.000000 mm, expected 0.000000
+NOTE  construction_truss_node | Highest corner beside the tie plane 0.000000 mm, expected 0.000000
+NOTE  construction_truss_node | Highest corner beside the tie plane 0.000000 mm, expected 0.000000
 EQUAL   construction_birdhouse | 17 solids, 563517.561905 mm3, 245515.293658 mm2
 EQUAL   construction_flange | 18 solids, 118573.734877 mm3, 91974.373790 mm2
+EQUAL   construction_oil_tank | 4 solids, 303184.155361 mm3, 193352.513796 mm2
 EQUAL   construction_solar | 27 solids, 699815.306833 mm3, 207685.944091 mm2
+EQUAL   construction_truss_node | 6 solids, 509291.375098 mm3, 102640.274770 mm2

@@ -40,7 +40,7 @@ impl Patch<'_> {
     /// its surroundings can be missed. A matrix that changes the shape of the face is refused.
     pub fn bounds(&self, place: &Matrix) -> Result<Bounds> {
         let strange = || Error::refused("the matrix changes the shape of the face");
-        place.even_scale().ok_or_else(strange)?;
+        place.even_scale().filter(|_| place.origin.is_finite()).ok_or_else(strange)?;
         let edges = self.loops.iter().flatten().map(|step| step.segment.moved(place));
         let edges = edges.collect::<Option<Vec<_>>>().ok_or_else(strange)?;
         let mut bounds = Bounds::of_curves(&edges).unwrap_or(Bounds::NOTHING);

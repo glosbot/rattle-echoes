@@ -4,7 +4,8 @@
 //! Threads: their published sizes, and the bodies with them.
 //!
 //! `find` gives a size by its name, `Size::made` the diameters within a class. `cut` cuts a thread into a pin or a hole,
-//! `rod` makes a rod of it, `shown` only writes it down. Every flank, crest and ground is the surface that a straight
+//! `rod` makes a rod of it, `shown` only writes it down, and `mark` keeps all of
+//! that as data beside a body whose wall stays smooth. Every flank, crest and ground is the surface that a straight
 //! line or an arc leaves behind when it winds around the axis: cylinders and cones where they fit, otherwise splines
 //! that follow it within 1e-7 mm.
 //!
@@ -17,6 +18,7 @@
 //! threads, and for Tr threads above 90 mm or with several starts.
 
 mod cutting;
+mod marked;
 mod profile;
 mod screw;
 mod shown;
@@ -24,6 +26,7 @@ mod size;
 mod sizes;
 
 pub use cutting::{Finish, Thread, cut, rod};
+pub use marked::{Marked, Picture, mark};
 pub use shown::{Shown, shown};
 pub use size::{Family, Fit, Limits, Shape, Side, Size, Tip};
 pub use sizes::{find, gauge, sizes};

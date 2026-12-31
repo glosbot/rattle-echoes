@@ -19,6 +19,7 @@ Operations that nobody has written yet stand in the catalog with `built: &[]`, s
 cargo run --release -p examples --example make FOLDER hole     # makes all of `hole`, with every setting at both ends
 python3 examples/judge.py FOLDER                               # OpenCascade reads the STEP files, measures them again and fills every face with triangles
 python3 examples/keep.py FOLDER                                # writes made/OPERATION.txt from both
+python3 examples/limits.py FOLDER/limits.jsonl FOLDER          # measures the STEP files against the limits of the car industry
 cargo run --release -p examples --example catalog examples     # writes CATALOG.md again
 cargo test --release -p examples                               # the rules below; with `-- --ignored every_design` behind it also that all sizes are still the same
 ```

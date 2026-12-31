@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: The RattleEchoes authors
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 
-//! Zip archives: one from Python's zipfile (`judge/make_archives.py`), a stored one written down by hand, and damaged ones.
+//! Zip archives: one from Python's zipfile and one from 7-Zip (`judge/make_archives.py`), a stored one written down by hand, and damaged ones.
 
 use io::zip::{Archive, File, checksum, write};
 
@@ -90,6 +90,18 @@ fn unpacks_what_it_packs() {
 #[test]
 fn checksum_as_in_the_standard() {
     assert_eq!(checksum(b"123456789"), 0xcbf4_3926);
+    assert_eq!(checksum(b""), 0);
+    // Pieces of every length around the 16 bytes that are taken at once, against the sum one bit after the other
+    let data = noise(100);
+    for length in 0..data.len() {
+        for start in [0, 3] {
+            let piece = &data[start.min(length)..length];
+            let slow = piece.iter().fold(!0u32, |sum, &byte| {
+                (0..8).fold(sum ^ u32::from(byte), |sum, _| (sum >> 1) ^ (0xedb8_8320 * (sum & 1)))
+            });
+            assert_eq!(checksum(piece), !slow, "{start} {length}");
+        }
+    }
 }
 
 #[test]
@@ -129,4 +141,49 @@ fn a_name_stays_in_its_folder_and_is_there_once() {
     }
     assert_eq!(written(&["a", "b", "a"]).unwrap_err().to_string(), "a: this name is there twice");
     assert!(Archive::open(&written(&["a/b..c", "...", "[Content_Types].xml"]).unwrap()).is_ok());
+}
+
+/// From 7-Zip 23.01 (`judge/make_archives.py`): method 9, with a repeat from farther back than deflate reaches.
+#[test]
+fn reads_deflate64_of_7zip() {
+    let mut data = std::fs::read(concat!(env!("CARGO_MANIFEST_DIR"), "/tests/data/deflate64.zip")).unwrap();
+    let wanted = [noise(1000), vec![0; 34000], noise(1000)].concat();
+    assert!(Archive::open(&data).unwrap().read("far", MOST).unwrap() == wanted);
+    // It says method 9 in both heads; as method 8 it can not be read, so it uses what only Deflate64 has
+    let central = data.windows(4).position(|four| four == b"PK\x01\x02").unwrap();
+    assert_eq!([data[8], data[central + 10]], [9, 9]);
+    (data[8], data[central + 10]) = (8, 8);
+    assert!(Archive::open(&data).unwrap().read("far", MOST).is_err());
+}
+
+/// More files than the two bytes at the end can count: ZIP64 holds the number.
+#[test]
+fn seventy_thousand_files() {
+    let names: Vec<String> = (0..70_000).map(|i| i.to_string()).collect();
+    let files: Vec<File> = names.iter().map(|name| File { name, data: name.as_bytes(), compressed: false }).collect();
+    let made = write(&files).unwrap();
+    // The end: the signature, two disks, and 0xffff for both numbers of files
+    assert_eq!(made[made.len() - 14..made.len() - 10], [0xff; 4]);
+    let archive = Archive::open(&made).unwrap();
+    assert_eq!(archive.names().count(), 70_000);
+    for name in &names {
+        assert_eq!(archive.read(name, 5).unwrap(), name.as_bytes(), "{name}");
+    }
+    // 65534 is the most that goes without
+    assert!(write(&files[..65534]).unwrap().windows(4).all(|four| four != b"PK\x06\x07"));
+    assert!(write(&files[..65535]).unwrap().windows(4).any(|four| four == b"PK\x06\x07"));
+}
+
+/// From Python's zipfile, made to write ZIP64 records for small files (`judge/make_archives.py`): into a stream that can
+/// not be turned back, so the sizes also follow the data.
+#[test]
+fn reads_zip64_of_python() {
+    let data = std::fs::read(concat!(env!("CARGO_MANIFEST_DIR"), "/tests/data/zip64.zip")).unwrap();
+    let archive = Archive::open(&data).unwrap();
+    assert_eq!(archive.names().collect::<Vec<_>>(), ["forced", "moved", "plain"]);
+    assert!(archive.read("forced", MOST).unwrap() == text());
+    assert_eq!(archive.read("moved", MOST).unwrap(), noise(100));
+    assert_eq!(archive.read("plain", MOST).unwrap(), b"plain");
+    let has = |bytes: &[u8]| data.windows(bytes.len()).any(|at| at == bytes);
+    assert!(has(b"PK\x06\x06") && has(b"PK\x06\x07"));
 }

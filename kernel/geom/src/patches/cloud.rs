@@ -32,6 +32,9 @@ pub fn near_points(points: &[Vec3], base: Option<&Surface>, within: f64) -> Resu
     if !points.iter().all(|p| p.length().is_finite()) {
         return Err(Error::refused("a point is infinite or not a number"));
     }
+    if let Some(surface) = base {
+        surface.check().map_err(Error::refused)?;
+    }
     let base = match base {
         Some(surface) => Base::of(surface, points)?,
         None => Base::plane(nearest_plane(points)?),

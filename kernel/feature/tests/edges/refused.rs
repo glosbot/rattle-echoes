@@ -7,6 +7,7 @@ use crate::parts::*;
 use feature::{BevelSize, Radius, Rounding, fillet};
 use geom::{Curve, Segment};
 use num::Fault;
+use std::f64::consts::PI;
 
 fn fault(part: &mut Part, edges: Vec<u32>, size: BevelSize) -> Fault {
     part.try_bevel(edges, size).err().expect("no bevel fits").fault
@@ -54,14 +55,6 @@ fn a_smooth_edge() {
     assert_eq!((part.chosen(&above, 1.0), part.chosen(&both, 1.0)), (0, 1));
     let (alone, together) = (part.round(above, 1.0), part.round(both, 1.0));
     assert_eq!((together.topology.faces.len(), together.volume()), (alone.topology.faces.len(), alone.volume()));
-}
-
-#[test]
-fn a_bevel_that_ends_at_a_round_wall() {
-    let mut part = Part::prism(&[rectangle(40.0, 40.0), hole(half(8.0))], 0.0, 10.0);
-    let edges = part.edges(|p| p.z == 10.0 && p.x.abs() < 10.0 && p.y.abs() < 10.0);
-    assert_eq!(edges.len(), 2);
-    assert_eq!(fault(&mut part, edges, BevelSize::Equal(1.0)), Fault::Missing);
 }
 
 #[test]
@@ -130,27 +123,24 @@ fn a_ball_larger_than_its_window_of_a_spline() {
 
 #[test]
 fn roundings_that_are_missing() {
-    let mut part = Part::prism(&[rectangle(20.0, 30.0)], 0.0, 10.0);
-    let corner = part.edges(|p| (p.z == 10.0 && (p.x == 10.0 || p.y == 15.0)) || (p.x == 10.0 && p.y == 15.0));
-    assert_eq!(corner.len(), 3);
-    let all = Rounding { edges: corner.clone(), radius: Radius::Constant(1.0), smooth: false };
-    let soft = fillet(&mut part.shapes, &part.body, &part.topology, &[all], false);
-    assert_eq!(soft.err().expect("missing").fault, Fault::Missing);
-
     let mut plate = Part::prism(&[rounded(20.0, 30.0, 3.0)], 0.0, 10.0);
     let straight = plate.edges(|p| p.z == 10.0 && (p.x.abs() == 10.0 || p.y.abs() == 15.0));
     let turns = plate.edges(|p| p.z == 10.0 && p.x.abs() < 10.0 && p.y.abs() < 15.0);
     assert_eq!((straight.len(), turns.len()), (4, 4));
-    assert_eq!(no_round(&mut plate, &[(straight, 1.0), (turns, 1.5)]), Fault::Missing);
-    // Larger than the radius of a corner, and without the edges beside it.
-    let turns = plate.edges(|p| p.z == 10.0 && p.x.abs() < 10.0 && p.y.abs() < 15.0);
-    assert_eq!(no_round(&mut plate, &[(turns, 4.0)]), Fault::Missing);
+    // Different radii end flat where they meet: four lines, 76 mm together, and a full turn around the corners.
+    let area = |r: f64| (1.0 - PI / 4.0) * r * r;
+    let arm = (10.0 - 3.0 * PI) / (12.0 - 3.0 * PI);
+    let taken = 76.0 * area(1.0) + 2.0 * PI * (3.0 - arm * 1.5) * area(1.5);
+    let before = plate.volume();
+    close(before - plate.round_all(&[(straight, 1.0), (turns, 1.5)]).unwrap().volume(), taken);
 
-    let mut other = |radius: Radius, smooth: bool| {
-        let rounding = Rounding { edges: vec![corner[0]], radius, smooth };
-        fillet(&mut part.shapes, &part.body, &part.topology, &[rounding], true).err().expect("missing").fault
-    };
-    assert_eq!(other(Radius::Constant(1.0), true), Fault::Missing);
+    let mut part = Part::prism(&[rectangle(20.0, 30.0)], 0.0, 10.0);
+    let corner = part.edges(|p| (p.z == 10.0 && (p.x == 10.0 || p.y == 15.0)) || (p.x == 10.0 && p.y == 15.0));
+    assert_eq!(corner.len(), 3);
+    // The bend of the neighbours with a changing radius
+    let bent = Rounding { edges: vec![corner[0]], radius: Radius::Along(vec![(0.0, 1.0), (1.0, 2.0)]), smooth: true };
+    let error = fillet(&mut part.shapes, &part.body, &part.topology, &[bent], true).err().expect("missing");
+    assert_eq!(error.fault, Fault::Missing);
     // A changing radius works alone, but not where it meets another rounding.
     let along = Rounding { edges: vec![corner[0]], radius: Radius::Along(vec![(0.0, 1.0), (1.0, 2.0)]), smooth: false };
     let beside = Rounding { edges: vec![corner[1]], radius: Radius::Constant(1.0), smooth: false };

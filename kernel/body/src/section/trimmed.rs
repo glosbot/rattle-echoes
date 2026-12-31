@@ -5,10 +5,15 @@
 
 use super::wire::{JOINT, Piece, Wire, wires};
 use crate::measure::Patch;
+use crate::solid::sound;
 use crate::{Body, Shapes, Topology};
 use geom::crossing::{Area, Borders, Touch, curve_and_curve, surfaces};
 use geom::{Segment, Surface};
 use num::{Error, Result, Vec3};
+
+/// A whole surface that reaches farther from the origin than this, in millimetres, is not looked at: the search for its
+/// curves would not end in a useful time.
+const FARTHEST: f64 = 1e9;
 
 /// A crossing that has no name is followed this closely, in millimetres.
 const TRACED: f64 = 1e-6;
@@ -50,6 +55,7 @@ impl<'a> Trimmed<'a> {
         faces: Option<&[u32]>,
     ) -> Result<Trimmed<'a>> {
         let foreign = || Error::argument("the topology does not belong to this body");
+        sound(&body.mesh).map_err(|what| Error::argument(format!("the body {what}")))?;
         let numbers: Vec<u32> = faces.map_or_else(|| (0..topology.faces.len() as u32).collect(), <[u32]>::to_vec);
         let mut result = Vec::with_capacity(numbers.len());
         for number in numbers {
@@ -265,6 +271,18 @@ pub fn crossings(shapes: &Shapes, one: (&Body, &Topology), two: (&Body, &Topolog
 /// The curves in which a whole surface crosses or touches the faces of a body, as [`crossings`] gives them. A plane gives
 /// the curves of a section where they lie in space, also for a surface body.
 pub fn crossings_with(shapes: &Shapes, body: &Body, topology: &Topology, surface: &Surface) -> Result<Crossings> {
+    surface.check().map_err(Error::argument)?;
+    let reach = match surface {
+        Surface::Plane { frame } => frame.origin.length(),
+        Surface::Cylinder { frame, radius }
+        | Surface::Sphere { frame, radius }
+        | Surface::Cone { frame, radius, .. } => frame.origin.length().max(radius.abs()),
+        Surface::Torus { frame, major, minor } => frame.origin.length().max(major.abs()).max(minor.abs()),
+        Surface::Spline(spline) => spline.points.iter().fold(0.0, |far, p| p.length().max(far)),
+    };
+    if reach > FARTHEST {
+        return Err(Error::argument(format!("crossings: a surface reaches farther than {FARTHEST:e} mm")));
+    }
     let (pieces, points) = Trimmed::new(shapes, body, topology, None)?.crossed(&Area::whole(surface.clone()))?;
     Ok(together(pieces, points))
 }

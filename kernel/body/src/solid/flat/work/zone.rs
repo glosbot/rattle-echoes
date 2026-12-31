@@ -114,8 +114,8 @@ mod tests {
 
     #[test]
     fn a_joint_of_a_wire_leaves_the_joints_before_it_alone() {
-        // Straight pieces with a ball at each bend. The border of the third ball cannot be found and stays as the facets
-        // give it
+        // Straight pieces with a ball at each bend. At bends as small as these the facets cross many times where the next
+        // piece begins at a ball. At larger ones, and where a ball closes a piece, the border comes out right by itself
         let mut shapes = Shapes::default();
         let (mut at, mut angle) = (Vec3::ZERO, 0.0f64);
         let mut wire: Option<Body> = None;
@@ -124,7 +124,7 @@ mod tests {
             let way = Vec3::new(angle.cos(), angle.sin(), 0.1).unit().unwrap();
             let next = rod(&mut shapes, Frame::around(at, way).unwrap(), 2.0);
             at = at + way * 2.0;
-            angle += 0.5;
+            angle += 0.03;
             for next in [next, ball(&mut shapes, at)] {
                 let Some(before) = wire else {
                     wire = Some(next);
@@ -143,7 +143,7 @@ mod tests {
                 wire = Some(join(&shapes, &[&before, &next]).unwrap());
             }
         }
-        // Were the joints before in it, the fifth one would look at four times as many triangles as the first
-        assert!(sizes.len() == 5 && sizes.iter().all(|&size| 2 * size < 3 * sizes[0]), "{sizes:?}");
+        // Were the joints before in it, the last one would look at four times as many triangles as the first
+        assert!(sizes.len() == 4 && sizes.iter().all(|&size| 2 * size < 3 * sizes[0]), "{sizes:?}");
     }
 }

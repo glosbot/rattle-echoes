@@ -6,28 +6,34 @@
 //!
 //! 1. Every face gets the surface parallel to its own (`face`), which goes on beyond the border of a spline where the
 //!    next step needs it (`base`).
-//! 2. Roundings that vanish there leave an edge or a corner between their neighbours (`less`).
+//! 2. Roundings that vanish there leave an edge or a corner between their neighbours (`less`). When other faces vanish,
+//!    or corners fall apart, the way is walked from one such event to the next (`fade`).
 //! 3. Every edge gets the curve in which its two moved faces meet (`edge`): where they touch smoothly, the edge moved
 //!    along the normal; where they meet at an angle, the line in which the parallel surfaces cross. `rail` walks along
 //!    the old edge, `fit` makes an exact curve from places, where there is one.
 //! 4. Every corner goes to the place that all its moved faces share (`corner`).
 //! 5. `body::faces` makes the triangles.
 //!
-//! The other faces stay the same ones with the same neighbours. Any other face that has no room left where it goes, or
-//! a corner that would fall apart, is refused by name. Faces that run into each other away from their edges are not
+//! The other faces stay the same ones with the same neighbours. Faces that run into each other away from their edges are not
 //! noticed here; `thin` finds them, because a wall between two such solids is too thin there.
 
 mod base;
 mod corner;
-mod cross;
+pub(crate) mod cross;
 mod edge;
 mod face;
+mod fade;
 mod fit;
+mod free;
+mod lean;
 mod less;
 mod plug;
 mod rail;
 mod ribbon;
+mod round;
 mod skin;
+mod slant;
+mod sound;
 mod thick;
 mod thin;
 mod wider;
@@ -38,15 +44,20 @@ use body::{Body, Shapes, Topology};
 use corner::Corner;
 pub(crate) use cross::alone;
 use edge::{Meeting, smooth};
-use face::faces;
 pub(crate) use face::name;
+use face::{Face, faces};
+use fade::{Rest, fade, turns_over};
+pub(crate) use free::keep;
 use less::{Left, without};
-use num::{Error, Result, Vec3};
+use num::{Error, Fault, Result, Vec3};
 pub(crate) use plug::plugs;
 use rail::Rail;
-pub(crate) use thick::thick;
+pub(crate) use round::rounded;
+pub(crate) use sound::sound;
+use std::collections::BTreeMap;
+pub(crate) use thick::{Thick, part_name, thick};
 pub(crate) use thin::check;
-pub(crate) use wider::{ahead, grow};
+pub(crate) use wider::{Reach, ahead, grow};
 
 /// Places closer together than this, in millimetres, are one.
 const SAME: f64 = 1e-6;
@@ -92,13 +103,16 @@ pub(crate) fn moved(shapes: &mut Shapes, body: &Body, topology: &Topology, out: 
     if out.iter().all(|out| *out == 0.0) {
         return Ok(Moved::not(body, topology));
     }
-    let Exact { body: exact, faces, .. } = shifted(shapes, body, topology, out)?;
+    let Exact { body: exact, faces, .. } = shifted(shapes, body, topology, out, Slant::Apart)?;
     let made = body::faces::body(shapes, &exact).map_err(|error| told(error, shapes, topology, &faces, out))?;
+    if !exact.solid {
+        free::keep_all(shapes, &exact);
+    }
     let mut surfaces = vec![None; topology.faces.len()];
     for (face, old) in exact.faces.into_iter().zip(&faces) {
         surfaces[*old] = Some(shapes.number(face.surface));
     }
-    let faces = owners(body, topology, out, &made, &surfaces)?;
+    let faces = owners(body, topology, out, &made, &surfaces, &BTreeMap::new())?;
     Ok(Moved { body: made, faces })
 }
 
@@ -113,14 +127,35 @@ struct Exact {
     corners: Vec<u32>,
 }
 
-/// The old face of each triangle: the one whose surface went to the surface of the triangle, and of several the one
+/// What becomes of the end of a sharp edge that two free borders reach at different places, because they do not stand
+/// square to it.
+#[derive(Clone, Copy, PartialEq)]
+enum Slant {
+    /// Each border keeps its way, and a piece of the longer face stands free between the two places (`slant`).
+    Apart,
+    /// Both go to the middle between the two places (`lean`). A thick surface needs this, as its two skins share a rim.
+    Shared,
+}
+
+/// The old face of each triangle: what `round` says of its surface, or else the one whose surface went to the surface of the triangle, and of several the one
 /// that is there when the triangle goes back.
-fn owners(body: &Body, topology: &Topology, out: &[f64], made: &Body, surfaces: &[Option<u32>]) -> Result<Vec<u32>> {
+fn owners(
+    body: &Body,
+    topology: &Topology,
+    out: &[f64],
+    made: &Body,
+    surfaces: &[Option<u32>],
+    round: &BTreeMap<u32, u32>,
+) -> Result<Vec<u32>> {
     let old = Moved::not(body, topology);
     let mut tree = None;
     let mut faces = Vec::with_capacity(made.mesh.triangles.len());
     for (corners, surface) in made.mesh.triangles.iter().zip(&made.mesh.surfaces) {
         let of: Vec<usize> = (0..surfaces.len()).filter(|face| surfaces[*face] == Some(*surface)).collect();
+        if let (true, Some(owner)) = (of.is_empty(), round.get(surface)) {
+            faces.push(*owner);
+            continue;
+        }
         let nobody = || Error::broken("a moved face lies on a surface that none has gone to");
         let mut owner = *of.first().ok_or_else(nobody)?;
         if of.len() > 1 {
@@ -156,20 +191,65 @@ fn told(error: Error, shapes: &Shapes, topology: &Topology, faces: &[usize], out
     }
 }
 
-fn shifted(shapes: &Shapes, body: &Body, topology: &Topology, out: &[f64]) -> Result<Exact> {
+fn shifted(shapes: &Shapes, body: &Body, topology: &Topology, out: &[f64], slant: Slant) -> Result<Exact> {
     let splines = base::splines(shapes, body, topology, out)?;
     let faces = faces(shapes, body, topology, out, &splines)?;
-    let Left { topology, smooth, edges, corners: numbers } = without(topology, &faces, &smooth(topology, &faces)?)?;
-    let mut meetings = Vec::with_capacity(topology.edges.len());
-    for (edge, smooth) in topology.edges.iter().zip(smooth) {
-        meetings.push(Meeting::new(edge, &faces, smooth)?);
+    let smooth = smooth(topology, &faces)?;
+    let error = match straight(body.solid, topology, &faces, &smooth, slant) {
+        Err(error) if error.fault == Fault::Missing => error,
+        done => return done,
+    };
+    // Something other than a rounding vanishes, or a corner falls apart
+    let rest = fade(topology, &faces, &smooth).map_err(|better| {
+        // What stops a sheet from which a face vanishes is that this one is gone
+        let gone = faces.iter().find_map(|face| face.moved.as_ref().err()).filter(|_| !body.solid);
+        better.or(gone.cloned()).unwrap_or(error)
+    })?;
+    let Rest { topology, smooth, gone, edges, corners, places } = rest;
+    let body = joined(body.solid, &topology, &faces, &meetings(&topology, &faces, &smooth)?, &gone, places)?;
+    let faces = (0..faces.len()).filter(|face| !gone[*face]).collect();
+    Ok(Exact { body, faces, edges, corners })
+}
+
+/// The moved faces when no more happens than that roundings vanish.
+fn straight(solid: bool, topology: &Topology, faces: &[Face], smooth: &[bool], slant: Slant) -> Result<Exact> {
+    let Left { topology, smooth, edges, corners } = without(topology, faces, smooth)?;
+    if let Some(face) = turns_over(&topology, faces, &smooth) {
+        return Err(faces[face].gone());
     }
-    let mut corners = Vec::with_capacity(topology.corners.len());
-    for (number, place) in topology.corners.iter().enumerate() {
-        corners.push(Corner::new(number as u32, *place, &topology, &meetings).moved(&faces, &meetings)?);
+    let mut meetings = meetings(&topology, faces, &smooth)?;
+    let steps = if slant == Slant::Apart { slant::steps(&topology, faces, &meetings)? } else { Vec::new() };
+    let mut places = Vec::with_capacity(topology.corners.len());
+    for (number, place) in (0u32..).zip(&topology.corners) {
+        places.push(match steps.iter().find(|step| step.corner == number) {
+            Some(step) => step.places[0],
+            None => Corner::new(number, *place, &topology, &meetings).moved(faces, &meetings)?,
+        });
     }
-    let mut result = exact::Body { solid: body.solid, corners, ..exact::Body::default() };
-    for (edge, meeting) in topology.edges.iter().zip(&meetings) {
+    places.extend(steps.iter().map(|step| step.places[1]));
+    let mut longer = topology.clone();
+    slant::add(&mut longer, &topology, faces, &mut meetings, &steps)?;
+    let gone: Vec<bool> = faces.iter().map(Face::vanishes).collect();
+    let body = joined(solid, &longer, faces, &meetings, &gone, places)?;
+    let faces = (0..faces.len()).filter(|face| !gone[*face]).collect();
+    Ok(Exact { body, faces, edges, corners })
+}
+
+fn meetings<'a>(topology: &'a Topology, faces: &'a [Face<'a>], smooth: &[bool]) -> Result<Vec<Meeting<'a>>> {
+    topology.edges.iter().zip(smooth).map(|(edge, smooth)| Meeting::new(edge, faces, *smooth)).collect()
+}
+
+/// The body of all faces that are not `gone`, with its corners at these places.
+fn joined(
+    solid: bool,
+    topology: &Topology,
+    faces: &[Face],
+    meetings: &[Meeting],
+    gone: &[bool],
+    places: Vec<Vec3>,
+) -> Result<exact::Body> {
+    let mut result = exact::Body { solid, corners: places, ..exact::Body::default() };
+    for (edge, meeting) in topology.edges.iter().zip(meetings) {
         let ends = match edge.corners {
             Some(ends) => ends,
             None => {
@@ -180,10 +260,8 @@ fn shifted(shapes: &Shapes, body: &Body, topology: &Topology, out: &[f64]) -> Re
         let curve = meeting.curve(ends.map(|end| result.corners[end as usize]), ends[0] == ends[1])?;
         result.edges.push(exact::Edge { curve, start: ends[0], end: ends[1] });
     }
-    let mut there = Vec::with_capacity(faces.len());
     for (number, (face, old)) in faces.iter().zip(&topology.faces).enumerate() {
-        let Ok(surface) = &face.moved else { continue };
-        there.push(number);
+        let (false, Ok(surface)) = (gone[number], &face.moved) else { continue };
         let side = |(edge, back): &(u32, bool)| Side { edge: *edge, forward: !back };
         let loops = old.loops.iter().map(|border| Loop::Edges(border.edges.iter().map(side).collect())).collect();
         result.faces.push(exact::Face {
@@ -195,7 +273,7 @@ fn shifted(shapes: &Shapes, body: &Body, topology: &Topology, out: &[f64]) -> Re
         });
     }
     result.shells = shells(&result);
-    Ok(Exact { body: result, faces: there, edges, corners: numbers })
+    Ok(result)
 }
 
 /// The faces that hang together by edges.

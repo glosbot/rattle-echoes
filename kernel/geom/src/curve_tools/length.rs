@@ -30,6 +30,9 @@ pub(crate) fn integral(function: &dyn Fn(f64) -> f64, from: f64, to: f64) -> f64
     sum
 }
 
+/// So many places at most are asked for at even lengths.
+const MOST_PLACES: usize = 1_000_000;
+
 /// The lengths from the start of a piece to several of its places, so that others are found quickly.
 struct Ruler<'a> {
     segment: &'a Segment,
@@ -39,6 +42,7 @@ struct Ruler<'a> {
 
 impl<'a> Ruler<'a> {
     fn new(segment: &'a Segment) -> Result<Ruler<'a>> {
+        segment.checked()?;
         let (start, end) = (segment.start, segment.end);
         if !(start.is_finite() && end.is_finite()) {
             return Err(Error::refused("a piece of a curve without an end has no length"));
@@ -103,8 +107,12 @@ impl Segment {
 
     /// `count` parameters at even lengths, the first at the start and the last at the end.
     pub fn evenly(&self, count: usize) -> Result<Vec<f64>> {
+        self.checked()?;
         if count < 2 {
             return Err(Error::refused("evenly spaced places are two or more"));
+        }
+        if count > MOST_PLACES {
+            return Err(Error::refused(format!("{count} places on a curve are more than a million")));
         }
         let ruler = Ruler::new(self)?;
         let step = ruler.whole() / (count - 1) as f64;
@@ -114,6 +122,7 @@ impl Segment {
     /// Parameters `step` millimetres of length apart, beginning at the start. The rest behind the last one is shorter than
     /// a step, so that the end is there only when it falls on a step.
     pub fn every(&self, step: f64) -> Result<Vec<f64>> {
+        self.checked()?;
         let ruler = Ruler::new(self)?;
         let count = (ruler.whole() / step + 1e-9).floor();
         if !(step > 0.0 && count < 1e7) {
@@ -125,8 +134,15 @@ impl Segment {
     /// Parameters from the start to the end whose straight ways between neighbours lie within `distance` millimetres of the
     /// curve and turn by at most `angle` radians within a step. A corner of the curve gets a place, whatever its angle.
     pub fn polyline(&self, distance: f64, angle: f64) -> Result<Vec<f64>> {
+        self.checked()?;
         if !(distance > 0.0 && angle > 0.0) {
             return Err(Error::refused("the distance and the angle of a line of points have to be above 0"));
+        }
+        // Finer than this a line of points has millions of places
+        if distance < 1e-9 || angle < 1e-5 {
+            let text =
+                format!("a line of points with the distance {distance:e} mm and the angle {angle:e} is too fine");
+            return Err(Error::refused(text));
         }
         let ruler = Ruler::new(self)?;
         let mut result = vec![self.start];

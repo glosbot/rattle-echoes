@@ -34,6 +34,6 @@ NOTE  line_ruled_lamp | Length of an outer line 140.146352 mm, expected 140.1463
 NOTE  line_ruled_lamp | Length of an inner line 134.554822 mm, expected 134.554822
 NOTE  line_ruled_lamp | Length of cross line 1 96.000000 mm, expected 96.000000
 NOTE  line_ruled_lamp | Length of cross line 2 96.000000 mm, expected 96.000000
-EQUAL   line_ruled_lamp | 33 solids, 226404.607175 mm3, 92546.996079 mm2
+EQUAL   line_ruled_lamp | 33 solids, 226404.590313 mm3, 92546.995918 mm2
 EQUAL   line_set_square | 78 solids, 176749.788882 mm3, 53158.856583 mm2
-EQUAL   line_truss_bridge | 40 solids, 223118.290884 mm3, 108913.288089 mm2
+EQUAL   line_truss_bridge | 40 solids, 223118.313457 mm3, 108913.286752 mm2

@@ -5,6 +5,7 @@
 
 use crate::Border;
 use crate::flat::flat;
+use crate::flat::sound;
 use geom::{Curve, Segment, angle_near};
 use num::{Error, Matrix, Result, Vec2, Vec3};
 use std::sync::Arc;
@@ -37,6 +38,7 @@ pub fn closed(border: &[(u32, Segment)]) -> Result<Border> {
     if border.is_empty() {
         return Err(Error::refused("a border of a flat area has no curves"));
     }
+    border.iter().try_for_each(|(_, segment)| sound(segment))?;
     let mut border = border.to_vec();
     let count = border.len();
     for i in 0..count {

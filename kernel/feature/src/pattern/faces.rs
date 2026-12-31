@@ -10,6 +10,7 @@ use super::caps::closed;
 use super::features::{Operation, Step, repeated};
 use super::mixed::mixed;
 use super::reach::reaching;
+use crate::checks::known;
 use body::{Body, Mesh, Shapes, Topology, cut, faces, intersect, measure, pieces};
 use geom::DISTANCE;
 use num::{Error, Fault, Matrix, Result, Vec3};
@@ -35,6 +36,7 @@ pub struct Feature {
 /// without its walls. Missing: round faces around that do not meet along an edge that is there, more than two borders
 /// that run around one round face, and a boss with a hole that goes on into something round.
 pub fn feature_of(shapes: &mut Shapes, body: &Body, topology: &Topology, chosen: &[u32]) -> Result<Vec<Feature>> {
+    known(shapes, Some(body), Some(topology))?;
     Ok(features(shapes, body, topology, chosen)?.into_iter().map(|(feature, _)| feature).collect())
 }
 
@@ -75,6 +77,7 @@ pub fn repeated_faces(
     chosen: &[u32],
     places: &[Matrix],
 ) -> Result<Body> {
+    known(shapes, Some(body), Some(topology))?;
     // A mirror image has the size -1.
     let size = |place: &Matrix| place.even_scale().map_or(1.0, f64::abs);
     let smallest = places.iter().map(size).fold(1.0, f64::min);

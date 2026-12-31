@@ -11,6 +11,7 @@ mod site;
 mod trace;
 
 use crate::Area;
+use crate::plane::given_plane;
 use geom::{Frame, Segment};
 use num::{Error, Result, Vec3};
 use site::{Shape, Site, sites};
@@ -64,6 +65,7 @@ pub enum Side {
 /// Every curve can be a side. Refused: sides that come straight back on each other in a corner, and an area whose borders
 /// touch each other or themselves, because its middle falls apart there.
 pub fn medial_axis(area: &Area) -> Result<MedialAxis> {
+    given_plane(&area.place)?;
     // Where a border touches another one or itself, a ball has no size, and what follows from it has no sense.
     area2d::check_lines(&area.borders)
         .map_err(|error| Error::refused(format!("an area whose borders touch has no single middle: {}", error.text)))?;

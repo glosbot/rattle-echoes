@@ -186,7 +186,8 @@ pub fn separate(soup: Soup, thin: Option<(f64, &[Surface])>) -> Result<Mesh, Str
 
 /// Takes away the shells that the operation has made, with every corner of them, if their volume is not more than a
 /// skin of the tolerance on their area has. Where the facets alone could make the volume, that of the exact surfaces
-/// counts, and a corner of a body may be part of it. A shell that a body brought along stays, however thin it is.
+/// counts, and a corner of a body may be part of it. A shell that a body brought along stays, however thin it is. Two
+/// triangles back to back are no shell of any body: they go whatever their corners are.
 fn drop_thin(
     points: &[Vec3],
     changed: &[bool],
@@ -203,13 +204,16 @@ fn drop_thin(
     // For each shell a first corner, its volume and its area, if it is new altogether, and if it has something new.
     let mut place = vec![NONE; points.len()];
     let mut shells: Vec<(Vec3, f64, f64, bool, bool)> = Vec::new();
+    let mut counts: Vec<usize> = Vec::new();
     let mut home = Vec::with_capacity(triangles.len());
     for t in triangles.iter() {
         let root = group.of(t[0]) as usize;
         if place[root] == NONE {
             place[root] = shells.len() as u32;
             shells.push((points[t[0] as usize], 0.0, 0.0, true, false));
+            counts.push(0);
         }
+        counts[place[root] as usize] += 1;
         home.push(place[root] as usize);
         let (from, volume, area, is_new, is_touched) = &mut shells[place[root] as usize];
         for &corner in t {
@@ -223,6 +227,9 @@ fn drop_thin(
     }
     let mut is_thin: Vec<bool> =
         shells.iter().map(|&(_, volume, area, is_new, _)| is_new && volume.abs() <= tolerance * area).collect();
+    for (is_thin, _) in is_thin.iter_mut().zip(&counts).filter(|(_, count)| **count == 2) {
+        *is_thin = true;
+    }
     // Facets are up to that far beside their surfaces, on both sides of a shell.
     let is_doubtful = |shell: usize| {
         let (_, volume, area, _, is_touched) = shells[shell];
@@ -409,4 +416,21 @@ pub fn solid_angle(t: &[Vec3; 3], p: Vec3) -> f64 {
     let [a, b, c] = t.map(|corner| corner - p);
     let (x, y, z) = (a.length(), b.length(), c.length());
     2.0 * a.dot(b.cross(c)).atan2(x * y * z + a.dot(b) * z + b.dot(c) * x + c.dot(a) * y)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn two_triangles_back_to_back_go_with_corners_that_were_there_before() {
+        let points = [Vec3::ZERO, Vec3::X, Vec3::Y, Vec3::Z].into_iter().flat_map(|p| [p, p + Vec3::X * 3.0]);
+        let points: Vec<Vec3> = points.collect();
+        // The even points are a whole body, three of the odd ones a flake
+        let body = [[0, 4, 2], [0, 2, 6], [2, 4, 6], [4, 0, 6]];
+        let mut triangles = [&body[..], &[[1, 3, 5], [1, 5, 3]]].concat();
+        let mut surfaces = vec![0; 6];
+        drop_thin(&points, &[false; 8], &mut triangles, &mut surfaces, &[], 1e-6);
+        assert_eq!((&triangles[..], surfaces.len()), (&body[..], 4));
+    }
 }

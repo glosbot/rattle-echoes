@@ -33,4 +33,4 @@ NOTE  crossing_lens | Volume of the glass 55043.392809 mm³, expected 55043.3928
 NOTE  crossing_lens | Focus of the outermost rays, from the middle 73.722727 mm, expected 73.722727
 EQUAL   crossing_lens | 4 solids, 343748.970424 mm3, 69199.022162 mm2
 EQUAL   crossing_rosette | 53 solids, 107777.671517 mm3, 79141.137879 mm2
-EQUAL   crossing_shade_sail | 24 solids, 569505.589338 mm3, 260499.175519 mm2
+EQUAL   crossing_shade_sail | 24 solids, 569505.589726 mm3, 260499.175535 mm2

@@ -1,7 +1,7 @@
 OK    curve_properties_roller_coaster | Lawn | result solid, 1016750.000000 mm3, 216550.000000 mm2, 6 faces, 12 edges
-OK    curve_properties_roller_coaster | Left rail | result solid, 9844.891456 mm3, 10938.767313 mm2, 1 faces, 0 edges
-OK    curve_properties_roller_coaster | Right rail | result solid, 10827.539961 mm3, 12030.599011 mm2, 1 faces, 0 edges
-OK    curve_properties_roller_coaster | Spine | result solid, 39063.861285 mm3, 22322.205536 mm2, 1 faces, 0 edges
+OK    curve_properties_roller_coaster | Left rail | result solid, 9844.893213 mm3, 10938.768229 mm2, 1 faces, 0 edges
+OK    curve_properties_roller_coaster | Right rail | result solid, 10827.541943 mm3, 12030.600029 mm2, 1 faces, 0 edges
+OK    curve_properties_roller_coaster | Spine | result solid, 39063.857318 mm3, 22322.204588 mm2, 1 faces, 0 edges
 OK    curve_properties_roller_coaster | Ties | result solid, 17881.442729 mm3, 17958.851572 mm2, 168 faces, 112 edges
 OK    curve_properties_roller_coaster | Supports | result solid, 40800.481091 mm3, 24546.064943 mm2, 48 faces, 32 edges
 OK    curve_properties_roller_coaster | Car 1 | result solid, 3512.000000 mm3, 2510.000000 mm2, 16 faces, 40 edges
@@ -37,8 +37,8 @@ OK    curve_properties_mountain_road | Its radius | mark solid, 39.079229 mm3, 8
 NOTE  curve_properties_mountain_road | Turning points 3.000000 , expected 3.000000
 NOTE  curve_properties_mountain_road | Radius of the bend at 37 % of the road 42.198094 mm, expected 42.198097
 NOTE  curve_properties_mountain_road | Radius of the sharpest bend 12.439305 mm
-OK    curve_properties_shell_roof | Roof | result surface, 0.000000 mm3, 48674.902346 mm2, 1 faces, 4 edges
-OK    curve_properties_shell_roof | Edge beams | result solid, 17855.345246 mm3, 14441.356798 mm2, 12 faces, 8 edges
+OK    curve_properties_shell_roof | Roof | result surface, 0.000000 mm3, 48674.902290 mm2, 1 faces, 4 edges
+OK    curve_properties_shell_roof | Edge beams | result solid, 17855.345245 mm3, 14441.356819 mm2, 12 faces, 8 edges
 OK    curve_properties_shell_roof | Floor | result solid, 600000.000000 mm3, 130000.000000 mm2, 6 faces, 12 edges
 OK    curve_properties_shell_roof | Columns | result solid, 57905.835791 mm3, 20206.723948 mm2, 12 faces, 8 edges
 OK    curve_properties_shell_roof | Bends upwards | mark solid, 4832.994982 mm3, 6121.678182 mm2, 72 faces, 48 edges
@@ -49,5 +49,5 @@ NOTE  curve_properties_shell_roof | Larger bend in the middle 0.004970 1/mm, exp
 NOTE  curve_properties_shell_roof | Product of the two bends beside the middle -32.954829 , expected -32.954829
 EQUAL   curve_properties_cam_comb | 6 solids, 234413.277529 mm3, 48278.799832 mm2
 EQUAL   curve_properties_mountain_road | 89 solids, 1336971.527622 mm3, 292637.192932 mm2
-EQUAL   curve_properties_roller_coaster | 80 solids, 1149216.107635 mm3, 314386.497481 mm2
+EQUAL   curve_properties_roller_coaster | 80 solids, 1149216.174084 mm3, 314386.489401 mm2
 EQUAL   curve_properties_shell_roof | 33 solids, 682837.116232 mm3, 173408.512164 mm2

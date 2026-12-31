@@ -7,14 +7,14 @@ OK    general_fuse_venn | First and second, in place | result solid, 3466.486500
 OK    general_fuse_venn | First and second | result solid, 3466.486500 mm3, 1455.783340 mm2, 3 faces, 3 edges
 OK    general_fuse_venn | Only the second, in place | result solid, 14796.638793 mm3, 3717.730052 mm2, 3 faces, 3 edges
 OK    general_fuse_venn | Only the second | result solid, 14796.638793 mm3, 3717.730052 mm2, 3 faces, 3 edges
-OK    general_fuse_venn | First and third, in place | result solid, 3466.486500 mm3, 1455.783340 mm2, 3 faces, 3 edges
-OK    general_fuse_venn | First and third | result solid, 3466.486500 mm3, 1455.783340 mm2, 3 faces, 3 edges
 OK    general_fuse_venn | Only the third, in place | result solid, 14796.638793 mm3, 3717.730052 mm2, 3 faces, 3 edges
 OK    general_fuse_venn | Only the third | result solid, 14796.638793 mm3, 3717.730052 mm2, 3 faces, 3 edges
-OK    general_fuse_venn | All three, in place | result solid, 2699.412682 mm3, 1061.322081 mm2, 3 faces, 3 edges
-OK    general_fuse_venn | All three | result solid, 2699.412682 mm3, 1061.322081 mm2, 3 faces, 3 edges
+OK    general_fuse_venn | First and third, in place | result solid, 3466.486500 mm3, 1455.783340 mm2, 3 faces, 3 edges
+OK    general_fuse_venn | First and third | result solid, 3466.486500 mm3, 1455.783340 mm2, 3 faces, 3 edges
 OK    general_fuse_venn | Second and third, in place | result solid, 3466.486500 mm3, 1455.783340 mm2, 3 faces, 3 edges
 OK    general_fuse_venn | Second and third | result solid, 3466.486500 mm3, 1455.783340 mm2, 3 faces, 3 edges
+OK    general_fuse_venn | All three, in place | result solid, 2699.412682 mm3, 1061.322081 mm2, 3 faces, 3 edges
+OK    general_fuse_venn | All three | result solid, 2699.412682 mm3, 1061.322081 mm2, 3 faces, 3 edges
 NOTE  general_fuse_venn | Pieces of the first ball 24429.024474 mm³, expected 24429.024474
 NOTE  general_fuse_venn | Pieces of the second 24429.024474 mm³, expected 24429.024474
 NOTE  general_fuse_venn | Pieces of the third 24429.024474 mm³, expected 24429.024474
@@ -69,5 +69,5 @@ NOTE  general_fuse_conduit | All pieces together 290.947575 mm, expected 290.947
 NOTE  general_fuse_conduit | Pieces 13.000000 
 EQUAL   general_fuse_cable | 14 solids, 87436.806735 mm3, 61625.481493 mm2
 EQUAL   general_fuse_conduit | 24 solids, 201631.148811 mm3, 51788.747574 mm2
-EQUAL   general_fuse_tanker | 19 solids, 660775.623776 mm3, 107502.205712 mm2
-NEAR    general_fuse_venn | 14 solids, 114977.731818 mm3, 33164.263344 mm2 | area 33164.263344, the kernel says 33163.724514
+EQUAL   general_fuse_tanker | 19 solids, 660775.253295 mm3, 107502.174679 mm2
+EQUAL   general_fuse_venn | 14 solids, 114976.468110 mm3, 33163.998663 mm2

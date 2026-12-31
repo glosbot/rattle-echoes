@@ -1,0 +1,32 @@
+OK    lattice_cooler | Solid block with pipes | before solid, 90081.698509 mm3, 18593.840132 mm2, 30 faces, 36 edges
+OK    lattice_cooler | Housing, cut open | result solid, 30027.695131 mm3, 18298.788918 mm2, 11553 faces, 18071 edges
+OK    lattice_cooler | Front half | tool solid, 29871.527600 mm3, 18038.037136 mm2, 11292 faces, 17640 edges
+OK    lattice_cooler | Oil | result solid, 14934.608543 mm3, 7987.997285 mm2, 9311 faces, 13967 edges
+OK    lattice_cooler | Water | result solid, 13936.679707 mm3, 6999.308507 mm2, 8640 faces, 12960 edges
+NOTE  lattice_cooler | Triangles of the housing 41138.000000 
+NOTE  lattice_cooler | Volume of the metal 59899.222733 mm³
+NOTE  lattice_cooler | Both halves together 59899.222731 mm³, expected 59899.222733
+NOTE  lattice_cooler | Volume of the oil 14934.608543 mm³
+NOTE  lattice_cooler | Pieces of the oil 1.000000 , expected 1.000000
+NOTE  lattice_cooler | Volume of the water 13936.679707 mm³
+NOTE  lattice_cooler | Pieces of the water 1.000000 , expected 1.000000
+OK    lattice_rod | Rod of solid metal | before solid, 83266.860439 mm3, 20599.163928 mm2, 8 faces, 16 edges
+OK    lattice_rod | Cut out of the shaft | tool solid, 59932.500000 mm3, 9633.186347 mm2, 6 faces, 12 edges
+OK    lattice_rod | Light rod | result solid, 61791.036288 mm3, 24564.673915 mm2, 10362 faces, 16419 edges
+OK    lattice_rod | Lattice by itself | result solid, 9304.624345 mm3, 7361.024227 mm2, 12464 faces, 18828 edges
+OK    lattice_rod | Bearing of the crank | result solid, 4335.397862 mm3, 4913.450910 mm2, 4 faces, 4 edges
+OK    lattice_rod | Bush of the pin | result solid, 1884.955592 mm3, 2136.283004 mm2, 4 faces, 4 edges
+NOTE  lattice_rod | Triangles of the lattice 12728.000000 
+NOTE  lattice_rod | Part of the window that is metal 0.283343 
+NOTE  lattice_rod | Volume of the light rod 61791.036288 mm³, expected 61791.036288
+NOTE  lattice_rod | Weight against the solid rod 0.742084 
+OK    lattice_hip | Core without its coat | before solid, 37847.624972 mm3, 8013.056870 mm2, 2596 faces, 3894 edges
+OK    lattice_hip | Stem | result solid, 55430.514484 mm3, 11658.811096 mm2, 10491 faces, 15841 edges
+OK    lattice_hip | Ball | result solid, 12743.200478 mm3, 4250.912613 mm2, 3 faces, 2 edges
+OK    lattice_hip | Stem, cut open | result solid, 27714.690605 mm3, 8613.970692 mm2, 5192 faces, 7994 edges
+NOTE  lattice_hip | Volume, as a mesh and as a body 55430.514484 mm³, expected 55430.514484
+NOTE  lattice_hip | Triangles 10796.000000 
+NOTE  lattice_hip | Part of the coat that is metal 0.830088 
+EQUAL   lattice_hip | 3 solids, 95888.394437 mm3, 24523.690759 mm2
+EQUAL   lattice_rod | 4 solids, 77316.014109 mm3, 38975.432057 mm2
+EQUAL   lattice_cooler | 3 solids, 58898.983374 mm3, 33286.094710 mm2

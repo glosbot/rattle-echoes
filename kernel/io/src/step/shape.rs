@@ -3,39 +3,50 @@
 
 //! Bodies: from the records of shells, faces, edges and corners to the tables of `exact::Body`.
 
+use super::Reader;
 use super::chart::is_across;
+use super::curve::{self, SAME};
+use super::extra::{Spot, Thing, Trace};
+use super::mend;
 use super::spline;
-use super::text::{Part, Record, reference};
+use super::surface::{Ground, surface};
+use super::text::{Part, Record};
+use super::trace;
+use super::twins;
 use super::unit::Units;
-use super::{FAR, Reader};
 use crate::Error;
-use crate::exact::{Body, Edge, Face, Loop, Shell, Side};
-use geom::{Curve, Frame, Segment, Spline, SplineSurface, Surface};
+use crate::exact::{Body, Color, Edge, Face, Loop, Shell, Side};
+use geom::{Curve, Frame, Segment, Surface};
 use num::Vec3;
 use std::collections::{BTreeMap, BTreeSet};
-use std::f64::consts::TAU;
-use std::sync::Arc;
 
 /// Kinds of record that are bodies.
 pub const BODIES: [&str; 4] = ["MANIFOLD_SOLID_BREP", "FACETED_BREP", "BREP_WITH_VOIDS", "SHELL_BASED_SURFACE_MODEL"];
 
-/// Points that are closer than this are taken as the same place, in millimetres.
-const SAME: f64 = 1e-6;
+/// Records that are a skin alone: a file may name them without a body around them.
+pub const SKINS: [&str; 9] = [
+    "FACE_BASED_SURFACE_MODEL",
+    "CONNECTED_FACE_SET",
+    "CLOSED_SHELL",
+    "OPEN_SHELL",
+    "ORIENTED_CLOSED_SHELL",
+    "ORIENTED_OPEN_SHELL",
+    "ADVANCED_FACE",
+    "FACE_SURFACE",
+    "ORIENTED_FACE",
+];
 
 /// The bodies of one record: a solid is one, a surface model has one for each shell.
-pub fn bodies(reader: &mut Reader, id: u64, units: &Units) -> Result<Vec<Body>, Error> {
+pub fn bodies(reader: &mut Reader, id: u64, units: &Units) -> Result<Vec<Found>, Error> {
     let record = reader.record(id)?;
     let color = reader.colors.get(&id).cloned();
-    let mut result = Vec::new();
+    if let Some(kind) = SKINS.iter().find(|kind| record.part(kind).is_some()) {
+        let part = record.part(kind).unwrap_or(&record.parts[0]);
+        let skins = if *kind == "FACE_BASED_SURFACE_MODEL" { part.references(1)? } else { vec![id] };
+        return sheets(reader, skins, units, part, &color);
+    }
     if let Some(part) = record.part("SHELL_BASED_SURFACE_MODEL") {
-        for shell in part.references(1)? {
-            let mut builder = Builder::new(reader, units);
-            builder.shell(shell)?;
-            let body = Body { name: part.text(0)?, color: color.clone(), ..builder.body };
-            promise(reader, shell, units, &body);
-            result.push(body);
-        }
-        return Ok(result);
+        return sheets(reader, part.references(1)?, units, part, &color);
     }
     let mut builder = Builder::new(reader, units);
     let name = if let Some(part) = record.part("MANIFOLD_SOLID_BREP") {
@@ -66,12 +77,95 @@ pub fn bodies(reader: &mut Reader, id: u64, units: &Units) -> Result<Vec<Body>, 
     };
     // An OPEN_SHELL where a closed one belongs
     if let Some(shell) = builder.body.shells.iter().position(|s| !s.closed) {
-        return Err(record.error(format!("shell {} of this solid is open", shell + 1)));
+        let error = record.error(format!("shell {} of this solid is open", shell + 1));
+        if !builder.reader.strict {
+            builder.reader.repairs.push(error);
+            let found = builder.done(|body| (body.name, body.color, body.solid) = (name, color, true));
+            promise(reader, id, units, &found.body);
+            return Ok(vec![found]);
+        }
+        if !builder.reader.want.keep_going {
+            return Err(error);
+        }
+        builder.reader.repairs.push(Error::new(error.place, format!("{}; it became a surface body", error.message)));
+        let whole = builder.done(|body| (body.name, body.color) = (name, color));
+        return Ok(single_shells(whole));
     }
-    let body = Body { name, color, solid: true, ..builder.body };
-    promise(reader, id, units, &body);
-    result.push(body);
+    let mut found = builder.done(|body| (body.name, body.color, body.solid) = (name, color, true));
+    if reader.strict && mend::turn_outwards(&mut found.body) {
+        let text = "the faces of this solid looked into it; they were turned";
+        reader.repairs.push(reader.file.error(id, text));
+    }
+    promise(reader, id, units, &found.body);
+    Ok(vec![found])
+}
+
+/// The surface bodies of some shells.
+fn sheets(
+    reader: &mut Reader,
+    skins: Vec<u64>,
+    units: &Units,
+    part: &Part,
+    color: &Option<Color>,
+) -> Result<Vec<Found>, Error> {
+    let mut result = Vec::new();
+    for skin in skins {
+        let mut found = sheet(reader, skin, units, part, color)?;
+        if !reader.strict {
+            result.push(found);
+            continue;
+        }
+        let shells: Vec<Shell> = found.body.shells.iter().flat_map(|shell| mend::apart(&found.body, shell)).collect();
+        if shells.len() > found.body.shells.len() {
+            let text =
+                format!("edges of this shell have more than two faces: it was read as {} surface bodies", shells.len());
+            reader.repairs.push(reader.file.error(skin, text));
+            found.body.shells = shells;
+            result.extend(single_shells(found));
+        } else {
+            result.push(found);
+        }
+    }
     Ok(result)
+}
+
+/// A surface body from a shell or a single face.
+fn sheet(reader: &mut Reader, skin: u64, units: &Units, part: &Part, color: &Option<Color>) -> Result<Found, Error> {
+    let own = reader.colors.get(&skin).cloned();
+    let mut builder = Builder::new(reader, units);
+    builder.shell(skin)?;
+    let name = if part.kind.starts_with("ORIENTED") { String::new() } else { part.text(0)? };
+    let found = builder.done(|body| (body.name, body.color) = (name, color.clone().or(own)));
+    promise(reader, skin, units, &found.body);
+    Ok(found)
+}
+
+/// A body for each shell.
+fn single_shells(whole: Found) -> Vec<Found> {
+    if whole.body.shells.len() == 1 {
+        return vec![whole];
+    }
+    let one = |shell: &Shell| {
+        let number: BTreeMap<u32, u32> = shell.faces.iter().enumerate().map(|(i, &face)| (face, i as u32)).collect();
+        let faces = shell.faces.iter().map(|&face| whole.body.faces[face as usize].clone()).collect();
+        let shells = vec![Shell { closed: shell.closed, faces: (0..shell.faces.len() as u32).collect() }];
+        let body = Body { faces, shells, ..whole.body.clone() };
+        let moved = |trace: &Trace| {
+            let Thing::Face(_, face) = trace.spot.thing else { return None };
+            let spot = Spot { thing: Thing::Face(0, *number.get(&face)?), ..trace.spot };
+            Some(Trace { spot, ..trace.clone() })
+        };
+        let mut found = Found {
+            body,
+            faces: shell.faces.iter().map(|&face| whole.faces[face as usize]).collect(),
+            edges: whole.edges.clone(),
+            corners: whole.corners.clone(),
+            traces: whole.traces.iter().filter_map(moved).collect(),
+        };
+        twins::without_unused(&mut found);
+        found
+    };
+    whole.body.shells.iter().map(one).collect()
 }
 
 /// Tells when the edges of a body end farther from its corners than the file says that it is exact.
@@ -99,11 +193,44 @@ struct Builder<'r, 'a> {
     /// Records of edges and corners that are in the tables already.
     edges: BTreeMap<u64, u32>,
     corners: BTreeMap<u64, u32>,
+    /// The records of the faces, in the order of the table.
+    faces: Vec<u64>,
+    /// Of each edge, its curves on surfaces and the records of these surfaces.
+    drawn: BTreeMap<u32, Vec<(u64, u64)>>,
+    traces: Vec<Trace>,
+    /// The straight edges of borders that are given by their corners.
+    lines: BTreeMap<[u32; 2], u32>,
+}
+
+/// A body with the records from which its pieces came.
+pub struct Found {
+    pub body: Body,
+    pub faces: Vec<u64>,
+    pub edges: BTreeMap<u64, u32>,
+    pub corners: BTreeMap<u64, u32>,
+    /// Their product and body are not known yet.
+    pub traces: Vec<Trace>,
 }
 
 impl<'r, 'a> Builder<'r, 'a> {
     fn new(reader: &'r mut Reader<'a>, units: &'r Units) -> Builder<'r, 'a> {
-        Builder { reader, units, body: Body::default(), edges: BTreeMap::new(), corners: BTreeMap::new() }
+        Builder {
+            reader,
+            units,
+            body: Body::default(),
+            edges: BTreeMap::new(),
+            corners: BTreeMap::new(),
+            faces: Vec::new(),
+            drawn: BTreeMap::new(),
+            traces: Vec::new(),
+            lines: BTreeMap::new(),
+        }
+    }
+
+    fn done(self, change: impl FnOnce(&mut Body)) -> Found {
+        let Builder { mut body, edges, corners, faces, traces, .. } = self;
+        change(&mut body);
+        Found { body, faces, edges, corners, traces }
     }
 
     fn record(&mut self, id: u64) -> Result<Record<'a>, Error> {
@@ -123,29 +250,85 @@ impl<'r, 'a> Builder<'r, 'a> {
                 return Err(record.error("this should be a shell, not one that turns another one"));
             }
         }
-        let Some(part) = record.part("CLOSED_SHELL").or(record.part("OPEN_SHELL")) else {
-            return Err(record.error(format!("{} is not a shell", record.kind())));
+        let list = if ["ADVANCED_FACE", "FACE_SURFACE", "ORIENTED_FACE"].iter().any(|kind| record.part(kind).is_some())
+        {
+            vec![id]
+        } else {
+            let kinds = ["CLOSED_SHELL", "OPEN_SHELL", "CONNECTED_FACE_SET"];
+            let Some(part) = kinds.iter().find_map(|kind| record.part(kind)) else {
+                return Err(record.error(format!("{} is not a shell", record.kind())));
+            };
+            part.references(1)?
         };
+        let part = record.part("CLOSED_SHELL").or(record.part("OPEN_SHELL")).unwrap_or(&record.parts[0]);
         let mut shell = Shell::default();
         let mut seen = BTreeSet::new();
-        for face in part.references(1)? {
-            shell.faces.push(self.body.faces.len() as u32);
-            let (record, face) = self.face(face, turned)?;
-            if !seen.insert(record) {
+        let first = self.body.faces.len();
+        for face in list {
+            let (record, face) = match self.face(face, turned) {
+                Ok(read) => read,
+                Err(error) if self.reader.want.keep_going => {
+                    self.reader.leave_out("face that cannot be read");
+                    self.reader.repairs.push(error);
+                    continue;
+                }
+                Err(error) => return Err(error),
+            };
+            if !seen.insert(record) && self.reader.strict {
                 return Err(part.error(format!("this shell names the face #{record} twice")));
             }
+            shell.faces.push(self.body.faces.len() as u32);
             self.body.faces.push(face);
+            self.faces.push(record);
         }
         if shell.faces.is_empty() {
             return Err(part.error("a shell without faces"));
         }
-        if part.kind == "CLOSED_SHELL" {
-            self.agree(id, &shell, &part.references(1)?)?;
-            shell.closed = true;
+        let is_open = |builder: &Self| builder.walks(&shell).values().any(|walks| balance(walks) != 0);
+        if !self.reader.strict {
+            shell.closed = !is_open(self);
+        } else if part.kind == "CLOSED_SHELL" {
+            if is_open(self) {
+                self.join_twins(id, first)?;
+            }
+            shell.closed = match self.agree(id, &shell) {
+                Ok(()) => true,
+                Err(error) if self.reader.want.keep_going => {
+                    self.reader.repairs.push(error);
+                    false
+                }
+                Err(error) => return Err(error),
+            };
         } else {
-            shell.closed = self.walks(&shell).values().all(|walks| balance(walks) == 0);
+            for face in mend::agree_sheet(&mut self.body, &shell) {
+                let message =
+                    "the borders of this face ran the wrong way round, against its neighbours; they were turned";
+                self.reader.repairs.push(self.reader.file.error(self.faces[face as usize], message));
+            }
+            shell.closed = !is_open(self);
         }
         self.body.shells.push(shell);
+        Ok(())
+    }
+
+    /// Edges that two faces have one each of, side by side, become one.
+    fn join_twins(&mut self, id: u64, first: usize) -> Result<(), Error> {
+        let limit = self.units.accuracy.clamp(SAME, twins::MOST);
+        let joined = twins::join(&mut self.body, first, limit);
+        if joined.count > 0 {
+            self.edges.values_mut().for_each(|edge| *edge = joined.edges[*edge as usize]);
+            self.corners.values_mut().for_each(|corner| *corner = joined.corners[*corner as usize]);
+            let drawn = std::mem::take(&mut self.drawn);
+            for (edge, own) in drawn {
+                self.drawn.entry(joined.edges[edge as usize]).or_default().extend(own);
+            }
+            self.traces.iter_mut().for_each(|trace| trace.edge = joined.edges[trace.edge as usize]);
+            let text = format!(
+                "{} edges of this shell were there twice, once for each face, up to {:.2e} mm apart; they became one",
+                joined.count, joined.gap
+            );
+            self.reader.repairs.push(self.reader.file.error(id, text));
+        }
         Ok(())
     }
 
@@ -169,7 +352,7 @@ impl<'r, 'a> Builder<'r, 'a> {
     /// OpenCascade writes some faces with all their borders the wrong way round, those on a torus with mirrored axes for
     /// example. Neighbours show which ones: these are turned, and `Step::repairs` names them. Only a minority of the
     /// connected faces can be wrong; with as many on each side nothing tells which half it is.
-    fn agree(&mut self, id: u64, shell: &Shell, records: &[u64]) -> Result<(), Error> {
+    fn agree(&mut self, id: u64, shell: &Shell) -> Result<(), Error> {
         let mut neighbours: BTreeMap<u32, Vec<(u32, bool)>> =
             shell.faces.iter().map(|&face| (face, Vec::new())).collect();
         for walks in self.walks(shell).values() {
@@ -221,7 +404,7 @@ impl<'r, 'a> Builder<'r, 'a> {
                         sides.iter_mut().for_each(|side| side.forward = !side.forward);
                     }
                 }
-                let record = records[(face - shell.faces[0]) as usize];
+                let record = self.faces[face as usize];
                 let message =
                     "the borders of this face ran the wrong way round, against its neighbours; they were turned";
                 self.reader.repairs.push(self.reader.file.error(record, message));
@@ -245,23 +428,67 @@ impl<'r, 'a> Builder<'r, 'a> {
             }
             record = inner;
         }
+        let mut depth = 0;
+        let mut inner = None;
+        while let Some(part) = record.part("SUBFACE") {
+            // A piece of another face, on the same surface
+            inner = inner.or(Some(part.references(1)?));
+            depth += 1;
+            if depth > curve::DEPTH {
+                return Err(record.error("faces are made from each other too often"));
+            }
+            let parent = part.reference(2)?;
+            record = self.record(parent)?;
+        }
         let Some(part) = record.part("ADVANCED_FACE").or(record.part("FACE_SURFACE")) else {
             return Err(record.error(format!("{} is not a face that can be read", record.kind())));
         };
         let mut loops = Vec::new();
-        for bound in part.references(1)? {
+        for bound in inner.map_or_else(|| part.references(1), Ok)? {
             loops.push(self.border(bound, turned)?);
         }
-        let surface = self.surface(part.reference(2)?, &loops)?;
+        let around = self.hull(&loops);
+        let ground = part.reference(2)?;
+        let read = surface(self.reader, ground, self.units, &around, 0)?;
+        let Ground { surface, turned: against, .. } = &read;
+        let (surface, against) = (surface.clone(), *against);
         if loops.is_empty()
             && matches!(surface, Surface::Plane { .. } | Surface::Cylinder { .. } | Surface::Cone { .. })
         {
             return Err(record.error("this face has no border, and its surface no end"));
         }
         let color = self.reader.colors.get(&id).cloned();
-        let mut face = Face { name: part.text(0)?, color, surface, flipped: turned != !part.flag(3)?, loops };
+        let mut face =
+            Face { name: part.text(0)?, color, surface, flipped: turned != (part.flag(3)? == against), loops };
         face.flipped ^= is_across(&face, &self.body.edges);
+        if self.reader.want.curves_on_surfaces {
+            self.traces(&face, ground, &read)?;
+        }
         Ok((id, face))
+    }
+
+    /// Finds how the edges of the next face lie on its surface. What cannot be read is a fault of the file, but its edges
+    /// in space are there all the same.
+    fn traces(&mut self, face: &Face, record: u64, ground: &Ground) -> Result<(), Error> {
+        let number = self.body.faces.len() as u32;
+        let mut seen: BTreeMap<u32, usize> = BTreeMap::new();
+        for border in &face.loops {
+            let Loop::Edges(sides) = border else { continue };
+            for side in sides {
+                let own = self.drawn.get(&side.edge).into_iter().flatten().filter(|one| one.1 == record);
+                // The two sides of a seam have a curve each
+                let count = seen.entry(side.edge).or_default();
+                let Some(&(id, _)) = own.clone().nth(*count).or(own.clone().next()) else { continue };
+                *count += 1;
+                let edge = self.body.edges[side.edge as usize].curve.clone();
+                let spot = Spot { product: 0, thing: Thing::Face(0, number) };
+                match trace::trace(self.reader, id, self.units, ground, &edge, spot) {
+                    Ok(one) => self.traces.push(Trace { edge: side.edge, ..one }),
+                    Err(error) => self.reader.repairs.push(error),
+                }
+            }
+        }
+        Ok(())
     }
 
     fn border(&mut self, id: u64, turned: bool) -> Result<Loop, Error> {
@@ -273,6 +500,9 @@ impl<'r, 'a> Builder<'r, 'a> {
         let record = self.record(part.reference(1)?)?;
         if let Some(part) = record.part("VERTEX_LOOP") {
             return Ok(Loop::Corner(self.corner(part.reference(1)?)?));
+        }
+        if let Some(part) = record.part("POLY_LOOP") {
+            return self.polygon(part, turned);
         }
         let Some(part) = record.part("EDGE_LOOP") else {
             return Err(record.error(format!("{} is not a border that can be read", record.kind())));
@@ -293,7 +523,7 @@ impl<'r, 'a> Builder<'r, 'a> {
         }
         for i in 0..sides.len() {
             let (end, start) = (self.ends(sides[i])[1], self.ends(sides[(i + 1) % sides.len()])[0]);
-            if end != start {
+            if end != start && self.reader.strict {
                 return Err(part.error(format!(
                     "edge {} of this border does not begin where the one before it ends",
                     (i + 1) % sides.len() + 1
@@ -301,6 +531,57 @@ impl<'r, 'a> Builder<'r, 'a> {
             }
         }
         Ok(Loop::Edges(sides))
+    }
+
+    /// A border that is given by its corners alone: straight edges, one for each pair of points.
+    fn polygon(&mut self, part: &Part, turned: bool) -> Result<Loop, Error> {
+        let mut corners = Vec::new();
+        for id in part.references(1)? {
+            corners.push(self.point_corner(id)?);
+        }
+        corners.dedup();
+        if corners.len() > 1 && corners[0] == corners[corners.len() - 1] {
+            corners.pop();
+        }
+        if corners.len() < 3 {
+            return Err(part.error("a border with fewer than three corners"));
+        }
+        if turned {
+            corners.reverse();
+        }
+        let mut sides = Vec::with_capacity(corners.len());
+        for (i, &start) in corners.iter().enumerate() {
+            let end = corners[(i + 1) % corners.len()];
+            sides.push(self.straight(start, end).ok_or_else(|| part.error("two corners of this border are the same"))?);
+        }
+        Ok(Loop::Edges(sides))
+    }
+
+    /// The straight edge between two corners, which may be there already.
+    fn straight(&mut self, start: u32, end: u32) -> Option<Side> {
+        let key = [start.min(end), start.max(end)];
+        if let Some(&edge) = self.lines.get(&key) {
+            return Some(Side { edge, forward: self.body.edges[edge as usize].start == start });
+        }
+        let (a, b) = (self.body.corners[start as usize], self.body.corners[end as usize]);
+        let curve = Curve::Line { origin: a, direction: (b - a).unit()? };
+        let edge = self.body.edges.len() as u32;
+        let curve = Segment { curve, start: 0.0, end: (b - a).length() };
+        self.body.edges.push(Edge { curve, start, end });
+        self.lines.insert(key, edge);
+        Some(Side { edge, forward: true })
+    }
+
+    /// The corner at a point that stands in a border itself.
+    fn point_corner(&mut self, id: u64) -> Result<u32, Error> {
+        if let Some(&corner) = self.corners.get(&id) {
+            return Ok(corner);
+        }
+        let point = self.point(id)?;
+        self.body.corners.push(point);
+        let corner = self.body.corners.len() as u32 - 1;
+        self.corners.insert(id, corner);
+        Ok(corner)
     }
 
     /// The corners between which a side runs.
@@ -329,12 +610,36 @@ impl<'r, 'a> Builder<'r, 'a> {
             return Ok(edge);
         }
         let record = self.record(id)?;
+        if let Some(part) = record.part("SUBEDGE") {
+            // A piece of another edge between two corners of its own
+            let ends = [self.corner(part.reference(1)?)?, self.corner(part.reference(2)?)?];
+            let parent = self.edge(part.reference(3)?)?;
+            return self.part_of(id, parent, ends, part);
+        }
+        if let Some(part) = record.part("EDGE") {
+            let ends = [self.corner(part.reference(1)?)?, self.corner(part.reference(2)?)?];
+            let side = self.straight(ends[0], ends[1]);
+            let side = side.ok_or_else(|| part.error("an edge without a curve and without a length"))?;
+            if !side.forward {
+                return Err(part.error("two edges without a curve run against each other"));
+            }
+            self.edges.insert(id, side.edge);
+            return Ok(side.edge);
+        }
+        if let Some(part) = record.part("ORIENTED_EDGE") {
+            return Err(part.error("an ORIENTED_EDGE inside another one"));
+        }
         let Some(part) = record.part("EDGE_CURVE") else {
             return Err(record.error(format!("{} is not an EDGE_CURVE", record.kind())));
         };
         let (start, end) = (self.corner(part.reference(1)?)?, self.corner(part.reference(2)?)?);
         let (a, b) = (self.body.corners[start as usize], self.body.corners[end as usize]);
         let curve = self.segment(part, a, b, start == end)?;
+        if self.reader.want.curves_on_surfaces {
+            let record = self.record(part.reference(3)?)?;
+            let named = trace::named(self.reader, &record)?;
+            self.drawn.insert(self.body.edges.len() as u32, named);
+        }
         let gap = |t: f64, corner: Vec3| {
             let p = if let Curve::Spline(spline) = &curve.curve {
                 spline::point(spline, t).0
@@ -354,264 +659,68 @@ impl<'r, 'a> Builder<'r, 'a> {
         Ok(edge)
     }
 
+    /// A new edge along a piece of another one.
+    fn part_of(&mut self, id: u64, parent: u32, [start, end]: [u32; 2], part: &Part) -> Result<u32, Error> {
+        let whole = self.body.edges[parent as usize].curve.clone();
+        let [from, to] = [start, end].map(|corner| whole.nearest(self.body.corners[corner as usize]));
+        if start == end || (from < to) != (whole.start < whole.end) || from == to {
+            return Err(part.error("this piece does not run along its edge"));
+        }
+        let curve = Segment { start: from, end: to, ..whole };
+        let ends = [(curve.start_point(), start), (curve.end_point(), end)];
+        let gap = ends.map(|(p, corner)| (p - self.body.corners[corner as usize]).length());
+        self.body.gap = self.body.gap.max(gap[0]).max(gap[1]);
+        self.body.edges.push(Edge { curve, start, end });
+        let edge = self.body.edges.len() as u32 - 1;
+        self.edges.insert(id, edge);
+        Ok(edge)
+    }
+
     /// The piece of the curve of an edge from the point a to the point b.
     fn segment(&mut self, edge: &Part, a: Vec3, b: Vec3, round: bool) -> Result<Segment, Error> {
-        let forward = edge.flag(4)?;
-        let mut record = self.record(edge.reference(3)?)?;
-        // The curve in space is the one that counts; the same curve on the surfaces is left out
-        if let Some(part) =
-            record.part("SURFACE_CURVE").or(record.part("SEAM_CURVE")).or(record.part("INTERSECTION_CURVE"))
-        {
-            record = self.record(part.reference(1)?)?;
-        }
-        if let Some(part) = record.part("LINE") {
-            let origin = self.point(part.reference(1)?)?;
-            let vector = self.record(part.reference(2)?)?;
-            let Some(vector) = vector.part("VECTOR") else {
-                return Err(vector.error("this should be a VECTOR"));
-            };
-            let curve = Curve::Line { origin, direction: self.direction(vector.reference(1)?)? };
-            let (start, end) = (curve.nearest(a), curve.nearest(b));
-            if round || (start < end) != forward {
-                return Err(edge.error("this straight edge does not run from its start to its end"));
-            }
-            return Ok(Segment { curve, start, end });
-        }
-        if let Some(part) = record.part("HYPERBOLA") {
-            let (frame, major, minor) = (self.frame(part.reference(1)?)?, self.length(part, 2)?, self.length(part, 3)?);
-            let at = |p: Vec3| (frame.local(p).y / minor).asinh();
-            let (from, to) = if forward { (at(a), at(b)) } else { (at(b), at(a)) };
-            // Not a number either, when the hyperbola is far too large or small
-            if !(from < to && to - from <= 100.0) {
-                return Err(edge.error("this edge does not run along its hyperbola"));
-            }
-            let spline = spline::hyperbola(&frame, major, minor, from, to);
-            let (first, last) = spline::domain(&spline);
-            let (start, end) = if forward { (first, last) } else { (last, first) };
-            return Ok(Segment { curve: Curve::Spline(Arc::new(spline)), start, end });
-        }
-        if let Some(curve) = self.conic(&record)? {
-            let start = curve.nearest(a);
-            let mut turn = if round { TAU } else { (curve.nearest(b) - start).rem_euclid(TAU) };
-            if !forward && !round {
-                turn = TAU - turn;
-            }
-            // Two corners in almost the same place: the edge between them is short, not a whole turn
-            if !round && TAU - turn < 1e-9 {
-                turn -= TAU;
-            }
-            return Ok(Segment { curve, start, end: if forward { start + turn } else { start - turn } });
-        }
-        let spline = self.spline(&record)?;
-        let (first, last) = spline::domain(&spline);
-        let (from, to) = if forward { (a, b) } else { (b, a) };
-        let at = |p: Vec3, end: f64| {
-            let distance = (spline::point(&spline, end).0 - p).length();
-            if distance <= SAME {
-                return end;
-            }
-            let t = spline::nearest(&spline, p);
-            if distance <= (spline::point(&spline, t).0 - p).length() + SAME { end } else { t }
-        };
-        let (low, high) =
-            if round && (spline::point(&spline, first).0 - spline::point(&spline, last).0).length() <= SAME {
-                (first, last)
-            } else {
-                (at(from, first), at(to, last))
-            };
-        if !(low < high) {
-            return Err(edge.error("this edge does not run along its spline"));
-        }
-        let (start, end) = if forward { (low, high) } else { (high, low) };
-        Ok(Segment { curve: Curve::Spline(Arc::new(spline)), start, end })
-    }
-
-    fn conic(&mut self, record: &Record) -> Result<Option<Curve>, Error> {
-        if let Some(part) = record.part("CIRCLE") {
-            return Ok(Some(Curve::Circle { frame: self.frame(part.reference(1)?)?, radius: self.length(part, 2)? }));
-        }
-        let Some(part) = record.part("ELLIPSE") else {
-            return Ok(None);
-        };
-        let (frame, x, y) = (self.frame(part.reference(1)?)?, self.length(part, 2)?, self.length(part, 3)?);
-        if x >= y {
-            return Ok(Some(Curve::Ellipse { frame, major: x, minor: y }));
-        }
-        let frame = Frame { x: frame.y, y: -frame.x, ..frame };
-        Ok(Some(Curve::Ellipse { frame, major: y, minor: x }))
-    }
-
-    fn spline(&mut self, record: &Record) -> Result<Spline, Error> {
-        let Some(knots) = record.part("B_SPLINE_CURVE_WITH_KNOTS") else {
-            return Err(record.error(format!("curves of the kind {} cannot be read", record.kind())));
-        };
-        // Alone it begins with a name and holds everything; together with weights each part has its own values
-        let (base, first, rest) = match record.part("B_SPLINE_CURVE") {
-            Some(base) => (base, 0, 0),
-            None => (knots, 1, 6),
-        };
-        let degree = base.whole(first)?;
-        let ids = base.references(first + 1)?;
-        let points = self.points(&ids)?;
-        let wrong = |message: &str| record.error(message);
-        let knots =
-            spline::knots(degree, points.len(), &knots.wholes(rest)?, &knots.numbers(rest + 1)?).map_err(wrong)?;
-        let weights = match record.part("RATIONAL_B_SPLINE_CURVE") {
-            Some(part) => spline::weights(part.numbers(0)?, points.len()).map_err(wrong)?,
-            None => Vec::new(),
-        };
-        Ok(Spline { degree, knots, points, weights })
-    }
-
-    fn surface(&mut self, id: u64, loops: &[Loop]) -> Result<Surface, Error> {
+        let (forward, id) = (edge.flag(4)?, edge.reference(3)?);
         let record = self.record(id)?;
-        let part = &record.parts[0];
-        let simple = record.parts.len() == 1;
-        Ok(match part.kind {
-            "PLANE" if simple => Surface::Plane { frame: self.frame(part.reference(1)?)? },
-            "CYLINDRICAL_SURFACE" if simple => {
-                Surface::Cylinder { frame: self.frame(part.reference(1)?)?, radius: self.length(part, 2)? }
-            }
-            "CONICAL_SURFACE" if simple => {
-                let radius = part.number(2)? * self.units.length;
-                let half_angle =
-                    part.number(3)? * self.units.angle.ok_or_else(|| part.error("the file has no unit for angles"))?;
-                if !(0.0..FAR).contains(&radius) || !(half_angle.abs() > 0.0 && half_angle.abs() < TAU / 4.0) {
-                    return Err(part.error("this cone has no possible size"));
-                }
-                Surface::Cone { frame: self.frame(part.reference(1)?)?, radius, half_angle }
-            }
-            "SPHERICAL_SURFACE" if simple => {
-                Surface::Sphere { frame: self.frame(part.reference(1)?)?, radius: self.length(part, 2)? }
-            }
-            "TOROIDAL_SURFACE" if simple => {
-                let (major, minor) = (self.length(part, 2)?, self.length(part, 3)?);
-                Surface::Torus { frame: self.frame(part.reference(1)?)?, major, minor }
-            }
-            "SURFACE_OF_LINEAR_EXTRUSION" if simple => {
-                let curve = self.swept(part)?;
-                let vector = self.record(part.reference(2)?)?;
-                let Some(vector) = vector.part("VECTOR") else {
-                    return Err(vector.error("this should be a VECTOR"));
-                };
-                let direction = self.direction(vector.reference(1)?)?;
-                let (low, high) = self
-                    .reach(&curve, direction, loops)
-                    .ok_or_else(|| part.error("a face on this surface has no border"))?;
-                Surface::Spline(Arc::new(spline::extrusion(&curve, direction, low, high)))
-            }
-            "SURFACE_OF_REVOLUTION" if simple => {
-                let curve = self.swept(part)?;
-                let axis = self.record(part.reference(2)?)?;
-                let Some(axis) = axis.part("AXIS1_PLACEMENT") else {
-                    return Err(axis.error("this should be an AXIS1_PLACEMENT"));
-                };
-                let direction = if let Some(id) = reference(axis.value(2)) { self.direction(id)? } else { Vec3::Z };
-                Surface::Spline(Arc::new(spline::revolution(&curve, self.point(axis.reference(1)?)?, direction)))
-            }
-            _ => Surface::Spline(Arc::new(self.spline_surface(&record)?)),
-        })
-    }
-
-    /// The curve that a surface is made from by pushing or turning it.
-    fn swept(&mut self, surface: &Part) -> Result<Spline, Error> {
-        let record = self.record(surface.reference(1)?)?;
-        match self.conic(&record)? {
-            Some(Curve::Circle { frame, radius }) => Ok(spline::ellipse(&frame, radius, radius)),
-            Some(Curve::Ellipse { frame, major, minor }) => Ok(spline::ellipse(&frame, major, minor)),
-            _ => self.spline(&record),
+        // The curve in space is the one that counts; the same curve on the surfaces is left out. Few files have only that
+        if record.part("PCURVE").is_some() {
+            return trace::edge(self.reader, id, self.units, [a, b], forward);
         }
+        let whole = curve::whole(self.reader, id, self.units, 0)?;
+        let piece = whole.between(a, b, forward, round);
+        // A damaged file may say the wrong direction: the corners tell the right one
+        let other = if self.reader.strict { None } else { whole.between(a, b, !forward, round).ok() };
+        piece.or_else(|text| other.ok_or(text)).map_err(|text| edge.error(text))
     }
 
-    /// How far a pushed curve must go to hold a face with these borders. It may go further than needed.
-    fn reach(&self, curve: &Spline, direction: Vec3, loops: &[Loop]) -> Option<(f64, f64)> {
-        let (mut low, mut high) = (f64::INFINITY, f64::NEG_INFINITY);
+    /// Points whose hull holds the borders of a face. Some of them lie on the borders themselves.
+    fn hull(&self, loops: &[Loop]) -> Vec<Vec3> {
+        let mut result = Vec::new();
         for border in loops {
-            let Loop::Edges(sides) = border else { continue };
+            let sides = match border {
+                Loop::Edges(sides) => sides,
+                Loop::Corner(corner) => {
+                    result.push(self.body.corners[*corner as usize]);
+                    continue;
+                }
+            };
             for side in sides {
                 let edge = &self.body.edges[side.edge as usize];
-                for corner in [edge.start, edge.end] {
-                    let at = self.body.corners[corner as usize].dot(direction);
-                    (low, high) = (low.min(at), high.max(at));
-                }
+                result.extend([edge.start, edge.end].map(|corner| self.body.corners[corner as usize]));
+                let Segment { curve, start, end } = &edge.curve;
+                result.extend([0.25, 0.5, 0.75].map(|part| curve.point(start + (end - start) * part)));
                 match &edge.curve.curve {
                     Curve::Line { .. } => {}
                     Curve::Circle { frame, radius: size } | Curve::Ellipse { frame, major: size, .. } => {
-                        let at = frame.origin.dot(direction);
-                        (low, high) = (low.min(at - size), high.max(at + size));
+                        let Frame { origin, x, y, .. } = *frame;
+                        result.extend([x + y, x - y, y - x, -x - y].map(|way| origin + way * *size));
                     }
-                    Curve::Spline(spline) => {
-                        for p in &spline.points {
-                            (low, high) = (low.min(p.dot(direction)), high.max(p.dot(direction)));
-                        }
-                    }
+                    Curve::Spline(spline) => result.extend(&spline.points),
                 }
             }
         }
-        let on_curve = curve.points.iter().map(|p| p.dot(direction));
-        let (least, most) = on_curve.fold((f64::INFINITY, f64::NEG_INFINITY), |(a, b), v| (a.min(v), b.max(v)));
-        let (low, high) = (low - most, high - least);
-        if low.is_finite() && high.is_finite() && low < high { Some((low, high)) } else { None }
-    }
-
-    fn spline_surface(&mut self, record: &Record) -> Result<SplineSurface, Error> {
-        let Some(knots) = record.part("B_SPLINE_SURFACE_WITH_KNOTS") else {
-            return Err(record.error(format!("surfaces of the kind {} cannot be read", record.kind())));
-        };
-        let (base, first, rest) = match record.part("B_SPLINE_SURFACE") {
-            Some(base) => (base, 0, 0),
-            None => (knots, 1, 8),
-        };
-        let (degree_u, degree_v) = (base.whole(first)?, base.whole(first + 1)?);
-        let rows = base.rows(first + 2, reference)?;
-        let wrong = |message: &str| record.error(message);
-        let count_v = rows.first().map_or(0, Vec::len);
-        if rows.iter().any(|row| row.len() != count_v) {
-            return Err(wrong("the rows of points have different lengths"));
-        }
-        let points = self.points(&rows.concat())?;
-        let one = |degree: usize, count: usize, at: usize| {
-            spline::knots(degree, count, &knots.wholes(rest + at)?, &knots.numbers(rest + at + 2)?).map_err(wrong)
-        };
-        let (knots_u, knots_v) = (one(degree_u, rows.len(), 0)?, one(degree_v, count_v, 1)?);
-        let weights = match record.part("RATIONAL_B_SPLINE_SURFACE") {
-            Some(part) => {
-                let weights = part.rows(0, super::text::number)?;
-                if weights.len() != rows.len() || weights.iter().any(|row| row.len() != count_v) {
-                    return Err(wrong("the weights do not fit the points"));
-                }
-                spline::weights(weights.concat(), points.len()).map_err(wrong)?
-            }
-            None => Vec::new(),
-        };
-        Ok(SplineSurface { degree_u, degree_v, knots_u, knots_v, points, weights })
-    }
-
-    /// A length more than 0, in millimetres.
-    fn length(&self, part: &Part, index: usize) -> Result<f64, Error> {
-        let length = part.number(index)? * self.units.length;
-        if length > 0.0 && length < FAR {
-            Ok(length)
-        } else if length > 0.0 {
-            Err(part.error(format!("value {} of {} is too large", index + 1, part.kind)))
-        } else {
-            Err(part.error(format!("value {} of {} should be more than 0", index + 1, part.kind)))
-        }
-    }
-
-    fn points(&mut self, ids: &[u64]) -> Result<Vec<Vec3>, Error> {
-        ids.iter().map(|&id| self.point(id)).collect()
+        result
     }
 
     fn point(&mut self, id: u64) -> Result<Vec3, Error> {
         self.reader.point(id, self.units)
-    }
-
-    fn direction(&mut self, id: u64) -> Result<Vec3, Error> {
-        self.reader.direction(id)
-    }
-
-    fn frame(&mut self, id: u64) -> Result<Frame, Error> {
-        self.reader.frame(id, self.units)
     }
 }

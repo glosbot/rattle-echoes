@@ -1,18 +1,18 @@
 OK    section_curve_pipe_saddle | Main rod | tool solid, 276083.162397 mm3, 25484.599606 mm2, 3 faces, 2 edges
 OK    section_curve_pipe_saddle | Branch rod | tool solid, 62731.322107 mm3, 9449.910702 mm2, 3 faces, 2 edges
-OK    section_curve_pipe_saddle | Crossing curve | mark solid, 421.868762 mm3, 767.034113 mm2, 1 faces, 0 edges
+OK    section_curve_pipe_saddle | Crossing curve | mark solid, 421.868755 mm3, 767.034103 mm2, 1 faces, 0 edges
 OK    section_curve_pipe_saddle | Main pipe | result solid, 58151.446979 mm3, 39996.471484 mm2, 10 faces, 24 edges
 OK    section_curve_pipe_saddle | Branch pipe | result solid, 14336.840750 mm3, 10189.374255 mm2, 8 faces, 16 edges
-OK    section_curve_pipe_saddle | Curve on the branch end | mark solid, 421.868762 mm3, 767.034113 mm2, 1 faces, 0 edges
+OK    section_curve_pipe_saddle | Curve on the branch end | mark solid, 421.868755 mm3, 767.034103 mm2, 1 faces, 0 edges
 OK    section_curve_pipe_saddle | Template | result solid, 2309.883005 mm3, 4859.766526 mm2, 6 faces, 12 edges
-OK    section_curve_pipe_saddle | Curve on the template | mark solid, 282.408130 mm3, 632.663004 mm2, 3 faces, 2 edges
+OK    section_curve_pipe_saddle | Curve on the template | mark solid, 282.408131 mm3, 632.663012 mm2, 3 faces, 2 edges
 NOTE  section_curve_pipe_saddle | Length of the curve 110.979332 mm
 NOTE  section_curve_pipe_saddle | Length of the curve on the template 110.979328 mm, expected 110.979332
 NOTE  section_curve_pipe_saddle | Height of the template 32.191658 mm
 OK    section_curve_conic | Cone | result solid, 344618.831087 mm3, 29953.073537 mm2, 2 faces, 1 edges
 OK    section_curve_conic | Small ball | result solid, 13555.896507 mm3, 2749.389612 mm2, 1 faces, 0 edges
 OK    section_curve_conic | Large ball | result solid, 157429.143933 mm3, 14099.624511 mm2, 1 faces, 0 edges
-OK    section_curve_conic | Ellipse | mark solid, 473.901712 mm3, 947.803435 mm2, 1 faces, 0 edges
+OK    section_curve_conic | Ellipse | mark solid, 473.901732 mm3, 947.803481 mm2, 1 faces, 0 edges
 OK    section_curve_conic | Strings to the foci | result solid, 161.450679 mm3, 335.467729 mm2, 6 faces, 4 edges
 OK    section_curve_conic | Line between the balls | result solid, 161.450679 mm3, 329.184544 mm2, 3 faces, 2 edges
 OK    section_curve_conic | Foci and point | result solid, 196.349541 mm3, 235.619449 mm2, 3 faces, 0 edges

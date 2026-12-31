@@ -244,10 +244,15 @@ impl<'a> Skin<'a> {
     /// cross-section.
     pub fn blocked(&self, site: &Site, side: usize, strip: Strip, ends: impl Fn(Vec2) -> [f64; 2]) -> bool {
         let middle = (site.ends[0] + site.ends[1]) / 2.0;
+        // Where the corners of the edge itself may lie: beside an almost flat cone some are 0.00002 mm too high
+        let own = (2.0 * DISTANCE).min(strip.reach / 4.0);
         // The points of a round border lie on it exactly, but between them its facets lie beside it.
         let inside = |p: Vec3, near: f64| {
             let (at, q) = site.path.place(p);
             let depth = strip.depth(q);
+            if (q - strip.from).length() < own {
+                return false;
+            }
             if depth < near || depth > strip.reach - near || !strip.beside(q) {
                 return false;
             }
@@ -261,7 +266,7 @@ impl<'a> Skin<'a> {
                 }
             }
         };
-        self.crossed(site.faces[side], site.outer, inside)
+        site.all(side).any(|face| self.crossed(face, site.outer, inside))
     }
 
     /// The same for a flat area on a face, given by its corners.
@@ -271,6 +276,46 @@ impl<'a> Skin<'a> {
         let next = |k: usize| area[(k + 1) % 4];
         let within = |k: usize, p: Vec3| up.cross(next(k) - area[k]).unit().map_or(0.0, |way| way.dot(p - area[k]));
         self.crossed(face, outer, |p, near| (0..4).all(|k| within(k, p) > near))
+    }
+
+    /// The same for a corner in which a ball rests: `inside` says whether a place on the face, so far from its sides,
+    /// belongs to it.
+    pub fn in_a_corner(&self, face: u32, outer: bool, inside: impl Fn(Vec3, f64) -> bool) -> bool {
+        self.crossed(face, outer, inside)
+    }
+
+    /// Does a place on the surface of a face belong to the face?
+    pub fn holds(&self, face: u32, p: Vec3) -> bool {
+        /// Farther than the facets lie beside their surface
+        const FAR: f64 = 0.01;
+        self.topology.faces[face as usize].triangles.iter().any(|triangle| {
+            let [a, b, c] = self.corners(*triangle);
+            let Some(normal) = (b - a).cross(c - a).unit() else { return false };
+            let within = |from: Vec3, to: Vec3| normal.cross(to - from).dot(p - from) >= -1e-5 * (to - from).length();
+            (p - a).dot(normal).abs() < FAR && within(a, b) && within(b, c) && within(c, a)
+        })
+    }
+
+    /// Does a place on a ball around `centre` stand clear of the facets of a face? Where a round face bends around the
+    /// ball, they lie between it and the ball.
+    pub fn clear_of(&self, face: u32, centre: Vec3, p: Vec3) -> bool {
+        const CLEAR: f64 = DISTANCE / 20.0;
+        if matches!(self.shapes.surfaces[self.surface(face) as usize], Surface::Plane { .. }) {
+            return true;
+        }
+        let (way, radius) = (p - centre, (p - centre).length());
+        !self.topology.faces[face as usize].triangles.iter().any(|triangle| {
+            let [a, b, c] = self.corners(*triangle).map(|corner| corner - centre);
+            let normal = (b - a).cross(c - a);
+            let share = normal.dot(a) / normal.dot(way);
+            let hit = way * share;
+            let within = |from: Vec3, to: Vec3| normal.cross(to - from).dot(hit - from) >= -1e-9 * normal.length();
+            share > 0.0 && share * radius < radius + CLEAR && within(a, b) && within(b, c) && within(c, a)
+        })
+    }
+
+    pub fn topology(&self) -> &'a Topology {
+        self.topology
     }
 
     /// Does a border of the face that is in the way of a tool run `inside`? That is asked with the distance from the

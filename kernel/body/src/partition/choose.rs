@@ -6,10 +6,11 @@
 //! A piece of a face lies in a solid when the solid is on both sides of it, and on the solid when it lies in its skin. As
 //! with other kernels, what lies on the skin belongs to what both have in common, and a cut takes it away.
 
-use super::{Partition, Piece, Room};
+use super::{Partition, Piece, REACH, Room};
 use crate::{Body, Mesh, Shapes};
-use num::{Error, Result};
+use num::{Error, Result, Vec3};
 use std::collections::{BTreeMap, BTreeSet};
+use std::f64::consts::PI;
 
 /// How a piece of a face lies to another body.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -35,7 +36,7 @@ pub struct Part {
 /// All parts of solids and surface bodies that divide each other.
 #[derive(Clone, Debug, Default)]
 pub struct Parts {
-    /// Every piece of material once. Neighbours have the same triangles in the face between them.
+    /// Every piece of material once, but none that is only between facets, not between the surfaces. Neighbours have the same triangles in the face between them.
     pub solids: Vec<Part>,
     /// Every piece of a surface body once.
     pub sheets: Vec<Part>,
@@ -92,9 +93,13 @@ impl Partition {
         let lists: Vec<Vec<u32>> = chosen.iter().map(|&room| vec![room]).collect();
         let bodies = self.solids(shapes, &lists)?;
         let from = chosen.iter().map(|&room| rooms[room as usize].inside.clone());
-        let solids = bodies.into_iter().zip(from).map(|(body, from)| Part { body, from }).collect();
-        let pieces = self.pieces();
+        let solids = bodies.into_iter().zip(from).map(|(body, from)| Part { body, from });
+        let solids = solids.filter(|part| !is_crumb(shapes, &part.body)).collect();
         let mut sheets = Vec::new();
+        if self.solid.iter().all(|solid| *solid) {
+            return Ok(Parts { solids, sheets });
+        }
+        let pieces = self.pieces();
         for body in (0..self.solid.len() as u32).filter(|&body| !self.solid[body as usize]) {
             for fragment in self.fragments(&pieces, body) {
                 let own: Vec<&Piece> = fragment.iter().map(|&i| &pieces[i]).collect();
@@ -113,6 +118,33 @@ impl Partition {
     fn chosen(&self, shapes: &mut Shapes, keep: impl Fn(&Piece) -> bool) -> Result<Vec<Body>> {
         let pieces = self.pieces();
         self.sheets(shapes, &pieces.iter().filter(|piece| keep(piece)).collect::<Vec<_>>())
+    }
+}
+
+/// Where two round faces touch or meet at a flat angle, rooms come into being between their facets, thinner than
+/// 0.002 mm, that the exact surfaces do not have. Such a room is no part. It has no volume between the surfaces, or one
+/// that is on average thinner than what counts as touching.
+fn is_crumb(shapes: &Shapes, body: &Body) -> bool {
+    let mesh = &body.mesh;
+    let at = |i: u32| mesh.points[i as usize];
+    let base = mesh.points.first().copied().unwrap_or(Vec3::ZERO);
+    let (mut volume, mut area) = (0.0, 0.0);
+    for t in &mesh.triangles {
+        let [a, b, c] = t.map(|i| at(i) - base);
+        volume += a.dot(b.cross(c)) / 6.0;
+        area += (b - a).cross(c - a).length() / 2.0;
+    }
+    if 2.0 * volume > 0.004 * area {
+        return false;
+    }
+    match crate::examine(shapes, body) {
+        // Nothing has more volume in its skin than a ball. A crumb can seem to, by the rounding of its measures
+        Ok((_, Ok(size))) => {
+            2.0 * size.volume <= REACH * size.area || 36.0 * PI * size.volume.powi(2) > 1.01 * size.area.powi(3)
+        }
+        // It has faces, but encloses nothing
+        Ok((_, Err(_))) => true,
+        Err(_) => false,
     }
 }
 
@@ -171,7 +203,8 @@ pub fn split_solid(shapes: &Shapes, body: &Body, tools: &[&Body]) -> Result<Vec<
     let mut rooms = parts.rooms_in(&[0], &[]);
     let size = parts.rooms();
     rooms.sort_by(|&a, &b| size[b as usize].volume.total_cmp(&size[a as usize].volume).then(a.cmp(&b)));
-    parts.solids(shapes, &rooms.into_iter().map(|room| vec![room]).collect::<Vec<_>>())
+    let all = parts.solids(shapes, &rooms.into_iter().map(|room| vec![room]).collect::<Vec<_>>())?;
+    Ok(all.into_iter().filter(|part| !is_crumb(shapes, part)).collect())
 }
 
 /// Some rooms of a partition as solids: all that `materials` puts into one list become one, without walls between them.

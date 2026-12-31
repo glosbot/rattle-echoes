@@ -1,0 +1,46 @@
+OK    fold_phone_stand | Uncut strip | before solid, 27796.373306 mm3, 38007.083092 mm2, 10 faces, 24 edges
+OK    fold_phone_stand | Stand | result solid, 26826.939136 mm3, 36897.934230 mm2, 36 faces, 108 edges
+OK    fold_phone_stand | Flat strip | result solid, 26774.788698 mm3, 36826.181563 mm2, 14 faces, 36 edges
+OK    fold_phone_stand | Bend lines up | result solid, 125.962158 mm3, 566.193537 mm2, 15 faces, 10 edges
+OK    fold_phone_stand | Bend line down | result solid, 48.349111 mm3, 216.157283 mm2, 3 faces, 2 edges
+OK    fold_phone_stand | Phone | result solid, 83426.095439 mm3, 24228.247719 mm2, 10 faces, 24 edges
+OK    fold_phone_stand | Screen | result solid, 1674.053096 mm3, 16817.157513 mm2, 10 faces, 24 edges
+NOTE  fold_phone_stand | Length of the flat strip 244.234450 mm, expected 244.234450
+NOTE  fold_phone_stand | Area of the flat pattern 17849.859132 mm², expected 17849.859132
+NOTE  fold_phone_stand | Volume of the stand 26826.939136 mm³, expected 26826.939136
+OK    fold_cable_tray | Tray without slots | before solid, 48211.539316 mm3, 81318.852248 mm2, 22 faces, 60 edges
+OK    fold_cable_tray | Tray | result solid, 44198.990157 mm3, 75789.145799 mm2, 146 faces, 500 edges
+OK    fold_cable_tray | Power cable | result solid, 41563.270807 mm3, 12183.096311 mm2, 3 faces, 2 edges
+OK    fold_cable_tray | Data cable | result solid, 17176.657834 mm3, 7761.304651 mm2, 3 faces, 2 edges
+OK    fold_cable_tray | Signal cable | result solid, 10390.817702 mm3, 6014.579135 mm2, 3 faces, 2 edges
+OK    fold_cable_tray | Flat pattern | result solid, 44111.679014 mm3, 75640.008112 mm2, 106 faces, 308 edges
+OK    fold_cable_tray | Bend lines | result solid, 491.125180 mm3, 2203.136099 mm2, 48 faces, 32 edges
+NOTE  fold_cable_tray | Width of the flat pattern 182.242476 mm, expected 182.242476
+NOTE  fold_cable_tray | Area of the flat pattern 36759.732511 mm², expected 36759.732511
+NOTE  fold_cable_tray | Volume of the tray 44198.990157 mm³, expected 44198.990157
+OK    fold_wall_shelf | Board before | before solid, 30960.000000 mm3, 32024.000000 mm2, 6 faces, 12 edges
+OK    fold_wall_shelf | Plate before | before solid, 23760.000000 mm3, 24744.000000 mm2, 6 faces, 12 edges
+OK    fold_wall_shelf | Shelf | result solid, 70538.753670 mm3, 72161.957689 mm2, 28 faces, 76 edges
+OK    fold_wall_shelf | Book 1 | result solid, 78344.000000 mm3, 14271.400000 mm2, 6 faces, 12 edges
+OK    fold_wall_shelf | Book 2 | result solid, 95403.000000 mm3, 14478.800000 mm2, 6 faces, 12 edges
+OK    fold_wall_shelf | Book 3 | result solid, 55398.000000 mm3, 12495.800000 mm2, 6 faces, 12 edges
+OK    fold_wall_shelf | Book 4 | result solid, 69237.000000 mm3, 12191.200000 mm2, 6 faces, 12 edges
+OK    fold_wall_shelf | Book 5 | result solid, 97356.000000 mm3, 14254.600000 mm2, 6 faces, 12 edges
+OK    fold_wall_shelf | Book 6 | result solid, 66591.000000 mm3, 13375.600000 mm2, 6 faces, 12 edges
+OK    fold_wall_shelf | Book 7 | result solid, 69930.000000 mm3, 11791.000000 mm2, 6 faces, 12 edges
+OK    fold_wall_shelf | Flat pattern | result solid, 70404.150269 mm3, 72026.159254 mm2, 20 faces, 52 edges
+OK    fold_wall_shelf | Marks | result solid, 45.804421 mm3, 208.664584 mm2, 12 faces, 8 edges
+NOTE  fold_wall_shelf | Area of the flat pattern 35202.075135 mm², expected 35202.075135
+NOTE  fold_wall_shelf | Volume of the shelf 70538.753670 mm³, expected 70538.753670
+OK    fold_from_solid | Solid as drawn | result solid, 62994.703553 mm3, 84902.336294 mm2, 16 faces, 38 edges
+OK    fold_from_solid | Bin of sheet metal | result solid, 61817.353304 mm3, 83992.772241 mm2, 52 faces, 116 edges
+OK    fold_from_solid | Flat pattern | result solid, 61737.478311 mm3, 83884.858533 mm2, 36 faces, 100 edges
+OK    fold_from_solid | Bend lines | result solid, 511.199957 mm3, 1713.047642 mm2, 12 faces, 8 edges
+NOTE  fold_from_solid | Thickness that is found 1.500000 mm, expected 1.500000
+NOTE  fold_from_solid | Volume of the bent bin 61817.353304 mm³, expected 61817.353304
+NOTE  fold_from_solid | Width of the flat pattern 278.403760 mm
+NOTE  fold_from_solid | Depth of the flat pattern 200.403760 mm
+EQUAL   fold_cable_tray | 21 solids, 157932.540693 mm3, 179591.270103 mm2
+EQUAL   fold_from_solid | 7 solids, 187060.735125 mm3, 254493.014710 mm2
+EQUAL   fold_phone_stand | 10 solids, 138876.187642 mm3, 115551.871844 mm2
+EQUAL   fold_wall_shelf | 13 solids, 673247.708349 mm3, 237255.181528 mm2

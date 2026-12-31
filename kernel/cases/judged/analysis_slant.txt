@@ -1,0 +1,372 @@
+# Written by judges/judge.py on 2026-12-30. Do not change it by hand.
+operation analysis_slant
+about Slants: how faces lean, what hangs over, what can be seen and reached, and how far it is down to the next skin.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case box_aslant
+why A box looked at from aslant.
+param shape box
+param size 10.0 20.0 5.0
+param points 5.0 5.0 5.0
+param points 10.0 5.0 2.0
+param points 5.0 20.0 2.0
+param points 5.0 5.0 0.0
+param ways 0.0 0.0 1.0
+param ways 1.0 0.0 0.0
+param ways 0.0 1.0 0.0
+param ways 0.0 0.0 -1.0
+param pull 1.0 2.0 3.0
+param radius 1.0
+kind numbers
+cannot openscad OpenSCAD has no normals and no rays
+value opencascade slant0 0 0.9302740141154721
+value opencascade over0 0 0.0
+value opencascade seen0 0 1.0
+value opencascade reach0 0 1.0
+value opencascade drop0 0 0.0
+value opencascade slant1 0 0.2705497629785729
+value opencascade over1 0 0.0
+value opencascade seen1 0 1.0
+value opencascade reach1 0 1.0
+value opencascade drop1 0 0.0
+value opencascade slant2 0 0.5639426413606289
+value opencascade over2 0 0.0
+value opencascade seen2 0 1.0
+value opencascade reach2 0 1.0
+value opencascade drop2 0 0.0
+value opencascade slant3 0 -0.9302740141154721
+value opencascade over3 0 0.9302740141154721
+value opencascade seen3 0 0.0
+value opencascade reach3 0 0.0
+value opencascade drop3 0 4.008918628686366
+end
+case taper
+why The sides of a frustum lean by their draft.
+param shape taper
+param size 30.0 20.0 10.0
+param points 15.0 1.7632698070846498 10.0
+param points 28.23673019291535 15.0 10.0
+param points 15.0 15.0 20.0
+param ways 0.0 -1.0 0.17632698070846498
+param ways 1.0 0.0 0.17632698070846498
+param ways 0.0 0.0 1.0
+param pull 0.0 0.0 1.0
+param radius 1.0
+kind numbers
+cannot openscad OpenSCAD has no normals and no rays
+value opencascade slant0 0 0.17453292519943298
+value opencascade over0 0 0.0
+value opencascade seen0 0 1.0
+value opencascade reach0 0 1.0
+value opencascade drop0 0 0.0
+value opencascade slant1 0 0.1745329251994329
+value opencascade over1 0 0.0
+value opencascade seen1 0 1.0
+value opencascade reach1 0 1.0
+value opencascade drop1 0 0.0
+value opencascade slant2 0 1.5707963267948966
+value opencascade over2 0 0.0
+value opencascade seen2 0 1.0
+value opencascade reach2 0 1.0
+value opencascade drop2 0 0.0
+end
+case cone
+why A cone that stands on its narrow end hangs over all around.
+param shape cone
+param size 4.0 10.0 12.0
+param points 7.0 0.0 6.0
+param points -2.9130278558299967 6.365081987779772 6.0
+param ways 1.0 0.0 -0.5
+param ways -0.4161468365471424 0.9092974268256817 -0.5
+param pull 0.0 0.0 1.0
+param radius 1.0
+kind numbers
+cannot openscad OpenSCAD has no normals and no rays
+value opencascade slant0 0 -0.4636476090008061
+value opencascade over0 0 0.4636476090008061
+value opencascade seen0 0 0.0
+value opencascade reach0 0 0.0
+value opencascade drop0 0 6.000000000000002
+value opencascade slant1 0 -0.4636476090008061
+value opencascade over1 0 0.4636476090008061
+value opencascade seen1 0 0.0
+value opencascade reach1 0 0.0
+value opencascade drop1 0 6.000000000000002
+end
+case sphere
+why A ball has every slant.
+param shape sphere
+param size 10.0
+param points 1.6996714290024104 0.0 9.854497299884601
+param points 8.253356149096783 0.0 5.6464247339503535
+param points 10.0 0.0 0.0
+param points 8.253356149096783 0.0 -5.6464247339503535
+param points 1.6996714290024104 0.0 -9.854497299884601
+param ways 0.16996714290024104 0.0 0.9854497299884601
+param ways 0.8253356149096783 0.0 0.5646424733950354
+param ways 1.0 0.0 0.0
+param ways 0.8253356149096783 0.0 -0.5646424733950354
+param ways 0.16996714290024104 0.0 -0.9854497299884601
+param pull 0.0 0.0 1.0
+param radius 1.0
+kind numbers
+cannot openscad OpenSCAD has no normals and no rays
+value opencascade slant0 0 1.4000000000000004
+value opencascade over0 0 0.0
+value opencascade seen0 0 1.0
+value opencascade reach0 0 1.0
+value opencascade drop0 0 0.0
+value opencascade slant1 0 0.6
+value opencascade over1 0 0.0
+value opencascade seen1 0 1.0
+value opencascade reach1 0 1.0
+value opencascade drop1 0 0.0
+value opencascade slant2 0 0.0
+value opencascade over2 0 0.0
+value opencascade seen2 0 1.0
+value opencascade reach2 0 1.0
+value opencascade drop2 0 0.0
+value opencascade slant3 0 -0.6
+value opencascade over3 0 0.6
+value opencascade seen3 0 0.0
+value opencascade reach3 0 0.0
+value opencascade drop3 0 4.3535752660496465
+value opencascade slant4 0 -1.4000000000000004
+value opencascade over4 0 1.4000000000000004
+value opencascade seen4 0 0.0
+value opencascade reach4 0 0.0
+value opencascade drop4 0 0.145502700115399
+end
+case ring
+why On a ring the inner half is hidden from above by nothing but itself.
+param shape torus
+param size 10.0 3.0
+param points 13.0 0.0 0.0
+param points 7.0 0.0 0.0
+param points 10.0 0.0 -3.0
+param points 10.0 0.0 3.0
+param ways 1.0 0.0 0.0
+param ways -1.0 0.0 0.0
+param ways 0.0 0.0 -1.0
+param ways 0.0 0.0 1.0
+param pull 0.0 0.0 1.0
+param radius 1.0
+kind numbers
+cannot openscad OpenSCAD has no normals and no rays
+value opencascade slant0 0 0.0
+value opencascade over0 0 0.0
+value opencascade seen0 0 1.0
+value opencascade reach0 0 1.0
+value opencascade drop0 0 0.0
+value opencascade slant1 0 0.0
+value opencascade over1 0 0.0
+value opencascade seen1 0 1.0
+value opencascade reach1 0 1.0
+value opencascade drop1 0 0.0
+value opencascade slant2 0 -1.5707963267948966
+value opencascade over2 0 1.5707963267948966
+value opencascade seen2 0 0.0
+value opencascade reach2 0 0.0
+value opencascade drop2 0 9.999999983634211e-08
+value opencascade slant3 0 1.5707963267948966
+value opencascade over3 0 0.0
+value opencascade seen3 0 1.0
+value opencascade reach3 0 1.0
+value opencascade drop3 0 0.0
+end
+case elliptical_rod
+why A wall along the pull, seen along it.
+param shape ellipse
+param size 10.0 4.0 20.0
+param points 9.210609940028851 1.557673369234602 7.0
+param points -4.161468365471424 3.637189707302727 7.0
+param ways 0.09210609940028851 0.09735458557716263 0.0
+param ways -0.04161468365471424 0.22732435670642043 0.0
+param pull 0.0 0.0 1.0
+param radius 1.0
+kind numbers
+cannot openscad OpenSCAD has no normals and no rays
+value opencascade slant0 0 0.0
+value opencascade over0 0 0.0
+value opencascade seen0 0 1.0
+value opencascade reach0 0 1.0
+value opencascade drop0 0 0.0
+value opencascade slant1 0 0.0
+value opencascade over1 0 0.0
+value opencascade seen1 0 1.0
+value opencascade reach1 0 1.0
+value opencascade drop1 0 0.0
+end
+case ledge
+why A leg under a wider top: hidden from above, its drop to the floor.
+param shape ledge
+param size 0.0
+param points 4.0 4.0 20.0
+param points 4.0 4.0 25.0
+param points 10.0 15.0 5.0
+param points 27.0 15.0 20.0
+param ways 0.0 0.0 -1.0
+param ways 0.0 0.0 1.0
+param ways -1.0 0.0 0.0
+param ways 0.0 0.0 -1.0
+param pull 0.0 0.0 1.0
+param radius 1.0
+kind numbers
+cannot openscad OpenSCAD has no normals and no rays
+value opencascade slant0 0 -1.5707963267948966
+value opencascade over0 0 1.5707963267948966
+value opencascade seen0 0 0.0
+value opencascade reach0 0 0.0
+value opencascade drop0 0 20.0
+value opencascade slant1 0 1.5707963267948966
+value opencascade over1 0 0.0
+value opencascade seen1 0 1.0
+value opencascade reach1 0 1.0
+value opencascade drop1 0 0.0
+value opencascade slant2 0 0.0
+value opencascade over2 0 0.0
+value opencascade seen2 0 0.0
+value opencascade reach2 0 0.0
+value opencascade drop2 0 0.0
+value opencascade slant3 0 -1.5707963267948966
+value opencascade over3 0 1.5707963267948966
+value opencascade seen3 0 0.0
+value opencascade reach3 0 0.0
+value opencascade drop3 0 20.0
+end
+case slot_thick_tool
+why A ball as large as the room in a slot touches its floor.
+param shape slot
+param size 40.0 20.0 20.0 10.0 5.0
+param points 20.0 10.0 5.0
+param points 15.0 10.0 12.0
+param points 18.0 10.0 5.0
+param ways 0.0 0.0 1.0
+param ways 1.0 0.0 0.0
+param ways 0.0 0.0 1.0
+param pull 0.0 0.0 1.0
+param radius 4.0
+kind numbers
+cannot openscad OpenSCAD has no normals and no rays
+value opencascade slant0 0 1.5707963267948966
+value opencascade over0 0 0.0
+value opencascade seen0 0 1.0
+value opencascade reach0 0 1.0
+value opencascade drop0 0 0.0
+value opencascade slant1 0 0.0
+value opencascade over1 0 0.0
+value opencascade seen1 0 1.0
+value opencascade reach1 0 1.0
+value opencascade drop1 0 0.0
+value opencascade slant2 0 1.5707963267948966
+value opencascade over2 0 0.0
+value opencascade seen2 0 1.0
+value opencascade reach2 0 0.0
+value opencascade drop2 0 0.0
+end
+case slot_wide_tool
+why A ball a little larger than the slot does not get to its floor.
+param shape slot
+param size 40.0 20.0 20.0 10.0 5.0
+param points 20.0 10.0 5.0
+param points 15.0 10.0 12.0
+param ways 0.0 0.0 1.0
+param ways 1.0 0.0 0.0
+param pull 0.0 0.0 1.0
+param radius 5.5
+kind numbers
+cannot openscad OpenSCAD has no normals and no rays
+value opencascade slant0 0 1.5707963267948966
+value opencascade over0 0 0.0
+value opencascade seen0 0 1.0
+value opencascade reach0 0 0.0
+value opencascade drop0 0 0.0
+value opencascade slant1 0 0.0
+value opencascade over1 0 0.0
+value opencascade seen1 0 1.0
+value opencascade reach1 0 0.0
+value opencascade drop1 0 0.0
+end
+case blind_in_plate
+why The wall of a hole through a plate, from above with a tool that fits and aslant.
+param shape drilled
+param size 40.0 30.0 10.0 20.0 15.0 5.0
+param points 25.0 15.0 3.0
+param points 3.0 3.0 10.0
+param ways -1.0 -0.0 0.0
+param ways 0.0 0.0 1.0
+param pull 0.0 0.0 1.0
+param radius 4.0
+kind numbers
+cannot openscad OpenSCAD has no normals and no rays
+value opencascade slant0 0 0.0
+value opencascade over0 0 0.0
+value opencascade seen0 0 1.0
+value opencascade reach0 0 1.0
+value opencascade drop0 0 0.0
+value opencascade slant1 0 1.5707963267948966
+value opencascade over1 0 0.0
+value opencascade seen1 0 1.0
+value opencascade reach1 0 1.0
+value opencascade drop1 0 0.0
+end
+case blind_slanted
+why The same from aslant: the wall of the hole hides the far side.
+param shape drilled
+param size 40.0 30.0 10.0 20.0 15.0 5.0
+param points 25.0 15.0 3.0
+param points 3.0 3.0 10.0
+param ways -1.0 -0.0 0.0
+param ways 0.0 0.0 1.0
+param pull 1.0 0.0 1.0
+param radius 1.0
+kind numbers
+cannot openscad OpenSCAD has no normals and no rays
+value opencascade slant0 0 -0.7853981633974482
+value opencascade over0 0 0.7853981633974482
+value opencascade seen0 0 0.0
+value opencascade reach0 0 0.0
+value opencascade drop0 0 19.798989873223327
+value opencascade slant1 0 0.7853981633974482
+value opencascade over1 0 0.0
+value opencascade seen1 0 1.0
+value opencascade reach1 0 1.0
+value opencascade drop1 0 0.0
+end
+case l_shape
+why The faces of an L in all six ways.
+param shape lshape
+param size 40.0 30.0 5.0 20.0
+param points 20.0 5.0 10.0
+param points 5.0 20.0 10.0
+param points 20.0 0.0 10.0
+param points 3.0 3.0 0.0
+param ways 0.0 1.0 0.0
+param ways 1.0 0.0 0.0
+param ways 0.0 -1.0 0.0
+param ways 0.0 0.0 -1.0
+param pull 0.0 1.0 0.0
+param radius 1.0
+kind numbers
+cannot openscad OpenSCAD has no normals and no rays
+value opencascade slant0 0 1.5707963267948966
+value opencascade over0 0 0.0
+value opencascade seen0 0 1.0
+value opencascade reach0 0 1.0
+value opencascade drop0 0 0.0
+value opencascade slant1 0 0.0
+value opencascade over1 0 0.0
+value opencascade seen1 0 1.0
+value opencascade reach1 0 1.0
+value opencascade drop1 0 0.0
+value opencascade slant2 0 -1.5707963267948966
+value opencascade over2 0 1.5707963267948966
+value opencascade seen2 0 0.0
+value opencascade reach2 0 0.0
+value opencascade drop2 0 0.0
+value opencascade slant3 0 0.0
+value opencascade over3 0 0.0
+value opencascade seen3 0 1.0
+value opencascade reach3 0 1.0
+value opencascade drop3 0 0.0
+end

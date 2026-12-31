@@ -1,119 +1,253 @@
 {
   "num": {
-    "day": "2026-12-26",
+    "day": "2026-12-30",
     "compiler": "f33002fbf311d44a",
     "threads": 6,
-    "seconds": 9,
+    "seconds": 8,
     "gigabytes": 1.3,
     "contracts": [
       "num/src/digits.rt:23: add ensures exact { specs.IsModerate a → specs.IsModerate b → specs.IsExactSum a b result }"
     ],
     "code": {
-      "num": "b5a8766e7181fbc0"
+      "num": "39acf26604084a34"
     }
   },
   "geom": {
-    "day": "2026-12-26",
+    "day": "2026-12-30",
     "compiler": "f33002fbf311d44a",
     "threads": 6,
-    "seconds": 93,
-    "gigabytes": 4.9,
+    "seconds": 131,
+    "gigabytes": 5.1,
     "contracts": [],
     "code": {
-      "num": "b5a8766e7181fbc0",
-      "geom": "1a3482b9f339aa5e"
+      "num": "39acf26604084a34",
+      "geom": "f8a3fc9f44cd097a"
     }
   },
   "area2d": {
-    "day": "2026-12-26",
+    "day": "2026-12-30",
     "compiler": "f33002fbf311d44a",
     "threads": 6,
-    "seconds": 30,
-    "gigabytes": 2.0,
+    "seconds": 37,
+    "gigabytes": 2.3,
     "contracts": [],
     "code": {
-      "num": "b5a8766e7181fbc0",
-      "geom": "1a3482b9f339aa5e",
-      "area2d": "22131930d99c4ea4"
+      "num": "39acf26604084a34",
+      "geom": "f8a3fc9f44cd097a",
+      "area2d": "d1018cf24fef1bd5"
     }
   },
   "body": {
-    "day": "2026-12-26",
+    "day": "2026-12-30",
     "compiler": "f33002fbf311d44a",
     "threads": 6,
-    "seconds": 301,
-    "gigabytes": 6.0,
-    "contracts": [],
-    "code": {
-      "num": "b5a8766e7181fbc0",
-      "geom": "1a3482b9f339aa5e",
-      "area2d": "22131930d99c4ea4",
-      "body": "273ac8a9596e18ed"
-    }
-  },
-  "sketch": {
-    "day": "2026-12-26",
-    "compiler": "f33002fbf311d44a",
-    "threads": 6,
-    "seconds": 95,
-    "gigabytes": 4.8,
-    "contracts": [],
-    "code": {
-      "num": "b5a8766e7181fbc0",
-      "geom": "1a3482b9f339aa5e",
-      "area2d": "22131930d99c4ea4",
-      "body": "273ac8a9596e18ed",
-      "sketch": "773de7132e40447d"
-    }
-  },
-  "feature": {
-    "day": "2026-12-26",
-    "compiler": "f33002fbf311d44a",
-    "threads": 6,
-    "seconds": 1250,
+    "seconds": 1395,
     "gigabytes": 10.3,
     "contracts": [],
     "code": {
-      "num": "b5a8766e7181fbc0",
-      "geom": "1a3482b9f339aa5e",
-      "area2d": "22131930d99c4ea4",
-      "body": "273ac8a9596e18ed",
-      "sketch": "773de7132e40447d",
-      "feature": "0fda6a838e77675e"
+      "num": "39acf26604084a34",
+      "geom": "f8a3fc9f44cd097a",
+      "area2d": "d1018cf24fef1bd5",
+      "body": "0a2673ebf1cc93fb"
+    }
+  },
+  "sketch": {
+    "day": "2026-12-30",
+    "compiler": "f33002fbf311d44a",
+    "threads": 6,
+    "seconds": 138,
+    "gigabytes": 5.3,
+    "contracts": [],
+    "code": {
+      "num": "39acf26604084a34",
+      "geom": "f8a3fc9f44cd097a",
+      "area2d": "d1018cf24fef1bd5",
+      "body": "0a2673ebf1cc93fb",
+      "sketch": "f01e64a3fab69883"
+    }
+  },
+  "feature": {
+    "day": "2026-12-31",
+    "compiler": "f33002fbf311d44a",
+    "threads": 6,
+    "seconds": 3475,
+    "gigabytes": 16.0,
+    "contracts": [],
+    "code": {
+      "num": "39acf26604084a34",
+      "geom": "f8a3fc9f44cd097a",
+      "area2d": "d1018cf24fef1bd5",
+      "body": "0a2673ebf1cc93fb",
+      "sketch": "f01e64a3fab69883",
+      "feature": "430b53e68049dfe5"
     }
   },
   "io": {
-    "day": "2026-12-26",
+    "day": "2026-12-31",
     "compiler": "f33002fbf311d44a",
     "threads": 6,
-    "seconds": 90,
-    "gigabytes": 4.9,
+    "seconds": 1070,
+    "gigabytes": 9.6,
     "contracts": [],
     "code": {
-      "num": "b5a8766e7181fbc0",
-      "geom": "1a3482b9f339aa5e",
-      "area2d": "22131930d99c4ea4",
-      "body": "273ac8a9596e18ed",
-      "sketch": "773de7132e40447d",
-      "io": "6d6fbd70568441c2"
+      "num": "39acf26604084a34",
+      "geom": "f8a3fc9f44cd097a",
+      "area2d": "d1018cf24fef1bd5",
+      "body": "0a2673ebf1cc93fb",
+      "sketch": "f01e64a3fab69883",
+      "io": "e9a69999a5aa6490"
+    }
+  },
+  "mesh": {
+    "day": "2026-12-31",
+    "compiler": "f33002fbf311d44a",
+    "threads": 6,
+    "seconds": 111,
+    "gigabytes": 4.5,
+    "contracts": [],
+    "code": {
+      "num": "39acf26604084a34",
+      "geom": "f8a3fc9f44cd097a",
+      "area2d": "d1018cf24fef1bd5",
+      "body": "0a2673ebf1cc93fb",
+      "sketch": "f01e64a3fab69883",
+      "feature": "430b53e68049dfe5",
+      "io": "e9a69999a5aa6490",
+      "mesh": "41456974a62db483"
+    }
+  },
+  "lattice": {
+    "day": "2026-12-31",
+    "compiler": "f33002fbf311d44a",
+    "threads": 6,
+    "seconds": 52,
+    "gigabytes": 2.3,
+    "contracts": [],
+    "code": {
+      "num": "39acf26604084a34",
+      "geom": "f8a3fc9f44cd097a",
+      "area2d": "d1018cf24fef1bd5",
+      "body": "0a2673ebf1cc93fb",
+      "sketch": "f01e64a3fab69883",
+      "feature": "430b53e68049dfe5",
+      "io": "e9a69999a5aa6490",
+      "mesh": "41456974a62db483",
+      "lattice": "2fca02c62ef6c26d"
+    }
+  },
+  "inspect": {
+    "day": "2026-12-31",
+    "compiler": "f33002fbf311d44a",
+    "threads": 6,
+    "seconds": 61,
+    "gigabytes": 2.8,
+    "contracts": [],
+    "code": {
+      "num": "39acf26604084a34",
+      "geom": "f8a3fc9f44cd097a",
+      "area2d": "d1018cf24fef1bd5",
+      "body": "0a2673ebf1cc93fb",
+      "sketch": "f01e64a3fab69883",
+      "feature": "430b53e68049dfe5",
+      "inspect": "48972f6e0979fbe7"
+    }
+  },
+  "drawing": {
+    "day": "2026-12-31",
+    "compiler": "f33002fbf311d44a",
+    "threads": 6,
+    "seconds": 83,
+    "gigabytes": 3.2,
+    "contracts": [],
+    "code": {
+      "num": "39acf26604084a34",
+      "geom": "f8a3fc9f44cd097a",
+      "area2d": "d1018cf24fef1bd5",
+      "body": "0a2673ebf1cc93fb",
+      "sketch": "f01e64a3fab69883",
+      "feature": "430b53e68049dfe5",
+      "io": "e9a69999a5aa6490",
+      "drawing": "19cdde9b9f807184"
+    }
+  },
+  "sheet": {
+    "day": "2026-12-31",
+    "compiler": "f33002fbf311d44a",
+    "threads": 6,
+    "seconds": 55,
+    "gigabytes": 2.6,
+    "contracts": [],
+    "code": {
+      "num": "39acf26604084a34",
+      "geom": "f8a3fc9f44cd097a",
+      "area2d": "d1018cf24fef1bd5",
+      "body": "0a2673ebf1cc93fb",
+      "sketch": "f01e64a3fab69883",
+      "feature": "430b53e68049dfe5",
+      "io": "e9a69999a5aa6490",
+      "sheet": "b2a892f1d96eb9cf"
+    }
+  },
+  "form": {
+    "day": "2026-12-31",
+    "compiler": "f33002fbf311d44a",
+    "threads": 6,
+    "seconds": 85,
+    "gigabytes": 3.6,
+    "contracts": [],
+    "code": {
+      "num": "39acf26604084a34",
+      "geom": "f8a3fc9f44cd097a",
+      "area2d": "d1018cf24fef1bd5",
+      "body": "0a2673ebf1cc93fb",
+      "sketch": "f01e64a3fab69883",
+      "feature": "430b53e68049dfe5",
+      "io": "e9a69999a5aa6490",
+      "mesh": "41456974a62db483",
+      "form": "c8c78c64ac07dd42"
+    }
+  },
+  "history": {
+    "day": "2026-12-31",
+    "compiler": "f33002fbf311d44a",
+    "threads": 6,
+    "seconds": 72,
+    "gigabytes": 3.2,
+    "contracts": [],
+    "code": {
+      "num": "39acf26604084a34",
+      "geom": "f8a3fc9f44cd097a",
+      "area2d": "d1018cf24fef1bd5",
+      "body": "0a2673ebf1cc93fb",
+      "sketch": "f01e64a3fab69883",
+      "feature": "430b53e68049dfe5",
+      "io": "e9a69999a5aa6490",
+      "history": "b7383263c9ba524c"
     }
   },
   "echoes_kernel": {
-    "day": "2026-12-26",
+    "day": "2026-12-31",
     "compiler": "f33002fbf311d44a",
     "threads": 6,
-    "seconds": 21,
-    "gigabytes": 1.6,
+    "seconds": 35,
+    "gigabytes": 1.7,
     "contracts": [],
     "code": {
-      "num": "b5a8766e7181fbc0",
-      "geom": "1a3482b9f339aa5e",
-      "area2d": "22131930d99c4ea4",
-      "body": "273ac8a9596e18ed",
-      "sketch": "773de7132e40447d",
-      "feature": "0fda6a838e77675e",
-      "io": "6d6fbd70568441c2",
-      "echoes_kernel": "0eaf61ee750b4aa2"
+      "num": "39acf26604084a34",
+      "geom": "f8a3fc9f44cd097a",
+      "area2d": "d1018cf24fef1bd5",
+      "body": "0a2673ebf1cc93fb",
+      "sketch": "f01e64a3fab69883",
+      "feature": "430b53e68049dfe5",
+      "io": "e9a69999a5aa6490",
+      "mesh": "41456974a62db483",
+      "lattice": "2fca02c62ef6c26d",
+      "inspect": "48972f6e0979fbe7",
+      "drawing": "19cdde9b9f807184",
+      "sheet": "b2a892f1d96eb9cf",
+      "form": "c8c78c64ac07dd42",
+      "history": "b7383263c9ba524c",
+      "echoes_kernel": "eb4610cf3d9a057a"
     }
   }
 }

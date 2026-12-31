@@ -46,12 +46,18 @@ pub(crate) struct Piece {
     measured: Option<Measured>,
 }
 
-/// A curve whose length is no simple multiple of its parameter, with the length up to each of its knots.
+/// A curve whose length is no simple multiple of its parameter, with the length up to each of its knots and up to a few
+/// places between them.
 #[derive(Clone, Debug)]
 struct Measured {
     spline: Spline,
     marks: Vec<(f64, f64)>,
+    /// Into how many parts the knots divide it.
+    parts: usize,
 }
+
+/// Between two knots the length is noted at so many places. It grows almost evenly from one to the next.
+const MARKS: usize = 16;
 
 impl Outline {
     /// Refuses borders that cross themselves or each other. For a `solid` they are closed and go around an area.
@@ -236,38 +242,6 @@ impl Ring {
         let at = |i: usize| self.at(self.length * i as f64 / count as f64, Side::Ahead).0;
         (0..count).map(|i| at(i).cross(at((i + 1) % count)).z / 2.0).sum()
     }
-
-    /// Where a ray from `middle` in the direction `way` meets the border: of several places the one that fits best.
-    pub fn towards(&self, middle: Vec3, way: Vec3) -> f64 {
-        let count = 256;
-        let normal = self.place.z;
-        let angle = |length: f64| {
-            let out = self.place_at(length, Side::Ahead).0 - middle;
-            way.cross(out).dot(normal).atan2(way.dot(out))
-        };
-        let step = self.length / count as f64;
-        let mut best = (f64::INFINITY, 0.0);
-        for i in 0..count {
-            let off = angle(step * i as f64);
-            if off.abs() < best.0 {
-                best = (off.abs(), step * i as f64);
-            }
-        }
-        let (mut low, mut high) = (best.1 - step, best.1 + step);
-        let (below, above) = (angle(low), angle(high));
-        if best.0 == 0.0 || below * above >= 0.0 || (below - above).abs() > 3.0 {
-            return best.1;
-        }
-        for _ in 0..50 {
-            let half = (low + high) / 2.0;
-            if angle(half) * below > 0.0 {
-                low = half;
-            } else {
-                high = half;
-            }
-        }
-        (low + high) / 2.0
-    }
 }
 
 impl Piece {
@@ -315,7 +289,7 @@ impl Piece {
 
     /// Into how many parts knots divide it.
     pub fn parts(&self) -> usize {
-        self.measured.as_ref().map_or(1, |measured| measured.marks.len() - 1)
+        self.measured.as_ref().map_or(1, |measured| measured.parts)
     }
 }
 
@@ -323,13 +297,20 @@ impl Measured {
     fn new(spline: Spline) -> Measured {
         let (first, last) = spline.domain();
         let mut marks = vec![(first, 0.0)];
+        let mut parts = 0;
         for &knot in spline.knots.iter().filter(|knot| (first..=last).contains(*knot)) {
-            let (t, length) = marks[marks.len() - 1];
-            if knot > t {
-                marks.push((knot, length + spline.length(t, knot)));
+            let from = marks[marks.len() - 1].0;
+            if knot <= from {
+                continue;
+            }
+            parts += 1;
+            for i in 1..=MARKS {
+                let (t, length) = marks[marks.len() - 1];
+                let next = if i == MARKS { knot } else { from + (knot - from) * i as f64 / MARKS as f64 };
+                marks.push((next, length + spline.length(t, next)));
             }
         }
-        Measured { spline, marks }
+        Measured { spline, marks, parts }
     }
 
     fn at(&self, length: f64) -> (Vec3, Vec3) {

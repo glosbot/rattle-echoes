@@ -3,6 +3,8 @@
 
 //! Curves on a face.
 
+mod banded_lantern;
+mod grow_tunnel;
 mod mountain_trail;
 mod ring_coil;
 mod stitched_ball;
@@ -14,7 +16,13 @@ use echoes_kernel::{Body, Error, Frame, Matrix, Result, Shapes, Vec3, curve::Seg
 pub(super) const ABOUT: &str = "Draws a curve flat, as on a map, and lays it onto a face: the two directions of the \
                                 drawing become the two directions of the surface.";
 
-pub(super) const EXAMPLES: &[Example] = &[stitched_ball::EXAMPLE, ring_coil::EXAMPLE, mountain_trail::EXAMPLE];
+pub(super) const EXAMPLES: &[Example] = &[
+    stitched_ball::EXAMPLE,
+    ring_coil::EXAMPLE,
+    mountain_trail::EXAMPLE,
+    banded_lantern::EXAMPLE,
+    grow_tunnel::EXAMPLE,
+];
 
 /// The flat drawing as a card with the curve on it as a wire: what was drawn before it went onto the face. The curves
 /// are in millimetres on the card.

@@ -10,6 +10,7 @@ mod spring;
 
 pub use spring::{Hook, Spring, SpringEnd, compression, tension};
 
+use crate::checks::sound_place;
 use crate::outline::SAME;
 use crate::skin::{Outline, reach, ridden};
 use body::{Body, Shapes};
@@ -110,7 +111,7 @@ pub fn wire(kind: Wire, beside: Beside) -> Result<Border> {
     let size = match kind {
         Wire::Round(size) | Wire::Square(size) | Wire::TipOut(size) | Wire::TipIn(size) => size,
     };
-    if !(size > SAME && size.is_finite()) {
+    if !(size > SAME && size < 1e9) {
         return Err(Error::refused(format!("a wire cannot have the size {size}")));
     }
     let depth = if matches!(kind, Wire::TipOut(_) | Wire::TipIn(_)) { size * 0.75f64.sqrt() } else { size };
@@ -166,6 +167,7 @@ pub(crate) fn stand(way: &Way, across: Across, left: bool, angle: f64) -> [Vec3;
 /// The coil. A path that brings two turns together or lets the outline reach the axis is refused. A solid ends flat, in
 /// the planes in which the outline stands there.
 pub fn coil(shapes: &mut Shapes, step: &Coil) -> Result<Body> {
+    sound_place("a coil", &step.axis)?;
     let refused = |text: String| Err(Error::refused(text));
     let (turns, climb) = match step.size {
         CoilSize::TurnsHeight { turns, height } => (turns, height / turns),

@@ -11,7 +11,7 @@
 //! are fitted with common knots to `FIT`.
 
 use super::{Relief, asked};
-use crate::checks::{finite, missing};
+use crate::checks::{finite, known, missing};
 use body::faces::{Piece, sew};
 use body::{Body, Shapes, Topology, cut, join, topology};
 use geom::{Curve, DISTANCE, Frame, Segment, Spline, SplineSurface, Surface};
@@ -71,6 +71,7 @@ pub fn letters_wrapped(
     height: f64,
     relief: Relief,
 ) -> Result<Body> {
+    known(shapes, Some(body), None)?;
     asked(areas, height)?;
     if !body.solid {
         return Err(Error::refused("letters need a solid body"));

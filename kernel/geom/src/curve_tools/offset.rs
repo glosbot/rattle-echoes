@@ -23,6 +23,7 @@ impl Segment {
     /// with a corner, and one that runs along `normal`. The new curve can cross itself all the same, where two far ends
     /// come closer than twice the distance.
     pub fn offset(&self, normal: Vec3, distance: f64, limit: f64) -> Result<Segment> {
+        self.checked()?;
         let normal = normal.unit().ok_or_else(|| Error::refused("the normal of the offset has no direction"))?;
         if !distance.is_finite() {
             return Err(Error::refused("the distance is not a number"));

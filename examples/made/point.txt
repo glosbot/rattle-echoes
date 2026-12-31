@@ -21,5 +21,5 @@ OK    point_drill_jig | Drill | result solid, 17012.303871 mm3, 4272.895438 mm2,
 OK    point_drill_jig | Way of the drill | mark solid, 166.211195 mm3, 300.249470 mm2, 4 faces, 3 edges
 NOTE  point_drill_jig | Volume of the holes in the part 3732.212072 mm³, expected 3732.212072
 EQUAL   point_drill_jig | 14 solids, 365351.557160 mm3, 90670.904042 mm2
-EQUAL   point_star_lamp | 36 solids, 453883.654272 mm3, 237859.413403 mm2
-EQUAL   point_wall_clock | 15 solids, 367935.049863 mm3, 123112.111033 mm2
+EQUAL   point_star_lamp | 36 solids, 453883.654273 mm3, 237859.413403 mm2
+EQUAL   point_wall_clock | 15 solids, 367935.053363 mm3, 123112.104946 mm2

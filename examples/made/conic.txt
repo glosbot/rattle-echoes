@@ -5,28 +5,28 @@ OK    conic_solar_cooker | Ball joint | result solid, 1436.755040 mm3, 615.75216
 OK    conic_solar_cooker | Stand | result solid, 69825.823717 mm3, 21018.825649 mm2, 5 faces, 4 edges
 OK    conic_solar_cooker | Rays of the sun | mark solid, 997.518499 mm3, 3352.205025 mm2, 36 faces, 24 edges
 OK    conic_solar_cooker | Focus | mark solid, 113.097336 mm3, 113.097336 mm2, 1 faces, 0 edges
-OK    conic_solar_cooker | Conic with its tangents | mark solid, 798.683289 mm3, 1459.754113 mm2, 3 faces, 2 edges
+OK    conic_solar_cooker | Conic with its tangents | mark solid, 798.683289 mm3, 1459.754116 mm2, 3 faces, 2 edges
 OK    conic_solar_cooker | Tangents | mark solid, 167.826454 mm3, 748.440041 mm2, 6 faces, 4 edges
 OK    conic_solar_cooker | Ends, meeting point and focus | mark solid, 322.733195 mm3, 344.789794 mm2, 4 faces, 0 edges
 NOTE  conic_solar_cooker | Height at which a mirrored ray crosses the axis 42.000000 mm, expected 42.000000
 NOTE  conic_solar_cooker | Focal length of the conic with a fullness of one half 42.000000 mm, expected 42.000000
-OK    conic_cooling_tower | Shell | result solid, 140321.267751 mm3, 76819.405502 mm2, 6 faces, 12 edges
+OK    conic_cooling_tower | Shell | result solid, 140321.267750 mm3, 76819.405502 mm2, 6 faces, 12 edges
 OK    conic_cooling_tower | Legs and ring | result solid, 14323.805903 mm3, 15052.549823 mm2, 68 faces, 68 edges
 OK    conic_cooling_tower | Basin | result solid, 73425.303500 mm3, 48820.349837 mm2, 5 faces, 4 edges
 OK    conic_cooling_tower | Water | result solid, 42307.828266 mm3, 29468.139091 mm2, 3 faces, 2 edges
 OK    conic_cooling_tower | Spray pipes | result solid, 7689.968549 mm3, 5639.219752 mm2, 17 faces, 16 edges
-OK    conic_cooling_tower | Hyperbola | mark solid, 757.117842 mm3, 1270.910857 mm2, 3 faces, 2 edges
-OK    conic_cooling_tower | Its mirror image | mark solid, 757.117842 mm3, 1270.910857 mm2, 3 faces, 2 edges
+OK    conic_cooling_tower | Hyperbola | mark solid, 757.117842 mm3, 1270.910859 mm2, 3 faces, 2 edges
+OK    conic_cooling_tower | Its mirror image | mark solid, 757.117842 mm3, 1270.910859 mm2, 3 faces, 2 edges
 OK    conic_cooling_tower | Asymptotes and axis | mark solid, 281.129579 mm3, 1408.663822 mm2, 9 faces, 6 edges
 OK    conic_cooling_tower | Foci, centre and tip | mark solid, 293.215314 mm3, 326.725636 mm2, 4 faces, 0 edges
 NOTE  conic_cooling_tower | Radius at the foot 68.000000 mm, expected 68.000000
 NOTE  conic_cooling_tower | Difference of the distances of a point to the foci 76.000000 mm, expected 76.000000
-OK    conic_arch_bridge | Wall with arches | result solid, 632778.507965 mm3, 76692.361462 mm2, 21 faces, 57 edges
+OK    conic_arch_bridge | Wall with arches | result solid, 632778.507969 mm3, 76692.361462 mm2, 21 faces, 57 edges
 OK    conic_arch_bridge | Arch stones | result solid, 8369.493033 mm3, 9262.711213 mm2, 144 faces, 288 edges
 OK    conic_arch_bridge | Road | result solid, 80080.000000 mm3, 35632.000000 mm2, 6 faces, 12 edges
 OK    conic_arch_bridge | Railing | result solid, 6202.782634 mm3, 8082.102897 mm2, 106 faces, 182 edges
 OK    conic_arch_bridge | River | result solid, 254654.400000 mm3, 70614.800000 mm2, 6 faces, 12 edges
-OK    conic_arch_bridge | Conics of the arches | mark solid, 1373.854081 mm3, 2785.407506 mm2, 18 faces, 12 edges
+OK    conic_arch_bridge | Conics of the arches | mark solid, 1373.854081 mm3, 2785.407530 mm2, 18 faces, 12 edges
 OK    conic_arch_bridge | Tangents | mark solid, 271.433606 mm3, 1369.231744 mm2, 36 faces, 24 edges
 OK    conic_arch_bridge | Ends, crowns and shoulders | mark solid, 402.123860 mm3, 603.185789 mm2, 12 faces, 0 edges
 NOTE  conic_arch_bridge | Arch 1 is a piece of this kind: ellipse 0.250000 

@@ -1,4 +1,4 @@
-OK    coil_pen | Spring | result solid, 12.709384 mm3, 104.584460 mm2, 5 faces, 6 edges
+OK    coil_pen | Spring | result solid, 12.709384 mm3, 104.584503 mm2, 5 faces, 6 edges
 OK    coil_pen | Tip | result solid, 504.429824 mm3, 768.872934 mm2, 10 faces, 24 edges
 OK    coil_pen | Metal end of the refill | result solid, 119.313500 mm3, 222.993265 mm2, 8 faces, 7 edges
 OK    coil_pen | Ink tube | result solid, 205.887416 mm3, 273.444225 mm2, 3 faces, 2 edges
@@ -8,7 +8,7 @@ OK    coil_pen | Clip | result solid, 57.600000 mm3, 168.000000 mm2, 10 faces, 2
 NOTE  coil_pen | Middle of the spring above its seat 5.500000 mm, expected 5.500000
 NOTE  coil_pen | Height over the ground ends 11.000000 mm, expected 11.000000
 NOTE  coil_pen | Volume of the wire 12.709384 mm³
-OK    coil_flashlight | Spring | result solid, 87.515718 mm3, 293.981010 mm2, 3 faces, 2 edges
+OK    coil_flashlight | Spring | result solid, 87.515718 mm3, 293.981038 mm2, 3 faces, 2 edges
 OK    coil_flashlight | Tail cap | result solid, 1246.426885 mm3, 1047.721150 mm2, 3 faces, 2 edges
 OK    coil_flashlight | Tube | result solid, 3187.030869 mm3, 3620.195684 mm2, 10 faces, 24 edges
 OK    coil_flashlight | Battery | result solid, 3984.826281 mm3, 1411.555278 mm2, 3 faces, 2 edges
@@ -19,17 +19,17 @@ NOTE  coil_flashlight | Volume of the wire 87.515718 mm³, expected 87.515719
 NOTE  coil_flashlight | Radius of the narrowest turn 2.632546 mm
 OK    coil_clock | Plate | result solid, 14754.548246 mm3, 8295.928947 mm2, 10 faces, 24 edges
 OK    coil_clock | Barrel | result solid, 2856.047924 mm3, 4354.461661 mm2, 183 faces, 534 edges
-OK    coil_clock | Mainspring | result solid, 603.185789 mm3, 2318.883506 mm2, 6 faces, 12 edges
+OK    coil_clock | Mainspring | result solid, 603.185789 mm3, 2318.883505 mm2, 6 faces, 12 edges
 OK    coil_clock | Post | result solid, 10.053096 mm3, 29.153980 mm2, 3 faces, 2 edges
 OK    coil_clock | Arbor | result solid, 305.546525 mm3, 287.779625 mm2, 8 faces, 14 edges
 OK    coil_clock | Balance wheel | result solid, 787.999441 mm3, 1328.111263 mm2, 19 faces, 42 edges
-OK    coil_clock | Hairspring | result solid, 87.650434 mm3, 702.689629 mm2, 6 faces, 12 edges
+OK    coil_clock | Hairspring | result solid, 87.650434 mm3, 702.689628 mm2, 6 faces, 12 edges
 OK    coil_clock | Collet and axle | result solid, 20.527166 mm3, 64.276986 mm2, 4 faces, 4 edges
 OK    coil_clock | Balance staff | result solid, 39.913935 mm3, 80.173445 mm2, 3 faces, 2 edges
 OK    coil_clock | Stud | result solid, 14.624114 mm3, 44.861943 mm2, 3 faces, 2 edges
 NOTE  coil_clock | Volume of the mainspring 603.185789 mm³, expected 603.185789
 NOTE  coil_clock | Volume of the hairspring 87.650434 mm³, expected 87.650435
-OK    coil_balance | Spring | result solid, 87.730898 mm3, 439.659813 mm2, 9 faces, 8 edges
+OK    coil_balance | Spring | result solid, 87.730898 mm3, 439.659901 mm2, 9 faces, 8 edges
 OK    coil_balance | Upper pin | result solid, 90.153207 mm3, 183.921106 mm2, 8 faces, 14 edges
 OK    coil_balance | Sliding yoke | result solid, 144.149623 mm3, 252.389534 mm2, 11 faces, 23 edges
 OK    coil_balance | Case | result solid, 1901.047993 mm3, 2755.511150 mm2, 6 faces, 12 edges
@@ -41,7 +41,7 @@ OK    coil_balance | Weight | result solid, 718.969187 mm3, 469.982261 mm2, 5 fa
 OK    coil_balance | Marks | result solid, 3.381000 mm3, 30.264000 mm2, 36 faces, 72 edges
 NOTE  coil_balance | Volume of the wire 87.730898 mm³, expected 87.730898
 NOTE  coil_balance | Stretched by the load 2.813246 mm
-OK    coil_peg | Spring | result solid, 171.484152 mm3, 687.507414 mm2, 5 faces, 4 edges
+OK    coil_peg | Spring | result solid, 171.484152 mm3, 687.507430 mm2, 5 faces, 4 edges
 OK    coil_peg | Upper half | result solid, 4772.825896 mm3, 3352.913526 mm2, 20 faces, 54 edges
 OK    coil_peg | Lower half | result solid, 4772.825896 mm3, 3352.913526 mm2, 20 faces, 54 edges
 OK    coil_peg | Washing line | result solid, 912.318507 mm3, 859.791077 mm2, 3 faces, 2 edges

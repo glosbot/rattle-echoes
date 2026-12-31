@@ -229,9 +229,14 @@ impl<'a> Exact<'a> {
         if crossed.is_empty() || (hollow && crossed.len() < 2) {
             return found;
         }
-        // An edge ends where the next one begins
-        let there =
-            |i: &usize| hollow || borders.iter().all(|other| (edges[*i] - other.ends[0]).dot(other.out) <= CLOSE);
+        // An edge ends where the next one begins. How far a place lies beside that one says too little where the wall is
+        // hardly thicker than `CLOSE`, and at a corner as sharp as a needle
+        let there = |i: &usize| {
+            let ends_before = |other: &Border| {
+                (edges[*i] - other.ends[0]).dot(other.out) > CLOSE || borders[*i].is_beyond(other, edges[*i])
+            };
+            hollow || !borders.iter().any(ends_before)
+        };
         let ends = || borders.iter().flat_map(|border| border.ends);
         let nearest = |all: &mut dyn Iterator<Item = Vec3>, to: Vec3| {
             all.min_by(|a, b| (*a - to).length().total_cmp(&(*b - to).length()))
@@ -277,6 +282,17 @@ struct Border {
 }
 
 impl Border {
+    /// Does a place on this side lie beyond the end where the other one begins, and turns away?
+    fn is_beyond(&self, other: &Border, place: Vec3) -> bool {
+        let shared = [0, 1].into_iter().find(|end| (self.ends[*end] - other.ends[1 - end]).length() < CLOSE);
+        shared.is_some_and(|end| {
+            let (corner, way) = (self.ends[end], self.ends[end] - self.ends[1 - end]);
+            let next = other.ends[end] - other.ends[1 - end];
+            let turns = way.dot(next) < ONWARDS * way.length() * next.length();
+            turns && (place - corner).dot(way) > 0.0
+        })
+    }
+
     /// Two sides one after the other, between which the face has more than half a turn of room.
     fn turns_out(&self, other: &Border) -> bool {
         let leads = |a: &Border, b: &Border| (a.ends[1] - b.ends[0]).length() < CLOSE;
@@ -287,6 +303,9 @@ impl Border {
 
 /// So near to a side or a corner of a facet, in millimetres, a place can belong to the edge there.
 const CLOSE: f64 = 2.0 * DISTANCE;
+
+/// The cosine of the angle up to which two sides are facets of one curve.
+const ONWARDS: f64 = 0.9;
 
 /// Facets lean by a few hundredths against their surface, and so the nearest place on them is that much of the distance
 /// beside the nearest one on the surface.

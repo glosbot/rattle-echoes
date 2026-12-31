@@ -3,13 +3,13 @@ OK    circle_pump_cover | Driving wheel | result solid, 14144.750332 mm3, 5646.5
 OK    circle_pump_cover | Driven wheel | result solid, 14144.750332 mm3, 5646.515673 mm2, 43 faces, 122 edges
 OK    circle_pump_cover | Shafts | result solid, 16964.600329 mm3, 6107.256119 mm2, 6 faces, 4 edges
 OK    circle_pump_cover | Gasket | result solid, 5098.267126 mm3, 7989.766246 mm2, 34 faces, 90 edges
-OK    circle_pump_cover | Cover | result solid, 55296.148440 mm3, 19919.547730 mm2, 45 faces, 110 edges
+OK    circle_pump_cover | Cover | result solid, 55296.148440 mm3, 19919.547728 mm2, 45 faces, 110 edges
 OK    circle_pump_cover | Sight glass | result solid, 806.012387 mm3, 604.288586 mm2, 3 faces, 2 edges
-OK    circle_pump_cover | Name plate | result solid, 612.610568 mm3, 753.031372 mm2, 3 faces, 2 edges
+OK    circle_pump_cover | Name plate | result solid, 612.610567 mm3, 753.031372 mm2, 3 faces, 2 edges
 OK    circle_pump_cover | Screws | result solid, 7953.025849 mm3, 5544.764155 mm2, 60 faces, 96 edges
 OK    circle_pump_cover | Circles of the layout | mark solid, 686.727075 mm3, 3924.154716 mm2, 22 faces, 0 edges
 OK    circle_pump_cover | Outline | mark solid, 1014.197162 mm3, 2375.916593 mm2, 72 faces, 48 edges
-OK    circle_pump_cover | Curves of the cover | mark solid, 817.094838 mm3, 2516.792615 mm2, 9 faces, 2 edges
+OK    circle_pump_cover | Curves of the cover | mark solid, 817.094847 mm3, 2516.792642 mm2, 9 faces, 2 edges
 NOTE  circle_pump_cover | Distance of a blend from the screw it touches 19.000000 mm, expected 19.000000
 NOTE  circle_pump_cover | Radius of the sight glass 8.008772 mm
 NOTE  circle_pump_cover | Volume of the cover 55296.148440 mm³

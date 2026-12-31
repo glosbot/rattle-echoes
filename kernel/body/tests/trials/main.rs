@@ -6,9 +6,14 @@
 //! `TRIALS=10000 cargo test --release -p body --test trials ten_thousand -- --ignored --nocapture` runs the long list.
 //! `TRIALS_SEED` begins another one, `TRIALS_FIRST` leaves out as many at its beginning, `TRIALS_FAMILY` takes only the
 //! families with these names, `TRIALS_ONLY` one trial of a run, and `TRIALS_LOG` names a file for all that failed. A trial
-//! that breaks a rule or takes long is named at once.
+//! that breaks a rule or takes long is named at once, and written to the log at once; `TRIALS_TRACE` also names each
+//! trial as it begins, to find one that never ends.
+//!
+//! The families of the second list (`beyond.rs`) are taken by their names in `TRIALS_FAMILY`, each with as many trials
+//! as `TRIALS` says, or by `long_new_trials`.
 
 mod against;
+mod beyond;
 mod chance;
 #[path = "../../../cases/judged.rs"]
 mod judged;
@@ -16,6 +21,8 @@ mod judged;
 mod ours;
 mod recipe;
 mod rules;
+mod shrink;
+mod sound;
 
 use recipe::Trial;
 use rules::Wrong;
@@ -47,7 +54,18 @@ fn chosen(count: usize) -> Vec<Trial> {
         families.as_ref().is_none_or(|wanted| wanted.split(',').any(|name| name == family))
     };
     let first = number("TRIALS_FIRST", 0);
-    (first..first + count).map(|i| chance::trial(seed, i)).filter(is_wanted).collect()
+    let mut trials: Vec<Trial> = (first..first + count).map(|i| chance::trial(seed, i)).filter(is_wanted).collect();
+    let second = families.iter().flat_map(|wanted| wanted.split(',')).filter(|name| beyond::NEW.contains(name));
+    trials.extend(second.flat_map(|name| (first..first + count).map(move |i| chance::of(name, seed, i))));
+    trials
+}
+
+/// So many trials of each family of the second list.
+fn chosen_new(count: usize) -> Vec<Trial> {
+    let seed = number("TRIALS_SEED", 1) as u64;
+    let first = number("TRIALS_FIRST", 0);
+    let families = beyond::NEW.iter().flat_map(|name| (first..first + count).map(move |i| chance::of(name, seed, i)));
+    families.collect()
 }
 
 /// All trials on several threads. What they give comes back in their order.
@@ -79,6 +97,11 @@ fn list(trials: &[Trial], wrong: &[Vec<Wrong>]) -> String {
         let (count, bad, rules) = families.entry(family).or_default();
         *count += 1;
         *bad += usize::from(!wrong.is_empty());
+        // How many broke only rules of `sound.rs`.
+        let only_new = !wrong.is_empty() && wrong.iter().all(|wrong| sound::RULES.contains(&wrong.rule));
+        if only_new {
+            *rules.entry("(only new rules)").or_default() += 1;
+        }
         let mut broken: Vec<&str> = wrong.iter().map(|wrong| wrong.rule).collect();
         broken.sort_unstable();
         broken.dedup();
@@ -92,26 +115,55 @@ fn list(trials: &[Trial], wrong: &[Vec<Wrong>]) -> String {
     text
 }
 
+/// A trial as it stands in the log.
+fn entry(trial: &Trial, wrong: &[Wrong]) -> String {
+    let mut text = trial.text();
+    for Wrong { rule, text: what } in wrong {
+        text += &format!("wrong {rule} | {}\n", what.lines().next().unwrap_or(""));
+    }
+    text
+}
+
 fn run(trials: &[Trial]) {
+    let log_file = setting("TRIALS_LOG");
+    if let Some(file) = &log_file {
+        std::fs::write(file, "").expect("the file of TRIALS_LOG");
+    }
+    let writing = Mutex::new(());
     let timed = |trial: &Trial| {
+        if setting("TRIALS_TRACE").is_some() {
+            println!("begins {}", trial.name);
+        }
         let start = std::time::Instant::now();
-        let wrong = rules::broken(trial);
+        // A panic is a fault like any other, and the run goes on.
+        let wrong = std::panic::catch_unwind(|| rules::broken(trial)).unwrap_or_else(|panic| {
+            let text = panic.downcast_ref::<String>().map(String::as_str);
+            let text = text.or_else(|| panic.downcast_ref::<&str>().copied()).unwrap_or("?").to_string();
+            vec![Wrong { rule: "panic", text }]
+        });
         let seconds = start.elapsed().as_secs_f64();
+        if setting("TRIALS_TRACE").is_some() {
+            println!("ends {} after {seconds:.1} s", trial.name);
+        }
         if seconds > 10.0 {
             println!("{} took {seconds:.0} s", trial.name);
         }
         wrong.iter().for_each(|wrong| println!("{} breaks the rule {}", trial.name, wrong.rule));
+        if let Some(file) = &log_file
+            && !wrong.is_empty()
+        {
+            let _one_at_a_time = writing.lock().expect("no thread stops while it writes");
+            let mut log = std::fs::OpenOptions::new().append(true).open(file).expect("the file of TRIALS_LOG");
+            std::io::Write::write_all(&mut log, entry(trial, &wrong).as_bytes()).expect("the file of TRIALS_LOG");
+        }
         wrong
     };
     let wrong = each(trials, timed);
     let mut log = String::new();
     for (trial, wrong) in trials.iter().zip(&wrong).filter(|(_, wrong)| !wrong.is_empty()) {
-        log += &trial.text();
-        for Wrong { rule, text } in wrong {
-            log += &format!("wrong {rule} | {}\n", text.lines().next().unwrap_or(""));
-        }
+        log += &entry(trial, wrong);
     }
-    if let Some(file) = setting("TRIALS_LOG") {
+    if let Some(file) = &log_file {
         std::fs::write(file, &log).expect("the file of TRIALS_LOG");
     }
     let table = list(trials, &wrong);
@@ -124,6 +176,19 @@ fn run(trials: &[Trial]) {
 #[test]
 fn trials_by_chance() {
     run(&chosen(number("TRIALS", 40)));
+}
+
+/// A short run of the second list in every test.
+#[test]
+fn new_trials_by_chance() {
+    run(&chosen_new(number("TRIALS_NEW", 5)));
+}
+
+/// 300 of each family of the second list.
+#[test]
+#[ignore = "takes many minutes"]
+fn long_new_trials() {
+    run(&chosen_new(number("TRIALS", 300)));
 }
 
 /// All that failed once and was repaired.
@@ -197,6 +262,42 @@ fn written() {
     };
     let file = setting("TRIALS_OUT").expect("TRIALS_OUT names the file");
     std::fs::write(file, each(&trials, one).concat()).expect("the file of TRIALS_OUT");
+}
+
+/// Makes each trial of a log (`TRIALS_FILE`) small, for the first rule that it names, and writes it with what goes
+/// wrong then to `TRIALS_OUT`.
+#[test]
+#[ignore = "shrinks the trials of a log"]
+fn shrunk() {
+    let file = setting("TRIALS_FILE").expect("TRIALS_FILE names the log");
+    let log = std::fs::read_to_string(file).expect("the file of TRIALS_FILE");
+    let out = setting("TRIALS_OUT").expect("TRIALS_OUT names the file");
+    let mut todo: Vec<(Trial, String)> = Vec::new();
+    let mut open = String::new();
+    for line in log.lines() {
+        if let Some(found) = line.strip_prefix("wrong ") {
+            let (rule, text) = found.split_once(" | ").expect("a rule and its text");
+            for trial in Trial::read(&open) {
+                let wanted = shrink::kind_of(&Wrong { rule: String::leak(rule.to_string()), text: text.to_string() });
+                todo.push((trial, wanted));
+            }
+            open.clear();
+        } else if line.starts_with("trial ") || line.starts_with("solid ") {
+            open += line;
+            open += "\n";
+        }
+    }
+    let done = Mutex::new(());
+    let all: Vec<Trial> = todo.iter().map(|one| one.0.clone()).collect();
+    each(&all, |trial| {
+        let wanted = &todo.iter().find(|one| one.0.name == trial.name).expect("the trial").1;
+        let small = shrink::shrink(trial, wanted);
+        let found = entry(&small, &rules::broken(&small));
+        let _one_at_a_time = done.lock().expect("no thread stops while it writes");
+        let mut file = std::fs::OpenOptions::new().append(true).create(true).open(&out).expect("TRIALS_OUT");
+        std::io::Write::write_all(&mut file, format!("# for {wanted}\n{found}").as_bytes()).expect("TRIALS_OUT");
+        println!("shrunk {}", small.name);
+    });
 }
 
 #[test]

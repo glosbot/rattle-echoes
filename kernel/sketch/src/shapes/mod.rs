@@ -21,7 +21,7 @@ pub use rounds::{
 };
 pub use slots::{slot, slot_about, slot_along, slot_bent, slot_overall};
 
-use crate::plane::TOUCH;
+use crate::plane::{REACH, TOUCH, given};
 use crate::{Curve, CurveKind, Drawing};
 use num::{Error, Result, Vec3};
 
@@ -33,9 +33,7 @@ pub(crate) fn add(drawing: &mut Drawing, kind: CurveKind) -> u32 {
 
 /// Refuses places that are no numbers or lie at different heights.
 fn level(places: &[Vec3]) -> Result<()> {
-    if places.iter().any(|p| !(p.x.is_finite() && p.y.is_finite() && p.z.is_finite())) {
-        return Err(Error::refused("a place is not a number"));
-    }
+    places.iter().try_for_each(|&p| given(p))?;
     match places.iter().any(|p| (p.z - places[0].z).abs() > TOUCH) {
         true => Err(Error::refused("the places of a flat shape lie at different heights")),
         false => Ok(()),
@@ -44,11 +42,7 @@ fn level(places: &[Vec3]) -> Result<()> {
 
 /// Refuses a length that is not above 0. A shape smaller than what counts as one point is none.
 fn long(length: f64, what: &str) -> Result<f64> {
-    if length > TOUCH && length.is_finite() {
-        Ok(length)
-    } else {
-        Err(Error::refused(format!("{what} of {length} mm")))
-    }
+    if length > TOUCH && length <= REACH { Ok(length) } else { Err(Error::refused(format!("{what} of {length} mm"))) }
 }
 
 /// The direction to the left, as long as the given one.

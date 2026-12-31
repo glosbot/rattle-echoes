@@ -55,7 +55,33 @@ OK    move_camp | Ashes | result solid, 14576.989913 mm3, 10781.945987 mm2, 3 fa
 NOTE  move_camp | Area of the mirrored roof 32494.999615 mm², expected 32494.999615
 NOTE  move_camp | Area of the small tent 31692.959723 mm², expected 31692.959723
 NOTE  move_camp | Area of the canopy 47606.997704 mm², expected 47606.997704
+OK    move_signpost | Foot plate | result solid, 179685.840735 mm3, 50051.327412 mm2, 14 faces, 20 edges
+OK    move_signpost | Post | result solid, 334743.362939 mm3, 37805.309649 mm2, 22 faces, 28 edges
+OK    move_signpost | Cap as it was made | before solid, 17067.545115 mm3, 5147.743462 mm2, 6 faces, 12 edges
+OK    move_signpost | Cap | result solid, 17067.545115 mm3, 5147.743462 mm2, 6 faces, 12 edges
+OK    move_signpost | Brace 1 as it was made | before solid, 2246.601492 mm3, 1517.346129 mm2, 3 faces, 2 edges
+OK    move_signpost | Brace 2 as it was made | before solid, 2246.601492 mm3, 1517.346129 mm2, 3 faces, 2 edges
+OK    move_signpost | Brace 3 as it was made | before solid, 2246.601492 mm3, 1517.346129 mm2, 3 faces, 2 edges
+OK    move_signpost | Brace 4 as it was made | before solid, 2246.601492 mm3, 1517.346129 mm2, 3 faces, 2 edges
+OK    move_signpost | Braces | result solid, 8986.405968 mm3, 6069.384517 mm2, 12 faces, 8 edges
+OK    move_signpost | Board 1 | result solid, 15040.353997 mm3, 6706.529978 mm2, 9 faces, 20 edges
+OK    move_signpost | Board 1 as it was made | before solid, 15040.353997 mm3, 6706.529978 mm2, 9 faces, 20 edges
+OK    move_signpost | Screw head 1 | result solid, 159.542641 mm3, 202.318567 mm2, 3 faces, 2 edges
+OK    move_signpost | Board 2 | result solid, 15040.353997 mm3, 6706.529978 mm2, 9 faces, 20 edges
+OK    move_signpost | Board 2 as it was made | before solid, 15040.353997 mm3, 6706.529978 mm2, 9 faces, 20 edges
+OK    move_signpost | Screw head 2 | result solid, 159.542641 mm3, 202.318567 mm2, 3 faces, 2 edges
+OK    move_signpost | Board 3 | result solid, 15040.353997 mm3, 6706.529978 mm2, 9 faces, 20 edges
+OK    move_signpost | Board 3 as it was made | before solid, 15040.353997 mm3, 6706.529978 mm2, 9 faces, 20 edges
+OK    move_signpost | Screw head 3 | result solid, 159.542641 mm3, 202.318567 mm2, 3 faces, 2 edges
+OK    move_signpost | Where the parts were made | mark solid, 1015.995543 mm3, 4104.822876 mm2, 81 faces, 52 edges
+OK    move_signpost | Points | mark solid, 785.398163 mm3, 942.477796 mm2, 12 faces, 0 edges
+OK    move_signpost | Ways | mark solid, 740.591962 mm3, 3252.429732 mm2, 24 faces, 18 edges
+NOTE  move_signpost | Second ball beside its place 0.000000 mm, expected 0.000000
+NOTE  move_signpost | Board 1 rises by 6.000000 deg, expected 6.000000
+NOTE  move_signpost | Board 2 rises by 6.000000 deg, expected 6.000000
+NOTE  move_signpost | Board 3 rises by 6.000000 deg, expected 6.000000
 EQUAL   move_camp | 14 solids, 1970286.525917 mm3, 532030.171466 mm2
 EQUAL   move_dominoes | 183 solids, 1016976.281396 mm3, 236244.486259 mm2
 EQUAL   move_robot_arm | 10 solids, 2219884.223969 mm3, 297942.024437 mm2
 EQUAL   move_scissor_lift | 35 solids, 4588249.958459 mm3, 686650.632794 mm2
+EQUAL   move_signpost | 13 solids, 586082.872824 mm3, 119800.307191 mm2

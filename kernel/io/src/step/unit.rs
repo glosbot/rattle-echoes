@@ -3,8 +3,8 @@
 
 //! Units. A file says for each of its models in which units its numbers are.
 
-use super::Reader;
-use super::text::{Value, number};
+use super::text::{Part, Value, number};
+use super::{FAR, Reader};
 use crate::Error;
 use std::f64::consts::PI;
 
@@ -16,6 +16,25 @@ pub struct Units {
     pub angle: Option<f64>,
     /// How exact the shapes are, in millimetres; 0 where the file does not say it.
     pub accuracy: f64,
+}
+
+impl Units {
+    /// For curves on the flat map of a surface: numbers as they are in the file.
+    pub fn flat(&self) -> Units {
+        Units { length: 1.0, ..*self }
+    }
+
+    /// A length more than 0, in millimetres.
+    pub fn size(&self, part: &Part, index: usize) -> Result<f64, Error> {
+        let length = part.number(index)? * self.length;
+        if length > 0.0 && length < FAR {
+            Ok(length)
+        } else if length > 0.0 {
+            Err(part.error(format!("value {} of {} is too large", index + 1, part.kind)))
+        } else {
+            Err(part.error(format!("value {} of {} should be more than 0", index + 1, part.kind)))
+        }
+    }
 }
 
 /// The units of a context, the last value of a shape representation.
@@ -54,7 +73,7 @@ pub fn units(reader: &mut Reader, context: u64) -> Result<Units, Error> {
 }
 
 /// Metres or radians in a unit.
-fn size(reader: &mut Reader, id: u64, depth: usize) -> Result<f64, Error> {
+pub(super) fn size(reader: &mut Reader, id: u64, depth: usize) -> Result<f64, Error> {
     let record = reader.record(id)?;
     if let Some(part) = record.part("SI_UNIT") {
         let factor = match part.value(0) {

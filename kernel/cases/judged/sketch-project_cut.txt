@@ -1,0 +1,549 @@
+# Written by judges/judge.py on 2026-12-30. Do not change it by hand.
+operation sketch-project_cut
+about What the plane of a sketch cuts out of solids, surface bodies and faces, and where edges go through it.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case block
+why A plane through a block.
+param parts 1 40 30 20 0 0 0
+param curves 
+param faces 
+param origin 0 0 7
+param up 0 0 1
+param along 1 0 0
+param open 0
+param look 0 0 0
+param from_point 0
+kind numbers
+how openscad exact
+value opencascade length 0 140.0
+value opencascade centre 0 20.0 14.999999999999993 0.0
+value opencascade box 0 0.0 0.0 0.0 40.0 30.0 0.0
+value opencascade single 0 0.0
+value openscad length 0 140.0
+value formula length 0 140.0
+value formula centre 0 20.0 15.0 0.0
+value formula single 0 0.0
+end
+case drilled
+why Through a drilled block: an outline and a circle.
+param parts 1 40 30 20 0 0 0
+param parts -2 6 6 30 20 15 -5 0 0 1
+param curves 
+param faces 
+param origin 0 0 7
+param up 0 0 1
+param along 1 0 0
+param open 0
+param look 0 0 0
+param from_point 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade length 0 177.6991118430775
+value opencascade centre 0 20.000000000000004 14.999999999999995 0.0
+value opencascade box 0 0.0 0.0 0.0 40.0 30.0 0.0
+value opencascade single 0 0.0
+value openscad length 2.13e-05 177.6991124391552
+value formula length 0 177.6991118430775
+end
+case drilled_aslant
+why The same with a plane that leans.
+param parts 1 40 30 20 0 0 0
+param parts -2 6 6 30 20 15 -5 0 0 1
+param curves 
+param faces 
+param origin 20 15 10
+param up 0 1 3
+param along 1 0 0
+param open 0
+param look 0 0 0
+param from_point 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade length 0 181.97099862971908
+value opencascade centre 0 1.3578757811893526e-16 3.1271537051970922e-15 -6.173877806927931e-16
+value opencascade box 0 -20.0 -15.8113883008419 -1.7763568394002505e-15 20.0 15.8113883008419 0.0
+value opencascade single 0 0.0
+value openscad length 2.19e-05 181.9709974947139
+end
+case cylinder_aslant
+why A cylinder: an ellipse.
+param parts 2 5 5 40 0 0 -20 0 0 1
+param curves 
+param faces 
+param origin 0 0 0
+param up 3 0 4
+param along 0 1 0
+param open 0
+param look 0 0 0
+param from_point 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade length 0 35.45208486121811
+value opencascade centre 0 2.7223113115722332e-17 -3.9145195161697536e-16 0.0
+value opencascade box 0 -5.0 -6.25 0.0 5.0 6.25 0.0
+value opencascade single 0 0.0
+value openscad length 4.46e-06 35.45208293012631
+end
+case cone_parabola
+why A cone cut beside one of its lines: a parabola and a line.
+param parts 2 10 0 10 0 0 0 0 0 1
+param curves 
+param faces 
+param origin 3 0 0
+param up 1 0 1
+param along 0 1 0
+param open 0
+param look 0 0 0
+param from_point 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade length 0 46.77330368584506
+value opencascade centre 0 1.08474681553709e-15 3.2258974595290804 -4.440892098500624e-16
+value opencascade box 0 -9.539392014169456 8.881784197001252e-16 -4.440892098500626e-16 9.539392014169456 9.192388155425121 -4.440892098500626e-16
+value opencascade single 0 0.0
+value openscad length 9.15e-05 46.77358773817157
+end
+case ball_far
+why A ball two metres away, near its top.
+param parts 3 10 2000 1000 500
+param curves 
+param faces 
+param origin 2000 1000 508
+param up 0 0 1
+param along 1 0 0
+param open 0
+param look 0 0 0
+param from_point 0
+kind numbers
+cannot openscad so near to the top the plane meets the facets of a ball at places that change in jumps
+value opencascade length 0 37.69911184307752
+value opencascade centre 0 -2.2031967324721236e-16 -2.5644559429346334e-15 0.0
+value opencascade box 0 -6.0 -6.0 0.0 6.0 6.0 0.0
+value opencascade single 0 0.0
+value formula length 0 37.69911184307752
+value formula centre 0 0.0 0.0 0.0
+end
+case ring_two_ovals
+why A ring beside its axis: two ovals.
+param parts 4 20 5 0 0 0 0 0 1
+param curves 
+param faces 
+param origin 8 0 0
+param up 1 0 0
+param along 0 1 0
+param open 0
+param look 0 0 0
+param from_point 0
+kind numbers
+cannot openscad a plane along the axis meets the facets at other places for each number of them
+value opencascade length 0 65.93924016699162
+value opencascade centre 0 2.413761098962993e-14 -3.326766514465289e-11 0.0
+value opencascade box 0 -23.685438664654022 -5.0000000957951665 -1e-07 23.685438664654022 5.0000000958010125 1e-07
+value opencascade single 0 0.0
+end
+case ring_and_ball
+why A ball on a ring, cut where the curve begins on an edge between them.
+param parts 4 18 5 0 0 0 0 0 1
+param parts 3 8 18 0 3
+param curves 
+param faces 
+param origin 3.9 -5.95 -4.58
+param up -0.46 0.7 0.54
+param along 1 0 0
+param open 0
+param look 0 0 0
+param from_point 0
+kind numbers
+cannot openscad it is 0.0011 mm off and expects 0.0002; a sum over 4 million places agrees with OpenCascade
+value opencascade length 0 89.72102577220987
+value opencascade centre 0 4.245403495864513 -5.714669242703586 -1.1957515225193021e-15
+value opencascade box 0 -18.637448760120545 -15.361371084196156 -1.0000000292763545e-07 24.61954962250319 6.322232741901576 1.0000000177635683e-07
+value opencascade single 0 0.0
+end
+case ring_and_ball_flat
+why The same almost level: both borders of the ring and the ball.
+param parts 4 18 5 0 0 0 0 0 1
+param parts 3 8 18 0 3
+param curves 
+param faces 
+param origin 0.147 -0.031 -1.247
+param up -0.117 0.025 0.993
+param along 1 0 0
+param open 0
+param look 0 0 0
+param from_point 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade length 0 228.925220637219
+value opencascade centre 0 0.5347316107867081 -0.033509252547988345 2.5056782408457587e-16
+value opencascade box 0 -21.584390239029393 -22.932401196435485 -1.00000000449989e-07 25.93871869360903 22.70932655655682 1.0000000107411806e-07
+value opencascade single 0 0.0
+value openscad length 0.000308 228.92574926641686
+end
+case vase
+why A body turned from a free curve, aslant.
+param parts 8 3 10 0 22 8 4 16 9 30
+param curves 
+param faces 
+param origin 0 0 12
+param up 0 1 2
+param along 1 0 0
+param open 0
+param look 0 0 0
+param from_point 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade length 0 102.69916505062658
+value opencascade centre 0 -4.839823734298894e-09 1.9803210173015882 -6.042581195434483e-16
+value opencascade box 0 -12.836611698913034 -11.216535354573523 -1.0000000177635683e-07 12.836611746562088 15.713507825714128 1.0000000137176199e-07
+value opencascade single 0 0.0
+value openscad length 8.92e-05 102.69899974625947
+end
+case two_blocks
+why A block with a post on it, cut through both sides of a step.
+param parts 1 30 30 10 0 0 0
+param parts 1 8 8 20 11 11 5
+param curves 
+param faces 
+param origin 15 0 0
+param up 1 0 0
+param along 0 1 0
+param open 0
+param look 0 0 0
+param from_point 0
+kind numbers
+how openscad exact
+value opencascade length 0 110.0
+value opencascade centre 0 15.000000000000023 9.500000000000021 0.0
+value opencascade box 0 0.0 0.0 0.0 30.0 25.0 0.0
+value opencascade single 0 0.0
+value openscad length 0 110.0
+value formula length 0 110.0
+end
+case stands_on_it
+why A drilled block stands on the plane: its foot.
+param parts 1 40 30 20 0 0 0
+param parts -2 6 6 30 20 15 -5 0 0 1
+param curves 
+param faces 
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param open 0
+param look 0 0 0
+param from_point 0
+kind numbers
+cannot openscad its projection(cut = true) ends in an error or gives nothing where a plane only touches
+value opencascade length 0 177.6991118430775
+value opencascade centre 0 19.999999999999993 14.999999999999998 0.0
+value opencascade box 0 0.0 0.0 0.0 40.0 30.0 0.0
+value opencascade single 0 0.0
+value formula length 0 177.6991118430775
+value formula single 0 0.0
+end
+case step_in_it
+why The plane holds the lower tread of a step: the foot of the upper block comes along.
+param parts 1 40 30 10 0 0 0
+param parts 1 20 30 10 0 0 10
+param curves 
+param faces 
+param origin 0 0 10
+param up 0 0 1
+param along 1 0 0
+param open 0
+param look 0 0 0
+param from_point 0
+kind numbers
+cannot openscad its projection(cut = true) ends in an error or gives nothing where a plane only touches
+value opencascade length 0 170.0
+value opencascade centre 0 19.999999999999986 15.000000000000009 0.0
+value opencascade box 0 0.0 0.0 0.0 40.0 30.0 0.0
+value opencascade single 0 0.0
+value formula length 0 170.0
+value formula single 0 0.0
+end
+case touches_ball
+why A ball lies on the plane: a point.
+param parts 3 10 4 5 10
+param curves 
+param faces 
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param open 0
+param look 0 0 0
+param from_point 0
+kind numbers
+cannot openscad its projection(cut = true) ends in an error or gives nothing where a plane only touches
+value opencascade single 0 1.0
+value formula single 0 1.0
+end
+case touches_cylinder
+why A cylinder lies on the plane: a line.
+param parts 2 5 5 20 0 0 5 1 0 0
+param curves 
+param faces 
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param open 0
+param look 0 0 0
+param from_point 0
+kind numbers
+cannot openscad its projection(cut = true) ends in an error or gives nothing where a plane only touches
+value opencascade length 0 20.0
+value opencascade centre 0 9.999999999999996 0.0 0.0
+value opencascade box 0 0.0 0.0 0.0 20.0 0.0 0.0
+value opencascade single 0 0.0
+value formula length 0 20.0
+value formula centre 0 10.0 0.0 0.0
+value formula single 0 0.0
+end
+case touches_edge
+why A block stands on an edge.
+param parts 1 10 20 10 0 0 0
+param curves 
+param faces 
+param origin 0 0 0
+param up 1 0 1
+param along 0 1 0
+param open 0
+param look 0 0 0
+param from_point 0
+kind numbers
+cannot openscad its projection(cut = true) ends in an error or gives nothing where a plane only touches
+value opencascade length 0 20.0
+value opencascade centre 0 9.999999999999996 0.0 0.0
+value opencascade box 0 0.0 0.0 0.0 20.0 0.0 0.0
+value opencascade single 0 0.0
+value formula length 0 20.0
+value formula single 0 0.0
+end
+case touches_corner
+why A block stands on a corner.
+param parts 1 10 20 10 0 0 0
+param curves 
+param faces 
+param origin 0 0 0
+param up 1 1 1
+param along 1 -1 0
+param open 0
+param look 0 0 0
+param from_point 0
+kind numbers
+cannot openscad its projection(cut = true) ends in an error or gives nothing where a plane only touches
+value opencascade single 0 1.0
+value formula single 0 1.0
+end
+case touches_rim
+why A cylinder stands on its rim: one point.
+param parts 2 5 5 20 0 0 0 0 0 1
+param curves 
+param faces 
+param origin 0 -5 0
+param up 0 1 3
+param along 1 0 0
+param open 0
+param look 0 0 0
+param from_point 0
+kind numbers
+cannot openscad its projection(cut = true) ends in an error or gives nothing where a plane only touches
+value opencascade single 0 1.0
+value formula single 0 1.0
+end
+case misses
+why The plane misses the body.
+param parts 3 10 0 0 0
+param curves 
+param faces 
+param origin 0 0 10.001
+param up 0 0 1
+param along 1 0 0
+param open 0
+param look 0 0 0
+param from_point 0
+kind numbers
+cannot openscad its projection(cut = true) ends in an error or gives nothing where a plane only touches
+value opencascade single 0 0.0
+value formula single 0 0.0
+end
+case grazes
+why A plane 0.01 mm below the top of a ball: a circle of 0.89 mm.
+param parts 3 10 0 0 0
+param curves 
+param faces 
+param origin 0 0 9.99
+param up 0 0 1
+param along 1 0 0
+param open 0
+param look 0 0 0
+param from_point 0
+kind numbers
+cannot openscad its facets do not reach that far
+value opencascade length 0 2.80922332311104
+value opencascade centre 0 1.7579737627275378e-17 6.202443898577684e-18 0.0
+value opencascade box 0 -0.4471017781221626 -0.4471017781221626 0.0 0.4471017781221626 0.4471017781221626 0.0
+value opencascade single 0 0.0
+value formula length 0 2.8092233231110395
+end
+case wall
+why A wall over a free curve: the curve itself.
+param parts 30 3 -20 0 0 -6 22 0 6 22 0 20 0 0
+param curves 
+param faces 
+param origin 0 0 12
+param up 0 0 1
+param along 1 0 0
+param open 1
+param look 0 0 0
+param from_point 0
+kind numbers
+cannot openscad it has no surfaces without a thickness
+value opencascade length 0 53.911446393056394
+value opencascade centre 0 1.045952169425619e-08 9.900383544634794 0.0
+value opencascade box 0 -20.000000100000115 -1.0000018118839761e-07 -1e-07 20.0000001 16.5000001 1e-07
+value opencascade single 0 0.0
+end
+case wall_aslant
+why The same wall aslant.
+param parts 30 3 -20 0 0 -6 22 0 6 22 0 20 0 0
+param curves 
+param faces 
+param origin 0 0 12
+param up 0 1 3
+param along 1 0 0
+param open 1
+param look 0 0 0
+param from_point 0
+kind numbers
+cannot openscad it has no surfaces without a thickness
+value opencascade length 0 55.17186555603824
+value opencascade centre 0 1.731584326432705e-08 10.37413623029058 4.0406245002413446e-16
+value opencascade box 0 -20.00000010000005 -1.0000008437694987e-07 -1e-07 20.0000001 17.392527231058622 1.0000000177397867e-07
+value opencascade single 0 0.0
+end
+case half_tube
+why Half a tube along its axis: two lines.
+param parts 15 2 8 0 0 0 0 0 1 1 0 0 0 180
+param curves 
+param faces 
+param origin 2 0 0
+param up 1 0 0
+param along 0 1 0
+param open 1
+param look 0 0 0
+param from_point 0
+kind numbers
+cannot openscad it has no surfaces without a thickness
+value opencascade length 0 15.0
+value opencascade centre 0 7.745966692414868 7.499999999999998 0.0
+value opencascade box 0 7.745966692414834 0.0 0.0 7.745966692414834 15.0 0.0
+value opencascade single 0 0.0
+value formula length 0 15.0
+end
+case faces
+why Two faces of a block alone.
+param parts 1 40 30 20 0 0 0
+param parts -2 6 6 30 20 15 -5 0 0 1
+param curves 
+param faces 40 15 10
+param faces 20 15 10
+param origin 0 0 7
+param up 0 0 1
+param along 1 0 0
+param open 0
+param look 0 0 0
+param from_point 0
+kind numbers
+cannot openscad it has no faces of a body
+value opencascade length 0 67.69911184307752
+value opencascade centre 0 28.86274551711645 14.999999999999998 0.0
+value opencascade box 0 14.0 0.0 0.0 40.0 30.0 0.0
+value opencascade single 0 0.0
+value formula length 0 67.69911184307752
+value formula single 0 0.0
+end
+case edges_through
+why Lines, a circle and a spline through the plane: points.
+param parts 
+param curves 1 1 2 0 5 10 8
+param curves 2 5 20 0 4 0 1 0 1 0 0 0 360
+param curves 3 0 0 0 10 0 12 20 25 -6 35 5 9
+param faces 
+param origin 0 0 4
+param up 0 0 1
+param along 1 0 0
+param open 0
+param look 0 0 0
+param from_point 0
+kind numbers
+cannot openscad it has no curves
+value opencascade single 0 6.0
+value opencascade middle 0 14.856980887593133 4.560090702947846 -2.220446049250313e-16
+value opencascade spread 0 2062.8753152424842
+end
+case edges_ends
+why A line that ends on the plane, one through it, and one beside it.
+param parts 
+param curves 1 0 0 0 3 0 4
+param curves 1 10 0 0 10 0 8
+param curves 1 0 5 6 9 5 6
+param faces 
+param origin 0 0 4
+param up 0 0 1
+param along 1 0 0
+param open 0
+param look 0 0 0
+param from_point 0
+kind numbers
+cannot openscad it has no curves
+value opencascade single 0 2.0
+value opencascade middle 0 6.5 0.0 0.0
+value opencascade spread 0 109.0
+value formula single 0 2.0
+value formula middle 0 6.5 0.0 0.0
+value formula spread 0 109.0
+end
+case edges_in_it
+why A line and an arc in the plane, and a circle through it.
+param parts 
+param curves 1 0 0 0 0 20 -20
+param curves 2 6 30 0 0 0 1 1 1 0 0 0 180
+param curves 2 5 -20 0 0 1 0 0 0 1 0 0 360
+param faces 
+param origin 0 0 0
+param up 0 1 1
+param along 1 0 0
+param open 0
+param look 0 0 0
+param from_point 0
+kind numbers
+cannot openscad it has no curves
+value opencascade length 0 47.133827169000654
+value opencascade centre 0 11.997470004262174 10.014039350287021 0.0
+value opencascade box 0 0.0 0.0 0.0 36.0 28.284271247461902 0.0
+value opencascade single 0 2.0
+value formula length 0 47.13382716900066
+value formula single 0 2.0
+end
+case edges_touch
+why A circle that stands on the plane: one point.
+param parts 
+param curves 2 5 3 1 5 0 1 0 1 0 0 0 360
+param faces 
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param open 0
+param look 0 0 0
+param from_point 0
+kind numbers
+cannot openscad it has no curves
+value opencascade single 0 1.0
+value opencascade middle 0 3.0000000000000004 1.0 0.0
+value opencascade spread 0 10.000000000000004
+value formula single 0 1.0
+value formula middle 0 3.0 1.0 0.0
+value formula spread 0 10.0
+end

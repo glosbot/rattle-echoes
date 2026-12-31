@@ -75,7 +75,7 @@ impl SurfaceBend {
 }
 
 /// The point and its derivatives by the parameter up to an order. At a knot those of the piece `before` it, or behind it.
-pub(super) fn rising(curve: &Curve, t: f64, before: bool, order: usize) -> Vec<Vec3> {
+pub(crate) fn rising(curve: &Curve, t: f64, before: bool, order: usize) -> Vec<Vec3> {
     let around = |x: Vec3, y: Vec3, origin: Vec3| {
         let turned = |k: usize| {
             // Each derivative is a quarter turn ahead
@@ -136,6 +136,9 @@ impl Curve {
 
     /// How the curve bends at a parameter; at a kink the piece behind it. An error where it stands still.
     pub fn bend(&self, t: f64) -> Result<CurveBend> {
+        if !t.is_finite() {
+            return Err(Error::refused(format!("{t} is no place of a curve")));
+        }
         let d = rising(self, t, false, 3);
         let speed = d[1].length();
         let tangent = d[1].unit().filter(|_| speed.is_finite() && speed > 1e-12);
@@ -166,6 +169,10 @@ impl Surface {
                 SurfaceBend { point, normal, curvatures: [high, low], directions: [two, -first] }
             }
         };
+        self.check().map_err(Error::refused)?;
+        if !(u.is_finite() && v.is_finite()) {
+            return Err(Error::refused(format!("u = {u}, v = {v} is no place of a surface")));
+        }
         let lost = || Error::refused("the surface has no normal here");
         let (point, normal) = self.point_and_normal(u, v);
         let normal = normal.ok_or_else(lost)?;

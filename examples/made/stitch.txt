@@ -7,7 +7,7 @@ OK    stitch_dinghy | Bow | result surface, 0.000000 mm3, 213.000000 mm2, 1 face
 OK    stitch_dinghy | Cockpit walls | result surface, 0.000000 mm3, 7919.150263 mm2, 8 faces, 24 edges
 OK    stitch_dinghy | Cockpit floor | result surface, 0.000000 mm3, 7391.752160 mm2, 1 faces, 8 edges
 OK    stitch_dinghy | Deck | result surface, 0.000000 mm3, 28602.480145 mm2, 1 faces, 12 edges
-OK    stitch_dinghy | Sewn hull | result solid, 1390991.091012 mm3, 108304.596024 mm2, 16 faces, 39 edges
+OK    stitch_dinghy | Sewn hull | result solid, 1390991.091015 mm3, 108304.596025 mm2, 16 faces, 39 edges
 OK    stitch_dinghy | Collar | result solid, 2035.752040 mm3, 961.327352 mm2, 3 faces, 2 edges
 OK    stitch_dinghy | Mast | result solid, 6234.490621 mm3, 3639.535089 mm2, 3 faces, 2 edges
 OK    stitch_dinghy | Boom | result solid, 2081.305133 mm3, 1704.314015 mm2, 3 faces, 2 edges
@@ -16,7 +16,7 @@ OK    stitch_dinghy | Tiller | result solid, 1300.000000 mm3, 1090.000000 mm2, 6
 OK    stitch_dinghy | Stand | result solid, 53760.000000 mm3, 13504.000000 mm2, 12 faces, 24 edges
 NOTE  stitch_dinghy | Widest gap that was closed 0.500000 mm
 NOTE  stitch_dinghy | Borders left open 0.000000 
-NOTE  stitch_dinghy | Volume of the hull 1390991.091012 mm³, expected 1390991.091015
+NOTE  stitch_dinghy | Volume of the hull 1390991.091015 mm³, expected 1390991.091015
 NOTE  stitch_dinghy | Gap that was closed, as the deck was cut 0.500000 mm, expected 0.500000
 OK    stitch_barrow | Floor sheet | result surface, 0.000000 mm3, 41600.000000 mm2, 1 faces, 4 edges
 OK    stitch_barrow | Left side sheet | result surface, 0.000000 mm3, 42530.012932 mm2, 1 faces, 4 edges

@@ -58,6 +58,17 @@ impl Triangle {
         least > margin || most < -margin
     }
 
+    /// Whether the other one lies further than `margin` beyond one of the sides of this one. Neighbours a step apart on one
+    /// wall lie in nearly the same plane, and this tells them apart in much less time than `gap`.
+    pub fn is_beyond(&self, other: &Triangle, margin: f64) -> bool {
+        (0..3).any(|i| {
+            let (a, b) = (self.corners[i], self.corners[(i + 1) % 3]);
+            let inwards = self.normal.cross(b - a);
+            let least = margin * inwards.dot(inwards).sqrt();
+            other.corners.iter().all(|&p| (p - a).dot(inwards) < -least)
+        })
+    }
+
     /// How far inside of its sides a place lies that is projected onto its plane; negative outside.
     pub fn inside(&self, p: Vec3) -> f64 {
         (0..3)
@@ -75,7 +86,8 @@ impl Triangle {
             return p - self.normal * self.height(p);
         }
         let sides = (0..3).map(|i| on_segment(p, self.corners[i], self.corners[(i + 1) % 3]));
-        sides.min_by(|a, b| (*a - p).length().total_cmp(&(*b - p).length())).unwrap_or(p)
+        let square = |q: &Vec3| (*q - p).dot(*q - p);
+        sides.min_by(|a, b| square(a).total_cmp(&square(b))).unwrap_or(p)
     }
 
     pub fn distance(&self, p: Vec3) -> f64 {
@@ -98,10 +110,13 @@ impl Triangle {
 
     pub fn gap(&self, other: &Triangle) -> Gap {
         let mut best = Gap { distance: f64::INFINITY, on_one: Vec3::ZERO, on_two: Vec3::ZERO };
+        // Squares tell which one is the least, and take a tenth of the time of lengths
+        let mut least = f64::INFINITY;
         let mut keep = |on_one: Vec3, on_two: Vec3| {
-            let distance = (on_two - on_one).length();
-            if distance < best.distance {
-                best = Gap { distance, on_one, on_two };
+            let square = (on_two - on_one).dot(on_two - on_one);
+            if square < least {
+                least = square;
+                best = Gap { on_one, on_two, ..best };
             }
         };
         for i in 0..3 {
@@ -120,6 +135,7 @@ impl Triangle {
                 keep(on_one, on_two);
             }
         }
+        best.distance = (best.on_two - best.on_one).length();
         best
     }
 

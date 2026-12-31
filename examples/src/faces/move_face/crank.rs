@@ -4,7 +4,7 @@
 //! A bell crank whose slot and pin eye are moved as whole sets of faces.
 
 use super::paint;
-use crate::draw::{arc, at, border, circle, level, raise, rod, rounded_rectangle};
+use crate::draw::{arc, at, border, circle, level, raise, rod};
 use crate::faces::history::pick::{Seen, chosen};
 use crate::{Example, Look, Setting, Stage, Values};
 use echoes_kernel::{
@@ -67,7 +67,13 @@ fn crank(shapes: &mut Shapes, slot: f64, swing: f64, eye: f64) -> Result<Body> {
     let pivot = raise(shapes, &level(THICK - 1.0), &[circle(Vec3::ZERO, 11.0)], 7.0)?;
     let boss = raise(shapes, &level(THICK - 1.0), &[circle(at(0.0, eye), 10.0)], 5.0)?;
     let whole = join(shapes, &[&soft, &pivot, &boss])?;
-    let groove = rounded_rectangle(at(-REACH - NARROW, -NARROW), at(REACH + NARROW, NARROW), NARROW - 1e-3)?;
+    // Two sides and two half circles. A rounded rectangle would leave a straight piece at each end.
+    let groove = border([
+        line((-REACH, -NARROW), (REACH, -NARROW))?,
+        arc(at(REACH, 0.0), NARROW, -FRAC_PI_2, FRAC_PI_2),
+        line((REACH, NARROW), (-REACH, NARROW))?,
+        arc(at(-REACH, 0.0), NARROW, FRAC_PI_2, 3.0 * FRAC_PI_2),
+    ]);
     let place = echoes_kernel::Frame {
         origin: Vec3::new(slot, 0.0, -2.0),
         x: Vec3::new(swing.cos(), swing.sin(), 0.0),

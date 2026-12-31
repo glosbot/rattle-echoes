@@ -1,0 +1,203 @@
+# Written by judges/judge.py on 2026-12-30. Do not change it by hand.
+operation analysis_seam
+about Borders between faces: the angle at an edge, whether the body is convex there, and how much the bend jumps.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case cube
+why The edges of a block are right angles.
+param shape box
+param size 10.0 20.0 30.0
+param points 10.0 20.0 10.0
+param points 10.0 7.0 30.0
+kind numbers
+cannot openscad OpenSCAD has no edges with faces beside them
+value opencascade kink0 0 1.5707963267948966
+value opencascade fold0 0 1.5707963267948966
+value opencascade jump0 0 0.0
+value opencascade kink1 0 1.5707963267948966
+value opencascade fold1 0 1.5707963267948966
+value opencascade jump1 0 0.0
+value formula kink0 0 1.5707963267948966
+value formula fold1 0 1.5707963267948966
+value formula jump0 0 0.0
+end
+case knife
+why A sharp blade: the normals of its faces nearly look away from each other.
+param shape wedge
+param size 20.0 10.0 5.0
+param points 0.0 0.0 2.0
+kind numbers
+cannot openscad OpenSCAD has no edges with faces beside them
+value opencascade kink0 0 2.9670597283903604
+value opencascade fold0 0 2.9670597283903604
+value opencascade jump0 0 0.0
+value formula kink0 0 2.9670597283903604
+end
+case cone_rim
+why The rim of the base of a cone.
+param shape cone
+param size 6.0 0.0 8.0
+param points 6.0 0.0 0.0
+param points -2.4968810192828546 5.45578456095409 0.0
+kind numbers
+cannot openscad OpenSCAD has no edges with faces beside them
+value opencascade kink0 0 2.214297435588181
+value opencascade fold0 0 2.214297435588181
+value opencascade jump0 0 0.0
+value opencascade kink1 0 2.214297435588181
+value opencascade fold1 0 2.214297435588181
+value opencascade jump1 0 5.021684003143014e-34
+value formula kink0 0 2.214297435588181
+end
+case hole_rim
+why The rim of a hole through a plate is convex.
+param shape drilled
+param size 40.0 30.0 10.0 20.0 15.0 5.0
+param points 25.0 15.0 10.0
+param points 20.0 20.0 0.0
+kind numbers
+cannot openscad OpenSCAD has no edges with faces beside them
+value opencascade kink0 0 1.5707963267948966
+value opencascade fold0 0 1.5707963267948966
+value opencascade jump0 0 0.0
+value opencascade kink1 0 1.5707963267948966
+value opencascade fold1 0 1.5707963267948966
+value opencascade jump1 0 0.0
+value formula kink0 0 1.5707963267948966
+value formula jump0 0 0.0
+end
+case slot_floor
+why The edges of a floor of a slot are hollow.
+param shape slot
+param size 40.0 20.0 20.0 10.0 5.0
+param points 15.0 10.0 5.0
+param points 25.0 10.0 5.0
+param points 15.0 10.0 20.0
+kind numbers
+cannot openscad OpenSCAD has no edges with faces beside them
+value opencascade kink0 0 1.5707963267948966
+value opencascade fold0 0 -1.5707963267948966
+value opencascade jump0 0 0.0
+value opencascade kink1 0 1.5707963267948966
+value opencascade fold1 0 -1.5707963267948966
+value opencascade jump1 0 0.0
+value opencascade kink2 0 1.5707963267948966
+value opencascade fold2 0 1.5707963267948966
+value opencascade jump2 0 0.0
+value formula fold0 0 -1.5707963267948966
+value formula fold2 0 1.5707963267948966
+end
+case leg_of_l
+why The inner and the outer edge of an L.
+param shape lshape
+param size 40.0 30.0 5.0 20.0
+param points 5.0 5.0 10.0
+param points 40.0 0.0 10.0
+kind numbers
+cannot openscad OpenSCAD has no edges with faces beside them
+value opencascade kink0 0 1.5707963267948966
+value opencascade fold0 0 -1.5707963267948966
+value opencascade jump0 0 0.0
+value opencascade kink1 0 1.5707963267948966
+value opencascade fold1 0 1.5707963267948966
+value opencascade jump1 0 0.0
+value formula fold0 0 -1.5707963267948966
+value formula fold1 0 1.5707963267948966
+end
+case rounded_step
+why A rounding goes on in one direction with a jump of the bend of 1/4.
+param shape step
+param size 4.0
+param points 20.0 10.0 21.0
+param points 16.0 10.0 25.0
+kind numbers
+cannot openscad OpenSCAD has no edges with faces beside them
+value opencascade kink0 0 0.0
+value opencascade fold0 0 0.0
+value opencascade jump0 0 0.25
+value opencascade kink1 0 0.0
+value opencascade fold1 0 0.0
+value opencascade jump1 0 0.25
+value formula kink0 0 0.0
+value formula jump0 0 0.25
+value formula jump1 0 0.25
+end
+case sharp_step
+why The step before it is rounded.
+param shape step
+param size 0.0
+param points 20.0 10.0 25.0
+param points 20.0 10.0 10.0
+kind numbers
+cannot openscad OpenSCAD has no edges with faces beside them
+value opencascade kink0 0 1.5707963267948966
+value opencascade fold0 0 1.5707963267948966
+value opencascade jump0 0 0.0
+value opencascade kink1 0 1.5707963267948966
+value opencascade fold1 0 -1.5707963267948966
+value opencascade jump1 0 0.0
+value formula fold0 0 1.5707963267948966
+value formula fold1 0 -1.5707963267948966
+end
+case rounded_rod
+why The rounded rim of a rod goes on into its wall and top.
+param shape rodfillet
+param size 8.0 20.0 2.0
+param points 7.368487952023081 3.115346738469204 18.0
+param points -7.919939972803563 1.1289600644789377 18.0
+param points 5.526365964017311 2.336510053851903 20.0
+param points -5.939954979602673 0.8467200483592032 20.0
+kind numbers
+cannot openscad OpenSCAD has no edges with faces beside them
+value opencascade kink0 0 0.0
+value opencascade fold0 0 0.0
+value opencascade jump0 0 0.5
+value opencascade kink1 0 0.0
+value opencascade fold1 0 0.0
+value opencascade jump1 0 0.5
+value opencascade kink2 0 0.0
+value opencascade fold2 0 0.0
+value opencascade jump2 0 0.5
+value opencascade kink3 0 0.0
+value opencascade fold3 0 0.0
+value opencascade jump3 0 0.5
+value formula kink0 0 0.0
+value formula jump0 0 0.5
+value formula jump3 0 0.5
+end
+case elliptical_rim
+why The rim of an elliptical rod.
+param shape ellipse
+param size 10.0 4.0 10.0
+param points 10.0 0.0 10.0
+param points 6.967067093471654 2.869424363598091 10.0
+param points -4.161468365471424 3.637189707302727 10.0
+kind numbers
+cannot openscad OpenSCAD has no edges with faces beside them
+value opencascade kink0 0 1.5707963267948966
+value opencascade fold0 0 1.5707963267948966
+value opencascade jump0 0 0.0
+value opencascade kink1 0 1.5707963267948966
+value opencascade fold1 0 1.5707963267948966
+value opencascade jump1 0 0.0
+value opencascade kink2 0 1.5707963267948966
+value opencascade fold2 0 1.5707963267948966
+value opencascade jump2 0 0.0
+value formula kink1 0 1.5707963267948966
+end
+case under_a_ledge
+why A hollow edge where a leg meets its top.
+param shape ledge
+param size 0.0
+param points 10.0 15.0 20.0
+param points 15.0 10.0 20.0
+kind numbers
+cannot openscad OpenSCAD has no edges with faces beside them
+value opencascade kink0 0 1.5707963267948966
+value opencascade fold0 0 -1.5707963267948966
+value opencascade jump0 0 0.0
+value opencascade kink1 0 1.5707963267948966
+value opencascade fold1 0 -1.5707963267948966
+value opencascade jump1 0 0.0
+value formula fold0 0 -1.5707963267948966
+end

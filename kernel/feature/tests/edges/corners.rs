@@ -4,6 +4,13 @@
 //! Corners in which roundings end or go on although more than two of them, or none exactly, fit together there. All
 //! volumes and areas are worked out by hand, as integrals over the cross-section or over the height.
 
+mod bend;
+mod ends;
+mod faults;
+mod resting;
+mod setback;
+mod slanted;
+
 use crate::parts::*;
 use crate::rounds::{corner, lost, near, takes};
 use feature::{Axis, Revolve, revolve};
@@ -91,7 +98,7 @@ fn an_edge_that_turns_from_an_outer_into_an_inner_one() {
     }
 }
 
-/// One of the two alone would have to end in a corner of four faces, and nobody has compared that yet.
+/// One of the two alone goes on as an edge that is an inner one instead of an outer one. No ball can end there.
 #[test]
 fn half_of_such_an_edge_is_missing() {
     let mut part = disc_with_a_tab();

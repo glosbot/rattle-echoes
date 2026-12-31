@@ -14,7 +14,7 @@
 //! The second step may have such a corner again. If one of them fails, the whole step does.
 
 use super::corner::{Corners, End};
-use super::round::round;
+use super::round::{self, round};
 use super::seam::{self, Found, Grown};
 use super::site::Site;
 use super::{SAME, missing};
@@ -50,16 +50,21 @@ pub(super) fn needed(radii: &[f64], corners: &Corners) -> bool {
 
 /// The same for roundings of a step. What cannot be made does not count.
 pub(super) fn chosen(shapes: &Shapes, topology: &Topology, roundings: &[Rounding]) -> bool {
+    corners(shapes, topology, roundings).is_some_and(|(radii, corners)| needed(&radii, &corners))
+}
+
+/// The radius of each edge of a step and how the edges meet. `None` if a radius changes or an edge cannot be rounded.
+pub(super) fn corners(shapes: &Shapes, topology: &Topology, roundings: &[Rounding]) -> Option<(Vec<f64>, Corners)> {
     let (mut sites, mut radii) = (Vec::new(), Vec::new());
     for rounding in roundings {
-        let Radius::Constant(radius) = rounding.radius else { return false };
+        let Radius::Constant(radius) = rounding.radius else { return None };
         for edge in &rounding.edges {
-            let Ok(site) = Site::new(shapes, topology, *edge) else { return false };
-            sites.push(site);
+            sites.push(Site::new(shapes, topology, *edge).ok()?);
             radii.push(radius);
         }
     }
-    Corners::new(shapes, topology, &sites).is_ok_and(|corners| needed(&radii, &corners))
+    let corners = Corners::new(&mut shapes.clone(), topology, &sites).ok()?;
+    Some((radii, corners))
 }
 
 /// Makes a step with such corners as two steps.
@@ -79,7 +84,7 @@ pub(super) fn round_in_turn(
         return Err(missing("corners of three roundings with different radii that all wait for each other"));
     }
     let mut own = shapes.clone();
-    let middle = round(&mut own, body, topology, &first, true, &mut Found::default())?;
+    let middle = round(&mut own, body, topology, &first, round::Tip::Ball, &mut Found::default())?;
     let after = body::topology(&own, &middle)?;
     let mut second = Vec::new();
     let mut pieces = vec![Vec::new(); sites.len()];
@@ -105,7 +110,7 @@ pub(super) fn round_in_turn(
         }
     }
     let result = if growing.is_empty() {
-        round(&mut own, &middle, &after, &second, true, &mut Found::default())?
+        round(&mut own, &middle, &after, &second, round::Tip::Ball, &mut Found::default())?
     } else if later {
         return Err(missing("corners of three different radii of which one waits for another"));
     } else {

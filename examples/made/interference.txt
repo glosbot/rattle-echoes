@@ -30,6 +30,8 @@ OK    interference_plant_room | Beam in air duct | result solid, 4624.000000 mm3
 NOTE  interference_plant_room | Riser in the cold water pipe 1152.000000 mm³, expected 1152.000000
 NOTE  interference_plant_room | Clashes 4.000000 
 NOTE  interference_plant_room | All common rooms, beside what is lost when the pairs are joined 9357.752095 mm³, expected 9357.752095
+NOTE  interference_plant_room | The same rooms when the whole list is asked at once 9357.752095 mm³, expected 9357.752095
+NOTE  interference_plant_room | Pairs that do not clash but are nearer than 10 mm 3.000000 
 NOTE  interference_plant_room | Volume of a water pipe 22506.369770 mm³, expected 22506.369770
 EQUAL   interference_gears | 11 solids, 573547.790514 mm3, 160436.575079 mm2
 EQUAL   interference_plant_room | 11 solids, 771131.590284 mm3, 229539.275375 mm2

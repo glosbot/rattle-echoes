@@ -8,6 +8,8 @@
 //!
 //! The operations take the table of surfaces that the meshes name. It may be empty: then the numbers are only names.
 
+mod apart;
+mod beneath;
 mod beside;
 pub(crate) mod bodies;
 pub(crate) mod bounds;
@@ -26,15 +28,22 @@ pub(crate) mod meet;
 pub(crate) mod origin;
 pub(crate) mod part;
 pub(crate) mod patch;
+mod planes;
+mod poles;
 mod refine;
 mod rim;
+mod rims;
 mod ring;
 pub(crate) mod shape;
 mod sheet;
+mod slivers;
+pub mod specks;
 mod split;
+pub(crate) mod touch;
 mod walls;
 
 use crate::Mesh;
+use apart::hanging;
 use bounds::Bounds;
 pub use check::Fault;
 use check::Size;
@@ -117,6 +126,14 @@ pub(crate) fn common_near(surfaces: &[Surface], bodies: &[&Mesh], near: f64) -> 
 
 /// `join_all`, but what is closer together than `near` counts as touching.
 pub(crate) fn join_near(surfaces: &[Surface], bodies: &[&Mesh], near: f64) -> Result<Mesh, Fault> {
+    let mut whole = Mesh::default();
+    for parts in hanging(bodies, 4.0 * near) {
+        add(&mut whole, &join_parts(surfaces, &parts, near)?);
+    }
+    Ok(whole)
+}
+
+fn join_parts(surfaces: &[Surface], bodies: &[&Mesh], near: f64) -> Result<Mesh, Fault> {
     // Groups in which no box touches another; each group is one mesh from the start.
     let mut groups: Vec<(Vec<Bounds>, Mesh)> = Vec::new();
     for body in bodies {
@@ -177,7 +194,8 @@ fn combine(operation: Operation, surfaces: &[Surface], a: &Mesh, b: &Mesh, near:
         Operation::Intersect => "intersect",
     };
     let fault = |reason: String| Fault { operation: name, reason, bodies: vec![a.clone(), b.clone()] };
-    let result = arrange(operation, surfaces, a, b, near).map_err(fault)?;
+    let mut result = arrange(operation, surfaces, a, b, near).map_err(fault)?;
+    slivers::emptied(surfaces, &mut result);
     let sizes = [a, b].map(Size::of);
     let [own, other] = sizes.map(|size| size.volume);
     let (volume, inside): ([f64; 2], fn(bool, bool) -> bool) = match operation {

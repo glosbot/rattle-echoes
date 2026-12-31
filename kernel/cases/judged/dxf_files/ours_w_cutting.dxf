@@ -1,0 +1,194 @@
+999
+Rattle machining template, millimetre, exact arcs
+  0
+SECTION
+  2
+HEADER
+  9
+$ACADVER
+  1
+AC1009
+  9
+$INSUNITS
+ 70
+4
+  9
+$MEASUREMENT
+ 70
+1
+  0
+ENDSEC
+  0
+SECTION
+  2
+TABLES
+  0
+TABLE
+  2
+LTYPE
+ 70
+1
+  0
+LTYPE
+  2
+CONTINUOUS
+ 70
+0
+  3
+Solid line
+ 72
+65
+ 73
+0
+ 40
+0.0
+  0
+ENDTAB
+  0
+TABLE
+  2
+LAYER
+ 70
+1
+  0
+LAYER
+  2
+cut
+ 70
+0
+ 62
+7
+  6
+CONTINUOUS
+  0
+ENDTAB
+  0
+ENDSEC
+  0
+SECTION
+  2
+ENTITIES
+  0
+POLYLINE
+  8
+cut
+ 66
+1
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+ 70
+1
+  0
+VERTEX
+  8
+cut
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+ 42
+0.5
+  0
+VERTEX
+  8
+cut
+ 10
+40
+ 20
+0.0
+ 30
+0.0
+  0
+VERTEX
+  8
+cut
+ 10
+40
+ 20
+20
+ 30
+0.0
+ 42
+-0.25
+  0
+VERTEX
+  8
+cut
+ 10
+0.0
+ 20
+20
+ 30
+0.0
+  0
+SEQEND
+  8
+cut
+  0
+POLYLINE
+  8
+cut
+ 66
+1
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+ 70
+1
+  0
+VERTEX
+  8
+cut
+ 10
+2
+ 20
+2
+ 30
+0.0
+  0
+VERTEX
+  8
+cut
+ 10
+12
+ 20
+2
+ 30
+0.0
+  0
+VERTEX
+  8
+cut
+ 10
+12
+ 20
+7
+ 30
+0.0
+  0
+VERTEX
+  8
+cut
+ 10
+2
+ 20
+7
+ 30
+0.0
+  0
+SEQEND
+  8
+cut
+  0
+ENDSEC
+  0
+EOF

@@ -1,0 +1,331 @@
+# Written by judges/judge.py on 2026-12-30. Do not change it by hand.
+operation convert_divided
+about Divided faces and Bezier patches, counted: how many there are, and the sizes of the largest and the smallest.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case rod_quarters
+why At most 90 degrees: a whole turn in four.
+param pieces 1 1 0 0 0 0 0 1 12 5 5
+param way angle
+param by 90
+kind numbers
+cannot openscad it knows no faces
+value opencascade parts 0 6.0
+value opencascade lines 0 12.0
+value opencascade whole 0 534.0707511102648
+value opencascade largest 0 94.2477796076938
+value opencascade smallest 0 78.53981633974482
+value formula parts 0 6.0
+value formula largest 0 94.24777960769379
+value formula smallest 0 78.53981633974483
+value formula whole 0 534.0707511102648
+end
+case rod_in_five
+why At most 80 degrees: 4.5 parts are five.
+param pieces 1 1 0 0 0 0 0 1 12 5 5
+param way angle
+param by 80
+kind numbers
+cannot openscad it knows no faces
+value opencascade parts 0 7.0
+value opencascade lines 0 15.0
+value opencascade whole 0 534.0707511102646
+value opencascade largest 0 78.53981633974479
+value opencascade smallest 0 75.398223686155
+value formula parts 0 7.0
+value formula largest 0 78.53981633974483
+value formula smallest 0 75.39822368615503
+end
+case ball_eighths
+why A ball is cut around and across.
+param pieces 1 2 1 2 3 7
+param way angle
+param by 90
+kind numbers
+cannot openscad it knows no faces
+value opencascade parts 0 8.0
+value opencascade whole 0 615.7521601035994
+value opencascade largest 0 76.96902001294994
+value opencascade smallest 0 76.96902001294993
+value formula parts 0 8.0
+value formula largest 0 76.96902001294993
+value formula smallest 0 76.96902001294993
+end
+case ring_sixteenths
+why A ring is cut around and across.
+param pieces 1 3 0 0 0 0 0 1 10 3
+param way angle
+param by 90
+kind numbers
+cannot openscad it knows no faces
+value opencascade parts 0 16.0
+value opencascade whole 0 1184.352528130723
+value opencascade largest 0 88.15919994932428
+value opencascade smallest 0 59.8848660670161
+value formula parts 0 16.0
+value formula whole 0 1184.352528130723
+value formula largest 0 88.15919994932425
+value formula smallest 0 59.88486606701611
+end
+case half_ring_angle
+why Half a turn in three, the tube in six.
+param pieces 1 3 0 0 0 0 0 1 10 3
+param pieces 0 0 0 -20 -5 20 40 10
+param way angle
+param by 60
+kind numbers
+cannot openscad it knows no faces
+value opencascade parts 0 20.0
+value opencascade whole 0 648.7249318299778
+value opencascade largest 0 41.06077847601851
+value opencascade smallest 0 24.73658419791054
+value formula parts 0 20.0
+end
+case bored_angle
+why What is left of a ball beside a bore.
+param pieces 1 2 0 0 0 9
+param pieces -1 1 0 0 -12 0 0 1 24 4 4
+param way angle
+param by 90
+kind numbers
+cannot openscad it knows no faces
+value opencascade parts 0 12.0
+value opencascade whole 0 1317.0731450969097
+value opencascade largest 0 113.97748371030953
+value opencascade smallest 0 101.31331885360842
+value formula parts 0 12.0
+value formula whole 0 1317.0731450969097
+value formula smallest 0 101.31331885360844
+end
+case block_angle
+why Planes do not turn.
+param pieces 1 0 0 0 0 10 20 5
+param way angle
+param by 10
+kind numbers
+cannot openscad it knows no faces
+value opencascade parts 0 6.0
+value opencascade lines 0 12.0
+value opencascade whole 0 700.0
+value opencascade largest 0 200.0
+value opencascade smallest 0 50.0
+value formula parts 0 6.0
+value formula largest 0 200.0
+value formula smallest 0 50.0
+end
+case leaning_angle
+why No axis of the world.
+param pieces 1 1 0 0 0 1 2 2 15 4 4
+param way angle
+param by 90
+kind numbers
+cannot openscad it knows no faces
+value opencascade parts 0 6.0
+value opencascade lines 0 12.0
+value opencascade whole 0 477.5220833456485
+value opencascade largest 0 94.2477796076938
+value opencascade smallest 0 50.26548245743668
+value formula parts 0 6.0
+value formula largest 0 94.24777960769379
+value formula smallest 0 50.26548245743669
+end
+case rod_closed
+why A whole turn in two: no seam any more.
+param pieces 1 1 0 0 0 0 0 1 12 5 5
+param way closed
+param by 2
+kind numbers
+cannot openscad it knows no faces
+value opencascade parts 0 4.0
+value opencascade lines 0 6.0
+value opencascade whole 0 534.0707511102648
+value opencascade largest 0 188.49555921538763
+value opencascade smallest 0 78.53981633974482
+value formula parts 0 4.0
+value formula lines 0 6.0
+value formula largest 0 188.49555921538757
+end
+case cone_closed
+why In three from the tip.
+param pieces 1 1 0 0 0 0 0 1 10 6 0
+param way closed
+param by 3
+kind numbers
+cannot openscad it knows no faces
+value opencascade parts 0 4.0
+value opencascade lines 0 6.0
+value opencascade whole 0 332.91904316461023
+value opencascade largest 0 113.09733552923248
+value opencascade smallest 0 73.2739025451259
+value formula parts 0 4.0
+value formula lines 0 6.0
+end
+case ring_closed
+why Closed both ways.
+param pieces 1 3 0 0 0 0 0 1 10 3
+param way closed
+param by 2
+kind numbers
+cannot openscad it knows no faces
+value opencascade parts 0 4.0
+value opencascade lines 0 8.0
+value opencascade whole 0 1184.352528130723
+value opencascade largest 0 296.08813203268073
+value opencascade smallest 0 296.0881320326807
+value formula parts 0 4.0
+value formula lines 0 8.0
+value formula whole 0 1184.352528130723
+end
+case plate_closed
+why Only the walls of the holes are closed.
+param pieces 1 0 0 0 0 40 25 6
+param pieces -1 1 10 12 -1 0 0 1 8 5 5
+param pieces -1 1 28 12 -1 0 0 1 8 3 7
+param way closed
+param by 2
+kind numbers
+cannot openscad it knows no faces
+value opencascade parts 0 10.0
+value opencascade lines 0 24.0
+value opencascade whole 0 2850.9435688464764
+value opencascade largest 0 882.9756736537804
+value opencascade smallest 0 94.2477796076938
+value formula parts 0 10.0
+end
+case far_closed
+why Ten metres away.
+param pieces 1 0 10000 -3000 2000 30 20 10
+param pieces -1 1 10015 -2990 1999 0 0 1 12 6 6
+param way closed
+param by 2
+kind numbers
+cannot openscad it knows no faces
+value opencascade parts 0 8.0
+value opencascade lines 0 18.0
+value opencascade whole 0 2350.7964473723105
+value opencascade largest 0 486.9026644707676
+value opencascade smallest 0 188.49555921538754
+value formula parts 0 8.0
+end
+case tiny_closed
+why A hole of 1 mm in a plate of 200 mm.
+param pieces 1 0 0 0 0 100 50 4
+param pieces -1 1 95 45 -1 0 0 1 6 1 1
+param way closed
+param by 4
+kind numbers
+cannot openscad it knows no faces
+value opencascade parts 0 10.0
+value opencascade lines 0 24.0
+value opencascade whole 0 11218.849555921539
+value opencascade largest 0 4996.85840734641
+value opencascade smallest 0 6.283185307179585
+value formula parts 0 10.0
+value formula smallest 0 6.283185307179586
+end
+case block_parts
+why Each side in 2 by 3.
+param pieces 1 0 0 0 0 10 20 5
+param way parts
+param by 2 3
+kind numbers
+cannot openscad it knows no faces
+value opencascade parts 0 36.0
+value opencascade whole 0 700.0
+value opencascade largest 0 33.333333333333336
+value opencascade smallest 0 8.333333333333332
+value formula parts 0 36.0
+value formula largest 0 33.333333333333336
+value formula smallest 0 8.333333333333334
+end
+case ball_parts
+why Four around and three across.
+param pieces 1 2 1 2 3 7
+param way parts
+param by 4 3
+kind numbers
+cannot openscad it knows no faces
+value opencascade parts 0 12.0
+value opencascade lines 0 20.0
+value opencascade whole 0 615.7521601035994
+value opencascade largest 0 76.96902001294994
+value opencascade smallest 0 38.48451000647491
+value formula parts 0 12.0
+value formula largest 0 76.96902001294991
+value formula smallest 0 38.484510006474956
+end
+case block_area
+why No part above 50 mm².
+param pieces 1 0 0 0 0 10 20 5
+param way area
+param by 50
+kind numbers
+cannot openscad it knows no faces
+value opencascade parts 0 14.0
+value opencascade whole 0 700.0
+value opencascade largest 0 50.0
+value opencascade smallest 0 50.0
+value formula parts 0 14.0
+value formula largest 0 50.0
+value formula smallest 0 50.0
+end
+case rod_beziers
+why Each patch covers a quarter of a turn.
+param pieces 1 1 0 0 0 0 0 1 12 5 5
+param way beziers
+param by 0
+kind numbers
+cannot openscad it knows no faces
+value opencascade parts 0 6.0
+value opencascade whole 0 534.0707511102648
+value opencascade largest 0 94.2477796076938
+value opencascade smallest 0 78.53981633974483
+value formula parts 0 6.0
+value formula largest 0 94.24777960769379
+value formula smallest 0 78.53981633974483
+end
+case ball_beziers
+why A ball in Bezier patches.
+param pieces 1 2 1 2 3 7
+param way beziers
+param by 0
+kind numbers
+cannot openscad it knows no faces
+value opencascade parts 0 8.0
+value opencascade whole 0 615.7521601035994
+value opencascade largest 0 76.96902001294994
+value opencascade smallest 0 76.96902001294993
+value formula parts 0 8.0
+value formula largest 0 76.96902001294993
+value formula smallest 0 76.96902001294993
+end
+case ring_beziers
+why A ring in Bezier patches.
+param pieces 1 3 0 0 0 0 0 1 10 3
+param way beziers
+param by 0
+kind numbers
+cannot openscad it knows no faces
+value opencascade parts 0 16.0
+value opencascade whole 0 1184.352528130723
+value opencascade largest 0 88.15919994932428
+value opencascade smallest 0 59.8848660670161
+value formula parts 0 16.0
+value formula largest 0 88.15919994932425
+value formula smallest 0 59.88486606701611
+end
+case block_beziers
+why A plane is one patch.
+param pieces 1 0 0 0 0 10 20 5
+param way beziers
+param by 0
+kind numbers
+cannot openscad it knows no faces
+value opencascade parts 0 6.0
+value opencascade whole 0 700.0
+value opencascade largest 0 200.0
+value opencascade smallest 0 50.0
+value formula parts 0 6.0
+value formula largest 0 200.0
+value formula smallest 0 50.0
+end

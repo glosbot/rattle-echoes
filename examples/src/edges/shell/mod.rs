@@ -7,6 +7,8 @@ mod bottle;
 mod float;
 mod phone_case;
 mod planter;
+mod post_caps;
+mod stone_lamp;
 
 use crate::Example;
 use echoes_kernel::{
@@ -20,7 +22,8 @@ use std::f64::consts::TAU;
 pub(super) const ABOUT: &str = "Turns a solid into walls of a thickness that you choose. The faces that you take away \
                                 become openings; without any, the body gets a closed cavity.";
 
-pub(super) const EXAMPLES: &[Example] = &[bottle::EXAMPLE, float::EXAMPLE, phone_case::EXAMPLE, planter::EXAMPLE];
+pub(super) const EXAMPLES: &[Example] =
+    &[bottle::EXAMPLE, float::EXAMPLE, phone_case::EXAMPLE, planter::EXAMPLE, stone_lamp::EXAMPLE, post_caps::EXAMPLE];
 
 /// The numbers of the faces whose centre this function chooses.
 fn faces(parts: &Topology, choose: impl Fn(Vec3) -> bool) -> Vec<u32> {

@@ -85,6 +85,17 @@ impl Faces<'_> {
     }
 }
 
+/// The foot of a point on the piece itself, when `foot` lies outside of it. A spline surface can go through itself, and
+/// then the nearest place is sometimes one of another part. That says nothing about a triangle of the piece.
+fn on_piece(piece: &Piece, foot: &Foot, p: Vec3) -> Option<Foot> {
+    let Surface::Spline(surface) = piece.surface else { return None };
+    let is_in = |foot: &Foot| {
+        let inside = |t: f64, (from, to): (f64, f64)| (from - 1e-9..=to + 1e-9).contains(&t);
+        inside(foot.u, piece.u) && inside(foot.v, piece.v)
+    };
+    if is_in(foot) { None } else { surface.finder().all_near(p, piece.distance).into_iter().find(is_in) }
+}
+
 /// Checks that a patch has no gaps, no folds and the points of its four edges, and that it stays close.
 pub fn check(piece: &Piece, patch: &Patch, nearest: &dyn Fn(Vec3) -> Foot, what: &dyn Fn() -> String) -> Found {
     let Piece { surface, u, v, closed, extra, distance, samples } = *piece;
@@ -136,7 +147,8 @@ pub fn check(piece: &Piece, patch: &Patch, nearest: &dyn Fn(Vec3) -> Foot, what:
         for i in 0..=samples {
             for j in 0..=samples - i {
                 let (s, t) = (i as f64 / samples as f64, j as f64 / samples as f64);
-                let foot = nearest(a + (b - a) * s + (c - a) * t);
+                let p = a + (b - a) * s + (c - a) * t;
+                let foot = nearest(p);
                 worst = worst.max(foot.distance.abs() / distance);
                 assert!(foot.distance.abs() <= distance, "{} mm away: {}", foot.distance, what());
                 // At a tip and a pole there is no direction u, on a spline surface sometimes none of v.
@@ -145,7 +157,13 @@ pub fn check(piece: &Piece, patch: &Patch, nearest: &dyn Fn(Vec3) -> Foot, what:
                 let tip = !matches!(surface, Surface::Plane { .. }) && place.u.length().min(place.v.length()) < 1e-6;
                 let at =
                     own.as_ref().map_or((foot.u, foot.v), |(faces, middle)| faces.own_place(&foot, middle, distance));
-                let facing = if tip { 1.0 } else { surface.normal(at.0, at.1).unwrap().dot(normal) / normal.length() };
+                let to = |(u, v): (f64, f64)| surface.normal(u, v).unwrap().dot(normal) / normal.length();
+                let mut facing = if tip { 1.0 } else { to(at) };
+                if facing < 0.0
+                    && let Some(own) = on_piece(piece, &foot, p)
+                {
+                    facing = to((own.u, own.v));
+                }
                 upright += usize::from(facing < 0.1);
                 assert!(facing >= -1e-9, "a fold, {facing}: {}", what());
             }

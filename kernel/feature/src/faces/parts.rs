@@ -4,6 +4,7 @@
 //! The faces, edges and corners of a body in a form that can be changed, and the way back to a body.
 
 use super::check;
+use super::crumbs::swept;
 use super::curves::{CLOSE, Room, extended};
 use body::exact::{self, Loop};
 use body::{Body, Shapes, Topology, faces, measure};
@@ -13,7 +14,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 /// An edge as a face walks it: the face lies on the left, seen from outside.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
-pub(super) struct Side {
+pub(crate) struct Side {
     pub edge: usize,
     pub forward: bool,
 }
@@ -26,7 +27,7 @@ impl Side {
 
 /// The part of a surface that belongs to the body.
 #[derive(Clone, Debug)]
-pub(super) struct Part {
+pub(crate) struct Part {
     pub surface: Surface,
     /// Outside is against the normal of the surface.
     pub flipped: bool,
@@ -35,7 +36,7 @@ pub(super) struct Part {
 
 /// Where two faces meet.
 #[derive(Clone, Debug)]
-pub(super) struct Edge {
+pub(crate) struct Edge {
     /// `None` as long as only its ends are known.
     pub curve: Option<Segment>,
     /// The curve is that of before, and tells only in which direction the edge runs.
@@ -49,7 +50,7 @@ pub(super) struct Edge {
 /// A body as faces that name their edges, and edges that name their corners. Faces and edges keep their numbers when others
 /// go: those of the topology that it was made from.
 #[derive(Clone, Debug)]
-pub(super) struct Parts {
+pub(crate) struct Parts {
     pub faces: Vec<Option<Part>>,
     pub edges: Vec<Edge>,
     pub corners: Vec<Vec3>,
@@ -91,7 +92,7 @@ impl Parts {
         let skins = check::skins(&body.mesh, topology)?;
         let room = Room::around(&body.mesh.points);
         let volume = measure(shapes, body)?.volume;
-        Ok(Parts { faces: parts, edges, corners, changed: BTreeSet::new(), skins, room, volume })
+        Ok(swept(Parts { faces: parts, edges, corners, changed: BTreeSet::new(), skins, room, volume }))
     }
 
     pub fn face(&self, number: usize) -> Result<&Part> {
@@ -364,20 +365,20 @@ impl Parts {
 }
 
 /// The error for a face whose border does not close.
-pub(super) fn open(face: usize, at: Vec3) -> Error {
+pub(crate) fn open(face: usize, at: Vec3) -> Error {
     Error::refused(format!("the border of face {face} does not close near {}", place(at)))
 }
 
 /// The error for two faces that no longer meet.
-pub(super) fn apart(faces: [usize; 2], at: Vec3) -> Error {
+pub(crate) fn apart(faces: [usize; 2], at: Vec3) -> Error {
     Error::refused(format!("faces {} and {} do not meet near {}", faces[0], faces[1], place(at)))
 }
 
-pub(super) fn place(p: Vec3) -> String {
+pub(crate) fn place(p: Vec3) -> String {
     format!("{:.3} {:.3} {:.3}", p.x, p.y, p.z)
 }
 
-pub(super) fn middle(curve: &Segment) -> Vec3 {
+pub(crate) fn middle(curve: &Segment) -> Vec3 {
     curve.curve.point((curve.start + curve.end) * 0.5)
 }
 
@@ -387,7 +388,7 @@ fn run(curve: &Segment, near: Vec3) -> Vec3 {
 }
 
 /// Do two curves run in the same direction where they pass a place?
-pub(super) fn alike(one: &Segment, two: &Segment, near: Vec3) -> bool {
+pub(crate) fn alike(one: &Segment, two: &Segment, near: Vec3) -> bool {
     run(one, near).dot(run(two, near)) >= 0.0
 }
 
@@ -416,7 +417,7 @@ fn stretched(old: &Segment, from: Vec3, to: Vec3, closed: bool) -> Option<Segmen
 }
 
 /// A place in the middle of a side.
-pub(super) fn middle_of(parts: &Parts, side: Side) -> Vec3 {
+pub(crate) fn middle_of(parts: &Parts, side: Side) -> Vec3 {
     let edge = &parts.edges[side.edge];
     edge.curve.as_ref().map_or(edge.near, middle)
 }

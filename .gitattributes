@@ -1,6 +1,9 @@
 * text=auto eol=lf
 # Tests compare these byte by byte.
 *.step -text
+*.igs -text
+*.brep -text
+*.dxf -text
 *.bin binary
 *.png binary
 *.webp binary

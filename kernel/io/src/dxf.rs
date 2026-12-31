@@ -1,14 +1,92 @@
 // SPDX-FileCopyrightText: The RattleEchoes authors
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 
-//! DXF files with closed outlines for cutting machines: the form of AutoCAD R12, which every program reads, in
-//! millimetres.
+//! DXF files, read and written.
+//!
+//! [`read`] makes a [`Document`] of a file in text or binary form, tried with releases 12 to 2018: layers, line types,
+//! text styles, blocks, and the entities of the model and the paper, exact and in millimetres. What it cannot keep stands
+//! in [`Document::left_out`]. [`Document::write`] makes a file again. [`Document::placed`] takes blocks apart,
+//! [`Document::sketch`] makes sketch curves, and [`Sketch::filled`] the areas in closed outlines.
+//!
+//! [`write()`] is the short way for cutting machines: closed outlines in the form of AutoCAD R12, which every program reads,
+//! in millimetres.
+//!
+//! The format is written after Autodesk's published *DXF Reference*.
+
+mod check;
+mod dimension;
+mod document;
+mod entities;
+mod frame;
+mod hatch;
+mod letters;
+mod lookup;
+mod place;
+mod read;
+mod sketch;
+mod tags;
+mod text;
+mod through;
+mod words;
+mod writer;
+
+pub use document::{
+    Across, Block, Colour, Dimension, Document, Entity, Fill, Hatch, HatchLine, Insert, LayerStyle, LeftOut, LineType,
+    Measured, Polyline, Shape, Text, TextStyle, Units, Up, Width,
+};
+pub use sketch::{Choice, Sketch};
+pub use writer::{How, Version};
 
 use crate::Error;
 use crate::json::number_text;
-use geom::{Curve, DISTANCE, Segment};
-use num::Vec2;
+use geom::{Curve, DISTANCE, Frame, Segment};
+use num::{Vec2, Vec3};
 use std::f64::consts::PI;
+
+/// Reads a file in the units that it names itself. A file without units counts in millimetres; `Document::units` is then
+/// `Units::None`, and [`read_in`] reads it in others.
+///
+/// An error names the line of a text file or the byte of a binary one: numbers that are none, a file that is cut off,
+/// blocks without an end, splines whose parts do not fit. What is whole but cannot be kept is listed in
+/// [`Document::left_out`]: bodies in the closed format ACIS, pictures, entities without a size, inserts of a block that the
+/// file does not have.
+pub fn read(data: &[u8]) -> Result<Document, Error> {
+    read::read(&tags::read(data)?, None)
+}
+
+/// Reads a file whose numbers count in these units, whatever it says itself.
+pub fn read_in(data: &[u8], units: Units) -> Result<Document, Error> {
+    read::read(&tags::read(data)?, Some(units))
+}
+
+/// The lines and arcs between the corners, in walking order, in the plane z = 0. Corners that lie on the one before are
+/// passed over.
+pub fn pieces(corners: &[Corner], closed: bool) -> Vec<Segment> {
+    let count = corners.len();
+    let ways = if closed { count } else { count.saturating_sub(1) };
+    let lift = |p: Vec2| Vec3::new(p.x, p.y, 0.0);
+    let one = |i: usize| {
+        let (from, to, bulge) = (corners[i].point, corners[(i + 1) % count].point, corners[i].bulge);
+        if bulge == 0.0 {
+            return entities::line(lift(from), lift(to));
+        }
+        let way = to - from;
+        if way.length() == 0.0 {
+            return None;
+        }
+        // The bulge is the tangent of a quarter of the angle
+        let middle = (from + to) * 0.5 + Vec2::new(-way.y, way.x) * ((1.0 - bulge * bulge) / (4.0 * bulge));
+        let radius = way.length() * (1.0 + bulge * bulge) / (4.0 * bulge.abs());
+        let start = (from.y - middle.y).atan2(from.x - middle.x);
+        let frame = Frame { origin: lift(middle), ..Frame::WORLD };
+        // As flat as this it is a line: its centre is further away than a circle can have
+        if radius > 1e9 {
+            return entities::line(lift(from), lift(to));
+        }
+        Some(Segment { curve: Curve::Circle { frame, radius }, start, end: start + 4.0 * bulge.atan() })
+    };
+    (0..ways).filter_map(one).collect()
+}
 
 /// Outlines that a machine treats alike, under one name.
 #[derive(Clone, Debug, PartialEq)]
@@ -35,6 +113,10 @@ pub fn outline<'a>(border: impl IntoIterator<Item = &'a Segment>) -> Result<Vec<
     let wrong = |what: &str| Err(Error::new("the outline", what));
     let border: Vec<&Segment> = border.into_iter().collect();
     let mut corners = Vec::new();
+    let finite = |p: Vec3| p.x.is_finite() && p.y.is_finite() && p.z.is_finite();
+    if !border.iter().all(|piece| finite(piece.start_point()) && finite(piece.end_point())) {
+        return wrong("an end of it is not made of numbers");
+    }
     for (i, piece) in border.iter().enumerate() {
         if (piece.end_point() - border[(i + 1) % border.len()].start_point()).length() > DISTANCE {
             return wrong("it is not closed");

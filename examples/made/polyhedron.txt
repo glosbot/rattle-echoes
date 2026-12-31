@@ -24,6 +24,20 @@ OK    polyhedron_fox | Meadow | result solid, 374530.891768 mm3, 64317.013977 mm
 OK    polyhedron_fox | Corners of body, head and tail | tool solid, 638.136008 mm3, 1531.526419 mm2, 78 faces, 0 edges
 NOTE  polyhedron_fox | Body, against its faces 135971.352006 mm³, expected 135971.352006
 NOTE  polyhedron_fox | Tail tip, against its faces 4062.972977 mm³, expected 4062.972977
+OK    polyhedron_heights_relief | Land in one piece | before solid, 119545.052850 mm3, 25318.796599 mm2, 3605 faces, 5469 edges
+OK    polyhedron_heights_relief | Land | result solid, 116021.031686 mm3, 24965.419496 mm2, 3390 faces, 5223 edges
+OK    polyhedron_heights_relief | Snow cap | result solid, 3524.021164 mm3, 1801.383985 mm2, 317 faces, 546 edges
+OK    polyhedron_heights_relief | Lake | result solid, 1163.437701 mm3, 1355.031695 mm2, 286 faces, 487 edges
+OK    polyhedron_heights_relief | Frame | result solid, 65093.333333 mm3, 34572.000000 mm2, 11 faces, 24 edges
+NOTE  polyhedron_heights_relief | Cells 900.000000 
+NOTE  polyhedron_heights_relief | Volume of the land 119545.052850 mm³, expected 119545.052850
+OK    polyhedron_heights_lithophane | Plate lying | before solid, 13306.837106 mm3, 14661.969992 mm2, 849 faces, 1554 edges
+OK    polyhedron_heights_lithophane | Plate | result solid, 13306.837106 mm3, 14661.969992 mm2, 849 faces, 1554 edges
+OK    polyhedron_heights_lithophane | Frame | result solid, 19619.595506 mm3, 10899.775281 mm2, 10 faces, 24 edges
+OK    polyhedron_heights_lithophane | Foot | result solid, 23040.000000 mm3, 9504.000000 mm2, 6 faces, 12 edges
+NOTE  polyhedron_heights_lithophane | Volume of the plate 13306.837106 mm³, expected 13306.837106
 EQUAL   polyhedron_diamond | 7 solids, 128863.395107 mm3, 24767.711802 mm2
 EQUAL   polyhedron_dome | 44 solids, 2805103.639057 mm3, 919142.454395 mm2
 EQUAL   polyhedron_fox | 13 solids, 618092.283885 mm3, 109167.266053 mm2
+EQUAL   polyhedron_heights_lithophane | 3 solids, 55966.432612 mm3, 35065.745273 mm2
+EQUAL   polyhedron_heights_relief | 4 solids, 185801.823884 mm3, 62693.835176 mm2

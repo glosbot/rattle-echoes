@@ -7,6 +7,7 @@ mod hull;
 mod hull_fittings;
 mod instrument;
 mod lamp;
+mod slide;
 
 use crate::draw::{line, rectangle};
 use echoes_kernel::{
@@ -22,7 +23,7 @@ use crate::Example;
 pub(super) const ABOUT: &str = "Draws a smooth curve that goes exactly through a row of points. At a point one can also \
                                 say in which direction the curve has to run.";
 
-pub(super) const EXAMPLES: &[Example] = &[lamp::EXAMPLE, instrument::EXAMPLE, hull::EXAMPLE];
+pub(super) const EXAMPLES: &[Example] = &[lamp::EXAMPLE, instrument::EXAMPLE, hull::EXAMPLE, slide::EXAMPLE];
 
 /// Adds a curve to a drawing as it is and gives its number.
 fn put(drawing: &mut Drawing, kind: CurveKind) -> u32 {

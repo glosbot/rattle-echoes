@@ -1,6 +1,6 @@
 OK    ruled_cooling_tower | The two circles | tool solid, 589.807559 mm3, 1966.025197 mm2, 2 faces, 0 edges
-OK    ruled_cooling_tower | Wall without thickness | before surface, 0.000000 mm3, 24144.120833 mm2, 1 faces, 2 edges
-OK    ruled_cooling_tower | Wall of the tower | result solid, 24470.862534 mm3, 48144.707931 mm2, 4 faces, 4 edges
+OK    ruled_cooling_tower | Wall without thickness | before surface, 0.000000 mm3, 24144.120709 mm2, 1 faces, 2 edges
+OK    ruled_cooling_tower | Wall of the tower | result solid, 24470.862535 mm3, 48144.707910 mm2, 4 faces, 4 edges
 OK    ruled_cooling_tower | Rim at the top | result solid, 1087.511970 mm3, 1673.095338 mm2, 1 faces, 0 edges
 OK    ruled_cooling_tower | Legs | result solid, 1541.901238 mm3, 3609.664878 mm2, 108 faces, 72 edges
 OK    ruled_cooling_tower | Floor of the basin | result solid, 23379.732528 mm3, 24146.281135 mm2, 3 faces, 2 edges
@@ -15,10 +15,10 @@ OK    ruled_cooling_tower | Props of the lower ring | result solid, 565.486678 m
 OK    ruled_cooling_tower | Posts of the upper ring | result solid, 818.303539 mm3, 1649.173448 mm2, 6 faces, 4 edges
 NOTE  ruled_cooling_tower | Radius at the waist 25.187342 mm, expected 25.187342
 NOTE  ruled_cooling_tower | Height of the waist over the lower circle 74.984925 mm
-NOTE  ruled_cooling_tower | Volume of the concrete 24470.862534 mm³, expected 24470.862535
+NOTE  ruled_cooling_tower | Volume of the concrete 24470.862535 mm³, expected 24470.862535
 OK    ruled_bus_stop | The two lines | tool solid, 1466.193442 mm3, 2365.544461 mm2, 6 faces, 4 edges
 OK    ruled_bus_stop | Roof without thickness | before surface, 0.000000 mm3, 12723.948191 mm2, 1 faces, 4 edges
-OK    ruled_bus_stop | Roof of clear plates | result solid, 25445.930297 mm3, 26437.528912 mm2, 6 faces, 12 edges
+OK    ruled_bus_stop | Roof of clear plates | result solid, 25445.930296 mm3, 26437.529202 mm2, 6 faces, 12 edges
 OK    ruled_bus_stop | Timbers front to back | result solid, 5560.605816 mm3, 6668.998034 mm2, 21 faces, 14 edges
 OK    ruled_bus_stop | Timbers left to right | result solid, 8868.834383 mm3, 10561.031642 mm2, 21 faces, 14 edges
 OK    ruled_bus_stop | Posts | result solid, 6191.346439 mm3, 5304.219956 mm2, 12 faces, 8 edges
@@ -31,7 +31,7 @@ OK    ruled_bus_stop | Pole of the sign | result solid, 456.812705 mm3, 587.1008
 OK    ruled_bus_stop | Stop sign | result solid, 942.477796 mm3, 816.814090 mm2, 3 faces, 2 edges
 NOTE  ruled_bus_stop | Area of the roof surface 12723.948191 mm², expected 12723.948191
 NOTE  ruled_bus_stop | A crosswise straight line stays on the roof 1.000000 mm, expected 1.000000
-NOTE  ruled_bus_stop | Volume of the skin, and from three areas 25445.930297 mm³, expected 25445.930394
+NOTE  ruled_bus_stop | Volume of the skin, and from three areas 25445.930296 mm³, expected 25445.930394
 OK    ruled_herb_box | Bottom | result solid, 12600.000000 mm3, 21528.000000 mm2, 6 faces, 12 edges
 OK    ruled_herb_box | Strips without thickness 1 | tool surface, 0.000000 mm3, 18432.000000 mm2, 4 faces, 12 edges
 OK    ruled_herb_box | Left strip | result solid, 3801.600000 mm3, 6643.798137 mm2, 6 faces, 12 edges
@@ -90,6 +90,6 @@ NOTE  ruled_herb_box | Volume of the Left strip 3801.600000 mm³, expected 3801.
 NOTE  ruled_herb_box | Volume of the Front strip 7257.600000 mm³, expected 7257.600000
 NOTE  ruled_herb_box | Volume of the Right strip 3801.600000 mm³, expected 3801.600000
 NOTE  ruled_herb_box | Volume of the Back strip 7257.600000 mm³, expected 7257.600000
-EQUAL   ruled_bus_stop | 27 solids, 125785.204879 mm3, 110554.242964 mm2
+EQUAL   ruled_bus_stop | 27 solids, 125785.207439 mm3, 110554.243509 mm2
 EQUAL   ruled_cooling_tower | 73 solids, 91231.960078 mm3, 131124.208237 mm2
 EQUAL   ruled_herb_box | 59 solids, 327131.699318 mm3, 213082.377678 mm2

@@ -40,6 +40,9 @@ pub struct Ours {
     pub beside: Option<Beside>,
     /// Points on our surface, for `judge.py ours`.
     pub points: Vec<[f64; 3]>,
+    /// What this kind of result does not have: `faces` and `edges` of a body that is made as a mesh. They are not compared,
+    /// and each line says so.
+    pub without: &'static [&'static str],
 }
 
 impl Ours {
@@ -290,13 +293,12 @@ impl Line {
         }
     }
 
-    fn print(self) -> bool {
+    fn text(&self) -> String {
         let words = self.words.join(" ");
         match self.wrong[..] {
-            [] => println!("JUDGED {words} result={}", self.result),
-            _ => println!("JUDGED {words} result=differs why=\"{}\"", self.wrong.join("; ")),
+            [] => format!("JUDGED {words} result={}", self.result),
+            _ => format!("JUDGED {words} result=differs why=\"{}\"", self.wrong.join("; ")),
         }
-        self.wrong.is_empty()
     }
 }
 
@@ -333,7 +335,8 @@ pub fn compare<E: Reason>(name: &str, make: impl Fn(&Case) -> Result<Ours, E>) {
             std::fs::write(&path, lines.concat()).unwrap_or_else(|e| panic!("{path}: {e}"));
         }
         let lines = judge(&case, ours);
-        if !lines.into_iter().fold(true, |fine, line| line.print() && fine) {
+        lines.iter().for_each(|line| println!("{}", line.text()));
+        if lines.iter().any(|line| !line.wrong.is_empty()) {
             failed.push(case.name);
         }
     }
@@ -356,6 +359,11 @@ fn aloud(line: &str) {
 /// What is wrong with a result, as texts: none when all judges agree with it. For tests of the comparison itself.
 pub fn wrong(case: &Case, ours: Ours) -> Vec<String> {
     judge(case, Ok(ours)).into_iter().flat_map(|line| line.wrong).collect()
+}
+
+/// The line of each judge, and what is wrong with it. For tests that go through the cases in their own way.
+pub fn lines(case: &Case, ours: Ours) -> Vec<(String, Vec<String>)> {
+    judge(case, Ok(ours)).into_iter().map(|line| (line.text(), line.wrong)).collect()
 }
 
 fn judge(case: &Case, ours: Result<Ours, No>) -> Vec<Line> {
@@ -425,8 +433,13 @@ fn sizes(case: &Case, judge: &Judge, ours: &Ours) -> Line {
     }
     counts(judge, ours, &mut line);
     if judge.name == "opencascade" {
-        faces(case, ours, &mut line);
+        if !ours.without.contains(&"faces") {
+            faces(case, ours, &mut line);
+        }
         points(case, ours, &mut line);
+    }
+    if !ours.without.is_empty() {
+        line.words.push(format!("without={}", ours.without.join(",")));
     }
     if share > 0.0 {
         line.words.push(format!("limit={share:.1e}"));
@@ -449,7 +462,7 @@ fn worse(new: f64, old: f64) -> bool {
 
 fn counts(judge: &Judge, ours: &Ours, line: &mut Line) {
     let mut words = Vec::new();
-    for (name, theirs) in &judge.counts {
+    for (name, theirs) in judge.counts.iter().filter(|(name, _)| !ours.without.contains(&name.as_str())) {
         let own = ours.counts.iter().find(|c| c.0 == *name).map(|c| c.1);
         words.push(format!("{name}:{theirs}"));
         if own != Some(*theirs) {

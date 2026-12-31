@@ -224,7 +224,11 @@ impl Cloth<'_> {
         if !strips[0].iter().chain(&strips[strips.len() - 1]).all(|triangle| self.is_close(triangle)) {
             return None;
         }
-        Some(Patch { points, triangles: strips.iter().flatten().map(|t| t.map(|corner| corner.point)).collect() })
+        let mut all = strips.concat();
+        // The strips at both ends hang on the points of the sides, so they are looked at as a whole.
+        let net = strips[0].len()..(all.len() - strips[strips.len() - 1].len()).max(strips[0].len());
+        mend(self.surface, &mut points, &mut all, net, CLOSE * self.distance);
+        Some(Patch { points, triangles: all.iter().map(|triangle| triangle.map(|corner| corner.point)).collect() })
     }
 
     /// The grid in the middle, and a strip along each side.
@@ -302,7 +306,7 @@ impl Cloth<'_> {
             all.extend(strip(axis, low, &line(false)));
             all.extend(strip(axis, &line(true), high));
         }
-        mend(self.surface, &mut points, &mut all, grid, CLOSE * self.distance);
+        mend(self.surface, &mut points, &mut all, 0..grid, CLOSE * self.distance);
         Patch { points, triangles: all.iter().map(|triangle| triangle.map(|corner| corner.point)).collect() }
     }
 

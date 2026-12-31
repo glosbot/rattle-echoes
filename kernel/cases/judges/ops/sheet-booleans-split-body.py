@@ -254,24 +254,6 @@ def key(size, centre):
     return (-round(size, 3), *(round(x, 3) for x in centre))
 
 
-def still_apart(shape):
-    """How many pairs of flat neighbours in one plane OpenCascade has left. It does not join two that meet in the line in
-    which a round face touches both; by the README they are one face, and the smooth line between them is no edge."""
-    flat, pairs = [], 0
-    for face in faces(shape):
-        surface = occt.BRepAdaptor_Surface(face)
-        if surface.GetType() == occt.GeomAbs_Plane:
-            place = surface.Plane()
-            axis, foot = place.Axis().Direction(), place.Location()
-            n = np.array([axis.X(), axis.Y(), axis.Z()])
-            flat.append((n, n @ [foot.X(), foot.Y(), foot.Z()], occt.parts(face, TopAbs_EDGE)))
-    for i, (n, d, edges) in enumerate(flat):
-        for m, e, others in flat[:i]:
-            same = abs(abs(n @ m) - 1) < 1e-12 and abs(d - e * np.sign(n @ m)) < 1e-9
-            pairs += bool(same and any(a.IsSame(b) for a in edges for b in others))
-    return pairs
-
-
 def numbers(p, found, solid):
     """The number of parts and, for each in the same order as on our side, size, centre, faces and edges."""
     each = [occt.measure(s) for s in found]
@@ -282,10 +264,6 @@ def numbers(p, found, solid):
             props = GProp_GProps()
             BRepGProp.SurfaceProperties_s(s, props, False, False)
             m['area'] = props.Mass()
-    if solid:
-        for m, s in zip(each, found):
-            again = still_apart(occt.merged(s))
-            m['faces'], m['edges'] = m['faces'] - again, m['edges'] - again
     size = 'volume' if solid else 'area'
     each.sort(key=lambda m: key(m[size], m['centre']))
     out = {'parts': len(each)}

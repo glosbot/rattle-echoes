@@ -25,13 +25,13 @@
 //! is carried around a ring with a quarter turn on its way: OpenCascade takes the border apart in that corner. Each of the
 //! two gets only its part of the surface, which comes to the corner once.
 
-use super::chart::{Chart, Step, area};
+use super::chart::{Chart, Step, area, beside};
 use super::lines::{ON, ON_SPLINE, Outline, Part, Place, SAME, borders};
 use super::scene::Pieces;
 use super::slivers::{cut, start_at};
 use super::start;
 use crate::exact::{Edge, Face, Loop, Side};
-use geom::Surface;
+use geom::{Curve, Frame, Segment, Surface};
 use num::Vec3;
 use std::collections::{BTreeMap, BTreeSet};
 use std::f64::consts::{PI, TAU};
@@ -41,6 +41,8 @@ use std::sync::Arc;
 const ROUNDS: usize = 8;
 /// Two places of a surface this far apart are not the same, as a part of its width.
 const APART: f64 = 0.01;
+/// An edge this close to a pole runs through it, in millimetres.
+const IN_POLE: f64 = 1e-6;
 
 /// A face that has no place for a seam keeps its borders. Returns the numbers of these faces.
 pub fn add(pieces: &mut Pieces) -> Vec<usize> {
@@ -58,8 +60,10 @@ pub fn add(pieces: &mut Pieces) -> Vec<usize> {
 
 /// False when a face needs a seam and has no place for it.
 fn add_to(pieces: &mut Pieces, number: usize) -> bool {
-    let first = borders(pieces, number).first().and_then(|sides| sides.first());
-    let near = first.map_or(Vec3::ZERO, |side| pieces.edges[side.edge as usize].curve.start_point());
+    if borders(pieces, number).is_empty() {
+        tip_to_tip(pieces, number);
+    }
+    let near = beside(&pieces.faces[number], &pieces.edges).unwrap_or(Vec3::ZERO);
     let Surface::Spline(spline) = &pieces.faces[number].surface else {
         if let Surface::Sphere { frame, radius } = pieces.faces[number].surface {
             let Some(frame) = start::poles(pieces, number, frame, radius) else {
@@ -68,7 +72,10 @@ fn add_to(pieces: &mut Pieces, number: usize) -> bool {
             pieces.faces[number].surface = Surface::Sphere { frame, radius };
         }
         let surface = pieces.faces[number].surface.clone();
-        return Chart::new(&surface, near).is_none_or(|chart| open(pieces, number, &chart).is_some());
+        if let Some(chart) = Chart::new(&surface, near) {
+            corners_in_poles(pieces, number, &chart);
+        }
+        return Chart::new(&surface, near).is_none_or(|chart| open_somewhere(pieces, number, &chart).is_some());
     };
     if spline.is_closed_u() || spline.is_closed_v() {
         // Other programs look for the seam where the poles end
@@ -78,11 +85,12 @@ fn add_to(pieces: &mut Pieces, number: usize) -> bool {
     for _ in 0..ROUNDS {
         let surface = pieces.faces[number].surface.clone();
         if let Some(chart) = Chart::new(&surface, near) {
+            corners_in_poles(pieces, number, &chart);
             let begun = start::elsewhere(&Outline::new(pieces, number, &chart));
             let surface = begun.unwrap_or_else(|| surface.clone());
             pieces.faces[number].surface = surface.clone();
             let Some(chart) = Chart::new(&surface, near) else { return false };
-            match open(pieces, number, &chart) {
+            match open_somewhere(pieces, number, &chart) {
                 None => return false,
                 Some(true) => continue,
                 Some(false) => {}
@@ -95,8 +103,56 @@ fn add_to(pieces: &mut Pieces, number: usize) -> bool {
     false
 }
 
+/// A whole lemon or apple, a face of a ring that is thinner than its tube, has no border that says which of the two parts
+/// of the ring it is. The meridian of its own part from tip to tip says it, as the seam of the face. Which part it is,
+/// its area tells.
+fn tip_to_tip(pieces: &mut Pieces, number: usize) {
+    let Surface::Torus { frame, major, minor } = pieces.faces[number].surface else { return };
+    if minor <= major {
+        return;
+    }
+    // The apple is what lies between v = -tip and v = tip, the lemon the rest of the way around the tube
+    let tip = (-major / minor).acos();
+    let area = |from: f64, to: f64| (TAU * minor * (major * (to - from) + minor * (to.sin() - from.sin()))).abs();
+    let off = |from: f64, to: f64| (area(from, to) - pieces.areas[number]).abs();
+    let (start, end) = if off(-tip, tip) < off(tip, TAU - tip) { (-tip, tip) } else { (tip, TAU - tip) };
+    let middle = Frame { origin: frame.origin + frame.x * major, x: frame.x, y: frame.z, z: -frame.y };
+    let curve = Segment { curve: Curve::Circle { frame: middle, radius: minor }, start, end };
+    let first = pieces.corners.len() as u32;
+    pieces.corners.extend([curve.start_point(), curve.end_point()]);
+    let edge = pieces.edges.len() as u32;
+    pieces.edges.push(Edge { curve, start: first, end: first + 1 });
+    let sides = [true, false].map(|forward| Side { edge, forward });
+    pieces.faces[number].loops = vec![Loop::Edges(sides.to_vec())];
+}
+
+/// `open` with a seam through a corner or, when that leads to none, with one between the corners: where a border leaves
+/// its corner along the line, the line only touches it there.
+fn open_somewhere(pieces: &mut Pieces, number: usize, chart: &Chart) -> Option<bool> {
+    open(pieces, number, chart, true).or_else(|| open(pieces, number, chart, false))
+}
+
+/// Cuts the edges of a face that run through a pole of its surface on their way, as the ellipse does in which a plane
+/// through both tips cuts an egg. A line with a fixed u begins and ends there, so there has to be a corner.
+fn corners_in_poles(pieces: &mut Pieces, number: usize, chart: &Chart) {
+    for (_, tip) in chart.poles() {
+        let edges: BTreeSet<u32> = borders(pieces, number).into_iter().flatten().map(|side| side.edge).collect();
+        for edge in edges {
+            let Segment { curve, start, end } = &pieces.edges[edge as usize].curve;
+            let (low, high) = (start.min(*end), start.max(*end));
+            let near = curve.nearest(tip);
+            let t = curve.period().map_or(near, |period| low + (near - low).rem_euclid(period));
+            let off = |t: f64| (curve.point(t) - tip).length();
+            if low < t && t < high && off(t) < IN_POLE && off(low).min(off(high)) > IN_POLE {
+                pieces.corners.push(tip);
+                cut(pieces, edge, &[(t, pieces.corners.len() as u32 - 1)]);
+            }
+        }
+    }
+}
+
 /// Whether the face fell into several. `None` when it needs a seam and there is no good place for it.
-fn open(pieces: &mut Pieces, number: usize, chart: &Chart) -> Option<bool> {
+fn open(pieces: &mut Pieces, number: usize, chart: &Chart, corners: bool) -> Option<bool> {
     let outline = Outline::new(pieces, number, chart);
     let is_spline = matches!(chart.surface, Surface::Spline(_));
     let needs = outline.needs_seam();
@@ -105,7 +161,7 @@ fn open(pieces: &mut Pieces, number: usize, chart: &Chart) -> Option<bool> {
         let line = if is_spline {
             outline.crossed(way, chart.range[way].0)
         } else if needs[way] {
-            outline.best(way, true)
+            outline.best_of(way, true, corners)
         } else {
             continue;
         };
@@ -116,8 +172,22 @@ fn open(pieces: &mut Pieces, number: usize, chart: &Chart) -> Option<bool> {
             _ => return None,
         }
     }
+    if let Some(way) = outline.holds_both_tips()
+        && lines[way].as_ref().is_some_and(|line| !line.crossings.is_empty())
+        && halve(pieces, number, chart, way, lines[way].as_ref().map_or(0.0, |line| line.at))
+    {
+        return Some(true);
+    }
+    let outline = Outline::new(pieces, number, chart);
     let at = lines[0].as_ref().map(|line| line.at);
     let mut parts = outline.parts(lines)?;
+    // A border that runs into a pole meets every line there, and nothing of the line lies on the face
+    let long = |part: &Part| {
+        let whole = chart.turn(1 - part.way);
+        // Along a cylinder and a cone it has no end
+        (part.along.1 - part.along.0).abs() > SAME * if whole.is_finite() { whole } else { 1.0 }
+    };
+    parts.retain(long);
     if !is_spline {
         parts = needed(pieces, number, chart, parts);
     }
@@ -133,6 +203,34 @@ fn open(pieces: &mut Pieces, number: usize, chart: &Chart) -> Option<bool> {
         start::begin_at(&mut pieces.faces[number].surface, at);
     }
     Some(is_spline && divide(pieces, number, chart, count))
+}
+
+/// A face that holds both tips of its surface, and has no line from one to the other beside its holes, is cut along two
+/// lines from tip to tip that go through the holes. One seam from each tip to a hole would be right, too, but
+/// OpenCascade takes such a seam away and reads the holes as the face. False when there is no good second line.
+fn halve(pieces: &mut Pieces, number: usize, chart: &Chart, way: usize, at: f64) -> bool {
+    let outline = Outline::new(pieces, number, chart);
+    let turn = chart.turn(way);
+    // Far from the first one, so that both halves are wide
+    let places = [0.5, 0.45, 0.55, 0.4, 0.6, 0.35, 0.65, 0.3, 0.7].map(|part| at + part * turn);
+    let mut parts = Vec::new();
+    for line in [outline.crossed(way, at), outline.cheapest(way, true, places)] {
+        let Some(line) = line.filter(|line| !line.is_touched) else { return false };
+        let mut lines = [None, None];
+        lines[way] = Some(line);
+        let Some(more) = outline.parts(lines) else { return false };
+        parts.extend(more);
+    }
+    let (count, others) = (pieces.edges.len() as u32, pieces.faces.len());
+    if put(pieces, number, chart, &parts).is_none() {
+        return false;
+    }
+    // Each half has a tip in two of its corners, and is a face of its own
+    divide(pieces, number, chart, count);
+    for part in std::iter::once(number).chain(others..pieces.faces.len()) {
+        shorten(pieces, part, chart, way);
+    }
+    true
 }
 
 /// The least u of a border that goes once around and comes back another way, as where a circle touches the edge below
@@ -223,15 +321,31 @@ fn divide(pieces: &mut Pieces, number: usize, chart: &Chart, first_seam: u32) ->
     if outer.len() < 2 {
         return false;
     }
-    let trace = |border: &Loop| if let Loop::Edges(sides) = border { chart.trace(pieces, sides) } else { Vec::new() };
+    let flipped = pieces.faces[number].flipped;
+    let trace =
+        |border: &Loop| if let Loop::Edges(sides) = border { chart.trace(pieces, sides, flipped) } else { Vec::new() };
     let traces: Vec<Vec<Step>> = outer.iter().map(trace).collect();
     let mut faces: Vec<Vec<Loop>> = outer.into_iter().map(|border| vec![border]).collect();
-    let mut areas: Vec<f64> = traces.iter().map(|steps| area(std::slice::from_ref(steps)).abs()).collect();
+    // On a sphere u and the sine of v measure true areas, which the faces are held to. Elsewhere only the shares matter
+    let size = |steps: &[Step]| {
+        let mut steps = steps.to_vec();
+        if matches!(chart.surface, Surface::Sphere { .. }) {
+            steps.iter_mut().for_each(|step| step.at[1] = step.at[1].sin());
+        }
+        area(&[steps]).abs()
+    };
+    let mut areas: Vec<f64> = traces.iter().map(|steps| size(steps)).collect();
     for hole in rest {
         let steps = trace(&hole);
-        let owner = steps.first().and_then(|step| traces.iter().position(|outer| is_around(chart, outer, step.at)));
+        // A place of the hole that is level with no corner of the borders around it, where counting crossings can slip
+        let clear = |at: &[f64; 2]| {
+            let off = traces.iter().flatten().map(|step| (step.at[1] - at[1]).abs());
+            off.fold(f64::INFINITY, f64::min)
+        };
+        let at = steps.iter().map(|step| step.at).max_by(|a, b| clear(a).total_cmp(&clear(b)));
+        let owner = at.and_then(|at| traces.iter().position(|outer| is_around(chart, outer, at)));
         let owner = owner.unwrap_or(0);
-        areas[owner] -= area(&[steps]).abs();
+        areas[owner] -= size(&steps);
         faces[owner].push(hole);
     }
     // Only their sum is exact
@@ -326,11 +440,21 @@ fn cut_between(pieces: &mut Pieces, number: usize) -> bool {
 /// looks for a corner on the whole surface can find the other place.
 fn shorten(pieces: &mut Pieces, number: usize, chart: &Chart, way: usize) {
     let Surface::Spline(spline) = chart.surface else { return };
-    let traces = borders(pieces, number).into_iter().map(|sides| chart.trace(pieces, sides));
-    let (low, high) = traces
-        .flatten()
-        .map(|step| step.at[way])
-        .fold((f64::INFINITY, f64::NEG_INFINITY), |(low, high), at| (low.min(at), high.max(at)));
+    let flipped = pieces.faces[number].flipped;
+    let traces = borders(pieces, number).into_iter().map(|sides| chart.trace(pieces, sides, flipped));
+    // Each border may be traced whole turns beside the surface, or beside the one around it, which comes first
+    let mut near = (chart.range[way].0 + chart.range[way].1) / 2.0;
+    let (mut low, mut high) = (f64::INFINITY, f64::NEG_INFINITY);
+    for steps in traces {
+        let bounds = |(a, b): (f64, f64), step: &Step| (a.min(step.at[way]), b.max(step.at[way]));
+        let (from, to) = steps.iter().fold((f64::INFINITY, f64::NEG_INFINITY), bounds);
+        let turn = chart.turn(way);
+        let off = if chart.closed[way] { (((from + to) / 2.0 - near) / turn).round() * turn } else { 0.0 };
+        if low > high {
+            near = (from + to) / 2.0 - off;
+        }
+        (low, high) = (low.min(from - off), high.max(to - off));
+    }
     let beside = APART / 2.0 * chart.turn(way);
     let mut range = chart.range;
     range[way] = (range[way].0.max(low - beside), range[way].1.min(high + beside));
@@ -452,10 +576,19 @@ fn linked(pieces: &Pieces, number: usize, chart: &Chart, seams: &[u32]) -> Optio
         if let [only] = ways[..] {
             return Some(only);
         }
+        let flipped = pieces.faces[number].flipped;
+        if let Some(tip) = chart.tip_at(pieces.corners[here as usize]) {
+            // All ways lead away from it, and the next one in the way that a border goes around it comes first
+            let from = chart.beside(pieces, sides[i], true)[tip.0];
+            let turn = |&other: &usize| {
+                chart.around_tip(tip, flipped, from, chart.beside(pieces, sides[other], false)[tip.0]).abs()
+            };
+            return ways.iter().copied().min_by(|a, b| turn(a).total_cmp(&turn(b)));
+        }
         let back = angle(pieces, chart, sides[i], true) + PI;
         let turn = |&other: &usize| {
             let other = angle(pieces, chart, sides[other], false);
-            let turn = if pieces.faces[number].flipped { other - back } else { back - other };
+            let turn = if flipped { other - back } else { back - other };
             // Straight back is the last choice
             let turn = turn.rem_euclid(TAU);
             if turn < 1e-6 { turn + TAU } else { turn }
@@ -502,7 +635,7 @@ fn angle(pieces: &Pieces, chart: &Chart, side: Side, at_end: bool) -> f64 {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use geom::{Curve, Frame, Segment};
+    use geom::{Curve, Frame};
     use std::f64::consts::FRAC_PI_2;
 
     /// The wall of a pipe from z = 0 to 1. Each end is two half circles, at one end from x and at the other from y on.

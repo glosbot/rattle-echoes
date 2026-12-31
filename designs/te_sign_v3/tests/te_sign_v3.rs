@@ -137,8 +137,10 @@ fn has_a_dip_for_each_light(root: &Component) -> Result<()> {
     Ok(())
 }
 
-/// 55 pairs of bodies take up the same room, and none of them would be in the way: the marks for the latches stand in the
-/// wall and beside the top design, the plates behind the seam of the base go into the wall, and panel P5 runs into P6.
+/// 59 pairs of bodies take up the same room, and none of them would be in the way: the marks for the latches stand in the
+/// wall and beside the top design, the plates behind the seam of the base go into the wall, and panel P5 runs into P6. The
+/// halves of the wall share a film along the seam of the lower four layers, 0.00004 mm at its thickest: the design rounds
+/// a corner of half A to three decimals, and half B is cut beside it.
 fn has_only_marks_and_splices_in_each_other(root: &Component, bodies: &[(String, String, BRepBody)]) -> Result<()> {
     let entities = ObjectCollection::create(root)?;
     for (_, _, body) in bodies {
@@ -159,11 +161,14 @@ fn has_only_marks_and_splices_in_each_other(root: &Component, bodies: &[(String,
         ("pb_splice_", "wall_", 12),
         ("pb_splice_", "pb_splice_", 2),
         ("panel_P", "panel_P", 1),
+        ("wall_", "wall_", 4),
     ] {
         let are = |a: &str, b: &str| a.starts_with(one) && b.starts_with(other);
         assert_eq!(found.iter().filter(|(a, b, _)| are(a, b) || are(b, a)).count(), count, "{one} and {other}");
     }
-    assert_eq!(found.len(), 55, "{found:?}");
+    assert_eq!(found.len(), 59, "{found:?}");
+    let films = found.iter().filter(|(one, other, _)| one.starts_with("wall_") && other.starts_with("wall_"));
+    assert!(films.map(|(.., room)| *room).all(|room| room < 0.1), "{found:?}");
     let (one, other, room) = found.iter().find(|(one, ..)| one.starts_with("panel_P")).expect("two panels");
     assert!(near(*room, 65.2, 0.05), "{one} and {other}: {room} mm³");
     Ok(())

@@ -1,15 +1,15 @@
 OK    boss_remote_control | Back without bosses | before solid, 15774.923590 mm3, 16893.026211 mm2, 19 faces, 48 edges
-OK    boss_remote_control | Back half | result solid, 16100.510400 mm3, 17539.267003 mm2, 65 faces, 158 edges
-OK    boss_remote_control | Front half, turned over | result solid, 13413.181884 mm3, 15205.563841 mm2, 84 faces, 191 edges
+OK    boss_remote_control | Back half | result solid, 16105.265286 mm3, 17549.847074 mm2, 65 faces, 158 edges
+OK    boss_remote_control | Front half, turned over | result solid, 13417.937135 mm3, 15216.121541 mm2, 83 faces, 190 edges
 OK    boss_remote_control | Screws | result solid, 280.303171 mm3, 415.938708 mm2, 26 faces, 54 edges
-OK    boss_remote_control | Finished remote, back | result solid, 16100.510400 mm3, 17539.267003 mm2, 65 faces, 158 edges
-OK    boss_remote_control | Finished remote, front | result solid, 13413.181884 mm3, 15205.563841 mm2, 84 faces, 191 edges
+OK    boss_remote_control | Finished remote, back | result solid, 16105.265286 mm3, 17549.847074 mm2, 65 faces, 158 edges
+OK    boss_remote_control | Finished remote, front | result solid, 13417.937135 mm3, 15216.121541 mm2, 83 faces, 190 edges
 OK    boss_remote_control | Power key | result solid, 201.061930 mm3, 201.061930 mm2, 3 faces, 2 edges
 OK    boss_remote_control | Keys | result solid, 3328.580248 mm3, 3333.104142 mm2, 49 faces, 34 edges
 NOTE  boss_remote_control | Room that both halves want 0.000000 mm³, expected 0.000000
 NOTE  boss_remote_control | One plain boss with its screw hole adds 124.124326 mm³, expected 124.124326
 OK    boss_sensor_box | Box without bosses | before solid, 18544.969829 mm3, 16197.122042 mm2, 20 faces, 50 edges
-OK    boss_sensor_box | Box | result solid, 20477.140317 mm3, 17631.813752 mm2, 87 faces, 209 edges
+OK    boss_sensor_box | Box | result solid, 20489.414132 mm3, 17659.188844 mm2, 84 faces, 206 edges
 OK    boss_sensor_box | Board | result solid, 5295.917874 mm3, 7054.870785 mm2, 14 faces, 32 edges
 OK    boss_sensor_box | Chips | result solid, 2010.000000 mm3, 1796.000000 mm2, 18 faces, 36 edges
 OK    boss_sensor_box | Sensor | result solid, 471.238898 mm3, 345.575192 mm2, 3 faces, 2 edges
@@ -24,6 +24,6 @@ OK    boss_battery_cover | Terminals | result solid, 76.029055 mm3, 143.432554 m
 OK    boss_battery_cover | Screw | result solid, 94.082117 mm3, 169.119771 mm2, 12 faces, 26 edges
 NOTE  boss_battery_cover | One plain boss with collar and hole adds 495.240666 mm³, expected 495.240666
 NOTE  boss_battery_cover | Room that device and cover both want 0.000000 mm³, expected 0.000000
-EQUAL   boss_battery_cover | 7 solids, 61246.985587 mm3, 30900.101890 mm2
-EQUAL   boss_remote_control | 25 solids, 62837.330121 mm3, 69439.766164 mm2
-EQUAL   boss_sensor_box | 10 solids, 28517.528590 mm3, 27353.942154 mm2
+EQUAL   boss_battery_cover | 7 solids, 61246.985503 mm3, 30900.101973 mm2
+EQUAL   boss_remote_control | 25 solids, 62856.350191 mm3, 69482.042012 mm2
+EQUAL   boss_sensor_box | 10 solids, 28529.802036 mm3, 27381.317494 mm2

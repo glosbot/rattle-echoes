@@ -104,7 +104,7 @@ pub(super) fn solid(what: &str, body: &Body) -> Result<()> {
 
 /// A size that has to be larger than nothing, in millimetres.
 pub(super) fn size(what: &str, value: f64) -> Result<f64> {
-    if value > crate::outline::SAME && value.is_finite() {
+    if value > crate::outline::SAME && value < 1e9 {
         Ok(value)
     } else {
         Err(Error::refused(format!("{what} cannot be {value} mm")))
@@ -113,11 +113,7 @@ pub(super) fn size(what: &str, value: f64) -> Result<f64> {
 
 /// A size that may be 0.
 pub(super) fn least(what: &str, value: f64) -> Result<f64> {
-    if value >= 0.0 && value.is_finite() {
-        Ok(value)
-    } else {
-        Err(Error::refused(format!("{what} cannot be {value} mm")))
-    }
+    if (0.0..1e9).contains(&value) { Ok(value) } else { Err(Error::refused(format!("{what} cannot be {value} mm"))) }
 }
 
 /// An angle by which a wall leans, in radians: 0 or more, and less than a quarter turn.

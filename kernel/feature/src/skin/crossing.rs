@@ -18,6 +18,8 @@ use num::{Vec3, side_of_plane};
 const TOUCH: f64 = 1e-5;
 /// The sine of the angle below which facets of touching walls may cross by twice `DISTANCE`: 5 degrees.
 const SHALLOW: f64 = 0.087;
+/// Facets that a plane keeps apart by more than this, in millimetres, neither cross nor touch: twice `TOUCH`.
+const APART: f64 = 2e-5;
 /// The hair by which a skin is moved to see whether walls that touch also cross, in millimetres.
 const HAIR: f64 = 1e-4;
 /// At most so many crossings are looked at then.
@@ -36,6 +38,15 @@ pub(super) struct Facets<'a> {
 pub(super) struct Crossing {
     pub facets: [usize; 2],
     pub place: Vec3,
+}
+
+/// What a facet is asked again and again.
+struct Plate {
+    corners: [Vec3; 3],
+    /// Of length one. None where the corners lie on one line.
+    normal: Option<Vec3>,
+    /// At least as long as each of its edges.
+    long: f64,
 }
 
 struct Found {
@@ -122,7 +133,8 @@ impl Facets<'_> {
 
     /// The first crossings, at most `most`.
     fn crossings(&self, most: usize) -> Found {
-        let tree = self.tree();
+        let plates: Vec<Plate> = (0..self.triangles.len()).map(|i| Plate::new(self.corners(i))).collect();
+        let tree = Tree::new(&plates);
         let mut found = Found { all: Vec::new(), touches: false };
         let mut waiting = vec![(0, 0)];
         while let Some((a, b)) = waiting.pop() {
@@ -139,7 +151,11 @@ impl Facets<'_> {
                     for i in one.from..one.to {
                         for k in if a == b { i + 1 } else { two.from }..two.to {
                             let facets = [tree.order[i], tree.order[k]];
-                            if let Some(place) = self.cross(facets) {
+                            let [first, second] = facets.map(|facet| &plates[facet]);
+                            if first.leaves(second) || second.leaves(first) {
+                                continue;
+                            }
+                            if let Some(place) = self.cross(facets, [first, second]) {
                                 found.all.push(Crossing { facets, place });
                                 if found.all.len() >= most {
                                     return found;
@@ -202,43 +218,68 @@ impl Facets<'_> {
         None
     }
 
-    fn cross(&self, [one, two]: [usize; 2]) -> Option<Vec3> {
+    fn cross(&self, [one, two]: [usize; 2], [first_plate, second_plate]: [&Plate; 2]) -> Option<Vec3> {
         let (first, second) = (self.triangles[one], self.triangles[two]);
         let shared = first.iter().filter(|point| second.contains(point)).count();
         if shared > 1 {
             return None;
         }
-        for (from, to) in [(first, second), (second, first)] {
-            let plane = to.map(|point| self.points[point as usize]);
+        for (from, to, own, other) in
+            [(first, second, first_plate, second_plate), (second, first, second_plate, first_plate)]
+        {
+            let (Some(turned), Some(normal)) = (own.normal, other.normal) else { continue };
+            let heights = own.corners.map(|corner| (corner - other.corners[0]).dot(normal));
+            let is_shallow = normal.cross(turned).length() < SHALLOW;
             for k in 0..3 {
-                let (a, b) = (from[k], from[(k + 1) % 3]);
-                if to.contains(&a) || to.contains(&b) {
+                let (i, next) = (k, (k + 1) % 3);
+                // Both ends have to lie so far from the plane, on its two sides
+                let deep = heights[i].abs().min(heights[next].abs());
+                let too_near = deep <= TOUCH || is_shallow && deep <= 2.0 * DISTANCE;
+                if too_near || heights[i] * heights[next] > 0.0 || to.contains(&from[i]) || to.contains(&from[next]) {
                     continue;
                 }
-                let edge = [a, b].map(|point| self.points[point as usize]);
-                let third = self.points[from[(k + 2) % 3] as usize];
-                if let Some(place) = pierce(edge, third, plane) {
-                    return Some(place);
+                if pierce([own.corners[i], own.corners[next]], other.corners) {
+                    let share = heights[i].abs() / (heights[i].abs() + heights[next].abs());
+                    return Some(own.corners[i] + (own.corners[next] - own.corners[i]) * share);
                 }
             }
         }
         None
     }
+}
 
-    fn tree(&self) -> Tree {
-        let boxes: Vec<(Vec3, Vec3)> = (0..self.triangles.len())
-            .map(|i| {
-                let [a, b, c] = self.corners(i);
-                (least(least(a, b), c), most(most(a, b), c))
-            })
-            .collect();
-        let mut tree = Tree { order: (0..boxes.len()).collect(), leaves: Vec::new() };
-        tree.grow(&boxes, 0, boxes.len());
-        tree
+impl Plate {
+    fn new([a, b, c]: [Vec3; 3]) -> Plate {
+        let edges = [b - a, c - b, a - c];
+        let long = edges.iter().map(|edge| edge.dot(*edge)).fold(0.0, f64::max).sqrt();
+        Plate { corners: [a, b, c], normal: edges[0].cross(c - a).unit(), long }
+    }
+
+    /// Does the plane of this facet, or one that stands on it in an edge, keep the other facet away from it?
+    fn leaves(&self, other: &Plate) -> bool {
+        let Some(normal) = self.normal else { return false };
+        let [a, b, c] = other.corners;
+        let heights = [a, b, c].map(|corner| (corner - self.corners[0]).dot(normal));
+        if heights.iter().all(|&height| height > APART) || heights.iter().all(|&height| height < -APART) {
+            return true;
+        }
+        (0..3).any(|k| {
+            let from = self.corners[k];
+            let inwards = normal.cross(self.corners[(k + 1) % 3] - from);
+            [a, b, c].iter().all(|&corner| (corner - from).dot(inwards) < -APART * self.long)
+        })
     }
 }
 
 impl Tree {
+    fn new(plates: &[Plate]) -> Tree {
+        let bounds = |Plate { corners: [a, b, c], .. }: &Plate| (least(least(*a, *b), *c), most(most(*a, *b), *c));
+        let boxes: Vec<(Vec3, Vec3)> = plates.iter().map(bounds).collect();
+        let mut tree = Tree { order: (0..boxes.len()).collect(), leaves: Vec::new() };
+        tree.grow(&boxes, 0, boxes.len());
+        tree
+    }
+
     /// Adds the part of the tree for some facets and returns its number.
     fn grow(&mut self, boxes: &[(Vec3, Vec3)], from: usize, to: usize) -> usize {
         let far = Vec3::new(f64::INFINITY, f64::INFINITY, f64::INFINITY);
@@ -260,8 +301,10 @@ impl Tree {
                     middle.z
                 }
             };
-            self.order[from..to].sort_by(|&a, &b| along(a).total_cmp(&along(b)));
+            // Only the half to which each belongs counts, not the order in it
             let half = (from + to) / 2;
+            self.order[from..to]
+                .select_nth_unstable_by(half - from, |&a, &b| along(a).total_cmp(&along(b)).then(a.cmp(&b)));
             let one = self.grow(boxes, from, half);
             let two = self.grow(boxes, half, to);
             self.leaves[number].parts = Some([one, two]);
@@ -287,24 +330,14 @@ fn meets(a: &Leaf, b: &Leaf) -> bool {
         && b.low.z <= a.high.z
 }
 
-/// Where an edge goes through the inside of a facet. None where it only touches it. `third` is the third corner of the
-/// facet with the edge.
-fn pierce([a, b]: [Vec3; 2], third: Vec3, [p, q, r]: [Vec3; 3]) -> Option<Vec3> {
+/// Does an edge go through the inside of a facet? Not where it only touches it.
+fn pierce([a, b]: [Vec3; 2], [p, q, r]: [Vec3; 3]) -> bool {
     let (above, below) = (side_of_plane(p, q, r, a), side_of_plane(p, q, r, b));
     if above.is_eq() || below.is_eq() || above == below {
-        return None;
+        return false;
     }
     let sides = [side_of_plane(a, b, p, q), side_of_plane(a, b, q, r), side_of_plane(a, b, r, p)];
-    if sides[0].is_eq() || sides.iter().any(|side| *side != sides[0]) {
-        return None;
-    }
-    let (normal, own) = ((q - p).cross(r - p).unit()?, (b - a).cross(third - a).unit()?);
-    let (high, low) = ((a - p).dot(normal).abs(), (b - p).dot(normal).abs());
-    let deep = high.min(low);
-    if deep <= TOUCH || normal.cross(own).length() < SHALLOW && deep <= 2.0 * DISTANCE {
-        return None;
-    }
-    Some(a + (b - a) * (high / (high + low)))
+    sides[0].is_ne() && sides.iter().all(|side| *side == sides[0])
 }
 
 /// Is a point within `TOUCH` of a facet?

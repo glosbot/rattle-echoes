@@ -1,0 +1,375 @@
+# Written by judges/judge.py on 2026-12-30. Do not change it by hand.
+operation convert_curves
+about A NURBS curve that is a line, a circle or an ellipse, and one that is none of them.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case line
+why A cubic whose points lie on a line, unevenly.
+param degree 3
+param knots 0.0 0.0 0.0 0.0 0.3333333333333333 0.6666666666666666 1.0 1.0 1.0 1.0
+param points 1.0 2.0 3.0 1.0
+param points 4.9 0.7999999999999998 3.4 1.0
+param points 6.85 0.20000000000000018 3.6 1.0
+param points 24.4 -5.199999999999999 5.4 1.0
+param points 36.1 -8.8 6.6 1.0
+param points 40.0 -10.0 7.0 1.0
+param within 1e-06
+kind numbers
+cannot openscad it knows no splines
+value opencascade kind 0 1.0
+value opencascade at_x 0 0.3735871505056513
+value opencascade at_y 0 2.1927424152290302
+value opencascade at_z 0 2.93575252825699
+value opencascade along_x 0 0.951219512195122
+value opencascade along_y 0 0.29268292682926833
+value opencascade along_z 0 0.09756097560975611
+value formula kind 0 1.0
+value formula at_x 0 0.3735871505056514
+value formula at_y 0 2.1927424152290302
+value formula at_z 0 2.93575252825699
+value formula along_x 0 0.9512195121951219
+value formula along_y 0 0.2926829268292683
+value formula along_z 0 0.0975609756097561
+end
+case line_two_points
+why The shortest description there is.
+param degree 1
+param knots 0.0 0.0 1.0 1.0
+param points 0 0 5 1.0
+param points 0 8 5 1.0
+param within 1e-06
+kind numbers
+cannot openscad it knows no splines
+value opencascade kind 0 1.0
+value opencascade at_x 0 0.0
+value opencascade at_y 0 0.0
+value opencascade at_z 0 5.0
+value opencascade along_x 0 0.0
+value opencascade along_y 0 1.0
+value opencascade along_z 0 0.0
+value formula kind 0 1.0
+value formula at_x 0 0.0
+value formula at_y 0 0.0
+value formula at_z 0 5.0
+value formula along_x 0 0.0
+value formula along_y 0 1.0
+value formula along_z 0 0.0
+end
+case line_far
+why Ten metres away.
+param degree 3
+param knots 0.0 0.0 0.0 0.0 1.0 1.0 1.0 1.0
+param points 10000.0 20000.0 0.0 1.0
+param points 10000.0 20000.0 9.0 1.0
+param points 10000.0 20000.0 15.0 1.0
+param points 10000.0 20000.0 30.0 1.0
+param within 1e-06
+kind numbers
+cannot openscad it knows no splines
+value opencascade kind 0 1.0
+value opencascade at_x 0 10000.0
+value opencascade at_y 0 20000.0
+value opencascade at_z 0 0.0
+value opencascade along_x 0 0.0
+value opencascade along_y 0 0.0
+value opencascade along_z 0 1.0
+value formula kind 0 1.0
+value formula at_x 0 10000.0
+value formula at_y 0 20000.0
+value formula at_z 0 0.0
+value formula along_x 0 0.0
+value formula along_y 0 0.0
+value formula along_z 0 1.0
+end
+case circle
+why A whole circle with a seam.
+param degree 2
+param knots -2.0943951023931957 0.0 0.0 2.0943951023931953 2.0943951023931953 4.1887902047863905 4.1887902047863905 6.283185307179586 6.283185307179586 8.377580409572781
+param points 11.0 2.0 3.0 1.0
+param points 11.0 19.320508075688767 3.0 0.5000000000000001
+param points -3.9999999999999982 10.660254037844387 3.0 1.0
+param points -18.999999999999996 2.0000000000000027 3.0 0.5000000000000001
+param points -4.000000000000004 -6.660254037844384 3.0 1.0
+param points 10.999999999999984 -15.320508075688778 3.0 0.5000000000000001
+param points 11.0 2.0 3.0 1.0
+param within 1e-06
+kind numbers
+cannot openscad it knows no splines
+value opencascade kind 0 2.0
+value opencascade at_x 0 0.9999999999999998
+value opencascade at_y 0 1.9999999999999996
+value opencascade at_z 0 3.0
+value opencascade along_x 0 0.0
+value opencascade along_y 0 0.0
+value opencascade along_z 0 1.0
+value opencascade radius 0 10.0
+value formula at_x 0 1.0
+value formula at_y 0 2.0
+value formula at_z 0 3.0
+value formula along_x 0 0.0
+value formula along_y 0 0.0
+value formula along_z 0 1.0
+value formula kind 0 2.0
+value formula radius 0 10.0
+end
+case arc
+why A quarter that leans.
+param degree 2
+param knots 0.3490658503988659 0.3490658503988659 0.3490658503988659 1.9198621771937625 1.9198621771937625 1.9198621771937625
+param points 10.407547622491677 23.561433414156955 3.3731690845868014 1.0
+param points -7.424464348475226 22.9176857727602 20.883307234855323 0.7071067811865476
+param points -12.832011970966903 -0.643747641396752 14.510138150268528 1.0
+param within 1e-06
+kind numbers
+cannot openscad it knows no splines
+value opencascade kind 0 2.0
+value opencascade at_x 0 5.000000000000003
+value opencascade at_y 0 -1.509903313490213e-14
+value opencascade at_z 0 -3.0000000000000115
+value opencascade along_x 0 0.6666666666666667
+value opencascade along_y 0 0.33333333333333337
+value opencascade along_z 0 0.6666666666666666
+value opencascade radius 0 25.000000000000018
+value formula at_x 0 5.0
+value formula at_y 0 0.0
+value formula at_z 0 -3.0
+value formula along_x 0 0.6666666666666666
+value formula along_y 0 0.3333333333333333
+value formula along_z 0 0.6666666666666666
+value formula kind 0 2.0
+value formula radius 0 25.0
+end
+case arc_degree_five
+why Raised to degree 5, with more knots.
+param degree 5
+param knots 0.0 0.0 0.0 0.0 0.0 0.0 0.7330382858376184 1.7453292519943295 1.7453292519943295 1.7453292519943295 1.7453292519943295 1.7453292519943295 2.6878070480712677 3.490658503988659 3.490658503988659 3.490658503988659 3.490658503988659 3.490658503988659 3.490658503988659
+param points 3.130495168499706 6.260990336999412 0.0 1.0
+param points 2.5590263136742664 6.546724764412131 0.7143360685317993 0.9399883184273388
+param points 0.8641324509426576 6.927751429531875 2.5997432638232794 0.8271092030882852
+param points -1.134462299669009 6.242336334104903 4.255630466721461 0.7856725658119237
+param points -2.957891940083682 4.5080525527844975 5.211918216475931 0.8156784065982543
+param points -4.197223815061179 2.233140812239191 5.313794221180775 0.917126725447277
+param points -4.654185998146128 0.968081046060305 5.138226521176281 1.0
+param points -5.07699864199016 -0.20243871281298115 4.97577928558367 0.9228421236922925
+param points -5.568139019194558 -2.6347010644147613 4.250788486987177 0.818536105720762
+param points -5.202409420724791 -4.853871019882487 2.7754739107835467 0.7856725658119237
+param points -3.972417132766226 -6.257416570979568 0.8437088472764416 0.8242515039657774
+param points -2.267393282362266 -6.6243952693971355 -1.044804352336302 0.9342729201823232
+param points -1.5141133342976687 -6.597201355963946 -1.7844873436843045 1.0
+param within 1e-06
+kind numbers
+cannot openscad it knows no splines
+value opencascade kind 0 2.0
+value opencascade at_x 0 -5.828670879282072e-16
+value opencascade at_y 0 1.887379141862766e-15
+value opencascade at_z 0 2.220446049250313e-16
+value opencascade along_x 0 0.6666666666666669
+value opencascade along_y 0 0.3333333333333335
+value opencascade along_z 0 0.6666666666666665
+value opencascade radius 0 7.0
+value formula at_x 0 0.0
+value formula at_y 0 0.0
+value formula at_z 0 0.0
+value formula along_x 0 0.6666666666666666
+value formula along_y 0 0.3333333333333333
+value formula along_z 0 0.6666666666666666
+value formula kind 0 2.0
+value formula radius 0 7.0
+end
+case arc_flat
+why Three degrees of a radius of a metre: 0.34 mm away from its chord.
+param degree 2
+param knots 0.0 0.0 0.0 0.05235987755982989 0.05235987755982989 0.05235987755982989
+param points 1000.0 0.0 0.0 1.0
+param points 1000.0 26.185921569186927 0.0 0.9996573249755573
+param points 998.6295347545738 52.33595624294384 0.0 1.0
+param within 1e-06
+kind numbers
+cannot openscad it knows no splines
+value opencascade kind 0 2.0
+value opencascade at_x 0 7.177618499554228e-10
+value opencascade at_y 0 6.6915362140207435e-12
+value opencascade at_z 0 0.0
+value opencascade along_x 0 0.0
+value opencascade along_y 0 0.0
+value opencascade along_z 0 1.0
+value opencascade radius 0 999.9999999992821
+value formula at_x 0 0.0
+value formula at_y 0 0.0
+value formula at_z 0 0.0
+value formula along_x 0 0.0
+value formula along_y 0 0.0
+value formula along_z 0 1.0
+value formula kind 0 2.0
+value formula radius 0 1000.0
+end
+case circle_tiny
+why A radius of 0.05 mm.
+param degree 2
+param knots -2.0943951023931957 0.0 0.0 2.0943951023931953 2.0943951023931953 4.1887902047863905 4.1887902047863905 6.283185307179586 6.283185307179586 8.377580409572781
+param points 100.05 50.0 0.0 1.0
+param points 100.05 50.08660254037844 0.0 0.5000000000000001
+param points 99.975 50.043301270189225 0.0 1.0
+param points 99.9 50.0 0.0 0.5000000000000001
+param points 99.975 49.956698729810775 0.0 1.0
+param points 100.05 49.91339745962156 0.0 0.5000000000000001
+param points 100.05 50.0 0.0 1.0
+param within 1e-06
+kind numbers
+cannot openscad it knows no splines
+value opencascade kind 0 2.0
+value opencascade at_x 0 99.99999999999999
+value opencascade at_y 0 50.0
+value opencascade at_z 0 0.0
+value opencascade along_x 0 0.0
+value opencascade along_y 0 0.0
+value opencascade along_z 0 1.0
+value opencascade radius 0 0.050000000000002855
+value formula at_x 0 100.0
+value formula at_y 0 50.0
+value formula at_z 0 0.0
+value formula along_x 0 0.0
+value formula along_y 0 0.0
+value formula along_z 0 1.0
+value formula kind 0 2.0
+value formula radius 0 0.05
+end
+case ellipse
+why A whole ellipse.
+param degree 2
+param knots -2.0943951023931957 0.0 0.0 2.0943951023931953 2.0943951023931953 4.1887902047863905 4.1887902047863905 6.283185307179586 6.283185307179586 8.377580409572781
+param points 11.0 2.0 3.0 1.0
+param points 11.0 15.856406460551014 3.0 0.5000000000000001
+param points -3.9999999999999982 8.92820323027551 3.0 1.0
+param points -18.999999999999996 2.0000000000000018 3.0 0.5000000000000001
+param points -4.000000000000004 -4.928203230275507 3.0 1.0
+param points 10.999999999999984 -11.856406460551021 3.0 0.5000000000000001
+param points 11.0 2.0 3.0 1.0
+param within 1e-06
+kind numbers
+cannot openscad it knows no splines
+value opencascade kind 0 3.0
+value opencascade at_x 0 0.9999999999999996
+value opencascade at_y 0 1.9999999999999991
+value opencascade at_z 0 3.0000000000000004
+value opencascade along_x 0 3.347749428100474e-17
+value opencascade along_y 0 3.106324339542683e-17
+value opencascade along_z 0 1.0
+value opencascade radius 0 10.0
+value opencascade second 0 7.999999999999997
+value formula at_x 0 1.0
+value formula at_y 0 2.0
+value formula at_z 0 3.0
+value formula along_x 0 0.0
+value formula along_y 0 0.0
+value formula along_z 0 1.0
+value formula kind 0 3.0
+value formula radius 0 10.0
+value formula second 0 8.0
+end
+case ellipse_arc
+why A piece of an ellipse.
+param degree 2
+param knots 0.3490658503988659 0.3490658503988659 0.3490658503988659 1.0471975511965976 1.0471975511965976 1.0471975511965976
+param points 19.095389311788626 4.104241719908025 -3.0 1.0
+param points 17.22811203643857 8.208483439816048 -3.0 0.9396926207859084
+param points 12.500000000000002 10.392304845413264 -3.0 1.0
+param within 1e-06
+kind numbers
+cannot openscad it knows no splines
+value opencascade kind 0 3.0
+value opencascade at_x 0 5.000000000000895
+value opencascade at_y 0 6.785683126508957e-13
+value opencascade at_z 0 -2.9999999999999627
+value opencascade along_x 0 2.5677694622268147e-15
+value opencascade along_y 0 1.7300846460304711e-15
+value opencascade along_z 0 1.0
+value opencascade radius 0 14.999999999999073
+value opencascade second 0 11.999999999999288
+value formula at_x 0 5.0
+value formula at_y 0 0.0
+value formula at_z 0 -3.0
+value formula along_x 0 0.0
+value formula along_y 0 0.0
+value formula along_z 0 1.0
+value formula kind 0 3.0
+value formula radius 0 15.0
+value formula second 0 12.0
+end
+case ellipse_nearly_round
+why Radii of 10 and 9.99 mm: no circle within 0.000001 mm.
+param degree 2
+param knots -2.0943951023931957 0.0 0.0 2.0943951023931953 2.0943951023931953 4.1887902047863905 4.1887902047863905 6.283185307179586 6.283185307179586 8.377580409572781
+param points 10.0 0.0 0.0 1.0
+param points 10.0 17.30318756761308 0.0 0.5000000000000001
+param points -4.999999999999998 8.651593783806543 0.0 1.0
+param points -19.999999999999996 2.4468443046964114e-15 0.0 0.5000000000000001
+param points -5.000000000000004 -8.65159378380654 0.0 1.0
+param points 9.999999999999984 -17.303187567613087 0.0 0.5000000000000001
+param points 10.0 0.0 0.0 1.0
+param within 1e-06
+kind numbers
+cannot openscad it knows no splines
+value opencascade kind 0 3.0
+value opencascade at_x 0 -5.48172618408671e-16
+value opencascade at_y 0 -2.1926200049449096e-15
+value opencascade at_z 0 0.0
+value opencascade along_x 0 0.0
+value opencascade along_y 0 0.0
+value opencascade along_z 0 1.0
+value opencascade radius 0 10.000000000000002
+value opencascade second 0 9.989999999999998
+value formula at_x 0 0.0
+value formula at_y 0 0.0
+value formula at_z 0 0.0
+value formula along_x 0 0.0
+value formula along_y 0 0.0
+value formula along_z 0 1.0
+value formula kind 0 3.0
+value formula radius 0 10.0
+value formula second 0 9.99
+end
+case wave
+why A cubic with a bend to each side.
+param degree 3
+param knots 0.0 0.0 0.0 0.0 1.0 1.0 1.0 1.0
+param points 0 0 0 1.0
+param points 10 9 0 1.0
+param points 20 -9 0 1.0
+param points 30 0 0 1.0
+param within 1e-06
+kind numbers
+cannot openscad it knows no splines
+value opencascade kind 0 0.0
+value formula kind 0 0.0
+end
+case dented_circle
+why One point of the arc moved by 0.01 mm.
+param degree 2
+param knots 0.0 0.0 0.0 1.5707963267948966 1.5707963267948966 3.141592653589793 3.141592653589793 3.141592653589793
+param points 10.0 0.0 0.0 1.0
+param points 10.0 9.999999999999998 0.0 0.7071067811865476
+param points 6.123233995736766e-16 10.01 0.0 1.0
+param points -9.999999999999998 10.0 0.0 0.7071067811865476
+param points -10.0 1.2246467991473533e-15 0.0 1.0
+param within 1e-06
+kind numbers
+cannot openscad it knows no splines
+value opencascade kind 0 0.0
+value formula kind 0 0.0
+end
+case dent_out_of_the_plane
+why One point of the arc raised by 0.01 mm.
+param degree 2
+param knots 0.0 0.0 0.0 1.5707963267948966 1.5707963267948966 3.141592653589793 3.141592653589793 3.141592653589793
+param points 10.0 0.0 0.0 1.0
+param points 10.0 9.999999999999998 0.0 0.7071067811865476
+param points 6.123233995736766e-16 10.0 0.01 1.0
+param points -9.999999999999998 10.0 0.0 0.7071067811865476
+param points -10.0 1.2246467991473533e-15 0.0 1.0
+param within 1e-06
+kind numbers
+cannot openscad it knows no splines
+value opencascade kind 0 0.0
+value formula kind 0 0.0
+end

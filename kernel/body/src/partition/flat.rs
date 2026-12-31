@@ -65,17 +65,19 @@ const BESIDE: f64 = 1.6;
 /// the left of it, seen against the normal. `inner` are points in the area, `ties` lines between any two points that
 /// have to become sides. Where two ties cross, the pool gets a point.
 ///
-/// The triangles have the numbers of the pool and look along the normal.
+/// The triangles have the numbers of the pool and look along the normal. With them comes why a tie did not become a side
+/// as a whole: where a face is hardly wider than the reach, points on its borders lie beyond each other, and a line
+/// between two of them leaves it. The other ties are sides all the same.
 pub fn fill(
     pool: &mut Pool,
     normal: Vec3,
     border: &[(u32, u32)],
     inner: &[u32],
     ties: &[(u32, u32)],
-) -> Result<Vec<[u32; 3]>, String> {
+) -> Result<(Vec<[u32; 3]>, Option<String>), String> {
     let loops = loops(border);
     if loops.is_empty() {
-        return Ok(Vec::new());
+        return Ok((Vec::new(), None));
     }
     let axis = axis_of(normal);
     let mirrored = [normal.x, normal.y, normal.z][axis] < 0.0;
@@ -91,14 +93,22 @@ pub fn fill(
         mirrored,
     };
     flat.start(pool, loops)?;
+    let mut left = None;
     for &point in inner {
-        flat.insert(pool, point)?;
+        // Points along the border can bend it over a point that is hardly farther away. Then that is beside the face, and
+        // in the next round it is within the reach of the new border or in the triangles there
+        if let Err(why) = flat.insert(pool, point) {
+            flat.local.remove(&point);
+            left = left.or(Some(why));
+        }
     }
     for &(a, b) in ties {
-        flat.tie(pool, a, b)?;
+        if let Err(why) = flat.tie(pool, a, b) {
+            left = left.or(Some(why));
+        }
     }
     flat.improve(pool);
-    Ok(flat.triangles())
+    Ok((flat.triangles(), left))
 }
 
 /// The closed ways along the sides of a border. Sides that run back and forth cancel out, and a way that comes to a
@@ -368,10 +378,12 @@ impl Flat {
         // line is in the face is found in the next round, between the points that there are then.
         let [Some(a), Some(b)] = ends else { return Ok(()) };
         let mut open = vec![(a, b)];
-        let mut steps = 0;
+        let mut left = None;
+        // A line crosses each side once. Along sides that run nearly as it does, it could go to and fro without an end
+        let mut steps = 2 * self.corners.len() + 100;
         while let Some((a, b)) = open.pop() {
-            steps += 1;
-            if steps > 100_000 {
+            steps -= 1;
+            if steps == 0 {
                 return Err("a line in a face does not come to its end".to_string());
             }
             if a == b {
@@ -381,12 +393,13 @@ impl Flat {
                 self.fix(side);
                 continue;
             }
-            match self.crossed(pool, a, b)? {
-                Way::Over(w) => open.extend([(w, b), (a, w)]),
-                Way::Through(sides) => self.flip_away(sides, a, b)?,
+            match self.crossed(pool, a, b) {
+                Ok(Way::Over(w)) => open.extend([(w, b), (a, w)]),
+                Ok(Way::Through(sides)) => left = left.or(self.flip_away(sides, a, b).err()),
+                Err(why) => left = left.or(Some(why)),
             }
         }
-        Ok(())
+        left.map_or(Ok(()), Err)
     }
 
     /// What a line from `a` to `b` meets first: a point, or a side that has to stay; else all the sides that it crosses.

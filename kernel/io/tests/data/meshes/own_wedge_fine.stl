@@ -1,0 +1,58 @@
+solid units=mm
+facet normal 0 0 -1
+outer loop
+vertex 0 0 0
+vertex 7 17 0
+vertex 24 0 0
+endloop
+endfacet
+facet normal 0 0 1
+outer loop
+vertex 24 0 9
+vertex 7 17 9
+vertex 0 0 9
+endloop
+endfacet
+facet normal -0.924678 0.38075 0
+outer loop
+vertex 0 0 0
+vertex 7 17 9
+vertex 7 17 0
+endloop
+endfacet
+facet normal -0.924678 0.38075 0
+outer loop
+vertex 0 0 0
+vertex 0 0 9
+vertex 7 17 9
+endloop
+endfacet
+facet normal 0 -1 0
+outer loop
+vertex 24 0 0
+vertex 0 0 9
+vertex 0 0 0
+endloop
+endfacet
+facet normal 0 -1 0
+outer loop
+vertex 24 0 0
+vertex 24 0 9
+vertex 0 0 9
+endloop
+endfacet
+facet normal 0.707107 0.707107 0
+outer loop
+vertex 7 17 0
+vertex 24 0 9
+vertex 24 0 0
+endloop
+endfacet
+facet normal 0.707107 0.707107 0
+outer loop
+vertex 7 17 0
+vertex 7 17 9
+vertex 24 0 9
+endloop
+endfacet
+endsolid units=mm

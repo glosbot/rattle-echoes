@@ -1,20 +1,32 @@
 // SPDX-FileCopyrightText: The RattleEchoes authors
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 
-use super::corner::{Corners, End};
+use super::clipped::clean;
+use super::corner::{Corners, End, Stop};
 use super::cut::{Cut, too_large};
+use super::ends::meets;
 use super::halved::halve;
+use super::many;
 use super::path::Path;
 use super::site::Site;
 use super::step::run;
-use super::{SAME, missing};
-use crate::{Bevel, BevelSize};
-use body::{Body, Mesh, Shapes, Topology};
+use super::tips::tip;
+use super::touching::settled;
+use super::welded::welded;
+use super::{SAME, missing, seam};
+use crate::{Bevel, BevelCorner, BevelSize};
+use body::{Body, Shapes, Topology};
 use geom::{Frame, Surface};
 use num::{Error, Result, Vec2, Vec3};
 use std::f64::consts::PI;
 
-pub(crate) fn bevel(shapes: &mut Shapes, body: &Body, topology: &Topology, bevels: &[Bevel]) -> Result<Body> {
+pub(crate) fn bevel(
+    shapes: &mut Shapes,
+    body: &Body,
+    topology: &Topology,
+    bevels: &[Bevel],
+    corner: BevelCorner,
+) -> Result<Body> {
     let mut sites = Vec::new();
     let mut sizes = Vec::new();
     for (number, bevel) in bevels.iter().enumerate() {
@@ -29,16 +41,37 @@ pub(crate) fn bevel(shapes: &mut Shapes, body: &Body, topology: &Topology, bevel
     if sites.is_empty() {
         return Err(Error::argument("a bevel needs an edge"));
     }
-    let mut corners = Corners::new(shapes, topology, &sites)?;
+    let mut corners = Corners::of_bevels(shapes, topology, &sites)?;
+    if let Some((body, topology)) = settled(shapes, body, topology, &sites, &corners) {
+        return bevel(shapes, &body, &topology, bevels, corner);
+    }
     let first = first_sides(&corners, bevels, &sizes);
     let mut cuts = Vec::new();
     for (number, site) in sites.into_iter().enumerate() {
-        let reach = reach(&site, bevels[sizes[number]].size, first[number])?;
-        cuts.push(cut(shapes, topology, site, reach)?);
+        let size = bevels[sizes[number]].size;
+        cuts.push(if (0..2).all(|side| site.straight(shapes, topology, side)) {
+            let reach = reach(&site, size, first[number])?;
+            cut(shapes, topology, site, reach)?
+        } else {
+            beside_bent(shapes, topology, site, size, first[number])?
+        });
     }
     halve(shapes, topology, &cuts, &mut corners);
-    let tips = corners.tips.iter().map(|ends| tip(shapes, topology, &cuts, *ends)).collect::<Result<_>>()?;
-    run(shapes, body, topology, &cuts, &corners, tips, &[])
+    steps(shapes, &cuts, &mut corners)?;
+    let tips = corners.tips.iter().filter_map(|ends| tip(shapes, topology, &cuts, *ends, corner).transpose());
+    let mut tips = tips.collect::<Result<Vec<_>>>()?;
+    for ends in &corners.many {
+        tips.extend(many::tip(shapes, topology, &cuts, ends, corner)?);
+    }
+    let cornered = !tips.is_empty();
+    let mut result = run(shapes, body, topology, &cuts, &corners, tips, &[])?.0;
+    if cornered {
+        result = welded(shapes, result)?;
+    }
+    if corners.stops.iter().flatten().any(|stop| matches!(stop, Stop::Wall(_))) {
+        clean(shapes, &result)?;
+    }
+    Ok(result)
 }
 
 /// On which face the first distance of each edge lies. Chosen: the first of `Edge::faces`, and along edges that go on
@@ -69,42 +102,6 @@ fn first_sides(corners: &Corners, bevels: &[Bevel], sizes: &[usize]) -> Vec<usiz
     sides.into_iter().map(|side| side.unwrap_or(0)).collect()
 }
 
-/// Where three bevels meet, a flat face joins the points in which they meet on the three faces. Chosen: this corner,
-/// also for bevels of different sizes; not compared with Fusion.
-fn tip(shapes: &mut Shapes, topology: &Topology, cuts: &[Cut], ends: [End; 3]) -> Result<(bool, Mesh)> {
-    let site = |k: usize| &cuts[ends[k].0].site;
-    if (0..3)
-        .any(|k| !matches!(site(k).path, Path::Line(_)) || (0..2).any(|side| !site(k).flat(shapes, topology, side)))
-    {
-        return Err(missing("a corner of three bevels with a round face"));
-    }
-    let corner = site(0).path.point(site(0).ends[ends[0].1], site(0).at);
-    let mut points = vec![corner];
-    for (one, other) in [(0, 1), (1, 2), (2, 0)] {
-        let shared = site(one).faces.iter().find(|face| site(other).faces.contains(face));
-        let shared = *shared.ok_or_else(|| Error::broken("bevels of one corner have no common face"))?;
-        let line = |k: usize| {
-            let side = usize::from(site(k).faces[1] == shared);
-            let into = site(k).into[side];
-            let start = site(k).path.point(site(k).ends[0], cuts[ends[k].0].contact[side]);
-            (start, site(k).path.along(0.0), site(k).path.frame().vector(Vec3::new(into.x, into.y, 0.0)))
-        };
-        let ((from, along, _), (on, _, square)) = (line(one), line(other));
-        points.push(from + along * ((on - from).dot(square) / along.dot(square)));
-    }
-    let [_, a, b, c] = points[..] else { return Err(Error::broken("a corner has three points")) };
-    let mut normal = (b - a).cross(c - a);
-    if ((corner - a).dot(normal) > 0.0) != site(0).outer {
-        normal = -normal;
-    }
-    let frame = Frame::new(a, normal, b - a).ok_or_else(|| Error::broken("the points of a corner are in one line"))?;
-    let flat = shapes.number(Surface::Plane { frame });
-    // Its other three sides lie inside of the bevels.
-    let sides = [0, 1, 2].map(|k| cuts[ends[k].0].surface);
-    let surfaces = vec![flat, sides[1], sides[2], sides[0]];
-    Ok((site(0).outer, Mesh { points, triangles: vec![[1, 2, 3], [0, 2, 1], [0, 3, 2], [0, 1, 3]], surfaces }))
-}
-
 /// The distances on the first and the second face of the edge.
 fn reach(site: &Site, size: BevelSize, first_side: usize) -> Result<[f64; 2]> {
     let (first, second) = match size {
@@ -127,6 +124,54 @@ fn reach(site: &Site, size: BevelSize, first_side: usize) -> Result<[f64; 2]> {
         return Err(Error::refused(format!("a bevel of {first} by {second} mm has no size")));
     }
     Ok(if first_side == 0 { [first, second] } else { [second, first] })
+}
+
+/// Where edges go on into each other and their bevels have different sizes, both end square to the edge, and what the
+/// larger one takes away more leaves a flat step. So does an edge that goes on without a bevel. Chosen; roundings of
+/// different radii end like that as well.
+fn steps(shapes: &mut Shapes, cuts: &[Cut], corners: &mut Corners) -> Result<()> {
+    let mut apart = Vec::new();
+    for (number, joint) in corners.joints.iter().enumerate() {
+        let place = |k: usize, side: usize| {
+            let (cut, end) = (&cuts[joint.ends[k].0], joint.ends[k].1);
+            let (path, q, near) = (&cut.site.path, cut.contact[side], cut.site.ends[end]);
+            let at = if let Stop::Mitre(plane) = &joint.stop { meets(path, q, plane, near) } else { None };
+            path.point(at.unwrap_or(near), q)
+        };
+        let same = |side: usize| {
+            let other = if joint.crossed { 1 - side } else { side };
+            (place(0, side) - place(1, other)).length() < SAME
+        };
+        if joint.stop == Stop::Square && !(same(0) && same(1)) {
+            apart.push(number);
+        }
+    }
+    let mut places: Vec<Vec<End>> = corners.steps.iter().map(|end| vec![*end]).collect();
+    places.extend(apart.into_iter().rev().map(|number| corners.joints.remove(number).ends.to_vec()));
+    for ends in places {
+        let (first, end) = ends[0];
+        let site = &cuts[first].site;
+        let frame = Frame::around(site.path.point(site.ends[end], site.at), site.away(end));
+        let step = shapes.number(Surface::Plane { frame: frame.ok_or_else(|| Error::broken("an edge stands still"))? });
+        for (number, end) in ends {
+            corners.stops[number][end] = Stop::Flat(step);
+        }
+    }
+    Ok(())
+}
+
+/// The same for a straight edge with a face beside it that bends away from it and looks the same all along it.
+fn beside_bent(shapes: &mut Shapes, topology: &Topology, site: Site, size: BevelSize, first: usize) -> Result<Cut> {
+    if (0..2).any(|side| !site.straight(shapes, topology, side) && !site.wall(shapes, topology, side)) {
+        return Err(missing("a bevel beside a face that bends and is no wall along a straight edge"));
+    }
+    let middle = (site.ends[0] + site.ends[1]) / 2.0;
+    let edge = (site.path.point(middle, site.at), site.path.along(middle));
+    let places = seam::beside(shapes, topology, site.faces, site.outer, edge, (size, first))?;
+    let contact = places.map(|p| site.path.place(p).1);
+    let reach = contact.map(|q| (q - site.at).length());
+    let surface = shapes.number(surface(&site, contact)?);
+    Ok(Cut { site, reach, contact, between: Vec::new(), ball: None, smooth: None, surface })
 }
 
 /// The cross-section of a bevel.
@@ -154,7 +199,7 @@ fn cut(shapes: &mut Shapes, topology: &Topology, site: Site, reach: [f64; 2]) ->
         }
     }
     let surface = shapes.number(surface(&site, contact)?);
-    Ok(Cut { site, reach, contact, between: Vec::new(), ball: None, surface })
+    Ok(Cut { site, reach, contact, between: Vec::new(), ball: None, smooth: None, surface })
 }
 
 /// The plane, cylinder or cone of a bevel.

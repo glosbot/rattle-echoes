@@ -89,6 +89,22 @@ Made for this repository, nearly all of it for tests. None of it is a font, a dr
 | [`kernel/area2d/tests/occ`](kernel/area2d/tests/occ) | Invented drawings and the areas in them | the areas were computed by OpenCascade 7.8.1; the script that made the tables is not in the repository |
 | [`kernel/sketch/tests/data`](kernel/sketch/tests/data) | Random outlines and the same moved outwards or inwards | computed by OpenSCAD through kernel/sketch/tests/offset_table.py |
 | [`kernel/io/tests/data`](kernel/io/tests/data) | Invented parts as STEP files | written by OpenCascade 7.8.1 through kernel/io/judge/make_examples.py |
+| [`kernel/io/tests/iges/data/occt`](kernel/io/tests/iges/data/occt) | Invented parts as IGES files | written by OpenCascade 7.8.1 through kernel/cases/judges/ops/iges_help/make.py |
+| [`kernel/io/tests/iges/data/made`](kernel/io/tests/iges/data/made) | Invented parts as IGES files, piece by piece | written after the standard by kernel/cases/judges/ops/iges_help/make.py |
+| [`kernel/io/tests/brep/data/kinds`](kernel/io/tests/brep/data/kinds), [`kernel/io/tests/brep/data/occt`](kernel/io/tests/brep/data/occt) | Invented parts as BREP files | written by OpenCascade 7.8.1 through kernel/cases/judges/ops/iges_help/make.py |
+| [`kernel/io/tests/brep/data/ours`](kernel/io/tests/brep/data/ours), [`kernel/io/tests/iges/data/ours`](kernel/io/tests/iges/data/ours) | The same parts as IGES and BREP files of this kernel | written by kernel/io (tests judged_iges and judged_brep) |
+| [`kernel/io/tests/data/meshes`](kernel/io/tests/data/meshes) | Invented bodies as files of triangles | written by OpenSCAD 2021.01, OpenCascade 7.8.1, trimesh 5.2.6 and meshio 5.3.5 through kernel/io/judge/make_meshes.py; hand_stairs.obj by hand, the broken ones by make_broken.py |
+| [`kernel/io/tests/data/meshes`](kernel/io/tests/data/meshes) | The same bodies as files of this kernel | written by kernel/io (test judged_mesh_files) |
+| [`kernel/io/tests/data/outlines`](kernel/io/tests/data/outlines) | Drawings as SVG | written by hand in kernel/io/judge/make_outlines.py; those with own_ by kernel/io (test judged_mesh_files) |
+| [`kernel/io/tests/data`](kernel/io/tests/data) | Small pictures of the rarer kinds | made with Pillow by kernel/io/judge/make_pictures.py |
+| [`kernel/io/tests/data`](kernel/io/tests/data) | An archive packed with Deflate64 | made with 7-Zip 23.01 by kernel/io/judge/make_archives.py |
+| [`kernel/io/tests/data`](kernel/io/tests/data) | An archive with the long records of ZIP64 | made with Python's zipfile by kernel/io/judge/make_archives.py |
+| [`kernel/io/tests/dxf/files`](kernel/io/tests/dxf/files) | Everything that a DXF file can hold, drawn by numbers | written by ezdxf 1.4.5 through kernel/io/tests/dxf/files/make.py |
+| [`kernel/cases/judged/dxf_files`](kernel/cases/judged/dxf_files) | Invented drawings as DXF files | written by ezdxf 1.4.5 through kernel/cases/judges/ops/dxf_files.py |
+| [`kernel/cases/judged/dxf_files`](kernel/cases/judged/dxf_files) | The same drawings as DXF files of this kernel | written by kernel/io (test judged_dxf) |
+| [`kernel/io/tests/step`](kernel/io/tests/step) | STEP files with every kind of curve, surface, assembly, layer, material and tolerance | written by OpenCascade 7.8.1 through kernel/io/judge/make_step_files.py, make_step_tips.py, random_step.py (trial_) and kernel/cases/judges/ops/step_extra_help/make.py |
+| [`kernel/io/tests/step`](kernel/io/tests/step) | STEP files with what OpenCascade does not write | written or edited by hand after the standard |
+| [`kernel/io/tests/step`](kernel/io/tests/step) | STEP files with layers, materials, points and wires | written by kernel/io (tests/step_extra) |
 | [`kernel/io/tests/data`](kernel/io/tests/data) | Faces and edges of an invented plate | written by hand |
 | [`kernel/io/tests/data`](kernel/io/tests/data) | Small pictures | made with Pillow 13.0.0 by kernel/io/judge/make_pictures.py |
 | [`kernel/io/tests/data`](kernel/io/tests/data) | A small archive | made with Python's zipfile by kernel/io/judge/make_archives.py |

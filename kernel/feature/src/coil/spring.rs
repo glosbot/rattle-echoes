@@ -4,6 +4,7 @@
 //! Springs of round wire: compression springs with their ends closed and ground, tension springs with hooks.
 
 use super::{Across, Way, Wire, helix, room, stand, wire};
+use crate::checks::{sized, sound_place};
 use crate::outline::SAME;
 use crate::primitive::{End, cone};
 use crate::skin::{Outline, Ride, ridden};
@@ -156,6 +157,15 @@ pub fn tension(shapes: &mut Shapes, spring: &Spring, turns: f64, gap: f64, hooks
     if !(turns.is_finite() && turns > 0.0 && turns <= super::MOST_TURNS && gap.is_finite() && gap > SAME) {
         return Err(Error::refused("a tension spring needs turns, and some air between them"));
     }
+    for hook in hooks {
+        let numbers = match hook {
+            Hook::None => [0.0; 3],
+            Hook::Leg(length) => [length, 0.0, 0.0],
+            Hook::Side(angle) => [angle, 0.0, 0.0],
+            Hook::Centre { bend, rise, angle } => [bend, rise, angle],
+        };
+        sized("a hook of a spring", &numbers)?;
+    }
     let radius = spring.diameter / 2.0;
     let climb = close_pitch(radius, spring.wire + gap)? / TAU;
     let way = |angle: f64| [radius, climb * angle, 0.0, climb];
@@ -163,6 +173,7 @@ pub fn tension(shapes: &mut Shapes, spring: &Spring, turns: f64, gap: f64, hooks
 }
 
 fn check(spring: &Spring) -> Result<()> {
+    sound_place("a spring", &spring.axis)?;
     let Spring { wire, diameter, .. } = *spring;
     if !(wire > SAME && wire.is_finite() && diameter.is_finite() && diameter > wire * (1.0 + 1e-6)) {
         return Err(Error::refused(format!("a spring of {diameter} mm with a wire of {wire} mm")));

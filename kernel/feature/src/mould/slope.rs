@@ -3,7 +3,7 @@
 
 //! How far the faces of a part lean, seen from the direction in which the mould opens.
 
-use crate::checks::{finite, missing};
+use crate::checks::{finite, known, missing};
 use body::measure::Patch;
 use body::{Body, Shapes, Topology};
 use geom::{Segment, Surface};
@@ -33,6 +33,7 @@ const GRID: usize = 40;
 /// The angles are those of the exact surfaces, right to about 1e-7. Of spline surfaces a bend that is smaller than 1/40 of the
 /// face can be missed. Missing: a spline surface with a tip inside a face.
 pub fn slopes(shapes: &Shapes, body: &Body, topology: &Topology, pull: Vec3) -> Result<Vec<Slope>> {
+    known(shapes, Some(body), Some(topology))?;
     let pull = pull.unit().filter(|pull| finite(*pull));
     let pull = pull.ok_or_else(|| Error::refused("a slope needs a pull with a direction"))?;
     (0..topology.faces.len()).map(|face| slope(shapes, body, topology, face, pull)).collect()
@@ -70,16 +71,22 @@ fn slope(shapes: &Shapes, body: &Body, topology: &Topology, number: usize, pull:
     let u = if level < 1e-12 { None } else { Some(pull.dot(frame.y).atan2(pull.dot(frame.x))) };
     let v = pull.dot(frame.z).atan2(level);
     let turned = |v: f64| if v > 0.0 { PI - v } else { -PI - v };
-    let places = match (surface, u) {
-        (Surface::Torus { .. }, Some(u)) => vec![(u, v), (u + PI, -v), (u + PI, turned(v)), (u, turned(-v))],
-        (_, Some(u)) => vec![(u, v), (u + PI, -v)],
-        // The highest and the lowest place all around, of which a face can have any part
-        (_, None) => (0..360).flat_map(|i| [FRAC_PI_2, -FRAC_PI_2].map(|v| (f64::from(i) * PI / 180.0, v))).collect(),
+    // Places with the same value of which one on the face is enough, each with a row of them
+    let places: Vec<(f64, f64, u32)> = match (surface, u) {
+        (Surface::Torus { .. }, Some(u)) => {
+            vec![(u, v, 1), (u + PI, -v, 1), (u + PI, turned(v), 1), (u, turned(-v), 1)]
+        }
+        (_, Some(u)) => vec![(u, v, 1), (u + PI, -v, 1)],
+        // The highest and the lowest place all around, of which a face can have any part. On a sphere they are one point
+        (surface, None) => {
+            let round = if matches!(surface, Surface::Torus { .. }) { 360 } else { 1 };
+            vec![(0.0, FRAC_PI_2, round), (0.0, -FRAC_PI_2, round)]
+        }
     };
-    for (u, v) in places {
-        if patch.has(u, v)
-            && let Some(value) = at(u, v)
-        {
+    // Asking whether a face has a place costs as many steps as the face has triangles
+    for (u, v, round) in places {
+        let turned = (0..round).map(|i| u + f64::from(i) * PI / 180.0).find(|u| patch.has(*u, v));
+        if let Some(value) = turned.and_then(|u| at(u, v)) {
             range.put(value);
         }
     }

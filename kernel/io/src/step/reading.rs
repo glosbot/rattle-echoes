@@ -12,14 +12,16 @@
 //! jumps from one place of the surface to another one in a corner, because an edge is missing where the surface meets
 //! itself. The area is looked for only where a border jumps.
 
-use super::chart::{Chart, Step, area, is_across};
+use super::chart::{Chart, Step, area, beside, is_across};
 use super::scene::Pieces;
 use crate::exact::{Loop, Side};
 use geom::{Curve, SplineSurface, Surface};
-use std::f64::consts::{FRAC_PI_2, TAU};
+use std::f64::consts::TAU;
 
 /// A body is the same when no more than this part of its area is read as something else.
 const SAME: f64 = 1e-5;
+/// Where the way around a surface is shorter than this for a radian, in millimetres, it has no u.
+const FLAT: f64 = 1e-6;
 /// The end of a meridian this close to a pole is there, in radians.
 const POLE: f64 = 1e-6;
 /// A border around less than this part of a spline surface is around nothing.
@@ -27,6 +29,9 @@ const NOTHING: f64 = 1e-12;
 /// Places and weights for a sum over three places between 0 and 1.
 const GAUSS: [(f64, f64); 3] =
     [(0.112_701_665_379_258_3, 5.0 / 18.0), (0.5, 8.0 / 18.0), (0.887_298_334_620_741_7, 5.0 / 18.0)];
+/// The sum over three places goes no farther around than this, in radians, but with no more than `MOST` sums for a step.
+const AROUND: f64 = 0.1;
+const MOST: f64 = 64.0;
 /// So many places each way tell how large a spline surface is.
 const PLACES: usize = 64;
 /// A border that goes on this far away jumps, as a part of the width of the surface.
@@ -82,8 +87,7 @@ fn found(pieces: &Pieces, number: usize) -> Option<Found> {
     let face = &pieces.faces[number];
     let edges = |border: &Loop| if let Loop::Edges(sides) = border { Some(sides.clone()) } else { None };
     let borders: Vec<Vec<Side>> = face.loops.iter().filter_map(edges).collect();
-    let first = borders.first()?.first()?;
-    let near = pieces.edges[first.edge as usize].curve.start_point();
+    let near = beside(face, &pieces.edges)?;
     let chart = Chart::of_spline(&face.surface).or_else(|| Chart::new(&face.surface, near))?;
     let is_broken = match &face.surface {
         Surface::Spline(spline) => borders.iter().any(|sides| jumps(&chart, spline, pieces, sides)),
@@ -92,9 +96,12 @@ fn found(pieces: &Pieces, number: usize) -> Option<Found> {
     if !is_broken && !chart.closed.contains(&true) {
         return None;
     }
-    let traces: Vec<Vec<Step>> = borders.iter().map(|sides| chart.trace(pieces, sides)).collect();
+    let traces: Vec<Vec<Step>> = borders.iter().map(|sides| chart.trace(pieces, sides, face.flipped)).collect();
     // Seen along the normal of the surface, the face is to the left or to the right
     let sign = if face.flipped { -1.0 } else { 1.0 };
+    // The poles of a ball, and the tips of a ring that crosses its axis
+    let (middle, tip) = ((chart.range[1].0 + chart.range[1].1) / 2.0, chart.range[1].1);
+    let has_poles = chart.pole(0, 0).is_some() && chart.pole(0, 1).is_some();
     // The area below a height v for each radian around the axis, and the whole of the surface
     let below = |v: f64| match face.surface {
         Surface::Cylinder { radius, .. } => radius * v,
@@ -103,12 +110,17 @@ fn found(pieces: &Pieces, number: usize) -> Option<Found> {
             out * out.abs() / (2.0 * half_angle.sin())
         }
         Surface::Sphere { radius, .. } => radius * radius * v.sin(),
-        Surface::Torus { major, minor, .. } => minor * (major * v + minor * v.sin()),
+        // From the middle of a lemon or an apple, or from the outer side of a whole ring
+        Surface::Torus { major, minor, .. } => {
+            let middle = if chart.closed[1] { 0.0 } else { middle };
+            minor * (major * (v - middle) + minor * (v.sin() - middle.sin()))
+        }
         Surface::Plane { .. } | Surface::Spline(_) => 0.0,
     };
     let own = pieces.areas[number];
     let whole = match &face.surface {
         Surface::Sphere { radius, .. } => 2.0 * TAU * radius * radius,
+        Surface::Torus { .. } if has_poles => 2.0 * TAU * below(tip).abs(),
         Surface::Torus { major, minor, .. } => TAU * TAU * major * minor,
         Surface::Spline(spline) => {
             if is_broken {
@@ -123,21 +135,57 @@ fn found(pieces: &Pieces, number: usize) -> Option<Found> {
         }
         Surface::Plane { .. } | Surface::Cylinder { .. } | Surface::Cone { .. } => 0.0,
     };
+    // A surface can begin far from the face. Then every error of a sum around a border counts as much as that way is long,
+    // so the heights are measured from the middle of the borders. Around a tip or a tube only the true height will do.
+    let runs_around: i32 = traces.iter().map(|steps| chart.turns(0, steps)).sum();
+    let base = match face.surface {
+        Surface::Cylinder { .. } | Surface::Cone { .. } if runs_around == 0 => {
+            let heights = traces.iter().flatten().map(|step| step.at[1]);
+            let (low, high) = heights.fold((f64::INFINITY, f64::NEG_INFINITY), |(a, b), v| (a.min(v), b.max(v)));
+            below((low + high) / 2.0)
+        }
+        _ => 0.0,
+    };
     let mut sum = 0.0;
     for (sides, steps) in borders.iter().zip(&traces) {
         let curve = |side: usize| &pieces.edges[sides[side].edge as usize].curve.curve;
         for two in steps.windows(2).filter(|two| two[0].side == two[1].side) {
-            let way = two[1].t - two[0].t;
-            for (part, weight) in GAUSS {
-                let [p, along, _] = curve(two[0].side).derivatives(two[0].t + way * part);
-                let [u, v] = chart.place(p);
-                let v = if chart.closed[1] { v + ((two[0].at[1] - v) / TAU).round() * TAU } else { v };
-                let around = face.surface.derivatives(u, v).u;
-                sum -= sign * weight * way * below(v) * along.dot(around) / around.dot(around);
+            let stays = two[0].t == two[1].t;
+            // What goes around in a pole is counted by `over_poles`
+            if stays && has_poles {
+                continue;
+            }
+            // The step around is known from its ends, so the sum over places is only needed for what differs from the middle:
+            // over the knots of a spline it is 1e-5 off. In a pole the ends say nothing. In the tip of a cone or a ring a
+            // border goes around without a length, and there they say all.
+            let is_pole = |step: &Step| face.surface.derivatives(step.at[0], step.at[1]).u.length() < FLAT;
+            let level = if has_poles || !stays && two.iter().any(is_pole) {
+                0.0
+            } else {
+                below((two[0].at[1] + two[1].at[1]) / 2.0) - base
+            };
+            sum -= sign * level * (two[1].at[0] - two[0].at[0]);
+            if stays {
+                continue;
+            }
+            // Beside a pole a step can go far around
+            let count = ((two[1].at[0] - two[0].at[0]).abs() / AROUND).ceil().clamp(1.0, MOST);
+            let curve = curve(two[0].side);
+            for ends in smooth_parts(curve, two[0].t, two[1].t).windows(2) {
+                let way = (ends[1] - ends[0]) / count;
+                for (part, weight) in
+                    (0..count as usize).flat_map(|i| GAUSS.map(|(part, weight)| (i as f64 + part, weight)))
+                {
+                    let [p, along, _] = curve.derivatives(ends[0] + way * part);
+                    let [u, v] = chart.place(p);
+                    let v = if chart.closed[1] { v + ((two[0].at[1] - v) / TAU).round() * TAU } else { v };
+                    let around = face.surface.derivatives(u, v).u;
+                    sum -= sign * weight * way * (below(v) - base - level) * along.dot(around) / around.dot(around);
+                }
             }
         }
-        if matches!(face.surface, Surface::Sphere { .. }) {
-            sum += over_poles(&chart, sides, steps, curve, sign) * below(FRAC_PI_2);
+        if has_poles {
+            sum += over_poles(&chart, sides, steps, curve, sign) * below(tip);
         }
     }
     // Across the axis `below` counts backwards
@@ -151,18 +199,44 @@ fn found(pieces: &Pieces, number: usize) -> Option<Found> {
     Some(Found { area: sum.abs(), other: (sum.abs() - own).abs() })
 }
 
-/// How far a border turns in the poles of its sphere, in radians. There the way around has no length, but the face lies on
+/// A step along a curve, divided at the knots of a spline. How fast the place moves can change there, and three places in
+/// a step over a knot give a wrong sum: 0.00003 radians too little cost a face of 470 mm² 0.016 mm².
+fn smooth_parts(curve: &Curve, from: f64, to: f64) -> Vec<f64> {
+    let mut parts = vec![from];
+    if let Curve::Spline(spline) = curve {
+        let (low, high) = (from.min(to), from.max(to));
+        parts.extend(spline.knots.iter().filter(|knot| **knot > low && **knot < high));
+        if to < from {
+            parts[1..].reverse();
+        }
+        parts.dedup();
+    }
+    parts.push(to);
+    parts
+}
+
+/// How far a border turns in the poles of its surface, in radians. There the way around has no length, but the face lies on
 /// one side of all of it.
-fn over_poles<'a>(chart: &Chart, sides: &[Side], steps: &[Step], curve: impl Fn(usize) -> &'a Curve, sign: f64) -> f64 {
+fn over_poles<'a, 'b>(
+    chart: &Chart,
+    sides: &[Side],
+    steps: &'b [Step],
+    curve: impl Fn(usize) -> &'a Curve,
+    sign: f64,
+) -> f64 {
     let parts: Vec<&[Step]> = steps.chunk_by(|a, b| a.side == b.side).collect();
     let around = |a: &Step, b: &Step| chart.place(curve(a.side).point((a.t + b.t) / 2.0))[0];
+    let (low, high) = chart.range[1];
+    let up = |v: f64| v - (low + high) / 2.0;
     let mut angle = 0.0;
     for (i, part) in parts.iter().enumerate() {
-        let ([.., before, end], [start, after, ..]) = (*part, parts[(i + 1) % parts.len()]) else { continue };
-        if FRAC_PI_2 - end.at[1].abs() > POLE {
+        let ([.., end], [start, after, ..]) = (*part, parts[(i + 1) % parts.len()]) else { continue };
+        // The last step can stand there twice, before and behind the way around the pole
+        let Some(before) = part.iter().rev().find(|step| step.t != end.t) else { continue };
+        if (high - low) / 2.0 - up(end.at[1]).abs() > POLE {
             continue;
         }
-        let turn = (around(before, end) - around(start, after)) * sign * end.at[1].signum();
+        let turn = (around(before, end) - around(start, after)) * sign * up(end.at[1]).signum();
         // Up the seam and down again goes past all of the surface
         let is_seam = sides[end.side].edge == sides[start.side].edge;
         angle += if is_seam { TAU } else { turn.rem_euclid(TAU) };
@@ -292,6 +366,38 @@ mod tests {
         let wrong = misread(&pieces, &[]).unwrap();
         assert_eq!(wrong.faces, [0]);
         assert!((wrong.area[1] - (8.0 * TAU - right)).abs() < 1e-9);
+    }
+
+    #[test]
+    fn a_pipe_that_begins_far_away_is_found() {
+        // A window in a pipe, 0.2 mm wide and 0.1 mm high, 750 mm from where the pipe begins and 750 mm from the origin.
+        // Its lower side is a spline that lies 1e-5 mm beside it, as the edges of a file do; were all sides so, the errors would
+        // take each other away
+        let frame = Frame { origin: Vec3::new(750.0, -300.0, 0.0), ..Frame::WORLD };
+        let (radius, high) = (5.0, 750.0);
+        let place =
+            |u: f64, v: f64, off: f64| frame.origin + Vec3::new(u.cos() * (radius + off), u.sin() * (radius + off), v);
+        let corners = [(0.0, 0.0), (0.04, 0.0), (0.05, 0.1), (0.01, 0.1)].map(|(u, v)| place(u, high + v, 0.0));
+        let side = |from: (f64, f64), to: (f64, f64)| {
+            let at = |i: usize| {
+                let part = i as f64 / 6.0;
+                let off = if i % 6 == 0 || from.1 != to.1 || from.1 > 0.0 { 0.0 } else { 1e-5 };
+                place(from.0 + (to.0 - from.0) * part, high + from.1 + (to.1 - from.1) * part, off)
+            };
+            let spline = geom::Spline::through(&(0..=6).map(at).collect::<Vec<_>>(), None, None).unwrap();
+            let (start, end) = spline.domain();
+            Segment { curve: Curve::Spline(std::sync::Arc::new(spline)), start, end }
+        };
+        let ways = [(0.0, 0.0), (0.04, 0.0), (0.05, 0.1), (0.01, 0.1), (0.0, 0.0)];
+        let edges =
+            (0..4).map(|i| Edge { curve: side(ways[i], ways[i + 1]), start: i as u32, end: (i as u32 + 1) % 4 });
+        let own = 0.04 * radius * 0.1;
+        let sides = [(0, true), (1, true), (2, true), (3, true)];
+        let mut pieces = face(edges.collect(), corners.to_vec(), &sides, own);
+        pieces.faces[0].surface = Surface::Cylinder { frame, radius };
+        let found = found(&pieces, 0).unwrap().area;
+        assert!((found / own - 1.0).abs() < 1e-5, "{found} instead of {own}");
+        assert!(misread(&pieces, &[]).is_none());
     }
 
     #[test]

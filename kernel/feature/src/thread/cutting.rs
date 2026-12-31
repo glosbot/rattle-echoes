@@ -6,6 +6,7 @@
 use super::profile::Profile;
 use super::screw::{ring, screw};
 use super::size::{Shape, Side, Size};
+use crate::checks::{sized, sound_place};
 use crate::outline::SAME;
 use crate::primitive::{End, cone};
 use body::{Body, Shapes};
@@ -48,6 +49,9 @@ pub enum Finish {
     RunOut(f64),
 }
 
+/// More starts than any screw has.
+const MOST_STARTS: u32 = 100;
+
 impl Thread {
     /// A right-hand thread without tolerance and gap that runs out of the body at its beginning and stops at a wall.
     pub fn new(axis: Frame, size: Size, side: Side, length: f64) -> Result<Thread> {
@@ -63,6 +67,7 @@ impl Thread {
     }
 
     pub(super) fn check(&self) -> Result<()> {
+        sound_place("a thread", &self.axis)?;
         let [from, to] = self.ends;
         if !(from.is_finite() && to.is_finite() && to - from > SAME) {
             return Err(Error::refused(format!("a thread from {from} to {to} mm")));
@@ -73,6 +78,14 @@ impl Thread {
         }
         if self.finish.iter().any(|finish| matches!(finish, Finish::RunOut(length) if *length <= SAME)) {
             return Err(Error::refused("a run-out without a length: a wall is meant"));
+        }
+        sized(
+            "a thread",
+            &[self.ends[0], self.ends[1], self.air, self.shape.major, self.shape.minor, self.shape.pitch],
+        )?;
+        sized("a thread", &[self.size.pitch, self.size.ridge, self.size.taper])?;
+        if self.size.starts > MOST_STARTS {
+            return Err(Error::argument(format!("a thread with {} starts", self.size.starts)));
         }
         Ok(())
     }

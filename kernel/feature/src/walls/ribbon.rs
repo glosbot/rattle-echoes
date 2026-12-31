@@ -1,126 +1,127 @@
 // SPDX-FileCopyrightText: The RattleEchoes authors
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 
-//! The surface of straight lines that start side by side on an edge.
+//! The surface of straight lines between two edges.
 
 use super::{LOOKS, SAME, at, missing};
-use body::Edge;
-use geom::{Curve, Ends, Frame, Segment, SplineSurface, Surface, Way};
+use geom::patches::{Pairing, ruled, ruled_to_point};
+use geom::{Curve, Frame, Segment, Spline, Surface};
 use num::{Error, Result, Vec3};
 use std::sync::Arc;
 
-/// How far a ribbon made of splines may lie beside its lines, in millimetres.
+/// Radii and heights that differ by less, in millimetres, are the same.
 const CLOSE: f64 = 1e-7;
-/// The first and the largest number of parts into which an edge is divided for that.
-const FIRST: usize = 8;
-const MOST: usize = 2048;
 
-/// Lines across an edge.
+/// Straight lines from one curve to the other, between places with the same share of their parameters. Both run in the
+/// same direction.
 pub(super) struct Ribbon<'a> {
-    pub edge: &'a Edge,
-    /// The direction of the line that starts at a place of the edge, with the length 1.
-    pub way: &'a dyn Fn(Vec3) -> Result<Vec3>,
-    /// The part of the lines that is needed, in millimetres from the edge.
-    pub low: f64,
-    pub high: f64,
+    pub near: &'a Segment,
+    pub far: End<'a>,
+}
+
+/// Where the lines of a ribbon end.
+#[derive(Clone, Copy)]
+pub(super) enum End<'a> {
+    Curve(&'a Segment),
+    /// All of them in one point.
+    Point(Vec3),
 }
 
 impl Ribbon<'_> {
-    /// The place on the edge and the direction there, at a share of its length.
-    fn at(&self, share: f64) -> Result<(Vec3, Vec3)> {
-        let Segment { curve, start, end } = &self.edge.curve;
-        let place = curve.point(start + (end - start) * share);
-        Ok((place, (self.way)(place)?))
-    }
-
-    /// The surface: a plane, a cylinder or a cone where it is one. All `curves` have to lie on it.
-    pub fn surface(&self, curves: &[&Segment]) -> Result<Surface> {
-        for simple in [self.plane()?, self.round()?].into_iter().flatten() {
-            if holds(&simple, curves) {
+    /// The surface, which holds both curves: a plane, a cylinder or a cone where it is one, otherwise a spline.
+    pub fn surface(&self) -> Result<Surface> {
+        let curves: Vec<&Segment> = match self.far {
+            End::Curve(far) => vec![self.near, far],
+            End::Point(_) => vec![self.near],
+        };
+        for simple in [self.plane(), self.round()].into_iter().flatten() {
+            let holds_tip = !matches!(self.far, End::Point(tip) if simple.nearest(tip).distance.abs() >= SAME);
+            if holds_tip && holds(&simple, &curves) {
                 return Ok(simple);
             }
         }
-        let ruled = self.ruled()?;
-        if holds(&ruled, curves) {
-            return Ok(ruled);
-        }
-        Err(missing(&format!(
-            "straight lines across an edge that is not smooth at its end, near {}",
-            at(self.at(0.5)?.0)
-        )))
-    }
-
-    fn plane(&self) -> Result<Option<Surface>> {
-        let (from, line) = self.at(0.0)?;
-        let [_, way, _] = self.edge.curve.curve.derivatives(self.edge.curve.start);
-        Ok(Frame::new(from, line.cross(way), way).map(|frame| Surface::Plane { frame }))
-    }
-
-    /// Around the axis of an edge that is a circle.
-    fn round(&self) -> Result<Option<Surface>> {
-        let Curve::Circle { frame, radius } = &self.edge.curve.curve else { return Ok(None) };
-        let (place, line) = self.at(0.0)?;
-        let outwards = (place - frame.origin).unit().unwrap_or(frame.x);
-        let (out, up) = (line.dot(outwards), line.dot(frame.z));
-        if up.abs() < CLOSE {
-            return Ok(None);
-        }
-        let slope = out / up;
-        if slope.abs() < CLOSE {
-            return Ok(Some(Surface::Cylinder { frame: *frame, radius: *radius }));
-        }
-        Ok(Some(Surface::Cone { frame: *frame, radius: *radius, half_angle: slope.atan() }))
-    }
-
-    /// Straight along the lines, a spline across them.
-    fn ruled(&self) -> Result<Surface> {
-        let Segment { curve, start, end } = &self.edge.curve;
-        let closed = (curve.point(*start) - curve.point(*end)).length() < SAME;
-        let mut parts = FIRST;
-        while parts <= MOST {
-            let mut points = Vec::with_capacity(2 * parts + 2);
-            for i in 0..parts + usize::from(!closed) {
-                let (place, line) = self.at(i as f64 / parts as f64)?;
-                points.extend([place + line * self.low, place + line * self.high]);
+        let made = match self.far {
+            End::Curve(far) => {
+                let mixed = is_spline(self.near) != is_spline(far);
+                ruled(&even(self.near, mixed)?, &even(far, mixed)?, Pairing::Parameter)
             }
-            let ends = if closed { Ends::Ring } else { Ends::Open };
-            let across = Way::even(points.len() / 2, 0.0, 1.0, ends);
-            let along = Way::even(2, 0.0, 1.0, Ends::Open);
-            let surface = SplineSurface::through_grid(&points, &across, &along)
-                .map_err(|why| Error::broken(format!("the straight lines across an edge: {why}")))?;
-            let mut far = 0.0f64;
-            for i in 0..parts {
-                let share = (i as f64 + 0.5) / parts as f64;
-                let (place, line) = self.at(share)?;
-                for (side, v) in [(self.low, 0.0), (self.high, 1.0)] {
-                    let place = place + line * side;
-                    far = far.max((surface.point(surface.nearest_from(place, share, v).u, v) - place).length());
-                }
-            }
-            if far < CLOSE {
-                return Ok(Surface::Spline(Arc::new(surface)));
-            }
-            parts *= 2;
-        }
-        Err(missing(&format!("straight lines across an edge that is not smooth, near {}", at(self.at(0.5)?.0))))
+            End::Point(tip) => ruled_to_point(self.near, tip),
+        };
+        let surface = made.map_err(|why| {
+            missing(&format!("straight lines between two edges near {}: {}", at(self.middle()), why.text))
+        })?;
+        Ok(Surface::Spline(Arc::new(surface)))
     }
 
-    /// Does the normal of the surface point away from the direction in which `outwards` leads at a place of the edge?
-    pub fn is_flipped(&self, surface: &Surface, outwards: &dyn Fn(Vec3) -> Result<Vec3>) -> Result<bool> {
-        let (place, _) = self.at(0.5)?;
-        let foot = surface.nearest(place);
+    /// Half way between the middles of both curves.
+    pub fn middle(&self) -> Vec3 {
+        let half = |curve: &Segment| curve.curve.point((curve.start + curve.end) / 2.0);
+        let far = match self.far {
+            End::Curve(far) => half(far),
+            End::Point(tip) => tip,
+        };
+        (half(self.near) + far) / 2.0
+    }
+
+    /// Does the normal of the surface point away from a direction in the middle?
+    pub fn is_flipped(&self, surface: &Surface, outwards: Vec3) -> Result<bool> {
+        let foot = surface.nearest(self.middle());
         let own = surface.normal(foot.u, foot.v);
-        let own = own.ok_or_else(|| Error::broken("straight lines across an edge without a normal"))?;
-        Ok(own.dot(outwards(place)?) < 0.0)
+        let own = own.ok_or_else(|| Error::broken("straight lines between two edges without a normal"))?;
+        Ok(own.dot(outwards) < 0.0)
     }
+
+    /// The plane through the three places that lie farthest apart.
+    fn plane(&self) -> Option<Surface> {
+        let first = self.near.start_point();
+        let mut places: Vec<Vec3> = places(self.near).collect();
+        match self.far {
+            End::Curve(far) => places.extend(self::places(far)),
+            End::Point(tip) => places.push(tip),
+        }
+        let second = places.iter().copied().max_by(|a, b| (*a - first).length().total_cmp(&(*b - first).length()))?;
+        let across = |p: &Vec3| (second - first).cross(*p - first);
+        let third = places.iter().max_by(|a, b| across(a).length().total_cmp(&across(b).length()))?;
+        Frame::new(first, across(third), second - first).map(|frame| Surface::Plane { frame })
+    }
+
+    /// Around the common axis of two circles.
+    fn round(&self) -> Option<Surface> {
+        let Curve::Circle { frame, radius } = &self.near.curve else { return None };
+        let End::Curve(Segment { curve: Curve::Circle { frame: other, radius: wide }, .. }) = self.far else {
+            return None;
+        };
+        let high = (other.origin - frame.origin).dot(frame.z);
+        if high.abs() < CLOSE {
+            return None;
+        }
+        if (wide - radius).abs() < CLOSE {
+            return Some(Surface::Cylinder { frame: *frame, radius: *radius });
+        }
+        Some(Surface::Cone { frame: *frame, radius: *radius, half_angle: ((wide - radius) / high).atan() })
+    }
+}
+
+fn is_spline(curve: &Segment) -> bool {
+    matches!(curve.curve, Curve::Spline(_))
+}
+
+/// The curve so that equal shares of its parameter are equal parts of its angle, too: beside a spline that follows the
+/// parameter of a circle. A circle written as a spline of its own is not that even.
+fn even(curve: &Segment, mixed: bool) -> Result<Segment> {
+    if !mixed || !matches!(curve.curve, Curve::Circle { .. } | Curve::Ellipse { .. }) {
+        return Ok(curve.clone());
+    }
+    let place = |share: f64| Ok(curve.curve.point(curve.start + (curve.end - curve.start) * share));
+    let spline = Spline::along(1.0, &[], 0.1 * CLOSE, &place)?;
+    Ok(Segment { curve: Curve::Spline(Arc::new(spline)), start: 0.0, end: 1.0 })
+}
+
+fn places(curve: &Segment) -> impl Iterator<Item = Vec3> {
+    (0..=LOOKS).map(|i| curve.curve.point(curve.start + (curve.end - curve.start) * i as f64 / LOOKS as f64))
 }
 
 /// Do all these curves lie on a surface?
 pub(super) fn holds(surface: &Surface, curves: &[&Segment]) -> bool {
-    let on = |curve: &&Segment| {
-        let Segment { curve, start, end } = curve;
-        let place = |i: usize| curve.point(start + (end - start) * i as f64 / LOOKS as f64);
-        (0..=LOOKS).all(|i| surface.nearest(place(i)).distance.abs() < SAME)
-    };
-    curves.iter().all(on)
+    curves.iter().all(|curve| places(curve).all(|place| surface.nearest(place).distance.abs() < SAME))
 }

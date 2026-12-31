@@ -142,7 +142,7 @@ fn shared(sketch: &Sketch, one: CurveId, two: CurveId) -> Option<Vec2> {
 }
 
 /// How far a constraint is from holding, in millimetres at the size of the sketch.
-fn open(sketch: &Sketch, constraint: &Constraint) -> f64 {
+pub fn open(sketch: &Sketch, constraint: &Constraint) -> f64 {
     let p = |point: &PointId| at(sketch, *point);
     let apart = |a: Vec2, b: Vec2| (a - b).length();
     let far = |values: Vec<f64>| values.into_iter().fold(0.0, |a: f64, b| if b.abs() <= a { a } else { b.abs() });

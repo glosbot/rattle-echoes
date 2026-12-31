@@ -5,6 +5,7 @@
 
 use crate::moved::store;
 use crate::outline::{Outline, SAME, Side, plain};
+use crate::skin::ring::SMOOTH;
 use area2d::triangulate;
 use body::{Body, Mesh, Shapes};
 use geom::{Curve, Frame, Segment, SplineSurface, Surface};
@@ -26,6 +27,7 @@ pub(crate) fn turned(
     angles: Option<(f64, f64)>,
     solid: bool,
 ) -> Result<Body> {
+    let borders = &borders.iter().map(divided).collect::<Vec<Border>>()[..];
     let u = angles.unwrap_or((0.0, TAU));
     let first = Outline::turned(borders, &half(around, u.0), solid)?;
     if let Some(p) = first.points.iter().find(|p| p.x < -SAME) {
@@ -71,6 +73,20 @@ pub(crate) fn turned(
         return Err(Error::broken("revolve: the faces of a surface body do not fit together"));
     }
     Ok(Body { mesh: lathe.mesh, solid })
+}
+
+/// A border that is one closed curve with a corner where it begins, as two pieces. In one piece it would leave a surface
+/// that meets itself in the corner, and a body has edges only between different surfaces.
+fn divided(border: &Border) -> Border {
+    let [(number, piece)] = &border[..] else { return border.clone() };
+    let way = |t: f64| piece.curve.tangent(t).unwrap_or(Vec3::ZERO);
+    let (from, to) = (way(piece.start), way(piece.end));
+    let is_closed = (piece.end_point() - piece.start_point()).length() <= SAME;
+    if !is_closed || from.cross(to).length().atan2(from.dot(to)) <= SMOOTH {
+        return border.clone();
+    }
+    let half = (piece.start + piece.end) / 2.0;
+    vec![(*number, Segment { end: half, ..piece.clone() }), (*number, Segment { start: half, ..piece.clone() })]
 }
 
 /// Is every edge used at most once in each direction?

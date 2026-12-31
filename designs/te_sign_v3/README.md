@@ -196,7 +196,8 @@ They are kept, so that both build the same. A comment stands where each one is.
 
 `tests/te_sign_v3.rs` builds the sign and compares names, heights, size, lights and the corners of the panels with the numbers
 of this page and with the corners in `tests/te_sign_v3_panels_asbuilt.json`, which were read from the original's model. It also
-counts the bodies that run into each other: 55 pairs, all of them marks for latches or plates behind a seam, and P5 with P6.
+counts the bodies that run into each other: 59 pairs. They are marks for latches, plates behind a seam, P5 with P6, and the
+two halves of the wall in its lower four layers, which share a film of at most 0.00004 mm along their seam.
 The tests need no font: they switch the labels off, but for one that expects the build to stop without Arial.
 
     cargo test -p te_sign_v3

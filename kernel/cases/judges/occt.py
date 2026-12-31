@@ -14,7 +14,7 @@ import numpy as np
 
 try:
     from OCP.Bnd import Bnd_Box
-    from OCP.BOPAlgo import BOPAlgo_ArgumentAnalyzer
+    from OCP.BOPAlgo import BOPAlgo_ArgumentAnalyzer, BOPAlgo_OperationAborted
     from OCP.BRep import BRep_Builder, BRep_Tool
     from OCP.BRepAdaptor import BRepAdaptor_Curve, BRepAdaptor_Surface
     from OCP.BRepAlgoAPI import BRepAlgoAPI_Common, BRepAlgoAPI_Cut, BRepAlgoAPI_Fuse
@@ -31,7 +31,8 @@ try:
     from OCP.BRepPrimAPI import (BRepPrimAPI_MakeBox, BRepPrimAPI_MakeCone, BRepPrimAPI_MakeCylinder,
                                  BRepPrimAPI_MakePrism, BRepPrimAPI_MakeRevol, BRepPrimAPI_MakeSphere,
                                  BRepPrimAPI_MakeTorus)
-    from OCP.GeomAbs import GeomAbs_Line, GeomAbs_Plane
+    from OCP.GeomAbs import (GeomAbs_Cone, GeomAbs_Cylinder, GeomAbs_Line, GeomAbs_Plane, GeomAbs_Sphere,
+                             GeomAbs_Torus)
     from OCP.GProp import GProp_GProps
     from OCP.ShapeUpgrade import ShapeUpgrade_UnifySameDomain
     from OCP.Standard import Standard_Failure
@@ -278,11 +279,22 @@ def distance(a, b):
 def distances(shape, points):
     """How far points lie from the border of a shape."""
     skin = compound(parts(shape, TopAbs_FACE) or parts(shape, TopAbs_EDGE))
-    return [distance(BRepBuilderAPI_MakeVertex(gp_Pnt(*map(float, p))).Vertex(), skin) for p in points]
+    # On a body of 0.01 mm the search for the nearest point misses by up to half its size, so a small one is measured
+    # in a larger copy.
+    limits, larger = Bnd_Box(), 1.0
+    BRepBndLib.AddOptimal_s(skin, limits, False, False)
+    if not limits.IsVoid() and 0 < limits.SquareExtent() < 1:
+        larger = 10 / math.sqrt(limits.SquareExtent())
+        change = gp_Trsf()
+        change.SetScale(gp_Pnt(0, 0, 0), larger)
+        skin = placed(skin, change)
+    return [distance(BRepBuilderAPI_MakeVertex(gp_Pnt(*(float(x) * larger for x in p))).Vertex(), skin) / larger
+            for p in points]
 
 
 def check(shape, deep=False):
-    """Refuses what is not a proper shape. `deep` also looks for faces that cross each other; that takes longer."""
+    """Refuses what is not a proper shape. `deep` also looks for faces that cross each other; that takes longer. This search
+    gives up at some spline faces: then nobody knows, which is neither a refusal nor a proper shape."""
     if shape is None or shape.IsNull():
         raise Refused('OpenCascade gives no shape')
     if not BRepCheck_Analyzer(shape).IsValid():
@@ -292,8 +304,11 @@ def check(shape, deep=False):
         search.SetShape1(shape)
         search.SelfInterMode = True
         search.Perform()
-        if search.HasFaulty():
+        found = {result.GetCheckStatus() for result in search.GetCheckResult()}
+        if found - {BOPAlgo_OperationAborted}:
             raise Refused('the shape of OpenCascade crosses itself')
+        if found:
+            raise ValueError('OpenCascade gives up its search for crossings')
     for solid in solids(shape):
         props = GProp_GProps()
         BRepGProp.VolumeProperties_s(solid, props)
@@ -306,6 +321,39 @@ def merged(shape):
     work = ShapeUpgrade_UnifySameDomain(shape, True, True, False)
     work.Build()
     return work.Shape()
+
+
+def one_face(shape):
+    """The faces of a merged shape, those together that a person counts as one face.
+
+    Where a round wall is touched by another one along a line, OpenCascade does not merge the two halves on both sides of its
+    own seam: the wall would then be cut by that line alone. The seam is no edge, so they are one face all the same. Two
+    faces belong together when they are alone at an edge, on one surface, and pass smoothly into each other there."""
+    owners = TopTools_IndexedDataMapOfShapeListOfShape()
+    TopExp.MapShapesAndUniqueAncestors_s(shape, TopAbs_EDGE, TopAbs_FACE, owners)
+    known = parts(shape, TopAbs_FACE)
+    group = list(range(len(known)))
+    touched = [k for k in range(1, owners.Extent() + 1) if owners.FindFromIndex(k).Extent() > 2]
+    if touched:
+        beside = {k for i in touched for f in owners.FindFromIndex(i) for k, g in enumerate(known) if g.IsSame(f)}
+        for i in range(1, owners.Extent() + 1):
+            edge, sides = TopoDS.Edge_s(owners.FindKey(i)), [TopoDS.Face_s(f) for f in owners.FindFromIndex(i)]
+            if len(sides) != 2 or BRep_Tool.Degenerated_s(edge):
+                continue
+            a, b = (next(k for k, f in enumerate(known) if f.IsSame(s)) for s in sides)
+            if {a, b} <= beside and same_cylinder(*sides) and is_smooth(edge, sides, 0.5):
+                old, new = max(group[a], group[b]), min(group[a], group[b])
+                group = [new if g == old else g for g in group]
+    return [[f for f, g in zip(known, group) if g == number] for number in sorted(set(group))]
+
+
+def same_cylinder(one, two):
+    """Whether two faces lie on one and the same cylinder."""
+    a, b = BRepAdaptor_Surface(one), BRepAdaptor_Surface(two)
+    if a.GetType() != GeomAbs_Cylinder or b.GetType() != GeomAbs_Cylinder:
+        return False
+    a, b = a.Cylinder(), b.Cylinder()
+    return abs(a.Radius() - b.Radius()) < 1e-9 and a.Axis().IsCoaxial(b.Axis(), 1e-9, 1e-9)
 
 
 def is_flat(shape):
@@ -331,14 +379,14 @@ def sharp_edges(shape):
     """
     owners = TopTools_IndexedDataMapOfShapeListOfShape()
     TopExp.MapShapesAndUniqueAncestors_s(shape, TopAbs_EDGE, TopAbs_FACE, owners)
-    known, found, length = parts(shape, TopAbs_FACE), [], 0.0
+    known, found, length = one_face(shape), [], 0.0
     for i in range(1, owners.Extent() + 1):
         edge, sides = TopoDS.Edge_s(owners.FindKey(i)), [TopoDS.Face_s(f) for f in owners.FindFromIndex(i)]
         if BRep_Tool.Degenerated_s(edge) or (len(sides) == 1 and BRep_Tool.IsClosed_s(edge, sides[0])):
             continue
         if len(sides) == 2 and all(is_smooth(edge, sides, share) for share in (0.5, 0.0625, 0.9375)):
             continue
-        pair = frozenset(next(k for k, f in enumerate(known) if f.IsSame(s)) for s in sides)
+        pair = frozenset(next(k for k, faces in enumerate(known) if any(f.IsSame(s) for f in faces)) for s in sides)
         ends = [v for v in (TopExp.FirstVertex_s(edge), TopExp.LastVertex_s(edge)) if not v.IsNull()]
         found.append((pair, ends))
         length += length_of(edge).Mass()
@@ -383,22 +431,106 @@ def joints(found):
     return links
 
 
+def highest(shape, box):
+    """The box, made larger where a curved face goes on beyond it.
+
+    `AddOptimal` looks for the highest place of a face from a few places, and on a face with several tops it can end at a
+    lower one: one body got a box of 18.187 mm on one computer and the right 18.198 mm on another. So each side is looked
+    for a second time, from the highest places of a grid on all faces, and uphill from there in smaller and smaller steps.
+    Three different places of a face are tried: the tip of a lemon is about one place for all u, and no small step from
+    there leads to a top that lies beside it on the other side.
+    Every place lies on the shape, so the box never gets larger than the shape is."""
+    simple = (GeomAbs_Plane, GeomAbs_Cylinder, GeomAbs_Cone, GeomAbs_Sphere, GeomAbs_Torus)
+    skins = [s for s in map(BRepAdaptor_Surface, parts(shape, TopAbs_FACE)) if s.GetType() not in simple]
+    ranges = [(s.FirstUParameter(), s.LastUParameter(), s.FirstVParameter(), s.LastVParameter()) for s in skins]
+    grid = [(i, *(a + (b - a) * k / 12 for a, b, k in ((r[0], r[1], j), (r[2], r[3], l))))
+            for i, r in enumerate(ranges) if max(map(abs, r)) < 1e9 for j in range(13) for l in range(13)]
+    if not grid:
+        return box
+    places = np.array([skins[i].Value(u, v).Coord() for i, u, v in grid])
+
+    def there(i, u, v):
+        return BRepClass_FaceClassifier(skins[i].Face(), gp_Pnt2d(u, v), 1e-9).State() != TopAbs_OUT
+
+    box = list(box)
+    # Of places as close together as those around a tip one is enough
+    close = 1e-3 * float((places.max(axis=0) - places.min(axis=0)).max())
+    for side in range(6):
+        axis, sign = side % 3, 1 if side > 2 else -1
+        begun = {}
+        for k in np.argsort(-sign * places[:, axis])[:120]:
+            i, u, v = grid[k]
+            own = begun.get(i, [])
+            if len(own) == 3 or (not own and len(begun) == 4) or not there(i, u, v):
+                continue
+            if any(np.abs(places[k] - places[other]).max() < close for other in own):
+                continue
+            begun[i] = own + [k]
+            low, high = ranges[i][::2], ranges[i][1::2]
+            here, step = sign * places[k, axis], 1 / 12
+            for _ in range(400):
+                if step < 1e-7:
+                    break
+                near = [(min(max(u + a * step * (high[0] - low[0]), low[0]), high[0]),
+                         min(max(v + b * step * (high[1] - low[1]), low[1]), high[1]))
+                        for a, b in ((0, -1), (0, 1), (-1, 0), (1, 0), (-1, -1), (-1, 1), (1, -1), (1, 1))]
+                # Of equal ones the first, so that the way into a tip keeps its u: the top beside it lies on that side
+                value, at = max(((sign * skins[i].Value(*q).Coord()[axis], q) for q in near), key=lambda x: round(x[0], 9))
+                # Last digits lead nowhere: in a tip they would lead around it
+                if value > here + 1e-9 and there(i, *at):
+                    here, (u, v) = value, at
+                else:
+                    step /= 2
+            # Differences of the last digits are left as `AddOptimal` has them.
+            if here > sign * box[side] + 1e-6:
+                box[side] = float(sign * here)
+    return box
+
+
+def extent(shape):
+    """The box around a shape, void when there is nothing.
+
+    For a piece of a ball `AddOptimal` takes the whole range of its angles, so the corner of a ball that planes cut off
+    gets a box that is up to a radius too large. Such a face reaches as far as its edges, or as the highest and lowest
+    points of the ball where they belong to it."""
+    whole = Bnd_Box()
+    faces = parts(shape, TopAbs_FACE)
+    if not any(BRepAdaptor_Surface(f).GetType() == GeomAbs_Sphere for f in faces):
+        BRepBndLib.AddOptimal_s(shape, whole, False, False)
+        return whole
+    for face in faces:
+        skin = BRepAdaptor_Surface(face)
+        if skin.GetType() != GeomAbs_Sphere:
+            BRepBndLib.AddOptimal_s(face, whole, False, False)
+            continue
+        for edge in parts(face, TopAbs_EDGE):
+            if not BRep_Tool.Degenerated_s(edge):
+                BRepBndLib.AddOptimal_s(edge, whole, False, False)
+        middle, r = skin.Sphere().Location().Coord(), skin.Sphere().Radius()
+        for axis in range(3):
+            for sign in (-1, 1):
+                top = gp_Pnt(*(m + sign * r * (k == axis) for k, m in enumerate(middle)))
+                if distance(BRepBuilderAPI_MakeVertex(top).Vertex(), face) < 1e-7:
+                    whole.Add(top)
+    whole.SetGap(0.0)
+    return whole
+
+
 def measure(shape):
     """Everything that is compared, as a dictionary; see the README for what the quantities mean."""
     shape = merged(shape)
     bodies, skin = solids(shape), parts(shape, TopAbs_FACE)
-    limits = Bnd_Box()
-    BRepBndLib.AddOptimal_s(shape, limits, False, False)
+    limits = extent(shape)
     if limits.IsVoid():
         return {'kind': 'nothing'}
     limits.SetGap(0.0)
-    m = {'box': list(limits.Get())}
+    m = {'box': highest(shape, list(limits.Get()))}
     if not skin:
         props = length_of(shape)
         return {'kind': 'curve', 'length': props.Mass(), 'centre': centre_of(props), **m}
     m['area'] = surface_of(shape).Mass()
     m['edges'], m['sharp'] = sharp_edges(shape)
-    m['faces'] = len(skin)
+    m['faces'] = len(one_face(shape))
     if not bodies:
         return {'kind': 'sheet', 'centre': centre_of(surface_of(shape)), **m}
     loose = len(skin) - sum(len(parts(b, TopAbs_FACE)) for b in bodies)
@@ -416,7 +548,7 @@ def measure(shape):
 
 def each_face(shape):
     """Area and centre of every face after merging, largest first."""
-    found = [surface_of(f) for f in parts(merged(shape), TopAbs_FACE)]
+    found = [surface_of(compound(faces) if len(faces) > 1 else faces[0]) for faces in one_face(merged(shape))]
     return sorted(([p.Mass(), *centre_of(p)] for p in found), key=lambda f: [-round(f[0], 6), *f[1:]])
 
 

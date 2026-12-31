@@ -76,9 +76,8 @@ fn patterns_mirror() {
     check("patterns_mirror");
 }
 
-/// As the judges see it, unchanged; it fails.
+/// Bodies that touch themselves in a line. The judges have one edge there with four faces; `ours.rs` counts it so too.
 #[test]
-#[ignore = "open: the judges count an edge in which two solids meet once, the kernel twice"]
 fn patterns_open_mirror() {
     check("patterns_open_mirror");
 }

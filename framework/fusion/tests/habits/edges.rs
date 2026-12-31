@@ -539,9 +539,26 @@ fn what_an_edge_feature_does_not_take() -> Result<()> {
     let input = fillets.create_input()?;
     let edges = all_of(&[upright(&block, 1.0, 0.0)?])?;
     let set = input.edge_set_inputs()?.add_constant_radius_edge_set(&edges, &real(0.1)?, false)?;
-    set.set_continuity(SurfaceContinuityTypes::CurvatureSurfaceContinuityType)?;
+    set.set_continuity(SurfaceContinuityTypes::ConnectedSurfaceContinuityType)?;
     assert_eq!(fillets.add(&input).unwrap_err().fault, Fault::Missing);
     assert_eq!((fillets.count()?, app.report()?.missing.len()), (1, 1));
+    Ok(())
+}
+
+/// A rounding that bends as much as its neighbours takes less from an edge than a round one: 0.160406 of the square of the
+/// radius instead of 1 - pi / 4. The kernel's tests work this share out from the curve across the rounding.
+#[test]
+fn a_fillet_that_bends_as_much_as_its_neighbours() -> Result<()> {
+    let (app, root) = empty()?;
+    let block = block_of_8(&root)?;
+    let fillets = root.features()?.fillet_features()?;
+    let input = fillets.create_input()?;
+    let edges = all_of(&[upright(&block, 1.0, 0.0)?])?;
+    let set = input.edge_set_inputs()?.add_constant_radius_edge_set(&edges, &real(0.1)?, false)?;
+    set.set_continuity(SurfaceContinuityTypes::CurvatureSurfaceContinuityType)?;
+    fillets.add(&input)?;
+    assert_eq!(rounded(block.volume()?), rounded(8.0 - 2.0 * 0.160406 * 0.01));
+    assert_eq!(app.report()?.missing, [""; 0]);
     Ok(())
 }
 

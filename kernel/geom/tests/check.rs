@@ -4,7 +4,7 @@
 //! Numbers that are no curve and no surface are an error, never an answer.
 
 use geom::crossing::{Area, Borders, curve_and_curve, curve_and_surface, surfaces};
-use geom::{Curve, Frame, Segment, Surface};
+use geom::{Curve, Frame, Segment, Spline, Surface};
 use num::Vec3;
 use std::f64::consts::PI;
 
@@ -62,4 +62,17 @@ fn curves_that_are_none_meet_nothing() {
         assert!(curve_and_surface(&bad, &Area::whole(ball(5.0))).is_err(), "{bad:?}");
         assert!(curve_and_curve(&bad, &good).is_err() && curve_and_curve(&good, &bad).is_err(), "{bad:?}");
     }
+}
+
+#[test]
+fn an_empty_piece_of_a_spline_is_refused() {
+    let spline = Spline::through(&[Vec3::ZERO, Vec3::X, Vec3::Y], None, None).unwrap();
+    let end = spline.domain().0;
+    let empty = Segment { curve: Curve::Spline(spline.into()), start: end, end };
+    let good = Segment { curve: Curve::Line { origin: Vec3::ZERO, direction: Vec3::X }, start: 0.0, end: 9.0 };
+    assert!(curve_and_curve(&empty, &good).is_err() && curve_and_curve(&good, &empty).is_err());
+    assert!(curve_and_surface(&empty, &Area::whole(ball(5.0))).is_err());
+    // As a spline it is its one point
+    let point = empty.to_spline();
+    assert_eq!((point.points.len(), point.point(end)), (2, Vec3::ZERO));
 }

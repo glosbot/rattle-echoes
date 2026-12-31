@@ -1,0 +1,69 @@
+OK    blend_curve_cam_disc | Cam | result solid, 16034.295735 mm3, 5342.190008 mm2, 10 faces, 24 edges
+OK    blend_curve_cam_disc | Shaft | result solid, 4579.692303 mm3, 1658.699293 mm2, 6 faces, 12 edges
+OK    blend_curve_cam_disc | Key | result solid, 290.160000 mm3, 290.600000 mm2, 6 faces, 12 edges
+OK    blend_curve_cam_disc | Roller | result solid, 1256.637061 mm3, 879.645943 mm2, 4 faces, 4 edges
+OK    blend_curve_cam_disc | Pin | result solid, 502.174789 mm3, 392.827259 mm2, 3 faces, 2 edges
+OK    blend_curve_cam_disc | Fork and rod | result solid, 2873.621099 mm3, 1954.838862 mm2, 15 faces, 33 edges
+OK    blend_curve_cam_disc | Guide | result solid, 3989.640318 mm3, 1930.302859 mm2, 7 faces, 14 edges
+OK    blend_curve_cam_disc | Outline G2 | mark solid, 316.776025 mm3, 808.025016 mm2, 12 faces, 8 edges
+OK    blend_curve_cam_disc | Teeth G2 | mark solid, 101.335798 mm3, 923.982943 mm2, 219 faces, 146 edges
+OK    blend_curve_cam_disc | Tips G2 | mark solid, 160.456103 mm3, 803.474734 mm2, 213 faces, 142 edges
+OK    blend_curve_cam_disc | Ends of the pieces G2 | mark solid, 44.602238 mm3, 121.642468 mm2, 8 faces, 0 edges
+OK    blend_curve_cam_disc | Name G2 | mark solid, 55.214855 mm3, 213.454825 mm2, 39 faces, 26 edges
+OK    blend_curve_cam_disc | Outline G1 | mark solid, 318.905498 mm3, 813.348724 mm2, 12 faces, 8 edges
+OK    blend_curve_cam_disc | Teeth G1 | mark solid, 94.764106 mm3, 864.931732 mm2, 213 faces, 142 edges
+OK    blend_curve_cam_disc | Tips G1 | mark solid, 140.389649 mm3, 714.290492 mm2, 213 faces, 142 edges
+OK    blend_curve_cam_disc | Ends of the pieces G1 | mark solid, 44.602238 mm3, 121.642468 mm2, 8 faces, 0 edges
+OK    blend_curve_cam_disc | Name G1 | mark solid, 44.971069 mm3, 172.523029 mm2, 30 faces, 20 edges
+NOTE  blend_curve_cam_disc | Change of direction at the base 0.000000 , expected 0.000000
+NOTE  blend_curve_cam_disc | Curvature of the flank at the base 0.045455 , expected 0.045455
+NOTE  blend_curve_cam_disc | Change of direction at the nose 0.000000 , expected 0.000000
+NOTE  blend_curve_cam_disc | Curvature of the flank at the nose 0.125000 , expected 0.125000
+NOTE  blend_curve_cam_disc | Volume of the cam without its bore 18176.524311 mm³
+OK    blend_curve_coolant_line | Pump casing | result solid, 90459.856108 mm3, 13884.522134 mm2, 11 faces, 10 edges
+OK    blend_curve_coolant_line | Motor | result solid, 76152.205923 mm3, 16311.149057 mm2, 27 faces, 26 edges
+OK    blend_curve_coolant_line | Motor foot | result solid, 56026.594551 mm3, 10800.352058 mm2, 30 faces, 84 edges
+OK    blend_curve_coolant_line | Base plate | result solid, 246440.000000 mm3, 68106.000000 mm2, 6 faces, 12 edges
+OK    blend_curve_coolant_line | Heat exchanger | result solid, 172994.387223 mm3, 22209.556092 mm2, 17 faces, 16 edges
+OK    blend_curve_coolant_line | Saddle 1 | result solid, 25958.382895 mm3, 8087.214110 mm2, 6 faces, 12 edges
+OK    blend_curve_coolant_line | Saddle 2 | result solid, 25958.382895 mm3, 8087.214110 mm2, 6 faces, 12 edges
+OK    blend_curve_coolant_line | Expansion tank | result solid, 41573.102624 mm3, 7280.983527 mm2, 9 faces, 8 edges
+OK    blend_curve_coolant_line | Tank post | result solid, 19200.000000 mm3, 7456.000000 mm2, 6 faces, 12 edges
+OK    blend_curve_coolant_line | Supply tube | result solid, 9171.812221 mm3, 12328.043159 mm2, 8 faces, 8 edges
+OK    blend_curve_coolant_line | Supply tube clamp 1 | result solid, 339.298919 mm3, 582.940463 mm2, 6 faces, 6 edges
+OK    blend_curve_coolant_line | Supply tube clamp 2 | result solid, 339.298919 mm3, 582.940463 mm2, 6 faces, 6 edges
+OK    blend_curve_coolant_line | Return tube | result solid, 32336.830454 mm3, 11005.138143 mm2, 5 faces, 4 edges
+OK    blend_curve_coolant_line | Return tube clamp 1 | result solid, 339.298919 mm3, 582.940463 mm2, 6 faces, 6 edges
+OK    blend_curve_coolant_line | Return tube clamp 2 | result solid, 339.298919 mm3, 582.940463 mm2, 6 faces, 6 edges
+OK    blend_curve_coolant_line | Vent tube | result solid, 5681.329739 mm3, 3844.101791 mm2, 5 faces, 4 edges
+OK    blend_curve_coolant_line | Vent tube clamp 1 | result solid, 210.141531 mm3, 343.769316 mm2, 6 faces, 6 edges
+OK    blend_curve_coolant_line | Vent tube clamp 2 | result solid, 210.141531 mm3, 343.769316 mm2, 6 faces, 6 edges
+NOTE  blend_curve_coolant_line | Supply tube: change of direction at the joints 0.000000 , expected 0.000000
+NOTE  blend_curve_coolant_line | Supply tube: curvature at the joints 0.000000 , expected 0.000000
+NOTE  blend_curve_coolant_line | Supply tube: tightest bend radius 11.767039 mm
+NOTE  blend_curve_coolant_line | Supply tube: length with its stubs 185.363715 mm
+NOTE  blend_curve_coolant_line | Return tube: change of direction at the joints 0.000000 , expected 0.000000
+NOTE  blend_curve_coolant_line | Return tube: curvature at the joints 0.000000 , expected 0.000000
+NOTE  blend_curve_coolant_line | Return tube: tightest bend radius 10.234385 mm
+NOTE  blend_curve_coolant_line | Return tube: length with its stubs 285.920355 mm
+NOTE  blend_curve_coolant_line | Vent tube: change of direction at the joints 0.000000 , expected 0.000000
+NOTE  blend_curve_coolant_line | Vent tube: curvature jumps to 0.021045 
+NOTE  blend_curve_coolant_line | Vent tube: tightest bend radius 18.055490 mm
+NOTE  blend_curve_coolant_line | Vent tube: length with its stubs 200.935932 mm
+OK    blend_curve_carafe | Carafe | result solid, 112745.649603 mm3, 85510.792369 mm2, 14 faces, 14 edges
+OK    blend_curve_carafe | Carafe, cut open | result solid, 51172.098153 mm3, 41626.970966 mm2, 12 faces, 30 edges
+OK    blend_curve_carafe | Outline | mark solid, 333.949066 mm3, 969.533997 mm2, 15 faces, 10 edges
+OK    blend_curve_carafe | Joints | mark solid, 134.041287 mm3, 201.061930 mm2, 4 faces, 0 edges
+NOTE  blend_curve_carafe | Change of direction at the floor 0.000000 , expected 0.000000
+NOTE  blend_curve_carafe | Curvature of the joining curve at the floor 0.000000 , expected 0.000000
+NOTE  blend_curve_carafe | Change of direction at the belly below 0.000000 , expected 0.000000
+NOTE  blend_curve_carafe | Curvature of the joining curve at the belly below 0.021739 , expected 0.021739
+NOTE  blend_curve_carafe | Change of direction at the belly above 0.000000 , expected 0.000000
+NOTE  blend_curve_carafe | Curvature of the joining curve at the belly above 0.021739 , expected 0.021739
+NOTE  blend_curve_carafe | Change of direction at the neck 0.000000 , expected 0.000000
+NOTE  blend_curve_carafe | Curvature of the joining curve at the neck 0.000000 , expected 0.000000
+NOTE  blend_curve_carafe | Thinnest glass 2.327657 mm
+NOTE  blend_curve_carafe | Volume of the glass, by its outline 102344.196306 mm³
+EQUAL   blend_curve_cam_disc | 7 solids, 29526.221307 mm3, 12449.104224 mm2
+EQUAL   blend_curve_carafe | 2 solids, 163917.747145 mm3, 127137.763321 mm2
+EQUAL   blend_curve_coolant_line | 18 solids, 803730.361968 mm3, 192419.574639 mm2

@@ -28,6 +28,58 @@ pub(super) fn first(shapes: &mut Shapes, found: Vec<Parts>, why: Option<Error>) 
 
 /// The body without a set of faces.
 pub(super) fn closed(shapes: &mut Shapes, parts: &Parts, own: &BTreeSet<usize>) -> Result<Body> {
+    // A tiny face that was noise is gone already
+    let own = &own.iter().copied().filter(|face| parts.faces.get(*face).is_none_or(Option::is_some)).collect();
+    let why = match each_closed(shapes, parts, own) {
+        Ok(body) => return Ok(body),
+        Err(why) => why,
+    };
+    undivided(shapes, parts, own).ok_or(why)
+}
+
+/// Roundings that run into each other can divide a face into pieces that have no other neighbours any more, and leave
+/// small pieces of its plane that look the other way. Then none of them closes its own gap. The pieces become one face
+/// again that closes the gap of all roundings beside it at once, and the rest of the set goes afterwards.
+fn undivided(shapes: &mut Shapes, parts: &Parts, own: &BTreeSet<usize>) -> Option<Body> {
+    let islands = islands(parts, own);
+    let size = |set: &BTreeSet<usize>| -> f64 {
+        let faces = set.iter().filter_map(|face| parts.faces[*face].as_ref());
+        faces.filter_map(|face| parts.area(face)).map(f64::abs).sum()
+    };
+    let mut divided: Vec<&BTreeSet<usize>> = islands.iter().filter(|set| set.len() > 1).collect();
+    divided.sort_by(|a, b| size(b).total_cmp(&size(a)));
+    let corners = |face: usize| -> BTreeSet<usize> {
+        parts.faces[face].iter().flat_map(|face| face.loops.iter().flatten()).map(|side| parts.from(*side)).collect()
+    };
+    let owners = parts.owners();
+    for set in divided {
+        let around: BTreeSet<usize> = set.iter().flat_map(|face| corners(*face)).collect();
+        let mut group: BTreeSet<usize> =
+            own.iter().copied().filter(|face| !corners(*face).is_disjoint(&around)).collect();
+        for other in islands.iter().filter(|other| *other != set).flatten() {
+            let sides = parts.faces[*other].iter().flat_map(|face| face.loops.iter().flatten());
+            if sides.into_iter().all(|side| owners.get(&side.back()).is_some_and(|beside| group.contains(&beside.0))) {
+                group.insert(*other);
+            }
+        }
+        group.extend(set.iter().copied());
+        let Ok((found, _)) = gap::close(parts, &group, set.first().copied()) else { continue };
+        for parts in found {
+            let mut table = shapes.clone();
+            let Ok(body) = parts.body(&mut table) else { continue };
+            let rest: BTreeSet<usize> = own.difference(&group).copied().collect();
+            let done = if rest.is_empty() { Ok(body) } else { closed(&mut table, &parts, &rest) };
+            if let Ok(body) = done {
+                *shapes = table;
+                return Some(body);
+            }
+        }
+    }
+    None
+}
+
+/// Takes one group after the other away, each by itself.
+fn each_closed(shapes: &mut Shapes, parts: &Parts, own: &BTreeSet<usize>) -> Result<Body> {
     let mut parts = parts.clone();
     let groups = gap::groups(&parts, own);
     // Holes and bosses in one face each need no search: all at once
@@ -115,6 +167,35 @@ fn without(shapes: &mut Shapes, parts: &Parts, group: &BTreeSet<usize>) -> Resul
         }
     }
     Err(why.unwrap_or_else(|| Error::refused("the neighbours do not close the gap")))
+}
+
+/// Faces that have no neighbours but those of a group, in sets that lie on one surface and look to the same side.
+fn islands(parts: &Parts, group: &BTreeSet<usize>) -> Vec<BTreeSet<usize>> {
+    let owners = parts.owners();
+    let mut found: Vec<BTreeSet<usize>> = Vec::new();
+    for (number, face) in parts.faces.iter().enumerate() {
+        let Some(face) = face.as_ref().filter(|_| !group.contains(&number)) else { continue };
+        let mut sides = face.loops.iter().flatten().peekable();
+        let alone = sides.peek().is_some()
+            && sides.all(|side| owners.get(&side.back()).is_some_and(|(other, ..)| group.contains(other)));
+        if !alone {
+            continue;
+        }
+        let on = face.loops.iter().flatten().next().map(|side| parts.corners[parts.from(*side)]);
+        let same = |set: &&mut BTreeSet<usize>| {
+            let Some((first, on)) = set.first().copied().zip(on) else { return false };
+            let normals = parts.outwards(first, on).zip(parts.outwards(number, on));
+            parts.faces[first].as_ref().is_some_and(|other| other.surface.same(&face.surface).is_some())
+                && normals.is_some_and(|(one, two)| one.dot(two) > 0.0)
+        };
+        match found.iter_mut().find(same) {
+            Some(set) => {
+                set.insert(number);
+            }
+            None => found.push(BTreeSet::from([number])),
+        }
+    }
+    found
 }
 
 /// Gives faces other surfaces, in the first of these ways that fits: all neighbours stay; the edges of a face vanish; a

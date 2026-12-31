@@ -5,7 +5,7 @@
 
 use super::bands::{circle, grown, ring};
 use super::fill::{least, raised, removed, size, solid};
-use crate::checks::finite;
+use crate::checks::near;
 use crate::extrude::straight;
 use body::measure::bounds;
 use body::{Body, Shapes};
@@ -105,10 +105,11 @@ pub fn openings(outline: &[Border], grille: &Grille) -> Result<Vec<Vec3>> {
     let Grid { start, step, shifted, turn } = grille.grid;
     let margin = least("the margin of a grille", grille.margin)?;
     let step = [size("the step of a grille", step[0])?, size("the step of a grille", step[1])?];
-    if !(finite(start) && start.z.abs() <= crate::outline::SAME && turn.is_finite()) {
+    if !(near(start) && start.z.abs() <= crate::outline::SAME && turn.is_finite()) {
         return Err(Error::argument("a grille needs a place and a turn in the plane of its outline"));
     }
-    let field = grown(outline, -margin)?;
+    // A margin below the smallest length is none: the outline moved by it would have edges without length
+    let field = grown(outline, if margin > crate::outline::SAME { -margin } else { 0.0 })?;
     let (sin, cos) = turn.sin_cos();
     let (along, across) = (Vec3::new(cos, sin, 0.0), Vec3::new(-sin, cos, 0.0));
     // The rows and places that can lie in the box around the outline
@@ -126,7 +127,7 @@ pub fn openings(outline: &[Border], grille: &Grille) -> Result<Vec<Vec3>> {
         }
     }
     let count = (0..2).map(|i| high[i] - low[i] + 2.0).product::<f64>();
-    if !(count <= MOST as f64) {
+    if !(count <= MOST as f64 && low.iter().chain(&high).all(|v| v.abs() < 1e12)) {
         return Err(Error::refused(format!("a grille of about {count:.0} openings")));
     }
     let mut centres = Vec::new();

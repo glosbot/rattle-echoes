@@ -3,8 +3,9 @@
 
 //! Surface bodies: faces beside the faces of a body, and solids between two of them.
 
-use crate::walls::{Moved, ahead, alone, check, grow, moved, name, thick};
-use body::{Body, Mesh, Shapes, Topology, topology};
+use crate::checks::known;
+use crate::walls::{Moved, Reach, Thick, ahead, alone, grow, keep, moved, name, part_name, sound, thick};
+use body::{Body, Edge, Mesh, Shapes, Topology, topology};
 use geom::Surface;
 use num::{Error, Result};
 
@@ -15,20 +16,25 @@ use num::{Error, Result};
 /// 0.000001 mm for spline surfaces. Where two of the faces meet at an angle, the new ones go on until they cross. The
 /// free border goes along the normals of its face.
 ///
+/// Where two free borders come to a sharp edge at different slants, they end at different places of the new edge. Each
+/// face keeps its own border; the piece of the edge between the two places is a free border of the longer face. A corner in
+/// the tip of a cone goes to the tip of the parallel cone.
+///
 /// A rounding whose radius is no larger than the distance vanishes when it moves towards its centre, and the faces
-/// beside it cross. Missing, each with an error that names the face: any other face that vanishes, faces that run into
-/// each other, corners of four and more faces that fall apart, and a border that comes to a sharp edge at a slant.
+/// beside it cross; bevels vanish in the same way, and inner corners of four faces fall apart into corners of three.
+/// Missing, each with an error that names the face: faces that run into each other, and corners of four and more faces at
+/// the free border that fall apart.
 pub fn offset(shapes: &mut Shapes, body: &Body, topology: &Topology, faces: &[u32], distance: f64) -> Result<Body> {
+    known(shapes, Some(body), Some(topology))?;
     if !distance.is_finite() {
         return Err(Error::refused(format!("faces cannot move by {distance} mm")));
     }
-    let sheet = part(body, topology, faces)?;
+    let sheet = part(shapes, body, topology, faces)?;
     if distance == 0.0 {
         return Ok(sheet);
     }
     let own = body::topology(shapes, &sheet)?;
-    let result = apart(shapes, &sheet, &own, [0.0, distance])?;
-    Ok(result.body)
+    Ok(apart(shapes, &sheet, &own, distance)?.body)
 }
 
 /// Makes a solid from a surface body: `thickness` to the side of its normals, to the other one when it is negative, or
@@ -40,13 +46,14 @@ pub fn thicken(shapes: &mut Shapes, sheet: &Body, thickness: f64, symmetric: boo
     if sheet.solid {
         return Err(Error::refused("a solid is thick already; copy its faces with `offset` before"));
     }
-    if !thickness.is_finite() || thickness.abs() < THIN {
+    if !(THIN..1e9).contains(&thickness.abs()) {
         return Err(Error::refused(format!("a surface body does not become a solid {thickness} mm thick")));
     }
     let own = topology(shapes, sheet)?;
     let sides = if symmetric { [-thickness.abs(), thickness.abs()] } else { [thickness.min(0.0), thickness.max(0.0)] };
-    apart(shapes, sheet, &own, sides)?;
-    thick(shapes, sheet, &own, sides)
+    let Thick { solid, names } = thick(shapes, sheet, &own, sides)?;
+    sound(&solid, &|part| part_name(shapes, &own, names[part]))?;
+    Ok(solid.body)
 }
 
 /// How a surface body goes on beyond its border.
@@ -81,11 +88,44 @@ pub fn extend(
     distance: f64,
     beyond: Beyond,
 ) -> Result<Body> {
-    if sheet.solid {
-        return Err(Error::refused("a solid has no border at which it could go on"));
-    }
+    known(shapes, Some(sheet), Some(topology))?;
     if !(distance.is_finite() && distance >= THIN) {
         return Err(Error::refused(format!("a surface body cannot go on by {distance} mm")));
+    }
+    go_on(shapes, sheet, topology, edges, Reach::Far(distance), beyond)
+}
+
+/// As `extend`, but every place of the chosen edges goes on until it comes to the surface `to`, in which the new border
+/// then lies exactly. The surface counts as far as it goes: a plane, a cylinder and a cone never end. Where a way meets
+/// it more than once, the first time counts.
+///
+/// Each place goes square to the edge and does not turn on the surface of its face, and the edges beside the chosen ones
+/// go on as with `extend` until they arrive as well.
+///
+/// Refused when a place never arrives, naming it, and when the edge touches the surface already. Missing, besides what
+/// `extend` lists: two chosen edges of one face with a common corner, as their new borders would lie in one line.
+pub fn extend_to(
+    shapes: &mut Shapes,
+    sheet: &Body,
+    topology: &Topology,
+    edges: &[u32],
+    to: &Surface,
+    beyond: Beyond,
+) -> Result<Body> {
+    go_on(shapes, sheet, topology, edges, Reach::To(to), beyond)
+}
+
+fn go_on(
+    shapes: &mut Shapes,
+    sheet: &Body,
+    topology: &Topology,
+    edges: &[u32],
+    reach: Reach,
+    beyond: Beyond,
+) -> Result<Body> {
+    known(shapes, Some(sheet), Some(topology))?;
+    if sheet.solid {
+        return Err(Error::refused("a solid has no border at which it could go on"));
     }
     if edges.is_empty() {
         return Err(Error::argument("without an edge nothing goes on"));
@@ -97,7 +137,7 @@ pub fn extend(
     };
     let grows = beyond == Beyond::Surface || edges.iter().all(is_flat);
     let larger = if grows { grow } else { ahead };
-    let body = larger(shapes, sheet, topology, edges, distance)?;
+    let body = larger(shapes, sheet, topology, edges, reach)?;
     alone(&body)?;
     Ok(body)
 }
@@ -105,18 +145,16 @@ pub fn extend(
 /// Thicknesses and distances below this, in millimetres, are taken for a mistake.
 const THIN: f64 = 1e-3;
 
-/// Moves a surface body to two places, and looks whether they keep their distance. The second one comes back.
-fn apart(shapes: &mut Shapes, sheet: &Body, topology: &Topology, sides: [f64; 2]) -> Result<Moved> {
-    let count = topology.faces.len();
-    let one = moved(shapes, sheet, topology, &vec![sides[0]; count])?;
-    let two = moved(shapes, sheet, topology, &vec![sides[1]; count])?;
-    let asked = vec![(sides[1] - sides[0]).abs(); count];
-    check(shapes, [&one, &two], &asked, &|face| name(shapes, topology, face))?;
-    Ok(two)
+/// Moves a surface body, and looks whether its parts keep clear of each other.
+fn apart(shapes: &mut Shapes, sheet: &Body, topology: &Topology, distance: f64) -> Result<Moved> {
+    let new = moved(shapes, sheet, topology, &vec![distance; topology.faces.len()])?;
+    sound(&new, &|face| name(shapes, topology, face))?;
+    Ok(new)
 }
 
-/// Some faces of a body.
-fn part(body: &Body, topology: &Topology, faces: &[u32]) -> Result<Body> {
+/// Some faces of a body. Where its other faces are missing now, nobody can compute their common edges any more, so these
+/// are stored.
+fn part(shapes: &mut Shapes, body: &Body, topology: &Topology, faces: &[u32]) -> Result<Body> {
     let mut chosen = vec![false; topology.faces.len()];
     for face in faces {
         let slot = chosen.get_mut(*face as usize);
@@ -124,6 +162,13 @@ fn part(body: &Body, topology: &Topology, faces: &[u32]) -> Result<Body> {
     }
     if faces.is_empty() {
         return Err(Error::argument("a surface body needs a face"));
+    }
+    for (face, _) in topology.faces.iter().zip(&chosen).filter(|(_, chosen)| **chosen) {
+        let is_free = |edge: &&Edge| edge.faces.iter().filter(|face| chosen[**face as usize]).count() < 2;
+        for border in &face.loops {
+            let free = border.edges.iter().map(|side| &topology.edges[side.0 as usize]).filter(is_free);
+            keep(shapes, face.surface, &free.map(|edge| &edge.curve).collect::<Vec<_>>());
+        }
     }
     let mut triangles: Vec<u32> = Vec::new();
     for (face, _) in topology.faces.iter().zip(&chosen).filter(|(_, chosen)| **chosen) {

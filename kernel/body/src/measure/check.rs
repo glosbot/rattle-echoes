@@ -31,6 +31,12 @@ pub(crate) fn check(mesh: &Mesh) -> Result<()> {
     }
 }
 
+/// Whether these triangles exist in the mesh and their corners too, as those of a face of its topology have to.
+pub(crate) fn has_triangles(mesh: &Mesh, triangles: &[u32]) -> bool {
+    let is_there = |t: &[u32; 3]| t.iter().all(|&point| (point as usize) < mesh.points.len());
+    triangles.iter().all(|&t| mesh.triangles.get(t as usize).is_some_and(is_there))
+}
+
 /// The two points of a side. Side `3 * t + k` runs from corner k of triangle t to its next corner.
 pub(crate) fn ends(mesh: &Mesh, side: u32) -> (u32, u32) {
     let triangle = mesh.triangles[(side / 3) as usize];

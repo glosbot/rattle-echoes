@@ -13,17 +13,17 @@ OK    move_face_wedge | Machine foot | result solid, 27228.239169 mm3, 7578.9247
 NOTE  move_face_wedge | Volume of the lower wedge 244238.938552 mm³, expected 244238.938552
 NOTE  move_face_wedge | Volume of the upper wedge 213784.495921 mm³, expected 213784.495921
 NOTE  move_face_wedge | The machine rises by 2.468578 mm
-OK    move_face_crank | Before: moved faces | result surface, 0.000000 mm3, 1840.946266 mm2, 11 faces, 28 edges
-OK    move_face_crank | Before: other faces | result surface, 0.000000 mm3, 14472.160258 mm2, 29 faces, 68 edges
-OK    move_face_crank | After: moved faces | result surface, 0.000000 mm3, 1840.946266 mm2, 11 faces, 28 edges
-OK    move_face_crank | After: other faces | result surface, 0.000000 mm3, 14469.716177 mm2, 29 faces, 68 edges
+OK    move_face_crank | Before: moved faces | result surface, 0.000000 mm3, 1840.929098 mm2, 7 faces, 16 edges
+OK    move_face_crank | Before: other faces | result surface, 0.000000 mm3, 14474.628769 mm2, 29 faces, 74 edges
+OK    move_face_crank | After: moved faces | result surface, 0.000000 mm3, 1840.929098 mm2, 7 faces, 16 edges
+OK    move_face_crank | After: other faces | result surface, 0.000000 mm3, 14474.628769 mm2, 29 faces, 74 edges
 OK    move_face_crank | Pivot pin before | result solid, 4353.242108 mm3, 1844.052056 mm2, 5 faces, 4 edges
 OK    move_face_crank | Slot pin before | result solid, 3058.277616 mm3, 1513.556509 mm2, 5 faces, 4 edges
 OK    move_face_crank | Eye pin before | result solid, 3058.277616 mm3, 1513.556509 mm2, 5 faces, 4 edges
 OK    move_face_crank | Pivot pin after | result solid, 4353.242108 mm3, 1844.052056 mm2, 5 faces, 4 edges
 OK    move_face_crank | Slot pin after | result solid, 3058.277616 mm3, 1513.556509 mm2, 5 faces, 4 edges
 OK    move_face_crank | Eye pin after | result solid, 3058.277616 mm3, 1513.556509 mm2, 5 faces, 4 edges
-NOTE  move_face_crank | Volume after moving, against the volume before 52114.297827 mm³, expected 52114.297827
+NOTE  move_face_crank | Volume after moving, against the volume before 52114.383659 mm³, expected 52114.383659
 OK    move_face_console | Upright case: moved faces | result surface, 0.000000 mm3, 16349.309649 mm2, 20 faces, 38 edges
 OK    move_face_console | Upright case: other faces | result surface, 0.000000 mm3, 61200.000000 mm2, 5 faces, 12 edges
 OK    move_face_console | Screen upright | result solid, 8061.234502 mm3, 8581.783170 mm2, 10 faces, 24 edges

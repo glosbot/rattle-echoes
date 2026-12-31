@@ -206,3 +206,43 @@ fn a_wall_thicker_than_a_bend_names_the_spline() {
     let text = refused(&part, &[top], 11.0, 0.0);
     assert!(text.contains("a spline surface") && text.contains("vanishes") && text.contains("radius 10."), "{text}");
 }
+
+/// The same places in the same order, on a curve that runs the other way.
+fn turned(edge: &Segment) -> Segment {
+    let (start, end) = (-edge.start, -edge.end);
+    match edge.curve.clone() {
+        Curve::Line { origin, direction } => {
+            Segment { curve: Curve::Line { origin, direction: -direction }, start, end }
+        }
+        Curve::Spline(spline) => {
+            let (first, last) = spline.domain();
+            let there = |t: f64| first + last - t;
+            Segment { curve: Curve::Spline(spline.reversed().into()), start: there(edge.start), end: there(edge.end) }
+        }
+        _ => panic!("only lines and splines"),
+    }
+}
+
+#[test]
+fn an_open_side_whose_edges_run_against_their_curves() {
+    // Between the parabola y = x² / 40 and the lines x = 0 and y = 10, 30 mm high, with walls of 1 mm
+    let [a, b, c] = [v(0.0, 0.0, 0.0), v(10.0, 0.0, 0.0), v(20.0, 10.0, 0.0)];
+    let bow = Spline { degree: 2, knots: vec![0.0, 0.0, 0.0, 1.0, 1.0, 1.0], points: vec![a, b, c], weights: vec![] };
+    let corner = v(0.0, 10.0, 0.0);
+    let mut part = Part::prism(&[outline(vec![whole(bow), line(c, corner), line(corner, a)])], 0.0, 30.0);
+    let below = |x: f64| x * x * x / 120.0;
+    let end = 360.0f64.sqrt();
+    let hole = (9.0 * (end - 1.0) - below(end) + below(1.0)) * 28.0;
+    let side = face(&part, 10.0, 2.5, 15.0);
+    for _ in 0..2 {
+        close(hollow(&part, &[side], 1.0, 0.0).volume(), (200.0 - below(20.0)) * 30.0 - hole);
+        for edge in &mut part.topology.edges {
+            let other = turned(&edge.curve);
+            for (one, two) in [(edge.curve.start, other.start), (edge.curve.end, other.end)] {
+                assert!((edge.curve.curve.point(one) - other.curve.point(two)).length() < 1e-9);
+            }
+            assert!((other.end - other.start) * (edge.curve.end - edge.curve.start) < 0.0);
+            edge.curve = other;
+        }
+    }
+}

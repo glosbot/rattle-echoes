@@ -5,6 +5,7 @@
 
 mod bonnet;
 mod camshaft;
+mod steering_wheel;
 mod vase;
 mod wing;
 
@@ -20,7 +21,8 @@ pub(super) const ABOUT: &str = "Works on the points that pull a curve or a surfa
                                 changing the shape, cuts, turns around, joins and splits into Bezier pieces, or takes \
                                 knots out within a tolerance.";
 
-pub(super) const EXAMPLES: &[Example] = &[bonnet::EXAMPLE, vase::EXAMPLE, camshaft::EXAMPLE, wing::EXAMPLE];
+pub(super) const EXAMPLES: &[Example] =
+    &[bonnet::EXAMPLE, vase::EXAMPLE, camshaft::EXAMPLE, wing::EXAMPLE, steering_wheel::EXAMPLE];
 
 /// The net of control points as beads and thin rods between neighbours. `rows` is how many points lie in a row; a curve
 /// has all of them in one row. The rods end before the beads, so that nothing touches.

@@ -1,0 +1,88 @@
+OK    import_svg_weather_vane | Whale | result solid, 41507.270372 mm3, 24160.393973 mm2, 25 faces, 68 edges
+OK    import_svg_weather_vane | Arrow with its tube | result solid, 15283.299085 mm3, 9311.576515 mm2, 21 faces, 50 edges
+OK    import_svg_weather_vane | Post with the quarters | result solid, 32486.898506 mm3, 15920.556711 mm2, 65 faces, 162 edges
+NOTE  import_svg_weather_vane | Area of the whale 10492.786330 mm², expected 10492.786330
+NOTE  import_svg_weather_vane | Volume of the whale 41971.145321 mm³, expected 41971.145321
+NOTE  import_svg_weather_vane | Radius of its eye 4.000000 mm, expected 4.000000
+OK    import_svg_guitar | Blank | before solid, 3774019.200000 mm3, 231517.593353 mm2, 13 faces, 33 edges
+OK    import_svg_guitar | Pockets as one body | tool solid, 187392.055922 mm3, 35633.152690 mm2, 24 faces, 48 edges
+OK    import_svg_guitar | Body | result solid, 3533545.872414 mm3, 253995.576276 mm2, 47 faces, 115 edges
+OK    import_svg_guitar | Neck | result solid, 802603.490526 mm3, 105604.202656 mm2, 16 faces, 36 edges
+OK    import_svg_guitar | Pegs | result solid, 7850.840041 mm3, 4948.008429 mm2, 18 faces, 12 edges
+OK    import_svg_guitar | Pickups | result solid, 106752.419005 mm3, 22521.888359 mm2, 18 faces, 36 edges
+OK    import_svg_guitar | Bridge | result solid, 7524.000000 mm3, 3238.000000 mm2, 6 faces, 12 edges
+OK    import_svg_guitar | Nut | result solid, 308.000000 mm3, 577.200000 mm2, 6 faces, 12 edges
+OK    import_svg_guitar | Strings | result solid, 3232.823436 mm3, 12940.718521 mm2, 18 faces, 12 edges
+OK    import_svg_guitar | Strings over the head | result solid, 470.932043 mm3, 1893.152949 mm2, 18 faces, 12 edges
+NOTE  import_svg_guitar | Volume of the blank 3774019.200000 mm³, expected 3774019.200000
+NOTE  import_svg_guitar | Wood taken out for the pockets 178022.453125 mm³, expected 178022.453125
+OK    import_svg_trivet | Card | result solid, 40000.000000 mm3, 80800.000000 mm2, 6 faces, 12 edges
+OK    import_svg_trivet | Curves of the file | mark solid, 802.064547 mm3, 4022.386535 mm2, 37 faces, 24 edges
+OK    import_svg_trivet | Trivet | result solid, 151654.210083 mm3, 61239.847607 mm2, 76 faces, 204 edges
+NOTE  import_svg_trivet | Shapes that are drawn 18.000000 , expected 18.000000
+NOTE  import_svg_trivet | Area of the rim 6710.441908 mm², expected 6710.441908
+NOTE  import_svg_trivet | Volume of the casting 151654.210083 mm³
+OK    import_svg_violin | Drawing: cut through | result solid, 2051.405238 mm3, 5200.894633 mm2, 54 faces, 36 edges
+OK    import_svg_violin | Drawing: groove | result solid, 1386.735599 mm3, 4676.736791 mm2, 72 faces, 48 edges
+OK    import_svg_violin | Drawing: on top | result solid, 2198.785118 mm3, 5649.769886 mm2, 118 faces, 76 edges
+OK    import_svg_violin | Front without the groove | before solid, 148648.634472 mm3, 64560.878503 mm2, 20 faces, 54 edges
+OK    import_svg_violin | Groove cutter | tool solid, 2534.911065 mm3, 5055.167736 mm2, 36 faces, 72 edges
+OK    import_svg_violin | Front | result solid, 147169.936351 mm3, 66277.477914 mm2, 50 faces, 126 edges
+OK    import_svg_violin | Neck | result solid, 10034.672455 mm3, 4723.107637 mm2, 12 faces, 30 edges
+OK    import_svg_violin | Pegs | result solid, 1366.978399 mm3, 1628.144623 mm2, 56 faces, 120 edges
+OK    import_svg_violin | Fingerboard | result solid, 11490.108589 mm3, 8766.961177 mm2, 6 faces, 12 edges
+OK    import_svg_violin | Tailpiece | result solid, 6374.382056 mm3, 3880.031182 mm2, 6 faces, 12 edges
+OK    import_svg_violin | Bridge | result solid, 2950.429094 mm3, 1577.526031 mm2, 6 faces, 12 edges
+NOTE  import_svg_violin | Size of the file 29458.000000 bytes
+NOTE  import_svg_violin | Straight lines 46.000000 
+NOTE  import_svg_violin | Circles and arcs 20.000000 
+NOTE  import_svg_violin | Splines 18.000000 
+NOTE  import_svg_violin | Volume of the front before the groove 148648.634472 mm³, expected 148648.634472
+NOTE  import_svg_violin | Volume of the front with the groove 147169.936351 mm³, expected 147169.936351
+OK    import_svg_flange | Drawing: flange outline | result solid, 2180.985181 mm3, 4361.970361 mm2, 2 faces, 0 edges
+OK    import_svg_flange | Drawing: bolt holes from a block | result solid, 1128.095783 mm3, 2256.191566 mm2, 6 faces, 0 edges
+OK    import_svg_flange | Drawing: face, pipe and gasket | result solid, 4336.901566 mm3, 8673.803132 mm2, 6 faces, 0 edges
+OK    import_svg_flange | Drawing: centre lines, left aside | result solid, 2378.918113 mm3, 4770.402596 mm2, 7 faces, 4 edges
+OK    import_svg_flange | Drawing: foot plate | result solid, 2876.909234 mm3, 5804.083951 mm2, 25 faces, 16 edges
+OK    import_svg_flange | Drawing: slots from a block | result solid, 884.398880 mm3, 1869.328725 mm2, 48 faces, 32 edges
+OK    import_svg_flange | Lower flange | result solid, 399650.322914 mm3, 74932.420686 mm2, 14 faces, 20 edges
+OK    import_svg_flange | Gasket | result solid, 13909.120301 mm3, 10733.021965 mm2, 4 faces, 4 edges
+OK    import_svg_flange | Upper flange | result solid, 399650.322914 mm3, 74932.420686 mm2, 14 faces, 20 edges
+OK    import_svg_flange | Foot plate | result solid, 381279.285614 mm3, 77913.686295 mm2, 27 faces, 74 edges
+OK    import_svg_flange | Bolts | result solid, 191116.308685 mm3, 51607.477124 mm2, 60 faces, 120 edges
+OK    import_svg_flange | Nuts | result solid, 26148.387586 mm3, 14980.797744 mm2, 54 faces, 120 edges
+NOTE  import_svg_flange | Size of the file 11120.000000 bytes
+NOTE  import_svg_flange | Bore that the size in the drawing gives 55.880000 mm, expected 55.880000
+NOTE  import_svg_flange | Area of the flange face 17245.789051 mm², expected 17245.789051
+NOTE  import_svg_flange | Volume of a flange with its pipe 399650.322914 mm³, expected 399650.322914
+NOTE  import_svg_flange | Area of the foot plate 31773.273801 mm², expected 31773.273801
+NOTE  import_svg_flange | Places of bolts that the file holds 6.000000 , expected 6.000000
+OK    import_svg_mill | Drawing: lines | result solid, 455.893684 mm3, 2055.458085 mm2, 69 faces, 46 edges
+OK    import_svg_mill | Drawing: arcs and ellipses | result solid, 50.085146 mm3, 228.962397 mm2, 15 faces, 10 edges
+OK    import_svg_mill | Drawing: splines | result solid, 95.478822 mm3, 426.894952 mm2, 6 faces, 4 edges
+OK    import_svg_mill | Drawing: axis, left aside | result solid, 41.913075 mm3, 335.697300 mm2, 3 faces, 2 edges
+OK    import_svg_mill | Ends that hung loose | mark solid, 184.055442 mm3, 424.743327 mm2, 20 faces, 0 edges
+OK    import_svg_mill | Body | result solid, 128393.591470 mm3, 28704.762218 mm2, 9 faces, 21 edges
+OK    import_svg_mill | Cap | result solid, 31243.737605 mm3, 6105.965164 mm2, 7 faces, 15 edges
+OK    import_svg_mill | Knob | result solid, 2152.511498 mm3, 1234.003759 mm2, 7 faces, 15 edges
+OK    import_svg_mill | Shaft | result solid, 4880.486605 mm3, 3434.474101 mm2, 3 faces, 2 edges
+OK    import_svg_mill | Ring | result solid, 2311.714997 mm3, 1943.624692 mm2, 6 faces, 12 edges
+OK    import_svg_mill | Grinder | result solid, 7429.019382 mm3, 2704.250074 mm2, 6 faces, 12 edges
+NOTE  import_svg_mill | Size of the file 9678.000000 bytes
+NOTE  import_svg_mill | Ends loose before closing gaps 20.000000 , expected 20.000000
+NOTE  import_svg_mill | Loose ends after closing them 0.000000 , expected 0.000000
+NOTE  import_svg_mill | Straight lines 23.000000 
+NOTE  import_svg_mill | Arcs and ellipse pieces 5.000000 
+NOTE  import_svg_mill | Splines 2.000000 
+NOTE  import_svg_mill | Volume of the Body 128393.591470 mm³, expected 128393.591470
+NOTE  import_svg_mill | Volume of the Cap 31243.737605 mm³, expected 31243.737605
+NOTE  import_svg_mill | Volume of the Knob 2152.511498 mm³, expected 2152.511498
+NOTE  import_svg_mill | Volume of the Shaft 4880.486605 mm³, expected 4880.486604
+NOTE  import_svg_mill | Volume of the Ring 2311.714997 mm³, expected 2311.714997
+NOTE  import_svg_mill | Volume of the Grinder 7429.019382 mm³, expected 7429.019382
+EQUAL   import_svg_flange | 58 solids, 1425539.956769 mm3, 332835.604829 mm2
+EQUAL   import_svg_guitar | 25 solids, 4462288.377465 mm3, 405718.736990 mm2
+EQUAL   import_svg_mill | 37 solids, 177054.428972 mm3, 47174.093040 mm2
+EQUAL   import_svg_trivet | 2 solids, 191654.210065 mm3, 142039.847591 mm2
+EQUAL   import_svg_violin | 97 solids, 185023.433004 mm3, 102380.649856 mm2
+EQUAL   import_svg_weather_vane | 3 solids, 89277.464140 mm3, 49392.526132 mm2

@@ -1,0 +1,493 @@
+# Written by judges/judge.py on 2026-12-30. Do not change it by hand.
+operation curves-2_ask
+about The length of a drawn curve, its place nearest to a point, and its place after a length.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case degree_1
+why a polygon
+param kind control
+param points 0 0 0
+param points 12 30 0
+param points 40 28 0
+param points 48 -10 0
+param points 75 -6 0
+param points 90 20 0
+param degree 1
+param closed 0
+param radii 0 0
+param ask 20 35 0
+param ask 60 -30 0
+param along 50
+kind numbers
+how openscad exact
+value opencascade length 0 156.52665238345824
+value opencascade nearest 0 19.60406091370558 29.456852791878173 0.0 56.842953020134225 -8.68993288590604 0.0
+value opencascade distance 0 5.557269899056951 21.542653180150968
+value opencascade place 0 29.644058070145075 28.73971013784678 0.0
+value opencascade way 0 0.9974586998307351 -0.07124704998790965 0.0
+value openscad length 0 156.5266513824463
+value formula length 0 156.52665238345807
+value formula nearest 0 19.604060913705588 29.45685279187817 0.0 56.84295302013424 -8.689932885906039 0.0
+value formula distance 0 5.557269899056955 21.542653180150964
+end
+case degree_2
+why a control spline of degree 2
+param kind control
+param points 0 0 0
+param points 12 30 0
+param points 40 28 0
+param points 48 -10 0
+param points 75 -6 0
+param points 90 20 0
+param degree 2
+param closed 0
+param radii 0 0
+param ask 20 35 0
+param ask 60 -30 0
+param ask 45 12 0
+param ask -10 -5 0
+param ask 100 30 0
+param ask 30 5 12
+param along 50
+kind numbers
+how openscad exact
+value opencascade length 0 138.9921638387504
+value opencascade nearest 0 21.757790861866876 28.578945862481937 0.0 59.422211740774976 -8.185047533730316 0.0 43.3905421031492 11.573528184786706 0.0 0.0 0.0 0.0 90.0 20.0 0.0 44.17293035601713 8.20798739855534 0.0
+value opencascade distance 0 6.657309137406834 21.822602740693053 1.665002381651966 11.180339887498949 14.142135623730951 18.845772417860772
+value opencascade place 0 34.19342399778833 26.352187465037314 0.0
+value opencascade way 0 0.8372374766263154 -0.5468394716298377 0.0
+value openscad length 0 138.9921474456787
+value formula length 0 138.99216383875057
+value formula nearest 0 21.757790861866876 28.578945862481937 0.0 59.422211740774976 -8.185047533730314 0.0 43.3905421031492 11.573528184786698 0.0 0.0 0.0 0.0 90.0 20.0 0.0 44.17293035601713 8.207987398555339 0.0
+value formula distance 0 6.657309137406834 21.82260274069306 1.6650023816519681 11.180339887498949 14.142135623730951 18.845772417860772
+end
+case degree_3
+why the usual control spline
+param kind control
+param points 0 0 0
+param points 12 30 0
+param points 40 28 0
+param points 48 -10 0
+param points 75 -6 0
+param points 90 20 0
+param degree 3
+param closed 0
+param radii 0 0
+param ask 20 35 0
+param ask 60 -30 0
+param ask 45 12 0
+param ask -10 -5 0
+param ask 100 30 0
+param ask 30 5 12
+param along 50
+kind numbers
+how openscad exact
+value opencascade length 0 128.27012775123728
+value opencascade nearest 0 21.721727988446794 25.889340761584915 0.0 60.81395751540302 -5.048712998677729 0.0 43.009839166045616 10.839810402873036 0.0 0.0 0.0 0.0 90.0 20.0 0.0 42.172998560943405 12.260928932375208 0.0
+value opencascade distance 0 9.27191776412621 24.964559877138527 2.3036449479656445 11.180339887498949 14.142135623730951 18.571563825529974
+value opencascade place 0 35.327872771766394 21.300103038335628 0.0
+value opencascade way 0 0.7344929263071148 -0.6786163431607075 0.0
+value openscad length 0 128.27011394500732
+value formula length 0 128.27012775123725
+value formula nearest 0 21.721727988446798 25.889340761584915 0.0 60.813957515403004 -5.048712998677731 0.0 43.00983916604562 10.839810402873034 0.0 0.0 0.0 0.0 90.0 20.0 0.0 42.17299856094341 12.260928932375204 0.0
+value formula distance 0 9.271917764126211 24.964559877138527 2.303644947965639 11.180339887498949 14.142135623730951 18.571563825529978
+end
+case degree_5
+why one polynomial piece
+param kind control
+param points 0 0 0
+param points 12 30 0
+param points 40 28 0
+param points 48 -10 0
+param points 75 -6 0
+param points 90 20 0
+param degree 5
+param closed 0
+param radii 0 0
+param ask 20 35 0
+param ask 60 -30 0
+param ask 45 12 0
+param ask -10 -5 0
+param ask 100 30 0
+param ask 30 5 12
+param along 50
+kind numbers
+how openscad exact
+value opencascade length 0 108.83682574300606
+value opencascade nearest 0 20.767065491122448 18.30406579128756 0.0 63.000021040989374 2.6269506917006438 0.0 43.89235956921687 10.00772237942004 0.0 0.0 0.0 0.0 90.0 20.0 0.0 34.62203624795442 14.917606989373427 0.0
+value opencascade distance 0 16.71354566120921 32.76458511388545 2.279481836156889 11.180339887498949 14.142135623730951 16.239524237891736
+value opencascade place 0 40.21482903780145 12.047098404774564 0.0
+value opencascade way 0 0.877269114952141 -0.47999885411434823 0.0
+value openscad length 0 108.83681869506836
+value formula length 0 108.83682574300606
+value formula nearest 0 20.767065491122448 18.30406579128756 0.0 63.00002104098937 2.6269506917006327 0.0 43.892359569216886 10.007722379420045 0.0 0.0 0.0 0.0 90.0 20.0 0.0 34.62203624795441 14.917606989373425 0.0
+value formula distance 0 16.71354566120921 32.764585113885445 2.2794818361568776 11.180339887498949 14.142135623730951 16.239524237891732
+end
+case closed_3
+why a closed one, which touches none of its points
+param kind control
+param points 0 0 0
+param points 12 30 0
+param points 40 28 0
+param points 48 -10 0
+param points 75 -6 0
+param points 90 20 0
+param degree 3
+param closed 1
+param radii 0 0
+param ask 20 35 0
+param ask 60 -30 0
+param ask 45 12 0
+param ask -10 -5 0
+param ask 100 30 0
+param ask 30 5 12
+param along 60
+kind numbers
+how openscad exact
+value opencascade length 0 179.1547194611894
+value opencascade nearest 0 21.328673274013724 27.427258086486834 0.0 60.345954885401085 -6.699741921363353 0.0 45.234762026631536 10.120440992232925 0.0 9.683777737397737 11.486739395152322 0.0 79.12307189031085 10.048679257850191 0.0 29.72740702388117 8.42169411102823 0.0
+value opencascade distance 0 7.688419392681268 23.302826251633192 1.8941634757397512 25.67613058657675 28.87734971657313 12.48127788009203
+value opencascade place 0 56.935135641737176 -6.250533194722957 0.0
+value opencascade way 0 0.9680322787567035 -0.25082565117049704 0.0
+value openscad length 0 179.15464782714844
+value formula length 0 179.15471946118942
+value formula nearest 0 21.328673274013724 27.42725808648683 0.0 60.345954885401085 -6.699741921363357 0.0 45.23476202663153 10.120440992232925 0.0 9.683777737397726 11.486739395152338 0.0 79.12307189031085 10.048679257850186 0.0 29.72740702388122 8.42169411102824 0.0
+value formula distance 0 7.688419392681271 23.302826251633192 1.8941634757397505 25.676130586576758 28.87734971657313 12.481277880092032
+end
+case closed_5
+why a closed one of degree 5
+param kind control
+param points 0 0 0
+param points 12 30 0
+param points 40 28 0
+param points 48 -10 0
+param points 75 -6 0
+param points 90 20 0
+param degree 5
+param closed 1
+param radii 0 0
+param ask 20 35 0
+param ask 60 -30 0
+param ask 45 12 0
+param ask -10 -5 0
+param ask 100 30 0
+param ask 30 5 12
+param along 60
+kind numbers
+how openscad exact
+value opencascade length 0 148.86993443247061
+value opencascade nearest 0 21.67445378240064 24.744027293234836 0.0 61.23922208397289 -4.0216494861711745 0.0 45.03244605407443 10.25038314316404 0.0 14.060548033682204 14.81922841322309 0.0 74.47468511265997 6.897607177609361 0.0 30.259580622165345 10.311997037621282 0.0
+value opencascade distance 0 10.391764606230636 26.007890471792525 1.7499176815352044 31.17229196861594 34.427637941309726 13.125726441881266
+value opencascade place 0 71.39420639563474 8.743434476530492 0.0
+value opencascade way 0 -0.9415932980113056 0.3367522251451244 0.0
+value openscad length 0 148.8698844909668
+value formula length 0 148.8699344324708
+value formula nearest 0 21.674453782400633 24.744027293234826 0.0 61.23922208397289 -4.021649486171165 0.0 45.03244605407443 10.250383143164036 0.0 14.060548033682224 14.819228413223072 0.0 74.47468511265996 6.897607177609348 0.0 30.259580622165345 10.311997037621275 0.0
+value formula distance 0 10.391764606230645 26.007890471792535 1.749917681535208 31.172291968615948 34.42763794130975 13.125726441881262
+end
+case in_space
+why points off the plane of the sketch
+param kind control
+param points 0 0 5
+param points 12 30 -5
+param points 40 28 5
+param points 48 -10 -5
+param points 75 -6 5
+param points 90 20 -5
+param degree 3
+param closed 0
+param radii 0 0
+param ask 20 35 0
+param ask 60 -30 0
+param ask 45 12 0
+param ask -10 -5 0
+param ask 100 30 0
+param ask 30 5 12
+param along 50
+kind numbers
+how openscad exact
+value opencascade length 0 130.08360613221421
+value opencascade nearest 0 21.771194869313167 25.898595396412247 -0.9704184025769287 60.79458740162988 -5.048068054244807 0.3317174824024738 43.021888859743164 10.819138499233782 0.21527567332354836 0.0 0.0 5.0 90.0 20.0 -5.0 41.49650434661998 13.379145280077148 0.530568261324144
+value opencascade distance 0 9.322789759473801 24.966784203268126 2.313806643331493 12.24744871391589 15.0 18.273684692054754
+value opencascade place 0 34.697690530547284 21.86115217850248 0.8674519017503433
+value opencascade way 0 0.7575837855171336 -0.6493850722993483 0.0660744715930414
+value openscad length 0 130.08346740380148
+value formula length 0 130.08360613221404
+value formula nearest 0 21.77119486931317 25.898595396412247 -0.9704184025769277 60.79458740162988 -5.0480680542448075 0.3317174824024741 43.02188885974317 10.81913849923378 0.21527567332354605 0.0 0.0 5.0 90.0 20.0 -5.0 41.496504346619986 13.37914528007715 0.5305682613241425
+value formula distance 0 9.322789759473801 24.966784203268126 2.3138066433314872 12.24744871391589 15.0 18.27368469205476
+end
+case there_and_back
+why a curve that nearly runs back on itself
+param kind control
+param points 0 0 0
+param points 40 1 0
+param points 0 2 0
+param points 40 3 0
+param degree 3
+param closed 0
+param radii 0 0
+param ask 30 0 0
+param ask 5 2.5 0
+param along 20
+kind numbers
+how openscad exact
+value opencascade length 0 40.548811064903006
+value opencascade nearest 0 29.89262512857424 2.6862742713085606 0.0 5.071722353885031 0.13933516272114344 0.0
+value opencascade distance 0 2.688419391335369 2.361754129881352
+value opencascade place 0 19.909353795740113 1.2517641693907227 0.0
+value opencascade way 0 0.7385611485520823 0.6741864948583806 0.0
+value openscad length 0 40.54880905151367
+value formula length 0 40.54881106490302
+value formula nearest 0 29.892625128574238 2.6862742713085606 0.0 5.07172235388503 0.13933516272114344 0.0
+value formula distance 0 2.688419391335369 2.361754129881352
+end
+case on_the_curve
+why a point that lies on the curve has the distance 0 at its start
+param kind control
+param points 0 0 0
+param points 12 30 0
+param points 40 28 0
+param points 48 -10 0
+param points 75 -6 0
+param points 90 20 0
+param degree 3
+param closed 0
+param radii 0 0
+param ask 0 0 0
+param along 1
+kind numbers
+how openscad exact
+value opencascade length 0 128.27012775123728
+value opencascade nearest 0 0.0 0.0 0.0
+value opencascade distance 0 0.0
+value opencascade place 0 0.37540461891389276 0.9268576162381412 0.0
+value opencascade way 0 0.37946971448333544 0.9252041589778637 0.0
+value openscad length 0 128.27011394500732
+value formula length 0 128.27012775123725
+value formula nearest 0 0.0 0.0 0.0
+value formula distance 0 0.0
+end
+case tiny
+why a curve of 0.1 mm
+param kind control
+param points 0.0 0.0 0.0
+param points 0.012 0.03 0.0
+param points 0.04 0.028 0.0
+param points 0.048 -0.01 0.0
+param points 0.075 -0.006 0.0
+param points 0.09 0.02 0.0
+param degree 3
+param closed 0
+param radii 0 0
+param ask 0.02 0.035 0.0
+param ask 0.06 -0.03 0.0
+param ask 0.045 0.012 0.0
+param ask -0.01 -0.005 0.0
+param ask 0.1 0.03 0.0
+param ask 0.03 0.005 0.012
+param along 0.05
+kind numbers
+how openscad exact
+value opencascade length 0 0.12827012775123728
+value opencascade nearest 0 0.021721727988446796 0.025889340761584917 0.0 0.060813957515403014 -0.005048712998677729 0.0 0.04300983916604562 0.010839810402873034 0.0 0.0 0.0 0.0 0.09 0.02 0.0 0.042172998560943406 0.012260928932375216 0.0
+value opencascade distance 0 0.009271917764126211 0.02496455987713853 0.0023036449479656384 0.011180339887498949 0.014142135623730956 0.01857156382552998
+value opencascade place 0 0.0353278727717664 0.021300103038335624 0.0
+value opencascade way 0 0.7344929263071149 -0.6786163431607076 0.0
+value openscad length 0 0.1282701139450073
+value formula length 0 0.1282701277512374
+value formula nearest 0 0.021721727988446796 0.025889340761584913 0.0 0.060813957515403014 -0.005048712998677731 0.0 0.04300983916604563 0.010839810402873035 0.0 0.0 0.0 0.0 0.09 0.02 0.0 0.04217299856094341 0.012260928932375206 0.0
+value formula distance 0 0.009271917764126215 0.024964559877138526 0.0023036449479656314 0.011180339887498949 0.014142135623730956 0.01857156382552998
+end
+case huge
+why a curve of 100 m
+param kind control
+param points 0.0 0.0 0.0
+param points 12000.0 30000.0 0.0
+param points 40000.0 28000.0 0.0
+param points 48000.0 -10000.0 0.0
+param points 75000.0 -6000.0 0.0
+param points 90000.0 20000.0 0.0
+param degree 3
+param closed 0
+param radii 0 0
+param ask 20000.0 35000.0 0.0
+param ask 60000.0 -30000.0 0.0
+param ask 45000.0 12000.0 0.0
+param ask -10000.0 -5000.0 0.0
+param ask 100000.0 30000.0 0.0
+param ask 30000.0 5000.0 12000.0
+param along 50000.0
+kind numbers
+how openscad exact
+value opencascade length 0 128270.12775123728
+value opencascade nearest 0 21721.727988446797 25889.340761584914 0.0 60813.95751540302 -5048.712998677729 0.0 43009.83916604562 10839.810402873036 0.0 0.0 0.0 0.0 90000.0 20000.0 0.0 42172.9985609434 12260.928932375215 0.0
+value opencascade distance 0 9271.917764126212 24964.559877138527 2303.6449479656426 11180.339887498949 14142.13562373095 18571.563825529975
+value opencascade place 0 35327.87277176639 21300.103038335626 0.0
+value opencascade way 0 0.7344929263071148 -0.6786163431607076 0.0
+value openscad length 0 128270.11394500732
+value formula length 0 128270.12775123726
+value formula nearest 0 21721.727988446793 25889.34076158492 0.0 60813.957515403 -5048.712998677731 0.0 43009.839166045625 10839.810402873036 0.0 0.0 0.0 0.0 90000.0 20000.0 0.0 42172.99856094341 12260.928932375205 0.0
+value formula distance 0 9271.917764126205 24964.559877138527 2303.644947965636 11180.339887498949 14142.13562373095 18571.56382552998
+end
+case far_away
+why ten metres away from the origin
+param kind control
+param points 10000.0 -10000.0 0
+param points 10012.0 -9970.0 0
+param points 10040.0 -9972.0 0
+param points 10048.0 -10010.0 0
+param points 10075.0 -10006.0 0
+param points 10090.0 -9980.0 0
+param degree 3
+param closed 0
+param radii 0 0
+param ask 10020.0 -9965.0 0
+param ask 10060.0 -10030.0 0
+param ask 10045.0 -9988.0 0
+param ask 9990.0 -10005.0 0
+param ask 10100.0 -9970.0 0
+param ask 10030.0 -9995.0 12
+param along 50
+kind numbers
+how openscad exact
+value opencascade length 0 128.27012775123728
+value opencascade nearest 0 10021.721727988446 -9974.110659238415 0.0 10060.813957515404 -10005.04871299868 0.0 10043.009839166045 -9989.160189597127 0.0 10000.0 -10000.0 0.0 10090.0 -9980.0 0.0 10042.172998560944 -9987.739071067625 0.0
+value opencascade distance 0 9.271917764125904 24.96455987713673 2.3036449479663212 11.180339887498949 14.142135623730951 18.571563825530202
+value opencascade place 0 10035.327872771766 -9978.699896961665 0.0
+value opencascade way 0 0.7344929263071148 -0.6786163431607075 0.0
+value openscad length 0 128.27011394500732
+value formula length 0 128.27012775123777
+value formula nearest 0 10021.721727988446 -9974.110659238417 0.0 10060.813957515402 -10005.04871299868 0.0 10043.009839166047 -9989.160189597127 0.0 10000.0 -10000.0 0.0 10090.0 -9980.0 0.0 10042.172998560944 -9987.739071067625 0.0
+value formula distance 0 9.271917764127691 24.964559877136672 2.303644947964749 11.180339887498949 14.142135623730951 18.571563825530202
+end
+case line
+why a line, with points beside it and beyond its end
+param kind line
+param points 0 0 0
+param points 30 40 0
+param degree 1
+param closed 0
+param radii 0 0
+param ask 11 23 0
+param ask 33 44 0
+param ask 15 20 7
+param along 10
+kind numbers
+cannot openscad it knows neither lengths nor distances of curves
+value opencascade length 0 50.0
+value opencascade nearest 0 15.0 20.0 0.0 30.0 40.0 0.0 15.0 20.0 0.0
+value opencascade distance 0 5.0 5.0 7.0
+value opencascade place 0 6.0 8.0 0.0
+value opencascade way 0 0.6 0.8 0.0
+value formula length 0 50.0
+value formula nearest 0 15.0 20.0 0.0 30.0 40.0 0.0 15.0 20.0 0.0
+value formula distance 0 5.0 5.0 7.0
+value formula place 0 6.0 8.0 0.0
+value formula way 0 0.6 0.8 0.0
+end
+case circle
+why a whole circle
+param kind circle
+param points 5 5 0
+param degree 1
+param closed 0
+param radii 10 0
+param ask 23 29 0
+param ask 8 9 0
+param along 15.707963267948966
+kind numbers
+cannot openscad it knows neither lengths nor distances of curves
+value opencascade length 0 62.83185307179586
+value opencascade nearest 0 11.0 13.0 0.0 11.0 13.0 0.0
+value opencascade distance 0 20.0 5.0
+value opencascade place 0 5.000000000000001 15.0 0.0
+value opencascade way 0 -1.0 6.123233995736766e-17 0.0
+value formula length 0 62.83185307179586
+value formula nearest 0 11.0 13.0 0.0 11.0 13.0 0.0
+value formula distance 0 20.0 5.0
+value formula place 0 5.0 15.0 0.0
+value formula way 0 -1.0 0.0 0.0
+end
+case arc
+why a quarter; a point behind it is nearest to an end
+param kind arc
+param points 0 0 0
+param points 3 0 0
+param points 0 3 0
+param degree 1
+param closed 0
+param radii 0 0
+param ask 3 -4 0
+param ask 3 3 0
+param along 1
+kind numbers
+cannot openscad it knows neither lengths nor distances of curves
+value opencascade length 0 4.71238898038469
+value opencascade nearest 0 3.0 0.0 0.0 2.121320343559643 2.1213203435596424 0.0
+value opencascade distance 0 4.0 1.2426406871192852
+value opencascade place 0 2.834870838944213 0.9815840903884566 0.0
+value opencascade way 0 -0.32719469679615215 0.9449569463147376 0.0
+value formula length 0 4.71238898038469
+value formula nearest 0 3.0 0.0 0.0 2.1213203435596424 2.1213203435596424 0.0
+value formula distance 0 4.0 1.2426406871192848
+end
+case ellipse
+why a whole ellipse with half axes 5 and 3
+param kind ellipse
+param points 0 0 0
+param degree 1
+param closed 0
+param radii 5 3
+param ask 0.2 8 0
+param ask 7 0 0
+param along 6
+kind numbers
+cannot openscad it knows neither lengths nor distances of curves
+value opencascade length 0 25.526998863398127
+value opencascade nearest 0 0.12497656469813385 2.9990627050762795 0.0 5.0 0.0 0.0
+value opencascade distance 0 5.00150000935754 2.0
+value opencascade place 0 0.38161591001211687 2.9912493956541346 0.0
+value opencascade way 0 -0.9989469807728442 0.04587951181975029 0.0
+end
+case few_points
+why fewer points than the degree needs
+param kind control
+param points 0 0 0
+param points 12 30 0
+param points 40 28 0
+param degree 3
+param closed 0
+param radii 0 0
+param ask 0 0 0
+param along 1
+kind refused
+refused too few points for the degree
+cannot openscad only OpenCascade can refuse
+end
+case no_length
+why a line from a point to itself
+param kind line
+param points 1 1 0
+param points 1 1 0
+param degree 1
+param closed 0
+param radii 0 0
+param ask 0 0 0
+param along 1
+kind refused
+refused OpenCascade: StdFail_NotDone
+cannot openscad only OpenCascade can refuse
+end
+case no_radius
+why an ellipse with a half axis below 0
+param kind ellipse
+param points 0 0 0
+param degree 1
+param closed 0
+param radii 5 -1
+param ask 0 0 0
+param along 1
+kind refused
+refused OpenCascade: Standard_ConstructionError
+cannot openscad only OpenCascade can refuse
+end

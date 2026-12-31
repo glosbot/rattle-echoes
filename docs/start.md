@@ -49,7 +49,7 @@ hello_box_base               60.00 x 40.00 x 30.00 mm     15.552 cm³, 11 faces
 hello_box_lid                60.00 x 40.00 x 4.00 mm      8.759 cm³, 11 faces
 out/hello_box/hello_box.step (23075 bytes)
 out/hello_box/hello_box.stl (2884 bytes)
-out/hello_box/hello_box.3mf (1462 bytes)
+out/hello_box/hello_box.3mf (1464 bytes)
 out/hello_box/hello_box.glb (14240 bytes)
 ```
 

@@ -27,15 +27,40 @@ OK    thicken_pleated_shade | Cable | result solid, 376.049305 mm3, 515.536240 m
 OK    thicken_pleated_shade | Switch | result solid, 923.628240 mm3, 571.769863 mm2, 3 faces, 2 edges
 NOTE  thicken_pleated_shade | Area of the thin shade 33953.170618 mm²
 NOTE  thicken_pleated_shade | Volume of the shade, and by hand 84005.529912 mm³, expected 84005.529912
-OK    thicken_wave_lounger | Thin board | before surface, 0.000000 mm3, 15795.342178 mm2, 4 faces, 13 edges
-OK    thicken_wave_lounger | Board | result solid, 72411.950785 mm3, 34972.051411 mm2, 12 faces, 30 edges
-OK    thicken_wave_lounger | Strip cut from the board | result solid, 8777.206156 mm3, 6167.362130 mm2, 12 faces, 30 edges
-OK    thicken_wave_lounger | The thin surface, seen on the strip | mark solid, 187.963936 mm3, 758.139323 mm2, 12 faces, 8 edges
+OK    thicken_wave_lounger | Thin board | before surface, 0.000000 mm3, 15795.342177 mm2, 4 faces, 13 edges
+OK    thicken_wave_lounger | Board | result solid, 72411.950787 mm3, 34972.051410 mm2, 12 faces, 30 edges
+OK    thicken_wave_lounger | Strip cut from the board | result solid, 8777.206156 mm3, 6167.362129 mm2, 12 faces, 30 edges
+OK    thicken_wave_lounger | The thin surface, seen on the strip | mark solid, 187.963936 mm3, 758.139331 mm2, 12 faces, 8 edges
 OK    thicken_wave_lounger | Runners and posts | result solid, 16024.312742 mm3, 11835.069642 mm2, 30 faces, 36 edges
 OK    thicken_wave_lounger | Cross bars | result solid, 4919.734096 mm3, 3449.468734 mm2, 9 faces, 6 edges
 OK    thicken_wave_lounger | Neck roll | result solid, 8620.530241 mm3, 2770.884720 mm2, 3 faces, 2 edges
 NOTE  thicken_wave_lounger | Length of the side view 239.323366 mm
-NOTE  thicken_wave_lounger | Volume of the board, and layer by layer from the curves 72411.950785 mm³, expected 72411.950856
+NOTE  thicken_wave_lounger | Volume of the board, and layer by layer from the curves 72411.950787 mm³, expected 72411.950856
+OK    thicken_moulded_chair | Uncut surface | before surface, 0.000000 mm3, 14799.998681 mm2, 1 faces, 4 edges
+OK    thicken_moulded_chair | Thin shell | before surface, 0.000000 mm3, 11252.130173 mm2, 1 faces, 1 edges
+OK    thicken_moulded_chair | Shell | result solid, 40041.012207 mm3, 24377.046307 mm2, 3 faces, 2 edges
+OK    thicken_moulded_chair | Border of the thin surface | mark solid, 400.880227 mm3, 1548.978129 mm2, 144 faces, 96 edges
+OK    thicken_moulded_chair | Legs | result solid, 6582.656918 mm3, 4992.753662 mm2, 12 faces, 8 edges
+NOTE  thicken_moulded_chair | Area of the thin shell 11252.130173 mm²
+NOTE  thicken_moulded_chair | Volume of the shell divided by that area 3.558527 mm
+OK    thicken_wheelbarrow | Thin tray | before surface, 0.000000 mm3, 50857.269060 mm2, 5 faces, 12 edges
+OK    thicken_wheelbarrow | Tray | result solid, 130557.720575 mm3, 106257.354499 mm2, 14 faces, 28 edges
+OK    thicken_wheelbarrow | Rim of the thin surface | mark solid, 447.865449 mm3, 1995.602488 mm2, 12 faces, 8 edges
+OK    thicken_wheelbarrow | Frame and legs | result solid, 42177.509794 mm3, 21836.453949 mm2, 19 faces, 14 edges
+OK    thicken_wheelbarrow | Grips | result solid, 6082.123377 mm3, 2591.813939 mm2, 6 faces, 4 edges
+OK    thicken_wheelbarrow | Tyre | result solid, 49565.153302 mm3, 11014.478512 mm2, 1 faces, 0 edges
+OK    thicken_wheelbarrow | Wheel disc and axle | result solid, 13069.025439 mm3, 4599.291645 mm2, 7 faces, 6 edges
+NOTE  thicken_wheelbarrow | Volume of the tray, and layer by layer by hand 130557.720575 mm³, expected 130557.720575
+OK    thicken_lantern | Thin lantern | before surface, 0.000000 mm3, 46765.371804 mm2, 20 faces, 90 edges
+OK    thicken_lantern | Lantern | result solid, 137156.704217 mm3, 96584.470209 mm2, 100 faces, 240 edges
+OK    thicken_lantern | Foot | result solid, 105524.526438 mm3, 21988.197955 mm2, 3 faces, 2 edges
+OK    thicken_lantern | Stem and holder | result solid, 6073.234083 mm3, 2414.581696 mm2, 5 faces, 4 edges
+OK    thicken_lantern | Bulb | result solid, 20579.526276 mm3, 3631.681108 mm2, 1 faces, 0 edges
+OK    thicken_lantern | Feet | result solid, 1570.796327 mm3, 942.477796 mm2, 3 faces, 0 edges
+NOTE  thicken_lantern | Volume of the lantern, and layer by layer by hand 137156.704217 mm³, expected 137156.704217
 EQUAL   thicken_folded_wing | 17 solids, 228294.706609 mm3, 84135.934108 mm2
-EQUAL   thicken_pleated_shade | 10 solids, 269220.370064 mm3, 140617.633766 mm2
+EQUAL   thicken_lantern | 7 solids, 270904.787340 mm3, 125561.408763 mm2
+EQUAL   thicken_moulded_chair | 5 solids, 46623.634488 mm3, 29369.805125 mm2 | measured in pieces; whole faces gave 46585.186305 mm3, 29368.270748 mm2
+EQUAL   thicken_pleated_shade | 10 solids, 269220.257608 mm3, 140617.621192 mm2
 EQUAL   thicken_wave_lounger | 14 solids, 110753.734022 mm3, 59194.833912 mm2
+EQUAL   thicken_wheelbarrow | 10 solids, 241451.527656 mm3, 146299.392543 mm2

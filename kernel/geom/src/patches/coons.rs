@@ -164,6 +164,8 @@ fn ends_of_one(curve: &Spline) -> Result<Spline> {
 /// What a curve covers when it moves along another one without turning: the point at (u, v) is `one(u) + two(v) - start`.
 /// Both begin in the same point. This is the surface with two given borders that go off from one corner.
 pub fn moved_along(one: &Segment, two: &Segment) -> Result<SplineSurface> {
+    one.check().map_err(refused)?;
+    two.check().map_err(refused)?;
     let start = one.start_point();
     let gap = (two.start_point() - start).length();
     if gap.is_nan() || gap > TOUCH {

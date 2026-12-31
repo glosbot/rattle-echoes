@@ -27,7 +27,7 @@ pub(crate) struct Rest {
     /// The places on the edges beside the centre.
     feet: [Vec3; 3],
     corner: Vec3,
-    faces: [u32; 3],
+    pub faces: [u32; 3],
     pub surface: u32,
     /// In how many steps the arcs around it are divided.
     pub steps: usize,
@@ -101,7 +101,7 @@ impl Rest {
                     (b - a).cross(c - a).unit().map_or(self.radius, |normal| normal.dot(a - self.centre).abs());
                 self.radius - height
             };
-            let off = net(count).iter().map(off).fold(0.0, f64::max);
+            let off = net(&self.rows(count)).iter().map(off).fold(0.0, f64::max);
             if off <= LIMIT {
                 return count;
             }
@@ -109,15 +109,48 @@ impl Rest {
         }
     }
 
-    /// Places on the sphere in rows, each with one more than the row before: from the first face to the arc between the
-    /// other two. All arcs of the border are divided in equal steps.
+    /// The face from whose place the rows of facets go out: the one opposite to the widest arc.
+    fn first(&self) -> usize {
+        let width = |k: usize| {
+            let [from, to] = [(k + 1) % 3, (k + 2) % 3].map(|face| self.touches[face] - self.centre);
+            from.cross(to).length().atan2(from.dot(to))
+        };
+        // Among almost equal ones the first
+        (1..3).fold(0, |best, k| if width(k) > width(best) + 1e-6 { k } else { best })
+    }
+
+    /// Is the arc opposite to the first face much longer than a quarter of a circle?
+    fn is_wide(&self) -> bool {
+        let [b, c] = [1, 2].map(|k| self.touches[(self.first() + k) % 3] - self.centre);
+        b.dot(c) < -0.2 * b.dot(b)
+    }
+
+    /// How many steps each row of facets has: one more than the row before. Beside a wide arc the rows begin with two,
+    /// and the last two are equal: a single facet with a wide angle would lie so far beside the sphere that there
+    /// would have to be four times as many.
+    fn rows(&self, count: usize) -> Vec<usize> {
+        if self.is_wide() && count > 1 {
+            (0..=count).map(|row| if row == 0 { 0 } else { (row + 1).min(count) }).collect()
+        } else {
+            (0..=count).collect()
+        }
+    }
+
+    /// Places on the sphere in rows, from the first face to the arc between the other two. All arcs of the border are
+    /// divided in equal steps. A row runs straight across the sphere. Beside a wide arc it is a circle of latitude
+    /// instead, because the straight way between two places there leads almost over the first one.
     fn points(&self, count: usize) -> Vec<Vec3> {
-        let [a, b, c] = self.touches.map(|p| p - self.centre);
+        let first = self.first();
+        let [a, b, c] = [0, 1, 2].map(|k| self.touches[(first + k) % 3] - self.centre);
+        let is_wide = self.is_wide();
         let mut points = Vec::new();
-        for row in 0..=count {
+        for (row, steps) in self.rows(count).into_iter().enumerate() {
             let share = row as f64 / count as f64;
             let (from, to) = (turned(a, b, share), turned(a, c, share));
-            let places = (0..=row).map(|k| turned(from, to, k as f64 / row.max(1) as f64));
+            let places = (0..=steps).map(|k| {
+                let part = k as f64 / steps.max(1) as f64;
+                if is_wide { turned(a, turned(b, c, part), share) } else { turned(from, to, part) }
+            });
             points.extend(places.map(|place| self.centre + place));
         }
         points
@@ -127,7 +160,8 @@ impl Rest {
     pub fn tool(&self, skin: &Skin, air: u32) -> Result<Mesh> {
         let count = self.steps;
         let mut mesh = Mesh { points: self.points(count), ..Mesh::default() };
-        for triangle in net(count) {
+        let rows = self.rows(count);
+        for triangle in net(&rows) {
             mesh.triangles.push(triangle);
             mesh.surfaces.push(self.surface);
         }
@@ -135,10 +169,11 @@ impl Rest {
         mesh.points.extend(self.feet);
         mesh.points.push(self.corner);
         // Three arcs around the sphere, each from the face before an edge to the one behind it.
-        let arcs = |edge: usize, k: usize| match edge {
-            0 => place(count - k, count - k),
-            1 => place(k, 0),
-            _ => place(count, k),
+        let first = self.first();
+        let arcs = |edge: usize, k: usize| match (edge + 3 - first) % 3 {
+            0 => place(&rows, count - k, rows[count - k]),
+            1 => place(&rows, k, 0),
+            _ => place(&rows, count, k),
         };
         for k in 0..3 {
             let (foot, next) = (feet + k as u32, feet + (k as u32 + 1) % 3);
@@ -188,21 +223,25 @@ fn split(mesh: &mut Mesh, ends: [u32; 2], p: Vec3) -> u32 {
     new
 }
 
-/// The number of a place in a row.
-fn place(row: usize, k: usize) -> u32 {
-    (row * (row + 1) / 2 + k) as u32
+/// The number of a place in a row. `rows` are the steps of each row.
+fn place(rows: &[usize], row: usize, k: usize) -> u32 {
+    (rows[..row].iter().map(|steps| steps + 1).sum::<usize>() + k) as u32
 }
 
-/// The triangles between rows that grow by one place each.
-fn net(count: usize) -> Vec<[u32; 3]> {
+/// The triangles between such rows.
+fn net(rows: &[usize]) -> Vec<[u32; 3]> {
     let mut triangles = Vec::new();
-    for row in 0..count {
-        for k in 0..=row {
-            triangles.push([place(row, k), place(row + 1, k), place(row + 1, k + 1)]);
-            if k < row {
-                triangles.push([place(row, k), place(row + 1, k + 1), place(row, k + 1)]);
+    let mut first = 0;
+    for pair in rows.windows(2) {
+        let next = first + pair[0] as u32 + 1;
+        let (here, there) = (|k: usize| first + k.min(pair[0]) as u32, |k: usize| next + k as u32);
+        for k in 0..pair[1] {
+            triangles.push([here(k), there(k), there(k + 1)]);
+            if k < pair[0] {
+                triangles.push([here(k), there(k + 1), here(k + 1)]);
             }
         }
+        first = next;
     }
     triangles
 }

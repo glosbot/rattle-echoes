@@ -1,0 +1,194 @@
+OK    other_files_pump_cover | Paper | result solid, 37422.000038 mm3, 125348.400127 mm2, 6 faces, 12 edges
+OK    other_files_pump_cover | Wide lines | result solid, 916.691325 mm3, 8289.028237 mm2, 3908 faces, 10458 edges
+OK    other_files_pump_cover | Narrow lines and letters | result solid, 923.170576 mm3, 10826.688402 mm2, 14406 faces, 30540 edges
+OK    other_files_pump_cover | Arrowheads and dots | result solid, 158.773723 mm3, 1043.798587 mm2, 138 faces, 264 edges
+OK    other_files_pump_cover | Drawing board | result solid, 565904.000000 mm3, 150100.000000 mm2, 6 faces, 12 edges
+OK    other_files_pump_cover | Pump cover | result solid, 83440.700879 mm3, 20118.759354 mm2, 14 faces, 18 edges
+NOTE  other_files_pump_cover | Size of the file 28275.000000 bytes
+NOTE  other_files_pump_cover | Pages in the file 1.000000 , expected 1.000000
+NOTE  other_files_pump_cover | Width of the sheet in the file 297.000000 mm, expected 297.000000
+NOTE  other_files_pump_cover | Lines of words in the file 64.000000 , expected 64.000000
+NOTE  other_files_pump_cover | Lines and curves in the file 1436.000000 
+NOTE  other_files_pump_cover | Length of the ink on the sheet 10252.747617 mm
+NOTE  other_files_pump_cover | Length of the ink in the file 10252.859530 mm
+NOTE  other_files_pump_cover | Ink in the file for ink on the sheet 1.000000 , expected 1.000000
+OK    other_files_pulley_block | Paper | result solid, 37422.000000 mm3, 125348.400000 mm2, 6 faces, 12 edges
+OK    other_files_pulley_block | Wide lines | result solid, 1179.144029 mm3, 10709.257323 mm2, 4570 faces, 11520 edges
+OK    other_files_pulley_block | Narrow lines and letters | result solid, 1203.594276 mm3, 14050.565717 mm2, 17650 faces, 36822 edges
+OK    other_files_pulley_block | Arrowheads and dots | result solid, 144.091970 mm3, 919.982682 mm2, 112 faces, 240 edges
+OK    other_files_pulley_block | Drawing board | result solid, 565904.000000 mm3, 150100.000000 mm2, 6 faces, 12 edges
+OK    other_files_pulley_block | Cheek plate 1 | result solid, 8885.472342 mm3, 5499.373281 mm2, 13 faces, 30 edges
+OK    other_files_pulley_block | Cheek plate 2 | result solid, 8885.472342 mm3, 5499.373281 mm2, 13 faces, 30 edges
+OK    other_files_pulley_block | Sheave 3 | result solid, 17542.988482 mm3, 5727.009338 mm2, 7 faces, 7 edges
+OK    other_files_pulley_block | Axle bolt M10 4 | result solid, 3722.574621 mm3, 1759.029848 mm2, 10 faces, 20 edges
+OK    other_files_pulley_block | Washer 10 5 | result solid, 339.040679 mm3, 517.483142 mm2, 4 faces, 4 edges
+OK    other_files_pulley_block | Washer 10 6 | result solid, 339.040679 mm3, 517.483142 mm2, 4 faces, 4 edges
+OK    other_files_pulley_block | Nut M10 7 | result solid, 1055.234854 mm3, 947.136126 mm2, 9 faces, 20 edges
+OK    other_files_pulley_block | Distance tube 8 | result solid, 1456.693682 mm3, 1202.350340 mm2, 4 faces, 4 edges
+OK    other_files_pulley_block | Tie bolt M6 9 | result solid, 1283.578196 mm3, 916.705594 mm2, 10 faces, 20 edges
+OK    other_files_pulley_block | Nut M6 10 | result solid, 251.587358 mm3, 359.882723 mm2, 9 faces, 20 edges
+OK    other_files_pulley_block | Distance tube 11 | result solid, 1456.693682 mm3, 1202.350340 mm2, 4 faces, 4 edges
+OK    other_files_pulley_block | Tie bolt M6 12 | result solid, 1283.578196 mm3, 916.705594 mm2, 10 faces, 20 edges
+OK    other_files_pulley_block | Nut M6 13 | result solid, 251.587358 mm3, 359.882723 mm2, 9 faces, 20 edges
+NOTE  other_files_pulley_block | Size of the file 145510.000000 bytes
+NOTE  other_files_pulley_block | Pages in the file 1.000000 , expected 1.000000
+NOTE  other_files_pulley_block | Width of the sheet in the file 297.000000 mm, expected 297.000000
+NOTE  other_files_pulley_block | Lines of words in the file 86.000000 , expected 86.000000
+NOTE  other_files_pulley_block | Lines and curves in the file 1934.000000 
+NOTE  other_files_pulley_block | Length of the ink on the sheet 12663.060558 mm
+NOTE  other_files_pulley_block | Length of the ink in the file 12663.060588 mm
+NOTE  other_files_pulley_block | Ink in the file for ink on the sheet 1.000000 , expected 1.000000
+OK    other_files_sundial | Dial plate | result solid, 188495.559215 mm3, 66601.764256 mm2, 3 faces, 2 edges
+OK    other_files_sundial | Column | result solid, 381703.507411 mm3, 29688.050576 mm2, 3 faces, 2 edges
+OK    other_files_sundial | Cap of the column | result solid, 153938.040026 mm3, 35185.837720 mm2, 3 faces, 2 edges
+OK    other_files_sundial | Wide lines | result solid, 774.995222 mm3, 6618.070492 mm2, 1146 faces, 3048 edges
+OK    other_files_sundial | Narrow lines and letters | result solid, 252.392123 mm3, 2531.675235 mm2, 1672 faces, 4146 edges
+OK    other_files_sundial | Gnomon | result solid, 3071.859917 mm3, 2516.411917 mm2, 5 faces, 9 edges
+NOTE  other_files_sundial | Size of the file 14143.000000 bytes
+NOTE  other_files_sundial | Pages in the file 1.000000 , expected 1.000000
+NOTE  other_files_sundial | Width of the sheet in the file 200.000000 mm, expected 200.000000
+NOTE  other_files_sundial | Lines of words in the file 18.000000 , expected 18.000000
+NOTE  other_files_sundial | Lines and curves in the file 180.000000 
+NOTE  other_files_sundial | Length of the ink on the sheet 3487.290068 mm
+NOTE  other_files_sundial | Length of the ink in the file 3487.290067 mm
+NOTE  other_files_sundial | Ink in the file for ink on the sheet 1.000000 , expected 1.000000
+NOTE  other_files_sundial | Hour lines in the file at their angle 15.000000 , expected 15.000000
+NOTE  other_files_sundial | Angle of the line of III in the file 38.238490 deg, expected 38.238490
+OK    other_files_lighthouse | Rock | result solid, 189509.246446 mm3, 34663.040653 mm2, 5 faces, 4 edges
+OK    other_files_lighthouse | Gallery | result solid, 21802.653016 mm3, 9364.589783 mm2, 4 faces, 3 edges
+OK    other_files_lighthouse | Lantern glass | result solid, 3981.968688 mm3, 5615.596868 mm2, 4 faces, 4 edges
+OK    other_files_lighthouse | Dome | result solid, 14883.556996 mm3, 3874.529475 mm2, 6 faces, 5 edges
+OK    other_files_lighthouse | Lamp stand | result solid, 549.778714 mm3, 376.991118 mm2, 3 faces, 2 edges
+OK    other_files_lighthouse | Lamp | result solid, 1767.145868 mm3, 706.858347 mm2, 1 faces, 0 edges
+OK    other_files_lighthouse | Hand rail | result solid, 551.612190 mm3, 1225.804867 mm2, 1 faces, 0 edges
+OK    other_files_lighthouse | Post | result solid, 313.656611 mm3, 832.396390 mm2, 36 faces, 24 edges
+OK    other_files_lighthouse | Window | result solid, 990.000000 mm3, 906.000000 mm2, 18 faces, 36 edges
+OK    other_files_lighthouse | Tower: band paint | result surface, 0.000000 mm3, 17812.789001 mm2, 4 faces, 8 edges
+OK    other_files_lighthouse | Tower: white plaster | result surface, 0.000000 mm3, 25065.423410 mm2, 23 faces, 26 edges
+OK    other_files_lighthouse | Tower as one body | before solid, 518543.953019 mm3, 42878.212410 mm2, 27 faces, 26 edges
+NOTE  other_files_lighthouse | Size of the file 35679048.000000 bytes
+NOTE  other_files_lighthouse | Bodies that stand in the file 23.000000 , expected 23.000000
+NOTE  other_files_lighthouse | Meshes stored for them 10.000000 , expected 10.000000
+NOTE  other_files_lighthouse | Volume in the triangles of the file 752879.006622 mm³, expected 752879.008584
+NOTE  other_files_lighthouse | Painted area in the file 17812.789001 mm², expected 17812.789000
+OK    other_files_skateboard | Deck | result solid, 1685262.626747 mm3, 326637.739092 mm2, 14 faces, 36 edges
+OK    other_files_skateboard | Truck | result solid, 187957.661652 mm3, 48874.073387 mm2, 34 faces, 62 edges
+OK    other_files_skateboard | Axle | result solid, 20709.378772 mm3, 10555.751316 mm2, 6 faces, 4 edges
+OK    other_files_skateboard | Tyre | result solid, 194453.024195 mm3, 47249.409043 mm2, 40 faces, 40 edges
+OK    other_files_skateboard | Bearing | result solid, 18184.040934 mm3, 10543.687600 mm2, 32 faces, 32 edges
+OK    other_files_skateboard | Nut | result solid, 2613.285203 mm3, 2727.962588 mm2, 36 faces, 80 edges
+OK    other_files_skateboard | Grip tape | result surface, 0.000000 mm3, 153242.654721 mm2, 5 faces, 12 edges
+NOTE  other_files_skateboard | Size of the file 2503595.000000 bytes
+NOTE  other_files_skateboard | Bodies that stand in the file 21.000000 , expected 21.000000
+NOTE  other_files_skateboard | Meshes stored for them 6.000000 , expected 6.000000
+NOTE  other_files_skateboard | Volume in the triangles of the file 2109157.715228 mm³, expected 2109157.595461
+NOTE  other_files_skateboard | Tyres in a wheel in a truck 4.000000 , expected 4.000000
+NOTE  other_files_skateboard | From the front to the back left wheel, across 390.773592 mm, expected 390.773592
+OK    other_files_spectacles | Rim | result solid, 4487.009347 mm3, 4876.543078 mm2, 44 faces, 104 edges
+OK    other_files_spectacles | Lens | result solid, 6767.459940 mm3, 7365.937784 mm2, 20 faces, 48 edges
+OK    other_files_spectacles | Temple | result solid, 4466.742973 mm3, 4818.087783 mm2, 20 faces, 48 edges
+OK    other_files_spectacles | Hinge | result solid, 301.970148 mm3, 359.586184 mm2, 26 faces, 52 edges
+OK    other_files_spectacles | Nose pad | result solid, 524.887220 mm3, 578.025307 mm2, 24 faces, 52 edges
+OK    other_files_spectacles | Pad arm | result solid, 27.660914 mm3, 85.188704 mm2, 6 faces, 4 edges
+OK    other_files_spectacles | Bridge | result solid, 162.408987 mm3, 230.682483 mm2, 3 faces, 2 edges
+NOTE  other_files_spectacles | Rest of the first byte of the scene by 64 0.000000 , expected 0.000000
+NOTE  other_files_spectacles | Size of the file 3379749.000000 bytes
+NOTE  other_files_spectacles | Bodies that stand in the file 13.000000 , expected 13.000000
+NOTE  other_files_spectacles | Meshes stored for them 7.000000 , expected 7.000000
+NOTE  other_files_spectacles | Volume in the triangles of the file 16737.757046 mm³, expected 16737.757840
+NOTE  other_files_spectacles | Mirrored places in the file 6.000000 , expected 6.000000
+OK    other_files_cardan_joint | Input fork as sent | before solid, 46986.452420 mm3, 16321.439946 mm2, 29 faces, 64 edges
+OK    other_files_cardan_joint | Output fork as sent | before solid, 46986.452420 mm3, 16321.439946 mm2, 29 faces, 64 edges
+OK    other_files_cardan_joint | Cross as sent | before solid, 16170.144350 mm3, 4776.742217 mm2, 44 faces, 90 edges
+OK    other_files_cardan_joint | Cap 1 as sent | before solid, 2520.604506 mm3, 1582.954472 mm2, 6 faces, 5 edges
+OK    other_files_cardan_joint | Cap 2 as sent | before solid, 2520.604506 mm3, 1582.954472 mm2, 6 faces, 5 edges
+OK    other_files_cardan_joint | Cap 3 as sent | before solid, 2520.604506 mm3, 1582.954472 mm2, 6 faces, 5 edges
+OK    other_files_cardan_joint | Cap 4 as sent | before solid, 2520.604506 mm3, 1582.954472 mm2, 6 faces, 5 edges
+OK    other_files_cardan_joint | Input fork | result solid, 46986.452420 mm3, 16321.439946 mm2, 29 faces, 64 edges
+OK    other_files_cardan_joint | Output fork | result solid, 46986.452420 mm3, 16321.439946 mm2, 29 faces, 64 edges
+OK    other_files_cardan_joint | Cross | result solid, 16170.144350 mm3, 4776.742217 mm2, 44 faces, 90 edges
+OK    other_files_cardan_joint | Cap 1 | result solid, 2520.604506 mm3, 1582.954472 mm2, 6 faces, 5 edges
+OK    other_files_cardan_joint | Cap 2 | result solid, 2520.604506 mm3, 1582.954472 mm2, 6 faces, 5 edges
+OK    other_files_cardan_joint | Cap 3 | result solid, 2520.604506 mm3, 1582.954472 mm2, 6 faces, 5 edges
+OK    other_files_cardan_joint | Cap 4 | result solid, 2520.604506 mm3, 1582.954472 mm2, 6 faces, 5 edges
+OK    other_files_cardan_joint | Input axis | mark solid, 46.244244 mm3, 232.226529 mm2, 3 faces, 2 edges
+OK    other_files_cardan_joint | Output axis | mark solid, 46.244244 mm3, 232.226529 mm2, 3 faces, 2 edges
+OK    other_files_cardan_joint | Journal axis y | mark solid, 44.233625 mm3, 222.173433 mm2, 3 faces, 2 edges
+OK    other_files_cardan_joint | Journal axis z | mark solid, 44.233625 mm3, 222.173433 mm2, 3 faces, 2 edges
+NOTE  other_files_cardan_joint | Volume of a bearing cap 2520.604506 mm³, expected 2520.604506
+NOTE  other_files_cardan_joint | Size of the file 296379.000000 bytes
+NOTE  other_files_cardan_joint | Entries for solids (type 186) 3.000000 
+NOTE  other_files_cardan_joint | Places of parts in the file (type 408) 7.000000 , expected 7.000000
+NOTE  other_files_cardan_joint | Unit of the file, in mm 25.400000 mm, expected 25.400000
+NOTE  other_files_cardan_joint | Lines that came back 4.000000 , expected 4.000000
+NOTE  other_files_cardan_joint | Solids that came back 7.000000 , expected 7.000000
+NOTE  other_files_cardan_joint | Faces that came back 126.000000 , expected 126.000000
+NOTE  other_files_cardan_joint | Volume of the bodies from the file 120225.467213 mm³, expected 120225.467213
+NOTE  other_files_cardan_joint | Names that came back 7.000000 , expected 7.000000
+OK    other_files_impeller | Impeller as sent | before solid, 79387.870043 mm3, 34076.954010 mm2, 42 faces, 108 edges
+OK    other_files_impeller | Impeller from the file | result solid, 79387.870044 mm3, 34076.954011 mm2, 42 faces, 108 edges
+NOTE  other_files_impeller | Size of the file 1597158.000000 bytes
+NOTE  other_files_impeller | Trimmed faces in the file (type 144) 42.000000 
+NOTE  other_files_impeller | Spline surfaces in the file (type 128) 15.000000 
+NOTE  other_files_impeller | Solids written into the file (type 186) 0.000000 , expected 0.000000
+NOTE  other_files_impeller | The file was read by sewing 1.000000 , expected 1.000000
+NOTE  other_files_impeller | Solids that came back 1.000000 , expected 1.000000
+NOTE  other_files_impeller | Faces that came back 42.000000 , expected 42.000000
+NOTE  other_files_impeller | Volume of the bodies from the file 79387.870044 mm³, expected 79387.870043
+OK    other_files_bench_vice | Base as sent | before solid, 196121.859769 mm3, 36913.392930 mm2, 24 faces, 54 edges
+OK    other_files_bench_vice | Moving jaw as sent | before solid, 127592.169721 mm3, 25780.258066 mm2, 23 faces, 51 edges
+OK    other_files_bench_vice | Screw as sent | before solid, 26718.522436 mm3, 9807.816240 mm2, 58 faces, 58 edges
+OK    other_files_bench_vice | Handle bar as sent | before solid, 4523.893421 mm3, 2362.477676 mm2, 3 faces, 2 edges
+OK    other_files_bench_vice | Upper knob as sent | before solid, 1215.944153 mm3, 704.911745 mm2, 3 faces, 2 edges
+OK    other_files_bench_vice | Lower knob as sent | before solid, 1215.944153 mm3, 704.911745 mm2, 3 faces, 2 edges
+OK    other_files_bench_vice | Fixed plate as sent | before solid, 7147.406866 mm3, 4169.942657 mm2, 16 faces, 36 edges
+OK    other_files_bench_vice | Moving plate as sent | before solid, 7147.406866 mm3, 4169.942657 mm2, 16 faces, 36 edges
+OK    other_files_bench_vice | Plate screw 1 as sent | before solid, 285.100823 mm3, 350.236805 mm2, 12 faces, 22 edges
+OK    other_files_bench_vice | Plate screw 2 as sent | before solid, 285.100823 mm3, 350.236805 mm2, 12 faces, 22 edges
+OK    other_files_bench_vice | Plate screw 3 as sent | before solid, 285.100823 mm3, 350.236805 mm2, 12 faces, 22 edges
+OK    other_files_bench_vice | Plate screw 4 as sent | before solid, 285.100823 mm3, 350.236805 mm2, 12 faces, 22 edges
+OK    other_files_bench_vice | Left foot as sent | before solid, 11498.699052 mm3, 4570.417432 mm2, 14 faces, 35 edges
+OK    other_files_bench_vice | Right foot as sent | before solid, 11498.699052 mm3, 4570.417432 mm2, 14 faces, 35 edges
+OK    other_files_bench_vice | Base | result solid, 196121.859769 mm3, 36913.392930 mm2, 24 faces, 54 edges
+OK    other_files_bench_vice | Moving jaw | result solid, 127592.169721 mm3, 25780.258066 mm2, 23 faces, 51 edges
+OK    other_files_bench_vice | Screw | result solid, 26718.522436 mm3, 9807.816241 mm2, 58 faces, 58 edges
+OK    other_files_bench_vice | Handle bar | result solid, 4523.893421 mm3, 2362.477676 mm2, 3 faces, 2 edges
+OK    other_files_bench_vice | Upper knob | result solid, 1215.944153 mm3, 704.911748 mm2, 3 faces, 2 edges
+OK    other_files_bench_vice | Lower knob | result solid, 1215.944153 mm3, 704.911748 mm2, 3 faces, 2 edges
+OK    other_files_bench_vice | Fixed plate | result solid, 7147.406866 mm3, 4169.942657 mm2, 16 faces, 36 edges
+OK    other_files_bench_vice | Moving plate | result solid, 7147.406866 mm3, 4169.942657 mm2, 16 faces, 36 edges
+OK    other_files_bench_vice | Plate screw 1 | result solid, 285.100823 mm3, 350.236805 mm2, 12 faces, 22 edges
+OK    other_files_bench_vice | Plate screw 2 | result solid, 285.100823 mm3, 350.236805 mm2, 12 faces, 22 edges
+OK    other_files_bench_vice | Plate screw 3 | result solid, 285.100823 mm3, 350.236805 mm2, 12 faces, 22 edges
+OK    other_files_bench_vice | Plate screw 4 | result solid, 285.100823 mm3, 350.236805 mm2, 12 faces, 22 edges
+OK    other_files_bench_vice | Left foot | result solid, 11498.699052 mm3, 4570.417432 mm2, 14 faces, 35 edges
+OK    other_files_bench_vice | Right foot | result solid, 11498.699052 mm3, 4570.417432 mm2, 14 faces, 35 edges
+NOTE  other_files_bench_vice | Size of the file 247697.000000 bytes
+NOTE  other_files_bench_vice | Solids in the text 9.000000 , expected 9.000000
+NOTE  other_files_bench_vice | Solids that came back 14.000000 , expected 14.000000
+NOTE  other_files_bench_vice | Faces that came back 222.000000 , expected 222.000000
+NOTE  other_files_bench_vice | Volume of the bodies from the file 395820.948779 mm³, expected 395820.948779
+OK    other_files_sailing_boat | Hull | result solid, 436052.855507 mm3, 43372.358020 mm2, 94 faces, 174 edges
+OK    other_files_sailing_boat | Sails | result solid, 23981.176800 mm3, 33223.550339 mm2, 584 faces, 940 edges
+OK    other_files_sailing_boat | On deck, varnish | result solid, 8816.101235 mm3, 6106.747479 mm2, 28 faces, 72 edges
+OK    other_files_sailing_boat | On deck, red | result solid, 489.600000 mm3, 753.347235 mm2, 5 faces, 9 edges
+OK    other_files_sailing_boat | On deck, white | result solid, 52730.264783 mm3, 9902.251034 mm2, 18 faces, 40 edges
+OK    other_files_sailing_boat | On deck, brass | result solid, 2063.455412 mm3, 1399.726580 mm2, 36 faces, 80 edges
+NOTE  other_files_sailing_boat | Size of the OFF file 2165.000000 bytes
+NOTE  other_files_sailing_boat | Volume of the hull 427624.874333 mm³, expected 427624.873678
+NOTE  other_files_sailing_boat | Size of the PLY file 18085.000000 bytes
+NOTE  other_files_sailing_boat | Triangles of the sails 712.000000 , expected 712.000000
+NOTE  other_files_sailing_boat | Volume of the sails 23981.176800 mm³, expected 23981.176800
+NOTE  other_files_sailing_boat | Parts with a name 6.000000 , expected 6.000000
+NOTE  other_files_sailing_boat | Volume of all on deck 64099.421429 mm³, expected 64099.420194
+NOTE  other_files_sailing_boat | Parts with a colour of the file 6.000000 , expected 6.000000
+EQUAL   other_files_bench_vice | 14 solids, 395820.948783 mm3, 95155.435811 mm2
+EQUAL   other_files_cardan_joint | 7 solids, 120225.467213 mm3, 43751.439996 mm2
+EQUAL   other_files_impeller | 1 solids, 79387.870132 mm3, 34076.954014 mm2
+EQUAL   other_files_lighthouse | 22 solids, 234349.618528 mm3, 57565.807501 mm2
+EQUAL   other_files_pulley_block | 3084 solids, 652606.372742 mm3, 326552.971194 mm2
+EQUAL   other_files_pump_cover | 2352 solids, 688765.336545 mm3, 315726.674707 mm2
+EQUAL   other_files_sailing_boat | 9 solids, 524133.453736 mm3, 94757.980686 mm2
+EQUAL   other_files_skateboard | 21 solids, 2109179.917325 mm3, 446588.622188 mm2
+EQUAL   other_files_spectacles | 13 solids, 16738.139463 mm3, 18314.051228 mm2
+EQUAL   other_files_sundial | 214 solids, 728236.353915 mm3, 143141.810197 mm2

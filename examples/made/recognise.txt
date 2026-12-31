@@ -52,6 +52,32 @@ NOTE  recognise_tapers | Tapers that are the surface of their bore 1.000000 , ex
 NOTE  recognise_tapers | Left taper off its bore 0.000000 mm, expected 0.000000
 NOTE  recognise_tapers | Middle taper off its bore 2.988722 mm, expected 2.988722
 NOTE  recognise_tapers | Right taper off its bore 1.298762 mm, expected 1.298762
-EQUAL   recognise_milling | 21 solids, 288050.047115 mm3, 88421.193107 mm2
+OK    recognise_gasket_file | Gasket | result solid, 13809.194396 mm3, 15565.330382 mm2, 21 faces, 48 edges
+OK    recognise_gasket_file | Lines | result solid, 514.718540 mm3, 1306.902544 mm2, 15 faces, 10 edges
+OK    recognise_gasket_file | Circles | result solid, 656.920869 mm3, 1658.387127 mm2, 19 faces, 8 edges
+OK    recognise_gasket_file | Ellipses | result solid, 457.955153 mm3, 1144.887922 mm2, 2 faces, 0 edges
+OK    recognise_gasket_file | Still a spline | result solid, 135.865889 mm3, 343.685949 mm2, 3 faces, 2 edges
+OK    recognise_gasket_file | Centres | result solid, 183.783170 mm3, 367.566341 mm2, 13 faces, 0 edges
+NOTE  recognise_gasket_file | Lines 5.000000 , expected 5.000000
+NOTE  recognise_gasket_file | Oval ports, 42 mm long 2.000000 , expected 2.000000
+NOTE  recognise_gasket_file | Screw holes of 9 mm 6.000000 , expected 6.000000
+NOTE  recognise_gasket_file | Circles and arcs 11.000000 
+NOTE  recognise_gasket_file | Curves that stay splines 1.000000 
+NOTE  recognise_gasket_file | Farthest from its spline 0.000000 mm
+OK    recognise_ball_stud | Measured stud | result solid, 28176.521561 mm3, 6278.654500 mm2, 6 faces, 5 edges
+OK    recognise_ball_stud | Plane 1 | result surface, 0.000000 mm3, 153.938040 mm2, 1 faces, 1 edges
+OK    recognise_ball_stud | Cylinder 2 | result surface, 0.000000 mm3, 967.610537 mm2, 1 faces, 2 edges
+OK    recognise_ball_stud | Cone 3 | result surface, 0.000000 mm3, 1599.437858 mm2, 1 faces, 2 edges
+OK    recognise_ball_stud | Plane 4 | result surface, 0.000000 mm3, 125.663706 mm2, 1 faces, 2 edges
+OK    recognise_ball_stud | Ring 5 | result surface, 0.000000 mm3, 509.549581 mm2, 1 faces, 2 edges
+OK    recognise_ball_stud | Without a name 6 | result surface, 0.000000 mm3, 2922.454782 mm2, 1 faces, 1 edges
+OK    recognise_ball_stud | Axis | mark solid, 74.809493 mm3, 375.052773 mm2, 3 faces, 2 edges
+NOTE  recognise_ball_stud | Radius of the pin 7.000000 mm, expected 7.000000
+NOTE  recognise_ball_stud | Half the angle of the taper 8.130102 deg, expected 8.130102
+NOTE  recognise_ball_stud | Radius of the hollow 4.000000 mm, expected 4.000000
+NOTE  recognise_ball_stud | Walls with a name below the ball 5.000000 , expected 5.000000
+EQUAL   recognise_ball_stud | 1 solids, 28176.521562 mm3, 6278.654496 mm2
+EQUAL   recognise_gasket_file | 33 solids, 15758.437616 mm3, 20386.760972 mm2
+EQUAL   recognise_milling | 21 solids, 288050.047116 mm3, 88421.193107 mm2
 EQUAL   recognise_pipeline | 13 solids, 181281.554475 mm3, 91084.980878 mm2
 EQUAL   recognise_tapers | 12 solids, 494740.345280 mm3, 95190.266705 mm2

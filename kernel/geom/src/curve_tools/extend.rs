@@ -25,6 +25,7 @@ impl Segment {
     /// The new piece alone, `length` millimetres long. It begins at the end of this one, or with `at_end` false at its
     /// start, and runs away from it.
     pub fn extension(&self, at_end: bool, length: f64, how: Extend) -> Result<Segment> {
+        self.checked()?;
         if !(length > 0.0 && length.is_finite()) {
             return Err(Error::refused("a curve is made longer by a length above 0"));
         }
@@ -64,7 +65,10 @@ impl Segment {
             }
             Extend::Natural => match &self.curve {
                 Curve::Circle { radius, .. } => {
-                    Ok(Segment { start: self.end, end: self.end + sign * length / radius, ..self.clone() })
+                    let new = Segment { start: self.end, end: self.end + sign * length / radius, ..self.clone() };
+                    // Refused are more turns than a piece of a circle may have
+                    new.checked()?;
+                    Ok(new)
                 }
                 Curve::Spline(spline) => natural(spline, self.end, sign > 0.0, length),
                 curve => {
@@ -82,12 +86,14 @@ impl Segment {
     /// This piece made longer by `length` millimetres, at its end or at its start: the same curve where it can go on as
     /// itself, otherwise one spline. The old part stays where it is, exactly.
     pub fn extended(&self, at_end: bool, length: f64, how: Extend) -> Result<Segment> {
+        self.checked()?;
         let new = self.extension(at_end, length, how)?;
         self.with_extension(at_end, new)
     }
 
     /// The same up to the first place where the new piece meets a surface, at most `length` millimetres on.
     pub fn extended_until(&self, at_end: bool, length: f64, how: Extend, until: &Area) -> Result<Segment> {
+        self.checked()?;
         let new = self.extension(at_end, length, how)?;
         let common = curve_and_surface(&new, until).map_err(Error::refused)?;
         let off = |t: f64| (t - new.start).abs();
@@ -103,8 +109,12 @@ impl Segment {
     /// polynomial of the degree `order` + 1 that does so when it is walked with even speed at its beginning, as long as the
     /// straight way to the point.
     pub fn extension_to(&self, at_end: bool, point: Vec3, order: usize) -> Result<Segment> {
+        self.checked()?;
         if !at_end {
             return self.reversed().extension_to(true, point, order);
+        }
+        if !point.is_finite() {
+            return Err(Error::refused("the point to reach is infinite or not a number"));
         }
         if !(1..=3).contains(&order) {
             return Err(Error::refused("a curve goes on with 1 to 3 of its derivatives"));
@@ -141,6 +151,7 @@ impl Segment {
 
     /// This piece made longer up to a point, see `extension_to`: one spline that keeps the old part exactly.
     pub fn extended_to(&self, at_end: bool, point: Vec3, order: usize) -> Result<Segment> {
+        self.checked()?;
         self.with_extension(at_end, self.extension_to(at_end, point, order)?)
     }
 
