@@ -4,6 +4,7 @@
 //! A face, looked at through the parameters u and v of its surface.
 
 use super::SAME;
+use super::check::has_triangles;
 use super::facet::FAR;
 use super::ground::Ground;
 use super::nearest::{nearest_on_triangle, square};
@@ -72,7 +73,7 @@ impl<'a> Patch<'a> {
         let foreign = || Error::broken("the face does not belong to this body");
         let face = topology.faces.get(face).ok_or_else(foreign)?;
         let surface = shapes.surfaces.get(face.surface as usize).ok_or_else(foreign)?;
-        if face.triangles.is_empty() || face.triangles.iter().any(|&t| mesh.triangles.len() <= t as usize) {
+        if face.triangles.is_empty() || !has_triangles(mesh, &face.triangles) {
             return Err(foreign());
         }
         let step =
@@ -183,6 +184,9 @@ impl<'a> Patch<'a> {
 
     /// The same parameters between the ends of the surface.
     fn on_surface(&self, u: f64, v: f64) -> Option<(f64, f64)> {
+        if !(u.is_finite() && v.is_finite()) {
+            return None;
+        }
         let (whole, closed) = (self.whole(), self.is_closed());
         let within = |value: f64, way: usize| {
             let Some((first, last)) = whole[way] else { return Some(value) };

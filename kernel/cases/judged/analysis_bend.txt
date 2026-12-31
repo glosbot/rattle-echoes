@@ -1,0 +1,211 @@
+# Written by judges/judge.py on 2026-12-30. Do not change it by hand.
+operation analysis_bend
+about How faces bend: the two main curvatures of a face at a point, above 0 where the body is convex.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case plate
+why A flat face bends not at all.
+param shape box
+param size 10.0 20.0 5.0
+param points 5.0 5.0 5.0
+param ways 0.0 0.0 1.0
+kind numbers
+cannot openscad OpenSCAD has no exact surfaces and so no curvatures
+value opencascade least0 0 -0.0
+value opencascade most0 0 -0.0
+value formula least0 0 0.0
+value formula most0 0 0.0
+end
+case rod
+why A round wall bends one way.
+param shape rod
+param size 4.0 40.0
+param points 4.0 0.0 20.0
+param points -1.6645873461885696 3.637189707302727 20.0
+param ways 1.0 0.0 0.0
+param ways -0.4161468365471424 0.9092974268256817 0.0
+kind numbers
+cannot openscad OpenSCAD has no exact surfaces and so no curvatures
+value opencascade least0 0 -0.0
+value opencascade most0 0 0.25
+value opencascade least1 0 -0.0
+value opencascade most1 0 0.25
+value formula most0 0 0.25
+value formula least1 0 0.0
+end
+case hole
+why The wall of a hole is hollow: the bend is below 0.
+param shape drilled
+param size 40.0 30.0 10.0 20.0 15.0 5.0
+param points 25.0 15.0 4.0
+param points 16.73178189568194 11.21598752346036 4.0
+param ways -1.0 -0.0 0.0
+param ways 0.6536436208636119 0.7568024953079282 0.0
+kind numbers
+cannot openscad OpenSCAD has no exact surfaces and so no curvatures
+value opencascade least0 0 -0.2
+value opencascade most0 0 0.0
+value opencascade least1 0 -0.2
+value opencascade most1 0 0.0
+value formula least0 0 -0.2
+value formula most0 0 0.0
+end
+case cone
+why A cone bends less where it is wider.
+param shape cone
+param size 10.0 4.0 12.0
+param points 9.5 0.0 1.0
+param points 7.0 0.0 6.0
+param points 4.5 0.0 11.0
+param ways 1.0 0.0 0.5
+param ways 1.0 0.0 0.5
+param ways 1.0 0.0 0.5
+kind numbers
+cannot openscad OpenSCAD has no exact surfaces and so no curvatures
+value opencascade least0 0 -0.0
+value opencascade most0 0 0.09415023063157009
+value opencascade least1 0 -0.0
+value opencascade most1 0 0.12777531299998796
+value opencascade least2 0 -0.0
+value opencascade most2 0 0.19876159799998122
+end
+case sphere
+why A ball bends alike in all directions, also near its pole.
+param shape sphere
+param size 7.0
+param points 7.0 0.0 0.0
+param points 0.0 4.2 5.6
+param ways 1.0 0.0 0.0
+param ways 0.0 3.0 4.0
+kind numbers
+cannot openscad OpenSCAD has no exact surfaces and so no curvatures
+value opencascade least0 0 0.14285714285714285
+value opencascade most0 0 0.14285714285714285
+value opencascade least1 0 0.14285714285714285
+value opencascade most1 0 0.14285714285714285
+value formula least0 0 0.14285714285714285
+value formula most0 0 0.14285714285714285
+end
+case ball_in_cube
+why A round hollow bends away from its outside.
+param shape cubeball
+param size 10.0 5.0
+param points 5.0 0.0 0.0
+param points 0.0 3.0 4.0
+param ways -1.0 0.0 0.0
+param ways 0.0 -3.0 -4.0
+kind numbers
+cannot openscad OpenSCAD has no exact surfaces and so no curvatures
+value opencascade least0 0 -0.2
+value opencascade most0 0 -0.2
+value opencascade least1 0 -0.2
+value opencascade most1 0 -0.19999999999999998
+value formula least0 0 -0.2
+value formula most0 0 -0.2
+end
+case ring
+why A ring surface is a dome outside and a saddle inside.
+param shape torus
+param size 10.0 3.0
+param points 9.94294843469835 8.374829934089984 0.0
+param points 9.662058371321757 8.138239497520342 1.438276615812609
+param points 7.648421872844885 6.44217687237691 3.0
+param points 5.810176567113125 4.893844210918248 1.7954164323118698
+param points 5.35389531099142 4.509523810663837 3.6739403974420594e-16
+param ways 0.7648421872844885 0.644217687237691 0.0
+param ways 0.6712121661589577 0.5653542083811438 0.479425538604203
+param ways 4.683307682554046e-17 3.944695643148745e-17 1.0
+param ways -0.6127484352439201 -0.5161108871528876 0.5984721441039565
+param ways -0.7648421872844885 -0.644217687237691 1.2246467991473532e-16
+kind numbers
+cannot openscad OpenSCAD has no exact surfaces and so no curvatures
+value opencascade least0 0 0.07692307692307693
+value opencascade most0 0 0.3333333333333333
+value opencascade least1 0 0.0694688585354858
+value opencascade most1 0 0.3333333333333333
+value opencascade least2 0 6.123233995736766e-18
+value opencascade most2 0 0.3333333333333333
+value opencascade least3 0 -0.10546124169654512
+value opencascade most3 0 0.3333333333333333
+value opencascade least4 0 -0.14285714285714285
+value opencascade most4 0 0.3333333333333333
+end
+case elliptical_rod
+why An elliptical wall bends most at the ends of its long axis.
+param shape ellipse
+param size 10.0 4.0 40.0
+param points 10.0 0.0 20.0
+param points 8.775825618903728 1.917702154416812 20.0
+param points 3.623577544766736 3.728156343868905 20.0
+param points 6.123233995736766e-16 4.0 20.0
+param ways 0.1 0.0 0.0
+param ways 0.08775825618903728 0.11985638465105075 0.0
+param ways 0.03623577544766736 0.23300977149180657 0.0
+param ways 6.123233995736766e-18 0.25 0.0
+kind numbers
+cannot openscad OpenSCAD has no exact surfaces and so no curvatures
+value opencascade least0 0 0.0
+value opencascade most0 0 0.625
+value opencascade least1 0 0.0
+value opencascade most1 0 0.19066157293548505
+value opencascade least2 0 0.0
+value opencascade most2 0 0.04766402135940385
+value opencascade least3 0 0.0
+value opencascade most3 0 0.04
+value formula most0 0 0.625
+end
+case spheroid
+why A turned ellipse gives a surface that bends two different ways.
+param shape spheroid
+param size 8.0 5.0
+param points 7.642691913004848 2.3641616532907164 0.0
+param points 3.793279054232303 5.90768210083303 2.397127693021015
+param points -1.206352265790351 2.6359277898877718 4.660195429836131
+param points -3.250491123402816 -3.763487800764167 -3.916634548137417
+param ways 0.11941706114070075 0.03694002583266744 0.0
+param ways 0.05926998522237974 0.0923075328255161 0.0958851077208406
+param ways -0.018849254152974233 0.041186371716996434 0.18640781719344526
+param ways -0.050788923803169 -0.05880449688694011 -0.15666538192549667
+kind numbers
+cannot openscad OpenSCAD has no exact surfaces and so no curvatures
+value opencascade least0 0 0.125
+value opencascade most0 0 0.32
+value opencascade least1 0 0.10724324084439484
+value opencascade most1 0 0.20208297574315362
+value opencascade least2 0 0.08145151192724004
+value opencascade most2 0 0.08853548892560065
+value opencascade least3 0 0.08934915570290337
+value opencascade most3 0 0.1168668392529529
+end
+case rounded_step
+why A rounding bends as a cylinder with its radius.
+param shape step
+param size 4.0
+param points 17.182080826645358 10.0 24.821345956502423
+param points 19.728156343868903 10.0 22.449431017906694
+param ways 0.29552020666133955 0.0 0.955336489125606
+param ways 0.9320390859672263 0.0 0.3623577544766736
+kind numbers
+cannot openscad OpenSCAD has no exact surfaces and so no curvatures
+value opencascade least0 0 -0.0
+value opencascade most0 0 0.25
+value opencascade least1 0 -0.0
+value opencascade most1 0 0.25
+value formula most0 0 0.25
+value formula least0 0 0.0
+end
+case rounded_rod
+why A rounded rim of a rod is part of a ring.
+param shape rodfillet
+param size 8.0 20.0 2.0
+param points 7.960133155682483 0.0 18.397338661590123
+param points 6.9071922428511545 0.0 19.782414720122873
+param ways 0.9800665778412416 0.0 0.19866933079506122
+param ways 0.4535961214255773 0.0 0.8912073600614354
+kind numbers
+cannot openscad OpenSCAD has no exact surfaces and so no curvatures
+value opencascade least0 0 0.12312188234459415
+value opencascade most0 0 0.5
+value opencascade least1 0 0.06567011681121841
+value opencascade most1 0 0.5
+end

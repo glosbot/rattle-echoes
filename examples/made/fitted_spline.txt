@@ -1,16 +1,16 @@
-OK    fitted_spline_lamp | Profiles | mark solid, 416.984881 mm3, 1052.702198 mm2, 12 faces, 24 edges
+OK    fitted_spline_lamp | Profiles | mark solid, 416.984881 mm3, 1052.702199 mm2, 12 faces, 24 edges
 OK    fitted_spline_lamp | Points the curves run through | mark solid, 654.498470 mm3, 785.398163 mm2, 10 faces, 0 edges
 OK    fitted_spline_lamp | Direction at the rim | mark solid, 280.217331 mm3, 376.731349 mm2, 4 faces, 3 edges
 OK    fitted_spline_lamp | Axis of the turn | mark solid, 40.715041 mm3, 271.999092 mm2, 3 faces, 2 edges
-OK    fitted_spline_lamp | Foot | result solid, 102135.152687 mm3, 14282.539530 mm2, 5 faces, 9 edges
+OK    fitted_spline_lamp | Foot | result solid, 102135.152687 mm3, 14282.539531 mm2, 5 faces, 9 edges
 OK    fitted_spline_lamp | Socket | result solid, 1847.256480 mm3, 835.663646 mm2, 3 faces, 2 edges
 OK    fitted_spline_lamp | Bulb | result solid, 9202.772080 mm3, 2123.716634 mm2, 1 faces, 0 edges
-OK    fitted_spline_lamp | Shade and struts | result solid, 20839.928584 mm3, 32222.705222 mm2, 13 faces, 22 edges
+OK    fitted_spline_lamp | Shade and struts | result solid, 20839.928584 mm3, 32222.705226 mm2, 13 faces, 22 edges
 NOTE  fitted_spline_lamp | 1 mm and the largest miss of a point of the foot 1.000000 mm, expected 1.000000
 NOTE  fitted_spline_lamp | 1 mm and the largest miss of a point of the shade 1.000000 mm, expected 1.000000
 NOTE  fitted_spline_lamp | Volume of the foot 102135.152687 mm³, expected 102135.152687
 NOTE  fitted_spline_lamp | Volume of the shade 20269.940704 mm³, expected 20269.940704
-OK    fitted_spline_instrument | The bare outline | mark solid, 2904.944379 mm3, 4841.573906 mm2, 4 faces, 4 edges
+OK    fitted_spline_instrument | The bare outline | mark solid, 2904.944343 mm3, 4841.573917 mm2, 4 faces, 4 edges
 OK    fitted_spline_instrument | Points the curve runs through | mark solid, 3753.156024 mm3, 2814.867018 mm2, 14 faces, 0 edges
 OK    fitted_spline_instrument | Back, near half | result solid, 16213.502043 mm3, 17089.890804 mm2, 4 faces, 6 edges
 OK    fitted_spline_instrument | Back, far half | result solid, 15054.403820 mm3, 15918.676295 mm2, 4 faces, 6 edges
@@ -30,10 +30,10 @@ NOTE  fitted_spline_instrument | 1 mm and the largest miss of a point 1.000000 m
 NOTE  fitted_spline_instrument | Area of the outline 15633.952932 mm², expected 15633.952932
 NOTE  fitted_spline_instrument | Volume of the back 31267.905864 mm³, expected 31267.905864
 OK    fitted_spline_hull | Frames | result solid, 9458.630294 mm3, 10970.177187 mm2, 63 faces, 147 edges
-OK    fitted_spline_hull | Frame curves | mark solid, 1780.338072 mm3, 5118.038713 mm2, 48 faces, 96 edges
+OK    fitted_spline_hull | Frame curves | mark solid, 1780.338072 mm3, 5118.038715 mm2, 48 faces, 96 edges
 OK    fitted_spline_hull | Points of the frames | mark solid, 610.725612 mm3, 1017.876020 mm2, 25 faces, 0 edges
 OK    fitted_spline_hull | Directions of the middle frame | mark solid, 231.891426 mm3, 399.437009 mm2, 8 faces, 6 edges
-OK    fitted_spline_hull | Planking | result solid, 11801.347015 mm3, 15681.073093 mm2, 6 faces, 12 edges
+OK    fitted_spline_hull | Planking | result solid, 11801.347015 mm3, 15681.073094 mm2, 6 faces, 12 edges
 OK    fitted_spline_hull | Floor boards | result solid, 2633.100000 mm3, 4730.000000 mm2, 18 faces, 36 edges
 OK    fitted_spline_hull | Benches | result solid, 2642.550768 mm3, 3291.060922 mm2, 18 faces, 36 edges
 OK    fitted_spline_hull | Gunwale, piece 1 | result solid, 1153.501370 mm3, 1336.213772 mm2, 6 faces, 12 edges
@@ -45,6 +45,25 @@ OK    fitted_spline_hull | Keel | result solid, 4228.604098 mm3, 4024.201472 mm2
 OK    fitted_spline_hull | Stand | result solid, 18474.184200 mm3, 10030.061400 mm2, 16 faces, 36 edges
 NOTE  fitted_spline_hull | 1 mm and the largest miss of a point of a frame 1.000000 mm, expected 1.000000
 NOTE  fitted_spline_hull | 1 mm and the largest miss of a point of the gunwale 1.000000 mm, expected 1.000000
-EQUAL   fitted_spline_hull | 20 solids, 54264.340420 mm3, 54515.829468 mm2
+OK    fitted_spline_slide | Floor of the chute | result solid, 9261000.000000 mm3, 2310112.646789 mm2, 10 faces, 24 edges
+OK    fitted_spline_slide | Side walls | result solid, 11319000.000000 mm3, 1776803.509786 mm2, 20 faces, 48 edges
+OK    fitted_spline_slide | Deck | result solid, 7920640.000000 mm3, 531744.000000 mm2, 6 faces, 12 edges
+OK    fitted_spline_slide | Posts | result solid, 16564989.743849 mm3, 1291219.713367 mm2, 12 faces, 8 edges
+OK    fitted_spline_slide | Rails | result solid, 1299664.314420 mm3, 168892.021057 mm2, 12 faces, 8 edges
+OK    fitted_spline_slide | Ladder | result solid, 3840085.520305 mm3, 355180.807041 mm2, 6 faces, 4 edges
+OK    fitted_spline_slide | Rungs | result solid, 1498068.456864 mm3, 185322.550635 mm2, 15 faces, 10 edges
+OK    fitted_spline_slide | Legs | result solid, 2404261.129227 mm3, 214831.553050 mm2, 12 faces, 8 edges
+OK    fitted_spline_slide | Ground | result solid, 34169291.886010 mm3, 5000000.331147 mm2, 10 faces, 24 edges
+OK    fitted_spline_slide | Comb with the given bend, curve | mark solid, 477972.285297 mm3, 137347.509922 mm2, 12 faces, 24 edges
+OK    fitted_spline_slide | Comb with the given bend, teeth | result solid, 385276.728106 mm3, 181655.133415 mm2, 225 faces, 150 edges
+OK    fitted_spline_slide | Comb without it, curve | mark solid, 472527.214527 mm3, 135791.775437 mm2, 12 faces, 24 edges
+OK    fitted_spline_slide | Comb without it, teeth | result solid, 353900.584876 mm3, 166573.987213 mm2, 222 faces, 148 edges
+NOTE  fitted_spline_slide | Radius of the bend where the spline ends 900.000000 mm, expected 900.000000
+NOTE  fitted_spline_slide | The bend points to the middle of the arc (cosine) 1.000000 , expected 1.000000
+NOTE  fitted_spline_slide | Bend of the spline at the platform, per metre 0.000000 , expected 0.000000
+NOTE  fitted_spline_slide | Radius there without a given bend 3949.203709 mm
+NOTE  fitted_spline_slide | Length of the profile 2688.634103 mm, expected 2688.634103
+EQUAL   fitted_spline_hull | 20 solids, 54264.329736 mm3, 54515.829639 mm2
 EQUAL   fitted_spline_instrument | 31 solids, 156425.455690 mm3, 121399.487790 mm2
 EQUAL   fitted_spline_lamp | 4 solids, 134025.109163 mm3, 49464.625068 mm2
+EQUAL   fitted_spline_slide | 173 solids, 89016178.363792 mm3, 12182336.253500 mm2

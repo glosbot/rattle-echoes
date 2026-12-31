@@ -1,0 +1,261 @@
+# Written by judges/judge.py on 2026-12-30. Do not change it by hand.
+operation step_curves
+about STEP files: single curves and points, and how edges lie on the maps of their surfaces (PCURVE).
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case curve_wire_of_lines_and_arc
+why A wire of two lines and an arc.
+param file curve_lines_and_arcs
+kind numbers
+cannot openscad OpenSCAD has no curves
+value opencascade length 0 36.888303155448824
+value opencascade centre 0 8.484568422626506 5.1599883684709145 0.7577157886867717
+value opencascade box 0 -4.796163466380676e-14 0.0 0.0 15.0 10.0 5.000000000000024
+value formula length 0 36.888303155447915
+end
+case curve_conics
+why Pieces of an ellipse, a hyperbola and a parabola.
+param file curve_conics
+kind numbers
+cannot openscad OpenSCAD has no curves
+value opencascade length 0 26.893618907108195
+value opencascade centre 0 17.837440790060985 2.000243055038983 -0.6931428400701968
+value opencascade box 0 -5.8257489908975435 -3.0 -3.2733683423865045 42.209708691207965 5.0 0.0
+end
+case curve_whole_circle_and_ellipse
+why A whole circle and a whole ellipse, as AP203.
+param file curve_whole
+kind numbers
+cannot openscad OpenSCAD has no curves
+value opencascade length 0 54.19808589036429
+value opencascade centre 0 10.725598214092035 -4.696033987805593e-16 -8.666702903931229e-14
+value opencascade box 0 -3.2659863237109046 -3.2659863237109046 -3.2659863237109046 26.0 3.2659863237109046 3.2659863237109046
+value formula length 0 54.19808589036137
+end
+case curve_splines_inch
+why Splines, one with weights and one trimmed, in inches.
+param file curve_splines
+kind numbers
+cannot openscad OpenSCAD has no curves
+value opencascade length 0 1307.229145306964
+value opencascade centre 0 415.68154884027854 27.429685728763236 71.88328354168434
+value opencascade box 0 101.59999989999943 -1e-07 -1e-07 1016.0000001 87.84591989706796 254.00000010000005
+end
+case curve_far_and_small_metre
+why A line of 0.02 mm at 750 mm and an arc of radius 0.01 mm at a metre.
+param file curve_far_and_small
+kind numbers
+cannot openscad OpenSCAD has no curves
+value opencascade length 0 0.05000000000000025
+value opencascade centre 0 300.0002822400148 600.0079799849904 0.0
+value opencascade box 0 -0.009899924966004454 0.0 0.0 750.0 1000.01 0.0
+value formula length 0 0.05
+end
+case curve_composite_both_senses
+why A COMPOSITE_CURVE whose middle piece is used backwards.
+param file hand_composite
+kind numbers
+cannot openscad OpenSCAD has no curves
+value opencascade length 0 22.00000000000015
+value opencascade centre 0 7.3636363636364095 2.909090909090909 0.0
+value opencascade box 0 0.0 0.0 -1e-07 10.0000001 8.0000001 1e-07
+value formula length 0 22.0
+value formula box 0 0.0 0.0 0.0 10.0 8.0 0.0
+end
+case curve_trimmed_degrees_and_points
+why TRIMMED_CURVEs by parameter in degrees, by point, and against the circle.
+param file hand_trimmed_degrees
+kind numbers
+cannot openscad OpenSCAD has no curves
+value opencascade length 0 30.54326190990105
+value opencascade centre 0 16.37639083640846 3.1150225832106266 0.0
+value opencascade box 0 -5.0 -1.7101007166283475 0.0 45.0 5.0 0.0
+value formula length 0 30.543261909900767
+end
+case curve_ellipse_small_axis_first
+why Ellipses whose first axis is the smaller one.
+param file hand_ellipse_small_first
+kind numbers
+cannot openscad OpenSCAD has no curves
+value opencascade length 0 36.331680827053866
+value opencascade centre 0 4.423398968482357 0.6837865301351397 0.0
+value opencascade box 0 -3.0 -6.0 0.0 23.0 6.0 0.0
+value formula length 0 36.33168082705379
+end
+case curve_parabola_as_the_standard_has_it
+why Parabolas trimmed by the parameter of the standard, without and with their points.
+param file hand_parabola_standard
+kind numbers
+cannot openscad OpenSCAD has no curves
+value opencascade length 0 18.36469719514112
+value opencascade centre 0 10.7321148972691 -1.1080120819303051e-16 0.0
+value opencascade box 0 0.0 -4.0 0.0 22.0 4.0 0.0
+end
+case curve_offsets
+why OFFSET_CURVE_3D of a circle, an arc and a line.
+param file hand_offset_curves
+kind numbers
+cannot openscad OpenSCAD has no curves
+value opencascade length 0 49.13274122871869
+value opencascade centre 0 15.764550369962269 1.7176162550743528 0.0
+value opencascade box 0 -4.0000001 -4.0000001 -1e-07 50.0000001 7.0000001 1e-07
+value formula length 0 49.132741228718345
+end
+case curve_replicas
+why CURVE_REPLICA of a circle and of a line, larger.
+param file hand_curve_replicas
+kind numbers
+cannot openscad OpenSCAD has no curves
+value opencascade length 0 67.6991118430778
+value opencascade centre 0 12.215686379279063 13.294118275674625 0.0
+value opencascade box 0 0.0 -6.0 0.0 30.0 30.0 0.0
+value formula length 0 67.69911184307752
+value formula box 0 0.0 -6.0 0.0 30.0 30.0 0.0
+end
+case curve_spline_kinds
+why QUASI_UNIFORM, UNIFORM and BEZIER curves and a quarter of a circle with weights.
+param file hand_spline_kinds
+kind numbers
+cannot openscad OpenSCAD has no curves
+value opencascade length 0 56.76275133928014
+value opencascade centre 0 21.18564139574261 2.827558499422708 1.2684374576849586
+value opencascade box 0 -1e-07 -2.309401176758504 -1e-07 48.0000001 8.000000100000001 12.000000099999994
+value formula length 0 56.762751313840326
+end
+case curve_on_a_surface_alone
+why A PCURVE alone: a line on a cylinder is a helix.
+param file hand_pcurve_helix
+kind numbers
+cannot openscad OpenSCAD has no curves
+value opencascade length 0 51.250554381130165
+value opencascade centre 0 9.357500849614264e-07 -3.4042350329451184e-16 5.0
+value opencascade box 0 -3.9999957937561654 -3.9999998648799178 -1.000000004440892e-07 4.000000100000131 3.9999998648799107 10.000000099999992
+value formula length 0 51.25054855002896
+end
+case curve_wireframes
+why SUBEDGE, ORIENTED_EDGE, PATH, POLY_LOOP and VERTEX_SHELL in wireframe models.
+param file hand_wireframes
+kind numbers
+cannot openscad OpenSCAD has no curves
+value opencascade length 0 38.00000000000084
+value opencascade centre 0 19.93421052631549 1.9605263157894275 0.0
+value opencascade box 0 2.0 0.0 0.0 40.0 10.0 2.0
+value formula length 0 38.0
+value formula box 0 2.0 0.0 0.0 40.0 10.0 2.0
+end
+case curve_in_a_mixed_compound
+why A wire and a point beside a solid and a sheet.
+param file mixed_compound
+kind numbers
+cannot openscad OpenSCAD has no curves
+value opencascade length 0 15.0
+value opencascade box 0 5.0 0.0 0.0 30.0 5.0 20.0
+value formula length 0 15.0
+value formula box 0 5.0 0.0 0.0 30.0 5.0 20.0
+end
+case point_cloud
+why Points alone, one a kilometre away.
+param file point_cloud
+kind numbers
+cannot openscad OpenSCAD has no curves
+value opencascade count 0 5.0
+value opencascade box 0 -750.0 -1.0 0.0 1000000.0 10.0 5.0
+value formula count 0 5.0
+value formula box 0 -750.0 -1.0 0.0 1000000.0 10.0 5.0
+end
+case point_inch_ap242
+why Points alone in inches.
+param file point_inch
+kind numbers
+cannot openscad OpenSCAD has no curves
+value opencascade count 0 2.0
+value opencascade box 0 0.0 0.0 -322.58 645.16 1290.32 6451.599999999999
+value formula count 0 2.0
+end
+case point_of_each_kind
+why A CARTESIAN_POINT, a VERTEX_POINT and one far away.
+param file hand_points
+kind numbers
+cannot openscad OpenSCAD has no curves
+value opencascade count 0 3.0
+value opencascade box 0 -750.0 -5.0 0.5 4.0 2.0 6.0
+value formula count 0 3.0
+value formula box 0 -750.0 -5.0 0.5 4.0 2.0 6.0
+end
+case trace_cylinder
+why The curves on the faces of a cylinder, with the two of its seam.
+param file trace_cylinder
+kind numbers
+cannot openscad OpenSCAD has no curves
+value opencascade traces 0 6.0
+value opencascade gap 0 1.6555645743210334e-12
+value opencascade uv_cylinder 0 0.0 6.283185307179586 0.0 10.0
+value opencascade uv_plane 0 -4.0 4.0 -4.0 4.0
+end
+case trace_box_ap203
+why Lines on the planes of a box.
+param file trace_box
+kind numbers
+cannot openscad OpenSCAD has no curves
+value opencascade traces 0 24.0
+value opencascade gap 0 0.0
+value opencascade uv_plane 0 0.0 10.0 -8.0 10.0
+end
+case trace_cut_cylinder
+why A cylinder cut aslant: the ellipse is a wave on the map.
+param file trace_cut_cylinder
+kind numbers
+cannot openscad OpenSCAD has no curves
+value opencascade traces 0 6.0
+value opencascade gap 0 2.003065015537294e-08
+value opencascade uv_cylinder 0 -2.0771878035123143e-13 6.283185307180384 0.0 11.331538300170113
+value opencascade uv_plane 0 -5.0 20.51688959481202 -5.0 20.0
+end
+case trace_round_inch
+why A sphere, a torus and a cone, in inches.
+param file trace_round
+kind numbers
+cannot openscad OpenSCAD has no curves
+value opencascade traces 0 26.0
+value opencascade gap 0 1.3029605645245984e-10
+value opencascade uv_sphere 0 0.0 4.363323129986 -0.5235987755983178 0.8726646259972055
+value opencascade uv_plane 0 -127.0 127.00000000000003 -127.0 127.0
+value opencascade uv_torus 0 0.0 6.283185307179586 0.0 6.283185307179586
+value opencascade uv_cone 0 -4.1389114358025836e-13 6.283185307179586 -203.19999999994442 0.0
+end
+case trace_swept
+why Curves on pushed and turned splines.
+param file trace_swept
+kind numbers
+cannot openscad OpenSCAD has no curves
+value opencascade traces 0 48.0
+value opencascade gap 0 1.1770066559151188e-12
+value opencascade uv_plane 0 -4.754877704739 10.0 -7.0 3.9999999854747097
+value opencascade uv_cylinder 0 0.0 6.283185307179586 0.0 10.0
+end
+case trace_crossing_walls
+why A cylinder drilled across.
+param file trace_holes
+kind numbers
+cannot openscad OpenSCAD has no curves
+value opencascade traces 0 16.0
+value opencascade gap 0 1.3438545511316398e-07
+value opencascade uv_cylinder 0 0.0 6.28318530718 0.0 21.0
+value opencascade uv_plane 0 -6.0 6.0 -6.0 6.0
+end
+case trace_nurbs
+why Curves on spline surfaces with weights.
+param file trace_nurbs
+kind numbers
+cannot openscad OpenSCAD has no curves
+value opencascade traces 0 6.0
+value opencascade gap 0 1.1064663318132794e-12
+end
+case trace_only_curves
+why Edges that have no curve but those on their faces.
+param file hand_pcurve_only
+kind numbers
+cannot openscad OpenSCAD has no curves
+value opencascade length 0 60.26548245743669
+value formula length 0 60.26548245743669
+end

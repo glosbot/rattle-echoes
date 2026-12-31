@@ -6,6 +6,8 @@
 mod back;
 mod chess;
 mod dining_set;
+mod robot_arm;
+mod robot_file;
 mod table_lamp;
 
 use crate::draw::{at, polygon};
@@ -20,9 +22,10 @@ use std::f64::consts::TAU;
 
 pub(super) const ABOUT: &str = "Writes the bodies of a design with their names, colours and places into one GLB file \
                                 for a 3D viewer. A body that stands at many places is stored once. The numbers in it \
-                                stay in millimetres with z up, and the file says so.";
+                                stay in millimetres with z up, and the file says so. Reads GLB and glTF files of \
+                                other programs too.";
 
-pub(super) const EXAMPLES: &[Example] = &[chess::EXAMPLE, dining_set::EXAMPLE, table_lamp::EXAMPLE];
+pub(super) const EXAMPLES: &[Example] = &[chess::EXAMPLE, dining_set::EXAMPLE, table_lamp::EXAMPLE, robot_arm::EXAMPLE];
 
 /// A body turned around the z axis from half of its outline, given as radius and height.
 fn turned(shapes: &mut Shapes, outline: &[(f64, f64)]) -> Result<Body> {

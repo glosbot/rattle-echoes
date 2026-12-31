@@ -9,6 +9,7 @@
 use super::flat::fill;
 use super::pool::{Pool, to_segment};
 use crate::Mesh;
+use crate::solid::bounds::Bounds;
 use crate::solid::meet::Groups;
 use crate::solid::part::{loose, separate};
 use crate::solid::patch::Soup;
@@ -35,16 +36,17 @@ struct Side {
 }
 
 fn sides(tiles: &[Tile]) -> Vec<Side> {
-    let mut all: Vec<(u32, u32, u32, bool)> = Vec::with_capacity(3 * tiles.len());
+    let mut all: Vec<(u64, u32, bool)> = Vec::with_capacity(3 * tiles.len());
     for (i, tile) in tiles.iter().enumerate() {
         for k in 0..3 {
             let (a, b) = (tile.corners[k], tile.corners[(k + 1) % 3]);
-            all.push((a.min(b), a.max(b), i as u32, a < b));
+            all.push((u64::from(a.min(b)) << 32 | u64::from(a.max(b)), i as u32, a < b));
         }
     }
     all.sort_unstable();
-    let same = all.chunk_by(|a, b| (a.0, a.1) == (b.0, b.1));
-    same.map(|same| Side { ends: [same[0].0, same[0].1], tiles: same.iter().map(|s| (s.2, s.3)).collect() }).collect()
+    let ends = |both: u64| [(both >> 32) as u32, both as u32];
+    let same = all.chunk_by(|a, b| a.0 == b.0);
+    same.map(|same| Side { ends: ends(same[0].0), tiles: same.iter().map(|s| (s.1, s.2)).collect() }).collect()
 }
 
 /// Tiles that have an owner on one side only look away from it, so that neighbours of one face run the same way.
@@ -64,16 +66,31 @@ pub fn area(t: &[Vec3; 3]) -> f64 {
 
 /// The same faces with as few triangles in flat ones as their borders need.
 pub fn simpler(pool: &mut Pool, surfaces: &[Surface], tiles: Vec<Tile>) -> Vec<Tile> {
-    let tiles: Vec<Tile> = tiles.into_iter().map(turned).collect();
-    let mut pinned: BTreeSet<u32> = BTreeSet::new();
+    let is_flat = |tile: &Tile| matches!(surfaces.get(tile.surface as usize), Some(Surface::Plane { .. }));
+    // Round faces stay as they are. Only their tiles that can have a side in common with a flat one are looked at
+    let (mut on_flat, mut on_round) = (vec![false; pool.points.len()], vec![false; pool.points.len()]);
+    for tile in &tiles {
+        let on = if is_flat(tile) { &mut on_flat } else { &mut on_round };
+        tile.corners.iter().for_each(|&point| on[point as usize] = true);
+    }
+    let (tiles, mut round): (Vec<Tile>, Vec<Tile>) = tiles
+        .into_iter()
+        .map(turned)
+        .partition(|tile| is_flat(tile) || tile.corners.iter().filter(|&&point| on_flat[point as usize]).count() > 1);
+    let mut pinned: BTreeSet<u32> =
+        (0..on_flat.len() as u32).filter(|&point| on_flat[point as usize] && on_round[point as usize]).collect();
     // A face that cannot be made anew stays as it is, and its neighbours have to know that
     for _ in 0..8 {
         match attempt(pool, surfaces, &tiles, &pinned) {
-            Ok(done) => return done,
+            Ok(done) => {
+                round.extend(done);
+                return round;
+            }
             Err(more) => pinned.extend(more),
         }
     }
-    tiles
+    round.extend(tiles);
+    round
 }
 
 /// A line between two faces: its points, and the ones that are kept.
@@ -212,7 +229,7 @@ fn attempt(
         };
         match made {
             // A border that is folded by rounding can be filled twice in places
-            Ok(made)
+            Ok((made, None))
                 if pool.points.len() == count && {
                     let (old, new) =
                         (area(&mut own.iter().map(|&t| tiles[t as usize].corners)), area(&mut made.iter().copied()));
@@ -322,7 +339,31 @@ pub fn solid(pool: &Pool, tiles: &[Tile], owner: u32) -> Result<Mesh, String> {
 
 /// The tiles as surface bodies. Where not exactly two of them meet at a side, they come apart; the others are turned so
 /// that neighbours look to the same side, and a sheet looks the way that most of it did.
+///
+/// A part that is nowhere wider than the reach is none: it lies between borders that touch. Without it they can meet.
 pub fn sheets(pool: &Pool, tiles: &[Tile]) -> Vec<Mesh> {
+    let mut tiles = tiles.to_vec();
+    loop {
+        let found = parts(&tiles);
+        let is_thin = |part: &Vec<usize>| {
+            let corners: Vec<[Vec3; 3]> = part.iter().map(|&t| tiles[t].corners.map(|i| pool.at(i))).collect();
+            let Bounds { low, high } = Bounds::of(corners.as_flattened());
+            corners.iter().map(area).sum::<f64>() / 2.0 <= pool.reach * (high - low).length()
+        };
+        let mut gone: Vec<usize> = found.0.iter().filter(|part| is_thin(part)).flatten().copied().collect();
+        if gone.is_empty() {
+            return apart(pool, &tiles, found);
+        }
+        gone.sort_unstable();
+        let all = std::mem::take(&mut tiles);
+        let kept = all.into_iter().enumerate().filter(|(t, _)| gone.binary_search(t).is_err());
+        tiles.extend(kept.map(|(_, tile)| tile));
+    }
+}
+
+/// The tiles of each part that hangs together, which of all tiles have to be turned around, and the corners that belong
+/// to one point of the result.
+fn parts(tiles: &[Tile]) -> (Vec<Vec<usize>>, Vec<bool>, Groups) {
     let mut near: Vec<Vec<(u32, bool, [u32; 2])>> = vec![Vec::new(); tiles.len()];
     let sides = sides(tiles);
     for side in &sides {
@@ -363,6 +404,11 @@ pub fn sheets(pool: &Pool, tiles: &[Tile]) -> Vec<Mesh> {
         }
         parts.push(part);
     }
+    (parts, turn.into_iter().map(|turn| turn == Some(true)).collect(), corner)
+}
+
+/// Each part as a mesh of its own.
+fn apart(pool: &Pool, tiles: &[Tile], (parts, turn, mut corner): (Vec<Vec<usize>>, Vec<bool>, Groups)) -> Vec<Mesh> {
     let mut meshes = Vec::new();
     for mut part in parts {
         part.sort_unstable();
@@ -373,7 +419,7 @@ pub fn sheets(pool: &Pool, tiles: &[Tile]) -> Vec<Mesh> {
             (b - a).cross(c - a).length()
         };
         let (mut same, mut other) = (0.0, 0.0);
-        part.iter().for_each(|&t| if turn[t] == Some(true) { other += area(t) } else { same += area(t) });
+        part.iter().for_each(|&t| if turn[t] { other += area(t) } else { same += area(t) });
         for &t in &part {
             let own = [0, 1, 2].map(|k| {
                 *number.entry(corner.of((3 * t + k) as u32)).or_insert_with(|| {
@@ -381,7 +427,7 @@ pub fn sheets(pool: &Pool, tiles: &[Tile]) -> Vec<Mesh> {
                     soup.points.len() as u32 - 1
                 })
             });
-            let turned = (turn[t] == Some(true)) != (other > same);
+            let turned = turn[t] != (other > same);
             soup.triangles.push(if turned { [own[0], own[2], own[1]] } else { own });
             soup.surfaces.push(tiles[t].surface);
         }

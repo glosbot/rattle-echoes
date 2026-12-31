@@ -72,6 +72,9 @@ impl Spline {
     /// The parameter runs at the same speed on both sides of a joint, and where the curves pass smoothly into each other the
     /// joint has no more knots than it needs.
     pub fn joined(pieces: &[Segment], gap: f64) -> Result<Spline> {
+        for piece in pieces {
+            piece.checked()?;
+        }
         if !(gap >= 0.0 && gap.is_finite()) {
             return Err(Error::refused("the largest gap between curves is not a length"));
         }
@@ -170,6 +173,9 @@ impl Spline {
     /// The smooth pieces of the curve: cut at every knot where its direction turns by more than `angle` radians.
     pub fn smooth_pieces(&self, angle: f64) -> Result<Vec<Spline>> {
         self.check().map_err(Error::refused)?;
+        if !(angle >= 0.0) {
+            return Err(Error::refused(format!("an angle of {angle} between smooth pieces is not 0 or more")));
+        }
         let (first, last) = self.domain();
         let mut stops = vec![first];
         // A step in which the curve stays in one place is no piece of its own

@@ -49,8 +49,12 @@ pub(crate) const GROUP: Group = Group {
             folder: "surface_offset",
             name: "Surface at a distance",
             about: surface_offset::ABOUT,
-            built: &["flat and round faces, several that meet", "spline faces"],
-            missing: &["borders that come to a sharp edge at a slant"],
+            built: &[
+                "flat and round faces, several that meet",
+                "spline faces",
+                "borders that come to a sharp edge at a slant",
+            ],
+            missing: &[],
             examples: surface_offset::EXAMPLES,
         },
         Operation {
@@ -67,8 +71,8 @@ pub(crate) const GROUP: Group = Group {
             folder: "extend",
             name: "Make a surface larger",
             about: extend::ABOUT,
-            built: &["in its own shape, or straight on"],
-            missing: &["up to a given face"],
+            built: &["in its own shape, or straight on", "up to a given face"],
+            missing: &[],
             examples: extend::EXAMPLES,
         },
         Operation {

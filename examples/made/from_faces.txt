@@ -59,8 +59,8 @@ OK    from_faces_tank | Plate 7.1 | result surface, 0.000000 mm3, 366.435367 mm2
 NOTE  from_faces_tank | Borders left without a partner 0.000000 , expected 0.000000
 NOTE  from_faces_tank | Room in the tank 2983030.189178 mm³, expected 2983030.189178
 NOTE  from_faces_tank | Holds, in litres at this scale of 1 to 20 23864.241513 
-OK    from_faces_lamp | Shade as it was sewn, solid | before solid, 930891.483442 mm3, 47887.319675 mm2, 58 faces, 91 edges
-OK    from_faces_lamp | Shade | result solid, 130967.322340 mm3, 90131.400362 mm2, 117 faces, 184 edges
+OK    from_faces_lamp | Shade as it was sewn, solid | before solid, 930881.334669 mm3, 47887.282991 mm2, 58 faces, 91 edges
+OK    from_faces_lamp | Shade | result solid, 130965.875289 mm3, 90131.348009 mm2, 117 faces, 184 edges
 OK    from_faces_lamp | Foot | result solid, 64158.007688 mm3, 20193.219026 mm2, 7 faces, 6 edges
 OK    from_faces_lamp | Socket | result solid, 8270.242661 mm3, 2346.769712 mm2, 3 faces, 2 edges
 OK    from_faces_lamp | Bulb | result solid, 45213.219229 mm3, 6137.541072 mm2, 1 faces, 0 edges
@@ -128,8 +128,7 @@ NOTE  from_faces_lamp | Refused with half of that allowed 1.000000 , expected 1.
 NOTE  from_faces_lamp | Faces 58.000000 , expected 58.000000
 NOTE  from_faces_lamp | Edges, each between two faces 91.000000 , expected 91.000000
 NOTE  from_faces_lamp | Corners 35.000000 , expected 35.000000
-NOTE  from_faces_lamp | Volume of the shade 930891.484509 mm³
-STEP  from_faces_lamp | Shade: an edge ended 0.0182 mm beside its corner at 42.1755, 20.3121, 159.4857 and is bent to reach it; an edge lies 0.0072 mm beside a face at 42.1755, 20.3121, 159.4857
+NOTE  from_faces_lamp | Volume of the shade 930881.334669 mm³
 OK    from_faces_housing | Part before it was written | before solid, 264704.313810 mm3, 45357.685612 mm2, 14 faces, 20 edges
 OK    from_faces_housing | Rebuilt part | result solid, 264704.313810 mm3, 45357.685612 mm2, 14 faces, 20 edges
 OK    from_faces_housing | Face 1 of the file | result surface, 0.000000 mm3, 3736.735966 mm2, 1 faces, 8 edges
@@ -149,7 +148,37 @@ OK    from_faces_housing | Face 11 of the file | result surface, 0.000000 mm3, 9
 NOTE  from_faces_housing | Size of the file, in bytes 18148.000000 
 NOTE  from_faces_housing | Volume of the rebuilt part 264704.313810 mm³, expected 264704.313806
 NOTE  from_faces_housing | Faces in the file 14.000000 , expected 14.000000
+OK    from_faces_heights_seat | Heights of the table | tool solid, 14547.144783 mm3, 12468.981242 mm2, 81 faces, 0 edges
+OK    from_faces_heights_seat | Blank with square corners | before solid, 3470360.341398 mm3, 246939.618204 mm2, 6 faces, 12 edges
+OK    from_faces_heights_seat | Seat | result solid, 2797662.006310 mm3, 205121.863301 mm2, 10 faces, 24 edges
+OK    from_faces_heights_seat | Leg front left | result solid, 384367.810632 mm3, 47035.582981 mm2, 3 faces, 2 edges
+OK    from_faces_heights_seat | Leg front right | result solid, 384367.810632 mm3, 47035.582981 mm2, 3 faces, 2 edges
+OK    from_faces_heights_seat | Leg back left | result solid, 384367.810632 mm3, 47035.582981 mm2, 3 faces, 2 edges
+OK    from_faces_heights_seat | Leg back right | result solid, 384367.810632 mm3, 47035.582981 mm2, 3 faces, 2 edges
+NOTE  from_faces_heights_seat | Volume of the blank 3470360.341398 mm³
+OK    from_faces_pendant | Cage | result solid, 967.101149 mm3, 2085.723491 mm2, 62 faces, 180 edges
+OK    from_faces_pendant | Stone | result solid, 381.703507 mm3, 254.469005 mm2, 1 faces, 0 edges
+OK    from_faces_pendant | Lower pin | result solid, 7.992229 mm3, 33.539711 mm2, 3 faces, 2 edges
+OK    from_faces_pendant | Upper pin | result solid, 7.992229 mm3, 33.539711 mm2, 3 faces, 2 edges
+OK    from_faces_pendant | Eye | result solid, 25.147752 mm3, 71.850720 mm2, 1 faces, 0 edges
+OK    from_faces_pendant | Link | result solid, 29.016637 mm3, 82.904677 mm2, 1 faces, 0 edges
+OK    from_faces_pendant | Bead | result solid, 44.602238 mm3, 60.821234 mm2, 1 faces, 0 edges
+NOTE  from_faces_pendant | Faces 62.000000 , expected 62.000000
+NOTE  from_faces_pendant | Silver of the cage 967.101149 mm³, expected 967.101149
+OK    from_faces_valve | Full ball | before solid, 7238.229474 mm3, 1809.557368 mm2, 1 faces, 0 edges
+OK    from_faces_valve | Ball | result solid, 4066.550245 mm3, 2406.209194 mm2, 5 faces, 8 edges
+OK    from_faces_valve | Stem | result solid, 566.428810 mm3, 420.465622 mm2, 8 faces, 14 edges
+OK    from_faces_valve | Handle | result solid, 405.504000 mm3, 529.920000 mm2, 6 faces, 12 edges
+OK    from_faces_valve | Seat, left | result solid, 265.708499 mm3, 429.663511 mm2, 6 faces, 12 edges
+OK    from_faces_valve | Seat, right | result solid, 265.708499 mm3, 429.663511 mm2, 6 faces, 12 edges
+OK    from_faces_valve | Housing, cut open | result solid, 9439.045396 mm3, 4911.833433 mm2, 18 faces, 48 edges
+OK    from_faces_valve | Face of the sphere | result surface, 0.000000 mm3, 1164.874013 mm2, 1 faces, 6 edges
+NOTE  from_faces_valve | Faces 5.000000 , expected 5.000000
+NOTE  from_faces_valve | Brass of the ball 4066.550245 mm³, expected 4066.550245
 EQUAL   from_faces_flask | 3 solids, 304073.904711 mm3, 113963.903836 mm2
+EQUAL   from_faces_heights_seat | 5 solids, 4335133.250165 mm3, 393264.194654 mm2
 EQUAL   from_faces_housing | 1 solids, 264704.313806 mm3, 45357.685611 mm2
-EQUAL   from_faces_lamp | 5 solids, 250043.740710 mm3, 119424.769403 mm2
+EQUAL   from_faces_lamp | 5 solids, 250044.099905 mm3, 119424.629980 mm2
+EQUAL   from_faces_pendant | 7 solids, 1463.555844 mm3, 2622.848694 mm2
 EQUAL   from_faces_tank | 3 solids, 3170093.018541 mm3, 158000.505410 mm2
+EQUAL   from_faces_valve | 6 solids, 15008.940657 mm3, 9127.756322 mm2

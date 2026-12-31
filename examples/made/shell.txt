@@ -18,13 +18,35 @@ OK    shell_phone_case | Screen | result solid, 3413.575216 mm3, 17221.468999 mm
 OK    shell_phone_case | Case, turned over | result solid, 31179.423454 mm3, 26617.764816 mm2, 52 faces, 128 edges
 OK    shell_phone_case | Slice through the case | result solid, 1827.587878 mm3, 1891.739682 mm2, 14 faces, 36 edges
 NOTE  shell_phone_case | Volume of the case 31179.423454 mm³, expected 31179.423454
-OK    shell_planter | Solid of the pot | before solid, 54883.228751 mm3, 8304.585430 mm2, 3 faces, 2 edges
-OK    shell_planter | Saucer | result solid, 4517.195372 mm3, 5896.157705 mm2, 5 faces, 4 edges
-OK    shell_planter | Pot | result solid, 13315.290578 mm3, 12654.457152 mm2, 5 faces, 4 edges
-OK    shell_planter | Pot, cut open | result solid, 6657.645289 mm3, 6620.028575 mm2, 6 faces, 12 edges
-NOTE  shell_planter | Room for soil 41567.938173 mm³
-NOTE  shell_planter | Volume of half the pot 6657.645289 mm³, expected 6657.645289
+OK    shell_planter | Solid of the pot | before solid, 54883.228751 mm3, 8304.585427 mm2, 3 faces, 2 edges
+OK    shell_planter | Saucer | result solid, 4517.195373 mm3, 5896.157703 mm2, 5 faces, 4 edges
+OK    shell_planter | Pot | result solid, 13315.290579 mm3, 12654.457151 mm2, 5 faces, 4 edges
+OK    shell_planter | Pot, cut open | result solid, 6657.645290 mm3, 6620.028575 mm2, 6 faces, 12 edges
+NOTE  shell_planter | Room for soil 41567.938171 mm³
+NOTE  shell_planter | Volume of half the pot 6657.645290 mm³, expected 6657.645290
+OK    shell_stone_lamp | Body before | before solid, 3337320.000000 mm3, 139923.636354 mm2, 10 faces, 24 edges
+OK    shell_stone_lamp | Roof before | before solid, 2062666.666667 mm3, 122471.180314 mm2, 9 faces, 16 edges
+OK    shell_stone_lamp | Base slab | result solid, 756000.000000 mm3, 99840.000000 mm2, 6 faces, 12 edges
+OK    shell_stone_lamp | Lamp body | result solid, 1209320.000000 mm3, 161523.636354 mm2, 22 faces, 60 edges
+OK    shell_stone_lamp | Lamp roof | result solid, 1227450.320553 mm3, 141091.399502 mm2, 17 faces, 37 edges
+OK    shell_stone_lamp | Room in the body | result solid, 1680000.000000 mm3, 96800.000000 mm2, 6 faces, 12 edges
+OK    shell_stone_lamp | Room in the roof | result solid, 835216.346114 mm3, 72620.219187 mm2, 9 faces, 21 edges
+OK    shell_stone_lamp | Ridge and sharp corners | mark solid, 7550.533523 mm3, 7676.197230 mm2, 15 faces, 10 edges
+NOTE  shell_stone_lamp | Stone of the body 1657320.000000 mm³, expected 1657320.000000
+NOTE  shell_stone_lamp | Room in the roof 835216.346114 mm³, expected 835216.346114
+NOTE  shell_stone_lamp | Length of the ridge 40.852367 mm, expected 40.852367
+OK    shell_post_caps | Posts | result solid, 2825666.666667 mm3, 178682.204138 mm2, 18 faces, 32 edges
+OK    shell_post_caps | Rails | result solid, 668800.000000 mm3, 111440.000000 mm2, 12 faces, 24 edges
+OK    shell_post_caps | Head of the post | tool solid, 285833.333333 mm3, 24941.102069 mm2, 9 faces, 16 edges
+OK    shell_post_caps | Cap with sharp corners | before solid, 136927.800381 mm3, 47575.563127 mm2, 17 faces, 32 edges
+OK    shell_post_caps | Cap on its post | result solid, 134553.634212 mm3, 46719.706963 mm2, 34 faces, 68 edges
+OK    shell_post_caps | Cap going on | result solid, 134553.634212 mm3, 46719.706963 mm2, 34 faces, 68 edges
+OK    shell_post_caps | Cap cut in two | result solid, 67276.817106 mm3, 24594.210898 mm2, 24 faces, 52 edges
+NOTE  shell_post_caps | Rubber in one cap 134553.634212 mm³, expected 134553.634212
+NOTE  shell_post_caps | Rubber in half a cap 67276.817106 mm³, expected 67276.817106
 EQUAL   shell_bottle | 2 solids, 42985.353897 mm3, 43605.313531 mm2
 EQUAL   shell_float | 5 solids, 8671.853911 mm3, 12090.439908 mm2
 EQUAL   shell_phone_case | 5 solids, 156320.708473 mm3, 95172.406055 mm2
 EQUAL   shell_planter | 3 solids, 24490.131242 mm3, 25170.643420 mm2
+EQUAL   shell_post_caps | 7 solids, 3830850.752257 mm3, 408155.828966 mm2
+EQUAL   shell_stone_lamp | 5 solids, 5707986.666667 mm3, 571875.255043 mm2

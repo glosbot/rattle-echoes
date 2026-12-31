@@ -499,6 +499,7 @@ fn the_nearest_point_is_the_nearest_of_all() {
                     {
                         lowest += 1;
                         let foot = surface.nearest_from(p, us[i], vs[j]);
+                        assert_eq!(finder.nearest_from(p, us[i], vs[j]), foot);
                         assert!(
                             all.iter().any(|other| (surface.point(other.u, other.v) - surface.point(foot.u, foot.v))
                                 .length()
@@ -579,4 +580,52 @@ fn a_pole_has_a_normal() {
     assert!((ball.nearest(Vec3::new(0.0, 0.0, 4.0)).distance - 1.0).abs() < 1e-12);
     assert!((ball.nearest(Vec3::new(0.5, 0.0, 0.0)).distance + 2.5).abs() < 1e-12);
     assert!((ball.nearest(Vec3::ZERO).distance + 3.0).abs() < 1e-9);
+}
+
+#[test]
+fn a_cubic_surface_without_weights_is_that_with_equal_ones() {
+    let height = |i: usize, j: usize| ((i * 7 + j * 3) % 5) as f64 * 0.8;
+    let points = (0..30).map(|k| Vec3::new((k / 6) as f64 * 3.0, (k % 6) as f64 * 2.0, height(k / 6, k % 6))).collect();
+    let plain = SplineSurface {
+        degree_u: 3,
+        degree_v: 3,
+        knots_u: vec![0.0, 0.0, 0.0, 0.0, 1.5, 4.0, 4.0, 4.0, 4.0],
+        knots_v: vec![0.0, 0.0, 0.0, 0.0, 1.0, 2.0, 5.0, 5.0, 5.0, 5.0],
+        points,
+        weights: Vec::new(),
+    };
+    plain.check().unwrap();
+    let weighted = SplineSurface { weights: vec![2.0; 30], ..plain.clone() };
+    for k in 0..99 {
+        let (u, v) = ((k / 9) as f64 * 0.4, (k % 9) as f64 * 0.625);
+        let (one, two) = (plain.derivatives(u, v), weighted.derivatives(u, v));
+        near(one.point, two.point, 1e-12);
+        near(one.u, two.u, 1e-12);
+        near(one.v, two.v, 1e-12);
+        near(one.uu, two.uu, 1e-11);
+        near(one.uv, two.uv, 1e-11);
+        near(one.vv, two.vv, 1e-11);
+        near(plain.point(u, v), one.point, 0.0);
+        near(plain.point_and_normal(u, v).0, one.point, 0.0);
+        near(plain.normal(u, v).unwrap(), weighted.normal(u, v).unwrap(), 1e-12);
+    }
+}
+
+/// Low degrees have loops of their own: the same surface with a higher degree goes through the same places.
+#[test]
+fn low_degrees_have_loops_of_their_own() {
+    let arc = Segment { curve: Curve::Circle { frame: Frame::WORLD, radius: 3.0 }, start: 0.2, end: 2.9 }.to_spline();
+    let axis = Frame { origin: Vec3::X * 8.0, x: Vec3::X, y: -Vec3::Z, z: Vec3::Y };
+    let low = SplineSurface::revolved(&arc, &axis, 0.0, 2.0);
+    let high = SplineSurface::revolved(&arc.raised(5), &axis, 0.0, 2.0);
+    for (u, v) in [(0.0, 0.0), (0.3, 0.4), (1.1, 0.9), (2.0, 1.0)] {
+        let place = |surface: &SplineSurface| {
+            let (first, last) = surface.domain_v();
+            surface.derivatives(u, first + (last - first) * v)
+        };
+        let (a, b) = (place(&low), place(&high));
+        for (a, b) in [(a.point, b.point), (a.u, b.u), (a.v, b.v), (a.uu, b.uu), (a.uv, b.uv), (a.vv, b.vv)] {
+            assert!((a - b).length() < 1e-11 * (1.0 + a.length()), "{u} {v}: {a:?} {b:?}");
+        }
+    }
 }

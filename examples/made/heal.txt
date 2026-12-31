@@ -1,0 +1,49 @@
+OK    heal_bearing | Faces as they came | result surface, 0.000000 mm3, 13099.734096 mm2, 13 faces, 60 edges
+OK    heal_bearing | Their outlines | result solid, 612.069384 mm3, 3105.585856 mm2, 135 faces, 90 edges
+OK    heal_bearing | Sides backwards or out of order | result solid, 567.733168 mm3, 1794.654910 mm2, 54 faces, 36 edges
+OK    heal_bearing | They run the wrong way | result solid, 84.717605 mm3, 253.323984 mm2, 24 faces, 18 edges
+OK    heal_bearing | Gaps at the corners | result solid, 499.437834 mm3, 1248.594584 mm2, 69 faces, 0 edges
+OK    heal_bearing | Healed block | result solid, 50592.079120 mm3, 13099.734096 mm2, 13 faces, 30 edges
+NOTE  heal_bearing | Volume of the healed block 50592.079120 mm³, expected 50592.079120
+NOTE  heal_bearing | Faces of the healed block 13.000000 , expected 13.000000
+NOTE  heal_bearing | Faults found before 82.000000 
+NOTE  heal_bearing | Open outlines closed 60.000000 
+NOTE  heal_bearing | Sides put in order 11.000000 
+NOTE  heal_bearing | Seams put back 3.000000 
+NOTE  heal_bearing | Farthest that an edge was moved 0.040000 mm
+OK    heal_pump | Faces that look outwards | result surface, 0.000000 mm3, 14029.050069 mm2, 14 faces, 55 edges
+OK    heal_pump | Their arrows | result solid, 1442.223506 mm3, 2241.268371 mm2, 56 faces, 42 edges
+OK    heal_pump | Faces that look the wrong way | result surface, 0.000000 mm3, 10473.232046 mm2, 8 faces, 41 edges
+OK    heal_pump | Arrows into the material | result solid, 824.127718 mm3, 1280.724784 mm2, 32 faces, 24 edges
+OK    heal_pump | Healed housing | result solid, 104272.038861 mm3, 24502.282118 mm2, 22 faces, 48 edges
+OK    heal_pump | Healed housing, cut open | result solid, 52136.019430 mm3, 13667.141059 mm2, 17 faces, 41 edges
+NOTE  heal_pump | Volume of the healed housing 104272.038861 mm³, expected 104272.038861
+NOTE  heal_pump | Faces of the healed housing 22.000000 , expected 22.000000
+NOTE  heal_pump | Shells: the outside and the hollow 2.000000 , expected 2.000000
+NOTE  heal_pump | Faces turned back 8.000000 , expected 8.000000
+OK    heal_plate | Plate as it came | result surface, 0.000000 mm3, 7181.091001 mm2, 21 faces, 104 edges
+OK    heal_plate | Damaged corners | result solid, 146.574147 mm3, 244.290245 mm2, 6 faces, 0 edges
+OK    heal_plate | Enlarged corner as it came | result solid, 4544.000000 mm3, 1885.254834 mm2, 7 faces, 15 edges
+OK    heal_plate | The sliver face | result surface, 0.000000 mm3, 45.254834 mm2, 1 faces, 4 edges
+OK    heal_plate | Its short edges | result solid, 13.729367 mm3, 72.668075 mm2, 12 faces, 8 edges
+OK    heal_plate | Which corner is enlarged | mark solid, 7.817079 mm3, 62.929334 mm2, 3 faces, 2 edges
+OK    heal_plate | Healed plate | result solid, 19080.070860 mm3, 7181.203504 mm2, 15 faces, 34 edges
+OK    heal_plate | Enlarged corner, healed | result solid, 4608.000000 mm3, 1920.000000 mm2, 6 faces, 12 edges
+NOTE  heal_plate | Volume of the healed plate 19080.070860 mm³, expected 19080.070860
+NOTE  heal_plate | Faces of the healed plate 15.000000 , expected 15.000000
+NOTE  heal_plate | Slivers taken out 6.000000 , expected 6.000000
+NOTE  heal_plate | Short edges taken out 24.000000 
+NOTE  heal_plate | Farthest that an edge was moved 0.005657 mm
+NOTE  heal_plate | Volume read back from its faces 19080.070860 mm³, expected 19080.070860
+OK    heal_gasket | Lines as they were drawn | result solid, 638.001858 mm3, 2583.423358 mm2, 66 faces, 40 edges
+OK    heal_gasket | Where they cross | result solid, 246.954315 mm3, 435.801733 mm2, 12 faces, 0 edges
+OK    heal_gasket | Gasket | result solid, 9806.164766 mm3, 11056.267756 mm2, 21 faces, 54 edges
+NOTE  heal_gasket | Crossings found 12.000000 
+NOTE  heal_gasket | Repairs of crossing outlines 9.000000 
+NOTE  heal_gasket | Farthest that an edge was moved 1.464466 mm
+NOTE  heal_gasket | Volume of the gasket 9806.164766 mm³, expected 9806.164766
+NOTE  heal_gasket | Faces of the repaired drawing 1.000000 , expected 1.000000
+EQUAL   heal_bearing | 139 solids, 52356.037114 mm3, 19501.893429 mm2
+EQUAL   heal_gasket | 39 solids, 10691.120939 mm3, 14075.492847 mm2
+EQUAL   heal_plate | 13 solids, 28392.374374 mm3, 11303.416659 mm2
+EQUAL   heal_pump | 24 solids, 158674.409506 mm3, 41691.416337 mm2

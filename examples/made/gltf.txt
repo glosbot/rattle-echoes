@@ -28,7 +28,7 @@ OK    gltf_dining_set | Chair leg | result solid, 9026675.339777 mm3, 1096101.11
 OK    gltf_dining_set | Back post | result solid, 5338571.228098 mm3, 649857.289951 mm2, 36 faces, 24 edges
 OK    gltf_dining_set | Back slat | result solid, 6143040.000000 mm3, 926208.000000 mm2, 108 faces, 216 edges
 OK    gltf_dining_set | Seat | result solid, 42006371.578978 mm3, 2487037.157898 mm2, 60 faces, 144 edges
-OK    gltf_dining_set | Bowl | result solid, 506751.461397 mm3, 174813.207102 mm2, 5 faces, 4 edges
+OK    gltf_dining_set | Bowl | result solid, 506751.461397 mm3, 174813.207101 mm2, 5 faces, 4 edges
 NOTE  gltf_dining_set | Size of the file 1301828.000000 bytes
 NOTE  gltf_dining_set | Places in the file (nodes) 66.000000 , expected 66.000000
 NOTE  gltf_dining_set | Bodies stored once (meshes) 7.000000 , expected 7.000000
@@ -56,6 +56,29 @@ NOTE  gltf_table_lamp | The file says millimetres, z up 1.000000 , expected 1.00
 NOTE  gltf_table_lamp | See-through looks in the file 2.000000 , expected 2.000000
 NOTE  gltf_table_lamp | Metal looks in the file 1.000000 , expected 1.000000
 NOTE  gltf_table_lamp | Volume of a pane in the file 25532.004272 mm³, expected 25532.003532
+OK    gltf_robot_arm | Foot | result solid, 8321175.124692 mm3, 308843.594463 mm2, 146 faces, 336 edges
+OK    gltf_robot_arm | Column | result solid, 5370334.392774 mm3, 181424.368261 mm2, 98 faces, 240 edges
+OK    gltf_robot_arm | Upper arm | result solid, 9716711.704062 mm3, 308305.701469 mm2, 152 faces, 350 edges
+OK    gltf_robot_arm | Shoulder, front | result solid, 96134.117564 mm3, 15756.572502 mm2, 146 faces, 336 edges
+OK    gltf_robot_arm | Shoulder, back | result solid, 96134.117564 mm3, 15756.572502 mm2, 146 faces, 336 edges
+OK    gltf_robot_arm | Forearm | result solid, 3842025.095335 mm3, 171215.632375 mm2, 152 faces, 350 edges
+OK    gltf_robot_arm | Elbow, back | result solid, 111822.310604 mm3, 15621.136060 mm2, 146 faces, 336 edges
+OK    gltf_robot_arm | Hand | result solid, 473088.516402 mm3, 35176.884280 mm2, 152 faces, 350 edges
+OK    gltf_robot_arm | Finger, front | result solid, 35519.999526 mm3, 7437.628791 mm2, 12 faces, 22 edges
+OK    gltf_robot_arm | Finger, back | result solid, 35519.999526 mm3, 7437.628791 mm2, 12 faces, 22 edges
+OK    gltf_robot_arm | Elbow, front | result solid, 111822.310604 mm3, 15621.136136 mm2, 146 faces, 336 edges
+OK    gltf_robot_arm | Cheek, front | result solid, 551606.230763 mm3, 57550.748155 mm2, 31 faces, 83 edges
+OK    gltf_robot_arm | Cheek, back | result solid, 551606.230763 mm3, 57550.748155 mm2, 31 faces, 83 edges
+OK    gltf_robot_arm | Lines between the joints | mark solid, 35790.594306 mm3, 20682.675235 mm2, 9 faces, 6 edges
+OK    gltf_robot_arm | Joints | mark solid, 28952.917895 mm3, 7238.229474 mm2, 4 faces, 0 edges
+NOTE  gltf_robot_arm | Bodies at their places 13.000000 , expected 13.000000
+NOTE  gltf_robot_arm | Upper arm: forwards 0.000000 mm, expected 0.000000
+NOTE  gltf_robot_arm | Upper arm: height 330.000000 mm, expected 330.000000
+NOTE  gltf_robot_arm | Forearm: forwards 210.000000 mm, expected 210.000000
+NOTE  gltf_robot_arm | Forearm: height 693.730670 mm, expected 693.730670
+NOTE  gltf_robot_arm | Hand: forwards 557.733297 mm, expected 557.733297
+NOTE  gltf_robot_arm | Hand: height 600.555813 mm, expected 600.555813
 EQUAL   gltf_chess | 97 solids, 1759066.994950 mm3, 642226.151649 mm2
 EQUAL   gltf_dining_set | 66 solids, 115239296.835142 mm3, 8272380.701275 mm2
+EQUAL   gltf_robot_arm | 13 solids, 29313500.157277 mm3, 1197698.352018 mm2
 EQUAL   gltf_table_lamp | 30 solids, 1036661.000407 mm3, 280109.242206 mm2

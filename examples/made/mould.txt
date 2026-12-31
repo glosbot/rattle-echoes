@@ -8,7 +8,7 @@ NOTE  mould_chess_pawn | Parting lines 1.000000
 NOTE  mould_chess_pawn | Length of the parting line 207.367308 mm
 NOTE  mould_chess_pawn | The two halves and the pawn 285376.000000 mm³, expected 285376.000000
 OK    mould_grip_pad | Grip before the mould | before solid, 50366.430662 mm3, 9535.852545 mm2, 12 faces, 30 edges
-OK    mould_grip_pad | Parting surface | tool surface, 0.000000 mm3, 1056981.430542 mm2, 8 faces, 24 edges
+OK    mould_grip_pad | Parting surface | tool surface, 0.000000 mm3, 1056976.880559 mm2, 8 faces, 32 edges
 OK    mould_grip_pad | Lower half | result solid, 159036.000000 mm3, 23594.454969 mm2, 10 faces, 24 edges
 OK    mould_grip_pad | Upper half | result solid, 122357.569338 mm3, 27161.861765 mm2, 20 faces, 54 edges
 OK    mould_grip_pad | Grip | result solid, 50366.430662 mm3, 9535.852545 mm2, 12 faces, 30 edges

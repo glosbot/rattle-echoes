@@ -3,7 +3,11 @@
 
 //! STEP.
 
+mod bearing_flange;
 mod caster;
+mod coped_branch;
+mod pcurve;
+mod signs;
 mod twisted_bottle;
 mod valve_body;
 
@@ -20,7 +24,8 @@ use std::f64::consts::TAU;
 pub(super) const ABOUT: &str = "Writes bodies with their exact faces, names, colours and parts into a STEP file, the \
                                 common language of CAD programs, and reads such files back.";
 
-pub(super) const EXAMPLES: &[Example] = &[caster::EXAMPLE, valve_body::EXAMPLE, twisted_bottle::EXAMPLE];
+pub(super) const EXAMPLES: &[Example] =
+    &[caster::EXAMPLE, valve_body::EXAMPLE, twisted_bottle::EXAMPLE, bearing_flange::EXAMPLE, coped_branch::EXAMPLE];
 
 /// The colours that these designs write, by the names that the file keeps.
 const PAINT: [(Look, &str, [f64; 3]); 8] = [

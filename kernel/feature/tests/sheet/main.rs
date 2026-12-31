@@ -8,10 +8,10 @@
 mod parts;
 
 use body::measure::Tree;
-use body::{Body, Shapes};
+use body::{Body, Mesh, Shapes};
 use feature::{Axis, Knife, Revolve, offset, revolve, split, thicken};
-use geom::{Curve, Frame, Segment};
-use num::{Fault, Result, Vec3};
+use geom::{Curve, Frame, Segment, Spline, SplineSurface, Surface};
+use num::{Fault, Matrix, Result, Vec3};
 use parts::{Part, circle, close, line, outline, polygon, rectangle, rounded, v};
 use std::f64::consts::{PI, TAU};
 
@@ -231,11 +231,14 @@ fn what_is_refused() {
 
 #[test]
 fn a_border_that_comes_to_a_sharp_edge_at_a_slant() {
-    // The end at y = 0 runs aslant to the edge between the top and the side
+    // The end at y = 0 runs aslant to the edge between the top and the side: y = x / 4, also for the moved top. The side
+    // ends at y = 5 as before. `tests/walls/slant.rs` has more of them
     let slanted = Part::prism(&[polygon(&[(0.0, 0.0), (20.0, 5.0), (20.0, 30.0), (0.0, 30.0)])], 0.0, 10.0);
     let faces = [face(&slanted, 10.0, 15.0, 10.0), face(&slanted, 20.0, 15.0, 5.0)];
-    let text = try_offset(&slanted, &faces, 1.0).err().expect("two borders without a common end").text;
-    assert!(text.contains("at a slant") && text.contains("(20, 5, 10)"), "{text}");
+    for by in [1.0, -1.0] {
+        let x = 20.0 + by;
+        close(area(&beside(&slanted, &faces, by)), 30.0 * x - x * x / 8.0 + 25.0 * (10.0 + by));
+    }
 }
 
 #[test]
@@ -266,8 +269,22 @@ fn turned(corners: &[(f64, f64)]) -> Part {
 /// The same outline moved outwards: its sides but the one on the axis go along their normals, and neighbours go on until
 /// they meet. None where a side has no length left.
 fn wider(corners: &[(f64, f64)], distance: f64) -> Option<Vec<(f64, f64)>> {
+    wider_without(corners, distance, 0)
+}
+
+/// The way along a side.
+fn way(all: &[(f64, f64)], i: usize) -> (f64, f64) {
+    let (from, to) = (all[i], all[(i + 1) % all.len()]);
+    (to.0 - from.0, to.1 - from.1)
+}
+
+/// As `wider`, without the sides whose bit is set in `gone`.
+fn wider_without(corners: &[(f64, f64)], distance: f64, gone: u32) -> Option<Vec<(f64, f64)>> {
     let count = corners.len();
-    let sides: Vec<[f64; 3]> = (0..count)
+    let left: Vec<usize> = (0..count).filter(|i| gone & 1 << i == 0).collect();
+    let sides: Vec<[f64; 3]> = left
+        .iter()
+        .copied()
         .map(|i| {
             let ((x, z), (next_x, next_z)) = (corners[i], corners[(i + 1) % count]);
             let length = (next_x - x).hypot(next_z - z);
@@ -275,6 +292,8 @@ fn wider(corners: &[(f64, f64)], distance: f64) -> Option<Vec<(f64, f64)>> {
             [a, b, a * x + b * z + if x == 0.0 && next_x == 0.0 { 0.0 } else { distance }]
         })
         .collect();
+    let old: Vec<(f64, f64)> = left.iter().map(|i| way(corners, *i)).collect();
+    let count = left.len();
     let moved: Vec<(f64, f64)> = (0..count)
         .map(|i| {
             let ([a, b, c], [d, e, f]) = (sides[(i + count - 1) % count], sides[i]);
@@ -282,15 +301,24 @@ fn wider(corners: &[(f64, f64)], distance: f64) -> Option<Vec<(f64, f64)>> {
             ((c * e - b * f) / size, (a * f - c * d) / size)
         })
         .collect();
-    let way = |all: &[(f64, f64)], i: usize| {
-        let (from, to) = (all[i], all[(i + 1) % count]);
-        (to.0 - from.0, to.1 - from.1)
-    };
     let goes_on = |i: usize| {
-        let (old, new) = (way(corners, i), way(&moved, i));
+        let (old, new) = (old[i], way(&moved, i));
         old.0 * new.0 + old.1 * new.1 > 0.0
     };
     (moved.iter().all(|(x, _)| *x > -1e-9) && (0..count).all(goes_on)).then_some(moved)
+}
+
+/// The moved outline without the sides that vanish: the fewest without which the others make an outline.
+fn fewer(corners: &[(f64, f64)], distance: f64) -> Vec<Vec<(f64, f64)>> {
+    let count = corners.len();
+    for size in 1..=count - 3 {
+        let sets = (0..1u32 << count).filter(|set| set.count_ones() as usize == size);
+        let found: Vec<_> = sets.filter_map(|set| wider_without(corners, distance, set)).collect();
+        if !found.is_empty() {
+            return found;
+        }
+    }
+    Vec::new()
 }
 
 /// Area and volume of a turned outline (Guldin).
@@ -318,7 +346,16 @@ fn moves(corners: &[(f64, f64)], distance: f64) {
         }
         (None, Err(error)) => assert!(error.text.contains("face "), "{}", error.text),
         (Some(_), Err(error)) => panic!("{corners:?} by {distance}: {error}"),
-        (None, Ok(_)) => panic!("{corners:?} by {distance}: a skin that cannot be"),
+        (None, Ok(sheet)) => {
+            // Sides have vanished; the others go on until they meet. Of two such outlines only one keeps its distance
+            // from all sides: inwards the smaller one, outwards the larger one
+            let sizes = fewer(corners, distance).iter().map(|moved| turned_sizes(moved)).collect::<Vec<_>>();
+            let [area, volume] =
+                sizes.into_iter().min_by(|a, b| (distance * b[1]).total_cmp(&(distance * a[1]))).expect("an outline");
+            let known = body::measure(&sheet.shapes, &Body { solid: true, ..sheet.body.clone() }).expect("measures");
+            assert!((known.area - area).abs() < 1e-6 * area, "{corners:?} by {distance}: {} for {area}", known.area);
+            assert!((known.volume - volume).abs() < 1e-6 * volume, "{corners:?} by {distance}: {known:?} for {volume}");
+        }
     }
 }
 
@@ -392,5 +429,44 @@ fn a_slab_with_round_corners_and_round_edges() {
             let expected = flat(radius) + side + 2.0 * quarter;
             assert!((area(&sheet) - expected).abs() < 1e-6 * expected, "{x} {radius} by {distance}: {}", area(&sheet));
         }
+    }
+}
+
+/// The wall over the parabola y = x² / 40 from x = 0 to 20, 30 mm high, with nothing but its triangles: its edges are
+/// found again on the surface, and run with the lines of it or against them. `turned` tells which way u and v go.
+fn bow(turned: [bool; 2]) -> Part {
+    let points = [v(0.0, 0.0, 0.0), v(10.0, 0.0, 0.0), v(20.0, 10.0, 0.0)];
+    let ends = vec![0.0, 0.0, 0.0, 1.0, 1.0, 1.0];
+    let line = Spline { degree: 2, knots: ends, points: points.to_vec(), weights: Vec::new() };
+    let line = if turned[0] { line.reversed() } else { line };
+    let up = v(0.0, 0.0, 30.0);
+    let surface = if turned[1] {
+        SplineSurface::extruded(&line.moved(&Matrix { origin: up, ..Matrix::IDENTITY }), -up)
+    } else {
+        SplineSurface::extruded(&line, up)
+    };
+    let ways = (surface.domain_u(), surface.domain_v());
+    let surface = Surface::Spline(surface.into());
+    let patch = surface.facets(ways.0, ways.1, 0.002, (&[], &[])).expect("triangles");
+    let mesh = Mesh { surfaces: vec![0; patch.triangles.len()], points: patch.points, triangles: patch.triangles };
+    Part::new(Shapes { surfaces: vec![surface], ..Shapes::default() }, Body { mesh, solid: false })
+}
+
+/// Length of the parabola from x = 0 to 20: with s = x / 20 it is 10 (s √(1 + s²) + asinh s) at s = 1.
+fn along_the_bow() -> f64 {
+    10.0 * (2.0f64.sqrt() + 1.0f64.asinh())
+}
+
+const TURNS: [[bool; 2]; 4] = [[false, false], [true, false], [false, true], [true, true]];
+
+#[test]
+fn a_sheet_whose_edges_run_against_their_curves() {
+    for turned in TURNS {
+        let sheet = bow(turned);
+        close(area(&sheet), along_the_bow() * 30.0);
+        // As much is missing on the hollow side as is too much on the other
+        let part = thick(&sheet, 0.5, true);
+        close(body::measure(&part.shapes, &part.body).expect("measures").volume, along_the_bow() * 30.0);
+        assert_eq!([part.topology.faces.len(), part.topology.edges.len(), part.topology.corners.len()], [6, 12, 8]);
     }
 }

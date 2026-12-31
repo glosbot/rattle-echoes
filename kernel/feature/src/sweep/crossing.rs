@@ -12,7 +12,7 @@ mod exact;
 mod facets;
 mod tree;
 
-use body::{Body, Shapes};
+use body::{Body, Shapes, many};
 use facets::Triangle;
 use geom::{DISTANCE, Surface};
 use num::{Error, Result, Vec3};
@@ -29,6 +29,8 @@ const BESIDE: f64 = 1.25 * DISTANCE;
 const LOCAL: f64 = 0.01;
 /// After a first touch so many more pairs on curved walls are searched for a crossing.
 const MORE: usize = 1000;
+/// So many leaves of the tree are searched by one thread at a time.
+const LEAVES: usize = 512;
 
 /// Where two parts of the skin meet.
 struct Meeting {
@@ -40,7 +42,7 @@ struct Meeting {
 /// Refused when two parts of the skin of a body cross or touch each other away from where the skin joins them. The same
 /// body gives the same answer and the same place. With `may_touch` only crossings are refused: for an outline whose own
 /// parts touch.
-pub(super) fn apart(shapes: &Shapes, body: &Body, may_touch: bool) -> Result<()> {
+pub(crate) fn apart(shapes: &Shapes, body: &Body, may_touch: bool) -> Result<()> {
     match meeting(shapes, body) {
         None => Ok(()),
         Some(Meeting { crosses: false, .. }) if may_touch => Ok(()),
@@ -51,6 +53,12 @@ pub(super) fn apart(shapes: &Shapes, body: &Body, may_touch: bool) -> Result<()>
             Err(Error::refused(format!("the path {what} near ({x}, {y}, {z})")))
         }
     }
+}
+
+/// Where two parts of the skin of a body cross or touch each other away from where the skin joins them, and whether they
+/// cross: for steps that say in their own words what is wrong.
+pub(crate) fn meets_itself(shapes: &Shapes, body: &Body) -> Option<(Vec3, bool)> {
+    meeting(shapes, body).map(|Meeting { at, crosses }| (at, crosses))
 }
 
 /// The first crossing, or else the first touch.
@@ -79,85 +87,105 @@ fn meeting(shapes: &Shapes, body: &Body) -> Option<Meeting> {
     let last = (usize::MAX, Vec3::ZERO, HashSet::new());
     let mut skin = Skin { triangles: &triangles, corners: &mesh.triangles, beside: None, last };
     let (mut touch, mut more) = (None, MORE);
-    let mut near = Vec::new();
-    for (i, one) in triangles.iter().enumerate() {
-        if one.is_flat_sliver() {
-            continue;
+    let coarse = |t: usize| if curved(t) { BESIDE } else { 0.0 };
+    let tolerance = |i: usize, j: usize| if spline(i) || spline(j) { TOUCH_SPLINE } else { TOUCH };
+    // Most pairs of neighbours and of near triangles are told apart at once
+    let is_near = |i: usize, j: usize| {
+        let (one, two) = (&triangles[i], &triangles[j]);
+        if one.is_flat_sliver() || two.is_flat_sliver() {
+            return false;
         }
-        near.clear();
-        boxes.near(i, widest, &mut near);
-        near.sort_unstable();
-        for &j in &near {
-            let j = j as usize;
-            let two = &triangles[j];
-            if two.is_flat_sliver() {
-                continue;
-            }
-            let tolerance = if spline(i) || spline(j) { TOUCH_SPLINE } else { TOUCH };
-            let coarse = |t: usize| if curved(t) { BESIDE } else { 0.0 };
-            let mut margin = coarse(i) + coarse(j) + tolerance;
-            let (mut shared, mut count) = ([[0; 2]; 3], 0);
-            for (a, corner) in mesh.triangles[i].iter().enumerate() {
-                if let Some(b) = mesh.triangles[j].iter().position(|other| other == corner) {
-                    shared[count] = [a, b];
-                    count += 1;
+        let margin = coarse(i) + coarse(j) + tolerance(i, j);
+        let (shared, count) = shared(&mesh.triangles[i], &mesh.triangles[j]);
+        if count > 0 {
+            return facets::folded(one, two, &shared[..count], margin).is_some();
+        }
+        let apart = |a: &Triangle, b: &Triangle| a.separated(b, margin) || a.is_beyond(b, margin);
+        !apart(one, two) && !apart(two, one) && one.gap(two).distance <= margin
+    };
+    let mut near: Vec<(u32, u32)> = many::pieces(boxes.leaves(), LEAVES, |leaves| {
+        let mut own = Vec::new();
+        for leaf in leaves {
+            boxes.pairs(leaf, widest, &mut |i, j| {
+                if is_near(i as usize, j as usize) {
+                    own.push((i, j));
                 }
-            }
-            if count > 0 {
-                if let Some(at) = facets::folded(one, two, &shared[..count], margin) {
-                    return Some(Meeting { at, crosses: true });
-                }
-                continue;
-            }
-            if one.separated(two, margin) || two.separated(one, margin) {
-                continue;
-            }
-            let gap = one.gap(two);
-            let at = (gap.on_one + gap.on_two) * 0.5;
-            if gap.distance > margin || skin.joins(i, j, at) {
-                continue;
-            }
-            let slack = [beside(i, one) + tolerance, beside(j, two) + tolerance];
-            margin = slack[0] + slack[1] - tolerance;
-            if gap.distance > margin {
-                continue;
-            }
-            // Facets that pass through each other by more than they lie beside their surfaces: so do the surfaces
-            if gap.distance == 0.0
-                && let Some(at) = facets::through(one, two, margin)
-            {
+            });
+        }
+        own
+    })
+    .concat();
+    // The first meeting is the one of the first triangles, whatever the tree is like
+    near.sort_unstable();
+    for (i, j) in near {
+        let (i, j) = (i as usize, j as usize);
+        let (one, two) = (&triangles[i], &triangles[j]);
+        let tolerance = tolerance(i, j);
+        let mut margin = coarse(i) + coarse(j) + tolerance;
+        let (shared, count) = shared(&mesh.triangles[i], &mesh.triangles[j]);
+        if count > 0 {
+            if let Some(at) = facets::folded(one, two, &shared[..count], margin) {
                 return Some(Meeting { at, crosses: true });
             }
-            let found = if curved(i) || curved(j) {
-                if touch.is_some() {
-                    if more == 0 {
-                        continue;
-                    }
-                    more -= 1;
+            continue;
+        }
+        let gap = one.gap(two);
+        let at = (gap.on_one + gap.on_two) * 0.5;
+        if gap.distance > margin || skin.joins(i, j, at) {
+            continue;
+        }
+        let slack = [beside(i, one) + tolerance, beside(j, two) + tolerance];
+        margin = slack[0] + slack[1] - tolerance;
+        if gap.distance > margin {
+            continue;
+        }
+        // Facets that pass through each other by more than they lie beside their surfaces: so do the surfaces
+        if gap.distance == 0.0
+            && let Some(at) = facets::through(one, two, margin)
+        {
+            return Some(Meeting { at, crosses: true });
+        }
+        let found = if curved(i) || curved(j) {
+            if touch.is_some() {
+                if more == 0 {
+                    continue;
                 }
-                // The search goes over the curved one, so that its rim against a plane is found
-                let (a, b) = if curved(i) { (i, j) } else { (j, i) };
-                let pair = |a: usize, b: usize| exact::Pair {
-                    one: &triangles[a],
-                    two: &triangles[b],
-                    sheets: [ground(a).sheet(&triangles[a]), ground(b).sheet(&triangles[b])],
-                    tolerance,
-                    slack: if a == i { slack } else { [slack[1], slack[0]] },
-                };
-                let first = pair(a, b).meeting();
-                if first.is_none() && curved(a) && curved(b) { pair(b, a).meeting() } else { first }
-            } else {
-                Some(facets::flat(one, two, &gap, tolerance))
-            };
-            // The meeting on the exact surfaces can lie elsewhere than the nearest places of the facets
-            match found.filter(|found| !curved(i) && !curved(j) || !skin.joins(i, j, found.at)) {
-                Some(found) if found.crosses => return Some(found),
-                Some(found) => touch = touch.or(Some(found)),
-                None => {}
+                more -= 1;
             }
+            // The search goes over the curved one, so that its rim against a plane is found
+            let (a, b) = if curved(i) { (i, j) } else { (j, i) };
+            let pair = |a: usize, b: usize| exact::Pair {
+                one: &triangles[a],
+                two: &triangles[b],
+                sheets: [ground(a).sheet(&triangles[a]), ground(b).sheet(&triangles[b])],
+                tolerance,
+                slack: if a == i { slack } else { [slack[1], slack[0]] },
+            };
+            let first = pair(a, b).meeting();
+            if first.is_none() && curved(a) && curved(b) { pair(b, a).meeting() } else { first }
+        } else {
+            Some(facets::flat(one, two, &gap, tolerance))
+        };
+        // The meeting on the exact surfaces can lie elsewhere than the nearest places of the facets
+        match found.filter(|found| !curved(i) && !curved(j) || !skin.joins(i, j, found.at)) {
+            Some(found) if found.crosses => return Some(found),
+            Some(found) => touch = touch.or(Some(found)),
+            None => {}
         }
     }
     touch
+}
+
+/// Which corners two triangles have in common, by their places in both, and how many.
+fn shared(one: &[u32; 3], two: &[u32; 3]) -> ([[usize; 2]; 3], usize) {
+    let (mut shared, mut count) = ([[0; 2]; 3], 0);
+    for (a, corner) in one.iter().enumerate() {
+        if let Some(b) = two.iter().position(|other| other == corner) {
+            shared[count] = [a, b];
+            count += 1;
+        }
+    }
+    (shared, count)
 }
 
 /// The triangles with their neighbours across the edges.
@@ -165,7 +193,7 @@ struct Skin<'a> {
     triangles: &'a [Triangle],
     corners: &'a [[u32; 3]],
     /// Made when it is first asked for.
-    beside: Option<Vec<[u32; 3]>>,
+    beside: Option<Around>,
     /// The last ball that was walked: from which triangle, around which place, and what was reached.
     last: (usize, Vec3, HashSet<usize>),
 }
@@ -177,15 +205,14 @@ impl Skin<'_> {
         let (last, middle, reached) = &mut self.last;
         if *last != from || (at - *middle).length() > LOCAL / 4.0 {
             let corners = self.corners;
-            let beside = self.beside.get_or_insert_with(|| neighbours(corners));
+            let beside = self.beside.get_or_insert_with(|| Around::new(corners));
             (*last, *middle) = (from, at);
             reached.clear();
             reached.insert(from);
             let mut open = vec![from];
             while let Some(t) = open.pop() {
-                for &next in &beside[t] {
-                    let next = next as usize;
-                    if next < corners.len() && !reached.contains(&next) && self.triangles[next].distance(at) <= LOCAL {
+                for next in beside.across(corners, t) {
+                    if !reached.contains(&next) && self.triangles[next].distance(at) <= LOCAL {
                         reached.insert(next);
                         open.push(next);
                     }
@@ -196,23 +223,39 @@ impl Skin<'_> {
     }
 }
 
-/// For each triangle the ones across its three edges; `u32::MAX` at a free border.
-fn neighbours(triangles: &[[u32; 3]]) -> Vec<[u32; 3]> {
-    let mut edges: Vec<([u32; 2], u32, u32)> = Vec::with_capacity(3 * triangles.len());
-    for (t, corners) in triangles.iter().enumerate() {
-        for side in 0..3 {
-            let (a, b) = (corners[side], corners[(side + 1) % 3]);
-            edges.push(([a.min(b), a.max(b)], t as u32, side as u32));
+/// Which triangles stand around each point: of the point `p` those of `list` from `starts[p]` to `starts[p + 1]`.
+struct Around {
+    starts: Vec<u32>,
+    list: Vec<u32>,
+}
+
+impl Around {
+    fn new(triangles: &[[u32; 3]]) -> Around {
+        let count = triangles.iter().flatten().max().map_or(0, |last| *last as usize + 1);
+        let mut starts = vec![0u32; count + 1];
+        for &corner in triangles.iter().flatten() {
+            starts[corner as usize + 1] += 1;
         }
-    }
-    edges.sort_unstable();
-    let mut result = vec![[u32::MAX; 3]; triangles.len()];
-    for pair in edges.windows(2) {
-        let ((one, t, side), (two, u, other)) = (pair[0], pair[1]);
-        if one == two {
-            result[t as usize][side as usize] = u;
-            result[u as usize][other as usize] = t;
+        for i in 0..count {
+            starts[i + 1] += starts[i];
         }
+        let (mut next, mut list) = (starts.clone(), vec![0; 3 * triangles.len()]);
+        for (t, corners) in triangles.iter().enumerate() {
+            for &corner in corners {
+                list[next[corner as usize] as usize] = t as u32;
+                next[corner as usize] += 1;
+            }
+        }
+        Around { starts, list }
     }
-    result
+
+    /// The triangles across the three edges of one.
+    fn across(&self, corners: &[[u32; 3]], t: usize) -> impl Iterator<Item = usize> {
+        (0..3).flat_map(move |side| {
+            let (a, b) = (corners[t][side], corners[t][(side + 1) % 3]);
+            let around = self.starts[a as usize] as usize..self.starts[a as usize + 1] as usize;
+            let others = self.list[around].iter().map(|&other| other as usize);
+            others.filter(move |&other| other != t && corners[other].contains(&b))
+        })
+    }
 }

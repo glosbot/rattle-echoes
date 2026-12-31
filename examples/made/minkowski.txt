@@ -1,0 +1,41 @@
+OK    minkowski_remote | Core | before solid, 35568.000000 mm3, 12941.570990 mm2, 15 faces, 36 edges
+OK    minkowski_remote | Ball | tool solid, 523.598776 mm3, 314.159265 mm2, 1 faces, 0 edges
+OK    minkowski_remote | Lower half | result solid, 14865.016857 mm3, 17438.198764 mm2, 91 faces, 208 edges
+OK    minkowski_remote | Battery lid | result solid, 1375.848000 mm3, 1740.400000 mm2, 6 faces, 12 edges
+OK    minkowski_remote | Upper half | result solid, 13801.612737 mm3, 16555.423332 mm2, 69 faces, 148 edges
+OK    minkowski_remote | Key 1 | result solid, 192.670736 mm3, 236.059272 mm2, 5 faces, 4 edges
+OK    minkowski_remote | Key 2 | result solid, 192.670736 mm3, 236.059272 mm2, 5 faces, 4 edges
+OK    minkowski_remote | Key 3 | result solid, 192.670736 mm3, 236.059272 mm2, 5 faces, 4 edges
+OK    minkowski_remote | Key 4 | result solid, 192.670736 mm3, 236.059272 mm2, 5 faces, 4 edges
+OK    minkowski_remote | Key 5 | result solid, 192.670736 mm3, 236.059272 mm2, 5 faces, 4 edges
+OK    minkowski_remote | Key 6 | result solid, 192.670736 mm3, 236.059272 mm2, 5 faces, 4 edges
+OK    minkowski_remote | Key 7 | result solid, 192.670736 mm3, 236.059272 mm2, 5 faces, 4 edges
+OK    minkowski_remote | Key 8 | result solid, 192.670736 mm3, 236.059272 mm2, 5 faces, 4 edges
+OK    minkowski_remote | Key 9 | result solid, 192.670736 mm3, 236.059272 mm2, 5 faces, 4 edges
+OK    minkowski_remote | Direction pad | result solid, 2152.025558 mm3, 1959.371797 mm2, 64 faces, 134 edges
+NOTE  minkowski_remote | Length 150.000000 mm, expected 150.000000
+NOTE  minkowski_remote | Height 20.000000 mm, expected 20.000000
+OK    minkowski_knob | Star | before solid, 14926.924039 mm3, 5312.349990 mm2, 12 faces, 30 edges
+OK    minkowski_knob | Ball | tool solid, 523.598776 mm3, 314.159265 mm2, 1 faces, 0 edges
+OK    minkowski_knob | Knob | result solid, 52653.237186 mm3, 10590.453736 mm2, 57 faces, 117 edges
+OK    minkowski_knob | Screw | result solid, 2622.268702 mm3, 1444.896517 mm2, 10 faces, 20 edges
+NOTE  minkowski_knob | Height of the sum 18.000000 mm, expected 18.000000
+OK    minkowski_planter | Core | before solid, 328126.633189 mm3, 28827.058526 mm2, 15 faces, 36 edges
+OK    minkowski_planter | Octahedron | tool solid, 36.000000 mm3, 62.353829 mm2, 8 faces, 12 edges
+OK    minkowski_planter | Pot | result solid, 126875.011335 mm3, 48773.325375 mm2, 66 faces, 138 edges
+OK    minkowski_planter | Saucer | result solid, 26180.661707 mm3, 17303.312058 mm2, 39 faces, 80 edges
+OK    minkowski_planter | Pot, cut open | result solid, 63437.505667 mm3, 25695.662687 mm2, 36 faces, 81 edges
+NOTE  minkowski_planter | Height of the sum 76.000000 mm, expected 76.000000
+OK    minkowski_keep_out | Box around the gripper | tool solid, 24000.000000 mm3, 5200.000000 mm2, 6 faces, 12 edges
+OK    minkowski_keep_out | Fixture | result solid, 104000.000000 mm3, 25000.000000 mm2, 8 faces, 18 edges
+OK    minkowski_keep_out | Grippers | result solid, 31440.000000 mm3, 10584.000000 mm2, 20 faces, 48 edges
+OK    minkowski_keep_out | Keep-out room | result solid, 740000.000000 mm3, 56800.000000 mm2, 8 faces, 18 edges
+OK    minkowski_keep_out | Room, cut open | result solid, 318000.000000 mm3, 47000.000000 mm2, 15 faces, 36 edges
+OK    minkowski_keep_out | Fixture inside | result solid, 52000.000000 mm3, 13800.000000 mm2, 8 faces, 18 edges
+NOTE  minkowski_keep_out | Volume of the room 740000.000000 mm³, expected 740000.000000
+NOTE  minkowski_keep_out | Gripper inside the fixture 0.000000 mm³, expected 0.000000
+NOTE  minkowski_keep_out | Gripper inside the fixture 0.000000 mm³, expected 0.000000
+EQUAL   minkowski_keep_out | 6 solids, 1245440.000000 mm3, 153184.000000 mm2
+EQUAL   minkowski_knob | 2 solids, 55275.508461 mm3, 12035.350530 mm2
+EQUAL   minkowski_planter | 3 solids, 216493.178708 mm3, 91772.300120 mm2
+EQUAL   minkowski_remote | 13 solids, 33928.541670 mm3, 39817.927761 mm2

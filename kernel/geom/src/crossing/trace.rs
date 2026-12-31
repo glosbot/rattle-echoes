@@ -3,7 +3,7 @@
 
 //! Follows the crossing line of two surfaces from place to place.
 
-use super::area::{LEVEL, Side, TOUCH};
+use super::area::{GRAZE, LEVEL, Side, TOUCH};
 use super::meet::{Closest, Parts, Place, Third, closest, direction, place, steps};
 use crate::Spline;
 use num::Vec3;
@@ -361,7 +361,15 @@ impl Tracer<'_> {
             let start = halfway(&now.onward, &next.place, ahead / length);
             place(self.sides, parts, &start, Third::Plane(first.place.point, first.after), length)?
         };
-        if (there.point - first.place.point).length() > 1e-8 + 1e-3 * self.tolerance.min(1e-4) {
+        // A first node from a border can lie up to `TOUCH` beside the line, which then passes it by: what counts is the
+        // place of the line there
+        let limit = 1e-8 + 1e-3 * self.tolerance.min(1e-4);
+        let is_back = |p: Vec3| (there.point - p).length() <= limit;
+        let on_the_line = || {
+            let parts = (self.sides.0.part(first.onward.a), self.sides.1.part(first.onward.b));
+            place(self.sides, &parts, &first.onward, Third::Plane(first.place.point, first.after), self.tolerance)
+        };
+        if !is_back(first.place.point) && !on_the_line().is_some_and(|place| is_back(place.point)) {
             return None;
         }
         Some(Node { place: Place { point: first.place.point, ..there }, before: first.after, ..*first })
@@ -427,7 +435,13 @@ impl Tracer<'_> {
             else {
                 continue;
             };
-            if (there.point - q.point).length() <= 1e-7 {
+            // A place of a border can lie up to `TOUCH` beside a surface: that moves the line beside it, the more, the
+            // smaller the angle is
+            let off = (self.sides.0.surface.point(q.a.0, q.a.1) - q.point).length()
+                + (self.sides.1.surface.point(q.b.0, q.b.1) - q.point).length();
+            let sine = direction(self.sides, &parts, &there).map_or(0.0, |(_, sine)| sine);
+            let own = if sine > GRAZE { off / sine } else { 0.0 };
+            if (there.point - q.point).length() <= 1e-7 + own {
                 return Some((i, share));
             }
         }

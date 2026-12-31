@@ -12,6 +12,7 @@ impl Segment {
     /// The piece of this piece between two of its parameters, walked from the first to the second. The parameters keep
     /// their meaning. Refused are places outside, and two that are the same.
     pub fn cut(&self, from: f64, to: f64) -> Result<Segment> {
+        self.checked()?;
         let (low, high) = (self.start.min(self.end), self.start.max(self.end));
         if !(from >= low && from <= high && to >= low && to <= high) {
             return Err(Error::refused(format!("a piece from {from} to {to} leaves the curve, from {low} to {high}")));
@@ -25,6 +26,7 @@ impl Segment {
     /// The pieces between places of the curve, from its start to its end. The places need no order; those at an end and
     /// repeated ones cut nothing.
     pub fn split(&self, places: &[f64]) -> Result<Vec<Segment>> {
+        self.checked()?;
         let (low, high) = (self.start.min(self.end), self.start.max(self.end));
         if let Some(t) = places.iter().find(|t| !(**t >= low && **t <= high)) {
             return Err(Error::refused(format!("{t} lies outside of the curve, from {low} to {high}")));
@@ -42,6 +44,7 @@ impl Segment {
     /// A closed curve that begins and ends at another of its places. A circle and an ellipse stay what they are; a spline
     /// gets the parameters from `t` on, one round long.
     pub fn starting_at(&self, t: f64) -> Result<Segment> {
+        self.checked()?;
         let (low, high) = (self.start.min(self.end), self.start.max(self.end));
         if (self.start_point() - self.end_point()).length() > 1e-6 || !(high > low) {
             return Err(Error::refused("only a closed curve can begin elsewhere"));
@@ -103,6 +106,9 @@ impl Spline {
     /// `last` move, and the squares of their ways are as small as possible together. The weights stay.
     pub fn pulled(&self, t: f64, to: Vec3, first: usize, last: usize) -> Result<Spline> {
         self.check().map_err(Error::refused)?;
+        if !to.is_finite() {
+            return Err(Error::refused("the point to pull to is infinite or not a number"));
+        }
         let (low, high) = self.domain();
         if !(t >= low && t <= high) {
             return Err(Error::refused(format!("{t} lies outside of the curve, from {low} to {high}")));

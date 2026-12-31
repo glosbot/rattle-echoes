@@ -6,8 +6,10 @@ use super::curves::FOLLOW;
 use super::joints::{by_hand, onto_edge, uneven};
 use super::pins::{Pin, from_rails, place_joints, split};
 use super::ring::{Outline, Ring, Side};
+use super::start::{self, least_twist};
 use super::turned;
 use crate::checks::missing;
+use geom::Curve;
 use num::{Error, Matrix, Result, Vec3};
 
 /// What belongs together of one border in all sections.
@@ -21,6 +23,8 @@ pub(crate) struct Track {
     /// The skin leads back to its first section, and strip k goes on there as strip k + turn. The first section then
     /// stands behind the last one once more, so `stops` has one more than there are sections.
     pub turn: Option<usize>,
+    /// The caller joined the outlines by hand. Then even two circles turn against each other when these lines say so.
+    pub is_joined: bool,
 }
 
 pub(crate) enum Stop {
@@ -101,11 +105,15 @@ impl Track {
 
     /// A point of a strip in a section, in the coordinates of the component, and the way it moves there per share.
     pub fn at(&self, section: usize, strip: usize, share: f64) -> (Vec3, Vec3) {
+        self.beside(section, strip, share, if share < 0.5 { Side::Ahead } else { Side::Behind })
+    }
+
+    /// The same where a piece of the outline may end: `side` chooses the one ahead or the one behind.
+    pub fn beside(&self, section: usize, strip: usize, share: f64, side: Side) -> (Vec3, Vec3) {
         match &self.stops[section] {
             Stop::Point(point) => (*point, Vec3::ZERO),
             Stop::Ring(ring) => {
                 let (from, to) = self.strips[strip].ends[section];
-                let side = if share < 0.5 { Side::Ahead } else { Side::Behind };
                 let (point, way) = ring.place_at(from + (to - from) * share, side);
                 (point, way * (to - from))
             }
@@ -383,7 +391,8 @@ fn track(sections: &[Faced], number: usize, around: bool, given: &Given) -> Resu
     if turn != 0 {
         stops.push(Stop::Ring(sections[0].rings[number].clone()));
     }
-    let mut track = Track { stops, strips, pins, closed, turn: (turn != 0).then_some(turn) };
+    let mut track =
+        Track { stops, strips, pins, closed, turn: (turn != 0).then_some(turn), is_joined: !hand.is_empty() };
     // Beside a strip that shuts, its neighbours have an edge with it
     let shut: Vec<bool> = (0..track.strips.len()).map(|k| track.shuts(k)).collect();
     for k in 0..shut.len() {
@@ -445,12 +454,19 @@ fn mean_shares(rings: &[&Ring], joints: &[Option<Vec<usize>>], count: usize) -> 
     shares.iter().map(|share| share / sections).collect()
 }
 
+/// Is all that lies between a joint and the next one straight?
+fn is_straight(ring: &Ring, joints: &[usize], number: usize) -> bool {
+    let count = ring.pieces.len();
+    let (from, to) = (joints[number % joints.len()], joints[(number + 1) % joints.len()]);
+    let long = if to > from { to - from } else { to + count - from };
+    (0..long).all(|k| matches!(ring.pieces[(from + k) % count].segment.curve, Curve::Line { .. }))
+}
+
 /// For each section the lengths at which its strips begin, the end behind them, and by how many joints it is turned.
 /// Also by how many joints the first section is turned when a skin comes back to it.
 ///
-/// Where the start is free, it goes from section to section without twist. Fusion's own rule is not known: in its lofts
-/// through closed splines (23 sections, 0.55 to 1.2 mm wide) the start stays within 4 degrees of this one, which moves
-/// the surface by 0.0006 mm at most.
+/// Where the start is free, `least_twist` chooses it. Fusion's own rule is not known. Joints go to those of the outline
+/// before that lie nearest, all of them together, but first of all straight pieces go to straight ones.
 fn starts(
     sections: &[&Faced],
     number: usize,
@@ -490,44 +506,69 @@ fn starts(
             .map(|&start| ring(i).place_at(start, Side::Ahead).0 - sections[i].middles[number])
             .collect()
     };
-    let follow = |i: usize, from: usize, before: &[Vec3]| {
-        let carried: Vec<Vec3> = before.iter().map(|v| sections[from].carry(sections[i], *v)).collect();
+    let samples = |i: usize, starts: &[f64]| start::spokes(ring(i), sections[i].middles[number], starts, shares);
+    // The starts of a section behind or before another one that has its own, by how many joints they are turned, and the
+    // angle by which the skin turns where they were free
+    let all = joints;
+    let follow = |i: usize, from: usize, (before, turned): &(Vec<f64>, usize)| -> (Vec<f64>, usize, f64) {
         let Some(joints) = &joints[i] else {
-            let length = ring(i).length;
-            let first = ring(i).towards(sections[i].middles[number], carried[0]).rem_euclid(length);
-            let first = if first.min(length - first) < 1e-6 * length { 0.0 } else { first };
-            return ((along(i, first), 0), carried);
+            let mut there = samples(from, before);
+            there.iter_mut().for_each(|spoke| spoke.out = sections[from].carry(sections[i], spoke.out));
+            let (first, turn) = least_twist(&there, ring(i), sections[i].middles[number], sections[i].normal);
+            return (along(i, first), 0, turn);
         };
+        let carried: Vec<Vec3> = spokes(from, before).iter().map(|v| sections[from].carry(sections[i], *v)).collect();
         let off = |turn: usize| -> f64 {
             let there = spokes(i, &own(i, joints, turn));
             there.iter().zip(&carried).map(|(a, b)| (*a - *b).dot(*a - *b)).sum()
         };
-        let mut best = (0, off(0));
-        for turn in 1..count {
+        // A side goes over into a side and a round corner into a round corner, when the outlines allow it. By the points
+        // alone a square with round corners that is turned by 30 degrees would twist least from sides into corners
+        let alike = |turn: usize| match &all[from] {
+            Some(before) => (0..count)
+                .all(|k| is_straight(ring(i), joints, k + turn) == is_straight(ring(from), before, k + turned)),
+            None => true,
+        };
+        let any = !(0..count).any(alike);
+        let mut best: Option<(usize, f64)> = None;
+        for turn in (0..count).filter(|&turn| any || alike(turn)) {
             let off = off(turn);
-            if off < best.1 * (1.0 - 1e-6) {
-                best = (turn, off);
+            if best.is_none_or(|best| off < best.1 * (1.0 - 1e-6)) {
+                best = Some((turn, off));
             }
         }
-        let starts = own(i, joints, best.0);
-        let spokes = spokes(i, &starts);
-        ((starts, best.0), spokes)
+        let turn = best.map_or(0, |best| best.0);
+        (own(i, joints, turn), turn, 0.0)
     };
     let leader =
         if around { joints.iter().position(Option::is_some) } else { joints.iter().rposition(Option::is_some) };
     let leader = leader.unwrap_or(0);
     let first = joints[leader].as_ref().map_or_else(|| along(leader, 0.0), |joints| own(leader, joints, 0));
     let mut result = vec![(Vec::new(), 0); sections.len()];
-    let leading = spokes(leader, &first);
     result[leader] = (first, 0);
-    let mut before = leading.clone();
+    let mut angle = 0.0;
     for i in (0..leader).rev() {
-        (result[i], before) = follow(i, i + 1, &before);
+        let (starts, turned, _) = follow(i, i + 1, &result[i + 1]);
+        result[i] = (starts, turned);
     }
-    before = leading;
-    for (i, starts) in result.iter_mut().enumerate().skip(leader + 1) {
-        (*starts, before) = follow(i, i - 1, &before);
+    for i in leader + 1..sections.len() {
+        let (starts, turned, turn) = follow(i, i - 1, &result[i - 1]);
+        result[i] = (starts, turned);
+        angle += turn;
     }
-    let turn = if around && joints[0].is_some() { follow(0, sections.len() - 1, &before).0.1 } else { 0 };
+    let last = sections.len() - 1;
+    if around && count == 1 && leader == 0 && joints[1..].iter().all(Option::is_none) {
+        // Behind the last section the first one follows once more, and begins where it did
+        let mut there = samples(last, &result[last].0);
+        there.iter_mut().for_each(|spoke| spoke.out = sections[last].carry(sections[0], spoke.out));
+        let (first, turn) = least_twist(&there, ring(0), sections[0].middles[number], sections[0].normal);
+        let part = (first - result[0].0[0]) / ring(0).length;
+        for (i, part) in start::give_way(part, angle + turn, sections.len()).into_iter().enumerate().skip(1) {
+            let first = (result[i].0[0] - part * ring(i).length).rem_euclid(ring(i).length);
+            result[i].0 = along(i, first);
+        }
+        return (result, 0);
+    }
+    let turn = if around && joints[0].is_some() { follow(0, last, &result[last]).1 } else { 0 };
     (result, turn)
 }

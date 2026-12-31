@@ -20,6 +20,12 @@ impl Range {
     }
 }
 
+/// A range of a spline surface, from the smaller to the larger end: it ends at its knots, and so does the range.
+fn within((first, last): (f64, f64), (a, b): (f64, f64)) -> (f64, f64) {
+    let inside = |t: f64| t.max(first).min(last);
+    sorted(inside(a), inside(b))
+}
+
 /// Lower end first.
 fn sorted(a: f64, b: f64) -> (f64, f64) {
     if a <= b { (a, b) } else { (b, a) }
@@ -99,13 +105,14 @@ impl Surface {
             Surface::Cylinder { frame, .. } | Surface::Cone { frame, .. } => (frame, false),
             Surface::Sphere { frame, .. } | Surface::Torus { frame, .. } => (frame, true),
             Surface::Spline(surface) => {
-                let (width, height) = (sorted(u.0, u.1), sorted(v.0, v.1));
+                let (width, height) = (within(surface.domain_u(), u), within(surface.domain_v(), v));
                 return if (width, height) == (surface.domain_u(), surface.domain_v()) {
                     surface.bounds()
                 } else if width.0 == width.1 {
-                    self.line_at_u(u.0, v).bounds()
+                    self.line_at_u(width.0, (height.0, height.1)).bounds()
                 } else if height.0 == height.1 {
-                    self.line_at_v(v.0, u).map_or((self.point(u.0, v.0), self.point(u.0, v.0)), |line| line.bounds())
+                    let point = self.point(width.0, height.0);
+                    self.line_at_v(height.0, width).map_or((point, point), |line| line.bounds())
                 } else {
                     surface.piece(width, height).bounds()
                 };
@@ -164,7 +171,7 @@ impl Surface {
                 }
                 width * minor * sum
             }
-            Surface::Spline(surface) => surface.area(sorted(u.0, u.1), (low, high)),
+            Surface::Spline(surface) => surface.area(within(surface.domain_u(), u), within(surface.domain_v(), v)),
         }
     }
 

@@ -56,6 +56,10 @@ impl Bend {
 /// there has no length, as at the tip of a cone or in the pole of a spline surface. At a kink it is that of the piece behind.
 pub fn bend(surface: &Surface, u: f64, v: f64) -> Result<Bend> {
     let lost = || Error::refused(format!("the surface has no curvature at u = {u}, v = {v}"));
+    surface.check().map_err(Error::refused)?;
+    if !(u.is_finite() && v.is_finite()) {
+        return Err(lost());
+    }
     if let Surface::Sphere { frame, radius } = surface
         && (v.abs() - FRAC_PI_2).abs() < 1e-6
     {

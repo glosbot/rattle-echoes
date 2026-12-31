@@ -17,6 +17,9 @@ impl Spline {
     ///
     /// Neighbours must not lie on one another.
     pub fn through(points: &[Vec3], start: Option<Vec3>, end: Option<Vec3>) -> Result<Spline, &'static str> {
+        if !(points.iter().all(|p| p.is_finite()) && [start, end].iter().flatten().all(|way| way.is_finite())) {
+            return Err("a point or an end direction is infinite or not a number");
+        }
         let places = lengths(points)?;
         let net = join(points, &[]);
         let direction = |way: Option<Vec3>| match way {
@@ -29,6 +32,9 @@ impl Spline {
 
     /// The closed curve of degree 3 through all points, equally smooth in all of them. The first point is not repeated.
     pub fn through_closed(points: &[Vec3]) -> Result<Spline, &'static str> {
+        if !(points.iter().all(|p| p.is_finite())) {
+            return Err("a point or an end direction is infinite or not a number");
+        }
         if points.len() < 3 {
             return Err("a closed curve needs three points");
         }
@@ -54,6 +60,14 @@ impl Segment {
             },
             Curve::Circle { frame, radius } => arc(frame, *radius, *radius, low, high),
             Curve::Ellipse { frame, major, minor } => arc(frame, *major, *minor, low, high),
+            // A piece without a length is its one point. It gets the parameters from there to 1 further on: a
+            // spline without a domain has no points
+            Curve::Spline(spline) if low == high => Spline {
+                degree: 1,
+                knots: vec![low, low, low + 1.0, low + 1.0],
+                points: vec![spline.point(low); 2],
+                weights: Vec::new(),
+            },
             Curve::Spline(spline) => {
                 if spline.domain() == (low, high) {
                     (**spline).clone()
@@ -79,7 +93,8 @@ fn arc(frame: &Frame, major: f64, minor: f64, from: f64, to: f64) -> Spline {
 
 /// The corners of an arc around 0 with radius 1, and their weights: ends and middle corners in turn.
 fn quarters(from: f64, to: f64) -> (usize, Vec<(f64, f64, f64)>) {
-    let count = ((to - from) / FRAC_PI_2 - 1e-9).ceil().max(1.0) as usize;
+    // A piece that `check` refuses must not take all memory: 100000 turns are the most
+    let count = ((to - from) / FRAC_PI_2 - 1e-9).ceil().clamp(1.0, 400_000.0) as usize;
     let half = (to - from) / (2 * count) as f64;
     let mut corners = Vec::with_capacity(2 * count + 1);
     for i in 0..=2 * count {
@@ -110,6 +125,9 @@ impl SplineSurface {
         start: Option<Vec3>,
         end: Option<Vec3>,
     ) -> Result<SplineSurface, &'static str> {
+        if ![start, end].iter().flatten().all(|way| way.is_finite()) {
+            return Err("a derivative at a curve is infinite or not a number");
+        }
         let Sections { degree, knots, net, places } = sections(curves, false)?;
         let width = net.len() / curves.len();
         let weighted = curves.iter().any(|curve| !curve.weights.is_empty());
@@ -243,8 +261,9 @@ pub(crate) fn alike(curves: &[Spline]) -> Result<Vec<Rows>, &'static str> {
     for rows in &mut all {
         for knot in &mut rows.knots {
             let near = places.partition_point(|&p| p < *knot - 1e-9);
-            *knot = places[near];
+            *knot = places[near.min(places.len() - 1)];
         }
+        without_hairs(rows);
     }
     let mut knots = Vec::new();
     for &place in &places {
@@ -254,7 +273,35 @@ pub(crate) fn alike(curves: &[Spline]) -> Result<Vec<Rows>, &'static str> {
     for rows in &mut all {
         rows.add_knots(&knots);
     }
+    if all.iter().any(|rows| rows.net.len() != all[0].net.len()) {
+        return Err("curves that do not come to the same knots");
+    }
     Ok(all)
+}
+
+/// Takes out the pieces of a curve that have no length since their knots became one. Such a knot is there more often than
+/// a curve can use: its first point stays, at the end of the curve its last one, and the others go.
+fn without_hairs(rows: &mut Rows) {
+    let degree = rows.degree;
+    let mut from = 0;
+    while from < rows.knots.len() {
+        let times = rows.knots[from..].iter().take_while(|knot| **knot == rows.knots[from]).count();
+        let at_end = from == 0 || from + times == rows.knots.len();
+        let most = if at_end { degree + 1 } else { degree };
+        let surplus = times.saturating_sub(most);
+        if surplus > 0 {
+            let first = if from == 0 {
+                1
+            } else if at_end {
+                from - 1
+            } else {
+                from
+            };
+            rows.net.drain(first..first + surplus);
+            rows.knots.drain(from..from + surplus);
+        }
+        from += times - surplus;
+    }
 }
 
 fn across(degree: usize, knots: Vec<f64>, rows: Rows, weighted: bool) -> SplineSurface {

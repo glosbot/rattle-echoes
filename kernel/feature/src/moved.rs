@@ -3,8 +3,10 @@
 
 //! Bodies in another place, and the matrices for it.
 
-use crate::checks::{finite, missing};
-use body::{Body, Border, Mesh, Shapes};
+use crate::checks::{finite, sized};
+use crate::deform::image;
+use crate::outline::SAME;
+use body::{Body, Border, Mesh, Shapes, topology};
 use geom::{Frame, Surface};
 use num::{Error, Matrix, Result, Vec3};
 use std::collections::{BTreeMap, BTreeSet};
@@ -24,29 +26,33 @@ pub struct Axis {
 const COARSER: f64 = 1.25;
 
 /// The body in another place; `matrix` counts in millimetres. Moves, mirrors, pattern copies and even scaling all come
-/// here. A mirror turns the triangles around, so the inside stays inside. Stretching and shearing are refused, because
-/// a cylinder has no exact surface after them. Missing: curved bodies that become more than 1.25 times as large, which
-/// need finer facets.
+/// here. A mirror turns the triangles around, so the inside stays inside. A curved body that becomes more than 1.25 times
+/// as large gets new, finer facets on the same surfaces. Stretching and shearing are refused here, because they change
+/// the kind of surfaces: [`deform::transformed`](crate::deform::transformed) does them.
 pub fn moved(shapes: &mut Shapes, body: &Body, matrix: &Matrix) -> Result<Body> {
     let scale = matrix.even_scale().filter(|_| finite(matrix.origin));
     let scale = scale.ok_or_else(|| Error::refused("a body cannot be stretched, sheared or flattened by a move"))?;
     if *matrix == Matrix::IDENTITY {
         return Ok(body.clone());
     }
+    let points: Vec<Vec3> = body.mesh.points.iter().map(|p| matrix.point(*p)).collect();
+    fits(&body.mesh.points, &points, scale.abs())?;
     let old: BTreeSet<u32> = body.mesh.surfaces.iter().copied().collect();
+    let is_curved = |old: &u32| !matches!(shapes.surfaces.get(*old as usize), Some(Surface::Plane { .. }));
+    if scale.abs() > COARSER && old.iter().any(is_curved) {
+        let parts = topology(shapes, body)?;
+        return image(shapes, body, &parts, matrix);
+    }
     let mut places = Vec::new();
     for old in &old {
         let surface = shapes.surfaces.get(*old as usize);
         let surface = surface.ok_or_else(|| Error::argument("the body belongs to another table of surfaces"))?;
-        if scale.abs() > COARSER && !matches!(surface, Surface::Plane { .. }) {
-            return Err(missing(&format!("scaling a curved body by {scale}, which needs finer facets,")));
-        }
         places.push(surface.moved(matrix).ok_or_else(|| Error::broken("a surface does not follow its body"))?);
     }
     let mut numbers: BTreeMap<u32, u32> = BTreeMap::new();
     let mut taken = BTreeSet::new();
-    for (old, surface) in old.into_iter().zip(places) {
-        let mut new = shapes.number(surface.clone());
+    let found = shapes.numbers(places.iter().cloned());
+    for ((old, surface), mut new) in old.into_iter().zip(places).zip(found) {
         // The parts of a divided face have numbers of their own for one surface, and have to keep that
         if !taken.insert(new) {
             new = shapes.surfaces.len() as u32;
@@ -61,16 +67,25 @@ pub fn moved(shapes: &mut Shapes, body: &Body, matrix: &Matrix) -> Result<Body> 
             borders.push(Border { surfaces: [*a.min(b), *a.max(b)], curve });
         }
     }
-    for border in borders {
-        store(shapes, border);
-    }
+    shapes.store(borders);
     let mut triangles = body.mesh.triangles.clone();
     if scale < 0.0 {
         triangles.iter_mut().for_each(|t| t.swap(1, 2));
     }
-    let points = body.mesh.points.iter().map(|p| matrix.point(*p)).collect();
     let surfaces = body.mesh.surfaces.iter().map(|old| numbers[old]).collect();
     Ok(Body { mesh: Mesh { points, triangles, surfaces }, solid: body.solid })
+}
+
+/// Refuses a move after which the body is too far away to be computed with, or has shrunk to nothing.
+fn fits(before: &[Vec3], after: &[Vec3], scale: f64) -> Result<()> {
+    for p in after {
+        sized("a body moved to a place", &[p.x, p.y, p.z])?;
+    }
+    let far = before.iter().map(|p| (*p - before[0]).length()).fold(0.0, f64::max);
+    if scale < 1.0 && !before.is_empty() && far * scale <= SAME {
+        return Err(Error::refused(format!("a body scaled by {scale} is smaller than {SAME} mm")));
+    }
+    Ok(())
 }
 
 /// The matrix that turns around an axis, right-handed, by an angle in radians. Quarter turns are exact: what was level

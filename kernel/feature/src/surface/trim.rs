@@ -17,6 +17,7 @@ use geom::crossing::{Area, Borders, Touch, surfaces};
 use geom::{Frame, Segment, Surface};
 use num::{Error, Result, Vec3};
 use sketch::Border;
+use std::ops::Range;
 
 /// How far apart ends may lie that belong together, in millimetres: more than `area2d` moves an end.
 pub(super) const CLOSE: f64 = 1e-4;
@@ -26,6 +27,8 @@ const EXACT: f64 = 1e-6;
 const ON: f64 = 1e-5;
 /// So many places of a piece are asked on which side they are.
 const LOOKS: usize = 40;
+/// The sine of the angle between a face and a plane from which on the border says on which side the face goes on.
+const STEEP: f64 = 0.05;
 
 /// What divides a surface body.
 #[derive(Clone, Copy, Debug)]
@@ -107,7 +110,7 @@ pub fn trim(shapes: &mut Shapes, sheet: &Body, cutters: &[Cutter], keep: &Keep) 
     if matches!(keep, Keep::Inside | Keep::Outside) && !cutters.iter().any(is_solid) {
         return Err(Error::refused("trim: only a solid has an inside, and there is none among the cutters"));
     }
-    let wanted = wanted(&all, cutters, keep)?;
+    let wanted = wanted(shapes, &all, cutters, keep)?;
     if wanted.iter().all(|own| *own) {
         return Ok(sheet.clone());
     }
@@ -120,6 +123,10 @@ pub fn trim(shapes: &mut Shapes, sheet: &Body, cutters: &[Cutter], keep: &Keep) 
     parts.sort_unstable();
     let mut mesh = Mesh::default();
     if !parts.is_empty() {
+        // A piece of one face alone has its triangles already
+        if let [region] = parts[..] {
+            return all.regions[region].made(shapes);
+        }
         let parts: Vec<Part> = parts.into_iter().map(|region| all.regions[region].region.part.clone()).collect();
         for body in joined(shapes, &parts, CLOSE, false)?.bodies {
             let first = mesh.points.len() as u32;
@@ -144,6 +151,10 @@ pub(crate) fn pieces(shapes: &mut Shapes, sheet: &Body, cutters: &[Cutter]) -> R
     }
     let mut result = Vec::with_capacity(all.groups.len());
     for own in &all.groups {
+        if let [region] = own[..] {
+            result.push(Piece { body: all.regions[region].made(shapes)?, lies: all.lies(own) });
+            continue;
+        }
         let parts: Vec<Part> = own.iter().map(|region| all.regions[*region].region.part.clone()).collect();
         let mut made = joined(shapes, &parts, CLOSE, false)?;
         let (Some(body), true) = (made.bodies.pop(), made.bodies.is_empty()) else {
@@ -155,7 +166,7 @@ pub(crate) fn pieces(shapes: &mut Shapes, sheet: &Body, cutters: &[Cutter]) -> R
 }
 
 /// Which pieces are to be kept.
-fn wanted(all: &Found, cutters: &[Cutter], keep: &Keep) -> Result<Vec<bool>> {
+fn wanted(shapes: &mut Shapes, all: &Found, cutters: &[Cutter], keep: &Keep) -> Result<Vec<bool>> {
     let lies: Vec<Vec<Lies>> = all.groups.iter().map(|own| all.lies(own)).collect();
     let side = |test: &dyn Fn(&[Lies]) -> bool| -> Result<Vec<bool>> {
         if let Some(p) = all.loose {
@@ -177,7 +188,8 @@ fn wanted(all: &Found, cutters: &[Cutter], keep: &Keep) -> Result<Vec<bool>> {
             if points.is_empty() || !points.iter().all(|p| finite(*p)) {
                 return Err(Error::refused("trim: there is no point to choose a piece by"));
             }
-            let trees = all.regions.iter().map(|own| Tree::new(&own.body.mesh)).collect::<Result<Vec<Tree>>>()?;
+            let trees =
+                all.regions.iter().map(|own| Tree::new(&own.made(shapes)?.mesh)).collect::<Result<Vec<Tree>>>()?;
             let mut near = vec![false; all.groups.len()];
             for p in *points {
                 let far =
@@ -201,9 +213,24 @@ fn wanted(all: &Found, cutters: &[Cutter], keep: &Keep) -> Result<Vec<bool>> {
 struct Own {
     face: usize,
     region: Region,
-    /// Its triangles.
-    body: Body,
+    /// Its triangles, if they were needed already.
+    body: Option<Body>,
     lies: Vec<Lies>,
+}
+
+impl Own {
+    fn made(&self, shapes: &mut Shapes) -> Result<Body> {
+        match &self.body {
+            Some(body) => Ok(body.clone()),
+            None => alone(shapes, &self.region),
+        }
+    }
+}
+
+/// The triangles of a piece of one face.
+fn alone(shapes: &mut Shapes, region: &Region) -> Result<Body> {
+    let made = joined(shapes, std::slice::from_ref(&region.part), CLOSE, false)?;
+    made.bodies.into_iter().next().ok_or_else(|| Error::broken("trim: a piece of a face without triangles"))
 }
 
 /// The sheet, divided.
@@ -361,9 +388,10 @@ fn found(shapes: &mut Shapes, sheet: &Body, cutters: &[Cutter]) -> Result<Found>
         let part = part(shapes, sheet, &own, face);
         let corners = own.faces[face].triangles.iter().flat_map(|t| sheet.mesh.triangles[*t as usize]);
         let around = around_all(corners.map(|i| sheet.mesh.points[i as usize]));
-        let mut cuts = Vec::new();
+        let (mut cuts, mut first) = (Vec::new(), vec![0]);
         for tool in &tools {
             cuts.extend(crossings(shapes, &part, &around, tool)?);
+            first.push(cuts.len());
         }
         let regions = if cuts.is_empty() { vec![untouched(&part)] } else { divide(&part, &cuts)? };
         if regions.is_empty() {
@@ -374,11 +402,17 @@ fn found(shapes: &mut Shapes, sheet: &Body, cutters: &[Cutter]) -> Result<Found>
             result.loose = loose_end(&Patch::new(shapes, &sheet.mesh, &own, face)?, &cuts, &regions);
         }
         for region in regions {
-            let alone = joined(shapes, std::slice::from_ref(&region.part), CLOSE, false)?;
-            let Some(body) = alone.bodies.into_iter().next() else {
-                return Err(Error::broken("trim: a piece of a face without triangles"));
+            // The triangles of a large piece take long. A piece that is thrown away needs none, as long as its borders
+            // tell where it lies
+            let known = tools.iter().zip(first.windows(2)).map(|(tool, own)| beside(&region, own[0]..own[1], tool));
+            let (body, lies) = match known.collect::<Option<Vec<Lies>>>() {
+                Some(lies) => (None, lies),
+                None => {
+                    let body = alone(shapes, &region)?;
+                    let lies = tools.iter().map(|tool| lies(shapes, &body, tool)).collect::<Result<Vec<Lies>>>()?;
+                    (Some(body), lies)
+                }
             };
-            let lies = tools.iter().map(|tool| lies(shapes, &body, tool)).collect::<Result<Vec<Lies>>>()?;
             result.regions.push(Own { face, region, body, lies });
         }
         curves.push(cuts);
@@ -474,20 +508,50 @@ fn loose_end(face: &Patch, cuts: &[Segment], regions: &[Region]) -> Option<Vec3>
     places.into_iter().find(is_loose)
 }
 
+/// On which side of a plane a piece lies that ends at it, from the way in which it begins there. Nothing else of the
+/// plane is in the piece, because the plane was one of the things that divided the face. `None` for other tools, for a
+/// piece that does not end at the plane, and where the face nearly runs along it.
+fn beside(region: &Region, cuts: Range<usize>, tool: &Tool) -> Option<Lies> {
+    let Tool::Plane(frame) = tool else { return None };
+    let mut found = None;
+    for side in region.sides.iter().flatten() {
+        if !matches!(side.source, Source::Cut(number) if cuts.contains(&number)) {
+            continue;
+        }
+        let Segment { curve, start, end } = &side.segment;
+        for part in [0.25, 0.5, 0.75] {
+            let at = start + (end - start) * part;
+            let along = curve.tangent(at)? * (end - start).signum();
+            let foot = region.part.surface.nearest(curve.point(at));
+            // The piece is on the left of its border, seen against the normal
+            let into = region.part.surface.normal(foot.u, foot.v)?.cross(along).dot(frame.z);
+            let lies = if into > 0.0 { Lies::Front } else { Lies::Back };
+            if into.is_nan() || into.abs() < STEEP || found.is_some_and(|known| known != lies) {
+                return None;
+            }
+            found = Some(lies);
+        }
+    }
+    found
+}
+
 /// On which side of a tool a piece lies, asked at many of its places.
 fn lies(shapes: &Shapes, own: &Body, tool: &Tool) -> Result<Lies> {
     let mesh = &own.mesh;
-    let mut middles: Vec<(f64, Vec3)> = (mesh.triangles.iter().zip(&mesh.surfaces))
+    let mut middles: Vec<(f64, Vec3, u32)> = (mesh.triangles.iter().zip(&mesh.surfaces))
         .map(|(t, surface)| {
             let [a, b, c] = t.map(|i| mesh.points[i as usize]);
-            let surface = &shapes.surfaces[*surface as usize];
-            let foot = surface.nearest((a + b + c) / 3.0);
-            ((b - a).cross(c - a).length() / 2.0, surface.point(foot.u, foot.v))
+            ((b - a).cross(c - a).length() / 2.0, (a + b + c) / 3.0, *surface)
         })
         .collect();
     middles.sort_by(|a, b| b.0.total_cmp(&a.0));
     middles.truncate(LOOKS);
-    let points = middles.iter().map(|(_, p)| *p);
+    // Only those that are looked at: the way to a free surface takes long
+    let points = middles.iter().map(|(_, middle, surface)| {
+        let surface = &shapes.surfaces[*surface as usize];
+        let foot = surface.nearest(*middle);
+        surface.point(foot.u, foot.v)
+    });
     match tool {
         Tool::Plane(frame) => {
             let heights: Vec<f64> = points.map(|p| frame.local(p).z).collect();

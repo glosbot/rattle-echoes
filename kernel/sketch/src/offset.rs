@@ -20,18 +20,19 @@ mod sweep;
 
 pub use area::offset_areas;
 pub use axis::{AxisEdge, AxisNode, MedialAxis, Side, medial_axis};
+pub(crate) use region::a_place_inside;
 pub use roof::{Roof, RoofEdge, RoofFace, RoofNode, roof};
 
 use crate::Drawing;
 use crate::path::paths;
-use crate::plane::{TOUCH, flat, seen_from};
+use crate::plane::{REACH, TOUCH, flat, given, seen_from};
 use crate::planes::planes;
 use area::moved;
 use draw::{Chain, Given, New, OldCurve, goes_along};
 use geom::{Frame, Segment};
 use near::rounds;
 use num::{Error, Result, Vec3};
-use region::{a_place_inside, region};
+use region::region;
 use sweep::{Old, Origin, Run, Sweep};
 
 /// What stands between two new curves in a corner that points to their side. On the inner side of a corner they just
@@ -98,6 +99,7 @@ pub fn offset_with(
     corners: Corners,
 ) -> Result<Vec<u32>> {
     checked(distance)?;
+    given(towards)?;
     let walk = Walk::of(drawing, curves)?;
     let side = walk.side(towards)?;
     let side = if distance > 0.0 { side } else { 1 - side };
@@ -118,6 +120,7 @@ pub fn offset_both(
     if let Some(wrong) = distances.into_iter().find(|&distance| checked(distance).is_err() || distance < 0.0) {
         return Err(Error::refused(format!("a side cannot get an offset of {wrong} mm")));
     }
+    given(towards)?;
     let walk = Walk::of(drawing, curves)?;
     let side = walk.side(towards)?;
     let [one, other] = distances;
@@ -147,11 +150,12 @@ pub fn outline_around(
     ends: Ends,
 ) -> Result<Vec<u32>> {
     let [one, other] = distances;
-    if !(one >= 0.0 && other >= 0.0 && one + other > 0.0 && (one + other).is_finite()) {
+    if !(one >= 0.0 && other >= 0.0 && one + other > 0.0 && one + other <= REACH) {
         return Err(Error::refused(format!(
             "an outline cannot be {one} mm wide on one side and {other} mm on the other"
         )));
     }
+    given(towards)?;
     let walk = Walk::of(drawing, curves)?;
     let reach = if walk.side(towards)? == 0 { [one, other] } else { [other, one] };
     let sweep = Sweep::new(&walk.old, reach, [corners; 2], ends, true)?;
@@ -160,7 +164,7 @@ pub fn outline_around(
 }
 
 fn checked(distance: f64) -> Result<()> {
-    if distance == 0.0 || !distance.is_finite() {
+    if !(distance != 0.0 && distance.abs() <= REACH) {
         return Err(Error::refused(format!("curves cannot be offset by {distance} mm")));
     }
     Ok(())

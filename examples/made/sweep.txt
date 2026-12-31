@@ -4,16 +4,16 @@ OK    sweep_stair | Hand rail | result solid, 5538.799873 mm3, 18483.023763 mm2,
 OK    sweep_stair | Inner rail | result solid, 5174.685197 mm3, 4346.625454 mm2, 9 faces, 11 edges
 OK    sweep_stair | Posts of the inner rail | result solid, 2236.713438 mm3, 2844.146661 mm2, 9 faces, 6 edges
 OK    sweep_stair | Straight bars and ends | result solid, 4946.954594 mm3, 9139.662898 mm2, 90 faces, 180 edges
-OK    sweep_stair | Turned middles | result solid, 435.599431 mm3, 824.962936 mm2, 18 faces, 36 edges
+OK    sweep_stair | Turned middles | result solid, 435.599431 mm3, 824.962945 mm2, 18 faces, 36 edges
 OK    sweep_stair | Posts | result solid, 6173.405493 mm3, 3987.058069 mm2, 6 faces, 4 edges
 NOTE  sweep_stair | Length of the path 544.152703 mm
 NOTE  sweep_stair | Volume of the rail 5538.799873 mm³, expected 5538.799873
 NOTE  sweep_stair | Length of the inner rail 286.203319 mm
 NOTE  sweep_stair | Volume of the turned part of one baluster 145.199810 mm³
 NOTE  sweep_stair | The same as a straight bar 145.200000 mm³
-OK    sweep_horn | Tube | result solid, 170.466609 mm3, 1294.759285 mm2, 4 faces, 4 edges
+OK    sweep_horn | Tube | result solid, 170.466609 mm3, 1294.759289 mm2, 4 faces, 4 edges
 OK    sweep_horn | Bell | result solid, 93.417135 mm3, 433.850510 mm2, 4 faces, 4 edges
-OK    sweep_horn | Tube, cut open | result solid, 85.233304 mm3, 680.640901 mm2, 6 faces, 12 edges
+OK    sweep_horn | Tube, cut open | result solid, 85.233304 mm3, 680.640904 mm2, 6 faces, 12 edges
 OK    sweep_horn | Bell, cut open | result solid, 46.708568 mm3, 225.821849 mm2, 6 faces, 12 edges
 OK    sweep_horn | Mouthpiece | result solid, 8.461770 mm3, 38.013590 mm2, 5 faces, 4 edges
 OK    sweep_horn | Ring at the joint | result solid, 9.766317 mm3, 55.499351 mm2, 4 faces, 4 edges
@@ -23,7 +23,7 @@ NOTE  sweep_horn | Volume of the tube 170.466609 mm³, expected 170.466589
 NOTE  sweep_horn | Volume of the bell 93.417135 mm³, expected 93.417150
 NOTE  sweep_horn | Volume of the tube cut in half 85.233304 mm³, expected 85.233304
 OK    sweep_knot | Path of the ring | tool solid, 50.532375 mm3, 252.661873 mm2, 1 faces, 0 edges
-OK    sweep_knot | Ring | result solid, 3575.912044 mm3, 2528.864424 mm2, 12 faces, 24 edges
+OK    sweep_knot | Ring | result solid, 3575.912127 mm3, 2528.865303 mm2, 12 faces, 24 edges
 OK    sweep_knot | Knot | result solid, 2105.872388 mm3, 2131.005129 mm2, 15 faces, 14 edges
 OK    sweep_knot | Plinth of the ring | result solid, 1296.000000 mm3, 936.000000 mm2, 6 faces, 12 edges
 OK    sweep_knot | Pin of the ring | result solid, 33.929201 mm3, 65.596455 mm2, 3 faces, 2 edges
@@ -35,12 +35,12 @@ NOTE  sweep_knot | Thickest bar before it touches itself 7.000000 mm
 OK    sweep_slide | Lawn | result solid, 2280.796267 mm3, 3248.406804 mm2, 3 faces, 2 edges
 OK    sweep_slide | Tower | result solid, 11938.052084 mm3, 3015.928947 mm2, 3 faces, 2 edges
 OK    sweep_slide | Roof | result solid, 1636.246174 mm3, 1119.499104 mm2, 2 faces, 1 edges
-OK    sweep_slide | Slide | result solid, 1253.417147 mm3, 3840.217456 mm2, 8 faces, 18 edges
+OK    sweep_slide | Slide | result solid, 1253.417474 mm3, 3840.218190 mm2, 8 faces, 18 edges
 OK    sweep_slide | Strut on the right | result solid, 44.996491 mm3, 139.612900 mm2, 14 faces, 34 edges
 OK    sweep_slide | Strut on the left | result solid, 57.036491 mm3, 176.008892 mm2, 14 faces, 34 edges
 OK    sweep_slide | Mast | result solid, 5.529203 mm3, 28.651325 mm2, 3 faces, 2 edges
 OK    sweep_slide | Flag | result surface, 0.000000 mm3, 61.949602 mm2, 1 faces, 4 edges
-NOTE  sweep_slide | Volume of the slide 1253.417147 mm³, expected 1253.417471
+NOTE  sweep_slide | Volume of the slide 1253.417474 mm³, expected 1253.417471
 OK    sweep_mirror | Path | tool solid, 423.137238 mm3, 1698.832139 mm2, 12 faces, 8 edges
 OK    sweep_mirror | Frame | result solid, 145589.004611 mm3, 43459.404362 mm2, 40 faces, 102 edges
 OK    sweep_mirror | Glass | result solid, 79632.031346 mm3, 41971.035931 mm2, 6 faces, 12 edges
@@ -49,8 +49,8 @@ OK    sweep_mirror | Corner, cut out | result solid, 17136.593860 mm3, 5679.0453
 OK    sweep_mirror | Where both runs meet | mark solid, 58.447073 mm3, 252.637847 mm2, 36 faces, 24 edges
 NOTE  sweep_mirror | Volume of the frame 145589.004611 mm³, expected 145589.004611
 NOTE  sweep_mirror | Turn of the path beside the arc 40.865657 deg
-EQUAL   sweep_horn | 8 solids, 789.893998 mm3, 3238.086274 mm2
-EQUAL   sweep_knot | 7 solids, 8364.700123 mm3, 6701.490456 mm2
+EQUAL   sweep_horn | 8 solids, 789.894004 mm3, 3238.086277 mm2
+EQUAL   sweep_knot | 7 solids, 8364.700187 mm3, 6701.490487 mm2
 EQUAL   sweep_mirror | 4 solids, 437310.429817 mm3, 121037.885678 mm2
-EQUAL   sweep_slide | 7 solids, 17216.073415 mm3, 11568.325360 mm2
+EQUAL   sweep_slide | 7 solids, 17216.074176 mm3, 11568.326159 mm2
 EQUAL   sweep_stair | 27 solids, 909306.164365 mm3, 169872.359204 mm2

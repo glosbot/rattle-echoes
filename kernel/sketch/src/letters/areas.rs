@@ -7,9 +7,10 @@ use super::curves::{Curves, Natural};
 use super::outline::{Contour, Outline, Piece};
 use super::parts::parts;
 use crate::area::in_space;
+use crate::plane::REACH;
 use crate::{Area, Border};
 use geom::{Curve, Frame, Segment, Spline};
-use num::{Result, Vec2, Vec3};
+use num::{Error, Result, Vec2, Vec3};
 use std::sync::Arc;
 
 /// Where a letter stands, how large it is and how it is turned.
@@ -35,6 +36,25 @@ pub fn areas(outline: &Outline, spot: Spot, next: &mut u32) -> Result<Vec<Area>>
 /// A point belongs to the letter unless as many of its loops go around it one way as the other. Loops that cross or touch
 /// are joined: where another loop covers a piece of a border, the piece is left out, and the rest keeps its number.
 pub fn areas_in(outline: &Outline, spot: Spot, curves: Curves, next: &mut u32) -> Result<Vec<Area>> {
+    let near = |p: Vec2| p.x.abs() <= REACH && p.y.abs() <= REACH;
+    let flat_spot = spot.right.cross(spot.up) == 0.0;
+    if flat_spot || ![spot.origin, spot.right, spot.up].into_iter().all(near) {
+        return Err(Error::refused(
+            "a letter has no place: its axes have no size, or a number is none or beyond reach",
+        ));
+    }
+    let placed = |p: Vec2| near(spot.origin + spot.right * p.x + spot.up * p.y);
+    let fits = |contour: &Contour| {
+        placed(contour.start)
+            && contour.pieces.iter().all(|piece| match *piece {
+                Piece::Line(end) => placed(end),
+                Piece::Quadratic(one, end) => placed(one) && placed(end),
+                Piece::Cubic(one, two, end) => placed(one) && placed(two) && placed(end),
+            })
+    };
+    if !outline.contours.iter().all(fits) {
+        return Err(Error::refused(format!("a letter has a number that is none, or reaches beyond {REACH:e} mm")));
+    }
     let mirrored = spot.right.cross(spot.up) < 0.0;
     let place = |contour: &Contour| {
         let contour = contour.moved(spot.origin, spot.right, spot.up);

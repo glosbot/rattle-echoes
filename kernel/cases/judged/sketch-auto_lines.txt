@@ -1,0 +1,998 @@
+# Written by judges/judge.py on 2026-12-30. Do not change it by hand.
+operation sketch-auto_lines
+about Lines of constant parameter through a point of a face, cut to the face.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case plate_hole
+why One line passes a round hole, the other one is divided by it.
+param size 40 30 4
+param holes 10 12 5
+param slots 
+param point 30 15 4
+kind numbers
+cannot openscad OpenSCAD has no lines on faces
+value opencascade u_n 0 1.0
+value opencascade u_length 0 30.0
+value opencascade u_x 0 30.0
+value opencascade u_y 0 15.0
+value opencascade u_z 0 4.0
+value opencascade u_lx 0 30.0
+value opencascade u_ly 0 0.0
+value opencascade u_lz 0 4.0
+value opencascade u_hx 0 30.0
+value opencascade u_hy 0 30.0
+value opencascade u_hz 0 4.0
+value opencascade v_n 0 2.0
+value opencascade v_length 0 32.000000000000135
+value opencascade v_x 0 22.499999999999932
+value opencascade v_y 0 15.0
+value opencascade v_z 0 4.0
+value opencascade v_lx 0 0.0
+value opencascade v_ly 0 15.0
+value opencascade v_lz 0 4.0
+value opencascade v_hx 0 40.0
+value opencascade v_hy 0 15.0
+value opencascade v_hz 0 4.0
+value formula u_n 0 1.0
+value formula u_length 0 30.0
+value formula u_x 0 30.0
+value formula u_lx 0 30.0
+value formula u_hx 0 30.0
+value formula u_y 0 15.0
+value formula u_ly 0 0.0
+value formula u_hy 0 30.0
+value formula u_z 0 4.0
+value formula u_lz 0 4.0
+value formula u_hz 0 4.0
+value formula v_n 0 2.0
+value formula v_length 0 32.0
+value formula v_x 0 22.5
+value formula v_lx 0 0.0
+value formula v_hx 0 40.0
+value formula v_y 0 15.0
+value formula v_ly 0 15.0
+value formula v_hy 0 15.0
+value formula v_z 0 4.0
+value formula v_lz 0 4.0
+value formula v_hz 0 4.0
+end
+case two_holes_slot
+why A line through two holes and a slot comes back in three pieces.
+param size 60 40 5
+param holes 15 20 4
+param holes 45 20 6
+param slots 20 28 36 32
+param point 30 20 5
+kind numbers
+cannot openscad OpenSCAD has no lines on faces
+value opencascade u_n 0 2.0
+value opencascade u_length 0 36.0
+value opencascade u_x 0 30.0
+value opencascade u_y 0 18.88888888888889
+value opencascade u_z 0 5.0
+value opencascade u_lx 0 30.0
+value opencascade u_ly 0 0.0
+value opencascade u_lz 0 5.0
+value opencascade u_hx 0 30.0
+value opencascade u_hy 0 40.0
+value opencascade u_hz 0 5.0
+value opencascade v_n 0 3.0
+value opencascade v_length 0 40.0
+value opencascade v_x 0 28.5
+value opencascade v_y 0 20.0
+value opencascade v_z 0 5.0
+value opencascade v_lx 0 0.0
+value opencascade v_ly 0 20.0
+value opencascade v_lz 0 5.0
+value opencascade v_hx 0 60.0
+value opencascade v_hy 0 20.0
+value opencascade v_hz 0 5.0
+value formula u_n 0 2.0
+value formula u_length 0 36.0
+value formula u_x 0 30.0
+value formula u_lx 0 30.0
+value formula u_hx 0 30.0
+value formula u_y 0 18.88888888888889
+value formula u_ly 0 0.0
+value formula u_hy 0 40.0
+value formula u_z 0 5.0
+value formula u_lz 0 5.0
+value formula u_hz 0 5.0
+value formula v_n 0 3.0
+value formula v_length 0 40.0
+value formula v_x 0 28.5
+value formula v_lx 0 0.0
+value formula v_hx 0 60.0
+value formula v_y 0 20.0
+value formula v_ly 0 20.0
+value formula v_hy 0 20.0
+value formula v_z 0 5.0
+value formula v_lz 0 5.0
+value formula v_hz 0 5.0
+end
+case cylinder
+why A straight line and a whole circle on a round wall.
+param r 10
+param h 40
+param point 7.648421872844885 6.442176872376911 13
+param origin 0 0 0
+param holes 
+kind numbers
+cannot openscad OpenSCAD has no lines on faces
+value opencascade u_n 0 1.0
+value opencascade u_length 0 40.0
+value opencascade u_x 0 7.648421872844883
+value opencascade u_y 0 6.44217687237691
+value opencascade u_z 0 20.0
+value opencascade u_lx 0 7.648421872844883
+value opencascade u_ly 0 6.442176872376911
+value opencascade u_lz 0 0.0
+value opencascade u_hx 0 7.648421872844883
+value opencascade u_hy 0 6.442176872376911
+value opencascade u_hz 0 40.0
+value opencascade v_n 0 1.0
+value opencascade v_length 0 62.83185307179586
+value opencascade v_x 0 4.7428727611986686e-14
+value opencascade v_y 0 2.6645352591003756e-16
+value opencascade v_z 0 13.0
+value opencascade v_lx 0 -10.0
+value opencascade v_ly 0 -10.0
+value opencascade v_lz 0 13.0
+value opencascade v_hx 0 10.0
+value opencascade v_hy 0 10.0
+value opencascade v_hz 0 13.0
+value formula u_n 0 1.0
+value formula u_length 0 40.0
+value formula u_x 0 7.648421872844885
+value formula u_lx 0 7.648421872844885
+value formula u_hx 0 7.648421872844885
+value formula u_y 0 6.442176872376911
+value formula u_ly 0 6.442176872376911
+value formula u_hy 0 6.442176872376911
+value formula u_z 0 20.0
+value formula u_lz 0 0.0
+value formula u_hz 0 40.0
+value formula v_n 0 1.0
+value formula v_length 0 62.83185307179586
+value formula v_x 0 0.0
+value formula v_y 0 0.0
+value formula v_z 0 13.0
+value formula v_lx 0 -10.0
+value formula v_ly 0 -10.0
+value formula v_lz 0 13.0
+value formula v_hx 0 10.0
+value formula v_hy 0 10.0
+value formula v_hz 0 13.0
+end
+case cross_hole_through
+why The line along the wall runs through a cross hole.
+param r 10
+param h 40
+param point 9.539392014169456 3 5
+param origin 0 0 0
+param holes 0 20 6
+kind numbers
+cannot openscad OpenSCAD has no lines on faces
+value opencascade u_n 0 2.0
+value opencascade u_length 0 29.607695162724255
+value opencascade u_x 0 9.539392014169456
+value opencascade u_y 0 3.0
+value opencascade u_z 0 20.000000000635808
+value opencascade u_lx 0 9.539392014169456
+value opencascade u_ly 0 3.0
+value opencascade u_lz 0 0.0
+value opencascade u_hx 0 9.539392014169456
+value opencascade u_hy 0 3.0
+value opencascade u_hz 0 40.0
+value opencascade v_n 0 1.0
+value opencascade v_length 0 62.83185307179586
+value opencascade v_x 0 4.7428727611986686e-14
+value opencascade v_y 0 2.6645352591003756e-16
+value opencascade v_z 0 5.000000000000001
+value opencascade v_lx 0 -10.0
+value opencascade v_ly 0 -10.0
+value opencascade v_lz 0 5.0
+value opencascade v_hx 0 10.0
+value opencascade v_hy 0 10.0
+value opencascade v_hz 0 5.0
+value formula u_n 0 2.0
+value formula u_length 0 29.607695154586736
+value formula u_x 0 9.539392014169456
+value formula u_lx 0 9.539392014169456
+value formula u_hx 0 9.539392014169456
+value formula u_y 0 3.0
+value formula u_ly 0 3.0
+value formula u_hy 0 3.0
+value formula u_z 0 20.0
+value formula u_lz 0 0.0
+value formula u_hz 0 40.0
+value formula v_n 0 1.0
+value formula v_length 0 62.83185307179586
+value formula v_x 0 0.0
+value formula v_y 0 0.0
+value formula v_z 0 5.0
+value formula v_lx 0 -10.0
+value formula v_ly 0 -10.0
+value formula v_lz 0 5.0
+value formula v_hx 0 10.0
+value formula v_hy 0 10.0
+value formula v_hz 0 5.0
+end
+case cross_hole_beside
+why Level with the cross hole the circle is two arcs and the straight line beside it whole.
+param r 10
+param h 40
+param point 0 10 20
+param origin 0 0 0
+param holes 0 20 6
+kind numbers
+cannot openscad OpenSCAD has no lines on faces
+value opencascade u_n 0 1.0
+value opencascade u_length 0 40.0
+value opencascade u_x 0 6.123233995736766e-16
+value opencascade u_y 0 10.0
+value opencascade u_z 0 20.0
+value opencascade u_lx 0 6.123233995736766e-16
+value opencascade u_ly 0 10.0
+value opencascade u_lz 0 0.0
+value opencascade u_hx 0 6.123233995736766e-16
+value opencascade u_hy 0 10.0
+value opencascade u_hz 0 40.0
+value opencascade v_n 0 2.0
+value opencascade v_length 0 37.09180872006449
+value opencascade v_x 0 -5.107025913275721e-16
+value opencascade v_y 0 0.0
+value opencascade v_z 0 20.0
+value opencascade v_lx 0 -8.000000000000002
+value opencascade v_ly 0 -10.0
+value opencascade v_lz 0 20.0
+value opencascade v_hx 0 8.0
+value opencascade v_hy 0 10.0
+value opencascade v_hz 0 20.0
+value formula u_n 0 1.0
+value formula u_length 0 40.0
+value formula u_x 0 0.0
+value formula u_lx 0 0.0
+value formula u_hx 0 0.0
+value formula u_y 0 10.0
+value formula u_ly 0 10.0
+value formula u_hy 0 10.0
+value formula u_z 0 20.0
+value formula u_lz 0 0.0
+value formula u_hz 0 40.0
+value formula v_n 0 2.0
+value formula v_length 0 37.09180872006449
+value formula v_x 0 -8.97952725630706e-16
+value formula v_y 0 0.0
+value formula v_z 0 20.0
+value formula v_lx 0 -8.000000000000002
+value formula v_ly 0 -10.0
+value formula v_lz 0 20.0
+value formula v_hx 0 8.0
+value formula v_hy 0 10.0
+value formula v_hz 0 20.0
+end
+case cross_hole_wrap
+why An arc that runs over the start of the circle is one piece.
+param r 10
+param h 40
+param point 10 0 20
+param origin 0 0 0
+param holes 1 20 6
+kind numbers
+cannot openscad OpenSCAD has no lines on faces
+value opencascade u_n 0 1.0
+value opencascade u_length 0 40.0
+value opencascade u_x 0 10.0
+value opencascade u_y 0 0.0
+value opencascade u_z 0 20.0
+value opencascade u_lx 0 10.0
+value opencascade u_ly 0 0.0
+value opencascade u_lz 0 0.0
+value opencascade u_hx 0 10.0
+value opencascade u_hy 0 0.0
+value opencascade u_hz 0 40.0
+value opencascade v_n 0 2.0
+value opencascade v_length 0 37.0918087200645
+value opencascade v_x 0 7.662529925382022e-16
+value opencascade v_y 0 -3.4481384664219103e-15
+value opencascade v_z 0 20.0
+value opencascade v_lx 0 -10.0
+value opencascade v_ly 0 -8.000000000000007
+value opencascade v_lz 0 20.0
+value opencascade v_hx 0 10.0
+value opencascade v_hy 0 8.000000000000002
+value opencascade v_hz 0 20.0
+value formula u_n 0 1.0
+value formula u_length 0 40.0
+value formula u_x 0 10.0
+value formula u_lx 0 10.0
+value formula u_hx 0 10.0
+value formula u_y 0 0.0
+value formula u_ly 0 0.0
+value formula u_hy 0 0.0
+value formula u_z 0 20.0
+value formula u_lz 0 0.0
+value formula u_hz 0 40.0
+value formula v_n 0 2.0
+value formula v_length 0 37.09180872006449
+value formula v_x 0 -5.986351504204706e-16
+value formula v_y 0 5.986351504204706e-16
+value formula v_z 0 20.0
+value formula v_lx 0 -10.0
+value formula v_ly 0 -7.999999999999999
+value formula v_lz 0 20.0
+value formula v_hx 0 10.0
+value formula v_hy 0 8.000000000000002
+value formula v_hz 0 20.0
+end
+case cross_hole_far
+why The same as through the hole, but 100 m away from the origin.
+param r 10
+param h 40
+param point 9.539392014169456 3 5
+param origin 100000 -200000 30000
+param holes 0 20 6
+kind numbers
+cannot openscad OpenSCAD has no lines on faces
+value opencascade u_n 0 2.0
+value opencascade u_length 0 29.607695162820164
+value opencascade u_x 0 9.539392014150508
+value opencascade u_y 0 3.0
+value opencascade u_z 0 20.000000000636646
+value opencascade u_lx 0 9.53939201416506
+value opencascade u_ly 0 3.0
+value opencascade u_lz 0 0.0
+value opencascade u_hx 0 9.53939201416506
+value opencascade u_hy 0 3.0
+value opencascade u_hz 0 40.0
+value opencascade v_n 0 1.0
+value opencascade v_length 0 62.83185307179586
+value opencascade v_x 0 -1.4551915228366852e-11
+value opencascade v_y 0 2.9103830456733704e-11
+value opencascade v_z 0 5.0
+value opencascade v_lx 0 -10.0
+value opencascade v_ly 0 -10.0
+value opencascade v_lz 0 5.0
+value opencascade v_hx 0 10.0
+value opencascade v_hy 0 10.0
+value opencascade v_hz 0 5.0
+value formula u_n 0 2.0
+value formula u_length 0 29.607695154586736
+value formula u_x 0 9.539392014169456
+value formula u_lx 0 9.539392014169456
+value formula u_hx 0 9.539392014169456
+value formula u_y 0 3.0
+value formula u_ly 0 3.0
+value formula u_hy 0 3.0
+value formula u_z 0 20.0
+value formula u_lz 0 0.0
+value formula u_hz 0 40.0
+value formula v_n 0 1.0
+value formula v_length 0 62.83185307179586
+value formula v_x 0 0.0
+value formula v_y 0 0.0
+value formula v_z 0 5.0
+value formula v_lx 0 -10.0
+value formula v_ly 0 -10.0
+value formula v_lz 0 5.0
+value formula v_hx 0 10.0
+value formula v_hy 0 10.0
+value formula v_hz 0 5.0
+end
+case cone
+why On a cone the straight line is slanted.
+param r 12
+param top 4
+param h 15
+param point 4.75466029163963 7.40494466630949 6
+kind numbers
+cannot openscad OpenSCAD has no lines on faces
+value opencascade u_n 0 1.0
+value opencascade u_length 0 17.0
+value opencascade u_x 0 4.322418446945118
+value opencascade u_y 0 6.731767878463171
+value opencascade u_z 0 7.500000000000001
+value opencascade u_lx 0 2.161209223472558
+value opencascade u_ly 0 3.365883939231585
+value opencascade u_lz 0 0.0
+value opencascade u_hx 0 6.483627670417677
+value opencascade u_hy 0 10.097651817694757
+value opencascade u_hz 0 15.000000000000002
+value opencascade v_n 0 1.0
+value opencascade v_length 0 55.292030703180366
+value opencascade v_x 0 4.198661620400592e-14
+value opencascade v_y 0 2.0185873175002843e-16
+value opencascade v_z 0 6.000000000000001
+value opencascade v_lx 0 -8.8
+value opencascade v_ly 0 -8.8
+value opencascade v_lz 0 6.000000000000001
+value opencascade v_hx 0 8.8
+value opencascade v_hy 0 8.8
+value opencascade v_hz 0 6.000000000000001
+value formula u_n 0 1.0
+value formula u_length 0 17.0
+value formula u_x 0 4.322418446945118
+value formula u_y 0 6.731767878463172
+value formula u_z 0 7.5
+value formula u_lx 0 2.161209223472559
+value formula u_ly 0 3.365883939231586
+value formula u_lz 0 0.0
+value formula u_hx 0 6.483627670417677
+value formula u_hy 0 10.097651817694757
+value formula u_hz 0 15.0
+value formula v_n 0 1.0
+value formula v_length 0 55.292030703180366
+value formula v_x 0 0.0
+value formula v_y 0 0.0
+value formula v_z 0 6.0
+value formula v_lx 0 -8.8
+value formula v_ly 0 -8.8
+value formula v_lz 0 6.0
+value formula v_hx 0 8.8
+value formula v_hy 0 8.8
+value formula v_hz 0 6.0
+end
+case cone_tip
+why In the tip of a cone the circle is a point, and the straight line at the angle 0 comes back.
+param r 6
+param h 8
+param point 0 0 8
+kind numbers
+cannot openscad OpenSCAD has no lines on faces
+value opencascade u_n 0 1.0
+value opencascade u_length 0 10.0
+value opencascade u_x 0 2.9999999999999996
+value opencascade u_y 0 0.0
+value opencascade u_z 0 4.0
+value opencascade u_lx 0 0.0
+value opencascade u_ly 0 0.0
+value opencascade u_lz 0 0.0
+value opencascade u_hx 0 6.0
+value opencascade u_hy 0 0.0
+value opencascade u_hz 0 8.0
+value opencascade v_n 0 0.0
+value opencascade v_length 0 0.0
+value opencascade v_x 0 0.0
+value opencascade v_y 0 0.0
+value opencascade v_z 0 0.0
+value opencascade v_lx 0 0.0
+value opencascade v_ly 0 0.0
+value opencascade v_lz 0 0.0
+value opencascade v_hx 0 0.0
+value opencascade v_hy 0 0.0
+value opencascade v_hz 0 0.0
+value formula u_n 0 1.0
+value formula u_length 0 10.0
+value formula u_x 0 3.0
+value formula u_y 0 0.0
+value formula u_z 0 4.0
+value formula u_lx 0 0.0
+value formula u_ly 0 0.0
+value formula u_lz 0 0.0
+value formula u_hx 0 6.0
+value formula u_hy 0 0.0
+value formula u_hz 0 8.0
+value formula v_n 0 0.0
+value formula v_length 0 0.0
+value formula v_x 0 0.0
+value formula v_y 0 0.0
+value formula v_z 0 0.0
+value formula v_lx 0 0.0
+value formula v_ly 0 0.0
+value formula v_lz 0 0.0
+value formula v_hx 0 0.0
+value formula v_hy 0 0.0
+value formula v_hz 0 0.0
+end
+case ball
+why Half a circle from pole to pole and a circle of latitude.
+param r 8
+param x0 5
+param point 9.8 0 6.4
+kind numbers
+cannot openscad OpenSCAD has no lines on faces
+value opencascade u_n 0 1.0
+value opencascade u_length 0 25.13274122871834
+value opencascade u_x 0 10.092958178940652
+value opencascade u_y 0 0.0
+value opencascade u_z 0 -1.2767564783189302e-15
+value opencascade u_lx 0 4.999999999999998
+value opencascade u_ly 0 0.0
+value opencascade u_lz 0 -8.0
+value opencascade u_hx 0 13.0
+value opencascade u_hy 0 0.0
+value opencascade u_hz 0 8.0
+value opencascade v_n 0 1.0
+value opencascade v_length 0 30.159289474462017
+value opencascade v_x 0 5.000000000000023
+value opencascade v_y 0 4.625929269271485e-17
+value opencascade v_z 0 6.3999999999999995
+value opencascade v_lx 0 0.1999999999999993
+value opencascade v_ly 0 -4.800000000000001
+value opencascade v_lz 0 6.3999999999999995
+value opencascade v_hx 0 9.8
+value opencascade v_hy 0 4.800000000000001
+value opencascade v_hz 0 6.3999999999999995
+value formula u_n 0 1.0
+value formula u_length 0 25.132741228718345
+value formula u_x 0 10.092958178940652
+value formula u_y 0 0.0
+value formula u_z 0 0.0
+value formula u_lx 0 5.0
+value formula u_ly 0 0.0
+value formula u_lz 0 -8.0
+value formula u_hx 0 13.0
+value formula u_hy 0 0.0
+value formula u_hz 0 8.0
+value formula v_n 0 1.0
+value formula v_length 0 30.159289474462017
+value formula v_x 0 5.0
+value formula v_y 0 0.0
+value formula v_z 0 6.4
+value formula v_lx 0 0.1999999999999993
+value formula v_ly 0 -4.800000000000001
+value formula v_lz 0 6.4
+value formula v_hx 0 9.8
+value formula v_hy 0 4.800000000000001
+value formula v_hz 0 6.4
+end
+case ball_pole
+why At a pole the circle of latitude is a point.
+param r 8
+param x0 5
+param point 5 0 8
+kind numbers
+cannot openscad OpenSCAD has no lines on faces
+value opencascade u_n 0 1.0
+value opencascade u_length 0 25.13274122871834
+value opencascade u_x 0 10.092958178940652
+value opencascade u_y 0 0.0
+value opencascade u_z 0 -1.2767564783189302e-15
+value opencascade u_lx 0 4.999999999999998
+value opencascade u_ly 0 0.0
+value opencascade u_lz 0 -8.0
+value opencascade u_hx 0 13.0
+value opencascade u_hy 0 0.0
+value opencascade u_hz 0 8.0
+value opencascade v_n 0 0.0
+value opencascade v_length 0 0.0
+value opencascade v_x 0 0.0
+value opencascade v_y 0 0.0
+value opencascade v_z 0 0.0
+value opencascade v_lx 0 0.0
+value opencascade v_ly 0 0.0
+value opencascade v_lz 0 0.0
+value opencascade v_hx 0 0.0
+value opencascade v_hy 0 0.0
+value opencascade v_hz 0 0.0
+value formula u_n 0 1.0
+value formula u_length 0 25.132741228718345
+value formula u_x 0 10.092958178940652
+value formula u_y 0 0.0
+value formula u_z 0 0.0
+value formula u_lx 0 5.0
+value formula u_ly 0 0.0
+value formula u_lz 0 -8.0
+value formula u_hx 0 13.0
+value formula u_hy 0 0.0
+value formula u_hz 0 8.0
+value formula v_n 0 0.0
+value formula v_length 0 0.0
+value formula v_x 0 0.0
+value formula v_y 0 0.0
+value formula v_z 0 0.0
+value formula v_lx 0 0.0
+value formula v_ly 0 0.0
+value formula v_lz 0 0.0
+value formula v_hx 0 0.0
+value formula v_hy 0 0.0
+value formula v_hz 0 0.0
+end
+case ball_cut_meridian
+why A plane cuts the ball, and the meridian at the angle 0 is left in two pieces.
+param r 10
+param cut 6
+param point 3.420201433256689 0 9.396926207859083
+kind numbers
+cannot openscad OpenSCAD has no lines on faces
+value opencascade u_n 0 2.0
+value opencascade u_length 0 12.870022175865685
+value opencascade u_x 0 3.107997752716339
+value opencascade u_y 0 0.0
+value opencascade u_z 0 0.0
+value opencascade u_lx 0 -1.8369701987210296e-15
+value opencascade u_ly 0 0.0
+value opencascade u_lz 0 -10.0
+value opencascade u_hx 0 6.0
+value opencascade u_hy 0 0.0
+value opencascade u_hz 0 10.0
+value opencascade v_n 0 1.0
+value opencascade v_length 0 21.489759393032983
+value opencascade v_x 0 1.616545332351579e-14
+value opencascade v_y 0 1.2984299858245616e-16
+value opencascade v_z 0 9.396926207859083
+value opencascade v_lx 0 -3.4202014332566884
+value opencascade v_ly 0 -3.4202014332566884
+value opencascade v_lz 0 9.396926207859083
+value opencascade v_hx 0 3.4202014332566884
+value opencascade v_hy 0 3.4202014332566884
+value opencascade v_hz 0 9.396926207859083
+end
+case ball_cut_equator
+why The equator of the cut ball is one arc, the meridian beside the cut is whole.
+param r 10
+param cut 6
+param point 0 10 0
+kind numbers
+cannot openscad OpenSCAD has no lines on faces
+value opencascade u_n 0 1.0
+value opencascade u_length 0 31.41592653589793
+value opencascade u_x 0 3.8981718325193764e-16
+value opencascade u_y 0 6.366197723675814
+value opencascade u_z 0 -1.6875389974302379e-15
+value opencascade u_lx 0 -1.124819836996393e-31
+value opencascade u_ly 0 -1.8369701987210296e-15
+value opencascade u_lz 0 -10.0
+value opencascade u_hx 0 6.123233995736766e-16
+value opencascade u_hy 0 10.0
+value opencascade u_hz 0 10.0
+value opencascade v_n 0 1.0
+value opencascade v_length 0 44.28594871176366
+value opencascade v_x 0 -3.6128841010353923
+value opencascade v_y 0 -9.769962616701378e-16
+value opencascade v_z 0 0.0
+value opencascade v_lx 0 -10.0
+value opencascade v_ly 0 -10.0
+value opencascade v_lz 0 0.0
+value opencascade v_hx 0 6.000000000000019
+value opencascade v_hy 0 10.0
+value opencascade v_hz 0 0.0
+value formula u_n 0 1.0
+value formula u_length 0 31.41592653589793
+value formula u_x 0 0.0
+value formula u_y 0 6.366197723675814
+value formula u_z 0 0.0
+value formula u_lx 0 0.0
+value formula u_ly 0 0.0
+value formula u_lz 0 -10.0
+value formula u_hx 0 0.0
+value formula u_hy 0 10.0
+value formula u_hz 0 10.0
+value formula v_n 0 1.0
+value formula v_length 0 44.285948711763616
+value formula v_x 0 -3.6128841010354016
+value formula v_y 0 5.013883892839579e-16
+value formula v_z 0 0.0
+value formula v_lx 0 -10.0
+value formula v_ly 0 -10.0
+value formula v_lz 0 0.0
+value formula v_hx 0 6.0
+value formula v_hy 0 10.0
+value formula v_hz 0 0.0
+end
+case ring
+why The round section and the circle around the axis of a ring.
+param major 20
+param minor 5
+param point 0 23 4
+kind numbers
+cannot openscad OpenSCAD has no lines on faces
+value opencascade u_n 0 1.0
+value opencascade u_length 0 31.41592653589793
+value opencascade u_x 0 1.2246467991473546e-15
+value opencascade u_y 0 20.000000000000025
+value opencascade u_z 0 1.3322676295501878e-16
+value opencascade u_lx 0 9.18485099360515e-16
+value opencascade u_ly 0 15.0
+value opencascade u_lz 0 -5.0
+value opencascade u_hx 0 1.5308084989341915e-15
+value opencascade u_hy 0 25.0
+value opencascade u_hz 0 5.0
+value opencascade v_n 0 1.0
+value opencascade v_length 0 144.51326206513048
+value opencascade v_x 0 1.0936179498220674e-13
+value opencascade v_y 0 3.089316242435218e-16
+value opencascade v_z 0 4.0
+value opencascade v_lx 0 -23.0
+value opencascade v_ly 0 -23.0
+value opencascade v_lz 0 4.0
+value opencascade v_hx 0 23.0
+value opencascade v_hy 0 23.0
+value opencascade v_hz 0 4.0
+value formula u_n 0 1.0
+value formula u_length 0 31.41592653589793
+value formula u_x 0 0.0
+value formula u_y 0 20.0
+value formula u_z 0 0.0
+value formula u_lx 0 0.0
+value formula u_ly 0 15.0
+value formula u_lz 0 -5.0
+value formula u_hx 0 0.0
+value formula u_hy 0 25.0
+value formula u_hz 0 5.0
+value formula v_n 0 1.0
+value formula v_length 0 144.51326206513048
+value formula v_x 0 0.0
+value formula v_y 0 0.0
+value formula v_z 0 3.9999999999999996
+value formula v_lx 0 -23.0
+value formula v_ly 0 -23.0
+value formula v_lz 0 3.9999999999999996
+value formula v_hx 0 23.0
+value formula v_hy 0 23.0
+value formula v_hz 0 3.9999999999999996
+end
+case ring_cut
+why A ring with one side cut away: the circle around it becomes one arc over the angle 0.
+param major 20
+param minor 5
+param cut 18
+param point 0 20 5
+kind numbers
+cannot openscad OpenSCAD has no lines on faces
+value opencascade u_n 0 1.0
+value opencascade u_length 0 31.41592653589793
+value opencascade u_x 0 1.2246467991473546e-15
+value opencascade u_y 0 20.000000000000025
+value opencascade u_z 0 1.3322676295501878e-16
+value opencascade u_lx 0 9.18485099360515e-16
+value opencascade u_ly 0 15.0
+value opencascade u_lz 0 -5.0
+value opencascade u_hx 0 1.5308084989341915e-15
+value opencascade u_hy 0 25.0
+value opencascade u_hz 0 5.0
+value opencascade v_n 0 1.0
+value opencascade v_length 0 107.62263367172156
+value opencascade v_x 0 -3.240135495543381
+value opencascade v_y 0 -1.3418599564829492e-12
+value opencascade v_z 0 5.000000000000001
+value opencascade v_lx 0 -20.0
+value opencascade v_ly 0 -20.0
+value opencascade v_lz 0 5.0
+value opencascade v_hx 0 17.99999999999932
+value opencascade v_hy 0 20.0
+value opencascade v_hz 0 5.0
+value formula u_n 0 1.0
+value formula u_length 0 31.41592653589793
+value formula u_x 0 0.0
+value formula u_y 0 20.0
+value formula u_z 0 0.0
+value formula u_lx 0 0.0
+value formula u_ly 0 15.0
+value formula u_lz 0 -5.0
+value formula u_hx 0 0.0
+value formula u_hy 0 25.0
+value formula u_hz 0 5.0
+value formula v_n 0 1.0
+value formula v_length 0 107.62263367174121
+value formula v_x 0 -3.240135495539507
+value formula v_y 0 1.2379065481836514e-15
+value formula v_z 0 5.0
+value formula v_lx 0 -20.0
+value formula v_ly 0 -20.0
+value formula v_lz 0 5.0
+value formula v_hx 0 18.0
+value formula v_hy 0 20.0
+value formula v_hz 0 5.0
+end
+case spline_wall_hole
+why A round hole through a free wall: both lines through it are divided.
+param points -20 0
+param points -12 10
+param points 0 4
+param points 12 14
+param points 20 6
+param knots 0 0 0 0 1 2 2 2 2
+param corners 20 -10
+param corners -20 -10
+param h 20
+param hole 5 10 3
+param place 1.25 3
+kind numbers
+cannot openscad OpenSCAD has no lines on faces
+value opencascade u_n 0 2.0
+value opencascade u_length 0 14.07369476645967
+value opencascade u_x 0 4.53125
+value opencascade u_y 0 9.234374999999998
+value opencascade u_z 0 9.999999997301254
+value opencascade u_lx 0 4.53125
+value opencascade u_ly 0 9.234375
+value opencascade u_lz 0 0.0
+value opencascade u_hx 0 4.53125
+value opencascade u_hy 0 9.234375
+value opencascade u_hz 0 20.0
+value opencascade v_n 0 1.0
+value opencascade v_length 0 44.23091654705141
+value opencascade v_x 0 -0.4340967473592016
+value opencascade v_y 0 7.3954298966636385
+value opencascade v_z 0 2.9999999999999996
+value opencascade v_lx 0 -20.0000001
+value opencascade v_ly 0 -1e-07
+value opencascade v_lz 0 2.9999999
+value opencascade v_hx 0 20.000000099999998
+value opencascade v_hy 0 10.460696067721488
+value opencascade v_hz 0 3.0000001
+value formula u_n 0 2.0
+value formula u_length 0 14.073694764020335
+value formula u_x 0 4.53125
+value formula u_lx 0 4.53125
+value formula u_hx 0 4.53125
+value formula u_y 0 9.234375
+value formula u_ly 0 9.234375
+value formula u_hy 0 9.234375
+value formula u_z 0 10.000000000000002
+value formula u_lz 0 0.0
+value formula u_hz 0 20.0
+end
+case spline_wall_beside
+why Level with the hole the line along the wall is divided, and the line up the wall beside it is whole.
+param points -20 0
+param points -12 10
+param points 0 4
+param points 12 14
+param points 20 6
+param knots 0 0 0 0 1 2 2 2 2
+param corners 20 -10
+param corners -20 -10
+param h 20
+param hole 5 10 3
+param place 0.4 10
+kind numbers
+cannot openscad OpenSCAD has no lines on faces
+value opencascade u_n 0 1.0
+value opencascade u_length 0 20.0
+value opencascade u_x 0 -11.23200000000027
+value opencascade u_y 0 6.847999999999907
+value opencascade u_z 0 10.0
+value opencascade u_lx 0 -11.23200000000027
+value opencascade u_ly 0 6.847999999999907
+value opencascade u_lz 0 0.0
+value opencascade u_hx 0 -11.23200000000027
+value opencascade u_hy 0 6.847999999999907
+value opencascade u_hz 0 20.0
+value opencascade v_n 0 2.0
+value opencascade v_length 0 37.98635687504915
+value opencascade v_x 0 -1.3256790954535966
+value opencascade v_y 0 7.0730176372541775
+value opencascade v_z 0 9.999999999999998
+value opencascade v_lx 0 -20.0000001
+value opencascade v_ly 0 -1e-07
+value opencascade v_lz 0 9.9999999
+value opencascade v_hx 0 20.0000001
+value opencascade v_hy 0 10.460696067721488
+value opencascade v_hz 0 10.0000001
+end
+case closed_spline_seam
+why On a wall that closes on itself a piece runs over the seam and is still one.
+param points 20 0
+param points 20 10
+param points 10 18
+param points -12 16
+param points -20 0
+param points -12 -15
+param points 10 -17
+param points 20 -10
+param points 20 0
+param knots 0 0 0 0 1 2 3 4 5 6 6 6 6
+param corners 
+param h 20
+param hole 0 10 4
+param place 0.5 10
+kind numbers
+cannot openscad OpenSCAD has no lines on faces
+value opencascade u_n 0 1.0
+value opencascade u_length 0 20.0
+value opencascade u_x 0 16.729166666666668
+value opencascade u_y 0 10.958333333333332
+value opencascade u_z 0 10.0
+value opencascade u_lx 0 16.729166666666668
+value opencascade u_ly 0 10.958333333333332
+value opencascade u_lz 0 0.0
+value opencascade u_hx 0 16.729166666666668
+value opencascade u_hy 0 10.958333333333332
+value opencascade u_hz 0 20.0
+value opencascade v_n 0 2.0
+value opencascade v_length 0 95.58001801390864
+value opencascade v_x 0 1.9628972301276593
+value opencascade v_y 0 0.34668960313348124
+value opencascade v_z 0 10.0
+value opencascade v_lx 0 -17.333333433333333
+value opencascade v_ly 0 -15.58971377492488
+value opencascade v_lz 0 9.9999999
+value opencascade v_hx 0 20.0000001
+value opencascade v_hy 0 16.482519854340634
+value opencascade v_hz 0 10.0000001
+end
+case closed_spline_above
+why Above the holes the closed line is one whole piece.
+param points 20 0
+param points 20 10
+param points 10 18
+param points -12 16
+param points -20 0
+param points -12 -15
+param points 10 -17
+param points 20 -10
+param points 20 0
+param knots 0 0 0 0 1 2 3 4 5 6 6 6 6
+param corners 
+param h 20
+param hole 0 10 4
+param place 2.5 17
+kind numbers
+cannot openscad OpenSCAD has no lines on faces
+value opencascade u_n 0 1.0
+value opencascade u_length 0 20.0
+value opencascade u_x 0 -15.375
+value opencascade u_y 0 7.729166666666667
+value opencascade u_z 0 10.0
+value opencascade u_lx 0 -15.375
+value opencascade u_ly 0 7.729166666666667
+value opencascade u_lz 0 0.0
+value opencascade u_hx 0 -15.375
+value opencascade u_hy 0 7.729166666666667
+value opencascade u_hz 0 20.0
+value opencascade v_n 0 1.0
+value opencascade v_length 0 111.68291405103496
+value opencascade v_x 0 1.6777121869991676
+value opencascade v_y 0 0.36432022217501203
+value opencascade v_z 0 17.0
+value opencascade v_lx 0 -17.333333433333337
+value opencascade v_ly 0 -15.635924394464437
+value opencascade v_lz 0 16.9999999
+value opencascade v_hx 0 20.0000001
+value opencascade v_hy 0 16.55952390952381
+value opencascade v_hz 0 17.0000001
+end
+case tiny_on_huge
+why A hole of 0.6 mm in a plate of 3 m divides the line that passes 0.1 mm beside its middle.
+param size 3000 2000 10
+param holes 1500 1000 0.3
+param slots 
+param point 700 1000.1 10
+kind numbers
+cannot openscad OpenSCAD has no lines on faces
+value opencascade u_n 0 1.0
+value opencascade u_length 0 2000.0
+value opencascade u_x 0 700.0
+value opencascade u_y 0 1000.0
+value opencascade u_z 0 10.0
+value opencascade u_lx 0 700.0
+value opencascade u_ly 0 0.0
+value opencascade u_lz 0 10.0
+value opencascade u_hx 0 700.0
+value opencascade u_hy 0 2000.0
+value opencascade u_hz 0 10.0
+value opencascade v_n 0 2.0
+value opencascade v_length 0 2999.434314575051
+value opencascade v_x 0 1500.0000000000002
+value opencascade v_y 0 1000.1
+value opencascade v_z 0 10.0
+value opencascade v_lx 0 0.0
+value opencascade v_ly 0 1000.1
+value opencascade v_lz 0 10.0
+value opencascade v_hx 0 3000.0
+value opencascade v_hy 0 1000.1
+value opencascade v_hz 0 10.0
+value opencascade u_gap 0 0.0
+value opencascade v_gap 0 0.5656854249491516
+end
+case beside_the_face
+why A point 0.5 mm above the plate has no lines.
+param size 40 30 4
+param holes 10 12 5
+param slots 
+param point 30 15 4.5
+kind refused
+refused the point does not lie on the shape
+end
+case in_the_hole
+why A point in the hole of the plate lies on no face.
+param size 40 30 4
+param holes 10 12 5
+param slots 
+param point 10 12 4
+kind refused
+refused the point does not lie on the shape
+end

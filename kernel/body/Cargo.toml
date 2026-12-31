@@ -19,3 +19,4 @@ area2d = { path = "../area2d" }
 [dev-dependencies]
 sketch = { path = "../sketch" }
 feature = { path = "../feature" }
+io = { path = "../io" }

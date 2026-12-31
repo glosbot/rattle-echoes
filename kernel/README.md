@@ -19,10 +19,17 @@ A program of yours names one crate, [`echoes_kernel`](echoes_kernel/README.md). 
 | [`num`](num) | points, vectors, matrices, signs without rounding errors, the error type |
 | [`geom`](geom) | curves and surfaces, nearest points, crossings of two surfaces, facets |
 | [`area2d`](area2d) | flat areas: what curves enclose, areas joined, cut and intersected, triangles that fill an area |
-| [`body`](body) | solids and surface bodies: cut, join, intersect, split, sections, faces and edges, volume, centre, box, distance |
+| [`body`](body) | solids and surface bodies: cut, join, intersect, split, sections, faces and edges, volume, centre, box, distance, faces divided or turned into splines and back |
 | [`sketch`](sketch) | sketch curves and shapes, trimming and offsets, their areas, constraints and dimensions with a solver, letters |
 | [`feature`](feature) | extrude, revolve, loft, sweep, holes, ribs and bosses, pattern, mirror, fillet, chamfer, shell, draft, surfaces, work on single faces |
-| [`io`](io) | STEP in and out, STL, 3MF, GLB, DXF, zip, JSON, TrueType and OpenType fonts, SHA-256 |
+| [`io`](io) | files in and out: STEP, IGES, BREP for exact bodies; STL, OBJ, PLY, OFF, AMF, 3MF, GLB for triangles; DXF and SVG for outlines; USD out; zip, PNG, JSON, TrueType and OpenType fonts, SHA-256 |
+| [`drawing`](drawing) | technical drawings: views with hidden lines, sections with hatching, dimensions and signs, sheets with frame and parts list, as SVG, PDF and DXF |
+| [`mesh`](mesh) | triangle meshes from files: repair, join and cut also when they are not clean, and exact bodies made from them |
+| [`form`](form) | sculpted bodies: a cage of points and faces is pulled, divided and creased, and its smooth surface becomes an exact body of spline faces |
+| [`sheet`](sheet) | sheet metal: flanges, hems, corners, rips, punched holes and pressed forms, folded and unfolded, with the flat pattern as DXF |
+| [`lattice`](lattice) | a closed mesh of a function in space: gyroid, primitive and diamond skins, lattices of bars, and solids filled with them |
+| [`inspect`](inspect) | looking at a finished body, also one from a file: rays, thickness of walls, slant, bend and borders of faces, the check against limits, and which holes, pockets, roundings and bevels it has |
+| [`history`](history) | designs as a list of steps with settings and formulas: building only what changed, names of faces that last, undo, variants, steps of one's own, parts of other designs |
 | [`echoes_kernel`](echoes_kernel) | all of it under one name, sorted by what one wants to do, and the examples |
 
 [`cases`](cases) holds 141 small solids with exact answers, and in `cases/judged` what OpenCascade and OpenSCAD say about many more bodies, faces and curves.

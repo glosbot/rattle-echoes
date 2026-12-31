@@ -4,7 +4,9 @@
 use super::inward::tip;
 use super::missing;
 use super::path::Path;
+use super::round::divided;
 use super::site::Site;
+use super::smooth::Profile;
 use num::{Error, Result, Vec2};
 
 /// The part of a ball's outline that a rounding follows, in the cross-section.
@@ -15,6 +17,7 @@ pub(crate) struct Ball {
 }
 
 /// An edge with the cross-section of its bevel or rounding.
+#[derive(Clone)]
 pub(crate) struct Cut {
     pub site: Site,
     /// How far it reaches on each face, straight from the edge.
@@ -24,6 +27,8 @@ pub(crate) struct Cut {
     /// Between the first and the second contact: nothing for a bevel, the points on the arc of a rounding.
     pub between: Vec<Vec2>,
     pub ball: Option<Ball>,
+    /// The cross-section of a rounding that has the bend of its neighbours and ends where the ball touches them.
+    pub smooth: Option<Profile>,
     pub surface: u32,
 }
 
@@ -50,6 +55,15 @@ impl Cut {
         }
     }
 
+    /// The points of a rounding between its contacts, in so many equal steps.
+    pub fn divided(&self, steps: usize) -> Vec<Vec2> {
+        match (self.smooth, self.ball) {
+            (Some(profile), _) => profile.divided(steps),
+            (None, Some(ball)) => divided(ball, self.contact, steps),
+            _ => Vec::new(),
+        }
+    }
+
     pub fn too_large(&self) -> Error {
         too_large(&self.site, self.reach)
     }
@@ -72,7 +86,7 @@ pub(crate) fn crossing(site: &Site, shift: [f64; 2]) -> Result<Vec2> {
 /// The step that goes this far along both directions of length 1. `None` if they are almost the same or opposite.
 pub(crate) fn both([a, b]: [Vec2; 2], shift: [f64; 2]) -> Option<Vec2> {
     let turn = a.cross(b);
-    if turn.abs() < 1e-3 {
+    if turn.abs() < 1e-5 {
         return None;
     }
     Some(Vec2::new(shift[0] * b.y - shift[1] * a.y, shift[1] * a.x - shift[0] * b.x) * (1.0 / turn))

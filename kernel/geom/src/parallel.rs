@@ -36,6 +36,7 @@ impl Surface {
     /// surface with a radius that the distance reaches: that is looked for in the whole range, and 0.01 of each radius
     /// has to be left. One with a crease is not covered.
     pub fn parallel(&self, distance: f64, range: [(f64, f64); 2], limit: f64) -> Result<Parallel> {
+        self.check().map_err(Error::refused)?;
         let numbers = range.iter().flat_map(|(low, high)| [*low, *high]).chain([distance]);
         if !numbers.into_iter().all(f64::is_finite) {
             return Err(Error::refused("a parallel surface needs a finite distance and a finite range"));

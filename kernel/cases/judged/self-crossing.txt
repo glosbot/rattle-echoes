@@ -1,0 +1,299 @@
+# Written by judges/judge.py on 2026-12-30. Do not change it by hand.
+operation self-crossing
+about Self-crossing: where the faces of one body go through each other. Touching is not crossing.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case corner_through
+why A corner of a block pulled through the opposite face: the crossing lies between faces that are no neighbours and between some that share a corner.
+param size 10
+param tip 4 5 -3
+param turn 1 2 3 37
+param at 21 -8 13
+kind numbers
+cannot openscad OpenSCAD takes no skin that goes through itself, and only says whether a body is a manifold
+value opencascade crosses 0 1.0
+value formula crosses 0 1.0
+end
+case corner_through_by_a_hair
+why The same corner only 0.01 mm below the bottom: a crossing that is thin.
+param size 10
+param tip 4 5 -0.01
+param turn -2 1 1 71
+param at -30 4 9
+kind numbers
+cannot openscad OpenSCAD takes no skin that goes through itself, and only says whether a body is a manifold
+value opencascade crosses 0 1.0
+value formula crosses 0 1.0
+end
+case corner_above_the_bottom
+why The corner stops 0.1 mm above the bottom: thin walls that a coarse test calls crossing.
+param size 10
+param tip 4 5 0.1
+param turn 1 2 3 37
+param at 21 -8 13
+kind numbers
+cannot openscad OpenSCAD takes no skin that goes through itself, and only says whether a body is a manifold
+value opencascade crosses 0 0.0
+value formula crosses 0 0.0
+end
+case bend_sharper_than_the_pipe
+why A pipe bent with a radius below its own: the two straight ends run through each other inside the bend.
+param ring 2
+param tube 5
+param around 24
+param along 6
+param straight 12
+param turn 0 0 1 0
+param at 0 0 0
+kind numbers
+cannot openscad OpenSCAD takes no skin that goes through itself, and only says whether a body is a manifold
+value opencascade crosses 0 1.0
+value formula crosses 0 1.0
+end
+case bend_gentle
+why The same pipe with a wider bend: the inside is narrow and sound.
+param ring 8
+param tube 5
+param around 24
+param along 6
+param straight 12
+param turn 2 -1 1 113
+param at -14 33 5
+kind numbers
+cannot openscad OpenSCAD takes no skin that goes through itself, and only says whether a body is a manifold
+value opencascade crosses 0 0.0
+value formula crosses 0 0.0
+end
+case prism_over_an_eight
+why A prism over one outline that crosses itself: two walls go through each other in a line along their middles.
+param size 10
+param height 7
+param turn 1 1 0 49
+param at 7 11 -19
+kind numbers
+cannot openscad OpenSCAD takes no skin that goes through itself, and only says whether a body is a manifold
+value opencascade crosses 0 1.0
+value formula crosses 0 1.0
+end
+case rings_that_cross
+why Two rings in one mesh that go through each other: two faces without any edge.
+param ring 10 2
+param other 9 1.5
+param centre 18 0 0.5
+param turn 3 -1 2 23
+param at 4 5 6
+kind numbers
+how openscad exact
+value opencascade crosses 0 1.0
+value openscad crosses 0 1.0
+value formula crosses 0 1.0
+end
+case rings_linked
+why Two rings that hang in each other like a chain: their boxes overlap, they do not.
+param ring 10 2
+param other 10 2
+param centre 10 0 0
+param turn 1 3 -2 84
+param at -25 0 12
+kind numbers
+how openscad exact
+value opencascade crosses 0 0.0
+value openscad crosses 0 0.0
+value formula crosses 0 0.0
+end
+case blocks_overlap
+why Two blocks in one body that overlap.
+param size 10 10 10
+param other 8 8 8
+param low 6 5 4
+param turn 1 -2 2 58
+param at 12 -30 7
+kind numbers
+how openscad exact
+value opencascade crosses 0 1.0
+value openscad crosses 0 1.0
+value formula crosses 0 1.0
+end
+case blocks_overlap_and_end_flush
+why Two blocks that overlap and end in one plane: no face goes through the inside of another, they only meet at edges.
+param size 10 10 10
+param other 10 10 10
+param low 5 0 0
+param turn 0 0 1 0
+param at 0 0 0
+kind numbers
+how openscad exact
+value opencascade crosses 0 1.0
+value openscad crosses 0 1.0
+value formula crosses 0 1.0
+end
+case blocks_overlap_by_0_01
+why An overlap of only 0.01 mm.
+param size 10 10 10
+param other 8 6 6
+param low 9.99 2 2
+param turn 3 2 1 41
+param at -6 17 23
+kind numbers
+how openscad exact
+value opencascade crosses 0 1.0
+value openscad crosses 0 1.0
+value formula crosses 0 1.0
+end
+case blocks_touch_along_an_edge
+why Four faces meet in one line: touching, not crossing.
+param size 10 10 10
+param other 10 10 10
+param low 10 10 0
+param turn 1 1 1 29
+param at 15 2 -11
+kind numbers
+how openscad exact
+value opencascade crosses 0 0.0
+value openscad crosses 0 0.0
+value formula crosses 0 0.0
+end
+case blocks_touch_in_a_corner
+why Six faces meet in one point.
+param size 10 10 10
+param other 10 10 10
+param low 10 10 10
+param turn -1 2 1 97
+param at 3 -14 8
+kind numbers
+how openscad exact
+value opencascade crosses 0 0.0
+value openscad crosses 0 0.0
+value formula crosses 0 0.0
+end
+case blocks_with_a_gap_of_0_0001
+why A gap of 0.0001 mm is a gap, however near the faces are.
+param size 10 10 10
+param other 10 10 10
+param low 10.0001 0 0
+param turn 2 1 -3 66
+param at -9 -9 31
+kind numbers
+how openscad exact
+value opencascade crosses 0 0.0
+value openscad crosses 0 0.0
+value formula crosses 0 0.0
+end
+case rod_through_a_ball
+why A rod right through a ball in one body: two closed lines on round faces.
+param r 6
+param rod 2
+param length 20
+param turn 1 2 -1 33
+param at 8 -5 14
+kind numbers
+how openscad exact
+value opencascade crosses 0 1.0
+value openscad crosses 0 1.0
+value formula crosses 0 1.0
+end
+case rod_0_01_deep_in_a_plate
+why A rod that lies 0.01 mm deep in a plate: less than facets can show at once.
+param plate 40 40 8
+param r 5
+param length 30
+param depth 0.01
+param turn 1 -1 2 52
+param at -18 6 3
+kind numbers
+cannot openscad OpenSCAD has facets: whether two round walls touch is not to be seen from them
+value opencascade crosses 0 1.0
+value formula crosses 0 1.0
+end
+case rod_on_a_plate
+why A rod that lies on a plate and touches it along a line.
+param plate 40 40 8
+param r 5
+param length 30
+param depth 0
+param turn 1 -1 2 52
+param at -18 6 3
+kind numbers
+cannot openscad OpenSCAD has facets: whether two round walls touch is not to be seen from them
+value opencascade crosses 0 0.0
+value formula crosses 0 0.0
+end
+case ball_on_a_face
+why A ball that touches a flat face from outside in one point.
+param plate 30 30 6
+param r 5
+param turn 2 3 1 44
+param at 11 -7 19
+kind numbers
+cannot openscad OpenSCAD has facets: whether two round walls touch is not to be seen from them
+value opencascade crosses 0 0.0
+value formula crosses 0 0.0
+end
+case pin_that_fills_its_hole
+why A pin as thick as its hole: two round walls on each other that look against each other.
+param plate 30 30 8
+param hole 5
+param pin 5
+param turn 1 4 2 27
+param at 5 9 -13
+kind numbers
+cannot openscad OpenSCAD has facets: whether two round walls touch is not to be seen from them
+value opencascade crosses 0 0.0
+value formula crosses 0 0.0
+end
+case pin_0_01_too_thick
+why A pin whose radius is 0.01 mm larger than that of its hole.
+param plate 30 30 8
+param hole 5
+param pin 5.01
+param turn 1 4 2 27
+param at 5 9 -13
+kind numbers
+cannot openscad OpenSCAD has facets: whether two round walls touch is not to be seen from them
+value opencascade crosses 0 1.0
+value formula crosses 0 1.0
+end
+case hollow_block
+why A block with a closed room inside: two skins, one inside the other.
+param size 20 16 12
+param wall 1.5
+param turn 1 2 2 61
+param at -4 22 9
+kind numbers
+cannot openscad OpenSCAD says nothing about one body that does not cross itself
+value opencascade crosses 0 0.0
+value formula crosses 0 0.0
+end
+case plate_with_a_hole
+why A plate with a round hole: round and flat faces that share circles.
+param plate 30 30 8
+param hole 5
+param turn 3 1 1 78
+param at 16 -21 2
+kind numbers
+cannot openscad OpenSCAD says nothing about one body that does not cross itself
+value opencascade crosses 0 0.0
+value formula crosses 0 0.0
+end
+case ring
+why A ring: one face that comes back to itself on both ways round.
+param ring 10
+param tube 3
+param turn 1 0 2 39
+param at -11 13 24
+kind numbers
+cannot openscad OpenSCAD says nothing about one body that does not cross itself
+value opencascade crosses 0 0.0
+value formula crosses 0 0.0
+end
+case rounded_block
+why A block with all edges rounded: many faces that pass smoothly into each other.
+param size 20 14 9
+param r 2
+param turn 2 -2 1 55
+param at 9 9 -9
+kind numbers
+cannot openscad OpenSCAD has no roundings
+value opencascade crosses 0 0.0
+value formula crosses 0 0.0
+end

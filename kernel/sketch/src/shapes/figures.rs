@@ -4,12 +4,15 @@
 //! Shapes of straight lines.
 
 use super::{add, left, level, long, on_circle};
+use crate::plane::given;
 use crate::{CurveKind, Drawing};
 use num::{Error, Result, Vec3};
 use std::f64::consts::{PI, TAU};
 
 /// Draws a line. The places can lie off the plane of the sketch.
 pub fn line(drawing: &mut Drawing, start: Vec3, end: Vec3) -> Result<u32> {
+    given(start)?;
+    given(end)?;
     long((end - start).length(), "a line has a length")?;
     let (start, end) = (drawing.point(start), drawing.point(end));
     Ok(add(drawing, CurveKind::Line { start, end }))
@@ -29,6 +32,7 @@ pub fn outline(drawing: &mut Drawing, places: &[Vec3], closed: bool) -> Result<V
     if places.len() < least {
         return Err(Error::refused(format!("an outline of {} places needs {least}", places.len())));
     }
+    places.iter().try_for_each(|&p| given(p))?;
     let lines = if closed { places.len() } else { places.len() - 1 };
     for i in 0..lines {
         long((places[(i + 1) % places.len()] - places[i]).length(), "an outline has a side")?;

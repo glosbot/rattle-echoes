@@ -27,7 +27,7 @@ OK    tangent_figures_eccentric_bearing | Ball 4 | result solid, 59078.828523 mm
 OK    tangent_figures_eccentric_bearing | Ball 5 | result solid, 70548.833083 mm3, 8256.779389 mm2, 1 faces, 0 edges
 OK    tangent_figures_eccentric_bearing | Ball 6 | result solid, 116763.460516 mm3, 11552.840114 mm2, 1 faces, 0 edges
 OK    tangent_figures_eccentric_bearing | Ball 7 | result solid, 194193.970787 mm3, 16217.153192 mm2, 1 faces, 0 edges
-OK    tangent_figures_eccentric_bearing | Curve of the centres | mark solid, 1106.331304 mm3, 2458.514040 mm2, 1 faces, 0 edges
+OK    tangent_figures_eccentric_bearing | Curve of the centres | mark solid, 1106.331352 mm3, 2458.514133 mm2, 1 faces, 0 edges
 OK    tangent_figures_eccentric_bearing | Centres of the balls, lifted | mark solid, 1257.160660 mm3, 1077.566280 mm2, 7 faces, 0 edges
 OK    tangent_figures_eccentric_bearing | Answer 1 for ball 2 | tool solid, 301.129415 mm3, 860.369757 mm2, 1 faces, 0 edges
 OK    tangent_figures_eccentric_bearing | Answer 2 for ball 2 | tool solid, 347.462707 mm3, 992.750591 mm2, 1 faces, 0 edges
@@ -47,7 +47,7 @@ OK    tangent_figures_turntable_drive | Tyre | result solid, 4523.893421 mm3, 33
 OK    tangent_figures_turntable_drive | Wheel | result solid, 6785.840132 mm3, 3468.318290 mm2, 4 faces, 4 edges
 OK    tangent_figures_turntable_drive | Wheel axle | result solid, 904.778684 mm3, 659.734457 mm2, 3 faces, 2 edges
 OK    tangent_figures_turntable_drive | The other place for the wheel | tool solid, 1633.628180 mm3, 2287.079452 mm2, 4 faces, 4 edges
-OK    tangent_figures_turntable_drive | Curve of the centres | mark solid, 910.820411 mm3, 2024.045384 mm2, 1 faces, 0 edges
+OK    tangent_figures_turntable_drive | Curve of the centres | mark solid, 910.820450 mm3, 2024.045462 mm2, 1 faces, 0 edges
 OK    tangent_figures_turntable_drive | Centre of the wheel | mark solid, 268.082573 mm3, 201.061930 mm2, 1 faces, 0 edges
 OK    tangent_figures_turntable_drive | Platter | result solid, 85853.444037 mm3, 45355.819234 mm2, 6 faces, 12 edges
 OK    tangent_figures_turntable_drive | Record | result solid, 33941.767029 mm3, 35155.112084 mm2, 6 faces, 12 edges

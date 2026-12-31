@@ -1,0 +1,526 @@
+# Written by judges/judge.py on 2026-12-30. Do not change it by hand.
+operation step_extra
+about STEP beside its bodies: layers, hidden things, materials, checking values, other files, single curves and points.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case layers
+why A layer with a body and one with two faces, names beyond ASCII.
+param file theirs_layers
+kind numbers
+cannot openscad OpenSCAD knows no STEP
+value opencascade layers 0 2.0
+value opencascade on_layers 0 3.0
+value opencascade hidden 0 0.0
+value opencascade materials 0 0.0
+value opencascade density 0 0.0
+value opencascade volumes 0 0.0
+value opencascade areas 0 0.0
+value opencascade centres 0 0.0
+value opencascade length 0 0.0
+value opencascade points 0 0.0
+value opencascade point_sum 0 0.0
+value opencascade colored 0 0.0
+value opencascade names 0 4290.0
+value formula layers 0 2.0
+value formula on_layers 0 3.0
+value formula hidden 0 0.0
+value formula length 0 0.0
+value formula points 0 0.0
+end
+case assembly
+why Layers on the parts of an assembly and the names of its instances.
+param file theirs_assembly
+kind numbers
+cannot openscad OpenSCAD knows no STEP
+value opencascade layers 0 2.0
+value opencascade on_layers 0 2.0
+value opencascade hidden 0 0.0
+value opencascade materials 0 0.0
+value opencascade density 0 0.0
+value opencascade volumes 0 0.0
+value opencascade areas 0 0.0
+value opencascade centres 0 0.0
+value opencascade length 0 0.0
+value opencascade points 0 0.0
+value opencascade point_sum 0 0.0
+value opencascade colored 0 0.0
+value opencascade names 0 4943.0
+value formula layers 0 2.0
+value formula on_layers 0 2.0
+end
+case material
+why Two materials with their densities, millimetres.
+param file theirs_material
+kind numbers
+cannot openscad OpenSCAD knows no STEP
+value opencascade layers 0 0.0
+value opencascade on_layers 0 0.0
+value opencascade hidden 0 0.0
+value opencascade materials 0 2.0
+value opencascade density 0 10.55
+value opencascade volumes 0 0.0
+value opencascade areas 0 0.0
+value opencascade centres 0 0.0
+value opencascade length 0 0.0
+value opencascade points 0 0.0
+value opencascade point_sum 0 0.0
+value opencascade colored 0 0.0
+value opencascade names 0 846.0
+value formula materials 0 2.0
+value formula density 0 10.55
+end
+case material_inch
+why The same in a file of inches: the density has units of its own.
+param file theirs_material_inch
+kind numbers
+cannot openscad OpenSCAD knows no STEP
+value opencascade layers 0 0.0
+value opencascade on_layers 0 0.0
+value opencascade hidden 0 0.0
+value opencascade materials 0 2.0
+value opencascade density 0 10.55
+value opencascade volumes 0 0.0
+value opencascade areas 0 0.0
+value opencascade centres 0 0.0
+value opencascade length 0 0.0
+value opencascade points 0 0.0
+value opencascade point_sum 0 0.0
+value opencascade colored 0 0.0
+value opencascade names 0 846.0
+value formula materials 0 2.0
+value formula density 0 10.55
+end
+case material_203
+why The same as AP203.
+param file theirs_material_203
+kind numbers
+cannot openscad OpenSCAD knows no STEP
+value opencascade layers 0 0.0
+value opencascade on_layers 0 0.0
+value opencascade hidden 0 0.0
+value opencascade materials 0 2.0
+value opencascade density 0 10.55
+value opencascade volumes 0 0.0
+value opencascade areas 0 0.0
+value opencascade centres 0 0.0
+value opencascade length 0 0.0
+value opencascade points 0 0.0
+value opencascade point_sum 0 0.0
+value opencascade colored 0 0.0
+value opencascade names 0 846.0
+value formula materials 0 2.0
+value formula density 0 10.55
+end
+case material_242
+why The same as AP242 in metres.
+param file theirs_material_242
+kind numbers
+cannot openscad OpenSCAD knows no STEP
+value opencascade layers 0 0.0
+value opencascade on_layers 0 0.0
+value opencascade hidden 0 0.0
+value opencascade materials 0 2.0
+value opencascade density 0 10.55
+value opencascade volumes 0 0.0
+value opencascade areas 0 0.0
+value opencascade centres 0 0.0
+value opencascade length 0 0.0
+value opencascade points 0 0.0
+value opencascade point_sum 0 0.0
+value opencascade colored 0 0.0
+value opencascade names 0 846.0
+value formula materials 0 2.0
+value formula density 0 10.55
+end
+case checked
+why Volume, area and centroid by which a file is checked.
+param file theirs_checked
+kind numbers
+cannot openscad OpenSCAD knows no STEP
+value opencascade layers 0 0.0
+value opencascade on_layers 0 0.0
+value opencascade hidden 0 0.0
+value opencascade materials 0 0.0
+value opencascade density 0 0.0
+value opencascade volumes 0 6000.0
+value opencascade areas 0 2200.0
+value opencascade centres 0 1605.0
+value opencascade length 0 0.0
+value opencascade points 0 0.0
+value opencascade point_sum 0 0.0
+value opencascade colored 0 0.0
+value opencascade names 0 711.0
+value formula volumes 0 6000.0
+value formula areas 0 2200.0
+value formula centres 0 1605.0
+end
+case checked_242
+why The same as AP242.
+param file theirs_checked_242
+kind numbers
+cannot openscad OpenSCAD knows no STEP
+value opencascade layers 0 0.0
+value opencascade on_layers 0 0.0
+value opencascade hidden 0 0.0
+value opencascade materials 0 0.0
+value opencascade density 0 0.0
+value opencascade volumes 0 6000.0
+value opencascade areas 0 2200.0
+value opencascade centres 0 1605.0
+value opencascade length 0 0.0
+value opencascade points 0 0.0
+value opencascade point_sum 0 0.0
+value opencascade colored 0 0.0
+value opencascade names 0 711.0
+value formula volumes 0 6000.0
+value formula areas 0 2200.0
+value formula centres 0 1605.0
+end
+case checked_inch
+why The centroid is in the units of the file, volume and area name their own.
+param file theirs_checked_inch
+kind numbers
+cannot openscad OpenSCAD knows no STEP
+value opencascade layers 0 0.0
+value opencascade on_layers 0 0.0
+value opencascade hidden 0 0.0
+value opencascade materials 0 0.0
+value opencascade density 0 0.0
+value opencascade volumes 0 6000.0
+value opencascade areas 0 2200.0
+value opencascade centres 0 40767.0
+value opencascade length 0 0.0
+value opencascade points 0 0.0
+value opencascade point_sum 0 0.0
+value opencascade colored 0 0.0
+value opencascade names 0 711.0
+value formula volumes 0 6000.0
+value formula areas 0 2200.0
+value formula centres 0 40767.0
+end
+case wires
+why A polyline on a layer, a circle and an arc, with colors.
+param file theirs_wires
+kind numbers
+cannot openscad OpenSCAD knows no STEP
+value opencascade layers 0 1.0
+value opencascade on_layers 0 0.0
+value opencascade hidden 0 0.0
+value opencascade materials 0 0.0
+value opencascade density 0 0.0
+value opencascade volumes 0 0.0
+value opencascade areas 0 0.0
+value opencascade centres 0 0.0
+value opencascade length 0 113.98229715026
+value opencascade points 0 0.0
+value opencascade point_sum 0 0.0
+value opencascade colored 0 292.56637061436
+value opencascade names 0 1743.0
+value formula length 0 113.98229715025711
+value formula layers 0 1.0
+value formula colored 0 292.5663706143592
+end
+case wires_inch
+why The same as AP203 in inches.
+param file theirs_wires_inch
+kind numbers
+cannot openscad OpenSCAD knows no STEP
+value opencascade layers 0 1.0
+value opencascade on_layers 0 0.0
+value opencascade hidden 0 0.0
+value opencascade materials 0 0.0
+value opencascade density 0 0.0
+value opencascade volumes 0 0.0
+value opencascade areas 0 0.0
+value opencascade centres 0 0.0
+value opencascade length 0 2895.150347616604
+value opencascade points 0 0.0
+value opencascade point_sum 0 0.0
+value opencascade colored 0 7431.185813604744
+value opencascade names 0 1743.0
+value formula length 0 2895.15034761653
+end
+case wires_metre
+why The same as AP242 in metres.
+param file theirs_wires_metre
+kind numbers
+cannot openscad OpenSCAD knows no STEP
+value opencascade layers 0 1.0
+value opencascade on_layers 0 0.0
+value opencascade hidden 0 0.0
+value opencascade materials 0 0.0
+value opencascade density 0 0.0
+value opencascade volumes 0 0.0
+value opencascade areas 0 0.0
+value opencascade centres 0 0.0
+value opencascade length 0 113982.29715026
+value opencascade points 0 0.0
+value opencascade point_sum 0 0.0
+value opencascade colored 0 292566.37061436
+value opencascade names 0 1743.0
+value formula length 0 113982.2971502571
+end
+case points
+why Points alone and beside a line.
+param file theirs_points
+kind numbers
+cannot openscad OpenSCAD knows no STEP
+value opencascade layers 0 0.0
+value opencascade on_layers 0 0.0
+value opencascade hidden 0 0.0
+value opencascade materials 0 0.0
+value opencascade density 0 0.0
+value opencascade volumes 0 0.0
+value opencascade areas 0 0.0
+value opencascade centres 0 0.0
+value opencascade length 0 7.0
+value opencascade points 0 3.0
+value opencascade point_sum 0 1971.0
+value opencascade colored 0 0.0
+value opencascade names 0 1203.0
+value formula points 0 3.0
+value formula length 0 7.0
+value formula point_sum 0 1971.0
+end
+case hidden
+why A hidden part on a hidden layer.
+param file theirs_hidden
+kind numbers
+cannot openscad OpenSCAD knows no STEP
+value opencascade layers 0 1.0
+value opencascade on_layers 0 1.0
+value opencascade hidden 0 1.0
+value opencascade materials 0 0.0
+value opencascade density 0 0.0
+value opencascade volumes 0 0.0
+value opencascade areas 0 0.0
+value opencascade centres 0 0.0
+value opencascade length 0 0.0
+value opencascade points 0 0.0
+value opencascade point_sum 0 0.0
+value opencascade colored 0 0.0
+value opencascade names 0 1744.0
+value formula hidden 0 1.0
+value formula layers 0 1.0
+value formula on_layers 0 1.0
+end
+case hidden_242
+why The same as AP242.
+param file theirs_hidden_242
+kind numbers
+cannot openscad OpenSCAD knows no STEP
+value opencascade layers 0 1.0
+value opencascade on_layers 0 1.0
+value opencascade hidden 0 1.0
+value opencascade materials 0 0.0
+value opencascade density 0 0.0
+value opencascade volumes 0 0.0
+value opencascade areas 0 0.0
+value opencascade centres 0 0.0
+value opencascade length 0 0.0
+value opencascade points 0 0.0
+value opencascade point_sum 0 0.0
+value opencascade colored 0 0.0
+value opencascade names 0 1744.0
+value formula hidden 0 1.0
+value formula layers 0 1.0
+value formula on_layers 0 1.0
+end
+case external
+why A part whose shape lies in another file.
+param file theirs_external
+kind numbers
+cannot openscad OpenSCAD knows no STEP
+value opencascade layers 0 0.0
+value opencascade on_layers 0 0.0
+value opencascade hidden 0 0.0
+value opencascade materials 0 0.0
+value opencascade density 0 0.0
+value opencascade volumes 0 0.0
+value opencascade areas 0 0.0
+value opencascade centres 0 0.0
+value opencascade length 0 0.0
+value opencascade points 0 0.0
+value opencascade point_sum 0 0.0
+value opencascade colored 0 0.0
+value opencascade names 0 944.0
+value formula length 0 0.0
+value formula points 0 0.0
+end
+case ours_layers
+why Our layers on bodies and faces, with names beyond ASCII.
+param file ours_layers
+kind numbers
+cannot openscad OpenSCAD knows no STEP
+value opencascade layers 0 3.0
+value opencascade on_layers 0 4.0
+value opencascade hidden 0 0.0
+value opencascade materials 0 0.0
+value opencascade density 0 0.0
+value opencascade volumes 0 0.0
+value opencascade areas 0 0.0
+value opencascade centres 0 0.0
+value opencascade length 0 0.0
+value opencascade points 0 0.0
+value opencascade point_sum 0 0.0
+value opencascade colored 0 0.0
+value opencascade names 0 9908.0
+value formula layers 0 3.0
+value formula on_layers 0 4.0
+value formula hidden 0 0.0
+end
+case ours_materials
+why Two materials that this kernel writes.
+param file ours_materials
+kind numbers
+cannot openscad OpenSCAD knows no STEP
+value opencascade layers 0 0.0
+value opencascade on_layers 0 0.0
+value opencascade hidden 0 0.0
+value opencascade materials 0 2.0
+value opencascade density 0 10.55
+value opencascade volumes 0 0.0
+value opencascade areas 0 0.0
+value opencascade centres 0 0.0
+value opencascade length 0 0.0
+value opencascade points 0 0.0
+value opencascade point_sum 0 0.0
+value opencascade colored 0 0.0
+value opencascade names 0 6065.0
+value formula materials 0 2.0
+value formula density 0 10.55
+end
+case ours_checked
+why Volume, area and centroid of a body.
+param file ours_checked
+kind numbers
+cannot openscad OpenSCAD knows no STEP
+value opencascade layers 0 0.0
+value opencascade on_layers 0 0.0
+value opencascade hidden 0 0.0
+value opencascade materials 0 0.0
+value opencascade density 0 0.0
+value opencascade volumes 0 6000.0
+value opencascade areas 0 2200.0
+value opencascade centres 0 1605.0
+value opencascade length 0 0.0
+value opencascade points 0 0.0
+value opencascade point_sum 0 0.0
+value opencascade colored 0 0.0
+value opencascade names 0 1733.0
+value formula volumes 0 6000.0
+value formula areas 0 2200.0
+value formula centres 0 1605.0
+end
+case ours_checked_part
+why The same of a part and not of its body.
+param file ours_checked_part
+kind numbers
+cannot openscad OpenSCAD knows no STEP
+value opencascade layers 0 0.0
+value opencascade on_layers 0 0.0
+value opencascade hidden 0 0.0
+value opencascade materials 0 0.0
+value opencascade density 0 0.0
+value opencascade volumes 0 6000.0
+value opencascade areas 0 2200.0
+value opencascade centres 0 1605.0
+value opencascade length 0 0.0
+value opencascade points 0 0.0
+value opencascade point_sum 0 0.0
+value opencascade colored 0 0.0
+value opencascade names 0 1733.0
+value formula volumes 0 6000.0
+value formula areas 0 2200.0
+value formula centres 0 1605.0
+end
+case ours_wires
+why A polyline, a circle, an ellipse walked backwards and a spline, with colors, on a layer.
+param file ours_wires
+kind numbers
+cannot openscad OpenSCAD knows no STEP
+value opencascade layers 0 1.0
+value opencascade on_layers 0 0.0
+value opencascade hidden 0 0.0
+value opencascade materials 0 0.0
+value opencascade density 0 0.0
+value opencascade volumes 0 0.0
+value opencascade areas 0 0.0
+value opencascade centres 0 0.0
+value opencascade length 0 143.98229715025712
+value opencascade points 0 0.0
+value opencascade point_sum 0 0.0
+value opencascade colored 0 292.5663706143592
+value opencascade names 0 2287.0
+value formula length 0 143.98229715025712
+value formula layers 0 1.0
+value formula colored 0 292.5663706143592
+end
+case ours_points
+why Points alone.
+param file ours_points
+kind numbers
+cannot openscad OpenSCAD knows no STEP
+value opencascade layers 0 0.0
+value opencascade on_layers 0 0.0
+value opencascade hidden 0 0.0
+value opencascade materials 0 0.0
+value opencascade density 0 0.0
+value opencascade volumes 0 0.0
+value opencascade areas 0 0.0
+value opencascade centres 0 0.0
+value opencascade length 0 0.0
+value opencascade points 0 2.0
+value opencascade point_sum 0 972.0
+value opencascade colored 0 0.0
+value opencascade names 0 1733.0
+value formula points 0 2.0
+value formula point_sum 0 972.0
+end
+case ours_hidden
+why A hidden body on a hidden layer.
+param file ours_hidden
+kind numbers
+cannot openscad OpenSCAD knows no STEP
+value opencascade layers 0 1.0
+value opencascade on_layers 0 1.0
+value opencascade hidden 0 1.0
+value opencascade materials 0 0.0
+value opencascade density 0 0.0
+value opencascade volumes 0 0.0
+value opencascade areas 0 0.0
+value opencascade centres 0 0.0
+value opencascade length 0 0.0
+value opencascade points 0 0.0
+value opencascade point_sum 0 0.0
+value opencascade colored 0 0.0
+value opencascade names 0 6604.0
+value formula hidden 0 1.0
+value formula layers 0 1.0
+value formula on_layers 0 1.0
+end
+case ours_all
+why Everything at once, in an assembly.
+param file ours_all
+kind numbers
+cannot openscad OpenSCAD knows no STEP
+value opencascade layers 0 2.0
+value opencascade on_layers 0 2.0
+value opencascade hidden 0 2.0
+value opencascade materials 0 2.0
+value opencascade density 0 15.7
+value opencascade volumes 0 6000.0
+value opencascade areas 0 2200.0
+value opencascade centres 0 1605.0
+value opencascade length 0 143.98229715025712
+value opencascade points 0 2.0
+value opencascade point_sum 0 972.0
+value opencascade colored 0 292.5663706143592
+value opencascade names 0 6917.0
+value formula materials 0 2.0
+value formula density 0 15.7
+value formula volumes 0 6000.0
+value formula hidden 0 2.0
+value formula points 0 2.0
+value formula length 0 143.9822971502571
+end

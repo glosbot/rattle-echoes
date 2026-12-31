@@ -1,0 +1,45 @@
+OK    mesh_parts_planetary | The file, one mesh | result solid, 88132.312275 mm3, 41515.215028 mm2, 5632 faces, 10026 edges
+OK    mesh_parts_planetary | Dust, left out | result solid, 46.599347 mm3, 182.499203 mm2, 54 faces, 90 edges
+OK    mesh_parts_planetary | Sun | result solid, 5699.203067 mm3, 3622.961283 mm2, 584 faces, 1026 edges
+OK    mesh_parts_planetary | Planet 1 | result solid, 13870.419711 mm3, 5951.633319 mm2, 890 faces, 1584 edges
+OK    mesh_parts_planetary | Planet 2 | result solid, 13870.419711 mm3, 5951.633319 mm2, 890 faces, 1584 edges
+OK    mesh_parts_planetary | Planet 3 | result solid, 13870.419711 mm3, 5951.633319 mm2, 890 faces, 1584 edges
+OK    mesh_parts_planetary | Ring | result solid, 40821.850076 mm3, 20037.353788 mm2, 2378 faces, 4248 edges
+NOTE  mesh_parts_planetary | Triangles in the file 8880.000000 
+NOTE  mesh_parts_planetary | Triangles that touch another skin 0.000000 , expected 0.000000
+NOTE  mesh_parts_planetary | Pieces 14.000000 , expected 14.000000
+NOTE  mesh_parts_planetary | Wheels 5.000000 , expected 5.000000
+NOTE  mesh_parts_planetary | Volume of the wheels together 88132.312275 mm³, expected 88132.312275
+OK    mesh_parts_bearing_block | The file, one skin | before solid, 148255.756524 mm3, 28915.083241 mm2, 325 faces, 960 edges
+OK    mesh_parts_bearing_block | Blue groups | result surface, 0.000000 mm3, 6256.686739 mm2, 28 faces, 182 edges
+OK    mesh_parts_bearing_block | Yellow groups | result surface, 0.000000 mm3, 2335.609606 mm2, 50 faces, 226 edges
+OK    mesh_parts_bearing_block | Red groups | result surface, 0.000000 mm3, 8798.197071 mm2, 3 faces, 177 edges
+OK    mesh_parts_bearing_block | Green groups | result surface, 0.000000 mm3, 7973.749123 mm2, 50 faces, 251 edges
+OK    mesh_parts_bearing_block | White groups | result surface, 0.000000 mm3, 1775.420352 mm2, 97 faces, 336 edges
+OK    mesh_parts_bearing_block | Copper groups | result surface, 0.000000 mm3, 1775.420352 mm2, 97 faces, 336 edges
+OK    mesh_parts_bearing_block | Lines between the groups | result solid, 848.796565 mm3, 7297.739735 mm2, 3876 faces, 2584 edges
+OK    mesh_parts_bearing_block | Blue groups, apart | result surface, 0.000000 mm3, 6256.686739 mm2, 28 faces, 182 edges
+OK    mesh_parts_bearing_block | Yellow groups, apart | result surface, 0.000000 mm3, 2335.609606 mm2, 50 faces, 226 edges
+OK    mesh_parts_bearing_block | Red groups, apart | result surface, 0.000000 mm3, 8798.197071 mm2, 3 faces, 178 edges
+OK    mesh_parts_bearing_block | Green groups, apart | result surface, 0.000000 mm3, 7973.749123 mm2, 50 faces, 252 edges
+OK    mesh_parts_bearing_block | White groups, apart | result surface, 0.000000 mm3, 1775.420352 mm2, 97 faces, 384 edges
+OK    mesh_parts_bearing_block | Copper groups, apart | result surface, 0.000000 mm3, 1775.420352 mm2, 97 faces, 384 edges
+OK    mesh_parts_bearing_block | Block without screw holes | result solid, 151961.656174 mm3, 28301.774003 mm2, 229 faces, 672 edges
+NOTE  mesh_parts_bearing_block | Triangles in the file 1288.000000 
+NOTE  mesh_parts_bearing_block | Groups 18.000000 , expected 18.000000
+NOTE  mesh_parts_bearing_block | Openings closed 4.000000 , expected 4.000000
+NOTE  mesh_parts_bearing_block | Volume without the screw holes 151961.656174 mm³, expected 151961.656174
+OK    mesh_parts_scanned_duck | Duck in the scan | result surface, 0.000000 mm3, 10188.936772 mm2, 14573 faces, 22064 edges
+OK    mesh_parts_scanned_duck | Table in the scan | result surface, 0.000000 mm3, 15584.503074 mm2, 1550 faces, 2850 edges
+OK    mesh_parts_scanned_duck | Specks | result solid, 170.333333 mm3, 429.548600 mm2, 32 faces, 48 edges
+OK    mesh_parts_scanned_duck | Where the duck stands | result solid, 124.613758 mm3, 1072.955694 mm2, 1224 faces, 816 edges
+OK    mesh_parts_scanned_duck | Duck, one closed solid | result solid, 81395.962301 mm3, 12100.600721 mm2, 14874 faces, 22380 edges
+OK    mesh_parts_scanned_duck | New bottom | result surface, 0.000000 mm3, 1912.540560 mm2, 301 faces, 706 edges
+NOTE  mesh_parts_scanned_duck | Triangles in the scan 21486.000000 
+NOTE  mesh_parts_scanned_duck | Pieces 9.000000 , expected 9.000000
+NOTE  mesh_parts_scanned_duck | Narrow triangles taken out (1 yes, 0 refused) 1.000000 
+NOTE  mesh_parts_scanned_duck | Openings closed 1.000000 , expected 1.000000
+NOTE  mesh_parts_scanned_duck | Volume of the duck 81395.962301 mm³
+EQUAL   mesh_parts_bearing_block | 1293 solids, 152810.452738 mm3, 35599.513728 mm2
+EQUAL   mesh_parts_planetary | 19 solids, 176311.223898 mm3, 83212.929260 mm2
+EQUAL   mesh_parts_scanned_duck | 417 solids, 81690.909392 mm3, 13603.105014 mm2

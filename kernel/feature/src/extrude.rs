@@ -68,6 +68,7 @@ pub fn extrude(shapes: &mut Shapes, step: &Extrude) -> Result<Body> {
     if !(high - low > SAME && (high - low).is_finite()) {
         return Err(Error::refused(format!("an extrusion from {} to {} has no height", step.start, step.end)));
     }
+    crate::checks::sized("an extrusion", &[step.start, step.end])?;
     let place = &step.place;
     if step.solid && is_left_handed(place) {
         return Err(Error::argument("a solid in a left-handed frame would be turned inside out"));

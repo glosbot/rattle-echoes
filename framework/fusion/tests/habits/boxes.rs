@@ -57,3 +57,20 @@ fn the_box_of_a_face_a_border_and_a_profile() -> Result<()> {
     assert_eq!(app.report()?, Default::default());
     Ok(())
 }
+
+/// A plate that stands 0.1 + 0.2 cm high, which is a little more than 0.3 for a computer. A design that asks for all edges
+/// up to 0.3 cm means the four at its foot.
+#[test]
+fn the_box_of_an_edge_can_be_compared_with_its_height() -> Result<()> {
+    let (_app, root) = empty()?;
+    let up = Matrix3D::create()?;
+    up.set_translation(&Vector3D::create(0.0, 0.0, 0.1 + 0.2)?)?;
+    let occurrence = root.occurrences()?.add_new_component(&up)?;
+    let part = occurrence.component()?;
+    let plate = sketch(&part, &[[0.0, 0.0, 6.0, 4.0]])?.profiles()?.item(0)?;
+    extrude(&part, &plate, 1.0, NewBodyFeatureOperation, None)?;
+    let edges = occurrence.b_rep_bodies()?.item(0)?.edges()?.all()?;
+    let heights = edges.iter().map(|edge| edge.bounding_box()?.max_point()?.z()).collect::<Result<Vec<_>>>()?;
+    assert_eq!(heights.iter().filter(|z| **z <= 0.3).count(), 4, "{heights:?}");
+    Ok(())
+}

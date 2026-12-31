@@ -12,6 +12,7 @@
 use super::matching::Faced;
 use super::pins::{NEAR, crossed};
 use super::ring::{Ring, Side};
+use super::start;
 use num::{Error, Result, Vec3};
 
 /// Heights along an edge that differ by less than this part of the whole are one.
@@ -55,14 +56,18 @@ pub(super) fn uneven(sections: &[&Faced], number: usize) -> Result<Vec<Vec<f64>>
     let spokes = |i: usize, starts: &[f64]| -> Vec<Vec3> {
         starts[..count].iter().map(|&at| ring(i).place_at(at, Side::Ahead).0 - sections[i].middles[number]).collect()
     };
-    let follow = |i: usize, from: usize, before: &[Vec3]| -> (Vec<f64>, Vec<Vec3>) {
+    let follow = |i: usize, from: usize, there: &[f64]| -> Vec<f64> {
+        if corners[i].is_empty() {
+            let length = ring(i).length;
+            let parts: Vec<f64> = shares[..=count].windows(2).map(|share| share[1] - share[0]).collect();
+            let mut before = start::spokes(ring(from), sections[from].middles[number], there, &parts);
+            before.iter_mut().for_each(|spoke| spoke.out = sections[from].carry(sections[i], spoke.out));
+            let (first, _) = start::least_twist(&before, ring(i), sections[i].middles[number], sections[i].normal);
+            return whole(shares[..count].iter().map(|share| first + share * length).collect(), i);
+        }
+        let before = spokes(from, there);
         let carried: Vec<Vec3> = before.iter().map(|v| sections[from].carry(sections[i], *v)).collect();
         let (own, length, middle) = (&corners[i], ring(i).length, sections[i].middles[number]);
-        if own.is_empty() {
-            let first = ring(i).towards(middle, carried[0]).rem_euclid(length);
-            let first = if first.min(length - first) < 1e-6 * length { 0.0 } else { first };
-            return (whole(shares[..count].iter().map(|share| first + share * length).collect(), i), carried);
-        }
         let mut best = (f64::INFINITY, Vec::new());
         for turn in 0..count {
             let behind: Vec<f64> = shares[turn..=turn + count].iter().map(|share| share - shares[turn]).collect();
@@ -76,19 +81,14 @@ pub(super) fn uneven(sections: &[&Faced], number: usize) -> Result<Vec<Vec<f64>>
                 best = (cost, (0..count).map(at).collect());
             }
         }
-        let starts = whole(best.1, i);
-        let spokes = spokes(i, &starts);
-        (starts, spokes)
+        whole(best.1, i)
     };
-    let leading_spokes = spokes(leader, &leading);
     result[leader] = leading;
-    let mut before = leading_spokes.clone();
     for i in (0..leader).rev() {
-        (result[i], before) = follow(i, i + 1, &before);
+        result[i] = follow(i, i + 1, &result[i + 1]);
     }
-    before = leading_spokes;
     for i in leader + 1..sections.len() {
-        (result[i], before) = follow(i, i - 1, &before);
+        result[i] = follow(i, i - 1, &result[i - 1]);
     }
     Ok(result)
 }

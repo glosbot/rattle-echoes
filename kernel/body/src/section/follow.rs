@@ -252,34 +252,48 @@ impl Track<'_> {
 /// otherwise a spline of degree 3 at most 1e-6 mm beside it. The function has to be smooth between the two, and right to
 /// about 1e-11 mm. `None` where it has no value, and where the curve cannot be followed, as at a kink.
 pub fn by_parameter(at: &dyn Fn(f64) -> Option<Vec3>, start: f64, end: f64) -> Option<Segment> {
-    // Differences over this part of the range, right to its fourth power
-    let h = (end - start) * 1e-3;
-    let place = |t: f64| -> Option<Place> {
-        let point = at(t)?;
-        let inwards = |h: f64| -> Option<Vec3> {
-            let [a, b, c, d] = [at(t + h)?, at(t + 2.0 * h)?, at(t + 3.0 * h)?, at(t + 4.0 * h)?];
-            Some((point * -25.0 + a * 48.0 - b * 36.0 + c * 16.0 - d * 3.0) / (12.0 * h))
-        };
-        let share = (t - start) / (end - start);
-        let way = if share < 0.0025 {
-            inwards(h)?
-        } else if share > 0.9975 {
-            inwards(-h)?
-        } else {
-            let [a, b, c, d] = [at(t - 2.0 * h)?, at(t - h)?, at(t + h)?, at(t + 2.0 * h)?];
-            (a - d + (c - b) * 8.0) / (12.0 * h)
-        };
-        Some(Place { point, way })
-    };
-    let first = 4;
-    let stop = |i: usize| if i == first { end } else { start + (end - start) * i as f64 / first as f64 };
-    let mut nodes = Vec::with_capacity(first + 1);
-    for i in 0..=first {
-        nodes.push((stop(i), place(stop(i))?));
+    by_parts(at, &[start, end])
+}
+
+/// The same for a function that is smooth only between neighbouring `stops`, as one that follows a spline: at its knots
+/// the direction goes on, but the bend can jump. The first and the last stop are the ends. Followed across such places the
+/// curve would get hundreds of tiny pieces there, because its direction cannot be measured well.
+pub fn by_parts(at: &dyn Fn(f64) -> Option<Vec3>, stops: &[f64]) -> Option<Segment> {
+    if !stops.iter().all(|t| t.is_finite()) {
+        return None;
     }
+    let at = &|t: f64| at(t).filter(|p| p.is_finite());
     let (mut steps, mut seen) = (Vec::new(), Vec::new());
-    for pair in nodes.windows(2) {
-        halved(at, &place, [pair[0], pair[1]], HALVINGS, &mut steps, &mut seen)?;
+    let first = if stops.len() == 2 { 4 } else { 1 };
+    for ends in stops.windows(2) {
+        let (start, end) = (ends[0], ends[1]);
+        // Differences over this part of the range, right to its fourth power
+        let h = (end - start) * 1e-3;
+        let place = |t: f64| -> Option<Place> {
+            let point = at(t)?;
+            let inwards = |h: f64| -> Option<Vec3> {
+                let [a, b, c, d] = [at(t + h)?, at(t + 2.0 * h)?, at(t + 3.0 * h)?, at(t + 4.0 * h)?];
+                Some((point * -25.0 + a * 48.0 - b * 36.0 + c * 16.0 - d * 3.0) / (12.0 * h))
+            };
+            let share = (t - start) / (end - start);
+            let way = if share < 0.0025 {
+                inwards(h)?
+            } else if share > 0.9975 {
+                inwards(-h)?
+            } else {
+                let [a, b, c, d] = [at(t - 2.0 * h)?, at(t - h)?, at(t + h)?, at(t + 2.0 * h)?];
+                (a - d + (c - b) * 8.0) / (12.0 * h)
+            };
+            Some(Place { point, way })
+        };
+        let stop = |i: usize| if i == first { end } else { start + (end - start) * i as f64 / first as f64 };
+        let mut nodes = Vec::with_capacity(first + 1);
+        for i in 0..=first {
+            nodes.push((stop(i), place(stop(i))?));
+        }
+        for pair in nodes.windows(2) {
+            halved(at, &place, [pair[0], pair[1]], HALVINGS, &mut steps, &mut seen)?;
+        }
     }
     let is_ring = (steps.first()?.ends[0] - steps.last()?.ends[1]).length() <= LIMIT;
     let found = if is_ring { ring(&steps, &seen) } else { named(&steps, &seen) };

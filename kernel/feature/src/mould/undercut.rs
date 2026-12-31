@@ -3,7 +3,7 @@
 
 //! What keeps a part in a mould of two halves.
 
-use crate::checks::finite;
+use crate::checks::{finite, known};
 use body::measure::{Patch, bounds};
 use body::{Body, Shapes, Topology};
 use geom::{DISTANCE, Frame};
@@ -31,6 +31,7 @@ pub struct Undercut {
 /// widest place of the triangles. An undercut that is less than about 0.002 mm deep or wide is left out, because the triangles themselves have such ones; on a body of less than 20 mm the limit
 /// is a ten-thousandth of its size.
 pub fn undercuts(shapes: &Shapes, body: &Body, topology: &Topology, pull: Vec3) -> Result<Vec<Undercut>> {
+    known(shapes, Some(body), Some(topology))?;
     let frame = pull.unit().filter(|pull| finite(*pull)).and_then(|pull| Frame::around(Vec3::ZERO, pull));
     let frame = frame.ok_or_else(|| Error::refused("undercuts need a pull with a direction"))?;
     if !body.solid {

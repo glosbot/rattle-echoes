@@ -6,7 +6,7 @@
 use super::slope::{Slope, slopes};
 use super::split::{Cut, outlines, split_along};
 use super::undercut::undercuts;
-use crate::checks::missing;
+use crate::checks::{known, missing};
 use body::measure::Patch;
 use body::{Body, Edge, Shapes, Topology, lines, topology};
 use geom::{Curve, Segment, Surface};
@@ -14,6 +14,9 @@ use num::{Error, Result, Vec3};
 
 /// Below this sine a face stands along the pull. The dividing line of a face lies better than that.
 const UPRIGHT: f64 = 1e-6;
+
+/// Places this far apart along the pull, or from an edge, are level with each other, or on it, in millimetres.
+const LEVEL: f64 = 1e-6;
 
 /// A part whose faces are given to the two halves of a mould.
 #[derive(Clone, Debug)]
@@ -44,13 +47,15 @@ pub struct PartingLine {
 ///
 /// Faces that look along the pull belong to the front half, faces that look against it to the back half, and a face that does
 /// both is divided along its silhouette. A wall that stands along the pull goes where it has to: to the back below a ledge,
-/// to the front above a floor. A flat wall that lies between faces of both kinds without an upright edge, like the end of a
-/// round bar that lies on its side, is divided by a straight line. Any other wall that either half could form goes to the
-/// front, or to the back with `behind`.
+/// to the front above a floor. A flat wall on whose border the faces change from one kind to the other is divided by
+/// straight lines between these places: the end of a round bar that lies on its side into two half discs, the step between
+/// two of its diameters into two half rings. With more than two such places they have to lie at one height along the pull.
+/// Any other wall that either half could form goes to the front, or to the back with `behind`.
 ///
 /// A part with an undercut is refused. Missing: an upright wall of which one end needs the front half and the other end the
-/// back half, lines that touch in a corner, and what `split_silhouette` cannot divide.
+/// back half and which is not divided as said, lines that touch in a corner, and what `split_silhouette` cannot divide.
 pub fn parting(shapes: &mut Shapes, body: &Body, topology: &Topology, pull: Vec3, behind: bool) -> Result<Parting> {
+    known(shapes, Some(body), Some(topology))?;
     let slope = slopes(shapes, body, topology, pull)?;
     let pull = pull.unit().ok_or_else(|| Error::refused("a mould needs a pull with a direction"))?;
     let both = |face: &u32| slope[*face as usize].least < -UPRIGHT && slope[*face as usize].most > UPRIGHT;
@@ -64,22 +69,27 @@ pub fn parting(shapes: &mut Shapes, body: &Body, topology: &Topology, pull: Vec3
         return Err(Error::refused(format!("the part does not come out: at {place} is an undercut of {gap:.3} mm")));
     }
     let mut sides = looks(shapes, &body, &faces, pull)?;
-    upright(shapes, &body, &faces, pull, &mut sides)?;
+    // The walls that both halves have to form, as far as they are not divided yet
+    let mut torn = upright(shapes, &body, &faces, pull, &mut sides)?;
     let across = middles(shapes, &body, &faces, pull, &sides)?;
     if !across.is_empty() {
         // All lines at once: the faces that are divided already would grow together again
         let mut cuts = outlines(shapes, topology, &divided, pull)?;
-        for line in &across {
+        for lines in &across {
+            let line = &lines[0];
             let (start, way) = (line.start_point(), line.end_point() - line.start_point());
             // Above the line as seen in the wall
             let up = (pull - way * (way.dot(pull) / way.dot(way))).unit().unwrap_or(pull);
             let face = wall_at(shapes, part, start + way / 2.0)?;
-            cuts.push(Cut { face, lines: vec![line.clone()], side: Box::new(move |p| (p - start).dot(up)) });
+            cuts.push(Cut { face, lines: lines.clone(), side: Box::new(move |p| (p - start).dot(up)) });
         }
         (body, faces) = redone(shapes, part, cuts)?;
         sides = looks(shapes, &body, &faces, pull)?;
-        halve(shapes, &body, &faces, pull, &across, &mut sides)?;
-        upright(shapes, &body, &faces, pull, &mut sides)?;
+        halve(shapes, &body, &faces, pull, &across.concat(), &mut sides)?;
+        torn = upright(shapes, &body, &faces, pull, &mut sides)?;
+    }
+    if !torn.is_empty() {
+        return Err(missing("a wall along the pull that both halves of a mould have to form"));
     }
     let front: Vec<bool> = sides.into_iter().map(|side| side.unwrap_or(!behind)).collect();
     let lines = rings(shapes, &body, &faces, pull, &front)?;
@@ -105,7 +115,7 @@ fn wall_at(shapes: &Shapes, (body, faces): (&Body, &Topology), place: Vec3) -> R
     for (number, face) in faces.faces.iter().enumerate() {
         let Surface::Plane { frame } = &shapes.surfaces[face.surface as usize] else { continue };
         let local = frame.local(place);
-        if local.z.abs() < 1e-6 && Patch::new(shapes, &body.mesh, faces, number)?.has(local.x, local.y) {
+        if local.z.abs() < LEVEL && Patch::new(shapes, &body.mesh, faces, number)?.has(local.x, local.y) {
             return Ok(number);
         }
     }
@@ -124,51 +134,69 @@ fn looks(shapes: &Shapes, body: &Body, topology: &Topology, pull: Vec3) -> Resul
     slopes(shapes, body, topology, pull)?.iter().map(side).collect()
 }
 
-/// The lines that divide flat walls between front and back: from one corner where the faces beside them change to the other.
+/// The lines that divide flat walls between front and back, those of one wall together: straight from one place where the
+/// faces beside it change to the next one.
 fn middles(
     shapes: &Shapes,
     body: &Body,
     topology: &Topology,
     pull: Vec3,
     sides: &[Option<bool>],
-) -> Result<Vec<Segment>> {
+) -> Result<Vec<Vec<Segment>>> {
     let mut found = Vec::new();
     for wall in (0..sides.len()).filter(|wall| sides[*wall].is_none()) {
         let face = &topology.faces[wall];
-        let flat = matches!(shapes.surfaces[face.surface as usize], Surface::Plane { .. });
-        let Some(border) = face.loops.iter().find(|border| border.outer).filter(|_| flat) else { continue };
+        let Surface::Plane { frame } = &shapes.surfaces[face.surface as usize] else { continue };
+        let Some(level) = frame.z.cross(pull).unit() else { continue };
+        let Some(mut ends) = changes(topology, wall, sides) else { continue };
+        ends.sort_by(|a, b| a.dot(level).total_cmp(&b.dot(level)));
+        // With more than two places nobody could say which belong together unless they lie level
+        if ends.len() > 2 && ends.iter().any(|end| (*end - ends[0]).dot(pull).abs() > LEVEL) {
+            continue;
+        }
+        let patch = Patch::new(shapes, &body.mesh, topology, wall)?;
+        let mut lines = Vec::new();
+        for pair in ends.windows(2) {
+            let (origin, way) = (pair[0], pair[1] - pair[0]);
+            let Some(direction) = way.unit().filter(|way| way.dot(pull).abs() < 0.999) else { continue };
+            let has = |i: u32| {
+                let p = origin + way * (f64::from(i) / 16.0);
+                let foot = patch.surface().nearest(p);
+                // Not along an edge, which is a line between front and back already
+                let on = |edge: &(u32, bool)| {
+                    let curve = &topology.edges[edge.0 as usize].curve;
+                    (curve.curve.point(curve.nearest(p)) - p).length() < LEVEL
+                };
+                patch.has(foot.u, foot.v) && !face.loops.iter().flat_map(|border| &border.edges).any(on)
+            };
+            // Not across a hole or outside of the wall
+            if (1..16).all(has) {
+                lines.push(Segment { curve: Curve::Line { origin, direction }, start: 0.0, end: way.length() });
+            }
+        }
+        if !lines.is_empty() {
+            found.push(lines);
+        }
+    }
+    Ok(found)
+}
+
+/// The corners of a wall where the face beside it changes between front and back. None if a face beside it is neither.
+fn changes(topology: &Topology, wall: usize, sides: &[Option<bool>]) -> Option<Vec<Vec3>> {
+    let mut found = Vec::new();
+    for border in &topology.faces[wall].loops {
         let beside = |(edge, _): &(u32, bool)| {
             let other = topology.edges[*edge as usize].faces.iter().find(|face| **face as usize != wall)?;
             sides[*other as usize]
         };
-        let Some(kinds) = border.edges.iter().map(beside).collect::<Option<Vec<bool>>>() else { continue };
-        let count = kinds.len();
-        let changes: Vec<usize> = (0..count).filter(|i| kinds[*i] != kinds[(i + 1) % count]).collect();
-        let [one, two] = changes[..] else { continue };
-        let end = |i: usize| {
+        let kinds = border.edges.iter().map(beside).collect::<Option<Vec<bool>>>()?;
+        for i in (0..kinds.len()).filter(|i| kinds[*i] != kinds[(i + 1) % kinds.len()]) {
             let (edge, backwards) = border.edges[i];
             let curve = &topology.edges[edge as usize].curve;
-            if backwards { curve.start_point() } else { curve.end_point() }
-        };
-        let (origin, way) = (end(one), end(two) - end(one));
-        let Some(direction) = way.unit().filter(|way| way.dot(pull).abs() < 0.999) else { continue };
-        let line = Segment { curve: Curve::Line { origin, direction }, start: 0.0, end: way.length() };
-        let patch = Patch::new(shapes, &body.mesh, topology, wall)?;
-        let has = |i: u32| {
-            let p = origin + way * (f64::from(i) / 16.0);
-            let foot = patch.surface().nearest(p);
-            // Not along an edge, which is a line between front and back already
-            let on = |edge: &(u32, bool)| {
-                let curve = &topology.edges[edge.0 as usize].curve;
-                (curve.curve.point(curve.nearest(p)) - p).length() < 1e-6
-            };
-            patch.has(foot.u, foot.v) && !border.edges.iter().any(on)
-        };
-        if (1..16).all(has) {
-            found.push(line);
+            found.push(if backwards { curve.start_point() } else { curve.end_point() });
         }
     }
-    Ok(found)
+    Some(found)
 }
 
 /// Gives the parts of divided walls to their halves: what lies above its line to the front.
@@ -186,14 +214,21 @@ fn halve(
             let straight = matches!(edge.curve.curve, Curve::Line { .. });
             straight && (edge.curve.curve.point(edge.curve.nearest(middle)) - middle).length() < 1e-6
         };
-        for edge in topology.edges.iter().filter(on) {
-            for wall in
-                edge.faces.iter().map(|face| *face as usize).filter(|face| topology.faces[*face].loops.len() == 1)
-            {
+        for (number, edge) in (0u32..).zip(&topology.edges).filter(|(_, edge)| on(edge)) {
+            for wall in edge.faces.iter().map(|face| *face as usize) {
                 let patch = Patch::new(shapes, &body.mesh, topology, wall)?;
-                let above = topology.faces[wall].centre - middle;
-                if sides[wall].is_none() && matches!(patch.surface(), Surface::Plane { .. }) {
-                    sides[wall] = Some(above.dot(pull) > 0.0);
+                if !matches!(patch.surface(), Surface::Plane { .. }) {
+                    continue;
+                }
+                let walked = topology.faces[wall].loops.iter().flat_map(|border| &border.edges);
+                for (_, backwards) in walked.filter(|(other, _)| *other == number) {
+                    let Some(into) = into(&patch, edge, *backwards, 0.5, pull) else { continue };
+                    let front = into > 0.0;
+                    // A part that the lines have not cut off reaches to both sides
+                    if sides[wall].is_some_and(|known| known != front) {
+                        return Err(missing("a wall along the pull that both halves of a mould have to form"));
+                    }
+                    sides[wall] = Some(front);
                 }
             }
         }
@@ -201,9 +236,24 @@ fn halve(
     Ok(())
 }
 
+/// How far into a face the pull leads at a place of one of its edges, from -1 to 1.
+fn into(patch: &Patch, edge: &Edge, backwards: bool, share: f64, pull: Vec3) -> Option<f64> {
+    let at = |share: f64| edge.curve.curve.point(edge.curve.start + (edge.curve.end - edge.curve.start) * share);
+    let way = (at(share + 1e-4) - at(share - 1e-4)).unit()?;
+    let normal = patch.normal_at(at(share))?;
+    // The face lies on the left of the way
+    Some(normal.cross(if backwards { -way } else { way }).dot(pull))
+}
+
 /// The walls that only one half can form: whatever touches their upper end from outside, looks down, or touches their lower
-/// end and looks up.
-fn upright(shapes: &Shapes, body: &Body, topology: &Topology, pull: Vec3, sides: &mut [Option<bool>]) -> Result<()> {
+/// end and looks up. Gives those that would belong to both halves, and leaves them to neither.
+fn upright(
+    shapes: &Shapes,
+    body: &Body,
+    topology: &Topology,
+    pull: Vec3,
+    sides: &mut [Option<bool>],
+) -> Result<Vec<usize>> {
     // Wall, the face beside it, and whether that one is at the upper end
     let mut beside: Vec<(usize, usize, bool)> = Vec::new();
     for wall in (0..sides.len()).filter(|face| sides[*face].is_none()) {
@@ -212,35 +262,36 @@ fn upright(shapes: &Shapes, body: &Body, topology: &Topology, pull: Vec3, sides:
             let edge = &topology.edges[*number as usize];
             let Some(other) = edge.faces.iter().find(|face| **face as usize != wall) else { continue };
             for share in [0.25, 0.5, 0.75] {
-                let at =
-                    |share: f64| edge.curve.curve.point(edge.curve.start + (edge.curve.end - edge.curve.start) * share);
-                let way = (at(share + 1e-4) - at(share - 1e-4)).unit();
-                let (Some(way), Some(normal)) = (way, patch.normal_at(at(share))) else { continue };
-                // The wall lies on the left of the way
-                let into = normal.cross(if *backwards { -way } else { way }).dot(pull);
-                if into.abs() > 1e-3 {
+                let into = into(&patch, edge, *backwards, share, pull);
+                if let Some(into) = into.filter(|into| into.abs() > 1e-3) {
                     beside.push((wall, *other as usize, into < 0.0));
                 }
             }
         }
     }
+    let before = sides.to_vec();
+    let mut torn = Vec::new();
+    // Each new torn wall starts it over, so it ends after as many rounds as there are walls
     loop {
         let mut changed = false;
         for (wall, other, above) in &beside {
             let Some(front) = sides[*other] else { continue };
-            if front == *above {
+            if front == *above || torn.contains(wall) {
                 continue;
             }
             match sides[*wall] {
                 None => (sides[*wall], changed) = (Some(front), true),
                 Some(known) if known != front => {
-                    return Err(missing("a wall along the pull that both halves of a mould have to form"));
+                    torn.push(*wall);
+                    sides.copy_from_slice(&before);
+                    changed = true;
+                    break;
                 }
                 _ => {}
             }
         }
         if !changed {
-            return Ok(());
+            return Ok(torn);
         }
     }
 }

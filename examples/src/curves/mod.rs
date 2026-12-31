@@ -4,6 +4,7 @@
 //! Curves and surfaces themselves. The examples lie in the folders of the operations.
 
 mod approximate;
+mod best_plane;
 mod crossing;
 mod curve_crossing;
 mod curve_cut;
@@ -28,13 +29,13 @@ pub(crate) const GROUP: Group = Group {
             id: "best_plane",
             folder: "best_plane",
             name: "Plane and middle line of given things",
-            about: "",
-            built: &[],
-            missing: &[
+            about: best_plane::ABOUT,
+            built: &[
                 "plane that lies best between many points; the plane in which some edges lie",
                 "middle line of a body that looks like a pipe",
             ],
-            examples: &[],
+            missing: &[],
+            examples: best_plane::EXAMPLES,
         },
         Operation {
             id: "nurbs_edit",
@@ -47,8 +48,9 @@ pub(crate) const GROUP: Group = Group {
                 "take knots out, lower the degree, within a tolerance",
                 "several curves into one",
                 "into Bezier pieces and back",
+                "periodic curves and surfaces as such",
             ],
-            missing: &["periodic curves and surfaces as such"],
+            missing: &[],
             examples: nurbs_edit::EXAMPLES,
         },
         Operation {
@@ -59,8 +61,9 @@ pub(crate) const GROUP: Group = Group {
             built: &[
                 "curve near many points, within a tolerance",
                 "curve or surface with fewer points, within a tolerance",
+                "smoothest curve with given ends",
             ],
-            missing: &["smoothest curve with given ends"],
+            missing: &[],
             examples: approximate::EXAMPLES,
         },
         Operation {
@@ -68,11 +71,12 @@ pub(crate) const GROUP: Group = Group {
             folder: "recognise",
             name: "Recognise simple shapes",
             about: recognise::ABOUT,
-            built: &["two descriptions of one surface"],
-            missing: &[
+            built: &[
+                "two descriptions of one surface",
                 "a NURBS curve that is a line, circle or ellipse",
                 "a NURBS surface that is a plane, cylinder, cone, ball or ring",
             ],
+            missing: &[],
             examples: recognise::EXAMPLES,
         },
         Operation {

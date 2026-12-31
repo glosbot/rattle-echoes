@@ -170,9 +170,8 @@ fn patterns_places() {
     compare("patterns_places");
 }
 
-/// As the judges see it, unchanged; it fails.
+/// Bodies that touch themselves in a line. The judges have one edge there with four faces; `ours.rs` counts it so too.
 #[test]
-#[ignore = "open: the judges cut an edge where another solid of the same body touches a part of it, the kernel does not"]
 fn patterns_open_places() {
     compare("patterns_open_places");
 }

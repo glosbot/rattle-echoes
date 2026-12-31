@@ -8,6 +8,7 @@ mod butterfly;
 mod butterfly_sketch;
 mod cam_followers;
 mod cam_followers_sketch;
+mod chute_rib;
 mod rose_window;
 mod rose_window_sketch;
 mod tube_rack;
@@ -26,8 +27,14 @@ pub(super) const ABOUT: &str = "Holds curves to one another by rules: ends meet,
                                 side mirrors the other, copies keep step. The solver moves a rough drawing until every \
                                 rule holds.";
 
-pub(super) const EXAMPLES: &[Example] =
-    &[belt_drive::EXAMPLE, butterfly::EXAMPLE, tube_rack::EXAMPLE, rose_window::EXAMPLE, cam_followers::EXAMPLE];
+pub(super) const EXAMPLES: &[Example] = &[
+    belt_drive::EXAMPLE,
+    butterfly::EXAMPLE,
+    tube_rack::EXAMPLE,
+    rose_window::EXAMPLE,
+    cam_followers::EXAMPLE,
+    chute_rib::EXAMPLE,
+];
 
 fn flat(at: Vec2) -> Vec3 {
     Vec3::new(at.x, at.y, 0.0)

@@ -1,0 +1,38 @@
+DBRep_DrawableShape
+
+CASCADE Topology V3, (c) Open Cascade
+Locations 0
+Curve2ds 0
+Curves 1
+9 1.5
+0 0 1 
+6 0 3 0 0 0  3 4 0  7 4 0  10 1 0  
+Polygon3D 0
+PolygonOnTriangulations 0
+Surfaces 0
+Triangulations 0
+
+TShapes 3
+Ve
+1e-07
+1.2 -0.9 0
+0 0
+
+0101101
+*
+Ve
+1e-07
+8.93933982822018 -0.0606601717798212 0
+0 0
+
+0101101
+*
+Ed
+ 1e-07 1 1 0
+1  1 0 0 1
+0
+
+1101000
++3 0 -2 0 *
+
++1 0 

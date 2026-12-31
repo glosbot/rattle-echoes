@@ -16,7 +16,7 @@ OK    wire_projection_lantern | Lamp point | result solid, 1150.346510 mm3, 530.
 OK    wire_projection_lantern | Drawing | mark solid, 194.736220 mm3, 794.652845 mm2, 31 faces, 20 edges
 OK    wire_projection_lantern | Pane | result solid, 9744.475642 mm3, 7732.000836 mm2, 17 faces, 39 edges
 OK    wire_projection_lantern | Star on the ball | result solid, 771.204939 mm3, 1292.654968 mm2, 30 faces, 20 edges
-OK    wire_projection_lantern | Ring on the wall | result solid, 2507.524926 mm3, 3857.730674 mm2, 2 faces, 0 edges
+OK    wire_projection_lantern | Ring on the wall | result solid, 2507.525031 mm3, 3857.730854 mm2, 2 faces, 0 edges
 OK    wire_projection_lantern | Rays | mark solid, 438.483372 mm3, 3511.401269 mm2, 27 faces, 18 edges
 NOTE  wire_projection_lantern | Largest distance of the star from the drawing, seen from the lamp point 0.000000 mm, expected 0.000000
 NOTE  wire_projection_lantern | Length of the ring on the wall 432.342390 mm, expected 432.342390
@@ -24,14 +24,14 @@ NOTE  wire_projection_lantern | Curves on the far side of the ball 10.000000
 NOTE  wire_projection_lantern | Curves behind the face of the wall 1.000000 
 OK    wire_projection_bottle | Bottle | result solid, 420057.210353 mm3, 32689.501432 mm2, 7 faces, 6 edges
 OK    wire_projection_bottle | Cap | result solid, 15541.589498 mm3, 4446.036215 mm2, 41 faces, 111 edges
-OK    wire_projection_bottle | Drawings | mark solid, 257.054061 mm3, 1285.270117 mm2, 3 faces, 0 edges
-OK    wire_projection_bottle | Band on the wall | result solid, 677.863866 mm3, 1355.727486 mm2, 1 faces, 0 edges
-OK    wire_projection_bottle | Label on the wall | result solid, 464.789047 mm3, 929.578084 mm2, 2 faces, 0 edges
+OK    wire_projection_bottle | Drawings | mark solid, 257.053998 mm3, 1285.270010 mm2, 3 faces, 0 edges
+OK    wire_projection_bottle | Band on the wall | result solid, 677.863549 mm3, 1355.727191 mm2, 1 faces, 0 edges
+OK    wire_projection_bottle | Label on the wall | result solid, 464.789043 mm3, 929.578107 mm2, 2 faces, 0 edges
 OK    wire_projection_bottle | Way square to the wall | mark solid, 79.805320 mm3, 804.085059 mm2, 72 faces, 48 edges
 NOTE  wire_projection_bottle | Largest distance of a moved drawing point from the thrown curves 0.000000 mm, expected 0.000000
 NOTE  wire_projection_bottle | Largest distance of the thrown curves from the wall 0.000000 mm, expected 0.000000
 NOTE  wire_projection_bottle | Length of the band 215.770689 mm
 NOTE  wire_projection_bottle | Length of the label rings 147.946945 mm
-EQUAL   wire_projection_bottle | 5 solids, 436741.453710 mm3, 39420.843358 mm2 | measured in pieces; whole faces gave 436741.240315 mm3, 39420.357585 mm2
+EQUAL   wire_projection_bottle | 5 solids, 436741.452849 mm3, 39420.842883 mm2
 EQUAL   wire_projection_car | 37 solids, 387733.341009 mm3, 59989.091756 mm2
-EQUAL   wire_projection_lantern | 17 solids, 769387.583445 mm3, 163573.486408 mm2
+EQUAL   wire_projection_lantern | 17 solids, 769387.583682 mm3, 163573.486688 mm2

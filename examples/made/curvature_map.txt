@@ -1,0 +1,40 @@
+OK    curvature_map_housing | Cover | result solid, 36853.555834 mm3, 29788.267422 mm2, 55 faces, 112 edges
+OK    curvature_map_housing | Leaves with the upper half | result surface, 0.000000 mm3, 13936.387827 mm2, 9 faces, 40 edges
+OK    curvature_map_housing | Leaves with the lower half | result surface, 0.000000 mm3, 13851.296372 mm2, 24 faces, 104 edges
+OK    curvature_map_housing | Leans too little | result surface, 0.000000 mm3, 1643.681276 mm2, 6 faces, 12 edges
+OK    curvature_map_housing | Is held fast | result surface, 0.000000 mm3, 356.901945 mm2, 20 faces, 88 edges
+NOTE  curvature_map_housing | Smallest angle of a wall 0.000000 deg, expected 0.000000
+OK    curvature_map_elbow | Core | tool solid, 77529.219464 mm3, 11750.945956 mm2, 5 faces, 4 edges
+OK    curvature_map_elbow | Too thin | result surface, 0.000000 mm3, 4652.778408 mm2, 2 faces, 132 edges
+OK    curvature_map_elbow | Close to it | result surface, 0.000000 mm3, 4067.497602 mm2, 4 faces, 26 edges
+OK    curvature_map_elbow | Thick enough | result surface, 0.000000 mm3, 8781.670000 mm2, 2 faces, 142 edges
+OK    curvature_map_elbow | Flanges, not measured | result surface, 0.000000 mm3, 26517.163740 mm2, 88 faces, 344 edges
+OK    curvature_map_elbow | The thinnest place | mark solid, 184.972954 mm3, 261.959251 mm2, 4 faces, 3 edges
+OK    curvature_map_elbow | Elbow, cut open | result solid, 68965.798600 mm3, 22559.283035 mm2, 11 faces, 15 edges
+OK    curvature_map_elbow | Both ends of the thinnest wall | tool solid, 1.809557 mm3, 9.047787 mm2, 2 faces, 0 edges
+NOTE  curvature_map_elbow | Thinnest wall 3.500000 mm, expected 3.500000
+NOTE  curvature_map_elbow | Part of the pipe that is too thin 26.465899 %
+OK    curvature_map_speakers | Box with sharp edges | before solid, 311040.000000 mm3, 28368.000000 mm2, 6 faces, 12 edges
+OK    curvature_map_speakers | Dark stripes, plain | result surface, 0.000000 mm3, 16737.810434 mm2, 114 faces, 461 edges
+OK    curvature_map_speakers | Bright stripes, plain | result surface, 0.000000 mm3, 9876.436622 mm2, 106 faces, 441 edges
+OK    curvature_map_speakers | Borders where the bend jumps, plain | result solid, 488.580490 mm3, 2181.647606 mm2, 24 faces, 16 edges
+OK    curvature_map_speakers | Speaker, plain | before solid, 297335.545141 mm3, 26614.247056 mm2, 14 faces, 28 edges
+OK    curvature_map_speakers | Dark stripes, smooth | result surface, 0.000000 mm3, 14942.479145 mm2, 114 faces, 468 edges
+OK    curvature_map_speakers | Bright stripes, smooth | result surface, 0.000000 mm3, 11727.300466 mm2, 106 faces, 434 edges
+OK    curvature_map_speakers | Borders where the bend goes on, smooth | result solid, 488.580490 mm3, 2181.647606 mm2, 24 faces, 16 edges
+OK    curvature_map_speakers | Speaker, smooth | before solid, 297438.602583 mm3, 26669.779018 mm2, 14 faces, 28 edges
+NOTE  curvature_map_speakers | Jump of the bend, plain 0.083333 1/mm, expected 0.083333
+NOTE  curvature_map_speakers | Jump of the bend, smooth 0.000000 1/mm, expected 0.000000
+OK    curvature_map_knob_mould | Knob | tool solid, 63584.694066 mm3, 9503.448285 mm2, 3 faces, 2 edges
+OK    curvature_map_knob_mould | Bowl | result surface, 0.000000 mm3, 3289.088494 mm2, 1 faces, 2 edges
+OK    curvature_map_knob_mould | Flat or rolled | result surface, 0.000000 mm3, 16491.050513 mm2, 6 faces, 30 edges
+OK    curvature_map_knob_mould | Saddle | result surface, 0.000000 mm3, 895.578175 mm2, 1 faces, 4 edges
+OK    curvature_map_knob_mould | The cutter gets there | result surface, 0.000000 mm3, 15349.555705 mm2, 8 faces, 36 edges
+OK    curvature_map_knob_mould | A smaller one is needed | result surface, 0.000000 mm3, 5326.161477 mm2, 2 faces, 8 edges
+OK    curvature_map_knob_mould | Ball mill | result solid, 29370.618819 mm3, 5517.422098 mm2, 3 faces, 2 edges
+OK    curvature_map_knob_mould | Mould, whole | result solid, 129444.971659 mm3, 20675.717182 mm2, 8 faces, 18 edges
+NOTE  curvature_map_knob_mould | Smallest hollow radius 10.000000 mm
+EQUAL   curvature_map_elbow | 1 solids, 68965.798601 mm3, 22559.283032 mm2
+EQUAL   curvature_map_housing | 1 solids, 36853.555835 mm3, 29788.267421 mm2
+EQUAL   curvature_map_knob_mould | 2 solids, 158815.572569 mm3, 26193.141952 mm2
+EQUAL   curvature_map_speakers | 16 solids, 977.160979 mm3, 4363.295205 mm2

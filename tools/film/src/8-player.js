@@ -7,7 +7,6 @@
   const $ = (id) => document.getElementById(id), root = document.documentElement;
   try {
     document.title = ABOUT.title;
-    if (parent !== window) root.dataset.framed = 'yes'; // in another page the controls stay in sight
     const it = await film();
     window.film = it;
     if (new URLSearchParams(location.search).has('render')) { root.dataset.ready = 'yes'; return; }
@@ -61,6 +60,11 @@
       requestAnimationFrame(tick);
     };
     it.show(t); root.dataset.ready = 'yes'; $('wait').remove();
+    const bar = $('bar');
+    let idle;
+    const wake = () => { bar.classList.remove('idle'); clearTimeout(idle); idle = setTimeout(() => bar.classList.add('idle'), 2000); };
+    for (const event of ['pointermove', 'pointerdown', 'pointerup', 'pointercancel', 'wheel', 'keydown', 'focusin']) addEventListener(event, wake, { passive: true });
+    wake();
     requestAnimationFrame((now) => { before = now; tick(now); });
   } catch (error) {
     $('wait').textContent = `The film cannot start: ${error.message}`; root.dataset.failed = 'yes';

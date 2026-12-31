@@ -1,0 +1,27 @@
+OK    flange_enclosure | Base | result solid, 40495.293151 mm3, 56253.831243 mm2, 184 faces, 512 edges
+OK    flange_enclosure | Flat pattern of the base | result solid, 40397.322584 mm3, 56121.507361 mm2, 168 faces, 496 edges
+OK    flange_enclosure | Spacers | result solid, 923.628240 mm3, 835.663646 mm2, 12 faces, 8 edges
+OK    flange_enclosure | Circuit board | result solid, 13273.600000 mm3, 17200.000000 mm2, 6 faces, 12 edges
+OK    flange_enclosure | Chips | result solid, 4448.000000 mm3, 3168.000000 mm2, 18 faces, 36 edges
+OK    flange_enclosure | Capacitors | result solid, 1908.517537 mm3, 1229.933524 mm2, 9 faces, 6 edges
+OK    flange_enclosure | Lid | result solid, 26364.637152 mm3, 37291.474858 mm2, 126 faces, 340 edges
+NOTE  flange_enclosure | Volume of the folded base 40495.293151 mm³, expected 40495.293151
+OK    flange_tray | Section line | mark solid, 169.646003 mm3, 576.796411 mm2, 15 faces, 10 edges
+OK    flange_tray | Tray | result solid, 35585.367864 mm3, 49543.957994 mm2, 182 faces, 540 edges
+OK    flange_tray | Flat pattern | result solid, 35432.686461 mm3, 49338.686330 mm2, 166 faces, 492 edges
+OK    flange_tray | Red cable | result solid, 23524.245790 mm3, 8067.609934 mm2, 3 faces, 2 edges
+OK    flange_tray | Black cable | result solid, 23524.245790 mm3, 8067.609934 mm2, 3 faces, 2 edges
+OK    flange_tray | Blue cable | result solid, 23524.245790 mm3, 8067.609934 mm2, 3 faces, 2 edges
+OK    flange_tray | Yellow cable | result solid, 23524.245790 mm3, 8067.609934 mm2, 3 faces, 2 edges
+OK    flange_tray | Hangers | result solid, 26732.813487 mm3, 14512.070329 mm2, 24 faces, 32 edges
+NOTE  flange_tray | Volume of the tray before the slots 37837.035074 mm³, expected 37837.035074
+OK    flange_bracket | Bracket | result solid, 26205.663387 mm3, 22986.622460 mm2, 67 faces, 190 edges
+OK    flange_bracket | Flat pattern | result solid, 26129.087066 mm3, 22921.827112 mm2, 55 faces, 154 edges
+OK    flange_bracket | Motor | result solid, 67032.000000 mm3, 9912.000000 mm2, 6 faces, 12 edges
+OK    flange_bracket | Shaft | result solid, 520.326283 mm3, 455.530935 mm2, 3 faces, 2 edges
+OK    flange_bracket | Pulley | result solid, 2348.340509 mm3, 1192.234412 mm2, 4 faces, 4 edges
+OK    flange_bracket | Motor screws | result solid, 321.699088 mm3, 458.421200 mm2, 12 faces, 8 edges
+NOTE  flange_bracket | Volume before the motor holes 27346.140060 mm³, expected 27346.140060
+EQUAL   flange_bracket | 9 solids, 122557.116333 mm3, 57926.636119 mm2
+EQUAL   flange_enclosure | 14 solids, 127810.998665 mm3, 172100.410632 mm2
+EQUAL   flange_tray | 12 solids, 191847.850972 mm3, 145665.154392 mm2

@@ -21,7 +21,7 @@ OK    3mf_car_kit | Car: Cab | result solid, 35160.000000 mm3, 9680.713957 mm2, 
 OK    3mf_car_kit | Car: Wheel | result solid, 10134.257098 mm3, 5199.143010 mm2, 152 faces, 432 edges
 OK    3mf_car_kit | Car: Axle | result solid, 1248.000000 mm3, 1340.024673 mm2, 28 faces, 72 edges
 OK    3mf_car_kit | Car: painted hubs | result solid, 217.162646 mm3, 2944.865694 mm2, 152 faces, 432 edges
-NOTE  3mf_car_kit | Size of the file 3770.000000 bytes
+NOTE  3mf_car_kit | Size of the file 3796.000000 bytes
 NOTE  3mf_car_kit | Triangles in the file 352.000000 
 NOTE  3mf_car_kit | Objects in the file 4.000000 , expected 4.000000
 NOTE  3mf_car_kit | Places in the file 16.000000 , expected 16.000000
@@ -54,12 +54,23 @@ OK    3mf_jigsaw | Piece C3: top face | result solid, 526.336000 mm3, 2719.05944
 OK    3mf_jigsaw | Piece D3 | result solid, 10736.640000 mm3, 4772.674420 mm2, 26 faces, 72 edges
 OK    3mf_jigsaw | Piece D3: top face | result solid, 715.776000 mm3, 3658.466295 mm2, 26 faces, 72 edges
 OK    3mf_jigsaw | Tray | result solid, 92892.000000 mm3, 55824.000000 mm2, 11 faces, 24 edges
-NOTE  3mf_jigsaw | Size of the file 9203.000000 bytes
+NOTE  3mf_jigsaw | Size of the file 9488.000000 bytes
 NOTE  3mf_jigsaw | Triangles in the file 1532.000000 
 NOTE  3mf_jigsaw | Objects in the file 13.000000 , expected 13.000000
 NOTE  3mf_jigsaw | Volume of all pieces 115200.000000 mm³, expected 115200.000000
 NOTE  3mf_jigsaw | Painted area 19200.000000 mm², expected 19200.000000
 NOTE  3mf_jigsaw | Height of the loose piece in the file 28.000000 mm, expected 28.000000
+OK    3mf_climbing_dome | Bars | result solid, 72975089.928827 mm3, 7130116.071481 mm2, 195 faces, 130 edges
+OK    3mf_climbing_dome | Balls | result solid, 8068816.305999 mm3, 576344.021857 mm2, 26 faces, 0 edges
+OK    3mf_climbing_dome | Feet | result solid, 5367922.560000 mm3, 726412.928745 mm2, 60 faces, 120 edges
+OK    3mf_climbing_dome | panels, red | result solid, 9419933.202262 mm3, 1972477.667211 mm2, 20 faces, 36 edges
+OK    3mf_climbing_dome | panels, yellow | result solid, 7064941.319484 mm3, 1479358.148343 mm2, 15 faces, 27 edges
+OK    3mf_climbing_dome | panels, blue | result solid, 7064958.099303 mm3, 1479358.254457 mm2, 15 faces, 27 edges
+NOTE  3mf_climbing_dome | Objects in the file 12.000000 
+NOTE  3mf_climbing_dome | Bars 65.000000 
+NOTE  3mf_climbing_dome | Knots 26.000000 
+NOTE  3mf_climbing_dome | Triangles between the bars 40.000000 , expected 40.000000
 EQUAL   3mf_car_kit | 37 solids, 273765.985264 mm3, 141429.261022 mm2
+EQUAL   3mf_climbing_dome | 111 solids, 109961661.415877 mm3, 13364067.092094 mm2
 EQUAL   3mf_house_sign | 6 solids, 58733.831319 mm3, 38090.372878 mm2
 EQUAL   3mf_jigsaw | 25 solids, 215772.000000 mm3, 149151.472157 mm2

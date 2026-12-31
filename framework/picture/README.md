@@ -29,6 +29,7 @@ Lengths are in millimetres, angles in radians. A look comes from the crate `mate
 | Which triangle is seen: 16 places in each dot, the nearest one counts. Bands of 16 rows, so the memory does not grow with the height | [`raster.rs`](src/raster.rs) |
 | Which way the wall faces there: from the exact surface of the body. The triangles only say which surface it is and which side is outside | [`normal.rs`](src/normal.rs) |
 | Where faces meet: black lines 1.4 dots wide, as far as nothing opaque lies before them | [`line.rs`](src/line.rs) |
+| Bodies of thousands of small flat triangles, such as lattices and scans: no line between two of them that meet at less than 40 degrees, and none that ends after fewer than six edges; the light goes evenly over them | [`net.rs`](src/net.rs) |
 | The light around the scene, all of it formulas: what a matt or a rough wall gets is worked out, not gathered from samples, and has no grain. The light for matt walls goes with the eye, so a wall that faces it is equally bright from wherever one looks. What a wall mirrors stands still in space: an even floor and a dark sky with three soft lamps. The z axis points up | [`room.rs`](src/room.rs) |
 | What the look makes of it: its colour, metal, roughness, a clear coat, sheen, light of its own, and how much goes through on a way inside | [`paint.rs`](src/paint.rs) |
 | Darker inner corners and gaps: how much of a half ball on the wall lies behind what the eye sees, found on a copy of the picture with a quarter of its width and height | [`corners.rs`](src/corners.rs) |

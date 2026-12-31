@@ -1,0 +1,37 @@
+OK    tspline_jug | Skin of the turned cage | before surface, 0.000000 mm3, 42888.187285 mm2, 14 faces, 36 edges
+OK    tspline_jug | Cage | mark solid, 9693.020243 mm3, 31121.570425 mm2, 1956 faces, 2632 edges
+OK    tspline_jug | Jug | result solid, 210814.128685 mm3, 91106.013662 mm2, 30 faces, 69 edges
+OK    tspline_jug | Jug, cut open | result solid, 105407.064340 mm3, 50020.766785 mm2, 21 faces, 49 edges
+NOTE  tspline_jug | Faces of the cage 166.000000 
+NOTE  tspline_jug | Spline faces of the body 35.000000 
+NOTE  tspline_jug | Largest distance from the true surface 0.000185 mm
+OK    tspline_saddle | Half | result surface, 0.000000 mm3, 15615.747349 mm2, 1 faces, 1 edges
+OK    tspline_saddle | Cage of the half | mark solid, 2880.269519 mm3, 7321.624679 mm2, 291 faces, 418 edges
+OK    tspline_saddle | Cage | mark solid, 10236.161392 mm3, 26055.505554 mm2, 1032 faces, 1472 edges
+OK    tspline_saddle | Saddle | result solid, 133648.075285 mm3, 58860.816338 mm2, 19 faces, 49 edges
+OK    tspline_saddle | Rails | result solid, 16439.507510 mm3, 9466.203615 mm2, 15 faces, 20 edges
+NOTE  tspline_saddle | Middle of the mass across 0.000000 mm, expected 0.000000
+NOTE  tspline_saddle | Spline faces 19.000000 
+NOTE  tspline_saddle | Largest distance from the true surface 0.000100 mm
+OK    tspline_table | Cage | mark solid, 90966.905142 mm3, 117280.582741 mm2, 1107 faces, 1474 edges
+OK    tspline_table | Foot before the cuts | before solid, 2303542.578003 mm3, 210896.606799 mm2, 143 faces, 306 edges
+OK    tspline_table | Foot | result solid, 2277578.727090 mm3, 206234.710104 mm2, 157 faces, 348 edges
+OK    tspline_table | Glass | result solid, 1734944.542945 mm3, 361754.394061 mm2, 3 faces, 2 edges
+NOTE  tspline_table | Spline faces 143.000000 
+NOTE  tspline_table | Largest distance from the true surface 0.000228 mm
+NOTE  tspline_table | Height of the foot 480.000000 mm, expected 480.000000
+OK    tspline_chair | Skin of the sheet | before surface, 0.000000 mm3, 318913.023037 mm2, 1 faces, 4 edges
+OK    tspline_chair | Cage with T-junctions | mark solid, 151925.204636 mm3, 143521.098057 mm2, 1146 faces, 1572 edges
+OK    tspline_chair | Shell | result solid, 2461740.110863 mm3, 639873.187584 mm2, 14 faces, 36 edges
+OK    tspline_chair | Legs | result solid, 792910.322631 mm3, 146181.029593 mm2, 38 faces, 76 edges
+OK    tspline_chair | Plate | result solid, 161556.402211 mm3, 24881.413816 mm2, 3 faces, 2 edges
+NOTE  tspline_chair | Area of the skin with the new points 318913.023038 mm², expected 318913.023037
+NOTE  tspline_chair | Points before 77.000000 
+NOTE  tspline_chair | Points with T-junctions 101.000000 
+NOTE  tspline_chair | Points if all faces were divided 273.000000 
+NOTE  tspline_chair | Spline faces of the shell 6.000000 
+NOTE  tspline_chair | Largest distance from the true surface 0.000461 mm
+EQUAL   tspline_chair | 3 solids, 3416207.245503 mm3, 810935.611804 mm2
+EQUAL   tspline_jug | 2 solids, 316221.194038 mm3, 141127.985888 mm2 | measured in pieces; whole faces gave 316221.179397 mm3, 141124.205858 mm2
+NEAR    tspline_saddle | 2 solids, 150087.584777 mm3, 68323.427704 mm2 | area 68323.427704, the kernel says 68327.019953
+EQUAL   tspline_table | 2 solids, 4012523.248325 mm3, 567989.107315 mm2

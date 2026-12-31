@@ -22,6 +22,67 @@ OK    chamfer_keypad | Wide key | result solid, 7879.650000 mm3, 2901.908522 mm2
 OK    chamfer_keypad | Key block with sharp edges | result solid, 2601.000000 mm3, 1190.000000 mm2, 6 faces, 12 edges
 OK    chamfer_keypad | The same key, bevelled | result solid, 2437.875000 mm3, 1074.623493 mm2, 16 faces, 34 edges
 NOTE  chamfer_keypad | Material that the plate loses 603.286830 mm³, expected 603.286830
+OK    chamfer_stopwatch | Blank with sharp rims | before solid, 6393.141050 mm3, 3727.262689 mm2, 4 faces, 4 edges
+OK    chamfer_stopwatch | Case | result solid, 5686.907649 mm3, 3298.925687 mm2, 7 faces, 7 edges
+OK    chamfer_stopwatch | Back lid | result solid, 2375.044046 mm3, 1886.134844 mm2, 3 faces, 2 edges
+OK    chamfer_stopwatch | Dial | result solid, 1583.362697 mm3, 1785.210795 mm2, 3 faces, 2 edges
+OK    chamfer_stopwatch | Mark 0 | result solid, 5.760000 mm3, 21.120000 mm2, 6 faces, 12 edges
+OK    chamfer_stopwatch | Mark 1 | result solid, 1.440000 mm3, 7.680000 mm2, 6 faces, 12 edges
+OK    chamfer_stopwatch | Mark 2 | result solid, 1.440000 mm3, 7.680000 mm2, 6 faces, 12 edges
+OK    chamfer_stopwatch | Mark 3 | result solid, 5.760000 mm3, 21.120000 mm2, 6 faces, 12 edges
+OK    chamfer_stopwatch | Mark 4 | result solid, 1.440000 mm3, 7.680000 mm2, 6 faces, 12 edges
+OK    chamfer_stopwatch | Mark 5 | result solid, 1.440000 mm3, 7.680000 mm2, 6 faces, 12 edges
+OK    chamfer_stopwatch | Mark 6 | result solid, 5.760000 mm3, 21.120000 mm2, 6 faces, 12 edges
+OK    chamfer_stopwatch | Mark 7 | result solid, 1.440000 mm3, 7.680000 mm2, 6 faces, 12 edges
+OK    chamfer_stopwatch | Mark 8 | result solid, 1.440000 mm3, 7.680000 mm2, 6 faces, 12 edges
+OK    chamfer_stopwatch | Mark 9 | result solid, 5.760000 mm3, 21.120000 mm2, 6 faces, 12 edges
+OK    chamfer_stopwatch | Mark 10 | result solid, 1.440000 mm3, 7.680000 mm2, 6 faces, 12 edges
+OK    chamfer_stopwatch | Mark 11 | result solid, 1.440000 mm3, 7.680000 mm2, 6 faces, 12 edges
+OK    chamfer_stopwatch | Minute hand | result solid, 8.280000 mm3, 32.760000 mm2, 6 faces, 12 edges
+OK    chamfer_stopwatch | Hour hand | result solid, 13.440000 mm3, 46.880000 mm2, 6 faces, 12 edges
+OK    chamfer_stopwatch | Pin of the hands | result solid, 14.959217 mm3, 32.921341 mm2, 4 faces, 3 edges
+OK    chamfer_stopwatch | Crown | result solid, 138.391572 mm3, 145.204155 mm2, 4 faces, 3 edges
+OK    chamfer_stopwatch | Lug 1 | result solid, 162.581945 mm3, 184.619429 mm2, 8 faces, 18 edges
+OK    chamfer_stopwatch | Lug 2 | result solid, 162.581945 mm3, 184.619429 mm2, 8 faces, 18 edges
+OK    chamfer_stopwatch | Lug 3 | result solid, 162.581945 mm3, 184.619429 mm2, 8 faces, 18 edges
+OK    chamfer_stopwatch | Lug 4 | result solid, 162.581945 mm3, 184.619429 mm2, 8 faces, 18 edges
+NOTE  chamfer_stopwatch | Material that the bevels take 706.233401 mm³, expected 706.233392
+NOTE  chamfer_stopwatch | Length of the outer rim 132.246261 mm
+OK    chamfer_bearing | Cap with sharp edges | before solid, 13684.777599 mm3, 4156.539515 mm2, 6 faces, 12 edges
+OK    chamfer_bearing | Cap | result solid, 12578.230653 mm3, 4259.337830 mm2, 32 faces, 56 edges
+OK    chamfer_bearing | Base | result solid, 13798.235026 mm3, 4337.007602 mm2, 42 faces, 76 edges
+OK    chamfer_bearing | Shaft | result solid, 21187.487286 mm3, 4586.554368 mm2, 5 faces, 4 edges
+OK    chamfer_bearing | Screw 1 | result solid, 348.976490 mm3, 360.704087 mm2, 6 faces, 5 edges
+OK    chamfer_bearing | Screw 2 | result solid, 348.976490 mm3, 360.704087 mm2, 6 faces, 5 edges
+OK    chamfer_bearing | Cover | result solid, 1962.107357 mm3, 1741.207695 mm2, 6 faces, 6 edges
+NOTE  chamfer_bearing | Material that the bevels take from the cap 372.080296 mm³
+NOTE  chamfer_bearing | Material that the bevels take beside the flat cone 130.693681 mm³, expected 130.693681
+OK    chamfer_paperweight | Plinth with sharp edges | before solid, 16000.000000 mm3, 4800.000000 mm2, 6 faces, 12 edges
+OK    chamfer_paperweight | Plinth | result solid, 14540.800000 mm3, 4150.941969 mm2, 26 faces, 48 edges
+OK    chamfer_paperweight | Pyramid | result solid, 9368.809639 mm3, 2726.195521 mm2, 18 faces, 32 edges
+OK    chamfer_paperweight | Flat corners | result solid, 1074.666667 mm3, 531.855338 mm2, 26 faces, 48 edges
+OK    chamfer_paperweight | Mitre corners | result solid, 1103.250000 mm3, 550.929545 mm2, 18 faces, 48 edges
+OK    chamfer_paperweight | Soft corners | result solid, 1101.344444 mm3, 546.429616 mm2, 26 faces, 48 edges
+NOTE  chamfer_paperweight | Volume of the plinth 14540.800000 mm³, expected 14540.800000
+NOTE  chamfer_paperweight | Material that the pyramid loses 257.857028 mm³
+NOTE  chamfer_paperweight | Volume of the cube with flat corners 1074.666667 mm³, expected 1074.666667
+NOTE  chamfer_paperweight | Volume of the cube with mitre corners 1103.250000 mm³, expected 1103.250000
+NOTE  chamfer_paperweight | Volume of the cube with soft corners 1101.344444 mm³, expected 1101.344444
+OK    chamfer_latch | Plate with sharp edges | before solid, 19954.867138 mm3, 6999.760951 mm2, 14 faces, 34 edges
+OK    chamfer_latch | Pull plate | result solid, 19303.403739 mm3, 6734.712401 mm2, 33 faces, 79 edges
+OK    chamfer_latch | Thumb stop | result solid, 2164.489752 mm3, 1017.201995 mm2, 5 faces, 9 edges
+OK    chamfer_latch | Rail | result solid, 14112.000000 mm3, 5618.022510 mm2, 8 faces, 18 edges
+NOTE  chamfer_latch | Material that the bevels take 651.463399 mm³, expected 651.463399
+OK    chamfer_leaf_box | Box with sharp edges | before solid, 23418.011520 mm3, 11280.043691 mm2, 7 faces, 12 edges
+OK    chamfer_leaf_box | Box | result solid, 22860.634103 mm3, 10816.246311 mm2, 13 faces, 24 edges
+OK    chamfer_leaf_box | Lid | result solid, 19027.112928 mm3, 7380.525742 mm2, 16 faces, 30 edges
+NOTE  chamfer_leaf_box | Material that the mouth takes 119.985061 mm³, expected 119.985077
+NOTE  chamfer_leaf_box | Material that the foot adds 132.583546 mm³, expected 132.583551
+EQUAL   chamfer_bearing | 6 solids, 50224.013305 mm3, 15645.515670 mm2
 EQUAL   chamfer_emerald | 6 solids, 2809.423359 mm3, 2744.332844 mm2
 EQUAL   chamfer_keypad | 10 solids, 60865.542895 mm3, 24535.515081 mm2
+EQUAL   chamfer_latch | 3 solids, 35579.893492 mm3, 13369.936906 mm2
+EQUAL   chamfer_leaf_box | 2 solids, 41887.747560 mm3, 18196.771126 mm2
+EQUAL   chamfer_paperweight | 5 solids, 27188.870763 mm3, 8506.346621 mm2
 EQUAL   chamfer_shaft | 4 solids, 34732.181686 mm3, 11487.479986 mm2
+EQUAL   chamfer_stopwatch | 23 solids, 10505.274139 mm3, 8112.437193 mm2

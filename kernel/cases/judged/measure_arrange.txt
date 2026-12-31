@@ -1,0 +1,190 @@
+# Written by judges/judge.py on 2026-12-30. Do not change it by hand.
+operation measure_arrange
+about Nesting of outlines: the judges have none, so they look at layouts that are written here: the area that the parts
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case squares_apart
+why Two squares side by side with a gap of 5.
+param shapes 0 0 0 0 0 20 0 20 20 0 20
+param places 0 0 0 0 0
+param places 0 0 0 25 0
+kind numbers
+how openscad exact
+value opencascade volume 0 799.9999999999998
+value opencascade distance 0 5.0
+value openscad volume 0.000839 800.0
+value formula volume 0 800.0
+value formula distance 0 5.0
+end
+case corner_to_corner
+why Nearest at two corners: the gap is aslant.
+param shapes 0 0 0 0 0 20 0 20 20 0 20
+param places 0 0 0 0 0
+param places 0 0 0 23 24
+kind numbers
+how openscad exact
+value opencascade volume 0 800.0
+value opencascade distance 0 5.0
+value openscad volume 0.000839 800.0
+value formula volume 0 800.0
+value formula distance 0 5.0
+end
+case two_discs
+why Two discs: the nearest points lie inside their arcs.
+param shapes 0 0 1 0 0 10
+param places 0 0 0 0 0
+param places 0 0 0 18 24
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade volume 0 628.3185307179587
+value opencascade distance 0 10.0
+value openscad volume 0.000146 628.3180496238069
+value formula volume 0 628.3185307179587
+value formula distance 0 10.0
+end
+case disc_beside_square
+why A disc beside a side of a square.
+param shapes 0 0 0 0 0 20 0 20 20 0 20
+param shapes 1 0 1 0 0 6
+param places 0 0 0 0 0
+param places 1 0 0 28.5 11
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade volume 0 513.0973355292324
+value opencascade distance 0 2.5
+value openscad volume 6.71e-05 513.0973918891408
+value formula volume 0 513.0973355292325
+value formula distance 0 2.5
+end
+case square_in_hole
+why A square in the hole of a frame, nearer to one side than to the others.
+param shapes 0 0 0 0 0 100 0 100 100 0 100
+param shapes 0 1 0 20 20 20 80 80 80 80 20
+param shapes 1 0 0 0 0 50 0 50 50 0 50
+param places 0 0 0 0 0
+param places 1 0 0 23 26
+kind numbers
+how openscad exact
+value opencascade volume 0 8899.999999999998
+value opencascade distance 0 3.0
+value openscad volume 0.00889 8900.0
+value formula volume 0 8900.0
+value formula distance 0 3.0
+end
+case disc_in_ring
+why A disc beside the middle of a ring: the gap is between two arcs.
+param shapes 0 0 1 0 0 40
+param shapes 0 1 1 0 0 33
+param shapes 1 0 1 0 0 30
+param places 0 0 0 0 0
+param places 1 0 0 1.2 1.6
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade volume 0 4432.787234215199
+value opencascade distance 0 1.0000000000000013
+value openscad volume 0.000814 4432.784741167678
+value formula volume 0 4432.787234215198
+value formula distance 0 1.0
+end
+case angles_touching
+why Two L shapes that interlock and touch: no area twice.
+param shapes 0 0 0 0 0 30 0 30 10 10 10 10 30 0 30
+param places 0 0 0 0 0
+param places 0 180 0 30 40
+kind numbers
+how openscad exact
+value opencascade volume 0 999.9999999999997
+value opencascade distance 0 0.0
+value openscad volume 0.00105 1000.0
+value formula volume 0 1000.0
+value formula distance 0 0.0
+end
+case mirrored_triangles
+why A triangle and its mirror image, turned.
+param shapes 0 0 0 0 0 25 0 0 18
+param places 0 0 0 0 0
+param places 0 0 1 -3 0
+param places 0 90 1 60 30
+kind numbers
+how openscad exact
+value opencascade volume 0 674.9999999999999
+value opencascade distance 0 3.0
+value openscad volume 0.000749 675.0
+value formula volume 0 675.0
+value formula distance 0 3.0
+end
+case ellipse_and_square
+why An ellipse beside a square: its end is the nearest point.
+param shapes 0 0 2 0 0 20 8
+param shapes 1 0 0 0 0 10 0 10 10 0 10
+param places 0 0 0 0 0
+param places 1 0 0 24 -5
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade volume 0 602.6545524778802
+value opencascade distance 0 4.0
+value openscad volume 0.000122 602.6540464836069
+value formula volume 0 602.6548245743669
+value formula distance 0 4.0
+end
+case blade_and_square
+why A shape with a spline side beside a square.
+param shapes 0 0 3 0 0 10 25 30 10 40 0 20 -15
+param shapes 1 0 0 0 0 10 0 10 10 0 10
+param places 0 0 0 0 0
+param places 1 0 0 5 20
+kind numbers
+cannot openscad OpenSCAD has no splines
+value opencascade volume 0 767.5
+value opencascade distance 0 6.330912239269265
+end
+case far_away
+why Two squares far from the origin.
+param shapes 0 0 0 0 0 2 0 2 2 0 2
+param places 0 0 0 10000 -10000
+param places 0 0 0 10002.25 -10000
+kind numbers
+how openscad exact
+value opencascade volume 0 8.000000000000002
+value opencascade distance 0 0.25
+value openscad volume 1.53e-05 8.0
+value formula volume 0 8.0
+value formula distance 0 0.25
+end
+case tiny_on_huge
+why A tiny square 0.01 from a huge one.
+param shapes 0 0 0 0 0 1000 0 1000 1000 0 1000
+param shapes 1 0 0 0 0 0.5 0 0.5 0.5 0 0.5
+param places 0 0 0 0 0
+param places 1 0 0 1000.01 500
+kind numbers
+how openscad exact
+value opencascade volume 0 1000000.2499999999
+value opencascade distance 0 0.009999999999990905
+value openscad volume 0.956 1000000.25
+value formula volume 0 1000000.25
+value formula distance 0 0.01
+end
+case nested_layout
+why A layout of our own search with gap 2: ring, angles, triangles (one turned over), discs.
+param shapes 0 0 1 0 0 30
+param shapes 0 1 1 0 0 22
+param shapes 1 0 0 0 0 30 0 30 10 10 10 10 30 0 30
+param shapes 2 0 0 0 0 25 0 0 18
+param shapes 3 0 1 0 0 9
+param places 0 0 0 63.050000000000004 34.501397762309
+param places 1 0 0 1 21.049999999999997
+param places 1 180 0 31 63.05
+param places 1 180 0 101.61330460280864 79
+param places 2 180 0 37.27978879615983 79
+param places 2 180 1 39.27978879615983 74.84240402129956
+param places 2 90 1 70.68717387719725 51.514188582516375
+param places 3 0 0 10 10
+param places 3 0 0 30.099999999999998 10
+param places 3 0 0 52.24505880072214 33.21635431059861
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade volume 0 4245.309558715674
+value opencascade distance 0 2.0
+value openscad volume 0.000662 4245.308976662348
+end

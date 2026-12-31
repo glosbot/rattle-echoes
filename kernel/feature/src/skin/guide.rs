@@ -56,11 +56,11 @@ impl Guide {
         matches!(self, Guide::Rails(rails) if rails.needs_even(track, run))
     }
 
-    /// The points of one line of the loft at all sections as the guide sees them.
-    pub fn seen(&self, points: &[Vec3]) -> Vec<Vec3> {
+    /// A point of the loft at a section as the guide sees it.
+    pub fn seen(&self, section: usize, point: Vec3) -> Vec3 {
         match self {
-            Guide::Rails(_) => points.to_vec(),
-            Guide::Centre(centre) => points.iter().enumerate().map(|(i, p)| centre.local(i, *p)).collect(),
+            Guide::Rails(_) => point,
+            Guide::Centre(centre) => centre.local(section, point),
         }
     }
 

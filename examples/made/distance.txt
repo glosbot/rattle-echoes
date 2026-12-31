@@ -8,6 +8,7 @@ NOTE  distance_gear_pump | Blue gear to the wall 2.511903 mm, expected 2.511903
 NOTE  distance_gear_pump | Brass gear to the wall 4.000000 mm, expected 4.000000
 NOTE  distance_gear_pump | Gear to gear 1.428341 mm, expected 1.428341
 OK    distance_drone_cage | Smallest distance | mark solid, 775.784782 mm3, 637.998037 mm2, 5 faces, 2 edges
+OK    distance_drone_cage | Largest distance | result solid, 703.828945 mm3, 1413.941076 mm2, 3 faces, 2 edges
 OK    distance_drone_cage | Nearest rotor | result solid, 14526.724430 mm3, 8117.875417 mm2, 3 faces, 2 edges
 OK    distance_drone_cage | Nearest wire | result solid, 4219.787252 mm3, 4244.919994 mm2, 3 faces, 2 edges
 OK    distance_drone_cage | Upright wires | result solid, 37978.085271 mm3, 38204.279942 mm2, 27 faces, 18 edges
@@ -18,6 +19,7 @@ OK    distance_drone_cage | Blades | result solid, 3616.614489 mm3, 4737.917129 
 OK    distance_drone_cage | Runners | result solid, 4407.108850 mm3, 3832.843012 mm2, 14 faces, 12 edges
 OK    distance_drone_cage | Camera | result solid, 2144.660585 mm3, 804.247719 mm2, 1 faces, 0 edges
 NOTE  distance_drone_cage | Smallest distance from a rotor to a wire 21.441892 mm, expected 21.441892
+NOTE  distance_drone_cage | Largest distance between two opposite rotors 224.035711 mm, expected 224.035711
 OK    distance_desk_lamp | Angles | mark solid, 1037.542163 mm3, 1411.663884 mm2, 6 faces, 4 edges
 OK    distance_desk_lamp | Bulb to desk | mark solid, 1269.767479 mm3, 1699.824393 mm2, 3 faces, 2 edges
 OK    distance_desk_lamp | Rim to desk | mark solid, 1066.498333 mm3, 1387.102630 mm2, 3 faces, 2 edges
@@ -35,5 +37,5 @@ NOTE  distance_desk_lamp | Arm to arm, from two edges 82.000000 deg, expected 82
 NOTE  distance_desk_lamp | Middle of the bulb above the desk 178.259344 mm, expected 178.259344
 NOTE  distance_desk_lamp | Rim of the shade above the desk 139.973794 mm, expected 139.973794
 EQUAL   distance_desk_lamp | 11 solids, 1250174.414408 mm3, 247360.416059 mm2
-EQUAL   distance_drone_cage | 27 solids, 237060.482910 mm3, 144792.730319 mm2
+EQUAL   distance_drone_cage | 28 solids, 237764.311856 mm3, 146206.671395 mm2
 EQUAL   distance_gear_pump | 5 solids, 948534.824555 mm3, 168202.845612 mm2

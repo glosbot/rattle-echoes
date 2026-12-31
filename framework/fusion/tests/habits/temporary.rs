@@ -334,7 +334,9 @@ fn cylinders_over_an_ellipse() -> Result<()> {
     let along_itself =
         maker.create_elliptical_cylinder_or_cone(&from, 2.0, 1.0, &to, 2.0, &Vector3D::create(0.0, 0.0, 1.0)?);
     assert_eq!(along_itself.unwrap_err().fault, Fault::Refused);
-    let cone = maker.create_elliptical_cylinder_or_cone(&from, 2.0, 1.0, &to, 1.0, &along).unwrap_err();
-    assert_eq!(cone.fault, Fault::Missing);
+    // A cone keeps the shape of its ellipse: at the top it is 1 x 0.5 cm.
+    let cone = maker.create_elliptical_cylinder_or_cone(&from, 2.0, 1.0, &to, 1.0, &along)?;
+    assert!((cone.volume()? / (PI * 7.0 / 3.0) - 1.0).abs() < 1e-6, "{}", cone.volume()?);
+    assert_eq!(cone.faces()?.count()?, 3);
     Ok(())
 }

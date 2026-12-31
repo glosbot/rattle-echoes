@@ -143,7 +143,7 @@ footer p { max-width: 82ch; }
 </section>
 
 <section>
-<h2>414 designs for 123 operations</h2>
+<h2>629 designs for 157 operations</h2>
 <p>Each is a program that an agent wrote with nothing but this kernel, and that others read to learn how an operation is called. A few of them:</p>
 <ul class="cards">
 <li><a href="https://github.com/glosbot/rattle-echoes/blob/main/examples/src/sketch_curves/conic/arch_bridge.rs"><img src="pictures/designs/conic_arch_bridge.png" width="480" height="360" loading="lazy" alt="Bridge with three arches">Conic arc (parabola, hyperbola, by rho)</a></li>
@@ -243,33 +243,32 @@ footer p { max-width: 82ch; }
 
 <section>
 <h2>What is there, and what is missing</h2>
-<p>Full kernels offer 155 operations in 630 variants. This one, so far (the numbers at the right count what was tested or compared):</p>
+<p>Full kernels offer 157 operations in 674 variants. This one, so far (the numbers at the right count what was tested or compared):</p>
 <ul class="key">
-<li><i class="compared"></i><b>330</b> compared with OpenCascade or OpenSCAD</li>
-<li><i class="tested"></i><b>56</b> checked by a test of our own</li>
-<li><i class="elsewhere"></i><b>86</b> compared with Fusion 360, not public</li>
-<li><i class="read"></i><b>19</b> in the code, no test named yet</li>
-<li><i class="missing"></i><b>139</b> missing</li>
+<li><i class="compared"></i><b>574</b> compared with OpenCascade or OpenSCAD</li>
+<li><i class="tested"></i><b>17</b> checked by a test of our own</li>
+<li><i class="elsewhere"></i><b>81</b> compared with Fusion 360, not public</li>
+<li><i class="missing"></i><b>2</b> missing</li>
 </ul>
 <ul class="bars">
-<li><span>Sketch: curves</span><b role="img" aria-label="35 compared, 3 own test, 11 compared elsewhere, 4 in the code, 7 missing" title="35 compared, 3 own test, 11 compared elsewhere, 4 in the code, 7 missing"><i class="compared" style="flex:35"></i><i class="tested" style="flex:3"></i><i class="elsewhere" style="flex:11"></i><i class="read" style="flex:4"></i><i class="missing" style="flex:7"></i></b><em>49 of 60</em></li>
-<li><span>Sketch: changing curves</span><b role="img" aria-label="24 compared, 1 own test, 3 compared elsewhere, 1 in the code, 6 missing" title="24 compared, 1 own test, 3 compared elsewhere, 1 in the code, 6 missing"><i class="compared" style="flex:24"></i><i class="tested" style="flex:1"></i><i class="elsewhere" style="flex:3"></i><i class="read" style="flex:1"></i><i class="missing" style="flex:6"></i></b><em>28 of 35</em></li>
-<li><span>Sketch: rules and dimensions</span><b role="img" aria-label="24 compared, 14 own test, 10 compared elsewhere, 2 missing" title="24 compared, 14 own test, 10 compared elsewhere, 2 missing"><i class="compared" style="flex:24"></i><i class="tested" style="flex:14"></i><i class="elsewhere" style="flex:10"></i><i class="missing" style="flex:2"></i></b><em>48 of 50</em></li>
-<li><span>Flat areas</span><b role="img" aria-label="3 compared, 2 own test, 6 compared elsewhere, 2 missing" title="3 compared, 2 own test, 6 compared elsewhere, 2 missing"><i class="compared" style="flex:3"></i><i class="tested" style="flex:2"></i><i class="elsewhere" style="flex:6"></i><i class="missing" style="flex:2"></i></b><em>11 of 13</em></li>
-<li><span>Making solids</span><b role="img" aria-label="98 compared, 17 own test, 18 compared elsewhere, 2 in the code, 16 missing" title="98 compared, 17 own test, 18 compared elsewhere, 2 in the code, 16 missing"><i class="compared" style="flex:98"></i><i class="tested" style="flex:17"></i><i class="elsewhere" style="flex:18"></i><i class="read" style="flex:2"></i><i class="missing" style="flex:16"></i></b><em>133 of 151</em></li>
-<li><span>Rounding, bevelling, hollowing</span><b role="img" aria-label="21 compared, 7 own test, 7 compared elsewhere, 26 missing" title="21 compared, 7 own test, 7 compared elsewhere, 26 missing"><i class="compared" style="flex:21"></i><i class="tested" style="flex:7"></i><i class="elsewhere" style="flex:7"></i><i class="missing" style="flex:26"></i></b><em>35 of 61</em></li>
-<li><span>Joining and cutting</span><b role="img" aria-label="28 compared, 2 own test, 10 compared elsewhere, 1 in the code, 1 missing" title="28 compared, 2 own test, 10 compared elsewhere, 1 in the code, 1 missing"><i class="compared" style="flex:28"></i><i class="tested" style="flex:2"></i><i class="elsewhere" style="flex:10"></i><i class="read" style="flex:1"></i><i class="missing" style="flex:1"></i></b><em>40 of 42</em></li>
-<li><span>Pulling and repairing faces</span><b role="img" aria-label="9 compared, 3 compared elsewhere, 1 in the code, 12 missing" title="9 compared, 3 compared elsewhere, 1 in the code, 12 missing"><i class="compared" style="flex:9"></i><i class="elsewhere" style="flex:3"></i><i class="read" style="flex:1"></i><i class="missing" style="flex:12"></i></b><em>12 of 25</em></li>
-<li><span>Surfaces</span><b role="img" aria-label="22 compared, 2 own test, 2 missing" title="22 compared, 2 own test, 2 missing"><i class="compared" style="flex:22"></i><i class="tested" style="flex:2"></i><i class="missing" style="flex:2"></i></b><em>24 of 26</em></li>
-<li><span>Patterns and places</span><b role="img" aria-label="27 compared, 1 own test, 9 compared elsewhere, 3 in the code, 8 missing" title="27 compared, 1 own test, 9 compared elsewhere, 3 in the code, 8 missing"><i class="compared" style="flex:27"></i><i class="tested" style="flex:1"></i><i class="elsewhere" style="flex:9"></i><i class="read" style="flex:3"></i><i class="missing" style="flex:8"></i></b><em>37 of 48</em></li>
-<li><span>Curves and surfaces themselves</span><b role="img" aria-label="29 compared, 1 own test, 4 in the code, 6 missing" title="29 compared, 1 own test, 4 in the code, 6 missing"><i class="compared" style="flex:29"></i><i class="tested" style="flex:1"></i><i class="read" style="flex:4"></i><i class="missing" style="flex:6"></i></b><em>30 of 40</em></li>
-<li><span>Measuring</span><b role="img" aria-label="3 compared, 4 own test, 3 compared elsewhere, 2 in the code, 5 missing" title="3 compared, 4 own test, 3 compared elsewhere, 2 in the code, 5 missing"><i class="compared" style="flex:3"></i><i class="tested" style="flex:4"></i><i class="elsewhere" style="flex:3"></i><i class="read" style="flex:2"></i><i class="missing" style="flex:5"></i></b><em>10 of 17</em></li>
-<li><span>Views and drawings</span><b role="img" aria-label="5 compared, 3 missing" title="5 compared, 3 missing"><i class="compared" style="flex:5"></i><i class="missing" style="flex:3"></i></b><em>5 of 8</em></li>
-<li><span>Triangle meshes</span><b role="img" aria-label="2 compared, 1 compared elsewhere, 13 missing" title="2 compared, 1 compared elsewhere, 13 missing"><i class="compared" style="flex:2"></i><i class="elsewhere" style="flex:1"></i><i class="missing" style="flex:13"></i></b><em>3 of 16</em></li>
-<li><span>Files</span><b role="img" aria-label="2 own test, 3 compared elsewhere, 1 in the code, 14 missing" title="2 own test, 3 compared elsewhere, 1 in the code, 14 missing"><i class="tested" style="flex:2"></i><i class="elsewhere" style="flex:3"></i><i class="read" style="flex:1"></i><i class="missing" style="flex:14"></i></b><em>5 of 20</em></li>
-<li><span>Sheet metal</span><b role="img" aria-label="12 missing" title="12 missing"><i class="missing" style="flex:12"></i></b><em>0 of 12</em></li>
-<li><span>Free forms by hand</span><b role="img" aria-label="2 missing" title="2 missing"><i class="missing" style="flex:2"></i></b><em>0 of 2</em></li>
-<li><span>Other steps of a document</span><b role="img" aria-label="2 compared elsewhere, 2 missing" title="2 compared elsewhere, 2 missing"><i class="elsewhere" style="flex:2"></i><i class="missing" style="flex:2"></i></b><em>2 of 4</em></li>
+<li><span>Sketch: curves</span><b role="img" aria-label="48 compared, 1 own test, 11 compared elsewhere" title="48 compared, 1 own test, 11 compared elsewhere"><i class="compared" style="flex:48"></i><i class="tested" style="flex:1"></i><i class="elsewhere" style="flex:11"></i></b><em>60 of 60</em></li>
+<li><span>Sketch: changing curves</span><b role="img" aria-label="32 compared, 3 compared elsewhere" title="32 compared, 3 compared elsewhere"><i class="compared" style="flex:32"></i><i class="elsewhere" style="flex:3"></i></b><em>35 of 35</em></li>
+<li><span>Sketch: rules and dimensions</span><b role="img" aria-label="36 compared, 4 own test, 10 compared elsewhere" title="36 compared, 4 own test, 10 compared elsewhere"><i class="compared" style="flex:36"></i><i class="tested" style="flex:4"></i><i class="elsewhere" style="flex:10"></i></b><em>50 of 50</em></li>
+<li><span>Flat areas</span><b role="img" aria-label="5 compared, 2 own test, 6 compared elsewhere" title="5 compared, 2 own test, 6 compared elsewhere"><i class="compared" style="flex:5"></i><i class="tested" style="flex:2"></i><i class="elsewhere" style="flex:6"></i></b><em>13 of 13</em></li>
+<li><span>Making solids</span><b role="img" aria-label="152 compared, 3 own test, 18 compared elsewhere" title="152 compared, 3 own test, 18 compared elsewhere"><i class="compared" style="flex:152"></i><i class="tested" style="flex:3"></i><i class="elsewhere" style="flex:18"></i></b><em>173 of 173</em></li>
+<li><span>Rounding, bevelling, hollowing</span><b role="img" aria-label="51 compared, 3 own test, 7 compared elsewhere" title="51 compared, 3 own test, 7 compared elsewhere"><i class="compared" style="flex:51"></i><i class="tested" style="flex:3"></i><i class="elsewhere" style="flex:7"></i></b><em>61 of 61</em></li>
+<li><span>Joining and cutting</span><b role="img" aria-label="36 compared, 6 compared elsewhere" title="36 compared, 6 compared elsewhere"><i class="compared" style="flex:36"></i><i class="elsewhere" style="flex:6"></i></b><em>42 of 42</em></li>
+<li><span>Pulling and repairing faces</span><b role="img" aria-label="22 compared, 3 compared elsewhere" title="22 compared, 3 compared elsewhere"><i class="compared" style="flex:22"></i><i class="elsewhere" style="flex:3"></i></b><em>25 of 25</em></li>
+<li><span>Surfaces</span><b role="img" aria-label="25 compared, 1 own test" title="25 compared, 1 own test"><i class="compared" style="flex:25"></i><i class="tested" style="flex:1"></i></b><em>26 of 26</em></li>
+<li><span>Patterns and places</span><b role="img" aria-label="39 compared, 9 compared elsewhere" title="39 compared, 9 compared elsewhere"><i class="compared" style="flex:39"></i><i class="elsewhere" style="flex:9"></i></b><em>48 of 48</em></li>
+<li><span>Curves and surfaces themselves</span><b role="img" aria-label="39 compared, 1 own test" title="39 compared, 1 own test"><i class="compared" style="flex:39"></i><i class="tested" style="flex:1"></i></b><em>40 of 40</em></li>
+<li><span>Measuring</span><b role="img" aria-label="16 compared, 3 compared elsewhere" title="16 compared, 3 compared elsewhere"><i class="compared" style="flex:16"></i><i class="elsewhere" style="flex:3"></i></b><em>19 of 19</em></li>
+<li><span>Views and drawings</span><b role="img" aria-label="9 compared" title="9 compared"><i class="compared" style="flex:9"></i></b><em>9 of 9</em></li>
+<li><span>Triangle meshes</span><b role="img" aria-label="15 compared, 1 compared elsewhere" title="15 compared, 1 compared elsewhere"><i class="compared" style="flex:15"></i><i class="elsewhere" style="flex:1"></i></b><em>16 of 16</em></li>
+<li><span>Files</span><b role="img" aria-label="30 compared, 2 own test, 2 compared elsewhere, 2 missing" title="30 compared, 2 own test, 2 compared elsewhere, 2 missing"><i class="compared" style="flex:30"></i><i class="tested" style="flex:2"></i><i class="elsewhere" style="flex:2"></i><i class="missing" style="flex:2"></i></b><em>34 of 36</em></li>
+<li><span>Sheet metal</span><b role="img" aria-label="15 compared" title="15 compared"><i class="compared" style="flex:15"></i></b><em>15 of 15</em></li>
+<li><span>Free forms by hand</span><b role="img" aria-label="2 compared" title="2 compared"><i class="compared" style="flex:2"></i></b><em>2 of 2</em></li>
+<li><span>Other steps of a document</span><b role="img" aria-label="2 compared, 2 compared elsewhere" title="2 compared, 2 compared elsewhere"><i class="compared" style="flex:2"></i><i class="elsewhere" style="flex:2"></i></b><em>4 of 4</em></li>
 </ul>
 <p><a href="https://github.com/glosbot/rattle-echoes/blob/main/docs/operations.md">Every operation, one by one</a>. <a href="https://github.com/glosbot/rattle-echoes/blob/main/docs/validation.md">What is validated, what is proved, what is left</a>. <a href="https://github.com/glosbot/rattle-echoes/blob/main/docs/checking.md">How a result is checked</a>, and what that does not show.</p>
 </section>

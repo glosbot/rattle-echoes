@@ -17,8 +17,8 @@ OK    constraints_butterfly | Upper wings | result solid, 2955.388370 mm3, 3598.
 OK    constraints_butterfly | Lower wings | result solid, 1152.680995 mm3, 1549.104175 mm2, 10 faces, 16 edges
 OK    constraints_butterfly | Eye spots | result solid, 560.577499 mm3, 784.401604 mm2, 8 faces, 8 edges
 OK    constraints_butterfly | Red spots | result solid, 267.205022 mm3, 356.633598 mm2, 6 faces, 4 edges
-OK    constraints_butterfly | Body | result solid, 1575.068894 mm3, 1052.617881 mm2, 6 faces, 4 edges
-OK    constraints_butterfly | Feelers | result solid, 50.753955 mm3, 188.361167 mm2, 6 faces, 4 edges
+OK    constraints_butterfly | Body | result solid, 1575.068893 mm3, 1052.617881 mm2, 6 faces, 4 edges
+OK    constraints_butterfly | Feelers | result solid, 50.753955 mm3, 188.361170 mm2, 6 faces, 4 edges
 OK    constraints_butterfly | White dots | result solid, 30.159289 mm3, 135.716803 mm2, 36 faces, 24 edges
 OK    constraints_butterfly | Beads | result solid, 57.553977 mm3, 132.700874 mm2, 12 faces, 8 edges
 NOTE  constraints_butterfly | Farthest a left point is from the mirror of its right one 0.000000 mm, expected 0.000000
@@ -78,8 +78,27 @@ NOTE  constraints_cam_followers | Way from the roller's middle to the cam 7.0000
 NOTE  constraints_cam_followers | Tip of the pin off the cam 0.000000 mm, expected 0.000000
 NOTE  constraints_cam_followers | Pin against the tangent of the cam, cosine 0.000000 , expected 0.000000
 NOTE  constraints_cam_followers | Length of the tape 104.842072 mm, expected 104.842072
+OK    constraints_chute_rib | Wall | result solid, 55800.000000 mm3, 14980.000000 mm2, 6 faces, 12 edges
+OK    constraints_chute_rib | Roof plate | result solid, 39600.000000 mm3, 11461.995162 mm2, 6 faces, 12 edges
+OK    constraints_chute_rib | Floor | result solid, 113862.477365 mm3, 16345.658957 mm2, 6 faces, 12 edges
+OK    constraints_chute_rib | Rail | result solid, 16286.016316 mm3, 3619.114737 mm2, 3 faces, 2 edges
+OK    constraints_chute_rib | Rail support | result solid, 2304.000000 mm3, 1280.000000 mm2, 6 faces, 12 edges
+OK    constraints_chute_rib | Rib | result solid, 38396.172848 mm3, 11893.802456 mm2, 7 faces, 15 edges
+OK    constraints_chute_rib | Solved drawing | mark solid, 190.116915 mm3, 852.598135 mm2, 18 faces, 12 edges
+OK    constraints_chute_rib | Traces of the faces | mark solid, 76.033391 mm3, 676.806619 mm2, 10 faces, 6 edges
+OK    constraints_chute_rib | Corners | mark solid, 46.013860 mm3, 106.185832 mm2, 5 faces, 0 edges
+OK    constraints_chute_rib | Rough drawing | before solid, 85.722368 mm3, 574.875375 mm2, 18 faces, 12 edges
+NOTE  constraints_chute_rib | Corner D from the wall 0.000000 mm, expected 0.000000
+NOTE  constraints_chute_rib | Corner A from the wall 0.000000 mm, expected 0.000000
+NOTE  constraints_chute_rib | Corner C from the roof plate 0.000000 mm, expected 0.000000
+NOTE  constraints_chute_rib | Corner B from the rail 0.000000 mm, expected 0.000000
+NOTE  constraints_chute_rib | Corner E below the roof, square to it 16.000000 mm, expected 16.000000
+NOTE  constraints_chute_rib | Corner B above the floor 31.260438 mm, expected 31.260438
+NOTE  constraints_chute_rib | Corner A above the floor, as high as B 31.260438 mm, expected 31.260438
+NOTE  constraints_chute_rib | Directions that can still move 0.000000 , expected 0.000000
 EQUAL   constraints_belt_drive | 9 solids, 94528.296598 mm3, 62944.049661 mm2
 EQUAL   constraints_butterfly | 28 solids, 6649.388126 mm3, 7798.098569 mm2
 EQUAL   constraints_cam_followers | 15 solids, 50023.667609 mm3, 49464.054354 mm2
+EQUAL   constraints_chute_rib | 6 solids, 266248.666529 mm3, 59580.571312 mm2
 EQUAL   constraints_rose_window | 16 solids, 59401.130886 mm3, 55116.175660 mm2
 EQUAL   constraints_tube_rack | 36 solids, 120305.688631 mm3, 117411.047851 mm2

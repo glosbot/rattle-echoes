@@ -10,12 +10,13 @@
 
 use super::net::OWN;
 use super::sheet::Sheet;
-use num::{Error, Result, Vec2, side_of_line};
+use num::{Error, Result, Vec2, Vec3, side_of_line};
 use std::cmp::Ordering;
+use std::collections::BTreeMap;
 
 /// A border as it lies on the map, with the face on its left.
 #[derive(Clone, Debug)]
-pub(super) struct Ring {
+pub(crate) struct Ring {
     pub at: Vec<Vec2>,
     /// The number of the mesh point at each place.
     pub points: Vec<u32>,
@@ -25,7 +26,7 @@ pub(super) struct Ring {
 
 /// An area on the map.
 #[derive(Clone, Debug, Default)]
-pub(super) struct Outline {
+pub(crate) struct Outline {
     pub at: Vec<Vec2>,
     /// The number of the mesh point at each place. A point at a bridge has two places.
     pub points: Vec<u32>,
@@ -33,8 +34,10 @@ pub(super) struct Outline {
     pub loops: Vec<Vec<u32>>,
     /// Pairs of sides of the area, each as its first and last place, that are the same line on the surface.
     pub bridges: Vec<[[u32; 2]; 2]>,
-    /// The place of a point that is on no border; its number is `OWN`.
-    pub own: Option<Vec2>,
+    /// Triangles that are there already, beside those that fill the area.
+    pub cells: Vec<[u32; 3]>,
+    /// The points that are on no border and yet have places here; their numbers begin at `OWN`.
+    pub own: Vec<Vec3>,
 }
 
 /// More places than this in a border are thinned out while a bridge is looked for.
@@ -66,7 +69,12 @@ impl Ring {
 
     /// Whether the border runs around a place.
     pub fn holds(&self, p: Vec2) -> bool {
-        turns_around(&self.at, p) != 0
+        self.turns_around(p) != 0
+    }
+
+    /// How often it does, counter-clockwise.
+    pub fn turns_around(&self, p: Vec2) -> i32 {
+        turns_around(&self.at, p)
     }
 
     /// Does the way from place i in this direction lead into the area?
@@ -87,7 +95,7 @@ fn area(at: &[Vec2]) -> f64 {
 }
 
 /// Puts the borders of a face together.
-pub(super) fn outline(rings: Vec<Ring>, sheet: &Sheet) -> Result<Outline> {
+pub(crate) fn outline(rings: Vec<Ring>, sheet: &Sheet) -> Result<Outline> {
     // After how much the map repeats itself, 0 for never
     let period = sheet.period();
     let (around, others): (Vec<Ring>, Vec<Ring>) = rings.into_iter().partition(Ring::runs_around);
@@ -97,6 +105,7 @@ pub(super) fn outline(rings: Vec<Ring>, sheet: &Sheet) -> Result<Outline> {
             for ring in &others {
                 result.add(ring, Vec2::ZERO);
             }
+            result.touching();
             Ok(result)
         }
         0 => {
@@ -134,7 +143,8 @@ fn opened(holes: &[Ring], sheet: &Sheet) -> Result<Outline> {
         points: vec![OWN; 4],
         loops: vec![vec![0, 1, 2, 3]],
         bridges: vec![[[0, 1], [2, 3]], [[1, 2], [3, 0]]],
-        own: Some(place(0.0, 0.0)),
+        cells: Vec::new(),
+        own: vec![sheet.foot(place(0.0, 0.0))],
     })
 }
 
@@ -158,7 +168,7 @@ fn free(pieces: Vec<[f64; 2]>, period: f64) -> Option<[f64; 2]> {
     (widest[1] - widest[0] > 1e-6 * period).then_some(widest)
 }
 
-fn between(mut around: Vec<Ring>, mut holes: Vec<Ring>, period: [f64; 2]) -> Result<Outline> {
+pub(super) fn between(mut around: Vec<Ring>, mut holes: Vec<Ring>, period: [f64; 2]) -> Result<Outline> {
     let (Some(upper), Some(mut lower)) = (around.pop(), around.pop()) else {
         return Err(Error::broken("two borders were expected"));
     };
@@ -334,7 +344,9 @@ fn joined(lower: &Ring, upper: &Ring, bridge: Bridge, holes: &[Ring], period: [f
         let turn = if i >= m { Vec2::ZERO } else { lower.turn };
         border.push(put(upper.points[i % m], upper.at[i % m] + bridge.shift + turn));
     }
-    result.bridges = vec![[[border[n], border[n + 1]], [border[n + m + 1], border[0]]]];
+    let first = [[border[n], border[n + 1]], [border[n + m + 1], border[0]]];
+    result.bridges = result.torn(&border, lower.turn);
+    result.bridges.push(first);
     if area(&border.iter().map(|i| result.at[*i as usize]).collect::<Vec<_>>()) <= 0.0 {
         return Err(Error::refused("the borders of a face lie the wrong way round"));
     }
@@ -344,11 +356,43 @@ fn joined(lower: &Ring, upper: &Ring, bridge: Bridge, holes: &[Ring], period: [f
 }
 
 impl Outline {
+    /// The ways to tied holes and back that lie on two copies of the map, because the border begins between them.
+    fn torn(&self, border: &[u32], turn: Vec2) -> Vec<[[u32; 2]; 2]> {
+        let ends = |side: [u32; 2]| side.map(|i| self.points[i as usize]);
+        let sides: Vec<[u32; 2]> = border.windows(2).map(|side| [side[0], side[1]]).collect();
+        let mut by_ends: BTreeMap<[u32; 2], [u32; 2]> = BTreeMap::new();
+        let mut result = Vec::new();
+        for side in sides {
+            let [from, to] = ends(side);
+            by_ends.insert([from, to], side);
+            let Some(&back) = by_ends.get(&[to, from]) else { continue };
+            let off = self.at[side[0] as usize] - self.at[back[1] as usize];
+            if (off.length() - turn.length()).abs() < 1e-6 * turn.length() {
+                result.push([back, side]);
+            }
+        }
+        result
+    }
+
     fn add(&mut self, ring: &Ring, shift: Vec2) {
         let first = self.at.len() as u32;
         self.at.extend(ring.at.iter().map(|p| *p + shift));
         self.points.extend(&ring.points);
         self.loops.push((first..self.at.len() as u32).collect());
+    }
+
+    /// Gives a corner in which two borders touch one place instead of two. A triangle between the two would have no area,
+    /// and its sides would count twice.
+    fn touching(&mut self) {
+        let mut known: BTreeMap<u32, (usize, u32)> = BTreeMap::new();
+        for (number, border) in self.loops.iter_mut().enumerate() {
+            for i in border {
+                let (own, first) = *known.entry(self.points[*i as usize]).or_insert((number, *i));
+                if own != number && self.at[first as usize] == self.at[*i as usize] {
+                    *i = first;
+                }
+            }
+        }
     }
 
     /// Adds each hole where it lies inside of what is there.

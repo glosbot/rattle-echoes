@@ -12,6 +12,8 @@ pub struct File<'a> {
     records: Vec<(u64, usize)>,
     /// Where the records of the header begin.
     header: Vec<usize>,
+    /// Numbers of records that stand in another file.
+    outside: Vec<u64>,
     /// Where the lines end, for messages.
     lines: Vec<usize>,
 }
@@ -68,64 +70,132 @@ fn name(line: usize, id: u64) -> String {
 
 impl<'a> File<'a> {
     pub fn new(data: &'a [u8]) -> Result<File<'a>, Error> {
-        let mut text = Text { data, at: 0, id: 0 };
+        File::scan(data, None)
+    }
+
+    /// Finds the records of a damaged file as far as they can be found. What is wrong goes into `faults`.
+    pub fn as_far(data: &'a [u8], faults: &mut Vec<Error>) -> Result<File<'a>, Error> {
+        File::scan(data, Some(faults))
+    }
+
+    fn scan(data: &'a [u8], mut faults: Option<&mut Vec<Error>>) -> Result<File<'a>, Error> {
+        // Some programs put a mark for UTF-8 before the first letter
+        let at = if data.starts_with(b"\xef\xbb\xbf") { 3 } else { 0 };
+        let mut text = Text { data, at, id: 0 };
         text.space()?;
         if text.word() != "ISO-10303-21" {
             return Err(Error::new("line 1", "this is not a STEP file: it does not begin with ISO-10303-21"));
         }
         let lines = (0..data.len()).filter(|&at| data[at] == b'\n').collect();
-        let mut file = File { data, records: Vec::new(), header: Vec::new(), lines };
+        let mut file = File { data, records: Vec::new(), header: Vec::new(), outside: Vec::new(), lines };
         let mut in_data = false;
+        text.expect(b';')?;
         loop {
-            text.expect(b';')?;
-            text.space()?;
-            text.id = 0;
-            if text.peek() == b'#' {
-                let begin = text.at;
-                text.id = text.reference()?;
-                if !in_data {
-                    text.at = begin;
-                    return Err(text.error("a record outside of the data"));
-                }
-                text.expect(b'=')?;
-                text.space()?;
-                file.records.push((text.id, text.at));
-                text.skip_record()?;
-                continue;
-            }
-            let at = text.at;
-            match text.word() {
-                "HEADER" => {}
-                "DATA" => {
-                    in_data = true;
-                    text.skip_record()?;
-                }
-                "ENDSEC" => in_data = false,
-                "END-ISO-10303-21" => break,
-                "" if at == data.len() => {
-                    return Err(text.error("the file ends in the middle: END-ISO-10303-21 is missing"));
-                }
-                "" => return Err(text.error("a record should begin here")),
-                _ => {
-                    if file.header.len() > 1000 {
-                        return Err(text.error("the header has more than 1000 records"));
+            let begin = text.at;
+            match file.next(&mut text, &mut in_data) {
+                Ok(true) => {}
+                Ok(false) => break,
+                Err(error) => {
+                    let Some(faults) = &mut faults else { return Err(error) };
+                    if faults.len() < 1000 {
+                        faults.push(error);
                     }
-                    file.header.push(at);
-                    text.skip_record()?;
+                    // Behind a fault the next line that begins with a record is the first that can be right again
+                    file.records.retain(|record| record.1 < begin);
+                    let rest = data.get(begin + 1..).unwrap_or(&[]);
+                    let Some(next) = rest.windows(2).position(|two| two[0] == b'\n' && two[1] == b'#') else { break };
+                    (text.at, in_data) = (begin + 2 + next, true);
                 }
             }
         }
         file.records.sort_unstable();
-        if let Some(i) = (1..file.records.len()).find(|&i| file.records[i - 1].0 == file.records[i].0) {
+        while let Some(i) = (1..file.records.len()).find(|&i| file.records[i - 1].0 == file.records[i].0) {
             let (id, at) = file.records[i];
-            return Err(Place { data, at, id }.error("this number is there twice"));
+            let error = Place { data, at, id }.error("this number is there twice");
+            let Some(faults) = &mut faults else { return Err(error) };
+            faults.push(error);
+            file.records.dedup_by_key(|record| record.0);
         }
+        file.outside.sort_unstable();
         Ok(file)
+    }
+
+    /// Goes over one record or the name of a section, with the `;` behind it. False at the end of the file.
+    fn next(&mut self, text: &mut Text<'a>, in_data: &mut bool) -> Result<bool, Error> {
+        text.space()?;
+        text.id = 0;
+        if text.peek() == b'#' {
+            let begin = text.at;
+            text.id = text.reference()?;
+            if !*in_data {
+                text.at = begin;
+                return Err(text.error("a record outside of the data"));
+            }
+            text.expect(b'=')?;
+            text.space()?;
+            self.records.push((text.id, text.at));
+            text.skip_record()?;
+        } else {
+            let at = text.at;
+            match text.word() {
+                "HEADER" => {}
+                "DATA" => {
+                    *in_data = true;
+                    text.skip_record()?;
+                }
+                "ENDSEC" => *in_data = false,
+                "END-ISO-10303-21" => return Ok(false),
+                // Sections of the third edition: names for records, records in other files, and signatures
+                "ANCHOR" | "REFERENCE" | "SIGNATURE" => self.section(text)?,
+                "" if at == self.data.len() => {
+                    return Err(text.error("the file ends in the middle: END-ISO-10303-21 is missing"));
+                }
+                "" => return Err(text.error("a record should begin here")),
+                _ => {
+                    if self.header.len() > 1000 {
+                        return Err(text.error("the header has more than 1000 records"));
+                    }
+                    self.header.push(at);
+                    text.skip_record()?;
+                }
+            }
+        }
+        text.expect(b';')?;
+        Ok(true)
+    }
+
+    /// Goes to the end of a section that holds no shapes. Records that it has from other files are noted.
+    fn section(&mut self, text: &mut Text<'a>) -> Result<(), Error> {
+        let begin = text.at;
+        while text.at < self.data.len() {
+            text.space()?;
+            let line = text.at;
+            if text.peek() == b'#' {
+                let id = text.reference()?;
+                text.space()?;
+                if text.peek() == b'=' {
+                    self.outside.push(id);
+                }
+            }
+            if self.data[line..].starts_with(b"ENDSEC") {
+                text.at = line + 6;
+                return Ok(());
+            }
+            text.at += self.data[text.at..].iter().position(|&b| b == b';').unwrap_or(self.data.len() - text.at);
+            text.at = (text.at + 1).min(self.data.len());
+        }
+        text.at = begin;
+        Err(text.error("this section never ends"))
     }
 
     pub fn error(&self, id: u64, message: impl Into<String>) -> Error {
         let at = self.start(id).unwrap_or(0);
         Error::new(name(1 + self.lines.partition_point(|&end| end < at), id), message)
+    }
+
+    /// Whether a record is said to stand in another file.
+    pub fn is_outside(&self, id: u64) -> bool {
+        self.outside.binary_search(&id).is_ok()
     }
 
     pub fn size(&self) -> usize {
@@ -146,8 +216,26 @@ impl<'a> File<'a> {
         self.records.iter().filter(|r| is_kind(r.1)).map(|r| r.0).collect()
     }
 
+    /// The same, and those that are of several kinds of which this is one.
+    pub fn with(&self, kind: &str) -> Vec<u64> {
+        let has = |at: usize| {
+            let rest = &self.data[at..];
+            let end = rest.iter().position(|&b| b == b';').unwrap_or(rest.len());
+            rest[..end].windows(kind.len() + 1).enumerate().any(|(i, word)| {
+                word.starts_with(kind.as_bytes()) && !is_word(word[kind.len()]) && i > 0 && !is_word(rest[i - 1])
+            })
+        };
+        let mut result = self.all(kind);
+        result.extend(self.records.iter().filter(|r| self.data.get(r.1) == Some(&b'(') && has(r.1)).map(|r| r.0));
+        result.sort_unstable();
+        result
+    }
+
     pub fn record(&self, id: u64) -> Result<Record<'a>, Error> {
         let Some(at) = self.start(id) else {
+            if self.outside.binary_search(&id).is_ok() {
+                return Err(Error::new(format!("#{id}"), "this record stands in another file, which is not read"));
+            }
             return Err(Error::new(format!("#{id}"), "the file refers to this record, but it is not there"));
         };
         Text { data: self.data, at, id }.record()

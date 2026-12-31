@@ -104,18 +104,31 @@ pub fn ways_off(knots: &[f64], degree: usize, t: f64, closed: bool) -> Vec<(f64,
 /// The share of the points `span - degree ..= span` in the point at t, and, when `ROWS` is 2 or 3, in its first and
 /// second derivative. The first rows do not depend on how many are asked for.
 pub fn shares<const ROWS: usize>(knots: &[f64], degree: usize, span: usize, t: f64) -> [Row; ROWS] {
+    shares_in(knots, degree, span, t)
+}
+
+/// The same with rows of `WIDTH` numbers, more than the degree. Short rows are worked out much faster, in the same
+/// steps and so with the same digits.
+#[inline(always)]
+pub fn shares_in<const ROWS: usize, const WIDTH: usize>(
+    knots: &[f64],
+    degree: usize,
+    span: usize,
+    t: f64,
+) -> [[f64; WIDTH]; ROWS] {
     // Row r is the value of the functions of degree - r, until the end
-    let mut rows = [[0.0; MAX_DEGREE + 1]; ROWS];
-    let mut value: Row = [0.0; MAX_DEGREE + 1];
+    let mut rows = [[0.0; WIDTH]; ROWS];
+    let mut value = [0.0; WIDTH];
     value[0] = 1.0;
+    // The function j of degree k - 1 lives from knot span - k + 1 + j to knot span + 1 + j
+    let knots = &knots[span + 1 - degree..=span + degree];
     for k in 1..=degree {
         if (1..ROWS).contains(&(degree + 1 - k)) {
             rows[degree + 1 - k] = value;
         }
         let mut carried = 0.0;
         for j in 0..k {
-            // The function j of degree k - 1 lives from knot span - k + 1 + j to knot span + 1 + j
-            let (from, to) = (knots[span + 1 + j - k], knots[span + 1 + j]);
+            let (from, to) = (knots[degree + j - k], knots[degree + j]);
             let part = value[j] / (to - from);
             value[j] = carried + (to - t) * part;
             carried = (t - from) * part;
@@ -126,21 +139,18 @@ pub fn shares<const ROWS: usize>(knots: &[f64], degree: usize, span: usize, t: f
     // A derivative of a higher order than the degree stays 0
     for order in 1..ROWS.min(degree + 1) {
         for lowered in (0..order).rev() {
-            rows[order] = slope(knots, degree - lowered, span, &rows[order]);
+            let degree_now = degree - lowered;
+            let lower = rows[order];
+            let mut result = [0.0; WIDTH];
+            for j in 0..degree_now {
+                let part = degree_now as f64 * lower[j] / (knots[degree + j] - knots[degree + j - degree_now]);
+                result[j] -= part;
+                result[j + 1] += part;
+            }
+            rows[order] = result;
         }
     }
     rows
-}
-
-/// The derivative of the functions of `degree`, from those that are one degree lower.
-fn slope(knots: &[f64], degree: usize, span: usize, lower: &Row) -> Row {
-    let mut result: Row = [0.0; MAX_DEGREE + 1];
-    for j in 0..degree {
-        let part = degree as f64 * lower[j] / (knots[span + 1 + j] - knots[span + 1 + j - degree]);
-        result[j] -= part;
-        result[j + 1] += part;
-    }
-    result
 }
 
 #[cfg(test)]
@@ -164,6 +174,17 @@ mod tests {
                 assert!(((after[0][j] - before[0][j]) / 2e-5 - rows[1][j]).abs() < 1e-7);
                 assert!(((after[1][j] - before[1][j]) / 2e-5 - rows[2][j]).abs() < 1e-7);
             }
+        }
+    }
+
+    #[test]
+    fn short_rows_have_the_same_digits() {
+        let knots = [0.0, 0.0, 0.0, 0.0, 1.0, 1.5, 1.5, 4.0, 4.0, 4.0, 4.0];
+        for i in -3..=90 {
+            let t = i as f64 * 0.05;
+            let s = span(&knots, 3, t);
+            let (long, short): ([Row; 3], [[f64; 4]; 3]) = (shares(&knots, 3, s, t), shares_in(&knots, 3, s, t));
+            assert_eq!(long.map(|row| [row[0], row[1], row[2], row[3]]), short);
         }
     }
 

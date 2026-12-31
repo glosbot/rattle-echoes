@@ -10,7 +10,7 @@ use std::f64::consts::TAU;
 
 use super::equations::{Leg, Radius, Reader, Slot};
 use super::sketch::CurveId;
-use super::system::{Reason, System};
+use super::system::{Reason, System, broken};
 use super::track::{At, BEYOND, Derived, Track, View, WIDE, What};
 
 /// What a place or a pair of places is there for.
@@ -557,8 +557,10 @@ impl System<'_> {
 
     /// The place of a curve among those that are followed by a parameter.
     pub fn track(&mut self, curve: CurveId) -> Result<usize, Reason> {
-        if let Some(track) = self.tracked[curve] {
-            return Ok(track);
+        match self.tracked.get(curve) {
+            Some(Some(track)) => return Ok(*track),
+            Some(None) => {}
+            None => return broken("it refers to a curve that does not exist"),
         }
         let track: Track = self.follow(curve)?;
         self.known.tracks.push(track);

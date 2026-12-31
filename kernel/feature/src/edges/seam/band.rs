@@ -5,6 +5,7 @@
 
 use super::super::missing;
 use super::ball::Place;
+use super::bevelled::{self, plain};
 use super::ring::Ring;
 use super::roll::{Stretch, Way};
 use geom::{Curve, Frame, Segment, Spline, SplineSurface, Surface};
@@ -54,8 +55,12 @@ pub(super) const NEAR: f64 = 1e-6;
 /// spline beside the ball meet, the way of the ball bends suddenly.
 pub(super) fn band(way: &Way, stretch: &Stretch) -> Result<Band> {
     let ring = way.ring;
+    let flat = ring.law.as_ref().filter(|law| law.bevel.is_some());
+    if let Some(band) = flat.and_then(|law| plain(ring, law, &stretch.places, stretch.whole_ring() && ring.closed)) {
+        return Ok(band);
+    }
     let creased = stretch.creases.iter().any(Option::is_some);
-    if let Some(band) = straight(ring, stretch).filter(|_| !creased) {
+    if let Some(band) = straight(ring, stretch).filter(|_| !creased && flat.is_none()) {
         return Ok(band);
     }
     const FIRST: usize = 16;
@@ -66,7 +71,11 @@ pub(super) fn band(way: &Way, stretch: &Stretch) -> Result<Band> {
     while parts.len() <= 2 * MOST {
         let places = stretch.spread(way, &parts)?;
         let wide = places.iter().any(|place| angle(place) > 1.7);
-        let arcs: Result<Vec<Spline>> = places.iter().step_by(2).map(|place| section(place, wide)).collect();
+        let arcs: Result<Vec<Spline>> = places
+            .iter()
+            .step_by(2)
+            .map(|place| if flat.is_some() { Ok(bevelled::section(place.touch)) } else { section(place, wide) })
+            .collect();
         let mut arcs = arcs?;
         let surface = if ring.closed && stretch.whole_ring() {
             arcs.pop();
@@ -75,7 +84,7 @@ pub(super) fn band(way: &Way, stretch: &Stretch) -> Result<Band> {
             SplineSurface::through(&arcs, false, None, None)
         };
         let surface = surface.map_err(|why| Error::broken(format!("rounding: {why}")))?;
-        let off = measured(&surface, &places);
+        let off = measured(&surface, &places, flat.is_some());
         beside = off.iter().copied().fold(0.0, f64::max);
         if beside <= NEAR {
             // Behind a crease the surface may be turned over, but not between its ends where the ball touches the bend
@@ -135,17 +144,28 @@ fn section(place: &Place, wide: bool) -> Result<Spline> {
 }
 
 /// The distance of each arc that lies in the middle between two of those through which the surface goes.
-fn measured(surface: &SplineSurface, places: &[Place]) -> Vec<f64> {
+pub(super) fn measured(surface: &SplineSurface, places: &[Place], flat: bool) -> Vec<f64> {
     let finder = surface.finder();
     let off = |place: &Place| {
         let (whole, [from, to]) = (angle(place), place.touch.map(|touch| touch - place.centre));
         let beside = [0.0, 0.25, 0.5, 0.75, 1.0].map(|part| {
+            if flat {
+                return finder.nearest(place.touch[0] + (place.touch[1] - place.touch[0]) * part).distance.abs();
+            }
             let turned = from * ((1.0 - part) * whole).sin() + to * (part * whole).sin();
             finder.nearest(place.centre + turned / whole.sin()).distance.abs()
         });
         beside.into_iter().fold(0.0, f64::max)
     };
     places.iter().skip(1).step_by(2).map(off).collect()
+}
+
+/// The way across the band at one place, from the left to the right: an arc of the ball, or the line of a bevel.
+pub(super) fn across(ring: &Ring, place: &Place) -> Result<Segment> {
+    match &ring.law {
+        Some(law) if law.bevel.is_some() => bevelled::across(place.touch),
+        _ => arc(place.centre, place.touch, place.radius),
+    }
 }
 
 /// The arc on a ball between two places, the short way.

@@ -3,7 +3,7 @@ OK    fillet_bracket | Bracket | result solid, 27404.938338 mm3, 9388.404824 mm2
 OK    fillet_bracket | Bracket with sharp edges, beside it | result solid, 27906.932112 mm3, 10206.517114 mm2, 20 faces, 46 edges
 NOTE  fillet_bracket | Material that the foot alone loses 456.823250 mm³, expected 456.823250
 OK    fillet_controller | Housing with sharp edges | before solid, 204018.064082 mm3, 26966.269361 mm2, 3 faces, 2 edges
-OK    fillet_controller | Housing | result solid, 191659.356313 mm3, 26106.000124 mm2, 11 faces, 10 edges
+OK    fillet_controller | Housing | result solid, 191659.356293 mm3, 26106.000123 mm2, 11 faces, 10 edges
 OK    fillet_controller | Left stick | result solid, 1293.645853 mm3, 846.880515 mm2, 6 faces, 5 edges
 OK    fillet_controller | Right stick | result solid, 1293.645853 mm3, 846.880515 mm2, 6 faces, 5 edges
 OK    fillet_controller | Button 1 | result solid, 90.816826 mm3, 113.662264 mm2, 4 faces, 3 edges
@@ -13,24 +13,145 @@ OK    fillet_controller | Button 4 | result solid, 90.816826 mm3, 113.662264 mm2
 OK    fillet_controller | Cross | result solid, 836.100524 mm3, 708.060873 mm2, 26 faces, 60 edges
 NOTE  fillet_controller | Material that the cross loses 24.059476 mm³, expected 24.059476
 OK    fillet_soap_dish | Block with sharp edges | before solid, 324784.777961 mm3, 33857.274123 mm2, 10 faces, 24 edges
-OK    fillet_soap_dish | Dish with a sharp bowl | before solid, 152707.913856 mm3, 38039.315004 mm2, 31 faces, 64 edges
-OK    fillet_soap_dish | Dish | result solid, 160751.992564 mm3, 36238.107641 mm2, 36 faces, 69 edges
+OK    fillet_soap_dish | Dish with a sharp bowl | before solid, 152707.913857 mm3, 38039.315003 mm2, 31 faces, 64 edges
+OK    fillet_soap_dish | Dish | result solid, 160751.992565 mm3, 36238.107641 mm2, 36 faces, 69 edges
 OK    fillet_soap_dish | Dish, cut open | result solid, 80375.996282 mm3, 19009.567086 mm2, 31 faces, 79 edges
 NOTE  fillet_soap_dish | Material that the ball leaves in the bowl 8304.669444 mm³
-NOTE  fillet_soap_dish | Water that the bowl holds 144376.733520 mm³
-STEP  fillet_soap_dish | Dish: no place for a seam on 4 faces, the first at 52.0000, 41.2474, 6.3397; other programs can take them for another part of their surface
-STEP  fillet_soap_dish | Dish, cut open: no place for a seam on 2 faces, the first at -59.0711, -58.9289, 15.0000; other programs can take them for another part of their surface; an edge lies 0.0008 mm beside a face at -41.9992, -100.0000, 5.0000
+NOTE  fillet_soap_dish | Water that the bowl holds 144376.733521 mm³
 OK    fillet_cross_handle | Handle with sharp edges at the arms | before solid, 59156.378591 mm3, 12530.968900 mm2, 21 faces, 35 edges
-OK    fillet_cross_handle | Handle | result solid, 56993.179324 mm3, 13281.841852 mm2, 27 faces, 41 edges
+OK    fillet_cross_handle | Handle | result solid, 56993.179324 mm3, 13281.841853 mm2, 27 faces, 41 edges
 OK    fillet_dial | Dial with sharp edges | before solid, 54318.691349 mm3, 9651.582645 mm2, 8 faces, 14 edges
 OK    fillet_dial | Dial | result solid, 63974.475773 mm3, 12088.227377 mm2, 29 faces, 64 edges
 OK    fillet_dial | Dial with sharp edges, beside it | result solid, 64271.841074 mm3, 12213.649707 mm2, 27 faces, 56 edges
-OK    fillet_tab_lid | Lid | result solid, 89774.501606 mm3, 18354.291562 mm2, 55 faces, 130 edges
+OK    fillet_tab_lid | Lid | result solid, 89774.501606 mm3, 18354.291562 mm2, 55 faces, 129 edges
 OK    fillet_tab_lid | Lid with a sharp edge around the grip | result solid, 89742.932167 mm3, 18444.315401 mm2, 37 faces, 89 edges
 NOTE  fillet_tab_lid | Material added at the inner part less that taken at the outer 31.569438 mm³, expected 31.569438
+OK    fillet_pen_stand | Sharp slice, by chord | before solid, 26138.236280 mm3, 8599.294258 mm2, 7 faces, 15 edges
+OK    fillet_pen_stand | Slice, by chord: faces that stayed | result surface, 0.000000 mm3, 7937.982364 mm2, 7 faces, 30 edges
+OK    fillet_pen_stand | Slice, by chord: new round faces | result surface, 0.000000 mm3, 396.978316 mm2, 5 faces, 20 edges
+OK    fillet_pen_stand | Widths, by chord | result solid, 90.477868 mm3, 246.300864 mm2, 15 faces, 10 edges
+OK    fillet_pen_stand | Sharp slice, one radius | before solid, 26138.236280 mm3, 8599.294258 mm2, 7 faces, 15 edges
+OK    fillet_pen_stand | Slice, one radius: faces that stayed | result surface, 0.000000 mm3, 7933.960962 mm2, 7 faces, 30 edges
+OK    fillet_pen_stand | Slice, one radius: new round faces | result surface, 0.000000 mm3, 319.887561 mm2, 5 faces, 20 edges
+OK    fillet_pen_stand | Widths, one radius | result solid, 69.659536 mm3, 194.255032 mm2, 15 faces, 10 edges
+OK    fillet_pen_stand | Pen stand | result solid, 97181.019671 mm3, 16320.060723 mm2, 18 faces, 36 edges
+OK    fillet_pen_stand | Blue pen | result solid, 3870.442149 mm3, 2035.752040 mm2, 3 faces, 2 edges
+OK    fillet_pen_stand | Green pen | result solid, 3870.442149 mm3, 2035.752040 mm2, 3 faces, 2 edges
+OK    fillet_pen_stand | Black pen | result solid, 3870.442149 mm3, 2035.752040 mm2, 3 faces, 2 edges
+NOTE  fillet_pen_stand | Corner 1 of 40 degrees: width with one radius 11.960473 mm
+NOTE  fillet_pen_stand | Corner 2 of 90 degrees: width with one radius 9.000000 mm
+NOTE  fillet_pen_stand | Corner 3 of 150 degrees: width with one radius 3.294230 mm
+NOTE  fillet_pen_stand | Corner 4 of 100 degrees: width with one radius 8.181432 mm
+NOTE  fillet_pen_stand | Corner 5 of 160 degrees: width with one radius 2.209676 mm
+NOTE  fillet_pen_stand | Volume of the slice by chord 25708.971612 mm³, expected 25708.971612
+NOTE  fillet_pen_stand | Volume of the slice with one radius 25526.036571 mm³, expected 25526.036571
+NOTE  fillet_pen_stand | Volume of the stand 97181.019671 mm³, expected 97181.019671
+OK    fillet_wrist_rest | Board with sharp edges | before solid, 237259.678575 mm3, 30858.123377 mm2, 10 faces, 24 edges
+OK    fillet_wrist_rest | Only the named edge: faces that stayed | result surface, 0.000000 mm3, 27842.123377 mm2, 10 faces, 29 edges
+OK    fillet_wrist_rest | Only the named edge: round faces | result surface, 0.000000 mm3, 2368.760861 mm2, 1 faces, 4 edges
+OK    fillet_wrist_rest | Only the named edge: flat ends | result surface, 0.000000 mm3, 72.535421 mm2, 2 faces, 6 edges
+OK    fillet_wrist_rest | Where the rounding ends | mark solid, 206.710262 mm3, 407.236006 mm2, 8 faces, 6 edges
+OK    fillet_wrist_rest | Whole chain: faces that stayed | result surface, 0.000000 mm3, 20411.070540 mm2, 10 faces, 32 edges
+OK    fillet_wrist_rest | Whole chain: round faces | result surface, 0.000000 mm3, 8015.982070 mm2, 8 faces, 24 edges
+OK    fillet_wrist_rest | Wrist rest | result solid, 233052.624171 mm3, 30283.419659 mm2, 13 faces, 31 edges
+OK    fillet_wrist_rest | Keyboard | result solid, 211968.000000 mm3, 42048.000000 mm2, 6 faces, 12 edges
+OK    fillet_wrist_rest | Keys | result solid, 58752.000000 mm3, 33840.000000 mm2, 216 faces, 432 edges
+NOTE  fillet_wrist_rest | Material that the front edge alone loses 4207.054405 mm³, expected 4207.054405
+NOTE  fillet_wrist_rest | Area of the two flat ends 72.535421 mm², expected 72.535421
+NOTE  fillet_wrist_rest | Edges in the chain 8.000000 
+NOTE  fillet_wrist_rest | Material that the whole chain loses 14651.613475 mm³, expected 14651.613475
+OK    fillet_recorder | Beak with a sharp rim | before solid, 39958.411033 mm3, 7430.677138 mm2, 6 faces, 6 edges
+OK    fillet_recorder | Head joint | result solid, 27568.496667 mm3, 10661.335660 mm2, 15 faces, 34 edges
+OK    fillet_recorder | Tip, two and a half times as large | result solid, 105993.889995 mm3, 15109.221419 mm2, 9 faces, 19 edges
+OK    fillet_recorder | Head joint with a sharp lip | result solid, 27604.715694 mm3, 10700.778528 mm2, 14 faces, 31 edges
+NOTE  fillet_recorder | Material that the lip loses, against rounding first and grinding after 36.219027 mm³, expected 36.219027
+NOTE  fillet_recorder | Arcs round at the beak 1.000000 
+OK    fillet_fence | Post with sharp edges | before solid, 724800.000000 mm3, 54641.176343 mm2, 9 faces, 16 edges
+OK    fillet_fence | Post 1 | result solid, 711525.197129 mm3, 51588.297636 mm2, 13 faces, 32 edges
+OK    fillet_fence | Post 2 | result solid, 711525.197129 mm3, 51588.297636 mm2, 13 faces, 32 edges
+OK    fillet_fence | Picket 1 | result solid, 101363.682800 mm3, 16001.202761 mm2, 13 faces, 32 edges
+OK    fillet_fence | Picket 2 | result solid, 101363.682800 mm3, 16001.202761 mm2, 13 faces, 32 edges
+OK    fillet_fence | Picket 3 | result solid, 101363.682800 mm3, 16001.202761 mm2, 13 faces, 32 edges
+OK    fillet_fence | Picket 4 | result solid, 101363.682800 mm3, 16001.202761 mm2, 13 faces, 32 edges
+OK    fillet_fence | Rail 1 | result solid, 58464.000000 mm3, 13896.000000 mm2, 6 faces, 12 edges
+OK    fillet_fence | Rail 2 | result solid, 58464.000000 mm3, 13896.000000 mm2, 6 faces, 12 edges
+OK    fillet_fence | Top with round edges, twice as large | result solid, 1173201.250706 mm3, 62642.043173 mm2, 13 faces, 32 edges
+OK    fillet_fence | Top with sharp edges, twice as large | result solid, 1190400.000000 mm3, 64964.705374 mm2, 9 faces, 16 edges
+NOTE  fillet_fence | Material that a post loses 13274.802871 mm³, expected 13274.802871
+NOTE  fillet_fence | Material that a picket loses 3190.983867 mm³, expected 3190.983867
+NOTE  fillet_fence | Upright edges of a post, each ending in a corner of four faces 4.000000 
+OK    fillet_lever | Lever with sharp edges | before solid, 39088.000000 mm3, 10118.571000 mm2, 10 faces, 22 edges
+OK    fillet_lever | Handle | result solid, 66182.610404 mm3, 16492.761733 mm2, 22 faces, 46 edges
+OK    fillet_lever | Where the grip begins, enlarged | result solid, 128920.596798 mm3, 15997.900149 mm2, 14 faces, 36 edges
+NOTE  fillet_lever | Material that the lever loses 2712.848453 mm³, expected 2712.848453
+NOTE  fillet_lever | Upper edges with one radius or the other 4.000000 
+OK    fillet_cheese | Board | result solid, 45074.946824 mm3, 15104.187357 mm2, 10 faces, 24 edges
+OK    fillet_cheese | Wedge with sharp edges | before solid, 53169.710333 mm3, 9896.872778 mm2, 5 faces, 9 edges
+OK    fillet_cheese | Balls at rest in the six corners | tool solid, 3141.592654 mm3, 1884.955592 mm2, 6 faces, 0 edges
+OK    fillet_cheese | Cheese | result solid, 48325.619997 mm3, 8019.862946 mm2, 25 faces, 41 edges
+OK    fillet_cheese | Wedge with sharp edges, behind | result solid, 53169.710333 mm3, 9896.872778 mm2, 5 faces, 9 edges
+NOTE  fillet_cheese | Volume of the rounded wedge 48760.846210 mm³, expected 48760.846210
+NOTE  fillet_cheese | Faces: 5 old ones, 9 roundings and 6 parts of balls 20.000000 , expected 20.000000
+NOTE  fillet_cheese | How far the tip ball rests from the old tip 20.667827 mm
+OK    fillet_power_bank | Block with sharp edges | before solid, 186368.000000 mm3, 22720.000000 mm2, 6 faces, 12 edges
+OK    fillet_power_bank | Tongue of the large port | result solid, 169.400000 mm3, 233.200000 mm2, 6 faces, 12 edges
+OK    fillet_power_bank | Button | result solid, 117.947955 mm3, 152.807067 mm2, 3 faces, 2 edges
+OK    fillet_power_bank | Lamps | result solid, 38.603891 mm3, 112.594681 mm2, 12 faces, 8 edges
+OK    fillet_power_bank | Case | result solid, 181737.533016 mm3, 22147.905183 mm2, 46 faces, 106 edges
+OK    fillet_power_bank | Case with ball corners, behind | result solid, 183051.538882 mm3, 21515.008520 mm2, 18 faces, 36 edges
+NOTE  fillet_power_bank | Slice between the setbacks of the long edges 139240.353816 mm³, expected 139240.353816
+NOTE  fillet_power_bank | Slice between the setbacks of the short edges 110162.630378 mm³, expected 110162.630378
+NOTE  fillet_power_bank | Slice between the setbacks of the upright edges 115263.207586 mm³, expected 115263.207586
+NOTE  fillet_power_bank | Faces: 6 flat, 8 roundings and 4 patches 18.000000 , expected 18.000000
+OK    fillet_remote | Case with a sharp rim | before solid, 127043.963509 mm3, 22416.990877 mm2, 10 faces, 24 edges
+OK    fillet_remote | Buttons of the smooth one | result solid, 3624.141285 mm3, 3551.884654 mm2, 42 faces, 28 edges
+OK    fillet_remote | The smooth case | result solid, 122740.993541 mm3, 22543.794640 mm2, 46 faces, 68 edges
+OK    fillet_remote | Cross-section of the smooth one | result solid, 223.048000 mm3, 603.836402 mm2, 10 faces, 24 edges
+OK    fillet_remote | Comb of the smooth one | mark solid, 113.122875 mm3, 923.439857 mm2, 141 faces, 94 edges
+OK    fillet_remote | Buttons of the ordinary one | result solid, 3624.141285 mm3, 3551.884654 mm2, 42 faces, 28 edges
+OK    fillet_remote | The ordinary case | result solid, 122200.621008 mm3, 22421.367576 mm2, 46 faces, 68 edges
+OK    fillet_remote | Cross-section of the ordinary one | result solid, 223.048000 mm3, 597.936270 mm2, 10 faces, 24 edges
+OK    fillet_remote | Comb of the ordinary one | mark solid, 115.443496 mm3, 942.790220 mm2, 147 faces, 98 edges
+NOTE  fillet_remote | Material that the smooth rim takes away 1613.766657 mm³, expected 1613.766657
+NOTE  fillet_remote | Bend of the smooth rounding where it meets a flat face 0.000000 1/mm
+NOTE  fillet_remote | Bend of the smooth rounding in its middle 0.245393 1/mm
+NOTE  fillet_remote | Material that the ordinary rim takes away 2154.139190 mm³, expected 2154.139190
+NOTE  fillet_remote | Bend of the ordinary rounding where it meets a flat face 0.200000 1/mm
+NOTE  fillet_remote | Bend of the ordinary rounding in its middle 0.200000 1/mm
+OK    fillet_stop_bar | Bar with a sharp front edge | before solid, 102013.867349 mm3, 18019.265392 mm2, 13 faces, 27 edges
+OK    fillet_stop_bar | Clamping bar | result solid, 98607.711963 mm3, 17355.403234 mm2, 14 faces, 30 edges
+OK    fillet_stop_bar | Bar with a sharp edge, behind it | result solid, 102013.867349 mm3, 18019.265392 mm2, 13 faces, 27 edges
+NOTE  fillet_stop_bar | Volume, the same as rounded before drilling 98607.711963 mm³, expected 98607.711963
+OK    fillet_pan_lid | Lid with sharp edges | before solid, 48714.722719 mm3, 17274.925971 mm2, 15 faces, 14 edges
+OK    fillet_pan_lid | Lid | result solid, 48132.572154 mm3, 16748.122256 mm2, 17 faces, 16 edges
+OK    fillet_pan_lid | Lid with sharp edges, beside it | result solid, 48714.722719 mm3, 17274.925971 mm2, 15 faces, 14 edges
+NOTE  fillet_pan_lid | Material that the boss gets, less what the rim loses -582.150565 mm³, expected -582.150565
+OK    fillet_wall_tray | Tray with sharp edges | before solid, 96340.080315 mm3, 28884.961252 mm2, 7 faces, 12 edges
+OK    fillet_wall_tray | Key tray | result solid, 98305.574769 mm3, 26577.916341 mm2, 25 faces, 46 edges
+OK    fillet_wall_tray | Tray with sharp edges, behind it | result solid, 96340.080315 mm3, 28884.961252 mm2, 7 faces, 12 edges
+NOTE  fillet_wall_tray | Weight in a plastic of 1.24 g/cm³ 121.898913 
+OK    fillet_log_wedge | Wedge with sharp edges | before solid, 154847.358042 mm3, 25457.951992 mm2, 8 faces, 17 edges
+OK    fillet_log_wedge | Sharp tip, five times as large | before solid, 4320.011027 mm3, 2562.231926 mm2, 5 faces, 9 edges
+OK    fillet_log_wedge | Wedge | result solid, 154757.749293 mm3, 25248.378935 mm2, 11 faces, 26 edges
+OK    fillet_log_wedge | Tip, five times as large | result solid, 4186.416702 mm3, 2401.918735 mm2, 6 faces, 12 edges
+OK    fillet_log_wedge | Wedge with sharp edges, behind it | result solid, 154847.358042 mm3, 25457.951992 mm2, 8 faces, 17 edges
+NOTE  fillet_log_wedge | Material that the roundings take away 89.608749 mm³, expected 89.608749
+NOTE  fillet_log_wedge | Length of the tip that the small rounding takes 2.379385 mm
 EQUAL   fillet_bracket | 2 solids, 55311.870483 mm3, 19594.921949 mm2
-EQUAL   fillet_controller | 8 solids, 195446.015901 mm3, 28962.471232 mm2 | measured in pieces; whole faces gave 195439.965398 mm3, 28962.032747 mm2
-EQUAL   fillet_cross_handle | 1 solids, 56993.179153 mm3, 13281.841868 mm2
-EQUAL   fillet_dial | 2 solids, 128246.316946 mm3, 24301.877061 mm2
-EQUAL   fillet_soap_dish | 2 solids, 241127.628561 mm3, 55247.647414 mm2
+EQUAL   fillet_cheese | 3 solids, 146570.278872 mm3, 33020.923283 mm2
+EQUAL   fillet_controller | 8 solids, 195447.596168 mm3, 28962.567953 mm2
+EQUAL   fillet_cross_handle | 1 solids, 56993.258000 mm3, 13281.827091 mm2
+EQUAL   fillet_dial | 2 solids, 128246.316849 mm3, 24301.877084 mm2
+EQUAL   fillet_fence | 10 solids, 4309034.376126 mm3, 322580.154855 mm2
+EQUAL   fillet_lever | 2 solids, 195103.207202 mm3, 32490.661882 mm2
+EQUAL   fillet_log_wedge | 3 solids, 313791.524037 mm3, 53108.249662 mm2
+EQUAL   fillet_pan_lid | 2 solids, 96847.294872 mm3, 34023.048228 mm2
+EQUAL   fillet_pen_stand | 14 solids, 108952.483524 mm3, 22867.872738 mm2
+EQUAL   fillet_power_bank | 8 solids, 365115.025331 mm3, 44161.515558 mm2
+EQUAL   fillet_recorder | 3 solids, 161167.107687 mm3, 36471.336020 mm2
+EQUAL   fillet_remote | 32 solids, 252635.993120 mm3, 53270.704193 mm2
+EQUAL   fillet_soap_dish | 2 solids, 241127.987572 mm3, 55247.679717 mm2
+EQUAL   fillet_stop_bar | 2 solids, 200621.579317 mm3, 35374.668623 mm2
 EQUAL   fillet_tab_lid | 2 solids, 179517.433774 mm3, 36798.606963 mm2
+EQUAL   fillet_wall_tray | 2 solids, 194645.643435 mm3, 55462.887743 mm2
+EQUAL   fillet_wrist_rest | 38 solids, 503772.624172 mm3, 106171.419659 mm2

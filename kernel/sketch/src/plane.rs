@@ -15,6 +15,34 @@ pub(crate) const TOUCH: f64 = 1e-5;
 /// off). Beyond it the level direction in the plane gets lost in rounding, so x takes its place.
 const LEVEL: f64 = 0.999999;
 
+/// Nothing that is drawn lies farther from the origin than this or is larger, in millimetres. A thousand kilometres:
+/// beyond it the sums of areas and lengths lose their meaning.
+pub(crate) const REACH: f64 = 1e9;
+
+/// Whether a place is made of numbers and lies within [`REACH`].
+pub(crate) fn near(p: Vec3) -> bool {
+    p.x.abs() <= REACH && p.y.abs() <= REACH && p.z.abs() <= REACH
+}
+
+/// Whether a plane that a user gives stands somewhere and its axes are numbers.
+pub(crate) fn given_plane(place: &Frame) -> Result<()> {
+    let axes = [place.x, place.y, place.z].iter().all(|axis| near(*axis));
+    if near(place.origin) && axes {
+        Ok(())
+    } else {
+        Err(Error::refused(format!("the plane of an area has a number that is none, or reaches beyond {REACH:e} mm")))
+    }
+}
+
+/// A place that a user gives.
+pub(crate) fn given(p: Vec3) -> Result<()> {
+    if near(p) {
+        Ok(())
+    } else {
+        Err(Error::refused(format!("a place is not a number, or lies farther than {REACH:e} mm from the origin")))
+    }
+}
+
 pub(crate) fn line(from: Vec3, to: Vec3) -> Result<Segment> {
     let way = to - from;
     let direction = way.unit().ok_or_else(|| Error::refused("a line needs two different points"))?;

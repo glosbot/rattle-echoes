@@ -1,9 +1,11 @@
 // SPDX-FileCopyrightText: The RattleEchoes authors
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 
-//! How a plane follows a bent piece of a path: curves of degree 3 whose steps are halved until they are close enough.
+//! How a plane follows a bent piece of a path: curves of degree 3 whose steps are halved until they are close enough, or
+//! longer ones of degree 5 where that takes very many.
 
 use super::curves::{FOLLOW, cubic};
+use super::long::{Pose, fewer};
 use super::motion::{plane, turned_by};
 use geom::Spline;
 use num::{Error, Matrix, Result, Vec3};
@@ -49,7 +51,14 @@ struct Stretch {
     /// The origin and the axes at both ends, and the control points between them.
     ends: [Arms; 2],
     inner: [Vec<Vec3>; 3],
-    /// The arms at the end, and how much of the path lies behind it.
+    /// The arms at the start of each step and at the end, and how much of the path lies behind it.
+    marks: Vec<Mark>,
+}
+
+/// The arms at a place of the path, and how much of it lies behind.
+#[derive(Clone, Copy)]
+struct Mark {
+    at: f64,
     arms: Arms,
     passed: f64,
 }
@@ -62,6 +71,8 @@ impl Walk {
         let mut passed = 0.0;
         let mut knots = vec![0.0; 2];
         let mut points: [Vec<Vec3>; 3] = Default::default();
+        let mut marks: Vec<Mark> = Vec::new();
+        let mut all_stops = vec![0.0];
         for part in parts {
             let mut stops = part.knots.clone();
             stops.dedup();
@@ -88,7 +99,11 @@ impl Walk {
                     }
                 }
                 knots.extend((1..=steps).flat_map(|n| [ends[0] + (ends[1] - ends[0]) * n as f64 / steps as f64; 2]));
-                (arms, passed) = (stretch.arms, stretch.passed);
+                if let Some((end, before)) = stretch.marks.split_last() {
+                    marks.extend(before);
+                    (arms, passed) = (end.arms, end.passed);
+                }
+                all_stops.push(ends[1]);
             }
         }
         knots.insert(0, 0.0);
@@ -96,11 +111,29 @@ impl Walk {
         let last =
             place(&parts[parts.len() - 1], 1.0).ok_or_else(|| Error::refused("the path stands still at its end"))?;
         let [origin, x, y] = arms.map(|arm| turned_by(last.way, self.twist, arm));
+        let end = plane(last.point + origin, x, y);
+        let pose = |v: f64| self.at(parts, &marks, v);
+        if let Some(curves) = fewer(&pose, &all_stops, self.reach, marks.len())?
+            && let Ok(curves) = <[Spline; 3]>::try_from(curves)
+        {
+            return Ok((curves, end));
+        }
         let curves = points.map(|points| Spline { degree: 3, knots: knots.clone(), points, weights: Vec::new() });
         for curve in &curves {
             curve.check().map_err(|why| Error::broken(format!("the way of the outline: {why}")))?;
         }
-        Ok((curves, plane(last.point + origin, x, y)))
+        Ok((curves, end))
+    }
+
+    /// The origin and the axes at a place of the whole piece, carried on from the mark before it.
+    fn at(&self, parts: &[Spline], marks: &[Mark], v: f64) -> Result<Pose> {
+        let still = || Error::refused("the path stands still at one of its places");
+        let mark = marks[marks.partition_point(|mark| mark.at <= v).max(1) - 1];
+        let part = &parts[parts.partition_point(|part| part.domain().1 <= mark.at).min(parts.len() - 1)];
+        let arms = self.carried(part, mark.arms, mark.at, v).ok_or_else(still)?;
+        let passed = mark.passed + part.length(mark.at, v);
+        let pose = self.pose(&place(part, v).ok_or_else(still)?, arms, passed);
+        Ok(pose.map(|(value, _)| value).to_vec())
     }
 
     /// One curve of degree 3 for each of the even steps. None when they are more than `FOLLOW` off.
@@ -117,7 +150,9 @@ impl Walk {
         let first = now.map(|(value, _)| value);
         let mut inner: [Vec<Vec3>; 3] = Default::default();
         let third = (to - from) / (3 * steps) as f64;
+        let mut marks = Vec::with_capacity(steps + 1);
         for i in 0..steps {
+            marks.push(Mark { at: quarter(4 * i), arms, passed });
             let mut poses = vec![now];
             for n in 4 * i..4 * i + 4 {
                 arms = self.carried(path, arms, quarter(n), quarter(n + 1))?;
@@ -140,7 +175,8 @@ impl Walk {
             }
             now = poses[4];
         }
-        Some(Stretch { ends: [first, now.map(|(value, _)| value)], inner, arms, passed })
+        marks.push(Mark { at: to, arms, passed });
+        Some(Stretch { ends: [first, now.map(|(value, _)| value)], inner, marks })
     }
 
     /// The origin and the axes at a place of the path, and how fast they move there.

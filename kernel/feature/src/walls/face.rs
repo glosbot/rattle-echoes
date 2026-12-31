@@ -8,15 +8,16 @@ use super::{GAP, at};
 use crate::ground::Ground;
 use body::{Body, Shapes, Topology};
 use geom::{Surface, angle_near};
-use num::{Error, Result, Vec3};
+use num::{Error, Fault, Result, Vec3};
 use std::f64::consts::TAU;
+use std::rc::Rc;
 
 /// A face of the solid.
 pub(super) struct Face<'a> {
     /// What to call it in an error.
     pub name: String,
     /// The surface on which it lies now.
-    ground: Ground<'a>,
+    ground: Rc<Ground<'a>>,
     /// 1 where the normal of the surface leads out of the solid, -1 where it leads into it.
     pub side: f64,
     /// How far it moves out of the solid, in millimetres.
@@ -43,7 +44,13 @@ impl Look {
     }
 }
 
-impl Face<'_> {
+impl<'a> Face<'a> {
+    /// The same face when it has gone a part of its way.
+    pub fn part(&self, part: f64) -> Face<'a> {
+        let (ground, moved) = (Rc::clone(&self.ground), self.moved.clone());
+        Face { name: self.name.clone(), ground, side: self.side, out: self.out * part, moved }
+    }
+
     /// From the face as it is when it has gone the share `part` of its way. `last` is what was seen from a place nearby.
     pub fn look(&self, place: Vec3, part: f64, last: Option<&Look>) -> Option<Look> {
         let foot = self.ground.nearest(place, last.map(|last| last.foot));
@@ -84,16 +91,15 @@ impl Face<'_> {
         if let Err(error) = &self.moved {
             return error.clone();
         }
-        no_room(&self.name, self.out)
+        Error::missing(&no_room(&self.name, self.out), "feature")
     }
 }
 
 /// An edge lies this near to its faces, in millimetres, also where a file or a spline is not quite exact.
 const THERE: f64 = 1e-5;
 
-fn no_room(name: &str, out: f64) -> Error {
-    let text = format!("a wall behind which {name} vanishes: {} mm is too much for it", out.abs());
-    Error::missing(&text, "feature")
+fn no_room(name: &str, out: f64) -> String {
+    format!("a wall behind which {name} vanishes: {} mm is too much for it", out.abs())
 }
 
 /// Is a surface bent so sharply that nobody can tell it from an edge?
@@ -120,6 +126,9 @@ pub(super) fn faces<'a>(
     if out.len() != topology.faces.len() {
         return Err(Error::argument("a distance for each face is needed"));
     }
+    // The faces around another one can close the place that it leaves. Where they cannot, a solid may need more than is
+    // written here, but a sheet would be torn
+    let gone = |text: String| if body.solid { Error::missing(&text, "feature") } else { Error::refused(text) };
     let mut result = Vec::with_capacity(out.len());
     for (number, (face, &out)) in topology.faces.iter().zip(out).enumerate() {
         let spline = splines.get(number).and_then(Option::as_ref);
@@ -131,15 +140,15 @@ pub(super) fn faces<'a>(
         } else {
             let range = spline.map_or_else(|| range(base, body, &face.triangles), |spline| spline.range);
             match base.parallel(side * out, range, GAP) {
-                Ok(parallel) if is_crease(&parallel.surface) => Err(no_room(&name, out)),
+                Ok(parallel) if is_crease(&parallel.surface) => Err(gone(no_room(&name, out))),
                 Ok(parallel) => Ok(parallel.surface),
-                Err(error) if error.fault == num::Fault::Refused => {
-                    Err(Error::missing(&format!("a wall behind which {name} vanishes ({})", error.text), "feature"))
+                Err(error) if error.fault == Fault::Refused => {
+                    Err(gone(format!("a wall behind which {name} vanishes ({})", error.text)))
                 }
                 Err(error) => return Err(Error { text: format!("{name}: {}", error.text), ..error }),
             }
         };
-        result.push(Face { name, ground: Ground::new(base), side, out, moved });
+        result.push(Face { name, ground: Rc::new(Ground::new(base)), side, out, moved });
     }
     Ok(result)
 }

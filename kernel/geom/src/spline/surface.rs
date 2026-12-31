@@ -3,7 +3,7 @@
 
 //! What a spline surface can do.
 
-use super::basis::{domain, part_with, shares, smooth_parts, span_inside, spans, ways_off};
+use super::basis::{MAX_DEGREE, domain, part_with, shares, smooth_parts, span_inside, spans, ways_off};
 use super::curve::{check_knots, check_points, even_steps};
 use super::net::{Piece, Rows, Weighted, bounds, grown, join, part};
 use super::search::{self, Node};
@@ -72,14 +72,19 @@ impl SplineSurface {
         same_points(&self.rows_v().at(first)[0], &self.rows_v().at(last)[0])
     }
 
-    /// The same surface with the knot u added `times` times.
+    /// The same surface with the knot u added `times` times. A u outside of the domain, or one that is no number,
+    /// changes nothing.
     pub fn with_knot_u(&self, u: f64, times: usize) -> SplineSurface {
+        let (first, last) = self.domain_u();
+        if !(u >= first && u <= last) {
+            return self.clone();
+        }
         let mut rows = self.rows_u();
         rows.insert(u, times);
         self.with_u(rows)
     }
 
-    /// The same surface with the knot v added `times` times.
+    /// The same surface with the knot v added `times` times, as `with_knot_u`.
     pub fn with_knot_v(&self, v: f64, times: usize) -> SplineSurface {
         self.swapped().with_knot_u(v, times).swapped()
     }
@@ -128,14 +133,14 @@ impl SplineSurface {
         }
     }
 
-    /// The same surface with higher degrees.
+    /// The same surface with higher degrees, at most 25.
     pub fn raised(&self, degree_u: usize, degree_v: usize) -> SplineSurface {
         self.raised_u(degree_u).swapped().raised_u(degree_v).swapped()
     }
 
     fn raised_u(&self, degree: usize) -> SplineSurface {
         let mut rows = self.rows_u();
-        while rows.degree < degree {
+        while rows.degree < degree.min(MAX_DEGREE) {
             rows.raise();
         }
         self.with_u(rows)
@@ -188,25 +193,34 @@ impl SplineSurface {
     /// the borders; a closed surface is not walked across its seam.
     pub fn nearest_from(&self, p: Vec3, u: f64, v: f64) -> Foot {
         let (parts_u, parts_v) = self.smooth_parts();
-        let (u, v) = (u.clamp(parts_u[0], parts_u[parts_u.len() - 1]), v.clamp(parts_v[0], parts_v[parts_v.len() - 1]));
-        let (mut u, mut v) = (u, v);
+        self.walk_from(p, (u, v), &parts_u, &parts_v)
+    }
+
+    /// `nearest_from`, when it is known between which u and which v the surface has no kink.
+    fn walk_from(&self, p: Vec3, (u, v): (f64, f64), parts_u: &[f64], parts_v: &[f64]) -> Foot {
+        let (mut u, mut v) =
+            (u.clamp(parts_u[0], parts_u[parts_u.len() - 1]), v.clamp(parts_v[0], parts_v[parts_v.len() - 1]));
         let mut best = f64::INFINITY;
+        // Up to four parts meet at a place; the number says how many
         let around = |u: f64, v: f64| {
-            let sides = |parts: &[f64], t: f64| {
-                let (behind, before) = (part_with(parts, t, true), part_with(parts, t, false));
-                if behind == before { vec![behind] } else { vec![behind, before] }
-            };
-            let mut result = Vec::with_capacity(4);
-            for a in sides(&parts_u, u) {
-                result.extend(sides(&parts_v, v).into_iter().map(|b| [a.0, a.1, b.0, b.1]));
+            let sides = |parts: &[f64], t: f64| [part_with(parts, t, true), part_with(parts, t, false)];
+            let (along_u, along_v) = (sides(parts_u, u), sides(parts_v, v));
+            let count = |sides: &[(f64, f64); 2]| if sides[0] == sides[1] { 1 } else { 2 };
+            let mut result = [[0.0; 4]; 4];
+            let mut number = 0;
+            for a in &along_u[..count(&along_u)] {
+                for b in &along_v[..count(&along_v)] {
+                    result[number] = [a.0, a.1, b.0, b.1];
+                    number += 1;
+                }
             }
-            result
+            (result, number)
         };
         // At a kink the way may go on behind it
         let mut parts = around(u, v);
         for _ in 0..2 * (parts_u.len() + parts_v.len()) {
             let mut found = (u, v, best);
-            for &part in &parts {
+            for &part in &parts.0[..parts.1] {
                 let there = self.walk(p, u, v, part);
                 if there.2 < found.2 {
                     found = there;
@@ -217,7 +231,7 @@ impl SplineSurface {
             }
             (u, v, best) = found;
             let next = around(u, v);
-            if next.len() == 1 && next == parts {
+            if next.1 == 1 && next == parts {
                 break;
             }
             parts = next;
@@ -563,8 +577,12 @@ impl<'a> Finder<'a> {
         Finder { surface, pieces, parts_u, parts_v, levels }
     }
 
-    /// The parameters of the nearest point and the distance, negative behind the surface.
+    /// The parameters of the nearest point and the distance, negative behind the surface. For a point that is no finite
+    /// one they are the first parameters, with a distance that is no number.
     pub fn nearest(&self, p: Vec3) -> Foot {
+        if !p.is_finite() {
+            return Foot { u: self.surface.domain_u().0, v: self.surface.domain_v().0, distance: f64::NAN };
+        }
         let top = self.levels.len() - 1;
         let polish = |u: f64, v: f64| {
             let (u, v) = self.polish(p, u, v);
@@ -572,6 +590,12 @@ impl<'a> Finder<'a> {
         };
         let (u, v, _) = search::nearest(vec![self.block(top, 0, 0)], p, &polish, &|node| self.open(node));
         self.surface.foot(p, u, v, self.surface.point(u, v))
+    }
+
+    /// What `SplineSurface::nearest_from` gives, without looking for the kinks of the surface each time. On a surface
+    /// with thousands of knots that takes most of the time.
+    pub fn nearest_from(&self, p: Vec3, u: f64, v: f64) -> Foot {
+        self.surface.walk_from(p, (u, v), &self.parts_u, &self.parts_v)
     }
 
     fn block(&self, level: usize, i: usize, j: usize) -> Node {
@@ -601,6 +625,9 @@ impl<'a> Finder<'a> {
     /// or on the border, behind which the surface does not go on, can be one. Where a whole region is equally near,
     /// several of its points come back.
     pub fn all_near(&self, p: Vec3, limit: f64) -> Vec<Foot> {
+        if !p.is_finite() {
+            return Vec::new();
+        }
         let surface = self.surface;
         let mut near = Vec::new();
         let mut waiting = vec![self.block(self.levels.len() - 1, 0, 0)];

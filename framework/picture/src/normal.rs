@@ -1,8 +1,10 @@
 // SPDX-FileCopyrightText: The RattleEchoes authors
 // SPDX-License-Identifier: MIT
 
-//! Which way a surface faces at a place, from the exact surface and not from the triangles on it.
+//! Which way a surface faces at a place, from the exact surface and not from the triangles on it. A net of small flat
+//! faces has no surface but its triangles: there the direction goes evenly from corner to corner.
 
+use crate::net::Net;
 use crate::scene::{Item, Scene};
 use geom::{Finder, Surface};
 use num::Vec3;
@@ -15,6 +17,8 @@ pub(crate) struct Normals<'a> {
     finders: HashMap<u32, Finder<'a>>,
     /// The normals of spline surfaces at points of bodies: the body, the point, the surface.
     known: HashMap<(u32, u32, u32), Option<Vec3>>,
+    /// The directions at the corners of the triangles of a body that is a net, see `Net::corners`.
+    nets: HashMap<u32, Option<Vec<Option<[Vec3; 3]>>>>,
 }
 
 /// A triangle of a body where it stands in the scene.
@@ -28,7 +32,7 @@ pub(crate) struct Triangle {
 
 impl<'a> Normals<'a> {
     pub fn new(scene: &'a Scene<'a>) -> Normals<'a> {
-        Normals { scene, finders: HashMap::new(), known: HashMap::new() }
+        Normals { scene, finders: HashMap::new(), known: HashMap::new(), nets: HashMap::new() }
     }
 
     pub fn triangle(&self, item: u32, number: u32) -> Triangle {
@@ -50,15 +54,21 @@ impl<'a> Normals<'a> {
         let number = mesh.surfaces[triangle.number as usize];
         let surface = &scene.shapes.surfaces[number as usize];
         let exact = match surface {
-            Surface::Plane { .. } => return flat,
+            Surface::Plane { .. } => {
+                let corners = || Net::new(scene.shapes, mesh).map(|net| net.corners());
+                let net = self.nets.entry(triangle.item).or_insert_with(corners);
+                let Some(own) = net.as_ref().and_then(|corners| corners[triangle.number as usize]) else {
+                    return flat;
+                };
+                even(triangle, place, own.map(|own| outwards(item.place.vector(own), flat)))
+            }
             Surface::Spline(_) => {
                 let points = mesh.triangles[triangle.number as usize];
                 let corners = points.map(|point| {
                     let own = self.corner(triangle.item, point, number).map(|normal| item.place.vector(normal));
                     own.map_or(flat, |own| outwards(own, flat))
                 });
-                let [a, b, c] = shares(triangle, place);
-                corners[0] * a + corners[1] * b + corners[2] * c
+                even(triangle, place, corners)
             }
             _ => {
                 // Back to where the surface is described; the place turns and enlarges evenly
@@ -90,6 +100,12 @@ impl<'a> Normals<'a> {
 /// The normal of a surface or the opposite of it, whichever leads to the outside of the triangle.
 fn outwards(normal: Vec3, flat: Vec3) -> Vec3 {
     if normal.dot(flat) < 0.0 { -normal } else { normal }
+}
+
+/// What goes evenly from one corner of a triangle to the next, at a place on it.
+fn even(triangle: &Triangle, place: Vec3, corners: [Vec3; 3]) -> Vec3 {
+    let [a, b, c] = shares(triangle, place);
+    corners[0] * a + corners[1] * b + corners[2] * c
 }
 
 /// How much each corner counts at a place on the triangle; together 1.

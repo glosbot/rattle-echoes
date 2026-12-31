@@ -1,4 +1,4 @@
-OK    surface_measure_saddle_stool | Seat | result solid, 416000.000000 mm3, 121035.334216 mm2, 12 faces, 28 edges
+OK    surface_measure_saddle_stool | Seat | result solid, 416000.000000 mm3, 121035.334217 mm2, 12 faces, 28 edges
 OK    surface_measure_saddle_stool | Arms that curve up | result solid, 2575.462879 mm3, 4302.045245 mm2, 96 faces, 64 edges
 OK    surface_measure_saddle_stool | Arms that curve down | result solid, 1913.273324 mm3, 3283.292083 mm2, 96 faces, 64 edges
 OK    surface_measure_saddle_stool | Places asked | result solid, 4289.321170 mm3, 3216.990877 mm2, 16 faces, 0 edges
@@ -9,20 +9,20 @@ OK    surface_measure_saddle_stool | Rollers | result solid, 63850.252690 mm3, 1
 NOTE  surface_measure_saddle_stool | Volume of the seat 416000.000000 mm³, expected 416000.000000
 NOTE  surface_measure_saddle_stool | Largest curvature near one corner 0.002767 1/mm, expected 0.002767
 NOTE  surface_measure_saddle_stool | Smallest curvature there -0.005816 1/mm, expected -0.005816
-OK    surface_measure_mouse | Shell | result solid, 226619.340453 mm3, 23491.027927 mm2, 6 faces, 12 edges
+OK    surface_measure_mouse | Shell | result solid, 226619.340453 mm3, 23491.027930 mm2, 6 faces, 12 edges
 OK    surface_measure_mouse | Gentle bends | result solid, 512.247164 mm3, 599.128661 mm2, 13 faces, 8 edges
 OK    surface_measure_mouse | Stronger bends | result solid, 1434.880902 mm3, 1651.870855 mm2, 39 faces, 24 edges
 OK    surface_measure_mouse | Tight bends | result solid, 2720.753612 mm3, 3090.872864 mm2, 78 faces, 48 edges
 OK    surface_measure_mouse | Ring on the tightest place | mark solid, 1136.978427 mm3, 947.482023 mm2, 1 faces, 0 edges
 OK    surface_measure_mouse | Arrow to the ring | mark solid, 941.830610 mm3, 813.138926 mm2, 4 faces, 3 edges
-OK    surface_measure_mouse | Gap between the buttons | result solid, 106.772353 mm3, 270.952110 mm2, 3 faces, 2 edges
-OK    surface_measure_mouse | Gap behind the buttons | result solid, 173.262511 mm3, 437.177506 mm2, 3 faces, 2 edges
+OK    surface_measure_mouse | Gap between the buttons | result solid, 106.772353 mm3, 270.952116 mm2, 3 faces, 2 edges
+OK    surface_measure_mouse | Gap behind the buttons | result solid, 173.262511 mm3, 437.177509 mm2, 3 faces, 2 edges
 OK    surface_measure_mouse | Wheel | result solid, 2827.433388 mm3, 1193.805208 mm2, 3 faces, 2 edges
 OK    surface_measure_mouse | Cable | result solid, 849.486654 mm3, 695.925605 mm2, 3 faces, 2 edges
 OK    surface_measure_mouse | Pad | result solid, 88475.001632 mm3, 51382.612290 mm2, 10 faces, 24 edges
 NOTE  surface_measure_mouse | Curvature across the crest of the middle arch 0.023751 1/mm, expected 0.023751
 NOTE  surface_measure_mouse | Tightest radius found 17.065862 mm
-OK    surface_measure_swim_ring | Swim ring | result solid, 1920230.232276 mm3, 120014.389518 mm2, 1 faces, 0 edges
+OK    surface_measure_swim_ring | Swim ring | result solid, 1920230.232276 mm3, 120014.389517 mm2, 1 faces, 0 edges
 OK    surface_measure_swim_ring | Water | result solid, 1236491.598545 mm3, 228409.493879 mm2, 3 faces, 2 edges
 OK    surface_measure_swim_ring | Arms round the tube | result solid, 1544.306768 mm3, 3416.042825 mm2, 240 faces, 160 edges
 OK    surface_measure_swim_ring | Arms along the ring | result solid, 3117.391586 mm3, 6124.143956 mm2, 180 faces, 120 edges

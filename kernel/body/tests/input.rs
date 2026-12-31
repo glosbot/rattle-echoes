@@ -4,7 +4,10 @@
 //! What comes from outside and is no body, no point and no plane, or belongs to another design.
 
 use body::measure::{Thing, Tree, apart, bounds, exact_place};
-use body::{Body, Mesh, Sections, Shapes, contact, cut, cut_each, intersect, join, pieces, section, solid, topology};
+use body::{
+    Body, Mesh, Sections, Shapes, Work, by_tools, contact, counts_on, cut, cut_each, intersect, join, pieces, section,
+    solid, topology,
+};
 use feature::{End, cone, cuboid};
 use geom::{Frame, Surface};
 use num::{Fault, Matrix, Vec3};
@@ -68,35 +71,59 @@ fn a_body_beside_its_surfaces_counts_from_a_tenth_of_a_millimetre_on() {
     }
 }
 
-/// Tools have sides that name a surface on which they do not lie, so it is enough to lie on one of a few surfaces, and on
-/// one in ten of many.
+/// Bodies of two designs often share some planes by chance, such as the floor. So each surface has to be the body's own.
+/// Tools with sides that lean away from the faces they name have a way of their own.
 #[test]
-fn a_body_lies_on_some_of_its_surfaces() {
+fn a_body_lies_on_all_of_its_surfaces() {
     let mut shapes = Shapes::default();
     let one = cube(&mut shapes, 0.0);
     let place = Frame { origin: Vec3::new(5.0, 1.0, 2.0), ..Frame::WORLD };
     let tool = cuboid(&mut shapes, &place, Vec3::new(10.0, 10.0, 10.0)).unwrap();
     assert_eq!(shapes.surfaces.len(), 12);
     let away = Surface::Plane { frame: Frame::around(Vec3::Z * 50.0, Vec3::new(1.0, 2.0, 3.0)).unwrap() };
-    let fault = |shapes: &Shapes, tool: &Body| cut(shapes, &one, &[tool]).err().map(|error| error.fault);
+    let fault = |shapes: &Shapes| cut(shapes, &one, &[&tool]).err().map(|error| error.fault);
     for count in 0..=6 {
         let mut shapes = shapes.clone();
         shapes.surfaces[6..6 + count].fill(away.clone());
-        assert_eq!(fault(&shapes, &tool), (count == 6).then_some(Fault::Argument), "{count}");
+        assert_eq!(fault(&shapes), (count > 0).then_some(Fault::Argument), "{count}");
+        assert!(by_tools(&shapes, Work::Cut, &[&one, &tool]).is_ok(), "{count}");
+        assert_eq!(counts_on(&shapes, &tool).is_ok(), count == 0, "{count}");
         // The plane of the world stands for no surface of the design and does not count.
-        shapes.surfaces[11] = Surface::Plane { frame: Frame::WORLD };
-        assert_eq!(fault(&shapes, &tool), (count >= 5).then_some(Fault::Argument), "{count}");
+        shapes.surfaces[6..6 + count].fill(Surface::Plane { frame: Frame::WORLD });
+        assert_eq!(fault(&shapes), None, "{count}");
     }
-    // One surface of its own beside others that all lie away
-    shapes.surfaces.resize(12 + 10, away);
-    for (others, is_right) in [(9, true), (10, false)] {
-        let mut tool = tool.clone();
-        let own = tool.mesh.surfaces[0];
-        for (i, surface) in tool.mesh.surfaces.iter_mut().enumerate().filter(|one| *one.1 != own) {
-            *surface = 12 + (i as u32 % others);
-        }
-        assert_eq!(fault(&shapes, &tool), (!is_right).then_some(Fault::Argument), "one and {others}");
+    let mut other = tool.clone();
+    other.mesh.surfaces[3] = 12;
+    let error = by_tools(&shapes, Work::Cut, &[&one, &other]).unwrap_err();
+    assert_eq!(error.fault, Fault::Argument, "{error:?}");
+}
+
+/// What two tools have in common can be as thin as a hair, and has sides that lie on no surface. It is no crumb.
+#[test]
+fn a_thin_tool_with_sides_in_the_air_stays() {
+    let mut shapes = Shapes::default();
+    let [mut one, mut other] = [0.0, 0.997].map(|x| {
+        let place = Frame { origin: Vec3::new(x, 4.0, 2.0), ..Frame::WORLD };
+        cuboid(&mut shapes, &place, Vec3::new(1.0, 1.0, 1.0)).unwrap()
+    });
+    let air = shapes.surfaces.len() as u32;
+    shapes.surfaces.push(Surface::Plane { frame: Frame::WORLD });
+    let both = by_tools(&shapes, Work::Intersect, &[&one, &other]).unwrap();
+    assert!((body::measure(&shapes, &both).unwrap().volume - 0.003).abs() < 1e-9);
+    for body in [&mut one, &mut other] {
+        body.mesh.surfaces.iter_mut().take(8).for_each(|surface| *surface = air);
     }
+    let both = by_tools(&shapes, Work::Intersect, &[&one, &other]).unwrap();
+    assert!(both.mesh.surfaces.contains(&air));
+}
+
+/// Two boxes on the same floor and in the same corner, each with a table of its own: three of six planes are the same.
+#[test]
+fn a_table_that_fits_by_chance_is_noticed() {
+    let (mut one, mut other) = (Shapes::default(), Shapes::default());
+    let small = cuboid(&mut one, &Frame::WORLD, Vec3::new(10.0, 10.0, 10.0)).unwrap();
+    let large = cuboid(&mut other, &Frame::WORLD, Vec3::new(20.0, 30.0, 40.0)).unwrap();
+    assert_eq!(join(&one, &[&small, &large]).unwrap_err().fault, Fault::Argument);
 }
 
 #[test]

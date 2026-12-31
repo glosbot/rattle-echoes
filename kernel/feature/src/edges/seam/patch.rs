@@ -6,7 +6,7 @@
 use super::super::missing;
 use super::Rolled;
 use super::ball::Finders;
-use super::band::{arc, band};
+use super::band::{across as way_across, band};
 use super::cap::{Cap, Now};
 use super::hollow::{Crease, Onwards};
 use super::meeting::Ending;
@@ -47,13 +47,22 @@ fn arrival(mut line: Segment, place: Vec3, way: Option<Vec3>) -> f64 {
 pub(super) fn patch(shapes: &mut Shapes, body: &Body, topology: &Topology, rolled: &[Rolled]) -> Result<Body> {
     let whole = exact(shapes, body, topology);
     let before: Vec<Vec<Loop>> = whole.faces.iter().map(|face| face.loops.clone()).collect();
-    let mut patch = Patch { whole, topology, pieces: BTreeMap::new(), ways: Vec::new(), endings: BTreeMap::new() };
+    let mut patch = Patch {
+        whole,
+        topology,
+        pieces: BTreeMap::new(),
+        ways: Vec::new(),
+        endings: BTreeMap::new(),
+        rests: BTreeMap::new(),
+        arcs: BTreeMap::new(),
+    };
     patch.divide(rolled)?;
     let finders = Finders::default();
     for (number, rolled) in rolled.iter().enumerate() {
         patch.bands(shapes, &finders, (number, rolled))?;
     }
     drop(finders);
+    patch.balls(&rolled.iter().map(|rolled| &rolled.ring).collect::<Vec<_>>())?;
     patch.meet(rolled)?;
     let covered = patch.borders(rolled)?;
     patch.check()?;
@@ -85,9 +94,9 @@ pub(super) struct NewBorder {
 
 /// The way across a rounding from its left border to its right one: an arc, or the faces across at its end.
 #[derive(Clone)]
-struct Across {
-    corners: [u32; 2],
-    sides: Vec<Side>,
+pub(super) struct Across {
+    pub corners: [u32; 2],
+    pub sides: Vec<Side>,
 }
 
 pub(super) struct Patch<'a> {
@@ -98,6 +107,10 @@ pub(super) struct Patch<'a> {
     pub ways: Vec<NewBorder>,
     /// Where the open chains end, by their number and end.
     pub endings: BTreeMap<(usize, usize), Ending>,
+    /// The places that a resting ball touches, by the corner of the body and the face.
+    pub rests: BTreeMap<(u32, u32), u32>,
+    /// The arcs in which roundings end at a resting ball, by the corner of the body.
+    pub arcs: BTreeMap<u32, Vec<Side>>,
 }
 
 impl<'b> Patch<'b> {
@@ -190,7 +203,7 @@ impl<'b> Patch<'b> {
                     None => self.corner(stop.place.touch[side]),
                 };
             }
-            let edge = self.edge(arc(stop.place.centre, stop.place.touch, stop.place.radius)?, corners[0], corners[1]);
+            let edge = self.edge(way_across(ring, &stop.place)?, corners[0], corners[1]);
             let arc = Across { corners, sides: vec![Side { edge, forward: true }] };
             across.push([arc.clone(), arc]);
         }
@@ -316,6 +329,9 @@ impl<'b> Patch<'b> {
     /// The end of a rounding: the borders that it gives the faces across. `beside` are the faces on the left and on the
     /// right.
     fn cap(&mut self, cap: &Cap, beside: [u32; 2]) -> Result<Across> {
+        if let Some(rest) = &cap.rest {
+            return self.at_rest(rest, beside, cap.begin.radius);
+        }
         let faces: Vec<u32> =
             [beside[0]].into_iter().chain(cap.cuts.iter().map(|(face, _)| *face)).chain([beside[1]]).collect();
         let mut corners = Vec::new();

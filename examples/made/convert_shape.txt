@@ -1,0 +1,40 @@
+OK    convert_shape_ball_tank | Ball with one face | before solid, 113097.335529 mm3, 11309.733553 mm2, 1 faces, 0 edges
+OK    convert_shape_ball_tank | Plates, first half | result solid, 5468.465612 mm3, 12094.159172 mm2, 77 faces, 147 edges
+OK    convert_shape_ball_tank | Plates, other half | result solid, 5468.465612 mm3, 12094.159172 mm2, 77 faces, 147 edges
+OK    convert_shape_ball_tank | Skirt | result solid, 2652.049861 mm3, 4027.736834 mm2, 4 faces, 4 edges
+NOTE  convert_shape_ball_tank | Plates 28.000000 
+NOTE  convert_shape_ball_tank | Largest plate 403.925790 mm²
+NOTE  convert_shape_ball_tank | All plates together 11309.733553 mm², expected 11309.733553
+NOTE  convert_shape_ball_tank | Plates above the largest area 0.000000 , expected 0.000000
+OK    convert_shape_valve | Body from the file | result solid, 42267.243338 mm3, 14930.790265 mm2, 23 faces, 32 edges
+OK    convert_shape_valve | Planes | result surface, 0.000000 mm3, 3566.493060 mm2, 5 faces, 26 edges
+OK    convert_shape_valve | Cylinders | result surface, 0.000000 mm3, 7495.612007 mm2, 14 faces, 28 edges
+OK    convert_shape_valve | Cones | result surface, 0.000000 mm3, 571.202608 mm2, 1 faces, 2 edges
+OK    convert_shape_valve | Balls | result surface, 0.000000 mm3, 2814.789426 mm2, 1 faces, 3 edges
+OK    convert_shape_valve | Rings | result surface, 0.000000 mm3, 482.693155 mm2, 2 faces, 4 edges
+NOTE  convert_shape_valve | Farthest from its spline 0.000000 mm, expected 0.000000
+NOTE  convert_shape_valve | Planes found 5.000000 , expected 5.000000
+NOTE  convert_shape_valve | Cylinders found 14.000000 , expected 14.000000
+NOTE  convert_shape_valve | Cones found 1.000000 , expected 1.000000
+NOTE  convert_shape_valve | Balls found 1.000000 , expected 1.000000
+NOTE  convert_shape_valve | Rings found 2.000000 , expected 2.000000
+OK    convert_shape_pawn | Pawn as turned | result solid, 10607.359231 mm3, 3620.660875 mm2, 8 faces, 7 edges
+OK    convert_shape_pawn | Patches | result solid, 1543.320321 mm3, 3802.937430 mm2, 95 faces, 189 edges
+OK    convert_shape_pawn | Patches between them | result solid, 1911.862067 mm3, 4539.135631 mm2, 96 faces, 185 edges
+OK    convert_shape_pawn | Nets | result solid, 74.383253 mm3, 1011.285996 mm2, 414 faces, 276 edges
+OK    convert_shape_pawn | Points | result solid, 50.667606 mm3, 253.338032 mm2, 56 faces, 0 edges
+NOTE  convert_shape_pawn | Volume of the patches 10607.359233 mm³, expected 10607.359231
+NOTE  convert_shape_pawn | Area of the patches 3620.660886 mm², expected 3620.660875
+NOTE  convert_shape_pawn | Patches 33.000000 
+OK    convert_shape_gaiter | Gaiter with one face | result solid, 30787.388766 mm3, 41503.818239 mm2, 22 faces, 22 edges
+OK    convert_shape_gaiter | Shaft | result solid, 46376.190752 mm3, 9192.300104 mm2, 3 faces, 2 edges
+OK    convert_shape_gaiter | Widening rings | result solid, 14494.804349 mm3, 22372.423158 mm2, 60 faces, 120 edges
+OK    convert_shape_gaiter | Narrowing rings | result solid, 17343.497090 mm3, 26082.945435 mm2, 60 faces, 120 edges
+NOTE  convert_shape_gaiter | Rings 10.000000 , expected 10.000000
+NOTE  convert_shape_gaiter | Parts 20.000000 , expected 20.000000
+NOTE  convert_shape_gaiter | Parts that are cones 20.000000 , expected 20.000000
+NOTE  convert_shape_gaiter | Area of all parts 21602.525410 mm², expected 21602.525410
+EQUAL   convert_shape_ball_tank | 29 solids, 13588.982796 mm3, 28216.062362 mm2
+EQUAL   convert_shape_gaiter | 22 solids, 109001.880955 mm3, 99151.486935 mm2
+EQUAL   convert_shape_pawn | 228 solids, 14187.592593 mm3, 13227.358368 mm2
+EQUAL   convert_shape_valve | 1 solids, 42267.276942 mm3, 14930.795802 mm2

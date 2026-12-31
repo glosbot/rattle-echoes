@@ -8,11 +8,13 @@
 //! cylinder has these parts. A spline surface ends at its border, so `SplineSurface::longer` lets it go on.
 
 use super::face::name;
+use super::lean::reaches;
 use super::{LOOKS, SAME, SMOOTH, missing};
 use crate::ground::Ground;
 use body::{Body, Shapes, Topology};
 use geom::{Derivatives, SplineSurface, Surface};
 use num::{Result, Vec3};
+use std::collections::{BTreeSet, HashSet};
 use std::sync::Arc;
 
 /// The surface of a face and which part of it the face needs.
@@ -37,6 +39,14 @@ pub(super) fn splines(shapes: &Shapes, body: &Body, topology: &Topology, out: &[
     let normal = |face: usize, u: f64, v: f64| {
         let normal = surface(face).normal(u, v)?;
         Some(if topology.faces[face].reversed { -normal } else { normal })
+    };
+    let reaches = if body.solid {
+        Vec::new()
+    } else {
+        reaches(topology, out, &|face, place| {
+            let foot = grounds[face].nearest(place, None);
+            normal(face, foot.u, foot.v)
+        })
     };
     let mut result = Vec::with_capacity(out.len());
     for (number, ground) in grounds.iter().enumerate() {
@@ -68,13 +78,17 @@ pub(super) fn splines(shapes: &Shapes, body: &Body, topology: &Topology, out: &[
                 wide.goes(here.u, here.v, along);
             }
         }
+        for reach in reaches.iter().filter(|reach| reach.face == number) {
+            let foot = ground.nearest(reach.from, None);
+            wide.goes(foot.u, foot.v, reach.way);
+        }
         result.push(Some(wide.base(shapes, topology, number)?));
     }
     Ok(result)
 }
 
 /// A place from which a face has to go on.
-pub(super) struct Reach {
+pub(super) struct Needs {
     /// The number of the face.
     pub face: usize,
     pub from: Vec3,
@@ -87,7 +101,7 @@ pub(super) fn longer(
     shapes: &Shapes,
     body: &Body,
     topology: &Topology,
-    reaches: &[Reach],
+    reaches: &[Needs],
 ) -> Result<Vec<Option<Base>>> {
     let mut result = Vec::with_capacity(topology.faces.len());
     for (number, face) in topology.faces.iter().enumerate() {
@@ -122,11 +136,20 @@ impl Wide<'_> {
         Wide { net, closed, low: [f64::INFINITY; 2], high: [f64::NEG_INFINITY; 2] }
     }
 
-    /// What the triangles of a face cover.
+    /// What the triangles of a face cover. Where a surface is open in both directions, no place inside of the face has a
+    /// parameter beyond all of those at its border; where it is closed, the parameters jump inside of it.
     fn used<'a>(net: &'a SplineSurface, ground: &Ground, body: &Body, triangles: &[u32]) -> Wide<'a> {
         let mut wide = Wide::new(net);
         let mut last = None;
-        for corner in triangles.iter().flat_map(|t| body.mesh.triangles[*t as usize]) {
+        let corners = || triangles.iter().map(|t| body.mesh.triangles[*t as usize]);
+        let all: BTreeSet<u32> = if wide.closed.contains(&true) {
+            corners().flatten().collect()
+        } else {
+            let sides = corners().flat_map(|[a, b, c]| [[a, b], [b, c], [c, a]]);
+            let known: HashSet<[u32; 2]> = sides.clone().collect();
+            sides.filter(|[a, b]| !known.contains(&[*b, *a])).flatten().collect()
+        };
+        for corner in all {
             let place = body.mesh.points[corner as usize];
             let mut foot = ground.nearest(place, last);
             if foot.distance.abs() > NEAR {

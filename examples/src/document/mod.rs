@@ -17,8 +17,12 @@ pub(crate) const GROUP: Group = Group {
             folder: "base_feature",
             name: "Bodies put in from outside",
             about: base_feature::ABOUT,
-            built: &["a body made by a program, put into the design"],
-            missing: &["a step of one's own with its own settings", "parts of another design, linked"],
+            built: &[
+                "a body made by a program, put into the design",
+                "a step of one's own with its own settings",
+                "parts of another design, linked",
+            ],
+            missing: &[],
             examples: base_feature::EXAMPLES,
         },
         Operation {

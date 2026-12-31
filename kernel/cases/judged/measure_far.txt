@@ -1,0 +1,165 @@
+# Written by judges/judge.py on 2026-12-30. Do not change it by hand.
+operation measure_far
+about The largest distance between two things. OpenCascade has no function for it: it is taken as the largest distance of
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case block_across
+why The diameter of a block is its diagonal.
+param one_part 0 3 4 12 0 0 0 0 0
+param one 0 0 0 0
+param two_part 0 3 4 12 0 0 0 0 0
+param two 0 0 0 0
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade distance 0 13.0
+value formula distance 0 13.0
+end
+case two_blocks
+why Two blocks: the farthest corners.
+param one_part 0 4 5 6 0 0 0 0 0
+param one 0 0 0 0
+param two_part 0 3 3 3 7 9 18 0 0
+param two 0 0 0 0
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade distance 0 26.1725046566048
+value formula distance 0 26.1725046566048
+end
+case ball_across
+why The diameter of a ball lies on the round face, not between corners.
+param one_part 2 7 0 0 0 0 0 0 0
+param one 0 0 0 0
+param two_part 2 7 0 0 0 0 0 0 0
+param two 0 0 0 0
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade distance 0 14.000000000000002
+value formula distance 0 14.0
+end
+case two_balls
+why Two balls: along the line of their centres.
+param one_part 2 3 0 0 0 0 0 0 0
+param one 0 0 0 0
+param two_part 2 5 0 0 20 5 -3 0 0
+param two 0 0 0 0
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade distance 0 28.83266665599966
+value formula distance 0 28.83266665599966
+end
+case cylinder_across
+why A rod: from one rim to the other.
+param one_part 1 4.5 12 0 0 0 0 0 0
+param one 0 0 0 0
+param two_part 1 4.5 12 0 0 0 0 0 0
+param two 0 0 0 0
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade distance 0 15.0
+value formula distance 0 15.0
+end
+case cone_across
+why A pointed cone: two ends of a diameter of its base.
+param one_part 5 5 0 3 0 0 0 0 0
+param one 0 0 0 0
+param two_part 5 5 0 3 0 0 0 0 0
+param two 0 0 0 0
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade distance 0 10.000000000000002
+value formula distance 0 10.0
+end
+case ring_across
+why A ring: across its whole width.
+param one_part 3 10 2 0 0 0 0 0 0
+param one 0 0 0 0
+param two_part 3 10 2 0 0 0 0 0 0
+param two 0 0 0 0
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade distance 0 24.000000000000004
+value formula distance 0 24.0
+end
+case point_to_ring
+why A point beside a ring.
+param one_part 3 10 2 0 0 0 0 0 0
+param one 3 3 4 5
+param two_part 3 10 2 0 0 0 0 0 0
+param two 0 0 0 0
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade distance 0 17.811388300841898
+value formula distance 0 17.811388300841898
+end
+case point_to_rod
+why A point beside a rod: the far rim.
+param one_part 1 5 10 0 0 0 0 0 0
+param one 3 12 -5 2
+param two_part 1 5 10 0 0 0 0 0 0
+param two 0 0 0 0
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade distance 0 19.69771560359221
+value formula distance 0 19.697715603592208
+end
+case rim_to_ball
+why An edge of one body and a ball: along the line of the centres of circle and ball.
+param one_part 1 4 6 0 0 0 0 0 0
+param one 2 4 0 6
+param two_part 2 2 0 0 9 0 0 0 0
+param two 0 0 0 0
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade distance 0 16.317821063276355
+end
+case face_to_face
+why The top of a block and the bottom of another one.
+param one_part 0 10 10 2 0 0 0 0 0
+param one 1 5 5 2
+param two_part 0 10 10 2 20 0 9 0 0
+param two 1 25 5 9
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade distance 0 32.38826948140329
+value formula distance 0 32.38826948140329
+end
+case tiny_on_huge
+why A ball of 0.1 mm and a plate of 5 m.
+param one_part 2 0.05 0 0 0 0 0 0 0
+param one 0 0 0 0
+param two_part 0 5000 5000 1 0 0 0 0 0
+param two 0 0 0 0
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade distance 0 7071.1178825761535
+end
+case far_from_origin
+why Balls far from the origin.
+param one_part 2 2 0 0 100000 -100000 200000 0 0
+param one 0 0 0 0
+param two_part 2 1 0 0 100010 -100000 200000 0 0
+param two 0 0 0 0
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade distance 0 13.000000000003253
+value formula distance 0 13.0
+end
+case turned_block_and_rod
+why A turned block and a rod.
+param one_part 0 6 2 2 0 0 0 30 0
+param one 0 0 0 0
+param two_part 1 1 5 1 -8 2 1 0 0
+param two 0 0 0 0
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade distance 0 13.415172972722056
+end
+case empty_part
+why Nothing is farthest from a shape without points.
+param one_part 0 1 1 1 0 0 0 0 0
+param one 0 0 0 0
+param two_part 0 1 1 1 0 0 0 0 0
+param two 0 0 0 0
+kind refused
+refused OpenCascade finds no distance
+end

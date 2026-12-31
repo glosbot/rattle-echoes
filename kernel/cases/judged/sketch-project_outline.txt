@@ -1,0 +1,502 @@
+# Written by judges/judge.py on 2026-12-30. Do not change it by hand.
+operation sketch-project_outline
+about The outline of bodies, surface bodies and faces on the plane of a sketch: closed borders with their holes.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case block
+why A block from above.
+param parts 1 40 30 20 0 0 0
+param faces 
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param look 0 0 -1
+param from_point 0
+param open 0
+kind numbers
+how openscad exact
+value opencascade area 0 1200.0
+value opencascade border 0 140.0
+value opencascade centre 0 20.0 15.0 0.0
+value opencascade box 0 0.0 0.0 0.0 40.0 30.0 0.0
+value opencascade areas 0 1.0
+value opencascade holes 0 0.0
+value openscad area 0.000542 1200.0
+value openscad border 0 140.0
+value openscad centre 1.91e-06 20.0 15.0 0.0
+value openscad box 4.77e-07 0.0 0.0 0.0 40.0 30.0 0.0
+value formula area 0 1200.0
+value formula border 0 140.0
+value formula centre 0 20.0 15.0 0.0
+value formula holes 0 0.0
+end
+case drilled
+why A drilled block: an outline and a hole.
+param parts 1 40 30 20 0 0 0
+param parts -2 6 6 30 20 15 -5 0 0 1
+param faces 
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param look 0 0 -1
+param from_point 0
+param open 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade area 0 1086.9026644707676
+value opencascade border 0 177.6991118430775
+value opencascade centre 0 20.0 15.0 0.0
+value opencascade box 0 0.0 0.0 0.0 40.0 30.0 0.0
+value opencascade areas 0 1.0
+value opencascade holes 0 1.0
+value openscad area 0.000134 1086.902586037575
+value openscad border 2.16e-05 177.69912494553742
+value openscad centre 2.39e-06 20.00000069817268 15.000000708970315 0.0
+value formula area 0 1086.9026644707674
+value formula border 0 177.6991118430775
+value formula holes 0 1.0
+end
+case steps
+why Two blocks one over the other: no line between them.
+param parts 1 40 30 10 0 0 0
+param parts 1 20 50 10 10 -10 10
+param faces 
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param look 0 0 -1
+param from_point 0
+param open 0
+kind numbers
+how openscad exact
+value opencascade area 0 1600.0
+value opencascade border 0 180.0
+value opencascade centre 0 20.0 15.0 0.0
+value opencascade box 0 0.0 -10.0 0.0 40.0 40.0 0.0
+value opencascade areas 0 1.0
+value opencascade holes 0 0.0
+value openscad area 0.00071 1600.0
+value openscad border 0 180.0
+value openscad centre 1.91e-06 20.0 15.0 0.0
+value openscad box 4.77e-07 0.0 -10.0 0.0 40.0 40.0 0.0
+value formula area 0 1600.0
+value formula border 0 180.0
+value formula areas 0 1.0
+end
+case two_parts
+why Parts beside each other on a plane that lies far away.
+param parts 1 10 10 5 1500 0 0
+param parts 1 10 10 9 1520 0 3
+param faces 
+param origin 1500 0 -800
+param up 0 0 1
+param along 1 0 0
+param look 0 0 -1
+param from_point 0
+param open 0
+kind numbers
+how openscad exact
+value opencascade area 0 200.0
+value opencascade border 0 80.0
+value opencascade centre 0 15.0 5.0 0.0
+value opencascade box 0 0.0 0.0 0.0 30.0 10.0 0.0
+value opencascade areas 0 2.0
+value opencascade holes 0 0.0
+value openscad area 0.00032 200.0
+value openscad border 0 80.0
+value openscad centre 1.91e-06 15.0 5.0 0.0
+value openscad box 4.77e-07 0.0 0.0 0.0 30.0 10.0 0.0
+value formula area 0 200.0
+value formula areas 0 2.0
+end
+case hexagon
+why A cube along its diagonal.
+param parts 1 10 10 10 0 0 0
+param faces 
+param origin 0 0 0
+param up 1 1 1
+param along 1 -1 0
+param look -1 -1 -1
+param from_point 0
+param open 0
+kind numbers
+how openscad exact
+value opencascade area 0 173.2050807568877
+value opencascade border 0 48.98979485566356
+value opencascade centre 0 -1.6409281590473082e-16 -1.0247145936484931e-15 0.0
+value opencascade box 0 -7.0710678118654755 -8.164965809277259 0.0 7.0710678118654755 8.16496580927726 0.0
+value opencascade areas 0 1.0
+value opencascade holes 0 0.0
+value openscad area 0.000198 173.2047214321792
+value openscad border 0 48.98974403946994
+value openscad centre 1.91e-06 0.0 0.0 0.0
+value openscad box 4.77e-07 -7.0710601806640625 -8.164962768554688 0.0 7.0710601806640625 8.164962768554688 0.0
+value formula area 0 173.20508075688772
+value formula border 0 48.98979485566356
+end
+case ball
+why A ball.
+param parts 3 10 4 5 6
+param faces 
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param look 0 0 -1
+param from_point 0
+param open 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade area 0 314.15926535897944
+value opencascade border 0 62.83185307179586
+value opencascade centre 0 4.0 5.0 0.0
+value opencascade box 0 -6.0 -5.0 0.0 14.0 15.0 0.0
+value opencascade areas 0 1.0
+value opencascade holes 0 0.0
+value openscad area 7.2e-05 314.1587896030189
+value openscad border 8.85e-06 62.83180551029829
+value openscad centre 6e-07 3.9999997953763304 4.999999584712888 0.0
+value formula area 0 314.1592653589793
+value formula border 0 62.83185307179586
+end
+case ball_on_block
+why A ball over the edge of a block.
+param parts 1 30 30 10 0 0 0
+param parts 3 10 30 15 12
+param faces 
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param look 0 0 -1
+param from_point 0
+param open 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade area 0 1057.0796326794898
+value opencascade border 0 131.41592653589794
+value opencascade centre 0 17.859634282420757 15.0 0.0
+value opencascade box 0 0.0 0.0 0.0 40.0 30.0 0.0
+value opencascade areas 0 1.0
+value opencascade holes 0 0.0
+value openscad area 0.000145 1057.0795528428964
+value openscad border 1.65e-05 131.41591856030507
+value openscad centre 2.4e-06 17.85963268690573 14.999998921041598 0.0
+value formula area 0 1057.0796326794896
+end
+case ring
+why A ring from above.
+param parts 4 20 5 0 0 0 0 0 1
+param faces 
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param look 0 0 -1
+param from_point 0
+param open 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade area 0 1256.6370647850695
+value opencascade border 0 251.32741206484843
+value opencascade centre 0 -2.690487121981278e-08 -2.5897845848550856e-09 0.0
+value opencascade box 0 -25.0000001 -25.0000001 0.0 25.0000001 25.0000001 0.0
+value opencascade areas 0 1.0
+value opencascade holes 0 1.0
+value openscad area 0.000257 1256.636852372148
+value openscad border 3.1e-05 251.32728761391886
+value openscad centre 0 0.0 0.0 0.0
+value formula area 0 1256.6370614359173
+value formula border 0 251.32741228718345
+value formula holes 0 1.0
+end
+case cylinder_aslant
+why A cylinder from aslant.
+param parts 2 5 5 20 0 0 0 0 0 1
+param faces 
+param origin 0 0 0
+param up 3 0 4
+param along 0 1 0
+param look -3 0 -4
+param from_point 0
+param open 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade area 0 182.83185300667972
+value opencascade border 0 52.361667874107084
+value opencascade centre 0 1.604454268029906e-10 6.000000011253254 0.0
+value opencascade box 0 -5.0000001 -4.000000100000001 0.0 5.0000001 16.00000000887254 0.0
+value opencascade areas 0 1.0
+value opencascade holes 0 0.0
+value openscad area 2.94e-05 182.83159834948472
+value openscad border 6.89e-06 52.36161155156362
+value openscad centre 7.15e-07 0.0 6.0 0.0
+value formula area 0 182.83185307179588
+end
+case cone_with_tip
+why A cone whose tip stands out of its bottom.
+param parts 2 8 0 12 0 0 0 0 0 1
+param faces 
+param origin 0 0 0
+param up 4 0 3
+param along 0 1 0
+param look -4 0 -3
+param from_point 0
+param open 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade area 0 146.9355229208948
+value opencascade border 0 45.79591491588056
+value opencascade centre 0 1.5917187713373588e-09 1.0863663138169364 0.0
+value opencascade box 0 -8.000000091030481 -4.800000099999999 0.0 8.0000001 9.6000001 0.0
+value opencascade areas 0 1.0
+value opencascade holes 0 0.0
+value openscad area 2.63e-05 146.9351043727611
+value formula area 0 146.93552294254357
+end
+case vase
+why A body turned from a free curve, from its side.
+param parts 8 3 10 0 22 8 4 16 9 30
+param faces 
+param origin 0 0 0
+param up 0 1 0
+param along 1 0 0
+param look 0 -1 0
+param from_point 0
+param open 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade area 0 653.9999999833612
+value opencascade border 0 103.77468159333208
+value opencascade centre 0 4.1037605526834767e-10 -13.46290956834249 0.0
+value opencascade box 0 -14.207541771289055 -30.00000010000013 0.0 14.207541768969621 1e-07 0.0
+value opencascade areas 0 1.0
+value opencascade holes 0 0.0
+value openscad area 9.09e-05 653.9995785278528
+end
+case light_aslant
+why A block in light that falls aslant: a hexagon.
+param parts 1 20 10 12 0 0 3
+param faces 
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param look 1 2 -4
+param from_point 0
+param open 0
+kind numbers
+how openscad exact
+value opencascade area 0 350.0
+value opencascade border 0 73.41640786499875
+value opencascade centre 0 12.25 9.5 0.0
+value opencascade box 0 0.75 1.4999999999999991 0.0 23.75 17.5 0.0
+value opencascade areas 0 1.0
+value opencascade holes 0 0.0
+value openscad area 0.000292 350.0
+value openscad border 0 73.41640786499875
+value openscad centre 1.91e-06 12.25 9.5 0.0
+value openscad box 4.77e-07 0.75 1.5 0.0 23.75 17.5 0.0
+value formula area 0 350.0
+end
+case from_point
+why A block in light from a point: as large as its top leaves it.
+param parts 1 20 20 10 -10 -10 10
+param faces 
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param look 0 0 40
+param from_point 1
+param open 0
+kind numbers
+cannot openscad projection() knows only light of one direction
+value opencascade area 0 1600.0
+value opencascade border 0 160.0
+value opencascade centre 0 4.440892098500626e-16 4.440892098500626e-16 0.0
+value opencascade box 0 -20.0 -20.0 0.0 20.0 20.0 0.0
+value opencascade areas 0 1.0
+value opencascade holes 0 0.0
+value formula area 0 1600.0
+value formula border 0 160.0
+end
+case face
+why The top of a step alone.
+param parts 1 40 30 10 0 0 0
+param parts 1 20 30 10 0 0 10
+param faces 10 15 20
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param look 0 0 -1
+param from_point 0
+param open 0
+kind numbers
+how openscad exact
+value opencascade area 0 600.0
+value opencascade border 0 100.0
+value opencascade centre 0 10.0 15.0 0.0
+value opencascade box 0 0.0 0.0 0.0 20.0 30.0 0.0
+value opencascade areas 0 1.0
+value opencascade holes 0 0.0
+value openscad area 0.000389 600.0
+value openscad border 0 100.0
+value openscad centre 1.91e-06 10.0 15.0 0.0
+value openscad box 4.77e-07 0.0 0.0 0.0 20.0 30.0 0.0
+value formula area 0 600.0
+value formula border 0 100.0
+end
+case faces_two
+why Two sides of a block that share an edge: one outline around both.
+param parts 1 40 30 20 0 0 0
+param faces 20 15 20
+param faces 20 30 10
+param origin 0 0 0
+param up 0 1 1
+param along 1 0 0
+param look 0 -1 -1
+param from_point 0
+param open 0
+kind numbers
+cannot openscad it has no faces of a body
+value opencascade area 0 1414.213562373095
+value opencascade border 0 150.71067811865476
+value opencascade centre 0 20.0 3.535533905932738 0.0
+value opencascade box 0 0.0 -14.142135623730951 0.0 40.0 21.213203435596427 0.0
+value opencascade areas 0 1.0
+value opencascade holes 0 0.0
+value formula area 0 1414.2135623730949
+value formula border 0 150.71067811865476
+value formula areas 0 1.0
+end
+case faces_apart
+why The top of a post and the round side of it from aslant.
+param parts 2 5 5 20 0 0 0 0 0 1
+param faces 0 0 20
+param faces 0 0 10
+param origin 0 0 0
+param up 3 0 4
+param along 0 1 0
+param look -3 0 -4
+param from_point 0
+param open 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade area 0 182.83185300667972
+value opencascade border 0 52.361667874107084
+value opencascade centre 0 1.604454268029906e-10 6.000000011253254 0.0
+value opencascade box 0 -5.0000001 -4.000000100000001 0.0 5.0000001 16.00000000887254 0.0
+value opencascade areas 0 1.0
+value opencascade holes 0 0.0
+value openscad area 2.94e-05 182.83159834948472
+value openscad border 6.89e-06 52.36161155156362
+value openscad centre 7.15e-07 0.0 6.0 0.0
+value formula area 0 182.83185307179588
+end
+case face_round_side
+why The round side of a cylinder without its ends, from steeply above: a hole stays open.
+param parts 2 10 10 6 0 0 0 0 0 1
+param faces 0 0 3
+param origin 0 0 0
+param up 1 0 4
+param along 0 1 0
+param look -1 0 -4
+param from_point 0
+param open 0
+kind numbers
+cannot openscad it has no faces of a body
+value opencascade area 0 58.18124166602291
+value opencascade border 0 123.79190563049315
+value opencascade centre 0 1.6847438443225378e-09 0.7276068732245353 0.0
+value opencascade box 0 -10.0000001 -9.701425101453317 0.0 10.0000001 11.156638890739503 0.0
+value opencascade areas 0 1.0
+value opencascade holes 0 1.0
+end
+case surface_flat_wall
+why An upright wall seen from its front.
+param parts 12 1 0 0 0 30 0 0
+param faces 
+param origin 0 0 0
+param up 0 -1 0
+param along 1 0 0
+param look 0 1 0
+param from_point 0
+param open 1
+kind numbers
+how openscad exact
+value opencascade area 0 360.0000000000001
+value opencascade border 0 84.0
+value opencascade centre 0 15.0 6.000000000000001 0.0
+value opencascade box 0 0.0 0.0 0.0 30.0 12.0 0.0
+value opencascade areas 0 1.0
+value opencascade holes 0 0.0
+value openscad area 0.000328 360.0
+value openscad border 0 84.0
+value openscad centre 1.91e-06 15.0 6.0 0.0
+value formula area 0 360.0
+value formula border 0 84.0
+end
+case surface_bow
+why A wall over a free curve, from above and in front: it covers itself in part.
+param parts 30 3 -20 0 0 -6 22 0 6 22 0 20 0 0
+param faces 
+param origin 0 0 0
+param up 0 -1 1
+param along 1 0 0
+param look 0 1 -1
+param from_point 0
+param open 1
+kind numbers
+cannot openscad it has no surfaces without a thickness
+value opencascade area 0 848.5281374238571
+value opencascade border 0 137.79511853550778
+value opencascade centre 0 1.4824436891929324e-15 18.30699456491972 0.0
+value opencascade box 0 -20.0000001 -1e-07 0.0 20.0000001 32.880465425174464 0.0
+value opencascade areas 0 1.0
+value opencascade holes 0 0.0
+end
+case surface_round
+why Half a tube without ends, from in front: the outline of a rectangle.
+param parts 15 2 8 0 0 0 0 0 1 1 0 0 0 180
+param faces 
+param origin 0 0 0
+param up 0 1 0
+param along 1 0 0
+param look 0 -1 0
+param from_point 0
+param open 1
+kind numbers
+how openscad exact
+value opencascade area 0 240.0
+value opencascade border 0 62.00000000000001
+value opencascade centre 0 0.0 -7.5 0.0
+value opencascade box 0 -8.0 -15.0 0.0 8.0 0.0 0.0
+value opencascade areas 0 1.0
+value opencascade holes 0 0.0
+value openscad area 0.000244 240.0
+value openscad border 0 62.0
+value openscad centre 1.91e-06 0.0 -7.5 0.0
+value formula area 0 240.0
+value formula border 0 62.0
+end
+case surfaces_two
+why Two walls behind each other that overlap in the view.
+param parts 12 1 0 0 0 30 0 0
+param parts 20 1 20 9 0 45 9 0
+param faces 
+param origin 0 0 0
+param up 0 -1 0
+param along 1 0 0
+param look 0 1 0
+param from_point 0
+param open 1
+kind numbers
+how openscad exact
+value opencascade area 0 740.0
+value opencascade border 0 130.0
+value opencascade centre 0 25.2027027027027 8.702702702702702 0.0
+value opencascade box 0 0.0 0.0 0.0 45.0 20.0 0.0
+value opencascade areas 0 1.0
+value opencascade holes 0 0.0
+value openscad area 0.000507 740.0
+value openscad border 0 130.0
+value openscad centre 1.91e-06 25.2027027027027 8.702702702702704 0.0
+value formula area 0 740.0
+value formula areas 0 1.0
+end

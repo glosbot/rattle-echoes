@@ -9,7 +9,7 @@
 //! Fusion. A ball that rests against both walls instead would leave a step in the wall below.
 
 use super::ball::Rest;
-use super::corner::Corners;
+use super::corner::{Corners, Stop};
 use super::cut::{Ball, Cut};
 use super::path::Path;
 use super::round::{on, sweep};
@@ -94,7 +94,9 @@ pub(super) fn tips(cuts: &mut [Cut], corners: &Corners, rests: &mut [Rest]) -> R
     for (number, tip) in own.iter().enumerate() {
         let Some((.., share)) = tip else { continue };
         let joined = |end: usize| corners.joints.iter().any(|joint| joint.ends.contains(&(number, end)));
-        if !joined(0) || !joined(1) {
+        // A flat end goes through the axis itself, and there is no neighbour to agree with
+        let fits = |end: usize| joined(end) || matches!(corners.stops[number][end], Stop::Flat(_));
+        if !fits(0) || !fits(1) {
             return Err(missing(
                 "a rounding larger than the radius of the corner that it runs around, without the edges beside it",
             ));

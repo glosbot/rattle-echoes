@@ -1,0 +1,64 @@
+OK    round_all_dice | Sharp die, 4 faces | before solid, 2305.359625 mm3, 1257.468886 mm2, 4 faces, 6 edges
+OK    round_all_dice | Die, 4 faces: faces that stayed | result surface, 0.000000 mm3, 665.107510 mm2, 4 faces, 12 edges
+OK    round_all_dice | Die, 4 faces: new round faces | result surface, 0.000000 mm3, 365.239843 mm2, 10 faces, 24 edges
+OK    round_all_dice | Die as it comes out, 4 faces | result solid, 2151.332577 mm3, 1030.347353 mm2, 14 faces, 24 edges
+OK    round_all_dice | Sharp die, 6 faces | before solid, 4096.000000 mm3, 1536.000000 mm2, 6 faces, 12 edges
+OK    round_all_dice | Die, 6 faces: faces that stayed | result surface, 0.000000 mm3, 1014.000000 mm2, 6 faces, 24 edges
+OK    round_all_dice | Die, 6 faces: new round faces | result surface, 0.000000 mm3, 395.840674 mm2, 20 faces, 48 edges
+OK    round_all_dice | Die as it comes out, 6 faces | result solid, 4007.811922 mm3, 1409.840674 mm2, 26 faces, 48 edges
+OK    round_all_dice | Sharp die, 8 faces | before solid, 4254.782809 mm3, 1501.688050 mm2, 8 faces, 12 edges
+OK    round_all_dice | Die, 8 faces: faces that stayed | result surface, 0.000000 mm3, 1018.445875 mm2, 8 faces, 24 edges
+OK    round_all_dice | Die, 8 faces: new round faces | result surface, 0.000000 mm3, 408.192365 mm2, 18 faces, 48 edges
+OK    round_all_dice | Die as it comes out, 8 faces | result solid, 4203.118210 mm3, 1426.638240 mm2, 26 faces, 48 edges
+OK    round_all_dice | Sharp die, 10 faces | before solid, 5029.479244 mm3, 1676.493081 mm2, 10 faces, 20 edges
+OK    round_all_dice | Die, 10 faces: faces that stayed | result surface, 0.000000 mm3, 1164.231307 mm2, 10 faces, 40 edges
+OK    round_all_dice | Die, 10 faces: new round faces | result surface, 0.000000 mm3, 415.512967 mm2, 32 faces, 80 edges
+OK    round_all_dice | Die as it comes out, 10 faces | result solid, 4961.491368 mm3, 1579.744274 mm2, 42 faces, 80 edges
+OK    round_all_dice | Sharp die, 12 faces | before solid, 6425.155652 mm3, 1835.758758 mm2, 12 faces, 30 edges
+OK    round_all_dice | Die, 12 faces: faces that stayed | result surface, 0.000000 mm3, 1348.720720 mm2, 12 faces, 60 edges
+OK    round_all_dice | Die, 12 faces: new round faces | result surface, 0.000000 mm3, 430.958340 mm2, 50 faces, 120 edges
+OK    round_all_dice | Die as it comes out, 12 faces | result solid, 6385.393411 mm3, 1779.679060 mm2, 62 faces, 120 edges
+OK    round_all_dice | Sharp die, 20 faces | before solid, 6726.948727 mm3, 1834.622380 mm2, 20 faces, 30 edges
+OK    round_all_dice | Die, 20 faces: faces that stayed | result surface, 0.000000 mm3, 1368.385701 mm2, 20 faces, 60 edges
+OK    round_all_dice | Die, 20 faces: new round faces | result surface, 0.000000 mm3, 441.048271 mm2, 42 faces, 120 edges
+OK    round_all_dice | Die as it comes out, 20 faces | result solid, 6709.517557 mm3, 1809.433972 mm2, 62 faces, 120 edges
+NOTE  round_all_dice | Volume, 4 faces 2151.332577 mm³, expected 2151.332577
+NOTE  round_all_dice | Volume, 6 faces 4007.811922 mm³, expected 4007.811922
+NOTE  round_all_dice | Volume, 8 faces 4203.118210 mm³, expected 4203.118210
+NOTE  round_all_dice | Volume, 10 faces 4961.491368 mm³, expected 4961.491368
+NOTE  round_all_dice | Volume, 12 faces 6385.393411 mm³, expected 6385.393411
+NOTE  round_all_dice | Volume, 20 faces 6709.517557 mm³, expected 6709.517557
+OK    round_all_toy_blocks | Sharp cube | before solid, 27000.000000 mm3, 5400.000000 mm2, 6 faces, 12 edges
+OK    round_all_toy_blocks | Cube: faces that stayed | result surface, 0.000000 mm3, 3456.000000 mm2, 6 faces, 24 edges
+OK    round_all_toy_blocks | Cube: new round faces | result surface, 0.000000 mm3, 1470.265362 mm2, 20 faces, 48 edges
+OK    round_all_toy_blocks | Cube as it comes out | result solid, 26340.849375 mm3, 4926.265362 mm2, 26 faces, 48 edges
+OK    round_all_toy_blocks | Sharp arch | before solid, 38731.859704 mm3, 8598.584013 mm2, 8 faces, 18 edges
+OK    round_all_toy_blocks | Arch: faces that stayed | result surface, 0.000000 mm3, 5437.352315 mm2, 8 faces, 36 edges
+OK    round_all_toy_blocks | Arch: new round faces | result surface, 0.000000 mm3, 2414.566277 mm2, 30 faces, 72 edges
+OK    round_all_toy_blocks | Arch as it comes out | result solid, 37678.060870 mm3, 7851.918592 mm2, 38 faces, 72 edges
+OK    round_all_toy_blocks | Sharp roof | before solid, 21600.000000 mm3, 5545.124725 mm2, 5 faces, 9 edges
+OK    round_all_toy_blocks | Roof: faces that stayed | result surface, 0.000000 mm3, 3083.878008 mm2, 5 faces, 18 edges
+OK    round_all_toy_blocks | Roof: new round faces | result surface, 0.000000 mm3, 1487.494969 mm2, 15 faces, 36 edges
+OK    round_all_toy_blocks | Roof as it comes out | result solid, 20258.365888 mm3, 4571.372978 mm2, 20 faces, 36 edges
+OK    round_all_toy_blocks | Sharp pillar | before solid, 24047.320967 mm3, 4707.676591 mm2, 3 faces, 2 edges
+OK    round_all_toy_blocks | Pillar: faces that stayed | result surface, 0.000000 mm3, 3746.349239 mm2, 3 faces, 4 edges
+OK    round_all_toy_blocks | Pillar: new round faces | result surface, 0.000000 mm3, 734.882413 mm2, 2 faces, 4 edges
+OK    round_all_toy_blocks | Pillar as it comes out | result solid, 23735.927892 mm3, 4481.231652 mm2, 5 faces, 4 edges
+OK    round_all_toy_blocks | Sharp cone | before solid, 8015.773656 mm3, 2443.594752 mm2, 2 faces, 1 edges
+OK    round_all_toy_blocks | Cone: faces that stayed | result surface, 0.000000 mm3, 1731.171425 mm2, 2 faces, 3 edges
+OK    round_all_toy_blocks | Cone: new round faces | result surface, 0.000000 mm3, 445.976580 mm2, 2 faces, 3 edges
+OK    round_all_toy_blocks | Cone as it comes out | result solid, 7673.099516 mm3, 2177.148006 mm2, 4 faces, 3 edges
+NOTE  round_all_toy_blocks | Volume, cube 26340.849375 mm³, expected 26340.849375
+NOTE  round_all_toy_blocks | Volume, arch 37678.060870 mm³
+NOTE  round_all_toy_blocks | Volume, roof 20258.365888 mm³, expected 20258.365888
+NOTE  round_all_toy_blocks | Volume, pillar 23735.927892 mm³, expected 23735.927892
+NOTE  round_all_toy_blocks | Volume, cone 7673.099516 mm³, expected 7673.099516
+OK    round_all_dumbbell | Sharp dumbbell | before solid, 107087.298499 mm3, 18100.470602 mm2, 17 faces, 38 edges
+OK    round_all_dumbbell | Dumbbell: faces that stayed | result surface, 0.000000 mm3, 13818.841006 mm2, 17 faces, 74 edges
+OK    round_all_dumbbell | Dumbbell: new round faces | result surface, 0.000000 mm3, 3386.056214 mm2, 60 faces, 144 edges
+OK    round_all_dumbbell | Dumbbell as it comes out | result solid, 105817.902578 mm3, 17204.897221 mm2, 77 faces, 146 edges
+OK    round_all_dumbbell | Sharp dumbbell beside them | result solid, 107087.298499 mm3, 18100.470602 mm2, 17 faces, 38 edges
+NOTE  round_all_dumbbell | Volume of the dumbbell 105817.902578 mm³, expected 105817.902578
+EQUAL   round_all_dice | 6 solids, 28418.665573 mm3, 9035.683719 mm2
+EQUAL   round_all_dumbbell | 2 solids, 212905.204020 mm3, 35305.368239 mm2
+EQUAL   round_all_toy_blocks | 5 solids, 115686.305208 mm3, 24007.936874 mm2

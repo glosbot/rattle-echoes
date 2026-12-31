@@ -58,6 +58,7 @@ pub fn pipe(shapes: &mut Shapes, step: &Pipe) -> Result<Body> {
     if !(step.size > SAME && step.size.is_finite()) {
         return Err(Error::refused(format!("a pipe needs a size above 0, not {} mm", step.size)));
     }
+    crate::checks::sized("a pipe", &[step.size])?;
     if !(step.part > 0.0 && step.part <= 1.0) {
         return Err(Error::refused("the part of the path of a pipe is a share above 0 and at most 1"));
     }

@@ -42,7 +42,7 @@ OK    merge_faces_gable | Loose brick 7-2 | result solid, 2904.000000 mm3, 1276.
 OK    merge_faces_gable | Loose brick 7-3 | result solid, 2904.000000 mm3, 1276.000000 mm2, 6 faces, 12 edges
 OK    merge_faces_gable | Door tool | tool solid, 18134.866776 mm3, 4332.840584 mm2, 6 faces, 12 edges
 OK    merge_faces_gable | Window tool | tool solid, 3216.990877 mm3, 1206.371579 mm2, 3 faces, 2 edges
-OK    merge_faces_gable | Front of the gable | result surface, 0.000000 mm3, 8887.954095 mm2, 1 faces, 31 edges
+OK    merge_faces_gable | Front of the gable | result surface, 0.000000 mm3, 8889.508897 mm2, 1 faces, 33 edges
 OK    merge_faces_gable | Rest of the gable | result surface, 0.000000 mm3, 16874.181364 mm2, 34 faces, 98 edges
 NOTE  merge_faces_gable | Front faces of the joined gable 1.000000 , expected 1.000000
 NOTE  merge_faces_gable | Front faces of the loose bricks 42.000000 
@@ -69,7 +69,7 @@ OK    merge_faces_tray | Material of pass 2 | result solid, 18744.690049 mm3, 61
 OK    merge_faces_tray | Material of pass 3 | result solid, 18744.690049 mm3, 6114.424688 mm2, 6 faces, 12 edges
 OK    merge_faces_tray | Material of pass 4 | result solid, 18744.690049 mm3, 6114.424688 mm2, 6 faces, 12 edges
 OK    merge_faces_tray | Material of pass 5 | result solid, 18744.690049 mm3, 6114.424688 mm2, 6 faces, 12 edges
-OK    merge_faces_tray | Floor of the tray | result surface, 0.000000 mm3, 7627.519704 mm2, 1 faces, 8 edges
+OK    merge_faces_tray | Floor of the tray | result surface, 0.000000 mm3, 7605.466695 mm2, 1 faces, 8 edges
 OK    merge_faces_tray | Rim and walls | result surface, 0.000000 mm3, 26437.224055 mm2, 18 faces, 48 edges
 OK    merge_faces_tray | Cutter | result solid, 5474.602190 mm3, 1727.938791 mm2, 3 faces, 2 edges
 OK    merge_faces_tray | Shank of the cutter | result solid, 1935.236783 mm3, 876.645722 mm2, 3 faces, 2 edges
@@ -77,6 +77,24 @@ NOTE  merge_faces_tray | Floor faces of the tray 1.000000 , expected 1.000000
 NOTE  merge_faces_tray | Area of the floor 7605.472016 mm², expected 7605.472016
 NOTE  merge_faces_tray | Volume milled away 76054.720164 mm³, expected 76054.720164
 NOTE  merge_faces_tray | Floor faces of the loose passes 5.000000 
+OK    merge_faces_chisel | Turned handle: ends | result surface, 0.000000 mm3, 289.811922 mm2, 2 faces, 2 edges
+OK    merge_faces_chisel | Turned handle: cones 2, 4 and 6 | result surface, 0.000000 mm3, 2054.806825 mm2, 3 faces, 6 edges
+OK    merge_faces_chisel | Turned handle: cones 1, 3 and 5 | result surface, 0.000000 mm3, 1900.546384 mm2, 3 faces, 6 edges
+OK    merge_faces_chisel | Merged handle | result solid, 16255.976325 mm3, 4177.824305 mm2, 3 faces, 2 edges
+OK    merge_faces_chisel | Handle before merging | before solid, 16758.721291 mm3, 4245.165130 mm2, 8 faces, 7 edges
+OK    merge_faces_chisel | Turned: ferrule | result solid, 904.778684 mm3, 527.787566 mm2, 3 faces, 2 edges
+OK    merge_faces_chisel | Turned: hoop | result solid, 1056.203450 mm3, 680.091978 mm2, 3 faces, 2 edges
+OK    merge_faces_chisel | Turned: blade | result solid, 2349.102446 mm3, 2066.721115 mm2, 14 faces, 30 edges
+OK    merge_faces_chisel | Merged: ferrule | result solid, 904.778684 mm3, 527.787566 mm2, 3 faces, 2 edges
+OK    merge_faces_chisel | Merged: hoop | result solid, 1056.203450 mm3, 680.091978 mm2, 3 faces, 2 edges
+OK    merge_faces_chisel | Merged: blade | result solid, 2349.102446 mm3, 2066.721115 mm2, 14 faces, 30 edges
+NOTE  merge_faces_chisel | Largest distance from the cones 0.382389 mm
+NOTE  merge_faces_chisel | Volume of the turned handle 16758.721291 mm³
+NOTE  merge_faces_chisel | Volume of the merged handle 16255.976325 mm³
+NOTE  merge_faces_chisel | Faces of the merged handle 3.000000 , expected 3.000000
+NOTE  merge_faces_chisel | Edges of the merged handle 2.000000 , expected 2.000000
+NOTE  merge_faces_chisel | Within the tolerance (1: yes) 1.000000 , expected 1.000000
+EQUAL   merge_faces_chisel | 7 solids, 24876.145655 mm3, 10727.025612 mm2
 EQUAL   merge_faces_gable | 42 solids, 121968.000000 mm3, 53592.000000 mm2
 EQUAL   merge_faces_pipe_spool | 6 solids, 68323.357030 mm3, 42449.199935 mm2
 EQUAL   merge_faces_tray | 7 solids, 101133.289229 mm3, 33176.707951 mm2

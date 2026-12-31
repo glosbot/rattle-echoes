@@ -262,7 +262,14 @@ pub(crate) fn rides(step: &Sweep, reach: f64) -> Result<(Vec<Ride>, bool)> {
         let off =
             (back.origin - first.origin).length() + reach * ((back.x - first.x).length() + (back.y - first.y).length());
         if off > SAME {
-            let angle = back.x.cross(first.x).length().atan2(back.x.dot(first.x)).to_degrees();
+            let way = path[0].at(0.0).1;
+            let angle = back.x.cross(first.x).dot(way).atan2(back.x.dot(first.x));
+            // Along a smooth path it is turned back evenly on the way, so that it meets itself
+            let is_plain = step.twist == 0.0 && angle.abs() * reach > SAME;
+            if is_plain && !step.keeps_direction && joints.iter().all(|joint| joint.turn.is_none()) {
+                return self::rides(&Sweep { twist: angle, ..*step }, reach);
+            }
+            let angle = angle.to_degrees();
             let text = format!("a closed path that brings the outline back turned by {angle:.3} degrees");
             return Err(missing(&text));
         }
@@ -274,6 +281,9 @@ pub(crate) fn rides(step: &Sweep, reach: f64) -> Result<(Vec<Ride>, bool)> {
 pub(crate) fn chain(path: &[Segment], name: &str) -> Result<Vec<Segment>> {
     let mut segments: Vec<Segment> = Vec::new();
     for segment in path {
+        if !crate::checks::in_reach(segment) {
+            return Err(Error::argument(format!("a point of {name} is not a finite number below 1e9 mm")));
+        }
         let length = Piece::new(segment.clone(), 0.0).length;
         if !length.is_finite() {
             return Err(Error::refused(format!("a point of {name} is not a finite number")));

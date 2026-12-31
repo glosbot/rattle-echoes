@@ -124,6 +124,24 @@ impl Tree {
 
     /// Adds the numbers of all items whose box meets `place` to `found`.
     pub fn find(&self, place: &Bounds, found: &mut Vec<u32>) {
+        self.each(place, |item| {
+            found.push(item);
+            true
+        });
+    }
+
+    /// Does the box of any item meet `place`?
+    pub fn has(&self, place: &Bounds) -> bool {
+        let mut none = true;
+        self.each(place, |_| {
+            none = false;
+            false
+        });
+        !none
+    }
+
+    /// Hands on the numbers of the items whose box meets `place`, until the answer is no.
+    fn each(&self, place: &Bounds, mut more: impl FnMut(u32) -> bool) {
         // Each half has half of the items, so there are never more halves waiting than a number of items has bits.
         let mut waiting = [0u32; 64];
         let mut count = usize::from(!self.nodes.is_empty());
@@ -142,8 +160,8 @@ impl Tree {
             }
             let first = node.first_item as usize;
             for (item, bounds) in &self.items[first..first + node.count as usize] {
-                if bounds.meets(place) {
-                    found.push(*item);
+                if bounds.meets(place) && !more(*item) {
+                    return;
                 }
             }
         }

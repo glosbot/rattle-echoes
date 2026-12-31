@@ -1,5 +1,5 @@
 OK    hole_manifold | Raw block | before solid, 290400.000000 mm3, 30272.000000 mm2, 6 faces, 12 edges
-OK    hole_manifold | Manifold | result solid, 259239.768781 mm3, 39606.584493 mm2, 23 faces, 34 edges
+OK    hole_manifold | Manifold | result solid, 259239.768781 mm3, 39606.584494 mm2, 23 faces, 34 edges
 OK    hole_manifold | Manifold, cut open | result solid, 129619.884390 mm3, 23133.400349 mm2, 28 faces, 80 edges
 OK    hole_gear_cover | Cover without holes | before solid, 175300.870070 mm3, 29782.298356 mm2, 5 faces, 4 edges
 OK    hole_gear_cover | Cover | result solid, 155697.206248 mm3, 32637.754751 mm2, 26 faces, 32 edges
@@ -22,6 +22,6 @@ OK    hole_pipe_tee | Straight pin | mark solid, 2570.755451 mm3, 1209.322247 mm
 NOTE  hole_pipe_tee | Cut out by the three holes 11880.718018 mm³, expected 11880.718018
 NOTE  hole_pipe_tee | Lean of the wall 1.789911 deg
 EQUAL   hole_gear_cover | 8 solids, 467309.152377 mm3, 84056.606200 mm2
-EQUAL   hole_manifold | 2 solids, 388859.653157 mm3, 62739.984844 mm2
+EQUAL   hole_manifold | 2 solids, 388859.653158 mm3, 62739.984844 mm2
 EQUAL   hole_pipe_tee | 3 solids, 85167.447560 mm3, 29260.396670 mm2
 EQUAL   hole_spray_pipe | 2 solids, 131926.369591 mm3, 55223.889156 mm2

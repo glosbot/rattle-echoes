@@ -59,7 +59,7 @@ Then **[make your own design](docs/your-own-design.md)** with settings, or **[bu
 
 <a href="docs/electric_suv.mp4"><img src="docs/pictures/electric_suv.webp" width="720" alt="The electric SUV from the front: dark green, a line of light across its nose, three square lamps on each side"></a>
 
-[**414 designs for 123 operations**](examples/CATALOG.md), from a hole step to a surface through curves: small assemblies of real things, each with settings, steps and measured sizes. Look there first when you wonder what an operation does and how it is called.
+[**629 designs for 157 operations**](examples/CATALOG.md), from a hole step to a surface through curves: small assemblies of real things, each with settings, steps and measured sizes. Look there first when you wonder what an operation does and how it is called.
 
 ## What the kernel can do, and what not
 
@@ -69,20 +69,22 @@ Then **[make your own design](docs/your-own-design.md)** with settings, or **[bu
 | | extrude, revolve, loft, sweep, pipes, letters from fonts |
 | | threads, springs, holes for screws, ribs, bosses, snap hooks, lips |
 | | round, bevel, hollow out, draft, push or replace single faces |
+| | bend, twist, taper, raised and sunk letters on round faces |
+| | sheet metal with bends and flat patterns, sculpted forms, lattices, bodies made of triangles |
 | | cut, join, intersect, split, patterns, surfaces without thickness |
-| | volumes and distances, sections, silhouettes |
-| | STEP in and out; STL, 3MF, GLB and DXF out |
-| **Missing**, though needed every day | view with hidden lines |
-| **Also missing** | sheet metal, sculpted forms, repair of damaged bodies, most other file formats, and many variants of what works |
+| | volumes and distances, sections, silhouettes, drawings with dimensions |
+| | find and repair faults, a history of steps that can be changed |
+| | in and out: STEP, IGES, BREP, STL, 3MF, GLB, OBJ, PLY, OFF, DXF; out: USD, SVG, PDF; in: SVG |
+| **Missing** | SAT out; Fusion's own archive (F3D) |
 
-Of 630 things that full kernels can do, 491 are here and 139 are missing: [the whole table](docs/operations.md). Of those that are here:
+Of 674 things that full kernels can do, 672 are here and 2 are missing: [the whole table](docs/operations.md). Of those that are here:
 
 | | |
 | ---: | --- |
-| 330 | are compared with OpenCascade or OpenSCAD, by tests in this repository |
-| 56 | are checked by tests of our own only |
-| 86 | were compared only with Fusion 360, for parts that are not public. You cannot repeat that here |
-| 19 | have no test that is named for them. Take them as not checked |
+| 574 | are compared with OpenCascade or OpenSCAD, by tests in this repository |
+| 17 | are checked by tests of our own only |
+| 81 | were compared only with Fusion 360, for parts that are not public. You cannot repeat that here |
+| 0 | have no test that is named for them. Take them as not checked |
 
 **[The validation report](docs/validation.md)** has it by operation, with what is proved and what is left. **[How a result is checked](docs/checking.md)** shows one comparison from beginning to end, and says what it does not prove. The sizes of screws, holes and threads come from published charts, formulas and in part from memory. Nobody has checked them against the standards themselves.
 
@@ -92,10 +94,10 @@ What it cannot do, it says in an error of [its kind](kernel/num/README.md): `Ref
 
 | | |
 | --- | --- |
-| [`kernel/`](kernel/README.md) | seven crates, and [`echoes_kernel`](kernel/echoes_kernel/README.md), the one that a program names, with the examples. It needs nothing of the rest |
+| [`kernel/`](kernel/README.md) | fourteen crates, and [`echoes_kernel`](kernel/echoes_kernel/README.md), the one that a program names, with the examples. It needs nothing of the rest |
 | [`framework/`](framework/echoes/README.md) | what a design is written with: `echoes`, the one crate that a design names; behind it `cad`, the calls and settings, `fusion` and `design`, which answer them; `material`, `picture`, `random`; [`maker`](framework/maker/README.md), the program |
 | [`designs/`](designs/hello_box/README.md) | the three designs, each with its intent, its settings and its tests, [the house](designs/house/README.md) and [the SUV](designs/electric_suv/README.md) |
-| [`examples/`](examples/README.md) | 414 designs for 123 operations: [the catalog](examples/CATALOG.md), their sources, and what OpenCascade measured in their STEP files |
+| [`examples/`](examples/README.md) | 629 designs for 157 operations: [the catalog](examples/CATALOG.md), their sources, and what OpenCascade measured in their STEP files |
 | [`app/`](app/README.md) | the page for your browser, with a 3D view on three.js |
 | [`compiler/`](compiler/README.md) | Rattle's compiler, packed |
 | [`tools/`](tools/rattle.py) | `rattle.py` builds, starts and tests everything with that compiler; `lint.py` checks the rules; [`film/`](tools/film/README.md) makes a film of a design |

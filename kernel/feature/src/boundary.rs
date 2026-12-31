@@ -3,7 +3,7 @@
 
 //! Spaces that surfaces enclose, and faces that lines, planes and sketches divide.
 
-use crate::checks::finite;
+use crate::checks::{finite, in_reach, known, sound_place};
 use crate::{Extrude, extrude};
 use body::measure::{Place, Tree};
 use body::partition::{Partition, split_faces};
@@ -169,6 +169,15 @@ pub fn split_face(
     faces: &[u32],
     knife: FaceKnife,
 ) -> Result<Body> {
+    match knife {
+        FaceKnife::Plane(plane) => sound_place("split_face: a knife plane", plane)?,
+        FaceKnife::Sketch(place, _) => sound_place("split_face: a sketch", place)?,
+        FaceKnife::Curves(curves) if !curves.iter().all(in_reach) => {
+            return Err(Error::argument("split_face: a curve with numbers that are not finite or beyond 1e9 mm"));
+        }
+        FaceKnife::Curves(_) | FaceKnife::Body(_) => {}
+    }
+    known(shapes, Some(body), Some(topology))?;
     let Some(&first) = body.mesh.points.first() else {
         return Err(Error::refused("split_face: the body is empty"));
     };

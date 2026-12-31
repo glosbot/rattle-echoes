@@ -5,6 +5,7 @@
 
 use crate::chance::Dice;
 use crate::recipe::{Solid, Trial, Work, depth, volume};
+use crate::sound;
 use body::{Body, Shapes, measure, topology};
 use num::{Result, Vec3};
 
@@ -93,6 +94,22 @@ fn misplaced(trial: &Trial, bodies: &[&Body], work: Work, result: &Body) -> Opti
     None
 }
 
+/// What `measure::Tree::overlap` says of two solids, when that is below nothing or an error.
+fn overlap(a: &Body, b: &Body, common: &Body) -> Option<String> {
+    if a.mesh.triangles.is_empty() || b.mesh.triangles.is_empty() {
+        return None;
+    }
+    let found = measure::Tree::new(&a.mesh).and_then(|one| {
+        let two = measure::Tree::new(&b.mesh)?;
+        one.overlap(&two, || Ok::<_, num::Error>(common.mesh.clone()))
+    });
+    match found {
+        Ok(measure::Overlap::Common { volume, .. }) if volume < 0.0 => Some(format!("overlap: the volume {volume:e}")),
+        Ok(_) => None,
+        Err(error) => Some(format!("overlap: {error}")),
+    }
+}
+
 /// The same trial in another place.
 pub fn moved(trial: &Trial) -> Trial {
     let mut dice = Dice(trial.solids.len() as u64 + trial.solids[0].numbers[7].to_bits());
@@ -111,6 +128,14 @@ pub fn broken(trial: &Trial) -> Vec<Wrong> {
     let all: Vec<&Body> = bodies.iter().collect();
     let mut run = |name: &'static str, shapes: &Shapes, work: Work, given: &[&Body]| {
         let done = work.run(shapes, given).and_then(|body| Ok((size(shapes, &body)?, body)));
+        if let Ok((size, body)) = &done {
+            if size.volume < 0.0 {
+                wrong.push(Wrong { rule: "negative", text: format!("{}: the volume {:e}", work.name(), size.volume) });
+            }
+            for (rule, text) in sound::check(trial, shapes, body) {
+                wrong.push(Wrong { rule, text: format!("{}: {text}", work.name()) });
+            }
+        }
         // Only this rule gets all solids in the order in which the trial names them.
         if let Ok((_, body)) = &done
             && name == "works"
@@ -133,6 +158,8 @@ pub fn broken(trial: &Trial) -> Vec<Wrong> {
     let cut = run("works", &shapes, Work::Cut, &all).map(|found| found.0);
     let tools = run("works", &shapes, Work::Join, others);
     let common = tools.as_ref().and_then(|tools| run("works", &shapes, Work::Common, &[first, &tools.1]));
+    let overlapped =
+        tools.as_ref().zip(common.as_ref()).and_then(|(tools, common)| overlap(first, &tools.1, &common.1));
     let (tools, common) = (tools.map(|found| found.0), common.map(|found| found.0));
     let mut back = all.clone();
     back.reverse();
@@ -158,6 +185,9 @@ pub fn broken(trial: &Trial) -> Vec<Wrong> {
         Err(error) => wrong.push(Wrong { rule: "build", text: format!("moved: {error}") }),
     }
 
+    if let Some(text) = overlapped {
+        wrong.push(Wrong { rule: "negative", text });
+    }
     let known: Vec<Size> = sizes.iter().flatten().copied().collect();
     if known.len() < all.len() {
         wrong.push(Wrong { rule: "build", text: "a solid of the trial has no size".to_string() });
@@ -190,6 +220,13 @@ pub fn broken(trial: &Trial) -> Vec<Wrong> {
     for (what, here, back, there) in pairs {
         same("order", what, volume_of(here), volume_of(back), slack);
         same("moved", what, volume_of(here), volume_of(there), slack);
+    }
+    if all.len() < 8
+        && let (Some(join), Some(cut)) = (join, cut)
+    {
+        for (rule, text) in sound::parts(&shapes, &all, join.volume, cut.volume, slack) {
+            wrong.push(Wrong { rule, text });
+        }
     }
     wrong
 }

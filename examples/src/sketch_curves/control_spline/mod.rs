@@ -4,6 +4,7 @@
 //! Spline pulled by its points.
 
 mod cam;
+mod light_rail;
 mod mouse;
 mod propeller;
 
@@ -20,7 +21,7 @@ use echoes_kernel::{
 pub(super) const ABOUT: &str = "Draws a smooth curve that is pulled towards a row of points, without going through most \
                                 of them. Moving one point changes only the part of the curve near it.";
 
-pub(super) const EXAMPLES: &[Example] = &[mouse::EXAMPLE, propeller::EXAMPLE, cam::EXAMPLE];
+pub(super) const EXAMPLES: &[Example] = &[mouse::EXAMPLE, propeller::EXAMPLE, cam::EXAMPLE, light_rail::EXAMPLE];
 
 /// The integral of x dy along the spline that these control points pull: by Green's theorem the area between curves adds
 /// up from such pieces. It is worked out here from scratch, as a second way beside the kernel: the knots are evenly

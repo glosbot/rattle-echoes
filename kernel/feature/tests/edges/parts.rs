@@ -108,6 +108,7 @@ fn constant((edges, radius): &(Vec<u32>, f64)) -> Rounding {
     Rounding { edges: edges.clone(), radius: Radius::Constant(*radius), smooth: false }
 }
 
+#[derive(Clone)]
 pub struct Part {
     pub shapes: Shapes,
     pub body: Body,
@@ -162,13 +163,21 @@ impl Part {
     #[track_caller]
     pub fn lies_on_its_surfaces(&self) {
         let mesh = &self.body.mesh;
+        // One search for each spline surface: to prepare it takes longer than to use it.
+        let finder = |surface: &Surface| match surface {
+            Surface::Spline(spline) => Some(spline.clone()),
+            _ => None,
+        };
+        let splines: Vec<_> = self.shapes.surfaces.iter().map(finder).collect();
+        let finders: Vec<_> = splines.iter().map(|spline| spline.as_ref().map(|spline| spline.finder())).collect();
         for (triangle, surface) in mesh.triangles.iter().zip(&mesh.surfaces) {
             let [a, b, c] = triangle.map(|i| mesh.points[i as usize]);
             for p in [a, b, c, (a + b) * 0.5, (b + c) * 0.5, (c + a) * 0.5, (a + b + c) * (1.0 / 3.0)] {
                 let exact = &self.shapes.surfaces[*surface as usize];
                 // The facets of a spline surface may lie a little farther away, as in the tests of `body`.
                 let limit = if matches!(exact, Surface::Spline(_)) { 0.0021 } else { DISTANCE + 1e-5 };
-                let off = exact.nearest(p).distance;
+                let finder = &finders[*surface as usize];
+                let off = finder.as_ref().map_or_else(|| exact.nearest(p), |finder| finder.nearest(p)).distance;
                 assert!(off.abs() <= limit, "{off} mm beside surface {surface} at {p:?}");
             }
         }

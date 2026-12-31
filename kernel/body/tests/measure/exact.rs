@@ -151,7 +151,8 @@ impl Ground<'_> {
             let (mut last, mut height, mut turn) = (None, None, 0.0);
             for (segment, back) in closed(own, edges) {
                 let (stops, longest) = match &segment.curve {
-                    Curve::Spline(spline) => (&spline.knots[..], f64::INFINITY),
+                    // A line of a surface can be one long piece
+                    Curve::Spline(spline) => (&spline.knots[..], (segment.end - segment.start).abs() / 16.0),
                     Curve::Line { .. } => (&[][..], f64::INFINITY),
                     _ => (&[][..], 0.5),
                 };

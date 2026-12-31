@@ -18,6 +18,8 @@ const ONE: f64 = 1e-9;
 const TURN: f64 = 0.2;
 /// The cosine of the angle up to which directions along a curve are one from a place to the next.
 const STRAIGHT: f64 = 0.9;
+/// So many times the steps between two places are halved at most.
+const FINEST: usize = 12;
 /// No step is shorter than this.
 const LEAST: f64 = 1e-7;
 
@@ -199,26 +201,37 @@ fn skipped(three: &[Stand]) -> [f64; 2] {
 
 /// Places between two others, so close together that a spline through them stays on the curve; often none.
 fn close(surfaces: &[&Ground], ends: [Stand; 2]) -> Option<Vec<Stand>> {
-    let leaves = |pair: &[Stand]| {
+    // A corner may lie about `SAME` beside the curve. Half of that is left in the middle of the piece that ends there, however
+    // short it is
+    let beside = |end: &Stand| {
+        settle_above(FINE, surfaces, end.place, 0.0)
+            .map_or(0.0, |found| (found.point - end.place).length().min(2.0 * SAME))
+    };
+    let own = [beside(&ends[0]), beside(&ends[1])];
+    let leaves = |pair: &[Stand], own: f64| {
         let long = (pair[1].place - pair[0].place).length();
         let middle = (pair[0].place + pair[1].place) * 0.5 + (pair[0].way - pair[1].way) * (long / 8.0);
         // Beside its middle a piece can be a little farther off
-        settle_above(FINE, surfaces, middle, long).is_none_or(|found| (found.point - middle).length() > 0.5 * SAME)
+        settle_above(FINE, surfaces, middle, long)
+            .is_none_or(|found| (found.point - middle).length() > 0.5 * (SAME + own))
     };
     if ends.iter().any(|end| end.way == Vec3::ZERO) {
         return None;
     }
     let mut widest = (ends[1].place - ends[0].place).length();
     let most = 4.0 * widest;
-    loop {
+    for _ in 0..FINEST {
         let mut row = vec![ends[0]];
         row.extend(walk(surfaces, ends, widest, most)?);
         row.push(ends[1]);
-        if !row.windows(2).any(leaves) {
+        let last = row.len() - 2;
+        let at_end = |i: usize| if i == 0 { own[0] } else { 0.0 } + if i == last { own[1] } else { 0.0 };
+        if !row.windows(2).enumerate().any(|(i, pair)| leaves(pair, at_end(i))) {
             return Some(row[1..row.len() - 1].to_vec());
         }
         widest /= 2.0;
     }
+    None
 }
 
 /// The angle between two directions.
@@ -366,5 +379,29 @@ mod tests {
                 assert!((stand.place - *point).length() < most, "{stand:?} instead of {point:?}");
             }
         }
+    }
+
+    #[test]
+    fn a_corner_that_lies_beside_its_curve() {
+        // A quarter of the circle in which a ball and a plane cross; its first place lies 0.0000012 mm beside it
+        let sides = [
+            Surface::Sphere { frame: Frame::WORLD, radius: 10.0 },
+            Surface::Plane { frame: Frame { origin: Vec3::Z * 3.0, ..Frame::WORLD } },
+        ];
+        let grounds: Vec<Ground> = sides.iter().map(Ground::new).collect();
+        let grounds: Vec<&Ground> = grounds.iter().collect();
+        let radius = 91.0f64.sqrt();
+        let stand = |angle: f64, off: Vec3| {
+            let (sin, cos) = angle.sin_cos();
+            (Vec3::new(radius * cos, radius * sin, 3.0) + off, Vec3::new(-sin, cos, 0.0))
+        };
+        let count = |off: Vec3| {
+            let (places, ways): (Vec<Vec3>, Vec<Vec3>) =
+                [stand(0.0, off), stand(0.5, Vec3::ZERO), stand(1.0, Vec3::ZERO)].into_iter().unzip();
+            finer(&grounds, &places, &ways).expect("more places").0.len()
+        };
+        let right = count(Vec3::ZERO);
+        let beside = count(Vec3::Z * 1.2e-6);
+        assert!(right > 20 && right.abs_diff(beside) <= 4, "{right} and {beside}");
     }
 }

@@ -1,10 +1,11 @@
 // SPDX-FileCopyrightText: The RattleEchoes authors
 // SPDX-License-Identifier: MIT
 
-//! What the three designs need: the triangles of a body shown as flat facets, and what one can check about them.
+//! What the designs need: the triangles of a body shown as flat facets, and what one can check about them.
 
+use crate::draw::together;
 use crate::{Look, Stage};
-use echoes_kernel::{Body, Error, Result, Vec3, measure, surface::sew};
+use echoes_kernel::{Body, Error, Result, Vec3, measure, surface::sew, triangles::Triangles};
 use std::collections::{BTreeMap, BTreeSet};
 
 /// The corners of every triangle of the body.
@@ -73,5 +74,85 @@ pub(super) fn show(stage: &mut Stage, body: &Body, factor: f64, shift: Vec3) -> 
             stage.show(format!("Triangles, {name}"), look, sheet)?;
         }
     }
+    Ok(())
+}
+
+/// The corners of every piece that `echoes_kernel::triangles` made: three or four each, counter-clockwise from outside.
+pub(super) fn pieces(made: &Triangles) -> Vec<Vec<u32>> {
+    let numbers = |own: &[u32]| own.iter().map(|corner| made.corners[*corner as usize].point).collect::<Vec<u32>>();
+    let three = made.triangles.iter().map(|t| numbers(t));
+    three.chain(made.quads.iter().map(|q| numbers(q))).collect()
+}
+
+/// Shows some of these pieces, each as a flat face of its own, so that the picture draws all its sides. A four-sided
+/// piece that is not flat is shown as two triangles.
+pub(super) fn faces(
+    stage: &mut Stage,
+    name: &str,
+    look: Look,
+    made: &Triangles,
+    chosen: &[Vec<u32>],
+    shift: Vec3,
+) -> Result<()> {
+    let mut all = Vec::new();
+    for piece in chosen {
+        let corners: Vec<Vec3> = piece.iter().map(|i| made.points[*i as usize] + shift).collect();
+        match sew(&mut stage.shapes, &[vec![corners.clone()]]) {
+            Ok(one) => all.push(one),
+            Err(error) if corners.len() < 4 => return Err(error),
+            Err(_) => {
+                for half in [[0, 1, 2], [0, 2, 3]] {
+                    all.push(sew(&mut stage.shapes, &[vec![half.map(|k| corners[k]).to_vec()]])?);
+                }
+            }
+        }
+    }
+    if all.is_empty() {
+        return Ok(());
+    }
+    let sheet = together(&all)?;
+    stage.show(name, look, sheet)
+}
+
+/// Notes and proofs about the pieces made of the exact body `body`, which has `holes` holes through it: how many, what
+/// came out, that they close, and that they enclose the volume of the body but for area times distance.
+pub(super) fn measured(stage: &mut Stage, label: &str, body: &Body, made: &Triangles, holes: u32) -> Result<()> {
+    let all = pieces(made);
+    let mut sides: BTreeMap<(u32, u32), (u32, i32)> = BTreeMap::new();
+    let mut inside: f64 = 0.0;
+    for piece in &all {
+        let count = piece.len();
+        for k in 0..count {
+            let (a, b) = (piece[k], piece[(k + 1) % count]);
+            let used = sides.entry((a.min(b), a.max(b))).or_insert((0, 0));
+            *used = (used.0 + 1, used.1 + if a < b { 1 } else { -1 });
+        }
+        let at = |k: usize| made.points[piece[k] as usize];
+        for k in 1..count - 1 {
+            inside += at(0).dot(at(k).cross(at(k + 1))) / 6.0;
+        }
+    }
+    // Closed: every side belongs to two pieces that run along it in opposite directions.
+    let open = sides.values().filter(|used| **used != (2, 0)).count();
+    let used: BTreeSet<u32> = all.iter().flatten().copied().collect();
+    let exact = measure(&stage.shapes, body)?;
+    let (difference, bound) = ((inside - exact.volume).abs(), exact.area * made.found.distance);
+    stage.note(format!("{label}: triangles"), made.triangles.len() as f64, "");
+    if !made.quads.is_empty() {
+        stage.note(format!("{label}: four-sided pieces"), made.quads.len() as f64, "");
+    }
+    stage.note(format!("{label}: largest distance reached"), made.found.distance, "mm");
+    stage.note(format!("{label}: longest side"), made.found.longest, "mm");
+    stage.note(format!("{label}: smallest angle"), made.found.corners[0].to_degrees(), "deg");
+    stage.proof(format!("{label}: sides not shared by two pieces"), open as f64, "", 0.0);
+    stage.proof(
+        format!("{label}: points - sides + pieces"),
+        used.len() as f64 - sides.len() as f64 + all.len() as f64,
+        "",
+        2.0 - 2.0 * f64::from(holes),
+    );
+    stage.note(format!("{label}: volume differs by"), difference, "mm³");
+    stage.note(format!("{label}: area times distance"), bound, "mm³");
+    stage.proof(format!("{label}: volume beyond area times distance"), (difference - bound).max(0.0), "mm³", 0.0);
     Ok(())
 }

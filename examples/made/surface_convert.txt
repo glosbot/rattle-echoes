@@ -3,11 +3,11 @@ OK    surface_convert_lighthouse | Tower, round | result solid, 163226.682306 mm
 OK    surface_convert_lighthouse | Gallery, round | result solid, 6632.374158 mm3, 3316.187079 mm2, 1 faces, 0 edges
 OK    surface_convert_lighthouse | Lamp room, round | result solid, 14778.051842 mm3, 3342.654583 mm2, 3 faces, 2 edges
 OK    surface_convert_lighthouse | Roof, round | result solid, 10289.763138 mm3, 2723.760831 mm2, 2 faces, 1 edges
-OK    surface_convert_lighthouse | Tower spline, red stripe 1 | result surface, 0.000000 mm3, 4449.765469 mm2, 1 faces, 2 edges
-OK    surface_convert_lighthouse | Tower spline, red stripe 2 | result surface, 0.000000 mm3, 3494.693848 mm2, 1 faces, 2 edges
-OK    surface_convert_lighthouse | Tower spline, white stripe 1 | result surface, 0.000000 mm3, 3972.229659 mm2, 1 faces, 2 edges
-OK    surface_convert_lighthouse | Tower spline, white stripe 2 | result surface, 0.000000 mm3, 3017.158036 mm2, 1 faces, 2 edges
-OK    surface_convert_lighthouse | Gallery spline | result surface, 0.000000 mm3, 3316.187081 mm2, 1 faces, 0 edges
+OK    surface_convert_lighthouse | Tower spline, red stripe 1 | result surface, 0.000000 mm3, 4449.765486 mm2, 1 faces, 2 edges
+OK    surface_convert_lighthouse | Tower spline, red stripe 2 | result surface, 0.000000 mm3, 3494.693869 mm2, 1 faces, 2 edges
+OK    surface_convert_lighthouse | Tower spline, white stripe 1 | result surface, 0.000000 mm3, 3972.229678 mm2, 1 faces, 2 edges
+OK    surface_convert_lighthouse | Tower spline, white stripe 2 | result surface, 0.000000 mm3, 3017.158061 mm2, 1 faces, 2 edges
+OK    surface_convert_lighthouse | Gallery spline | result surface, 0.000000 mm3, 3316.187082 mm2, 1 faces, 0 edges
 OK    surface_convert_lighthouse | Lamp room spline | result surface, 0.000000 mm3, 2111.150263 mm2, 1 faces, 2 edges
 OK    surface_convert_lighthouse | Roof spline | result surface, 0.000000 mm3, 1815.840561 mm2, 1 faces, 1 edges
 OK    surface_convert_lighthouse | Points of the tower | result solid, 274.516555 mm3, 514.718540 mm2, 16 faces, 0 edges
@@ -92,10 +92,10 @@ OK    surface_convert_teapot | Patch white 30 | result surface, 0.000000 mm3, 99
 OK    surface_convert_teapot | Patch white 31 | result surface, 0.000000 mm3, 168.572873 mm2, 1 faces, 4 edges
 OK    surface_convert_teapot | Patch white 32 | result surface, 0.000000 mm3, 154.961226 mm2, 1 faces, 4 edges
 OK    surface_convert_teapot | Patch white 33 | result surface, 0.000000 mm3, 113.283430 mm2, 1 faces, 4 edges
-OK    surface_convert_teapot | Joined belly | result surface, 0.000000 mm3, 20779.679309 mm2, 1 faces, 2 edges
-OK    surface_convert_teapot | Joined lid | result surface, 0.000000 mm3, 3513.861575 mm2, 1 faces, 1 edges
-OK    surface_convert_teapot | Joined spout | result surface, 0.000000 mm3, 2725.447667 mm2, 1 faces, 2 edges
-OK    surface_convert_teapot | Joined handle | result surface, 0.000000 mm3, 2548.267700 mm2, 1 faces, 2 edges
+OK    surface_convert_teapot | Joined belly | result surface, 0.000000 mm3, 20779.679311 mm2, 1 faces, 2 edges
+OK    surface_convert_teapot | Joined lid | result surface, 0.000000 mm3, 3513.861577 mm2, 1 faces, 1 edges
+OK    surface_convert_teapot | Joined spout | result surface, 0.000000 mm3, 2725.447628 mm2, 1 faces, 2 edges
+OK    surface_convert_teapot | Joined handle | result surface, 0.000000 mm3, 2548.267691 mm2, 1 faces, 2 edges
 OK    surface_convert_teapot | The red patch | result surface, 0.000000 mm3, 1216.354715 mm2, 1 faces, 4 edges
 OK    surface_convert_teapot | Points of the red patch | result solid, 293.148294 mm3, 488.580490 mm2, 12 faces, 0 edges
 OK    surface_convert_teapot | Net of the red patch, 1 | result solid, 277.461863 mm3, 1128.171640 mm2, 51 faces, 34 edges
@@ -103,27 +103,27 @@ OK    surface_convert_teapot | Bottoms | result solid, 6927.211801 mm3, 6201.503
 NOTE  surface_convert_teapot | Patches 68.000000 
 NOTE  surface_convert_teapot | Area of all patches 29567.256170 mm², expected 29567.256170
 NOTE  surface_convert_teapot | Largest distance of the joined pot from the first 0.000000 mm, expected 0.000000
-OK    surface_convert_turbine | Tower | result surface, 0.000000 mm3, 7627.824087 mm2, 1 faces, 2 edges
+OK    surface_convert_turbine | Tower | result surface, 0.000000 mm3, 7627.832329 mm2, 1 faces, 2 edges
 OK    surface_convert_turbine | House | result surface, 0.000000 mm3, 2902.831612 mm2, 1 faces, 2 edges
 OK    surface_convert_turbine | Nose | result surface, 0.000000 mm3, 760.265429 mm2, 1 faces, 1 edges
 OK    surface_convert_turbine | Ground | result solid, 38170.350741 mm3, 14419.910280 mm2, 3 faces, 2 edges
-OK    surface_convert_turbine | Patch 1 of the front | result surface, 0.000000 mm3, 135.192630 mm2, 1 faces, 4 edges
-OK    surface_convert_turbine | Patch 2 of the front | result surface, 0.000000 mm3, 163.772432 mm2, 1 faces, 4 edges
-OK    surface_convert_turbine | Patch 3 of the front | result surface, 0.000000 mm3, 200.581534 mm2, 1 faces, 4 edges
-OK    surface_convert_turbine | Patch 4 of the front | result surface, 0.000000 mm3, 161.178417 mm2, 1 faces, 4 edges
-OK    surface_convert_turbine | Patch 5 of the front | result surface, 0.000000 mm3, 124.261493 mm2, 1 faces, 4 edges
-OK    surface_convert_turbine | Patch 6 of the front | result surface, 0.000000 mm3, 76.028728 mm2, 1 faces, 4 edges
+OK    surface_convert_turbine | Patch 1 of the front | result surface, 0.000000 mm3, 135.192631 mm2, 1 faces, 4 edges
+OK    surface_convert_turbine | Patch 2 of the front | result surface, 0.000000 mm3, 163.772433 mm2, 1 faces, 4 edges
+OK    surface_convert_turbine | Patch 3 of the front | result surface, 0.000000 mm3, 200.581536 mm2, 1 faces, 4 edges
+OK    surface_convert_turbine | Patch 4 of the front | result surface, 0.000000 mm3, 161.178419 mm2, 1 faces, 4 edges
+OK    surface_convert_turbine | Patch 5 of the front | result surface, 0.000000 mm3, 124.261496 mm2, 1 faces, 4 edges
+OK    surface_convert_turbine | Patch 6 of the front | result surface, 0.000000 mm3, 76.028731 mm2, 1 faces, 4 edges
 OK    surface_convert_turbine | Patch 7 of the front | result surface, 0.000000 mm3, 240.614875 mm2, 1 faces, 4 edges
 OK    surface_convert_turbine | Patch 8 of the front | result surface, 0.000000 mm3, 327.705370 mm2, 1 faces, 4 edges
 OK    surface_convert_turbine | Patch 9 of the front | result surface, 0.000000 mm3, 415.755944 mm2, 1 faces, 4 edges
 OK    surface_convert_turbine | Patch 11 of the front | result surface, 0.000000 mm3, 261.716639 mm2, 1 faces, 4 edges
 OK    surface_convert_turbine | Patch 12 of the front | result surface, 0.000000 mm3, 160.421347 mm2, 1 faces, 4 edges
-OK    surface_convert_turbine | Patch 1 of the back | result surface, 0.000000 mm3, 114.429820 mm2, 1 faces, 4 edges
-OK    surface_convert_turbine | Patch 2 of the back | result surface, 0.000000 mm3, 146.510980 mm2, 1 faces, 4 edges
-OK    surface_convert_turbine | Patch 3 of the back | result surface, 0.000000 mm3, 182.632223 mm2, 1 faces, 4 edges
-OK    surface_convert_turbine | Patch 4 of the back | result surface, 0.000000 mm3, 146.959505 mm2, 1 faces, 4 edges
-OK    surface_convert_turbine | Patch 5 of the back | result surface, 0.000000 mm3, 114.164272 mm2, 1 faces, 4 edges
-OK    surface_convert_turbine | Patch 6 of the back | result surface, 0.000000 mm3, 69.916358 mm2, 1 faces, 4 edges
+OK    surface_convert_turbine | Patch 1 of the back | result surface, 0.000000 mm3, 114.429822 mm2, 1 faces, 4 edges
+OK    surface_convert_turbine | Patch 2 of the back | result surface, 0.000000 mm3, 146.510981 mm2, 1 faces, 4 edges
+OK    surface_convert_turbine | Patch 3 of the back | result surface, 0.000000 mm3, 182.632225 mm2, 1 faces, 4 edges
+OK    surface_convert_turbine | Patch 4 of the back | result surface, 0.000000 mm3, 146.959508 mm2, 1 faces, 4 edges
+OK    surface_convert_turbine | Patch 5 of the back | result surface, 0.000000 mm3, 114.164277 mm2, 1 faces, 4 edges
+OK    surface_convert_turbine | Patch 6 of the back | result surface, 0.000000 mm3, 69.916362 mm2, 1 faces, 4 edges
 OK    surface_convert_turbine | Patch 7 of the back | result surface, 0.000000 mm3, 231.002727 mm2, 1 faces, 4 edges
 OK    surface_convert_turbine | Patch 8 of the back | result surface, 0.000000 mm3, 323.196072 mm2, 1 faces, 4 edges
 OK    surface_convert_turbine | Patch 9 of the back | result surface, 0.000000 mm3, 413.143256 mm2, 1 faces, 4 edges
@@ -133,10 +133,10 @@ OK    surface_convert_turbine | Patch 12 of the back | result surface, 0.000000 
 OK    surface_convert_turbine | The red patch | result surface, 0.000000 mm3, 334.988062 mm2, 1 faces, 4 edges
 OK    surface_convert_turbine | Points of the red patch | result solid, 115.811672 mm3, 289.529179 mm2, 16 faces, 0 edges
 OK    surface_convert_turbine | Net of the red patch, 1 | result solid, 29.699440 mm3, 193.806700 mm2, 72 faces, 48 edges
-OK    surface_convert_turbine | Blade 2, front | result surface, 0.000000 mm3, 2602.217469 mm2, 1 faces, 4 edges
-OK    surface_convert_turbine | Blade 2, back | result surface, 0.000000 mm3, 2494.332307 mm2, 1 faces, 4 edges
-OK    surface_convert_turbine | Blade 3, front | result surface, 0.000000 mm3, 2602.217469 mm2, 1 faces, 4 edges
-OK    surface_convert_turbine | Blade 3, back | result surface, 0.000000 mm3, 2494.332307 mm2, 1 faces, 4 edges
+OK    surface_convert_turbine | Blade 2, front | result surface, 0.000000 mm3, 2602.217483 mm2, 1 faces, 4 edges
+OK    surface_convert_turbine | Blade 2, back | result surface, 0.000000 mm3, 2494.332323 mm2, 1 faces, 4 edges
+OK    surface_convert_turbine | Blade 3, front | result surface, 0.000000 mm3, 2602.217483 mm2, 1 faces, 4 edges
+OK    surface_convert_turbine | Blade 3, back | result surface, 0.000000 mm3, 2494.332323 mm2, 1 faces, 4 edges
 NOTE  surface_convert_turbine | Patches of one blade 24.000000 
 NOTE  surface_convert_turbine | Area of all patches 5096.549774 mm², expected 5096.549774
 NOTE  surface_convert_turbine | Largest distance of the joined blade from the first 0.000000 mm, expected 0.000000

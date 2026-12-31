@@ -308,3 +308,217 @@ fn a_wall_that_bends_to_both_sides() {
     let size = measure(&shapes, &sewn.body).unwrap();
     assert!((size.volume / volume - 1.0).abs() < 2e-5, "volume {} for {volume}", size.volume);
 }
+
+/// A pyramid of 20 x 20 x 10 whose walls lean at 45 degrees. Two of them stand off by `by`, the other two in by as much, so
+/// that no point lies on all four: the tip is `by` beside each. Wide limits must not make a body that later steps refuse.
+/// Triangles can lean a little to come through one tip. Walls with a fourth corner, in the middle of the ground, cannot.
+#[test]
+fn walls_that_miss_each_other_in_the_tip() {
+    let ends = [v(10.0, -10.0, 0.0), v(10.0, 10.0, 0.0), v(-10.0, 10.0, 0.0), v(-10.0, -10.0, 0.0)];
+    let pieces = |by: f64, is_large: bool| {
+        let middle = |a: Vec3, b: Vec3| is_large.then_some((a + b) * 0.5);
+        let ground: Vec<Vec3> =
+            (0..4).flat_map(|i| [Some(ends[i]), middle(ends[i], ends[(i + 1) % 4])]).flatten().collect();
+        let mut pieces = vec![Piece { surface: Surface::Plane { frame: Frame::WORLD }, borders: vec![chain(&ground)] }];
+        for i in 0..4 {
+            let (a, b, tip) = (ends[i], ends[(i + 1) % 4], v(0.0, 0.0, 10.0));
+            let normal = (b - a).cross(tip - a).unit().unwrap();
+            let off = normal * if i % 2 == 0 { by } else { -by };
+            let corners: Vec<Vec3> =
+                [Some(a), middle(a, b), Some(b), Some(tip)].into_iter().flatten().map(|p| p + off).collect();
+            let frame = Frame::around(corners[0], normal).unwrap();
+            pieces.push(Piece { surface: Surface::Plane { frame }, borders: vec![chain(&corners)] });
+        }
+        pieces
+    };
+    refused(&pieces(0.05, true), 0.3, "do not meet");
+    for (by, is_large) in [(0.004, true), (0.004, false), (0.05, false)] {
+        let mut shapes = Shapes::default();
+        let sewn = sew(&mut shapes, &pieces(by, is_large), 0.3).unwrap();
+        let volume = measure(&shapes, &sewn.body).unwrap().volume;
+        assert!((volume - 4000.0 / 3.0).abs() < 250.0 * by, "{by}: {volume}");
+        assert!(is_large || sewn.faces.gap < 1e-9, "{by}: {}", sewn.faces.gap);
+    }
+}
+
+/// A folded shade: rings of corners, each turned by half a step against the one below, with triangles between them. Every
+/// face lies in its own plane, but its corners are pushed towards its middle by up to `astray`.
+fn shade(sides: usize, astray: f64) -> (Vec<Piece>, f64) {
+    const RINGS: [(f64, f64); 5] = [(29.25, 0.0), (55.25, 26.0), (65.0, 58.5), (46.8, 97.5), (22.1, 130.0)];
+    let point = |ring: usize, k: usize| {
+        let (r, z) = RINGS[ring];
+        let angle = TAU * (k as f64 + 0.5 * (ring % 2) as f64) / sides as f64;
+        v(r * angle.cos(), r * angle.sin(), z)
+    };
+    let mut faces = vec![(0..sides).rev().map(|k| point(0, k)).collect::<Vec<_>>()];
+    for ring in 0..RINGS.len() - 1 {
+        for k in 0..sides {
+            let turned = ring % 2;
+            faces.push(vec![point(ring, k), point(ring, k + 1), point(ring + 1, k + turned)]);
+            faces.push(vec![point(ring + 1, k + turned), point(ring, k + 1), point(ring + 1, k + turned + 1)]);
+        }
+    }
+    faces.push((0..sides).map(|k| point(RINGS.len() - 1, k)).collect());
+    let mut seed: u32 = 7;
+    let mut volume = 0.0;
+    let mut pieces = Vec::new();
+    for corners in &faces {
+        for pair in corners[1..].windows(2) {
+            volume += corners[0].dot(pair[0].cross(pair[1])) / 6.0;
+        }
+        let middle = corners.iter().fold(Vec3::ZERO, |sum, p| sum + *p) / corners.len() as f64;
+        let mut own = Vec::new();
+        for p in corners {
+            seed = seed.wrapping_mul(1_103_515_245).wrapping_add(12_345);
+            let share = f64::from(seed >> 16 & 1023) / 1023.0;
+            own.push(*p + (middle - *p).unit().unwrap() * (astray * share));
+        }
+        let frame = Frame::around(own[0], (own[1] - own[0]).cross(own[2] - own[0])).unwrap();
+        pieces.push(Piece { surface: Surface::Plane { frame }, borders: vec![chain(&own)] });
+    }
+    (pieces, volume)
+}
+
+#[test]
+fn faces_astray_meet_where_their_planes_do() {
+    // The planes are the exact ones, so the solid is the exact one, too
+    for astray in [0.0, 0.05, 0.2, 0.45] {
+        let (pieces, volume) = shade(7, astray);
+        let mut shapes = Shapes::default();
+        let sewn = sew(&mut shapes, &pieces, 1.0).unwrap_or_else(|error| panic!("{astray}: {error}"));
+        let size = measure(&shapes, &sewn.body).unwrap_or_else(|error| panic!("{astray}: {error}"));
+        assert!((size.volume - volume).abs() < 1e-6 * volume, "{astray}: volume {} for {volume}", size.volume);
+        assert!(sewn.moved <= astray * 1.5 + 1e-9, "{astray}: moved by {}", sewn.moved);
+    }
+}
+
+#[test]
+fn surfaces_that_do_not_meet_are_refused() {
+    // The lid is a plane 0.31 mm above the end of a wall that is a ball: nothing can bring the two together along the
+    // whole border, because the top of a ball of 2 mm lies below it
+    let ball = Surface::Sphere { frame: Frame::WORLD, radius: 2.0 };
+    let rim = |z: f64, radius: f64| {
+        let frame = Frame { origin: Vec3::Z * z, ..Frame::WORLD };
+        Segment { curve: Curve::Circle { frame, radius }, start: 0.0, end: TAU }
+    };
+    let small = 0.5;
+    let bowl = Piece { surface: ball, borders: vec![vec![rim(f64::sqrt(4.0 - small * small), small).reversed()]] };
+    let lid = flat(2.25, &[rim(0.0, small)], &[]);
+    refused(&[bowl, lid], 0.35, "do not meet there");
+}
+
+#[test]
+fn an_edge_between_smooth_faces_stays_in_its_place() {
+    // The top of a plate is flat up to x = 0 and then an arc of 100 mm that begins there with a kink of 0.03 degrees,
+    // but 0.002 mm too low. The two surfaces cross 0.58 mm beside the edge: it is not to go there
+    let (r, low, end) = (100.0f64, 0.002, 5.0f64);
+    let lean = 0.05f64;
+    let (from, turn) = ((lean / r).asin(), ((lean + end) / r).asin());
+    let up = r * from.cos() - low;
+    let middle = |y: f64| Frame { origin: v(-lean, y, up), x: -Vec3::Z, y: Vec3::X, z: -Vec3::Y };
+    let arc = |y: f64| Segment { curve: Curve::Circle { frame: middle(y), radius: r }, start: from, end: turn };
+    let high = arc(0.0).end_point().z;
+    let side = |y: f64| {
+        let frame = Frame { origin: Vec3::Y * y, x: Vec3::X, y: Vec3::Z, z: -Vec3::Y };
+        let border = vec![
+            line(v(-3.0, y, -3.0), v(end, y, -3.0)),
+            line(v(end, y, -3.0), v(end, y, high)),
+            arc(y).reversed(),
+            line(v(0.0, y, -low), v(-3.0, y, 0.0)),
+            line(v(-3.0, y, 0.0), v(-3.0, y, -3.0)),
+        ];
+        Piece { surface: Surface::Plane { frame }, borders: vec![border] }
+    };
+    let across = |x: f64, z: f64| line(v(x, 0.0, z), v(x, 2.0, z));
+    // With the face on its left, seen from outside of the cylinder
+    let round = vec![across(0.0, -low), arc(2.0), across(end, high).reversed(), arc(0.0).reversed()];
+    let wall = |a: Vec3, b: Vec3| {
+        let border = chain(&[a, b, b + Vec3::Y * 2.0, a + Vec3::Y * 2.0]);
+        let frame = Frame::around(a, (b - a).cross(Vec3::Y)).unwrap();
+        Piece { surface: Surface::Plane { frame }, borders: vec![border] }
+    };
+    let pieces = [
+        side(0.0),
+        side(2.0),
+        Piece { surface: Surface::Cylinder { frame: middle(0.0), radius: r }, borders: vec![round] },
+        wall(v(-3.0, 0.0, 0.0), Vec3::ZERO),
+        wall(v(-3.0, 0.0, -3.0), v(end, 0.0, -3.0)),
+        wall(v(-3.0, 0.0, -3.0), v(-3.0, 0.0, 0.0)),
+        wall(v(end, 0.0, -3.0), v(end, 0.0, high)),
+    ];
+    let mut shapes = Shapes::default();
+    let sewn = sew(&mut shapes, &pieces, 0.01).unwrap();
+    assert!(sewn.moved < 0.003, "moved by {}", sewn.moved);
+    // Below a circle from its middle to x
+    let below = |x: f64| (x * (r * r - x * x).sqrt() + r * r * (x / r).asin()) / 2.0;
+    let volume = 2.0 * (24.0 + end * up - below(lean + end) + below(lean));
+    let size = measure(&shapes, &sewn.body).unwrap();
+    assert!((size.volume / volume - 1.0).abs() < 2e-5, "volume {} for {volume}", size.volume);
+}
+
+/// Twelve sides around a drum of height 10: two flat ends with six corners and a zigzag of triangles between them, each
+/// triangle with its own corners up to `astray` beside the true ones.
+fn loose_drum(astray: f64) -> Vec<Piece> {
+    let at = |ring: usize, k: usize| {
+        let angle = TAU * (k as f64 + 0.5 * ring as f64) / 6.0;
+        Vec3::new(20.0 * angle.cos(), 20.0 * angle.sin(), 10.0 * ring as f64)
+    };
+    let mut faces: Vec<Vec<Vec3>> = vec![(0..6).rev().map(|k| at(0, k)).collect(), (0..6).map(|k| at(1, k)).collect()];
+    for k in 0..6 {
+        faces.push(vec![at(0, k), at(0, k + 1), at(1, k)]);
+        faces.push(vec![at(1, k), at(0, k + 1), at(1, k + 1)]);
+    }
+    let mut dice = 7u32;
+    let mut piece = |corners: &[Vec3]| {
+        let middle = corners.iter().fold(Vec3::ZERO, |sum, p| sum + *p) / corners.len() as f64;
+        let mut own = Vec::new();
+        for p in corners {
+            dice = dice.wrapping_mul(1_103_515_245).wrapping_add(12_345);
+            own.push(*p + (middle - *p).unit().unwrap() * (astray * f64::from(dice >> 16 & 1023) / 1023.0));
+        }
+        let frame = Frame::around(own[0], (own[1] - own[0]).cross(own[2] - own[0])).unwrap();
+        Piece { surface: Surface::Plane { frame }, borders: vec![chain(&own)] }
+    };
+    faces.iter().map(|corners| piece(corners)).collect()
+}
+
+#[test]
+fn loose_triangles_close_without_gaps() {
+    for astray in [0.0, 0.001, 0.09] {
+        let sewn = sew(&mut Shapes::default(), &loose_drum(astray), 0.2).unwrap();
+        let faces = &sewn.faces;
+        assert!(faces.gap < 1e-9, "{astray}: {}", faces.gap);
+        let mut volume = 0.0;
+        for face in &faces.faces {
+            let Surface::Plane { frame } = &face.surface else { panic!("a flat face") };
+            let body::exact::Loop::Edges(sides) = &face.loops[0] else { panic!("edges") };
+            let corners: Vec<Vec3> = sides
+                .iter()
+                .map(|side| {
+                    let edge = &faces.edges[side.edge as usize];
+                    let end = if side.forward { edge.curve.start_point() } else { edge.curve.end_point() };
+                    let corner = faces.corners[if side.forward { edge.start } else { edge.end } as usize];
+                    assert!(
+                        (end - corner).length() < 1e-9 && frame.local(corner).z.abs() < 1e-8,
+                        "{astray}: {corner:?}"
+                    );
+                    corner
+                })
+                .collect();
+            for i in 1..corners.len() - 1 {
+                volume += corners[0].dot(corners[i].cross(corners[i + 1])) / 6.0;
+            }
+        }
+        // The six corners of each end, and a zigzag between them: 1/3 h (A + A + the middle section of the drum)
+        let right = 10.0 / 6.0 * (2.0 * 600.0 * 3f64.sqrt() + 4.0 * middle_section());
+        assert!((volume.abs() - right).abs() < 0.02 * right, "{astray}: {volume} instead of {right}");
+        assert!(astray > 0.0 || (volume.abs() - right).abs() < 1e-9 * right, "{volume} instead of {right}");
+    }
+}
+
+/// Half way up the drum has twelve corners, each the middle of a corner below and one above.
+fn middle_section() -> f64 {
+    // cos 15 degrees times the radius, twelve triangles of 30 degrees
+    let radius = 20.0 * (TAU / 24.0).cos();
+    6.0 * radius * radius * (TAU / 12.0).sin()
+}

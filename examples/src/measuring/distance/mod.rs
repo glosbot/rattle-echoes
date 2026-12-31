@@ -15,7 +15,8 @@ use echoes_kernel::{
 };
 
 pub(super) const ABOUT: &str = "Tells how near two things come to each other, and at which two places. Things are whole \
-    bodies, single faces, edges or points. Of flat faces and straight edges it also tells the angle between them.";
+    bodies, single faces, edges or points. Of flat faces and straight edges it also tells the angle between them, and of any two things the largest \
+    distance.";
 
 pub(super) const EXAMPLES: &[Example] = &[gear_pump::EXAMPLE, drone_cage::EXAMPLE, desk_lamp::EXAMPLE];
 

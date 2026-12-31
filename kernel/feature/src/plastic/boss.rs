@@ -4,6 +4,7 @@
 //! Screw bosses: posts for a screw, with ribs and a rounded foot, one alone or two halves that meet.
 
 use super::fill::{Fill, ON, added, filled, lean, least, removed, size, solid};
+use super::foot::{Post, footed};
 use super::rib::{Rib, rib};
 use crate::extrude::straight;
 use crate::hole::{Depth, Hole, Mouth, hole};
@@ -95,6 +96,10 @@ pub struct ScrewBoss {
 /// The body with a boss. `place` is the middle of the upper end with its normal out of the body; the post goes down to
 /// the body from there and fills what is free below it.
 ///
+/// The rounding at the foot of a post on a flat face runs out over the edge of an opening beside it or of the face
+/// itself: the upright walls over the borders of the face cut it off. Where the post stands on anything else, or
+/// something of the body stands where the rounding would be, the edge at the foot is rounded as `fillet` does it.
+///
 /// Refused: a post that does not stand on the body with its whole width, a hole as wide as the post or its collar, ribs
 /// without the post, and whatever `hole` and `fillet` refuse.
 pub fn boss(shapes: &mut Shapes, body: &Body, place: &Frame, boss: &Boss) -> Result<Body> {
@@ -114,8 +119,13 @@ pub fn boss(shapes: &mut Shapes, body: &Body, place: &Frame, boss: &Boss) -> Res
     let fill =
         Fill { what: "boss", whole: vec![post.clone()], given: vec![post.clone()], begins: &begins, open: &open };
     let parts = filled(shapes, body, &fill)?;
-    let mut whole = added(shapes, body, "boss", &parts)?;
+    let mut footing = None;
     if boss.foot > SAME {
+        footing = footed(shapes, body, &Post { place, radius, draft }, &parts, boss.foot)?;
+    }
+    // Where the foot cannot be built directly, the edge at it is rounded.
+    let mut whole = added(shapes, body, "boss", footing.as_ref().unwrap_or(&parts))?;
+    if boss.foot > SAME && footing.is_none() {
         whole = rounded(shapes, body, &whole, &post, boss.foot)?;
     }
     if let Step::Collar { diameter, height } = boss.step {

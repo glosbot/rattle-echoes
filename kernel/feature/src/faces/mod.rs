@@ -14,16 +14,18 @@
 //! - `check` refuses what crosses itself or is turned inside out, so a change that does not fit ends in an error.
 
 mod check;
-mod curves;
-mod gap;
-mod parts;
+mod crumbs;
+pub(crate) mod curves;
+pub(crate) mod gap;
+pub(crate) mod parts;
 mod rounds;
 mod strips;
-mod surface;
-mod tweak;
+pub(crate) mod surface;
+pub(crate) mod tweak;
 mod ways;
 mod whole;
 
+use crate::checks::known;
 use body::{Body, Mesh, Shapes, Topology};
 use geom::Surface;
 use num::{Error, Fault, Matrix, Result, Vec3};
@@ -54,8 +56,8 @@ pub enum Target<'a> {
 /// Refused, with the face and the place: neighbours that do not meet any more, a radius of nothing, a body that would
 /// cross itself or be turned inside out.
 pub fn offset_face(shapes: &mut Shapes, body: &Body, topology: &Topology, faces: &[(u32, f64)]) -> Result<Body> {
-    if faces.iter().any(|(_, by)| !by.is_finite()) {
-        return Err(Error::argument("a distance is not a number"));
+    if faces.iter().any(|(_, by)| by.is_nan() || by.abs() >= 1e9) {
+        return Err(Error::argument("a distance is not a number below 1e9 mm"));
     }
     let names: Vec<u32> = faces.iter().map(|(face, _)| *face).collect();
     let (mut parts, own) = begin(shapes, body, topology, &names)?;
@@ -98,8 +100,8 @@ fn pushed(parts: &Parts, topology: &Topology, distances: &BTreeMap<usize, f64>) 
 ///
 /// Refused: a face that is not round, and all that `offset_face` and `fillet` refuse.
 pub fn round_face(shapes: &mut Shapes, body: &Body, topology: &Topology, faces: &[u32], radius: f64) -> Result<Body> {
-    if !(radius.is_finite() && radius >= 0.0) {
-        return Err(Error::argument("a radius is a number from 0 on"));
+    if !(0.0..1e9).contains(&radius) {
+        return Err(Error::argument("a radius is a number from 0 on, below 1e9 mm"));
     }
     let (mut parts, own) = begin(shapes, body, topology, faces)?;
     let mut distances = BTreeMap::new();
@@ -132,7 +134,7 @@ pub fn move_face(
     matrix: &Matrix,
 ) -> Result<Body> {
     let still = matrix.even_scale().is_some_and(|scale| (scale - 1.0).abs() < 1e-9);
-    if !still || !crate::checks::finite(matrix.origin) {
+    if !still || !crate::checks::near(matrix.origin) {
         return Err(Error::refused("faces can be shifted and turned, but not mirrored, scaled or sheared"));
     }
     let (mut parts, own) = begin(shapes, body, topology, faces)?;
@@ -347,6 +349,7 @@ fn begin(shapes: &Shapes, body: &Body, topology: &Topology, faces: &[u32]) -> Re
     if !body.solid {
         return Err(Error::missing("changing the faces of a surface body", "feature"));
     }
+    known(shapes, Some(body), Some(topology))?;
     let own = named(topology, faces)?;
     Ok((Parts::new(shapes, body, topology)?, own))
 }

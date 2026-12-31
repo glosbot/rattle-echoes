@@ -417,6 +417,7 @@ fn flat(p: Vec3) -> Result<Vec2> {
     if !(p.x.is_finite() && p.y.is_finite()) {
         return Err(Error::refused("a point of the outline is not a finite number"));
     }
+    crate::checks::sized("an outline", &[p.x, p.y])?;
     if p.z.abs() > SAME {
         return Err(Error::refused(format!("the outline leaves its plane by {} mm", p.z)));
     }

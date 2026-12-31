@@ -27,7 +27,7 @@ struct Open {
 
 /// What lies around one border of a gap, in the order in which the faces that are gone walked it.
 #[derive(Clone, Debug)]
-pub(super) struct Ring {
+pub(crate) struct Ring {
     faces: Vec<usize>,
     /// For each face a place on its border with the gap.
     near: Vec<Vec3>,
@@ -51,7 +51,7 @@ impl Ring {
 }
 
 /// The faces of `own` in groups that hang together over edges.
-pub(super) fn groups(parts: &Parts, own: &BTreeSet<usize>) -> Vec<BTreeSet<usize>> {
+pub(crate) fn groups(parts: &Parts, own: &BTreeSet<usize>) -> Vec<BTreeSet<usize>> {
     let owners = parts.owners();
     let mut waiting = own.clone();
     let mut result = Vec::new();
@@ -73,7 +73,7 @@ pub(super) fn groups(parts: &Parts, own: &BTreeSet<usize>) -> Vec<BTreeSet<usize
 }
 
 /// The borders of a group of faces.
-pub(super) fn rings(parts: &Parts, group: &BTreeSet<usize>) -> Result<Vec<Ring>> {
+pub(crate) fn rings(parts: &Parts, group: &BTreeSet<usize>) -> Result<Vec<Ring>> {
     let owners = parts.owners();
     let find = |side: Side| owners.get(&side).copied().ok_or_else(|| Error::broken("an edge with one face"));
     let step = |side: Side, by: usize| -> Result<Side> {
@@ -149,7 +149,7 @@ pub(super) fn rings(parts: &Parts, group: &BTreeSet<usize>) -> Result<Vec<Ring>>
 
 /// All ways that were found to close the borders of a group of faces, without its faces, or with `cap` as the only one of
 /// them that stays. The second value says why others failed.
-pub(super) fn close(parts: &Parts, group: &BTreeSet<usize>, cap: Option<usize>) -> Result<(Vec<Parts>, Option<Error>)> {
+pub(crate) fn close(parts: &Parts, group: &BTreeSet<usize>, cap: Option<usize>) -> Result<(Vec<Parts>, Option<Error>)> {
     let rings = rings(parts, group)?;
     let mut bare = parts.clone();
     for face in group {
@@ -167,18 +167,21 @@ pub(super) fn close(parts: &Parts, group: &BTreeSet<usize>, cap: Option<usize>) 
             }
         }
     }
-    let mut found = vec![(bare, BTreeMap::new())];
+    let mut found = vec![(bare, BTreeMap::new(), BTreeSet::new())];
     let mut why = None;
-    for ring in rings {
+    let last = rings.len().saturating_sub(1);
+    for (number, ring) in rings.into_iter().enumerate() {
         let mut next = Vec::new();
-        for (parts, renamed) in found {
+        for (parts, renamed, touched) in found {
             let mut own = ring.clone();
+            own.touched = touched;
             for face in &mut own.faces {
                 while let Some(new) = renamed.get(face) {
                     *face = *new;
                 }
             }
-            let mut search = Search { cap, found: Vec::new(), why: None, steps: 40 * WAYS };
+            let is_last = number == last;
+            let mut search = Search { cap, is_last, found: Vec::new(), why: None, steps: 40 * WAYS };
             search.go(parts, own, renamed);
             next.append(&mut search.found);
             why = why.or(search.why);
@@ -186,7 +189,7 @@ pub(super) fn close(parts: &Parts, group: &BTreeSet<usize>, cap: Option<usize>) 
         next.truncate(WAYS);
         found = next;
     }
-    let found = found.into_iter().map(|(parts, _)| parts).collect();
+    let found = found.into_iter().map(|(parts, ..)| parts).collect();
     Ok((found, why))
 }
 
@@ -195,7 +198,10 @@ type Renamed = BTreeMap<usize, usize>;
 
 struct Search {
     cap: Option<usize>,
-    found: Vec<(Parts, Renamed)>,
+    /// Behind the other rings of the gap. Before that a face at several rings is still open.
+    is_last: bool,
+    /// With the edges that need a curve.
+    found: Vec<(Parts, Renamed, BTreeSet<usize>)>,
     why: Option<Error>,
     steps: usize,
 }
@@ -285,14 +291,16 @@ impl Search {
         }
     }
 
-    /// Gives the touched edges their curves and the faces their loops.
+    /// Behind the last ring, gives the touched edges their curves and the faces their loops.
     fn keep(&mut self, parts: Result<Parts>, ring: &Ring, renamed: Renamed, turns: bool) {
         let result = parts.and_then(|mut parts| {
-            finish(&mut parts, &ring.touched, turns)?;
+            if self.is_last {
+                finish(&mut parts, &ring.touched, turns)?;
+            }
             Ok(parts)
         });
         match result {
-            Ok(parts) => self.found.push((parts, renamed)),
+            Ok(parts) => self.found.push((parts, renamed, ring.touched.clone())),
             Err(error) => {
                 self.why.get_or_insert(error);
             }
@@ -301,7 +309,7 @@ impl Search {
 }
 
 /// Curves for all edges in `touched`, and loops for all faces beside them and those that changed.
-pub(super) fn finish(parts: &mut Parts, touched: &BTreeSet<usize>, turns: bool) -> Result<()> {
+pub(crate) fn finish(parts: &mut Parts, touched: &BTreeSet<usize>, turns: bool) -> Result<()> {
     for number in parts.changed.clone() {
         if let Some(Some(face)) = parts.faces.get_mut(number) {
             face.loops.retain(|border| !border.is_empty());

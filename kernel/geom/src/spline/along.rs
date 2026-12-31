@@ -32,6 +32,9 @@ impl Spline {
         if !(last.is_finite() && last > 0.0 && limit > 0.0) {
             return Err(Error::argument("a spline along a function needs a length and a limit above 0"));
         }
+        if !stops.iter().all(|t| t.is_finite()) {
+            return Err(Error::argument("a stop of a spline along a function is infinite or not a number"));
+        }
         // The same places are asked for again after every division
         let known: RefCell<BTreeMap<u64, Vec3>> = RefCell::default();
         let row = |t: f64| {

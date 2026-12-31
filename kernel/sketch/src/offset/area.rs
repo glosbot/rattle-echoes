@@ -7,6 +7,7 @@ use super::region::region;
 use super::sweep::{Old, Origin, Run, Sweep};
 use super::{Corners, Ends, checked};
 use crate::area::{Area, in_space};
+use crate::plane::given_plane;
 use geom::Segment;
 use num::{Error, Result, Vec3};
 
@@ -30,6 +31,7 @@ use num::{Error, Result, Vec3};
 /// straight back on each other.
 pub fn offset_areas(areas: &[Area], distance: f64, corners: Corners) -> Result<Vec<Area>> {
     checked(distance)?;
+    areas.iter().try_for_each(|area| given_plane(&area.place))?;
     let Some(first) = areas.first() else { return Ok(Vec::new()) };
     if areas.iter().any(|area| area.place != first.place) {
         return Err(Error::refused("areas of different planes cannot get an offset together"));

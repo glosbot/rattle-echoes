@@ -1,55 +1,67 @@
 OK    thread_bolted_joint | Bolt without thread | before solid, 6556.170188 mm3, 2492.027770 mm2, 11 faces, 21 edges
-OK    thread_bolted_joint | Bolt | result solid, 2971.304959 mm3, 1927.922838 mm2, 60 faces, 174 edges
-OK    thread_bolted_joint | Nut | result solid, 1079.827626 mm3, 916.192196 mm2, 35 faces, 99 edges
+OK    thread_bolted_joint | Bolt | result solid, 2971.304958 mm3, 1927.921961 mm2, 60 faces, 174 edges
+OK    thread_bolted_joint | Nut | result solid, 1079.827626 mm3, 916.192265 mm2, 35 faces, 99 edges
 OK    thread_bolted_joint | Washer | result solid, 378.649879 mm3, 481.702262 mm2, 6 faces, 12 edges
 OK    thread_bolted_joint | Lower plate | result solid, 11411.761120 mm3, 4133.697339 mm2, 8 faces, 18 edges
 OK    thread_bolted_joint | Upper plate | result solid, 6918.961120 mm3, 2803.137339 mm2, 8 faces, 18 edges
-OK    thread_bolted_joint | Loose bolt | result solid, 5905.165070 mm3, 2737.500878 mm2, 70 faces, 197 edges
-OK    thread_bolted_joint | Loose nut | result solid, 1619.797086 mm3, 1307.361273 mm2, 38 faces, 108 edges
-NOTE  thread_bolted_joint | Volume of the nut before its chamfers 2194.688212 mm³, expected 2194.688209
+OK    thread_bolted_joint | Loose bolt | result solid, 5905.165067 mm3, 2737.497227 mm2, 70 faces, 197 edges
+OK    thread_bolted_joint | Loose nut | result solid, 1619.797086 mm3, 1307.361293 mm2, 38 faces, 108 edges
+NOTE  thread_bolted_joint | Volume of the nut before its chamfers 2194.688213 mm³, expected 2194.688209
 NOTE  thread_bolted_joint | Volume of the nut with its chamfers 2161.075928 mm³, expected 2161.075925
 NOTE  thread_bolted_joint | Gap between the flanks, across them 0.300000 mm
-STEP  thread_bolted_joint | Bolt: an edge ended 0.0013 mm beside its corner at 0.3744, 5.6613, 21.2953 and is bent to reach it; an edge lies 0.0013 mm beside a face at 0.3744, 5.6613, 21.2953
-STEP  thread_bolted_joint | Nut: an edge lies 0.0006 mm beside a face at 4.6889, 3.9786, 3.5000
-STEP  thread_bolted_joint | Loose bolt: an edge ended 0.0014 mm beside its corner at 51.6735, -11.6446, 1.2495 and is bent to reach it; an edge lies 0.0013 mm beside a face at 55.5744, -1.5387, 21.2953
-STEP  thread_bolted_joint | Loose nut: an edge lies 0.0009 mm beside a face at 49.1184, -44.4141, 10.2000
 OK    thread_tap_connection | Wall fitting without thread | before solid, 20719.771355 mm3, 6971.742018 mm2, 11 faces, 22 edges
-OK    thread_tap_connection | Wall fitting | result solid, 9487.585761 mm3, 4377.114544 mm2, 47 faces, 135 edges
-OK    thread_tap_connection | Tap body | result solid, 12153.980812 mm3, 6080.934030 mm2, 82 faces, 237 edges
+OK    thread_tap_connection | Wall fitting | result solid, 9487.585761 mm3, 4377.114542 mm2, 47 faces, 135 edges
+OK    thread_tap_connection | Tap body | result solid, 12153.980812 mm3, 6080.934036 mm2, 82 faces, 237 edges
 OK    thread_tap_connection | Ball | result solid, 1192.357927 mm3, 1076.738624 mm2, 6 faces, 12 edges
 OK    thread_tap_connection | Lever | result solid, 1834.425016 mm3, 1259.883814 mm2, 7 faces, 6 edges
-OK    thread_tap_connection | Union nut | result solid, 5428.060212 mm3, 3279.191999 mm2, 66 faces, 171 edges
+OK    thread_tap_connection | Union nut | result solid, 5428.060212 mm3, 3279.192006 mm2, 66 faces, 171 edges
 OK    thread_tap_connection | Washer | result solid, 311.130834 mm3, 444.325700 mm2, 6 faces, 12 edges
 OK    thread_tap_connection | Hose end | result solid, 2473.152090 mm3, 2424.470480 mm2, 17 faces, 45 edges
 OK    thread_tap_connection | Hose | result solid, 6017.997927 mm3, 3939.748595 mm2, 15 faces, 39 edges
 OK    thread_tap_connection | Clamp | result solid, 461.814120 mm3, 755.205690 mm2, 6 faces, 12 edges
 NOTE  thread_tap_connection | Pitch of the sealing thread 1.814286 mm
 NOTE  thread_tap_connection | Pitch of the union thread 1.814286 mm
-STEP  thread_tap_connection | Tap body: other programs read 3 faces as another part of their surface, the first at 3.7380, -0.0000, -10.0079: the body has 6081.2153 mm² for them instead of 6080.9340 mm²
 OK    thread_screw_press | Screw without thread | before solid, 17278.759595 mm3, 4084.070450 mm2, 3 faces, 2 edges
 OK    thread_screw_press | Base | result solid, 82162.831974 mm3, 18596.389342 mm2, 10 faces, 16 edges
 OK    thread_screw_press | Columns | result solid, 15833.626974 mm3, 5730.265000 mm2, 6 faces, 4 edges
 OK    thread_screw_press | Beam | result solid, 21853.195364 mm3, 7253.371669 mm2, 12 faces, 30 edges
-OK    thread_screw_press | Nut | result solid, 8282.528842 mm3, 4057.183541 mm2, 31 faces, 87 edges
-OK    thread_screw_press | Lead screw | result solid, 22352.737320 mm3, 8417.226966 mm2, 65 faces, 171 edges
+OK    thread_screw_press | Nut | result solid, 8282.528842 mm3, 4057.183657 mm2, 31 faces, 87 edges
+OK    thread_screw_press | Lead screw | result solid, 22352.737321 mm3, 8417.228192 mm2, 65 faces, 171 edges
 OK    thread_screw_press | Pressing plate | result solid, 32691.138775 mm3, 12331.031840 mm2, 10 faces, 18 edges
 OK    thread_screw_press | Lower board | result solid, 14784.000000 mm3, 6128.000000 mm2, 6 faces, 12 edges
 OK    thread_screw_press | Upper board | result solid, 12000.000000 mm3, 5080.000000 mm2, 6 faces, 12 edges
 NOTE  thread_screw_press | Volume of a short piece of the screw 4165.432921 mm³, expected 4165.432922
 NOTE  thread_screw_press | Height gained by one turn 8.000000 mm
-STEP  thread_screw_press | Nut: an edge lies 0.0002 mm beside a face at 5.6945, 8.6424, 58.0000
-STEP  thread_screw_press | Lead screw: an edge ended 0.0012 mm beside its corner at 9.9000, -0.0000, 71.3447 and is bent to reach it; an edge lies 0.0008 mm beside a face at 9.4980, 2.7926, 71.7096
-OK    thread_turnbuckle | Rod without chamfers | before solid, 3708.691891 mm3, 1992.711836 mm2, 6 faces, 12 edges
-OK    thread_turnbuckle | Frame | result solid, 9587.754163 mm3, 5606.526170 mm2, 66 faces, 198 edges
-OK    thread_turnbuckle | Eye bolt, right-hand | result solid, 9867.556791 mm3, 4250.547695 mm2, 48 faces, 133 edges
-OK    thread_turnbuckle | Eye bolt, left-hand | result solid, 9867.556802 mm3, 4250.556001 mm2, 48 faces, 133 edges
+OK    thread_turnbuckle | Rod without chamfers | before solid, 3708.691891 mm3, 1992.711641 mm2, 6 faces, 12 edges
+OK    thread_turnbuckle | Frame | result solid, 9587.754163 mm3, 5606.526200 mm2, 66 faces, 198 edges
+OK    thread_turnbuckle | Eye bolt, right-hand | result solid, 9867.556799 mm3, 4250.551968 mm2, 48 faces, 133 edges
+OK    thread_turnbuckle | Eye bolt, left-hand | result solid, 9867.556799 mm3, 4250.551968 mm2, 48 faces, 133 edges
 NOTE  thread_turnbuckle | Volume of a rod without its chamfers 3708.691891 mm³, expected 3708.691905
 NOTE  thread_turnbuckle | Volume of a boss 6472.135441 mm³, expected 6472.135434
 NOTE  thread_turnbuckle | Both eyes move together by one turn 4.618182 mm
-STEP  thread_turnbuckle | Frame: an edge lies 0.0006 mm beside a face at -35.9526, 3.0882, -7.4206
-STEP  thread_turnbuckle | Eye bolt, right-hand: an edge ended 0.0028 mm beside its corner at 40.4074, -0.0000, -7.6066 and is bent to reach it; an edge lies 0.0020 mm beside a face at 40.6227, 4.1713, -6.3606
-STEP  thread_turnbuckle | Eye bolt, left-hand: an edge ended 0.0031 mm beside its corner at -40.6909, 5.3026, -5.4519 and is bent to reach it; an edge lies 0.0017 mm beside a face at -40.4756, 1.4446, -7.4681
-NEAR    thread_bolted_joint | 7 solids, 30285.186074 mm3, 14307.151232 mm2 | area 14307.151232, the kernel says 14307.514125
-EQUAL   thread_screw_press | 9 solids, 209960.051970 mm3, 67593.464122 mm2
-EQUAL   thread_tap_connection | 9 solids, 39360.504279 mm3, 23637.614452 mm2
-EQUAL   thread_turnbuckle | 3 solids, 29322.852968 mm3, 14107.607485 mm2
+OK    thread_valve_body | Valve body | result solid, 166140.613205 mm3, 25429.615818 mm2, 24 faces, 32 edges
+OK    thread_valve_body | Gland nut | result solid, 11839.278090 mm3, 5440.461942 mm2, 11 faces, 22 edges
+OK    thread_valve_body | Threads of the data | mark solid, 450.049147 mm3, 4091.355879 mm2, 68 faces, 0 edges
+OK    thread_valve_body | Neck with a cut thread | result solid, 17476.413338 mm3, 5373.088694 mm2, 45 faces, 129 edges
+NOTE  thread_valve_body | Volume of the smooth body 166140.613205 mm³, expected 166140.613205
+NOTE  thread_valve_body | Volume of the smooth nut 11839.278090 mm³, expected 11839.278090
+NOTE  thread_valve_body | Faces that carry G 1/2 at -35 mm 1.000000 , expected 1.000000
+NOTE  thread_valve_body | Faces that carry G 1/2 at 35 mm 1.000000 , expected 1.000000
+NOTE  thread_valve_body | Faces that carry M30x1.5 at 0 mm 1.000000 , expected 1.000000
+NOTE  thread_valve_body | Faces that carry M6x1 at -24 mm 1.000000 , expected 1.000000
+NOTE  thread_valve_body | Faces that carry M6x1 at 24 mm 1.000000 , expected 1.000000
+NOTE  thread_valve_body | Faces that carry M6x1 at -24 mm 1.000000 , expected 1.000000
+NOTE  thread_valve_body | Faces that carry M6x1 at 24 mm 1.000000 , expected 1.000000
+NOTE  thread_valve_body | Faces that carry M30x1.5 at 0 mm 1.000000 , expected 1.000000
+NOTE  thread_valve_body | Pitch, port G 1/2 1.814286 mm
+NOTE  thread_valve_body | Length with the whole depth, port 14.000000 mm
+NOTE  thread_valve_body | Pitch, neck M30x1.5 1.500000 mm
+NOTE  thread_valve_body | Length with the whole depth, neck 9.000000 mm
+NOTE  thread_valve_body | Pitch, screw holes M6x1 1.000000 mm
+NOTE  thread_valve_body | Length with the whole depth, screw holes 8.000000 mm
+NOTE  thread_valve_body | Faces that the moved data finds on the moved nut 1.000000 , expected 1.000000
+EQUAL   thread_bolted_joint | 7 solids, 30285.467400 mm3, 14307.509811 mm2
+EQUAL   thread_screw_press | 9 solids, 209960.066467 mm3, 67593.469428 mm2
+EQUAL   thread_tap_connection | 9 solids, 39360.502472 mm3, 23637.615029 mm2
+EQUAL   thread_turnbuckle | 3 solids, 29322.867748 mm3, 14107.630139 mm2
+EQUAL   thread_valve_body | 3 solids, 195456.304619 mm3, 36243.166603 mm2

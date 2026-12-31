@@ -4,7 +4,10 @@
 //! Pulling and repairing faces. The examples lie in the folders of the operations.
 
 mod check;
+mod convert_shape;
 mod delete_face;
+mod feature_find;
+mod heal;
 mod history;
 mod merge_faces;
 mod move_face;
@@ -23,8 +26,11 @@ pub(crate) const GROUP: Group = Group {
             folder: "history",
             name: "Which face became which",
             about: history::ABOUT,
-            built: &["faces known again by their surface"],
-            missing: &["for every step a list: new, changed and lost faces and edges, by number"],
+            built: &[
+                "faces known again by their surface",
+                "for every step a list: new, changed and lost faces and edges, by number",
+            ],
+            missing: &[],
             examples: history::EXAMPLES,
         },
         Operation {
@@ -72,54 +78,62 @@ pub(crate) const GROUP: Group = Group {
             folder: "merge_faces",
             name: "One face out of several on the same surface",
             about: merge_faces::ABOUT,
-            built: &["after joining and cutting, by itself"],
-            missing: &["neighbours on different surfaces become one free surface within a tolerance"],
+            built: &[
+                "after joining and cutting, by itself",
+                "neighbours on different surfaces become one free surface within a tolerance",
+            ],
+            missing: &[],
             examples: merge_faces::EXAMPLES,
         },
         Operation {
             id: "feature_find",
             folder: "feature_find",
             name: "Recognise holes, roundings and pockets of a foreign body",
-            about: "",
-            built: &[],
-            missing: &["lists of holes, roundings, bevels, pockets with their sizes"],
-            examples: &[],
+            about: feature_find::ABOUT,
+            built: &["lists of holes, roundings, bevels, pockets with their sizes"],
+            missing: &[],
+            examples: feature_find::EXAMPLES,
         },
         Operation {
             id: "heal",
             folder: "heal",
             name: "Repair a damaged body from a file",
-            about: "",
-            built: &[],
-            missing: &[
+            about: heal::ABOUT,
+            built: &[
                 "order and direction of edges, missing seams, gaps in outlines",
                 "faces that look the wrong way",
                 "edges and faces that are too small",
                 "outlines that cross themselves",
             ],
-            examples: &[],
+            missing: &[],
+            examples: heal::EXAMPLES,
         },
         Operation {
             id: "check",
             folder: "check",
             name: "Is a body valid",
             about: check::ABOUT,
-            built: &["closed, every edge with two faces", "edges that lie beside their faces"],
-            missing: &["a body that crosses itself", "small faces, short edges, open borders as a list"],
+            built: &[
+                "closed, every edge with two faces",
+                "edges that lie beside their faces",
+                "a body that crosses itself",
+                "small faces, short edges, open borders as a list",
+            ],
+            missing: &[],
             examples: check::EXAMPLES,
         },
         Operation {
             id: "convert_shape",
             folder: "convert_shape",
             name: "Other form of the same body",
-            about: "",
-            built: &[],
-            missing: &[
+            about: convert_shape::ABOUT,
+            built: &[
                 "all faces as NURBS or Bezier patches",
                 "faces divided by angle, area, at a seam or at a kink",
                 "NURBS faces recognised as planes, cylinders, cones, balls, rings",
             ],
-            examples: &[],
+            missing: &[],
+            examples: convert_shape::EXAMPLES,
         },
         Operation {
             id: "open_face",

@@ -150,3 +150,19 @@ fn what_cannot_touch_is_refused() {
     open.mesh.surfaces.pop();
     assert_eq!(contact(&shapes, &solid, &open).unwrap_err().fault, Fault::Broken);
 }
+
+/// A cut whose tool is not given has faces that come from nowhere: `traced` leaves them without a source, `origins` refuses.
+#[test]
+fn faces_that_a_step_made_itself_have_no_source() {
+    let mut shapes = Shapes::default();
+    let plate = block(&mut shapes, &Frame::WORLD, [0.0; 3], [4.0, 3.0, 2.0]);
+    let tool = block(&mut shapes, &Frame::WORLD, [3.0, -1.0, 1.0], [5.0, 4.0, 3.0]);
+    let result = body::cut(&shapes, &plate, &[&tool]).unwrap();
+    let [before, after] = [&plate, &result].map(|body| body::topology(&shapes, body).unwrap());
+    let all = body::traced(&shapes, &[(&plate, &before)], (&result, &after)).unwrap();
+    // The step has two faces of its own, all six of the plate are there still, four of them smaller
+    assert_eq!(all.sources.iter().filter(|sources| sources.is_empty()).count(), 2);
+    assert!(all.left[0].iter().all(|left| left.len() == 1));
+    assert_eq!(all.unchanged[0].iter().filter(|same| **same).count(), 2);
+    assert!(body::origins(&shapes, &[&plate], &result).unwrap_err().text.contains("lies on no face"));
+}

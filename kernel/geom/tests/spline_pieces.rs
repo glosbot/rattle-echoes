@@ -343,7 +343,7 @@ fn spline_pieces_have_no_gaps_and_stay_close() {
 #[test]
 #[ignore = "takes minutes unless it is compiled with --release"]
 fn many_spline_pieces_have_no_gaps_and_stay_close() {
-    check_pieces(6, 4000, |number| number != TWISTED);
+    check_pieces(6, 4000, |_| true);
 }
 
 #[test]
@@ -353,13 +353,36 @@ fn spline_pieces_with_a_line_near_a_side_or_a_twist_do_not_fold() {
     check_pieces(6, 4000, |number| numbers.contains(&number));
 }
 
-/// The surface of this piece turns by 102° between two points of one side.
-const TWISTED: usize = 1394;
+#[test]
+fn a_side_where_the_surface_turns_by_more_than_a_right_angle_has_no_fold() {
+    // The surface of this piece turns by 102° between two points of one side.
+    check_pieces(6, 4000, |number| number == 1394);
+}
 
 #[test]
-#[ignore = "known fault: one triangle stands at 106° to the surface; the side would need more points"]
-fn a_side_where_the_surface_turns_by_more_than_a_right_angle_has_no_fold() {
-    check_pieces(6, 4000, |number| number == TWISTED);
+fn a_triangle_that_only_a_point_inside_brings_near_enough() {
+    // One triangle lay 3 % farther away than allowed: neither another diagonal nor the middle of a side helped.
+    check_pieces(8, 4000, |number| number == 3793);
+}
+
+#[test]
+fn a_point_beside_a_side_that_turns_by_more_than_a_right_angle_moves() {
+    // Between two points of one side the surface turns by 118°, and the triangle on them stood at 90.5° to it. A new
+    // point does not help: the one that stands badly has to move.
+    check_pieces(9, 4000, |number| number == 282);
+}
+
+#[test]
+fn a_piece_that_another_part_of_the_surface_goes_through_is_judged_by_itself() {
+    // The surface goes through itself: the nearest place to one triangle, 0.02 mm away, lies outside of the piece.
+    check_pieces(10, 4000, |number| number == 722);
+}
+
+#[test]
+fn a_twisted_strip_has_no_fold_in_the_net() {
+    // Along straight lines one step of the net is close enough, but the surface turns there by more than a right angle.
+    // The second piece has the same in its corner, on lines that run from side to side.
+    check_pieces(10, 4000, |number| [3289, 3738].contains(&number));
 }
 
 /// Checks those of the first `count` random pieces that `is_wanted` names.

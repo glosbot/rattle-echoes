@@ -12,6 +12,9 @@ use geom::{Curve, DISTANCE, Segment, Spline};
 use num::{Error, Result, Vec3};
 use std::f64::consts::TAU;
 
+/// An arc that comes out of the face at a smaller angle than this, in radians, does so at its beginning.
+const GONE: f64 = 1e-4;
+
 pub(super) fn odd() -> Error {
     missing("a rounding in a narrow bend of this shape")
 }
@@ -258,8 +261,6 @@ impl<'a> Track<'a> {
     /// at their beginning.
     fn comes_out(&mut self, from: f64, turn: f64, to: f64) -> Result<(Vec<Out>, f64)> {
         const STEPS: u32 = 256;
-        /// An arc that comes out at a smaller angle than this, in radians, does so at its beginning.
-        const GONE: f64 = 1e-4;
         let place = self.arc(from).ok_or_else(odd)?.point(self.reach.abs(), turn);
         let mut way = vec![Out { length: from, turn, place }];
         let (mut before, mut forth) = (turn, self.forth(from).ok_or_else(odd)?);
@@ -345,17 +346,25 @@ impl<'a> Track<'a> {
     }
 
     /// Where an arc crosses the face with the bend, other than at its beginning, near a guess: the angle and the place.
+    ///
+    /// At a small angle the arc leaves the face so slowly that the last digits of a place decide over the angle. Then the
+    /// steps never get short, and the best place is the one on the face to those digits.
     fn across(&mut self, length: f64, guess: f64) -> Option<Out> {
         let radius = self.reach.abs();
         let arc = self.arc(length)?;
+        let digits = 16.0 * f64::EPSILON * (1.0 + arc.centre.length());
+        let mut best: Option<(f64, f64)> = None;
         // At its beginning the arc touches the face, so the distance grows with the square of the angle there
         let mut off = |turn: f64| Some(self.inside(arc.point(radius, turn))? / (turn * turn));
         let (mut before, mut turn) = (guess * 1.01, guess);
         let mut far = off(before)?;
         for _ in 0..40 {
             let now = off(turn)?;
+            if best.is_none_or(|(least, _)| now.abs() < least) {
+                best = Some((now.abs(), turn));
+            }
             if now == far {
-                return None;
+                break;
             }
             let step = now * (turn - before) / (now - far);
             (before, far) = (turn, now);
@@ -364,7 +373,9 @@ impl<'a> Track<'a> {
                 return Some(Out { length, turn, place: arc.point(radius, turn) });
             }
         }
-        None
+        let (least, turn) = best?;
+        let on_face = turn >= GONE && least * turn * turn < digits;
+        on_face.then(|| Out { length, turn, place: arc.point(radius, turn) })
     }
 
     /// How fast the place that the ball touches in the bend goes on along the way, and not across it.

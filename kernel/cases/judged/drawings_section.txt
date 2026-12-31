@@ -1,0 +1,564 @@
+# Written by judges/judge.py on 2026-12-28. Do not change it by hand.
+operation drawings_section
+about Section views: the cut faces of whole, half, stepped, turned and broken-out sections, seen along the view.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case whole_drilled
+why A block with a hole cut level: a rectangle with a round hole.
+param parts 1 40 30 20 0 0 0
+param parts -2 5 5 30 20 15 -5 0 0 1
+param mode whole
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param depth 12
+param half 0 0 0 0
+param along_y 0
+param jogs 0
+param depths 0 0
+param turn 0 0 0
+param disc 0 0 0 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade area 0 1121.4601836602553
+value opencascade border 0 171.41592653589794
+value opencascade centre 0 20.0 15.000000000000002 0.0
+value opencascade box 0 0.0 0.0 0.0 40.0 30.0 0.0
+value opencascade areas 0 1.0
+value opencascade holes 0 1.0
+value openscad area 0.00014 1121.4601779298027
+value openscad border 2.07e-05 171.41592771453415
+value openscad centre 2.39e-06 20.000000523923585 15.000000523923585 0.0
+value formula area 0 1121.460183660255
+value formula border 0 171.41592653589794
+value formula holes 0 1.0
+end
+case whole_front
+why The same seen from the front, cut through the axis of the hole: two areas.
+param parts 1 40 30 20 0 0 0
+param parts -2 5 5 30 20 15 -5 0 0 1
+param mode whole
+param origin 0 0 0
+param up 0 -1 0
+param along 1 0 0
+param depth -15
+param half 0 0 0 0
+param along_y 0
+param jogs 0
+param depths 0 0
+param turn 0 0 0
+param disc 0 0 0 0
+kind numbers
+how openscad exact
+value opencascade area 0 600.0000000000001
+value opencascade border 0 140.0
+value opencascade centre 0 20.000000000000004 10.0 0.0
+value opencascade box 0 0.0 0.0 0.0 40.0 20.0 0.0
+value opencascade areas 0 2.0
+value opencascade holes 0 0.0
+value openscad area 0.000549 600.0
+value openscad border 0 140.0
+value openscad centre 1.91e-06 20.0 10.0 0.0
+value formula area 0 600.0
+value formula areas 0 2.0
+end
+case whole_aslant
+why A cylinder cut aslant: an ellipse.
+param parts 2 10 10 60 0 0 -30 0 0 1
+param mode whole
+param origin 0 0 3
+param up 0 1 2
+param along 1 0 0
+param depth 0
+param half 0 0 0 0
+param along_y 0
+param jogs 0
+param depths 0 0
+param turn 0 0 0
+param disc 0 0 0 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade area 0 351.2407365520362
+value opencascade border 0 66.59167221565352
+value opencascade centre 0 3.552713678800501e-15 -1.7763568394002505e-15 0.0
+value opencascade box 0 -10.0 -11.18033988749895 0.0 10.0 11.180339887498947 0.0
+value opencascade areas 0 1.0
+value opencascade holes 0 0.0
+value openscad area 8.37e-05 351.240183588552
+value openscad border 9.72e-06 66.59161964890546
+value openscad centre 0 0.0 0.0 0.0
+value formula area 0 351.24073655203637
+end
+case whole_flange
+why A flange with a hub and holes cut along its axis.
+param parts 2 40 40 10 0 0 0 0 0 1
+param parts 2 22 22 20 0 0 10 0 0 1
+param parts -2 12 12 50 0 0 -10 0 0 1
+param parts -2 4 4 30 31 0 -10 0 0 1
+param parts -2 4 4 30 -31 0 -10 0 0 1
+param parts -2 4 4 30 0 31 -10 0 0 1
+param mode whole
+param origin 0 0 0
+param up 0 -1 0
+param along 1 0 0
+param depth 0
+param half 0 0 0 0
+param along_y 0
+param jogs 0
+param depths 0 0
+param turn 0 0 0
+param disc 0 0 0 0
+kind numbers
+how openscad exact
+value opencascade area 0 800.0000000000001
+value opencascade border 0 240.0
+value opencascade centre 0 2.55795384873636e-15 12.499999999999998 0.0
+value opencascade box 0 -40.0 0.0 0.0 40.0 30.0 0.0
+value opencascade areas 0 4.0
+value opencascade holes 0 0.0
+value openscad area 0.000954 800.0
+value openscad border 0 240.0
+value openscad centre 1.91e-06 0.0 12.5 0.0
+end
+case half_drilled
+why Half of the cut face of the drilled block.
+param parts 1 40 30 20 0 0 0
+param parts -2 5 5 30 20 15 -5 0 0 1
+param mode half
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param depth 0
+param half 0 20 12 1
+param along_y 0
+param jogs 0
+param depths 0 0
+param turn 0 0 0
+param disc 0 0 0 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade area 0 560.7300918301277
+value opencascade border 0 105.70796326794883
+value opencascade centre 0 30.551719540065477 15.000000000000002 0.0
+value opencascade box 0 20.0 0.0 0.0 40.0 30.0 0.0
+value opencascade areas 0 1.0
+value opencascade holes 0 0.0
+value openscad area 6.99e-05 560.7301637051006
+value openscad border 1.27e-05 105.70794891002473
+value openscad centre 3.68e-06 30.551718707930913 15.000000523923015 0.0
+value formula area 0 560.7300918301275
+end
+case half_flange
+why A half section of the flange along its axis, the lower half along x.
+param parts 2 40 40 10 0 0 0 0 0 1
+param parts 2 22 22 20 0 0 10 0 0 1
+param parts -2 12 12 50 0 0 -10 0 0 1
+param parts -2 4 4 30 31 0 -10 0 0 1
+param parts -2 4 4 30 -31 0 -10 0 0 1
+param parts -2 4 4 30 0 31 -10 0 0 1
+param mode half
+param origin 0 0 0
+param up 0 -1 0
+param along 1 0 0
+param depth 0
+param half 0 0 0 0
+param along_y 0
+param jogs 0
+param depths 0 0
+param turn 0 0 0
+param disc 0 0 0 0
+kind numbers
+how openscad exact
+value opencascade area 0 400.0000000000001
+value opencascade border 0 120.0
+value opencascade centre 0 -20.500000000000004 12.499999999999998 0.0
+value opencascade box 0 -40.0 0.0 0.0 -12.0 30.0 0.0
+value opencascade areas 0 2.0
+value opencascade holes 0 0.0
+value openscad area 0.000477 400.0
+value openscad border 0 120.0
+value openscad centre 1.91e-06 -20.5 12.5 0.0
+end
+case half_along_y
+why A half section whose middle is a line of one y.
+param parts 1 60 40 30 -30 -20 0
+param parts -1 52 32 26 -26 -16 4
+param parts 2 9 9 30 0 0 4 0 0 1
+param parts -2 5 5 40 0 0 -2 0 0 1
+param parts -2 4 4 80 -40 0 20 1 0 0
+param mode half
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param depth 0
+param half 1 2 21 1
+param along_y 0
+param jogs 0
+param depths 0 0
+param turn 0 0 0
+param disc 0 0 0 0
+kind numbers
+how openscad extrapolated from 96, 192 and 384 facets
+value opencascade area 0 391.88218137500115
+value opencascade border 0 213.54563456791016
+value opencascade centre 0 2.0218001991634716e-15 14.342004066130002 0.0
+value opencascade box 0 -30.0 3.872983346201995 0.0 30.0 20.0 0.0
+value opencascade areas 0 2.0
+value opencascade holes 0 0.0
+value openscad area 0.000529 391.88264792777807
+value openscad border 0.000152 213.54647137291303
+value openscad centre 1.46e-05 0.0 14.341990060527873 0.0
+end
+case stepped_two_holes
+why Three planes that go through both holes and the slot, at different heights.
+param parts 1 80 30 20 0 0 0
+param parts -2 5 5 30 20 15 -5 0 0 1
+param parts -2 4 4 30 60 15 -5 0 0 1
+param parts -1 10 40 8 35 -5 12
+param mode stepped
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param depth 0
+param half 0 0 0 0
+param along_y 0
+param jogs 30 50
+param depths 5 10 15
+param turn 0 0 0
+param disc 0 0 0 0
+kind numbers
+how openscad extrapolated from 96, 192 and 384 facets
+value opencascade area 0 2271.1947012028186
+value opencascade border 0 276.5486677646163
+value opencascade centre 0 40.248982034585886 15.0 0.0
+value opencascade box 0 0.0 0.0 0.0 80.0 30.0 0.0
+value opencascade areas 0 1.0
+value opencascade holes 0 2.0
+value openscad area 0.000276 2271.194727303491
+value openscad border 3.43e-05 276.54866227106413
+value openscad centre 4.81e-06 40.248982430274395 15.000000428475731 0.0
+end
+case stepped_along_y
+why Jogs along y of the view.
+param parts 1 80 30 20 0 0 0
+param parts -2 5 5 30 20 15 -5 0 0 1
+param parts -2 4 4 30 60 15 -5 0 0 1
+param parts -1 10 40 8 35 -5 12
+param mode stepped
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param depth 0
+param half 0 0 0 0
+param along_y 1
+param jogs 15
+param depths 5 16
+param turn 0 0 0
+param disc 0 0 0 0
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade area 0 2121.194701202818
+value opencascade border 0 306.5486677646163
+value opencascade centre 0 40.26658876590891 14.469638501660375 0.0
+value opencascade box 0 0.0 0.0 0.0 80.0 30.0 0.0
+value opencascade areas 0 1.0
+value opencascade holes 0 2.0
+value openscad area 0.000269 2121.194676191339
+value openscad border 3.83e-05 306.5486737946558
+value openscad centre 4.82e-06 40.26658909555829 14.469638949678435 0.0
+end
+case stepped_housing
+why A stepped section through the post and a wall of a housing.
+param parts 1 60 40 30 -30 -20 0
+param parts -1 52 32 26 -26 -16 4
+param parts 2 9 9 30 0 0 4 0 0 1
+param parts -2 5 5 40 0 0 -2 0 0 1
+param parts -2 4 4 80 -40 0 20 1 0 0
+param mode stepped
+param origin 0 0 0
+param up 0 -1 0
+param along 1 0 0
+param depth 0
+param half 0 0 0 0
+param along_y 0
+param jogs 10
+param depths 0 -18
+param turn 0 0 0
+param disc 0 0 0 0
+kind numbers
+how openscad exact
+value opencascade area 0 967.9999996412536
+value opencascade border 0 315.99999996894724
+value opencascade centre 0 8.661157034449221 14.09917355301455 0.0
+value opencascade box 0 -30.0 0.0 0.0 30.0 34.0 0.0
+value opencascade areas 0 5.0
+value opencascade holes 0 0.0
+value openscad area 0.00126 968.0
+value openscad border 0 316.0
+value openscad centre 1.91e-06 8.661157024793388 14.099173553719009 0.0
+end
+case turned_shaft
+why An aligned section: the cross hole is turned into the view.
+param parts 2 15 15 60 0 -30 0 0 1 0
+param parts -2 3 3 40 0 5 0 0.766044443118978 0 0.6427876096865393
+param parts -1 3 12 6 -1.5 -20 10
+param mode turned
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param depth 0
+param half 0 0 0 0
+param along_y 0
+param jogs 0
+param depths 0 0
+param turn 0 0 40
+param disc 0 0 0 0
+kind numbers
+how openscad extrapolated from 96, 192 and 384 facets
+value opencascade area 0 1710.00000052739
+value opencascade border 0 210.00000004402872
+value opencascade centre 0 -0.3947368419835193 -0.263157892744335 0.0
+value opencascade box 0 -15.0 -30.0 0.0 15.000000020548747 30.0 0.0
+value opencascade areas 0 1.0
+value opencascade holes 0 0.0
+value openscad area 0.000277 1709.9996017455333
+value openscad border 3.05e-05 209.99997728136626
+value openscad centre 7.07e-07 -0.39474076212509424 -0.2631572540651374 0.0
+end
+case turned_block
+why A half plane through a hole, turned into the view: longer than its own projection.
+param parts 1 60 40 40 -30 -20 -20
+param parts -2 3 3 60 10.606601717798213 -30 10.606601717798211 0 1 0
+param mode turned
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param depth 0
+param half 0 0 0 0
+param along_y 0
+param jogs 0
+param depths 0 0
+param turn 0 0 45
+param disc 0 0 0 0
+kind numbers
+how openscad exact
+value opencascade area 0 2091.3708498984765
+value opencascade border 0 264.5685424949238
+value opencascade centre 0 -2.677669529663681 7.644369507865302e-16 0.0
+value opencascade box 0 -30.0 -20.0 0.0 28.28427124746191 20.0 0.0
+value opencascade areas 0 2.0
+value opencascade holes 0 0.0
+value openscad area 0.00102 2091.370849609375
+value openscad border 0 264.56854248046875
+value openscad centre 1.91e-06 -2.677667782886809 0.0 0.0
+end
+case turned_down
+why A half plane that leans away from the viewer.
+param parts 1 60 40 40 -30 -20 -20
+param parts -2 3 3 60 10.606601717798213 -30 10.606601717798211 0 1 0
+param mode turned
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param depth 0
+param half 0 0 0 0
+param along_y 0
+param jogs 0
+param depths 0 0
+param turn 0 5 -35
+param disc 0 0 0 0
+kind numbers
+how openscad exact
+value opencascade area 0 2664.9295065137476
+value opencascade border 0 213.24647532568736
+value opencascade centre 0 3.3116188314218475 3.199526594711152e-16 0.0
+value opencascade box 0 -30.0 -20.0 0.0 36.62323766284369 20.0 0.0
+value opencascade areas 0 1.0
+value opencascade holes 0 0.0
+value openscad area 0.000821 2664.92919921875
+value openscad border 0 213.2464599609375
+value openscad centre 1.91e-06 3.311614990234375 0.0 0.0
+end
+case turned_flange
+why A thick ring with three holes, turned by a small angle.
+param parts 2 30 30 30 0 0 -15 0 1 0
+param parts -2 8 8 40 0 -5 0 0 1 0
+param parts -2 4 4 40 19 -5 7 0 1 0
+param mode turned
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param depth 0
+param half 0 0 0 0
+param along_y 0
+param jogs 0
+param depths 0 0
+param turn 0 0 20
+param disc 0 0 0 0
+kind numbers
+how openscad extrapolated from 96, 192 and 384 facets
+value opencascade area 0 786.8955701335653
+value opencascade border 0 172.45970467557103
+value opencascade centre 0 -7.833956928001606 14.999999999999998 0.0
+value opencascade box 0 -25.98076211353317 0.0 0.0 16.24909022425234 30.0 0.0
+value opencascade areas 0 2.0
+value opencascade holes 0 0.0
+value openscad area 0.000602 786.8969217936198
+value openscad border 5.45e-05 172.4597947862413
+value openscad centre 1.75e-05 -7.833911506644937 15.0 0.0
+end
+case broken_out_block
+why A round broken-out place over the hole.
+param parts 1 40 30 20 0 0 0
+param parts -2 5 5 30 20 15 -5 0 0 1
+param mode broken
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param depth 0
+param half 0 0 0 0
+param along_y 0
+param jogs 0
+param depths 0 0
+param turn 0 0 0
+param disc 18 12 9 10
+kind numbers
+how openscad extrapolated from 96, 192 and 384 facets
+value opencascade area 0 175.9291886010284
+value opencascade border 0 87.9645943005142
+value opencascade centre 0 17.10714285714286 10.660714285714286 0.0
+value opencascade box 0 9.0 3.0 0.0 27.0 21.0 0.0
+value opencascade areas 0 1.0
+value opencascade holes 0 1.0
+value openscad area 2.44e-05 175.92920109568576
+value openscad border 1.17e-05 87.96459132753169
+value openscad centre 2.04e-06 17.107135533012936 10.660707077129226 0.0
+end
+case broken_out_flange
+why A broken-out place over one hole of the flange, seen from the front.
+param parts 2 40 40 10 0 0 0 0 0 1
+param parts 2 22 22 20 0 0 10 0 0 1
+param parts -2 12 12 50 0 0 -10 0 0 1
+param parts -2 4 4 30 31 0 -10 0 0 1
+param parts -2 4 4 30 -31 0 -10 0 0 1
+param parts -2 4 4 30 0 31 -10 0 0 1
+param mode broken
+param origin 0 0 0
+param up 0 -1 0
+param along 1 0 0
+param depth 0
+param half 0 0 0 0
+param along_y 0
+param jogs 0
+param depths 0 0
+param turn 0 0 0
+param disc 31 5 8 0
+kind numbers
+how openscad extrapolated from 96, 192 and 384 facets
+value opencascade area 0 68.86681619992336
+value opencascade border 0 50.58420104757866
+value opencascade centre 0 31.000000000000064 5.0 0.0
+value opencascade box 0 23.0 -1.9451107391432743e-13 0.0 39.0 10.000000000000195 0.0
+value opencascade areas 0 2.0
+value opencascade holes 0 0.0
+value openscad area 4.09e-05 68.86686453446487
+value openscad border 4.89e-05 50.58432853009176
+value openscad centre 3.72e-06 30.999983652213565 4.999997403370293 0.0
+end
+case broken_out_corner
+why An outline that goes past the body.
+param parts 1 40 30 20 0 0 0
+param mode broken
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param depth 0
+param half 0 0 0 0
+param along_y 0
+param jogs 0
+param depths 0 0
+param turn 0 0 0
+param disc 0 0 10 15
+kind numbers
+how openscad extrapolated from 48, 96 and 192 facets
+value opencascade area 0 78.53981633974482
+value opencascade border 0 35.70796326794863
+value opencascade centre 0 4.244131815783875 4.244131815783875 0.0
+value opencascade box 0 0.0 0.0 0.0 10.0 10.0 0.0
+value opencascade areas 0 1.0
+value opencascade holes 0 0.0
+value openscad area 1.8e-05 78.53968146272106
+value openscad border 4.59e-06 35.707949783839204
+value openscad centre 5.17e-07 4.24412789398298 4.24412789398298 0.0
+value formula area 0 78.53981633974483
+end
+case above
+why A plane above the body cuts nothing.
+param parts 1 40 30 20 0 0 0
+param mode whole
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param depth 25
+param half 0 0 0 0
+param along_y 0
+param jogs 0
+param depths 0 0
+param turn 0 0 0
+param disc 0 0 0 0
+kind nothing
+cannot openscad its projection() ends in an error where nothing is cut
+end
+case far_away
+why Ten metres from the origin.
+param parts 1 40 30 20 10000 -10000 5000
+param parts -2 6 6 30 10020 -9985 4995 0 0 1
+param mode stepped
+param origin 10000 -10000 5000
+param up 0 0 1
+param along 1 0 0
+param depth 0
+param half 0 0 0 0
+param along_y 0
+param jogs 20
+param depths 5 15
+param turn 0 0 0
+param disc 0 0 0 0
+kind numbers
+how openscad extrapolated from 96, 192 and 384 facets
+value opencascade area 0 1086.9026644707678
+value opencascade border 0 177.6991118430775
+value opencascade centre 0 20.0 15.0 0.0
+value opencascade box 0 0.0 0.0 0.0 40.0 30.0 0.0
+value opencascade areas 0 1.0
+value opencascade holes 0 1.0
+value openscad area 0.000136 1086.9026663486898
+value openscad border 2.24e-05 177.69911164183358
+value openscad centre 2.39e-06 20.000000786156072 15.000000624621968 0.0
+end
+case thin_wall
+why A tube with a wall of 0.2 mm, cut along its axis.
+param parts 2 10 10 30 0 0 0 0 0 1
+param parts -2 9.8 9.8 40 0 0 -5 0 0 1
+param mode whole
+param origin 0 0 0
+param up 0 -1 0
+param along 1 0 0
+param depth 0
+param half 0 0 0 0
+param along_y 0
+param jogs 0
+param depths 0 0
+param turn 0 0 0
+param disc 0 0 0 0
+kind numbers
+cannot openscad a wall of 0.2 mm cut through its axis needs more facets than it can take
+value opencascade area 0 11.99999999999996
+value opencascade border 0 120.80000000000001
+value opencascade centre 0 0.0 14.999999999999998 0.0
+value opencascade box 0 -10.0 0.0 0.0 10.0 30.0 0.0
+value opencascade areas 0 2.0
+value opencascade holes 0 0.0
+value formula area 0 12.0
+value formula areas 0 2.0
+end

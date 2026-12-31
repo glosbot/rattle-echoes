@@ -1,0 +1,25 @@
+OK    fillet_face_heat_sink | Sharp heat sink | before solid, 45437.333117 mm3, 24454.898061 mm2, 38 faces, 104 edges
+OK    fillet_face_heat_sink | Heat sink | result solid, 45221.106153 mm3, 24106.401726 mm2, 38 faces, 104 edges
+OK    fillet_face_heat_sink | Painted copy: full rounds | result surface, 0.000000 mm3, 1236.113752 mm2, 7 faces, 28 edges
+OK    fillet_face_heat_sink | Painted copy: other faces | result surface, 0.000000 mm3, 22870.287974 mm2, 31 faces, 104 edges
+NOTE  fillet_face_heat_sink | Volume of the heat sink 45221.106153 mm³, expected 45221.106153
+NOTE  fillet_face_heat_sink | Radius of an outer fin, from its width and flanks 1.254705 mm
+OK    fillet_face_shelf_bracket | Profile as it was: goes away | result surface, 0.000000 mm3, 780.999133 mm2, 8 faces, 29 edges
+OK    fillet_face_shelf_bracket | Profile as it was: stays | result surface, 0.000000 mm3, 9361.269863 mm2, 12 faces, 47 edges
+OK    fillet_face_shelf_bracket | Bracket: new faces | result surface, 0.000000 mm3, 1682.322866 mm2, 5 faces, 20 edges
+OK    fillet_face_shelf_bracket | Bracket: other faces | result surface, 0.000000 mm3, 8218.956797 mm2, 12 faces, 41 edges
+OK    fillet_face_shelf_bracket | Bracket | result solid, 33092.797471 mm3, 9901.279663 mm2, 17 faces, 41 edges
+NOTE  fillet_face_shelf_bracket | Volume of the bracket 33092.797471 mm³, expected 33092.797471
+OK    fillet_face_bearing_block | Sharp casting | before solid, 154586.133010 mm3, 32524.321943 mm2, 30 faces, 72 edges
+OK    fillet_face_bearing_block | Bearing block | result solid, 154756.763305 mm3, 31311.554247 mm2, 63 faces, 137 edges
+OK    fillet_face_bearing_block | Painted copy: inner edges | result surface, 0.000000 mm3, 2355.744189 mm2, 23 faces, 66 edges
+OK    fillet_face_bearing_block | Painted copy: ring face | result surface, 0.000000 mm3, 458.936605 mm2, 2 faces, 4 edges
+OK    fillet_face_bearing_block | Painted copy: rim | result surface, 0.000000 mm3, 1677.527051 mm2, 8 faces, 24 edges
+OK    fillet_face_bearing_block | Painted copy: other faces | result surface, 0.000000 mm3, 26819.343943 mm2, 30 faces, 98 edges
+NOTE  fillet_face_bearing_block | Edges of the inner rule 19.000000 
+NOTE  fillet_face_bearing_block | Edges of the ring face rule 2.000000 
+NOTE  fillet_face_bearing_block | Edges of the rim rule 8.000000 
+NOTE  fillet_face_bearing_block | Material that the rounding of the rim takes away 692.647428 mm³, expected 692.647428
+EQUAL   fillet_face_bearing_block | 1 solids, 154756.763436 mm3, 31311.554285 mm2
+EQUAL   fillet_face_heat_sink | 1 solids, 45221.106154 mm3, 24106.401726 mm2
+EQUAL   fillet_face_shelf_bracket | 1 solids, 33092.797471 mm3, 9901.279663 mm2

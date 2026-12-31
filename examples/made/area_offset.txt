@@ -13,14 +13,14 @@ NOTE  area_offset_cookie_cutters | Star: sharp grip 1426.061489 mm², expected 1
 NOTE  area_offset_cookie_cutters | Fir tree: bevelled blade 501.382818 mm², expected 501.382818
 NOTE  area_offset_cookie_cutters | Fir tree: bevelled grip 1657.840332 mm², expected 1657.840332
 OK    area_offset_island | Sea | result solid, 182784.000000 mm3, 65248.000000 mm2, 6 faces, 12 edges
-OK    area_offset_island | Level 1 piece 1 | result solid, 87585.413682 mm3, 29228.382416 mm2, 7 faces, 14 edges
-OK    area_offset_island | Level 2 piece 1 | result solid, 66565.521154 mm3, 23222.698835 mm2, 7 faces, 14 edges
-OK    area_offset_island | Level 3 piece 1 | result solid, 45545.628614 mm3, 17217.015253 mm2, 7 faces, 14 edges
-OK    area_offset_island | Level 4 piece 1 | result solid, 8804.772942 mm3, 4574.864135 mm2, 8 faces, 18 edges
+OK    area_offset_island | Level 1 piece 1 | result solid, 87585.413682 mm3, 29228.382415 mm2, 7 faces, 14 edges
+OK    area_offset_island | Level 2 piece 1 | result solid, 66565.521153 mm3, 23222.698835 mm2, 7 faces, 14 edges
+OK    area_offset_island | Level 3 piece 1 | result solid, 45545.628613 mm3, 17217.015253 mm2, 7 faces, 14 edges
+OK    area_offset_island | Level 4 piece 1 | result solid, 8804.772941 mm3, 4574.864135 mm2, 8 faces, 18 edges
 OK    area_offset_island | Level 4 piece 2 | result solid, 17095.144841 mm3, 6260.896064 mm2, 5 faces, 9 edges
-OK    area_offset_island | Level 5 piece 1 | result solid, 465.270580 mm3, 584.307048 mm2, 4 faces, 6 edges
-OK    area_offset_island | Level 5 piece 2 | result solid, 10970.912411 mm3, 4219.627553 mm2, 5 faces, 9 edges
-OK    area_offset_island | Level 6 piece 1 | result solid, 6203.237000 mm3, 2595.440164 mm2, 5 faces, 9 edges
+OK    area_offset_island | Level 5 piece 1 | result solid, 465.270579 mm3, 584.307048 mm2, 4 faces, 6 edges
+OK    area_offset_island | Level 5 piece 2 | result solid, 10970.912410 mm3, 4219.627553 mm2, 5 faces, 9 edges
+OK    area_offset_island | Level 6 piece 1 | result solid, 6203.236999 mm3, 2595.440164 mm2, 5 faces, 9 edges
 OK    area_offset_island | Level 7 piece 1 | result solid, 2740.641316 mm3, 1343.946868 mm2, 6 faces, 12 edges
 NOTE  area_offset_island | Area of the island as drawn 12512.201955 mm², expected 12512.201955
 NOTE  area_offset_island | Areas on level 1 1.000000 

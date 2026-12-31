@@ -185,6 +185,18 @@ fn a_tip_that_runs_at_a_slant() {
     }
 }
 
+/// The same column 400 mm above the ground. Where the border on the wall runs out, the arcs of the rounding leave the wall
+/// so slowly that the last digits of a place decide over their angle, and up here those are coarser.
+#[test]
+fn a_tip_far_away_from_the_origin() {
+    let up = 400.0;
+    let mut part = leaning(&[up, up + HIGH], |z| 1.2 * (z - up));
+    let edges = part.edges(|p| (p.z - up - HIGH).abs() < 1e-6);
+    let round = part.round(edges, 0.908);
+    adds(&part, &round, -7.18425);
+    assert_eq!((splines(&round), round.topology.faces.len()), (3, 5));
+}
+
 /// The wall bends a little more or less suddenly at each of the heights through which it goes, and with it the borders
 /// of the rounding. What goes away was added up in the same way.
 #[test]
@@ -198,9 +210,9 @@ fn a_tip_that_runs_along_a_wall_of_several_pieces() {
 }
 
 /// Two joints that lie 0.3 mm apart, with walls that bend a little less from the upper one on. The volume is added up
-/// slice by slice.
+/// slice by slice. The triangles of the rounding once came to no end here: three of their corners lay in one line of the
+/// map, and dividing them brought back the same places.
 #[test]
-#[ignore = "open: ended by hand after more than two minutes without a result, nobody has looked for the reason yet"]
 fn a_tip_with_two_joints_close_together() {
     let bend = 2.049;
     let mut part = leaning(&[0.0, 1.749, bend, HIGH], |z| 1.2 * z.min(bend) + 0.8 * (z - bend).max(0.0));

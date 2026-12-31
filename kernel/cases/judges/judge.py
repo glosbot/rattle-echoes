@@ -8,6 +8,7 @@
     python judge.py check cut            computes them again and compares them with the file; without a name all files
     python judge.py try cut hole         asks the judges and writes nothing
     python judge.py ours cut FOLDER      measures how far the points that our tests wrote lie from OpenCascade's shape
+    python judge.py crossings cut        looks for faces that go through each other, in all cases or in those that are named
 """
 import datetime
 import math
@@ -428,14 +429,23 @@ def check(name):
 
 def same_text(old, new):
     """Whether two lists of lines say the same. Their numbers may differ in the last digits: the sine of one angle is not
-    the same on every computer, and numbers that come out of a system of equations were 6e-13 of their size apart on two."""
-    def same(a, b):
+    the same on every computer, and numbers that come out of a system of equations were 6e-13 of their size apart on two.
+    What ought to be 0 beside large numbers, as a moment between two axes, is noise of the size of those large ones."""
+    def number(word):
         try:
-            return a == b or math.isclose(float(a), float(b), rel_tol=1e-11, abs_tol=1e-12)
+            return float(word)
         except ValueError:
+            return None
+
+    def same(a, b):
+        if len(a) != len(b):
             return False
-    pairs = [(a.split(), b.split()) for a, b in zip(old, new)]
-    return len(old) == len(new) and all(len(a) == len(b) and all(map(same, a, b)) for a, b in pairs)
+        pairs = [(x, y, number(x), number(y)) for x, y in zip(a, b)]
+        largest = max((abs(x) for *_, x, y in pairs if x is not None and math.isfinite(x)), default=0)
+        noise = max(1e-12, 1e-14 * largest)
+        return all(a == b or None not in (x, y) and math.isclose(x, y, rel_tol=1e-11, abs_tol=noise)
+                   for a, b, x, y in pairs)
+    return len(old) == len(new) and all(same(a.split(), b.split()) for a, b in zip(old, new))
 
 
 def compare(case, answer, old):
@@ -462,7 +472,8 @@ def compare(case, answer, old):
     spots = [list(map(float, x.split()[1:4])) for x in old if x.startswith('p ')]
     if spots and answer.shape is not None:
         most = max(occt.distances(answer.shape, spots))
-        if most > 1e-5:
+        # Where OpenCascade lies beside the right body, it does so elsewhere on another computer
+        if most > max(1e-5, case.wider.get('points', 0.0)):
             return 'a point of the file lies %.6f mm beside the shape' % most
     return None
 
@@ -499,6 +510,29 @@ def ours(name, folder):
     return wrong
 
 
+def crossings(name, only):
+    """Faces of OpenCascade's shape that go through each other. The judges build a case the way we do, so all three can agree
+    on a body whose skins cross: volume, area and points are the same. This looks at the shape alone. What it names is to be
+    looked at, not wrong at once: loose faces share their borders, and a face that is closed in itself can be named too."""
+    if occt.MISSING:
+        raise SystemExit(ABSENT + occt.MISSING)
+    wrong = 0
+    for case in load(name)[1]:
+        if case.refused or not case.occt or only and case.name not in only:
+            continue
+        try:
+            shape = case.occt(types.SimpleNamespace(**case.given))
+            if isinstance(shape, dict):
+                continue
+            occt.check(shape, deep=True)
+            said = 'nothing crosses'
+        except (occt.Refused, ValueError, FileNotFoundError) as error:
+            said = 'LOOK: %s' % error if isinstance(error, occt.Refused) else 'NOT RUN: %s' % error
+        print('%-24s %s' % (case.name, said), flush=True)
+        wrong += said.startswith('LOOK')
+    return wrong
+
+
 def main(words):
     everything = sorted(f[:-3] for f in os.listdir(os.path.join(HERE, 'ops')) if f.endswith('.py'))
     if len(words) >= 2 and words[0] in ('write', 'try'):
@@ -507,6 +541,8 @@ def main(words):
         wrong = sum([check(name) for name in words[1:] or everything])
     elif len(words) == 3 and words[0] == 'ours':
         wrong = ours(*words[1:])
+    elif len(words) >= 2 and words[0] == 'crossings':
+        wrong = crossings(words[1], words[2:])
     else:
         raise SystemExit(__doc__)
     if wrong:

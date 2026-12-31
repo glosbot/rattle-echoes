@@ -176,7 +176,14 @@ export class Viewer3D {
       m.matrixAutoUpdate = false;
       this.stage.parts.add(m);
     }
-    mesh.onBeforeRender = (renderer, scene, camera, geometry, m) => { if (m.polygonOffset) { m.polygonOffsetFactor = 1 + object.back; m.polygonOffsetUnits = 1 + 100 * object.back; } };
+    // Pushed back so that lines show on the faces. Without lines only by the little that keeps two parts apart: each triangle
+    // moves by its own slope, and the shade in the corners would show a pale seam between the small triangles of a net.
+    mesh.onBeforeRender = (renderer, scene, camera, geometry, m) => {
+      if (!m.polygonOffset) return;
+      const lined = object.lines.visible || object.hidden.visible ? 1 : 0;
+      m.polygonOffsetFactor = lined + object.back;
+      m.polygonOffsetUnits = lined + 100 * object.back;
+    };
     lines.renderOrder = 1;
     hidden.renderOrder = 2;
     const object = {

@@ -2,17 +2,14 @@
 
 Trim and untrim themselves did what they should. Two things beside them:
 
-## The STEP file of a ring with round bars measures wrong
-
-Input: `body::join` of `torus` (axis z at (0, 0, 330), radius 110, tube 5), a cylinder of radius 16 from z = 326 to 334 on
-that axis, and three `cone` rods of radius 3 from 10 mm beside the axis to the middle of the tube, with two more round
-pieces on the axis. A smaller input was NOT RUN.
-
-Came out: the STEP file holds a valid solid of 72570.84 mm³ (OpenCascade, adaptive to 1e-7). The kernel says 72682.15 mm³.
-Should be: the same within 1e-4. The design uses a flat ring and flat bars instead.
-
 ## Trimming a whole ball of surface takes long
 
 Input: the skin of `sphere` of radius 130 cut with `surface::trim` by one tilted `Cutter::Plane`. Came out: the right area
-after about 12 s; each further trim of the piece took 9 to 19 s, 78 s in all for five. Should be: well under a second
-each, as on a cylinder. So no design here is cut from a ball.
+after 1.8 s (12 s before); a second and a third trim of the piece took 1.2 and 0.8 s (9 to 19 s before). The piece has some
+300 000 triangles, because a facet stays within 0.002 mm of its ball. Should be: under a second each, as on a cylinder.
+
+## Dividing a face into triangles can go on without end (`body/src/faces/net.rs`, `refine`)
+
+- Smallest input: `a_ball_bites_into_a_ring` in `kernel/feature/tests/surface/trimmed.rs`, when `Vec3::length` and `Vec2::length` in `kernel/num/src/vector.rs` take the root of the sum of the squares instead of `hypot`. Only last digits differ.
+- What came out: each pass divides very few triangles and looks at all of them again; it was stopped after more than ten minutes. The bound of four million triangles is out of reach that way.
+- What should have: the two pieces, as with `hypot` within two seconds, or an error after a largest number of passes. So the test passes by luck of the last digits, and another body could meet it.

@@ -7,7 +7,7 @@ mod section;
 
 pub use section::{FaceSection, face_section};
 
-use crate::checks::drawn;
+use crate::checks::{drawn, in_reach};
 use crate::skin::{Course, Guides, Outline, Role, skin};
 use body::{Body, Shapes};
 use geom::{Frame, Segment};
@@ -27,6 +27,13 @@ pub struct Section<'a> {
 
 /// A smooth body through sections in their order: straight between two of them, bent between more. The module `skin`
 /// says how, and how close it is to what Fusion 360 makes.
+///
+/// Where the skin begins on an outline without corners: **so that it twists least**. The middles of two neighbouring
+/// outlines are put on each other, and the start is the one from which the points that belong together are closest, by
+/// the sum of the squares of their distances. Where the outlines happen to begin decides nothing. In a closed loft the
+/// twist that is missing at the end is shared out evenly. On outlines with as many pieces as each other the pieces belong
+/// together in their order. The first one of an outline goes to the piece from which all ends of pieces are closest, but
+/// where straight sides can go to straight sides and bent ones to bent ones, only such places count. One line in `LoftWays::joined` names another start.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Loft<'a> {
     /// At least two, or three when the loft is closed.
@@ -52,7 +59,8 @@ pub struct LoftWays<'a> {
     pub ruled: bool,
     /// Lines that say by hand what belongs together: each has one point on the outline of every section, in the
     /// coordinates of the component. Corners between two such lines are matched in their order. Two lines may meet in
-    /// a point of the first or the last section, in a ruled loft in any section.
+    /// a point of the first or the last section, in a ruled loft in any section. On outlines without corners one line is
+    /// enough to say where the skin begins, when it shall not be where it twists least.
     pub joined: &'a [Vec<Vec3>],
     /// Curves of the outlines that go on into each other smoothly still get faces of their own.
     pub divided: bool,
@@ -98,6 +106,24 @@ pub enum LoftEnd<'a> {
     },
 }
 
+/// The largest weight of an end. Far less makes the skin run out of any sensible body.
+const HEAVIEST: f64 = 1e3;
+
+/// Refuses an end that is so heavy that the loft does not come to an end. All else about it `skin` checks.
+fn sound_end(end: &LoftEnd) -> Result<()> {
+    let weight = match end {
+        LoftEnd::Free => return Ok(()),
+        LoftEnd::Along { weight, .. }
+        | LoftEnd::Leaning { weight, .. }
+        | LoftEnd::Beside { weight, .. }
+        | LoftEnd::Round { weight } => *weight,
+    };
+    if weight > HEAVIEST && weight.is_finite() {
+        return Err(Error::refused(format!("an end of a loft has a weight of at most {HEAVIEST}, here {weight}")));
+    }
+    Ok(())
+}
+
 /// The lofted body. Sections that cross themselves are refused; for a surface body they may not even touch themselves.
 /// A skin that crosses itself or another one between the sections is refused with the place.
 pub fn loft(shapes: &mut Shapes, step: &Loft) -> Result<Body> {
@@ -115,9 +141,16 @@ pub fn loft_with(shapes: &mut Shapes, step: &Loft, ways: &LoftWays) -> Result<Bo
         return Err(Error::refused(format!("a loft needs {least} sections, here are {count}")));
     }
     if let Some(i) = step.sections.iter().position(|section| !drawn(&section.place, section.borders)) {
-        return Err(Error::argument(format!("section {} of the loft has numbers that are not finite", i + 1)));
+        return Err(Error::argument(format!(
+            "section {} of the loft has numbers that are not finite or beyond 1e9 mm",
+            i + 1
+        )));
+    }
+    if !step.rails.iter().flatten().chain(step.centre_line.into_iter().flatten()).all(in_reach) {
+        return Err(Error::argument("a guide of a loft has numbers that are not finite or beyond 1e9 mm"));
     }
     let has_ends = ways.ends.iter().any(|end| *end != LoftEnd::Free);
+    ways.ends.iter().try_for_each(sound_end)?;
     if step.closed && has_ends {
         return Err(Error::refused("a closed loft has no ends that could begin in a direction"));
     }

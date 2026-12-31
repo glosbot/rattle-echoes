@@ -1,0 +1,482 @@
+# Written by judges/judge.py on 2026-12-28. Do not change it by hand.
+operation drawings_lines
+about Views with hidden lines: the lengths of what is visible and hidden, and the box and centre of what is visible.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case block_front
+why A block from the front: the four edges behind lie right under the four before them.
+param parts 1 40 30 20 0 0 0
+param up 0 -1 0
+param along 1 0 0
+param eye 0
+kind numbers
+cannot openscad OpenSCAD knows no lines of a view; drawings_inside compares the area inside of them
+value opencascade visible 0 120.0
+value opencascade box 0 0.0 0.0 0.0 40.0 20.0 0.0
+value opencascade centre 0 20.0 10.0 0.0
+value formula visible 0 120.0
+value formula box 0 0.0 0.0 0.0 40.0 20.0 0.0
+value formula centre 0 20.0 10.0 0.0
+end
+case block_iso
+why A block in isometric view: nine edges visible, three hidden.
+param parts 1 40 30 20 0 0 0
+param up 1 -1 1
+param along 1 1 0
+param eye 0
+kind numbers
+cannot openscad OpenSCAD knows no lines of a view; drawings_inside compares the area inside of them
+value opencascade visible 0 220.45407685048605
+value opencascade hidden 0 73.48469228349535
+value opencascade box 0 0.0 -16.329931618554525 0.0 49.49747468305833 28.57738033247042 0.0
+value opencascade centre 0 25.010628741968628 5.367709004247089 0.0
+value formula visible 0 220.45407685048602
+value formula hidden 0 73.48469228349535
+end
+case step_top
+why A step on a plate from above.
+param parts 1 40 30 20 0 0 0
+param parts 1 10 12 8 5 6 20
+param up 0 0 1
+param along 1 0 0
+param eye 0
+kind numbers
+cannot openscad OpenSCAD knows no lines of a view; drawings_inside compares the area inside of them
+value opencascade visible 0 184.0
+value opencascade box 0 0.0 0.0 0.0 40.0 30.0 0.0
+value opencascade centre 0 17.608695652173914 14.282608695652169 0.0
+value formula visible 0 184.0
+end
+case step_below
+why The same from below: the step is hidden.
+param parts 1 40 30 20 0 0 0
+param parts 1 10 12 8 5 6 20
+param up 0 0 -1
+param along 1 0 0
+param eye 0
+kind numbers
+cannot openscad OpenSCAD knows no lines of a view; drawings_inside compares the area inside of them
+value opencascade visible 0 140.0
+value opencascade hidden 0 44.0
+value opencascade box 0 0.0 -30.0 0.0 40.0 0.0 0.0
+value opencascade centre 0 20.0 -15.0 0.0
+value formula visible 0 140.0
+value formula hidden 0 44.0
+end
+case bore_front
+why A bored block from the front: the two outlines of the bore are hidden.
+param parts 1 40 30 20 0 0 0
+param parts -2 5 5 30 20 15 -5 0 0 1
+param up 0 -1 0
+param along 1 0 0
+param eye 0
+kind numbers
+cannot openscad OpenSCAD knows no lines of a view; drawings_inside compares the area inside of them
+value opencascade visible 0 120.0
+value opencascade hidden 0 40.0
+value opencascade box 0 0.0 0.0 0.0 40.0 20.0 0.0
+value opencascade centre 0 20.0 10.0 0.0
+value formula visible 0 120.0
+value formula hidden 0 40.0
+end
+case bore_iso
+why The same in isometric view: a part of the lower rim shows through the bore.
+param parts 1 40 30 20 0 0 0
+param parts -2 9 9 30 20 15 -5 0 0 1
+param up 1 -1 1
+param along 1 1 0
+param eye 0
+kind numbers
+cannot openscad OpenSCAD knows no lines of a view; drawings_inside compares the area inside of them
+value opencascade visible 0 265.8567710412198
+value opencascade hidden 0 151.54724971133817
+value opencascade box 0 0.0 -16.329931618554525 0.0 49.49747468305833 28.57738033247042 0.0
+value opencascade centre 0 24.965903248919243 6.891223255897411 0.0
+end
+case cylinder_front
+why A cylinder from the side: outlines and the rims from their side.
+param parts 2 8 8 20 0 0 0 0 0 1
+param up 0 -1 0
+param along 1 0 0
+param eye 0
+kind numbers
+cannot openscad OpenSCAD knows no lines of a view; drawings_inside compares the area inside of them
+value opencascade visible 0 72.0
+value opencascade box 0 -8.0 0.0 0.0 8.000000000000009 20.0 0.0
+value opencascade centre 0 -1.184229798175116e-15 9.999999999999902 0.0
+value formula visible 0 72.0
+end
+case cylinder_aslant
+why A cylinder from aslant above: a half of the lower rim is hidden.
+param parts 2 8 8 20 0 0 0 0 0 1
+param up 1 -1 1
+param along 1 1 0
+param eye 0
+kind numbers
+cannot openscad OpenSCAD knows no lines of a view; drawings_inside compares the area inside of them
+value opencascade visible 0 93.19678882475411
+value opencascade hidden 0 20.17897519588169
+value opencascade box 0 -8.000000000000002 -4.618802153517007 0.0 8.000000000000002 20.948733772071527 0.0
+value opencascade centre 0 2.5159568881900373e-15 9.240052360047947 0.0
+end
+case cone_aslant
+why A blunt cone from aslant.
+param parts 2 12 4 20 0 0 0 0 0 1
+param up 1 -1 1
+param along 1 1 0
+param eye 0
+kind numbers
+cannot openscad OpenSCAD knows no lines of a view; drawings_inside compares the area inside of them
+value opencascade visible 0 88.26493394795607
+value opencascade hidden 0 26.190360230631416
+value opencascade box 0 -12.0 -6.9282032302755105 0.0 12.0 18.639332695313026 0.0
+value opencascade centre 0 -1.8515261034601106e-15 5.75403602480458 0.0
+end
+case ball
+why A ball: one circle.
+param parts 3 10 1 2 3
+param up 1 -1 1
+param along 1 1 0
+param eye 0
+kind numbers
+cannot openscad OpenSCAD knows no lines of a view; drawings_inside compares the area inside of them
+value opencascade visible 0 62.83185307179585
+value opencascade box 0 -7.878679656440359 -7.142261966752958 0.0 12.121320343559642 12.857738033247042 0.0
+value opencascade centre 0 2.1213203435596766 2.8577380332470947 0.0
+value formula visible 0 62.83185307179586
+end
+case ball_on_plate
+why A ball that sinks into a plate: its circle ends at the plate, and the seam is partly hidden.
+param parts 1 40 40 6 -20 -20 0
+param parts 3 10 0 0 12
+param up 1 -1 1
+param along 1 1 0
+param eye 0
+kind numbers
+cannot openscad OpenSCAD knows no lines of a view; drawings_inside compares the area inside of them
+value opencascade visible 0 267.47051387381845
+value opencascade hidden 0 101.68700596126617
+value opencascade box 0 -28.284271247461902 -16.329931618554525 0.0 28.284271247461906 21.228911104120883 0.0
+value opencascade centre 0 -2.8533931501329233e-15 2.161023958847901 0.0
+end
+case ring_aslant
+why A ring from aslant: the inner outline has cusps and hides itself.
+param parts 4 20 6 0 0 0 0 0 1
+param up 2 0 1
+param along 0 1 0
+param eye 0
+kind numbers
+cannot openscad OpenSCAD knows no lines of a view; drawings_inside compares the area inside of them
+wider visible 0.01 the outline that OpenCascade gives lies up to 0.001 mm and more beside the true curve on a ring or a free face
+wider hidden 0.002 the outline that OpenCascade gives lies up to 0.001 mm and more beside the true curve on a ring or a free face
+wider centre 0.01 the outline that OpenCascade gives lies up to 0.001 mm and more beside the true curve on a ring or a free face
+value opencascade visible 0 189.3659629256448
+value opencascade hidden 0 5.598918501359842
+value opencascade box 0 -26.000022673181576 -14.944271992432473 0.0 26.000022673181576 14.944228873488633 0.0
+value opencascade centre 0 -5.197331223582957e-05 0.004226853327245752 0.0
+value formula visible 0 189.36637017367946
+value formula hidden 0 5.598167101827389
+value formula box 0 -25.999999786147647 -14.94427186661163 0.0 25.999999786147647 14.94427186661163 0.0
+value formula centre 0 2.528395002172737e-09 0.004602981882319528 0.0
+end
+case ring_steep
+why A ring from steep above: both outlines are wholly visible.
+param parts 4 20 5 0 0 0 0 0 1
+param up 1 0 3
+param along 0 1 0
+param eye 0
+kind numbers
+cannot openscad OpenSCAD knows no lines of a view; drawings_inside compares the area inside of them
+value opencascade visible 0 244.9212544794173
+value opencascade box 0 -25.000000102941218 -23.97366597830046 0.0 25.000000102941218 23.973689564435723 0.0
+value opencascade centre 0 -0.00019125658915201287 -3.381034312998785e-07 0.0
+value formula visible 0 244.9212219036419
+value formula box 0 -24.999999890697683 -23.973665860612297 0.0 24.999999890697683 23.973665860612297 0.0
+value formula centre 0 7.606340605527213e-15 -1.6269469971385324e-14 0.0
+end
+case two_posts
+why One post before another one, joined by a plate: outlines behind outlines.
+param parts 1 60 40 5 -30 -20 0
+param parts 2 8 8 30 -5 -8 0 0 0 1
+param parts 2 8 8 40 5 8 0 0 0 1
+param up 0 -1 0
+param along 1 0 0
+param eye 0
+kind numbers
+cannot openscad OpenSCAD knows no lines of a view; drawings_inside compares the area inside of them
+value opencascade visible 0 257.0
+value opencascade hidden 0 25.0
+value opencascade box 0 -30.0 0.0 0.0 30.0 40.0 0.0
+value opencascade centre 0 0.6809325481587395 13.453348654691055 0.0
+end
+case cross_bores
+why Two bores that cross in a block, from aslant.
+param parts 1 40 40 40 -20 -20 -20
+param parts -2 10 10 60 0 0 -30 0 0 1
+param parts -2 7 7 60 -30 0 0 1 0 0
+param up 1 -1 1
+param along 1 1 0
+param eye 0
+kind numbers
+cannot openscad OpenSCAD knows no lines of a view; drawings_inside compares the area inside of them
+value opencascade visible 0 379.69941371647855
+value opencascade hidden 0 358.19235304187424
+value opencascade box 0 -28.284271247461902 -32.65986323710905 0.0 28.284271247461906 32.65986323710905 0.0
+value opencascade centre 0 1.3152618595218646 1.4102526074925044 0.0
+end
+case pipe_cross
+why A thin pipe through a thick one: a curve of degree four.
+param parts 2 10 10 40 0 0 -20 0 0 1
+param parts 2 6 6 40 -20 0 0 1 0 0
+param up 1 -2 1
+param along 2 1 0
+param eye 0
+kind numbers
+cannot openscad OpenSCAD knows no lines of a view; drawings_inside compares the area inside of them
+value opencascade visible 0 221.87195878653728
+value opencascade hidden 0 79.34296440688729
+value opencascade box 0 -20.571825392998065 -22.339901488144168 0.0 20.571825392998065 22.339901488144168 0.0
+value opencascade centre 0 0.9932582455788971 1.2954808596086929 0.0
+end
+case vase
+why A body turned from a free curve, from aslant.
+param parts 8 3 10 0 22 8 4 16 9 30
+param up 1 -1 1
+param along 1 1 0
+param eye 0
+kind numbers
+cannot openscad OpenSCAD knows no lines of a view; drawings_inside compares the area inside of them
+wider centre 0.002 the outline that OpenCascade gives lies up to 0.001 mm and more beside the true curve on a ring or a free face; sections_silhouette/vase shows that ours lies on the true curve
+value opencascade visible 0 139.3249126026419
+value opencascade hidden 0 114.571464242279
+value opencascade box 0 -14.20753406819219 -5.780326158409997 0.0 14.207617154745705 29.691049850538416 0.0
+value opencascade centre 0 -0.00014202266301956688 14.013402425820999 0.0
+end
+case free_profile
+why A free profile from aslant.
+param parts 7 10 -20 12 -3 16 18 -8 22 -12 0
+param up 1 -1 1
+param along 1 1 0
+param eye 0
+kind numbers
+cannot openscad OpenSCAD knows no lines of a view; drawings_inside compares the area inside of them
+value opencascade visible 0 110.47737512621592
+value opencascade hidden 0 25.957369538830736
+value opencascade box 0 -8.485281374238575 -22.45365597551247 0.0 14.463740123030902 -0.8925141059446293 0.0
+value opencascade centre 0 3.812608147055052 -10.748035149034893 0.0
+end
+case wedge
+why A prism over a triangle, from the front, along no edge.
+param parts 6 12 0 0 0 30 4 11 22
+param up -1 -3 2
+param along 3 -1 0
+param eye 0
+kind numbers
+cannot openscad OpenSCAD knows no lines of a view; drawings_inside compares the area inside of them
+value opencascade visible 0 114.4135861121733
+value opencascade hidden 0 48.057857765210315
+value opencascade box 0 -8.881784197001252e-16 0.0 0.0 27.195587877448066 23.15722657956136 0.0
+value opencascade centre 0 12.573032817930917 12.039688637955319 0.0
+end
+case two_blocks
+why A small block before a large one, two bodies that do not touch.
+param parts 1 40 30 20 0 0 0
+param parts 0
+param parts 1 10 5 30 15 -20 -5
+param up 0 -1 0
+param along 1 0 0
+param eye 0
+kind numbers
+cannot openscad OpenSCAD knows no lines of a view; drawings_inside compares the area inside of them
+value opencascade visible 0 180.0
+value opencascade hidden 0 20.0
+value opencascade box 0 0.0 -5.0 0.0 40.0 25.0 0.0
+value opencascade centre 0 19.999999999999996 9.999999999999998 0.0
+value formula visible 0 180.0
+value formula hidden 0 20.0
+end
+case touching
+why Two blocks on each other. 10 mm of the edge behind lie right under the edge at the top in front.
+param parts 1 40 30 20 0 0 0
+param parts 0
+param parts 1 40 30 10 0 0 20
+param up 1 -1 1
+param along 1 1 0
+param eye 0
+kind numbers
+cannot openscad OpenSCAD knows no lines of a view; drawings_inside compares the area inside of them
+value opencascade visible 0 302.10373494325864
+value opencascade hidden 0 130.63945294843617
+value opencascade box 0 0.0 -16.329931618554525 0.0 49.49747468305833 36.74234614174768 0.0
+value opencascade centre 0 25.035402252821008 9.489014318889796 0.0
+value formula visible 0 302.10373494325864
+value formula hidden 0 130.63945294843617
+end
+case ball_behind_block
+why A ball half behind a block.
+param parts 1 40 30 20 0 0 0
+param parts 0
+param parts 3 12 40 60 14
+param up 0 -1 0
+param along 1 0 0
+param eye 0
+kind numbers
+cannot openscad OpenSCAD knows no lines of a view; drawings_inside compares the area inside of them
+value opencascade visible 0 170.2654824574367
+value opencascade hidden 0 25.132741228718338
+value opencascade box 0 0.0 0.0 0.0 52.0 26.0 0.0
+value opencascade centre 0 27.1729726514208 11.913303761118474 0.0
+end
+case capsule
+why A bar with a round end: the edge between them is smooth.
+param parts 2 8 8 20 0 0 0 0 0 1
+param parts 3 8 0 0 20
+param up 1 -1 1
+param along 1 1 0
+param eye 0
+kind numbers
+cannot openscad OpenSCAD knows no lines of a view; drawings_inside compares the area inside of them
+value opencascade visible 0 77.97157966170907
+value opencascade visible_smooth 0 20.17897519588169
+value opencascade hidden 0 20.17897519588169
+value opencascade hidden_smooth 0 20.17897519588169
+value opencascade box 0 -8.000000000000002 -4.618802153517007 0.0 8.000000000000002 24.32993161855452 0.0
+value opencascade centre 0 2.097032876923599e-15 10.244178876608546 0.0
+end
+case lens
+why A cylinder that passes smoothly into two balls, lying aslant to all axes, before a block.
+param parts 2 6 6 24 0 0 0 1 2 2
+param parts 3 6 0 0 0
+param parts 3 6 8 16 16
+param parts 0
+param parts 1 30 6 40 -10 30 -10
+param up 0 -1 0
+param along 1 0 0
+param eye 0
+kind numbers
+cannot openscad OpenSCAD knows no lines of a view; drawings_inside compares the area inside of them
+value opencascade visible 0 213.47619948307405
+value opencascade visible_smooth 0 31.730879176531502
+value opencascade hidden_smooth 0 31.73087917858124
+value opencascade box 0 -10.0 -10.0 0.0 20.0 30.0 0.0
+value opencascade centre 0 4.72809322531355 9.456186450515046 0.0
+end
+case hollow
+why A closed hollow: all of it is hidden.
+param parts 1 30 30 30 0 0 0
+param parts -3 9 15 15 15
+param up 1 -1 1
+param along 1 1 0
+param eye 0
+kind numbers
+cannot openscad OpenSCAD knows no lines of a view; drawings_inside compares the area inside of them
+value opencascade visible 0 220.45407685048605
+value opencascade hidden 0 130.0333600481116
+value opencascade box 0 0.0 -12.247448713915896 0.0 42.42640687119285 36.74234614174768 0.0
+value opencascade centre 0 21.213203435596427 12.247448713915892 0.0
+value formula visible 0 220.45407685048602
+value formula hidden 0 130.03336004811163
+end
+case lamp_block
+why A block in perspective.
+param parts 1 20 20 20 -10 -10 -10
+param up 3 -4 2
+param along 4 3 0
+param eye 80
+kind numbers
+cannot openscad OpenSCAD knows no lines of a view; drawings_inside compares the area inside of them
+value opencascade visible 0 150.85967753447173
+value opencascade hidden 0 45.438280020877976
+value opencascade box 0 -15.047869721276228 -16.38598728411548 0.0 14.33268919590246 12.978013499298442 0.0
+value opencascade centre 0 0.11747890857438989 0.48075921887990425 0.0
+end
+case lamp_face
+why A cube before the eye: the face behind is smaller and hidden.
+param parts 1 20 20 20 -10 -10 -20
+param up 0 0 1
+param along 1 0 0
+param eye 60
+kind numbers
+cannot openscad OpenSCAD knows no lines of a view; drawings_inside compares the area inside of them
+value opencascade visible 0 80.0
+value opencascade hidden 0 74.14213562373094
+value opencascade box 0 -10.0 -10.0 0.0 10.0 10.0 0.0
+value opencascade centre 0 1.7763568394002506e-16 0.0 0.0
+value formula visible 0 80.0
+value formula hidden 0 74.14213562373095
+end
+case lamp_ball
+why A ball in perspective, in the middle: a circle.
+param parts 3 10 0 0 0
+param up 0 0 1
+param along 1 0 0
+param eye 50
+kind numbers
+cannot openscad OpenSCAD knows no lines of a view; drawings_inside compares the area inside of them
+wider visible 0.6 OpenCascade bends circles in perspective by up to 1 % of their size
+wider box 0.3 OpenCascade bends circles in perspective by up to 1 % of their size
+wider centre 0.01 OpenCascade bends circles in perspective by up to 1 % of their size
+value opencascade visible 0 63.59065361606126
+value opencascade box 0 -10.206207261596559 -9.950316336843317 0.0 10.2062072615966 9.950316336843317 0.0
+value opencascade centre 0 -3.522333589625803e-16 -1.9855418246115144e-15 0.0
+value formula visible 0 64.1274915080932
+value formula box 0 -10.206207261596576 -10.206207261596576 0.0 10.206207261596576 10.206207261596576 0.0
+end
+case lamp_cylinder
+why A cylinder in perspective.
+param parts 2 8 8 20 0 0 -10 0 0 1
+param up 1 -1 1
+param along 1 1 0
+param eye 90
+kind numbers
+cannot openscad OpenSCAD knows no lines of a view; drawings_inside compares the area inside of them
+wider visible 0.1 OpenCascade bends circles in perspective by up to 1 % of their size
+wider hidden 0.06 OpenCascade bends circles in perspective by up to 1 % of their size
+wider box 0.006 OpenCascade bends circles in perspective by up to 1 % of their size
+wider centre 0.006 OpenCascade bends circles in perspective by up to 1 % of their size
+value opencascade visible 0 93.77486615584694
+value opencascade hidden 0 20.088312454844022
+value opencascade box 0 -8.569925237426663 -12.891595109158715 0.0 8.569925237426663 12.676933813618538 0.0
+value opencascade centre 0 0.002016088323485441 1.369751280397232 0.0
+value formula visible 0 93.85500141208487
+value formula hidden 0 20.13502792180287
+end
+case far_away
+why A bored block ten metres from the origin.
+param parts 1 40 30 20 10000 10000 0
+param parts -2 5 5 30 10020 10015 -5 0 0 1
+param up 0 -1 0
+param along 1 0 0
+param eye 0
+kind numbers
+cannot openscad OpenSCAD knows no lines of a view; drawings_inside compares the area inside of them
+value opencascade visible 0 120.0
+value opencascade hidden 0 40.0
+value opencascade box 0 10000.0 0.0 0.0 10040.0 20.0 0.0
+value opencascade centre 0 10019.999999999998 10.0 0.0
+value formula visible 0 120.0
+value formula hidden 0 40.0
+value formula box 0 10000.0 0.0 0.0 10040.0 20.0 0.0
+end
+case ball_and_ring
+why A ball in a ring, not touching: the ring hides a part of the ball.
+param parts 4 20 5 0 0 0 0 0 1
+param parts 0
+param parts 3 9 0 0 0
+param up 3 0 1
+param along 0 1 0
+param eye 0
+kind numbers
+cannot openscad OpenSCAD knows no lines of a view; drawings_inside compares the area inside of them
+wider visible 0.06 the outline that OpenCascade gives lies up to 0.001 mm and more beside the true curve on a ring or a free face
+wider hidden 0.06 the outline that OpenCascade gives lies up to 0.001 mm and more beside the true curve on a ring or a free face
+wider centre 0.01 the outline that OpenCascade gives lies up to 0.001 mm and more beside the true curve on a ring or a free face
+value opencascade visible 0 186.66404291675335
+value opencascade hidden 0 60.63347131386441
+value opencascade box 0 -25.00006700408671 -11.32455535958962 0.0 25.000008896256695 11.324532263236373 0.0
+value opencascade centre 0 -0.00022432402086278557 0.7923649427386155 0.0
+value formula visible 0 186.61753047194347
+value formula hidden 0 60.68550003857031
+value formula box 0 -24.99999970060671 -11.324555291147814 0.0 24.99999970060671 11.324555291147814 0.0
+value formula centre 0 -1.1216932468767803e-09 0.7935409305783221 0.0
+end

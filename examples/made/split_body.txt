@@ -35,14 +35,12 @@ NOTE  split_body_orange | Volume of flap 4 22122.048269 mm³, expected 22122.048
 OK    split_body_mould | Block with the hollow | before solid, 401040.298022 mm3, 45886.460688 mm2, 14 faces, 19 edges
 OK    split_body_mould | Parting surface | tool surface, 0.000000 mm3, 6588.750783 mm2, 7 faces, 22 edges
 OK    split_body_mould | Wide parting surface | tool surface, 0.000000 mm3, 12518.626487 mm2, 7 faces, 22 edges
-OK    split_body_mould | Lower half | result solid, 218520.149011 mm3, 31779.973398 mm2, 20 faces, 51 edges
+OK    split_body_mould | Lower half | result solid, 218520.149011 mm3, 31779.973399 mm2, 20 faces, 51 edges
 OK    split_body_mould | Upper half, turned over | result solid, 182520.149011 mm3, 28179.973399 mm2, 20 faces, 51 edges
 OK    split_body_mould | Cast pawn | result solid, 35759.701978 mm3, 8286.460688 mm2, 8 faces, 7 edges
 NOTE  split_body_mould | Number of halves 2.000000 , expected 2.000000
 NOTE  split_body_mould | Volume of both halves 401040.298022 mm³, expected 401040.298022
 NOTE  split_body_mould | Volume of the lower half 218520.149011 mm³, expected 218520.149011
-STEP  split_body_mould | Lower half: no place for a seam on 1 faces, the first at 17.0000, -40.0000, 19.3668; other programs can take them for another part of their surface
-STEP  split_body_mould | Upper half, turned over: no place for a seam on 1 faces, the first at 17.0000, 40.0000, 19.3668; other programs can take them for another part of their surface
 OK    split_body_jigsaw | Board | before solid, 124416.000000 mm3, 35136.000000 mm2, 6 faces, 12 edges
 OK    split_body_jigsaw | Cutting surfaces | tool surface, 0.000000 mm3, 9927.973454 mm2, 85 faces, 272 edges
 OK    split_body_jigsaw | Piece 3 2 | result solid, 13054.990005 mm3, 5132.542504 mm2, 22 faces, 60 edges
@@ -77,5 +75,5 @@ NOTE  split_body_balloon | Panels of band 2 10.000000 , expected 10.000000
 NOTE  split_body_balloon | Area of all parts together 32980.174438 mm², expected 32980.174437
 EQUAL   split_body_balloon | 5 solids, 3278.935309 mm3, 3698.508281 mm2
 EQUAL   split_body_jigsaw | 12 solids, 124416.000009 mm3, 51020.757526 mm2
-EQUAL   split_body_mould | 3 solids, 436800.001317 mm3, 68246.407788 mm2
+EQUAL   split_body_mould | 3 solids, 436800.022391 mm3, 68246.404670 mm2
 EQUAL   split_body_orange | 14 solids, 268083.227429 mm3, 94090.813282 mm2

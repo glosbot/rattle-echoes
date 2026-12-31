@@ -1,0 +1,25 @@
+OK    spun_profile_crankshaft | Crankshaft | result solid, 255258.124320 mm3, 54806.059071 mm2, 35 faces, 62 edges
+OK    spun_profile_crankshaft | Outline, top | mark solid, 291.382719 mm3, 1201.659190 mm2, 69 faces, 46 edges
+OK    spun_profile_crankshaft | Outline, front | mark solid, 291.382719 mm3, 1201.659190 mm2, 69 faces, 46 edges
+OK    spun_profile_crankshaft | Blank, open by a quarter | result solid, 435818.226267 mm3, 58577.783587 mm2, 25 faces, 69 edges
+NOTE  spun_profile_crankshaft | Volume of the blank with its allowance 581090.968357 mm³, expected 581090.968357
+NOTE  spun_profile_crankshaft | Volume of the crankshaft 255258.124320 mm³
+NOTE  spun_profile_crankshaft | Share of the blank that becomes chips 56.072605 
+OK    spun_profile_stirrer | Runner | result solid, 50442.153899 mm3, 18107.850099 mm2, 33 faces, 76 edges
+OK    spun_profile_stirrer | Outline, right | mark solid, 114.116026 mm3, 518.633442 mm2, 27 faces, 18 edges
+OK    spun_profile_stirrer | Outline, left | mark solid, 114.116026 mm3, 518.633442 mm2, 27 faces, 18 edges
+OK    spun_profile_stirrer | Ring, open by a quarter | result solid, 34920.110598 mm3, 16474.621819 mm2, 6 faces, 12 edges
+NOTE  spun_profile_stirrer | Height of the arc 24.152912 mm, expected 24.152912
+NOTE  spun_profile_stirrer | Distance of the arc's ends from the axis 50.578248 mm, expected 50.578248
+NOTE  spun_profile_stirrer | Bore of the ring at the middle 108.000000 mm
+NOTE  spun_profile_stirrer | Volume of the runner 50442.153899 mm³
+OK    spun_profile_robot_room | Robot arm | result solid, 148933.395320 mm3, 28917.755977 mm2, 37 faces, 68 edges
+OK    spun_profile_robot_room | Outline, right | mark solid, 460.549323 mm3, 1712.738094 mm2, 60 faces, 40 edges
+OK    spun_profile_robot_room | Outline, left | mark solid, 460.549323 mm3, 1712.738094 mm2, 60 faces, 40 edges
+OK    spun_profile_robot_room | Swept room, back half | result solid, 1081924.818122 mm3, 123593.649318 mm2, 21 faces, 57 edges
+NOTE  spun_profile_robot_room | Height of the room 142.444000 mm
+NOTE  spun_profile_robot_room | Highest point of the arm's mesh 142.444000 mm
+NOTE  spun_profile_robot_room | Radius that the arm sweeps 172.089162 mm
+EQUAL   spun_profile_crankshaft | 2 solids, 691076.350640 mm3, 113383.842657 mm2
+EQUAL   spun_profile_robot_room | 2 solids, 1230858.276725 mm3, 152511.407459 mm2
+EQUAL   spun_profile_stirrer | 2 solids, 85362.264492 mm3, 34582.471917 mm2

@@ -1,11 +1,11 @@
 OK    offset_face_lever | Before: rest | result surface, 0.000000 mm3, 15926.777598 mm2, 43 faces, 108 edges
-OK    offset_face_lever | Before: pushed | result surface, 0.000000 mm3, 2135.385633 mm2, 6 faces, 16 edges
-OK    offset_face_lever | After: rest | result surface, 0.000000 mm3, 14371.057702 mm2, 26 faces, 71 edges
-OK    offset_face_lever | After: pushed | result surface, 0.000000 mm3, 2455.828084 mm2, 6 faces, 16 edges
+OK    offset_face_lever | Before: pushed | result surface, 0.000000 mm3, 2132.241159 mm2, 6 faces, 20 edges
+OK    offset_face_lever | After: rest | result surface, 0.000000 mm3, 14374.202177 mm2, 26 faces, 75 edges
+OK    offset_face_lever | After: pushed | result surface, 0.000000 mm3, 2452.683610 mm2, 6 faces, 20 edges
 OK    offset_face_lever | After: followed | result surface, 0.000000 mm3, 2922.938469 mm2, 17 faces, 50 edges
 OK    offset_face_lever | Pivot bush | result solid, 7300.590088 mm3, 3203.859020 mm2, 6 faces, 6 edges
 OK    offset_face_lever | Cable end | result solid, 832.057789 mm3, 748.214630 mm2, 5 faces, 4 edges
-NOTE  offset_face_lever | Volume after pushing, against the lever built with the new sizes 49677.951862 mm³, expected 49677.951862
+NOTE  offset_face_lever | Volume after pushing, against the lever built with the new sizes 49677.951863 mm³, expected 49677.951862
 NOTE  offset_face_lever | Change of volume, against ring, floor and bore -7441.188179 mm³, expected -7441.188179
 OK    offset_face_plug | Housing as drawn | before solid, 48403.586652 mm3, 7873.203311 mm2, 28 faces, 50 edges
 OK    offset_face_plug | Sharp housing | result solid, 49883.610658 mm3, 8674.194671 mm2, 8 faces, 14 edges
@@ -25,16 +25,16 @@ OK    offset_face_plug | Very round cable | result solid, 2511.703327 mm3, 1310.
 NOTE  offset_face_plug | Volume of the plug Sharp, against the formula of a rounded box 49883.610658 mm³, expected 49883.610658
 NOTE  offset_face_plug | Volume of the plug Gently rounded, against the formula of a rounded box 49039.044046 mm³, expected 49039.044046
 NOTE  offset_face_plug | Volume of the plug Very round, against the formula of a rounded box 44306.358611 mm³, expected 44306.358611
-OK    offset_face_saddle | Saddle before: top | result surface, 0.000000 mm3, 25141.220701 mm2, 1 faces, 1 edges
-OK    offset_face_saddle | Saddle before: sides | result surface, 0.000000 mm3, 38071.513509 mm2, 5 faces, 12 edges
+OK    offset_face_saddle | Saddle before: top | result surface, 0.000000 mm3, 25141.220456 mm2, 1 faces, 1 edges
+OK    offset_face_saddle | Saddle before: sides | result surface, 0.000000 mm3, 38071.513516 mm2, 5 faces, 12 edges
 OK    offset_face_saddle | Saddle after: top | result surface, 0.000000 mm3, 25143.870262 mm2, 1 faces, 1 edges
 OK    offset_face_saddle | Saddle after: sides | result surface, 0.000000 mm3, 43997.040591 mm2, 5 faces, 12 edges
-OK    offset_face_saddle | Old top | mark solid, 1334.407583 mm3, 2233.060550 mm2, 3 faces, 2 edges
+OK    offset_face_saddle | Old top | mark solid, 1334.407582 mm3, 2233.060553 mm2, 3 faces, 2 edges
 OK    offset_face_saddle | Rails before | result solid, 16084.980981 mm3, 9345.355744 mm2, 10 faces, 8 edges
 OK    offset_face_saddle | Seat post before | result solid, 53233.891190 mm3, 10885.521722 mm2, 8 faces, 14 edges
 OK    offset_face_saddle | Rails after | result solid, 16084.980981 mm3, 9345.355744 mm2, 10 faces, 8 edges
 OK    offset_face_saddle | Seat post after | result solid, 53233.891190 mm3, 10885.521722 mm2, 8 faces, 14 edges
-NOTE  offset_face_saddle | Volume after pushing, against the area under the offset curve 684888.060385 mm³, expected 684888.060324
+NOTE  offset_face_saddle | Volume after pushing, against the area under the offset curve 684888.060386 mm³, expected 684888.060324
 NOTE  offset_face_saddle | Volume added by pushing 226283.161810 mm³
 EQUAL   offset_face_lever | 2 solids, 8132.647877 mm3, 3952.073650 mm2
 EQUAL   offset_face_plug | 13 solids, 60671.666483 mm3, 15564.757463 mm2

@@ -1,0 +1,37 @@
+OK    sheet_corner_junction_box | Box with open corners | before solid, 22867.294839 mm3, 31351.383989 mm2, 42 faces, 104 edges
+OK    sheet_corner_junction_box | Box | result solid, 23402.502832 mm3, 32244.091982 mm2, 60 faces, 140 edges
+OK    sheet_corner_junction_box | Terminal strip | result solid, 5560.000000 mm3, 2517.400000 mm2, 6 faces, 12 edges
+OK    sheet_corner_junction_box | Screw 1 | result solid, 48.105638 mm3, 77.754418 mm2, 3 faces, 2 edges
+OK    sheet_corner_junction_box | Screw 2 | result solid, 48.105638 mm3, 77.754418 mm2, 3 faces, 2 edges
+OK    sheet_corner_junction_box | Screw 3 | result solid, 48.105638 mm3, 77.754418 mm2, 3 faces, 2 edges
+OK    sheet_corner_junction_box | Screw 4 | result solid, 48.105638 mm3, 77.754418 mm2, 3 faces, 2 edges
+OK    sheet_corner_junction_box | Screw 5 | result solid, 48.105638 mm3, 77.754418 mm2, 3 faces, 2 edges
+OK    sheet_corner_junction_box | Gland left | result solid, 1809.557368 mm3, 854.513202 mm2, 3 faces, 2 edges
+OK    sheet_corner_junction_box | Gland right | result solid, 1809.557368 mm3, 854.513202 mm2, 3 faces, 2 edges
+OK    sheet_corner_junction_box | Lid | result solid, 10326.361044 mm3, 14340.817662 mm2, 14 faces, 32 edges
+NOTE  sheet_corner_junction_box | Material added at the four corners 874.500000 mm³, expected 874.500000
+NOTE  sheet_corner_junction_box | Area of the lid 6884.240696 mm², expected 6884.240696
+OK    sheet_corner_feed_chute | Closed duct | before solid, 85637.815023 mm3, 86589.346301 mm2, 10 faces, 24 edges
+OK    sheet_corner_feed_chute | Chute | result solid, 54731.173720 mm3, 57054.679536 mm2, 19 faces, 51 edges
+OK    sheet_corner_feed_chute | High post | result solid, 34717.280864 mm3, 8420.271699 mm2, 6 faces, 12 edges
+OK    sheet_corner_feed_chute | Low post | result solid, 19217.659756 mm3, 5132.473282 mm2, 6 faces, 12 edges
+OK    sheet_corner_feed_chute | Grain 1 | result solid, 904.778684 mm3, 452.389342 mm2, 1 faces, 0 edges
+OK    sheet_corner_feed_chute | Grain 2 | result solid, 904.778684 mm3, 452.389342 mm2, 1 faces, 0 edges
+OK    sheet_corner_feed_chute | Grain 3 | result solid, 904.778684 mm3, 452.389342 mm2, 1 faces, 0 edges
+OK    sheet_corner_feed_chute | Grain 4 | result solid, 904.778684 mm3, 452.389342 mm2, 1 faces, 0 edges
+OK    sheet_corner_feed_chute | Grain 5 | result solid, 904.778684 mm3, 452.389342 mm2, 1 faces, 0 edges
+OK    sheet_corner_feed_chute | Grain 6 | result solid, 904.778684 mm3, 452.389342 mm2, 1 faces, 0 edges
+OK    sheet_corner_feed_chute | Grain 7 | result solid, 904.778684 mm3, 452.389342 mm2, 1 faces, 0 edges
+OK    sheet_corner_feed_chute | Grain 8 | result solid, 904.778684 mm3, 452.389342 mm2, 1 faces, 0 edges
+NOTE  sheet_corner_feed_chute | Material of the slit 458.023580 mm³, expected 458.023580
+OK    sheet_corner_sensor_bracket | Sharp bracket | before solid, 13765.763209 mm3, 11802.062999 mm2, 10 faces, 24 edges
+OK    sheet_corner_sensor_bracket | Bracket | result solid, 12189.860119 mm3, 10822.651773 mm2, 31 faces, 86 edges
+OK    sheet_corner_sensor_bracket | Sensor | result solid, 12214.512237 mm3, 3223.274063 mm2, 3 faces, 2 edges
+OK    sheet_corner_sensor_bracket | Sensor face | result solid, 698.022618 mm3, 539.568538 mm2, 3 faces, 2 edges
+OK    sheet_corner_sensor_bracket | Cable | result solid, 394.426958 mm3, 319.499973 mm2, 3 faces, 2 edges
+OK    sheet_corner_sensor_bracket | Back nut | result solid, 1259.593226 mm3, 1208.151425 mm2, 9 faces, 20 edges
+OK    sheet_corner_sensor_bracket | Front nut | result solid, 1259.593226 mm3, 1208.151425 mm2, 9 faces, 20 edges
+NOTE  sheet_corner_sensor_bracket | Area of the flat pattern 5306.247743 mm², expected 5306.247743
+EQUAL   sheet_corner_feed_chute | 11 solids, 115904.343815 mm3, 74226.539253 mm2
+EQUAL   sheet_corner_junction_box | 10 solids, 43148.506797 mm3, 51200.108138 mm2
+EQUAL   sheet_corner_sensor_bracket | 6 solids, 28016.008383 mm3, 17321.297198 mm2

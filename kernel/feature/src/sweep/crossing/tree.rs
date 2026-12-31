@@ -1,12 +1,12 @@
 // SPDX-FileCopyrightText: The RattleEchoes authors
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 
-//! A tree of boxes over the triangles, which finds the ones near another.
+//! A tree of boxes over the triangles, which finds the pairs near each other.
 
 use super::facets::Triangle;
 use num::Vec3;
 
-const LEAF: usize = 4;
+const LEAF: usize = 8;
 
 struct Node {
     low: Vec3,
@@ -14,16 +14,16 @@ struct Node {
     /// The range of its triangles in `order`.
     first: usize,
     last: usize,
-    /// The greatest number of its triangles.
-    greatest: u32,
     /// Its second half; the first one follows directly behind it. Zero for a leaf.
     second: usize,
 }
 
 pub(super) struct Tree {
+    /// In the order of `order`, so that those of a leaf lie side by side.
     boxes: Vec<[Vec3; 2]>,
     order: Vec<u32>,
     nodes: Vec<Node>,
+    leaves: Vec<u32>,
 }
 
 fn low(a: Vec3, b: Vec3) -> Vec3 {
@@ -47,10 +47,11 @@ impl Tree {
                 [low(low(a, b), c), high(high(a, b), c)]
             })
             .collect();
-        let mut tree = Tree { order: (0..boxes.len() as u32).collect(), boxes, nodes: Vec::new() };
+        let mut tree = Tree { order: (0..boxes.len() as u32).collect(), boxes, nodes: Vec::new(), leaves: Vec::new() };
         if !triangles.is_empty() {
             tree.grow(0, triangles.len());
         }
+        tree.boxes = tree.order.iter().map(|&i| tree.boxes[i as usize]).collect();
         tree
     }
 
@@ -62,9 +63,9 @@ impl Tree {
             .iter()
             .fold((none, -none), |(from, to), &i| (low(from, boxes[i as usize][0]), high(to, boxes[i as usize][1])));
         let here = self.nodes.len();
-        let greatest = part.iter().copied().max().unwrap_or(0);
-        self.nodes.push(Node { low: from, high: to, first, last, greatest, second: 0 });
+        self.nodes.push(Node { low: from, high: to, first, last, second: 0 });
         if last - first <= LEAF {
+            self.leaves.push(here as u32);
             return;
         }
         let size = to - from;
@@ -86,11 +87,17 @@ impl Tree {
         self.grow(first + half, last);
     }
 
-    /// Puts into `found` the triangles after this one whose boxes come within `margin` of its box.
-    pub fn near(&self, one: usize, margin: f64, found: &mut Vec<u32>) {
+    /// How many leaves there are. Every pair belongs to one of them.
+    pub fn leaves(&self) -> usize {
+        self.leaves.len()
+    }
+
+    /// Gives `found` the pairs of a leaf whose boxes come within `margin` of each other, the smaller number first. All
+    /// leaves together give each pair once.
+    pub fn pairs(&self, leaf: usize, margin: f64, found: &mut impl FnMut(u32, u32)) {
         let by = Vec3::new(margin, margin, margin);
-        let wanted = [self.boxes[one][0] - by, self.boxes[one][1] + by];
-        let one = one as u32;
+        let own = &self.nodes[self.leaves[leaf] as usize];
+        let wanted = [own.low - by, own.high + by];
         // Halves of at most 2^32 triangles are never deeper than this
         let mut open = [0; 64];
         let mut count = 1;
@@ -98,15 +105,23 @@ impl Tree {
             count -= 1;
             let here = open[count];
             let node = &self.nodes[here];
-            if node.greatest <= one || !overlap([node.low, node.high], wanted) {
+            // What stands before this leaf has found its pairs already
+            if node.last <= own.first || !overlap([node.low, node.high], wanted) {
                 continue;
             }
-            if node.second == 0 {
-                let own = self.order[node.first..node.last].iter();
-                found.extend(own.filter(|&&i| i > one && overlap(self.boxes[i as usize], wanted)));
-            } else {
+            if node.second != 0 {
                 (open[count], open[count + 1]) = (node.second, here + 1);
                 count += 2;
+                continue;
+            }
+            for a in own.first..own.last {
+                let wide = [self.boxes[a][0] - by, self.boxes[a][1] + by];
+                for b in node.first.max(a + 1)..node.last {
+                    if overlap(self.boxes[b], wide) {
+                        let (a, b) = (self.order[a], self.order[b]);
+                        found(a.min(b), a.max(b));
+                    }
+                }
             }
         }
     }

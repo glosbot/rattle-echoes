@@ -31,4 +31,4 @@ NOTE  open_face_gearbox | Area of the faces taken away 63079.327292 mm², expect
 NOTE  open_face_gearbox | Ratio of the gears 1.857143 
 EQUAL   open_face_duct | 2 solids, 80700.369589 mm3, 38771.308624 mm2
 EQUAL   open_face_gearbox | 4 solids, 172940.955719 mm3, 47882.921688 mm2
-EQUAL   open_face_jug | 1 solids, 618661.668180 mm3, 43406.656271 mm2
+EQUAL   open_face_jug | 1 solids, 618661.668169 mm3, 43406.656271 mm2

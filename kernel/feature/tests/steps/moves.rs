@@ -109,10 +109,12 @@ fn what_cannot_be_moved_is_refused() {
     for matrix in [uneven, sheared, nowhere] {
         assert!(moved(&mut shapes, &body, &matrix).is_err(), "{matrix:?}");
     }
-    // Its facets would be too coarse. Flat faces have no such limit.
-    let large = scale(Vec3::ZERO, 1000.0).unwrap();
-    assert!(moved(&mut shapes, &body, &large).is_err());
     assert_eq!(shapes.surfaces.len(), known);
+    // Round faces get finer facets, refused until these could be made. Flat ones need none
+    let large = scale(Vec3::ZERO, 1000.0).unwrap();
+    let old = sound(&shapes, &body).volume;
+    let grown = moved(&mut shapes, &body, &large).unwrap();
+    near(sound(&shapes, &grown).volume, 1e9 * old, 1e3 * old);
     let flat = push(&mut shapes, Frame::WORLD, &[rectangle(v(0.0, 0.0), v(1.0, 2.0))], 0.0, 3.0).unwrap();
     let flat = moved(&mut shapes, &flat, &large).unwrap();
     near(sound(&shapes, &flat).volume, 6e9, 1e-3);

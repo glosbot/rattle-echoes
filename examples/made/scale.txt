@@ -15,7 +15,6 @@ OK    scale_dolls | Nest: hood | result solid, 2657.639229 mm3, 3646.357200 mm2,
 NOTE  scale_dolls | Volume of the largest doll 36798.797741 mm³, expected 36798.797741
 NOTE  scale_dolls | Volume of doll 2 13735.077659 mm³, expected 13735.077659
 NOTE  scale_dolls | Part of the second doll outside the hollow of the first 0.000000 mm³, expected 0.000000
-STEP  scale_dolls | Nest: shawl: other programs read 4 faces as another part of their surface, the first at -36.7759, -7.7399, 32.7068: the body has 2117.9476 mm² for them instead of 2118.0004 mm²
 OK    scale_spanners | Spanner as drawn | before solid, 20138.386655 mm3, 9714.031163 mm2, 29 faces, 71 edges
 OK    scale_spanners | Spanners | result solid, 82304.583419 mm3, 40483.911252 mm2, 145 faces, 355 edges
 OK    scale_spanners | Colour of size 1 | result solid, 945.789875 mm3, 1601.124013 mm2, 10 faces, 24 edges
@@ -55,6 +54,46 @@ NOTE  scale_pagoda | Half width of roof 4 20.250000 mm, expected 20.250000
 NOTE  scale_pagoda | Volume of roof 5 2143.855505 mm³, expected 2143.855505
 NOTE  scale_pagoda | Half width of roof 5 15.187500 mm, expected 15.187500
 NOTE  scale_pagoda | Top of the highest roof 122.031250 mm, expected 122.031250
+OK    scale_stretched_dishes | Round dish | before solid, 9994.977028 mm3, 7651.416208 mm2, 5 faces, 4 edges
+OK    scale_stretched_dishes | Oval dish | result solid, 15836.485825 mm3, 11278.478760 mm2, 5 faces, 4 edges
+OK    scale_stretched_dishes | Soap | result solid, 11650.582177 mm3, 3064.556088 mm2, 5 faces, 4 edges
+OK    scale_stretched_dishes | Tray | result solid, 64866.245940 mm3, 28872.905627 mm2, 5 faces, 4 edges
+NOTE  scale_stretched_dishes | Volume of the oval dish 15836.485825 mm³, expected 15836.485824
+NOTE  scale_stretched_dishes | Volume of the soap 11650.582177 mm³, expected 11650.582177
+NOTE  scale_stretched_dishes | Volume of the tray 64866.245940 mm³, expected 64866.245936
+OK    scale_bearing | Bearing at its real size | before solid, 433.565370 mm3, 852.838704 mm2, 19 faces, 12 edges
+OK    scale_bearing | Real size: inner ring | result solid, 123.173533 mm3, 235.429596 mm2, 6 faces, 6 edges
+OK    scale_bearing | Real size: outer ring | result solid, 259.724231 mm3, 490.740092 mm2, 6 faces, 6 edges
+OK    scale_bearing | Real size: balls | result solid, 50.667606 mm3, 126.669016 mm2, 7 faces, 0 edges
+OK    scale_bearing | Quarter taken away | tool solid, 800.000000 mm3, 520.000000 mm2, 6 faces, 12 edges
+OK    scale_bearing | 3 : 1: inner ring | result solid, 2494.264042 mm3, 1718.199342 mm2, 8 faces, 18 edges
+OK    scale_bearing | 3 : 1: outer ring | result solid, 5259.415672 mm3, 3441.545190 mm2, 8 faces, 18 edges
+OK    scale_bearing | 3 : 1: balls | result solid, 1368.025371 mm3, 1140.021142 mm2, 7 faces, 0 edges
+OK    scale_bearing | Large model: inner ring | result solid, 92380.149689 mm3, 19091.103798 mm2, 8 faces, 18 edges
+OK    scale_bearing | Large model: outer ring | result solid, 194793.173052 mm3, 38239.391005 mm2, 8 faces, 18 edges
+OK    scale_bearing | Large model: balls | result solid, 50667.606317 mm3, 12666.901579 mm2, 7 faces, 0 edges
+NOTE  scale_bearing | Volume of the large outer ring 194793.173052 mm³, expected 194793.173048
+NOTE  scale_bearing | Width of the large model 50.000000 mm, expected 50.000000
+NOTE  scale_bearing | Outside diameter of the large model 130.000000 mm
+OK    scale_lamp | Oval lamp: foot | result solid, 125045.381590 mm3, 18503.129338 mm2, 5 faces, 4 edges
+OK    scale_lamp | Oval lamp: stem | result solid, 4642.061573 mm3, 3578.871302 mm2, 9 faces, 8 edges
+OK    scale_lamp | Oval lamp: shade | result solid, 32693.963909 mm3, 47160.789768 mm2, 4 faces, 4 edges
+OK    scale_lamp | Oval lamp: lower bead | result solid, 4705.883322 mm3, 5078.875700 mm2, 1 faces, 0 edges
+OK    scale_lamp | Oval lamp: upper bead | result solid, 2065.792994 mm3, 2477.255036 mm2, 1 faces, 0 edges
+OK    scale_lamp | Oval lamp: knob | result solid, 882.159217 mm3, 486.916929 mm2, 1 faces, 0 edges
+OK    scale_lamp | Round lamp: foot | result solid, 128251.673425 mm3, 17733.431989 mm2, 5 faces, 4 edges
+OK    scale_lamp | Round lamp: stem | result solid, 4761.088793 mm3, 3252.112632 mm2, 9 faces, 8 edges
+OK    scale_lamp | Round lamp: shade | result solid, 33532.270701 mm3, 42947.100550 mm2, 4 faces, 4 edges
+OK    scale_lamp | Round lamp: lower bead | result solid, 4826.546997 mm3, 4826.546997 mm2, 1 faces, 0 edges
+OK    scale_lamp | Round lamp: upper bead | result solid, 2118.762045 mm3, 2354.180050 mm2, 1 faces, 0 edges
+OK    scale_lamp | Round lamp: knob | result solid, 904.778684 mm3, 452.389342 mm2, 1 faces, 0 edges
+NOTE  scale_lamp | Volume of the oval foot 125045.381590 mm³, expected 125045.381590
+NOTE  scale_lamp | Half depth of the oval foot 24.700000 mm, expected 24.700000
+NOTE  scale_lamp | Volume of the oval shade 32693.963909 mm³, expected 32693.963934
+NOTE  scale_lamp | Half depth of the oval shade 40.300000 mm, expected 40.300000
+EQUAL   scale_bearing | 27 solids, 347396.199531 mm3, 77150.000763 mm2
 EQUAL   scale_dolls | 48 solids, 70444.458571 mm3, 34109.964989 mm2
+EQUAL   scale_lamp | 12 solids, 344430.384050 mm3, 148851.311377 mm2
 EQUAL   scale_pagoda | 72 solids, 363909.695832 mm3, 113375.204801 mm2
 EQUAL   scale_spanners | 21 solids, 280691.565434 mm3, 90912.214779 mm2
+EQUAL   scale_stretched_dishes | 3 solids, 92353.324639 mm3, 43215.969442 mm2

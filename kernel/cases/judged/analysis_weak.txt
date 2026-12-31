@@ -1,0 +1,226 @@
+# Written by judges/judge.py on 2026-12-30. Do not change it by hand.
+operation analysis_weak
+about Small faces, short edges, open borders: the numbers by which a body is checked against limits.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case cube
+why A sound cube: twelve edges of one length and six faces of one size.
+param size 10 10 10
+kind numbers
+cannot openscad OpenSCAD has no faces and no edges to measure
+value opencascade face_count 0 6.0
+value opencascade edge_count 0 12.0
+value opencascade shortest 0 10.0
+value opencascade smallest_area 0 99.99999999999999
+value opencascade narrowest 0 4.999999999999999
+value opencascade free_loops 0 0.0
+value opencascade free_length 0 0.0
+value formula face_count 0 6.0
+value formula edge_count 0 12.0
+value formula shortest 0 10.0
+value formula smallest_area 0 100.0
+value formula narrowest 0 5.0
+value formula free_loops 0 0.0
+value formula free_length 0 0.0
+end
+case plate_with_thin_step
+why A step of 0.009 mm along a whole edge leaves a face that narrow.
+param size 10 10 10
+param cut 12 1 6
+param at -1 9.991 5
+kind numbers
+cannot openscad OpenSCAD has no faces and no edges to measure
+value opencascade face_count 0 8.0
+value opencascade edge_count 0 18.0
+value opencascade shortest 0 0.009000000000000341
+value opencascade smallest_area 0 0.0900000000000034
+value opencascade narrowest 0 0.008991907283445238
+value opencascade free_loops 0 0.0
+value opencascade free_length 0 0.0
+end
+case corner_notch
+why A notch of 0.009 mm in a corner leaves nine short edges.
+param size 10 10 10
+param cut 1 1 1
+param at 9.991 9.991 9.991
+kind numbers
+cannot openscad OpenSCAD has no faces and no edges to measure
+value opencascade face_count 0 9.0
+value opencascade edge_count 0 21.0
+value opencascade shortest 0 0.009000000000000341
+value opencascade smallest_area 0 8.100000000000614e-05
+value opencascade narrowest 0 0.0045000000000001705
+value opencascade free_loops 0 0.0
+value opencascade free_length 0 0.0
+end
+case drilled
+why A hole through a plate: two round edges and no seam counted.
+param size 40 30 10
+param r 5
+param at 20 15
+kind numbers
+cannot openscad OpenSCAD has no faces and no edges to measure
+value opencascade face_count 0 7.0
+value opencascade edge_count 0 14.0
+value opencascade shortest 0 10.0
+value opencascade smallest_area 0 299.99999999999994
+value opencascade narrowest 0 7.499999999999998
+value opencascade free_loops 0 0.0
+value opencascade free_length 0 0.0
+value formula face_count 0 7.0
+value formula edge_count 0 14.0
+value formula shortest 0 10.0
+value formula free_loops 0 0.0
+end
+case hole_near_the_side
+why A hole that reaches within 0.009 mm of the side.
+param size 20 20 5
+param r 3
+param at 10 3.009
+kind numbers
+cannot openscad OpenSCAD has no faces and no edges to measure
+value opencascade face_count 0 7.0
+value opencascade edge_count 0 14.0
+value opencascade shortest 0 5.0
+value opencascade smallest_area 0 94.24777960769379
+value opencascade narrowest 0 3.9999999999999996
+value opencascade free_loops 0 0.0
+value opencascade free_length 0 0.0
+end
+case wedge
+why A wedge of 1.9 degrees, a knife edge.
+param xs 0 10 9.9945
+param ys 0 0 0.33155
+param height 5
+kind numbers
+cannot openscad OpenSCAD has no faces and no edges to measure
+value opencascade face_count 0 5.0
+value opencascade edge_count 0 9.0
+value opencascade shortest 0 0.33159561592397446
+value opencascade smallest_area 0 1.6577499999999998
+value opencascade narrowest 0 0.1630713311548253
+value opencascade free_loops 0 0.0
+value opencascade free_length 0 0.0
+end
+case sliver_bar
+why A bar of 100 by 0.05 by 5: faces a thousand times as long as wide.
+param xs 0 100 100 0
+param ys 0 0 0.05 0.05
+param height 5
+kind numbers
+cannot openscad OpenSCAD has no faces and no edges to measure
+value opencascade face_count 0 6.0
+value opencascade edge_count 0 12.0
+value opencascade shortest 0 0.05
+value opencascade smallest_area 0 0.25
+value opencascade narrowest 0 0.04950495049504951
+value opencascade free_loops 0 0.0
+value opencascade free_length 0 0.0
+value formula face_count 0 6.0
+value formula edge_count 0 12.0
+value formula shortest 0 0.05
+value formula smallest_area 0 0.25
+end
+case corner_shape
+why An L shape with a hollow edge.
+param xs 0 10 10 4 4 0
+param ys 0 0 4 4 10 10
+param height 3
+kind numbers
+cannot openscad OpenSCAD has no faces and no edges to measure
+value opencascade face_count 0 8.0
+value opencascade edge_count 0 18.0
+value opencascade shortest 0 3.0
+value opencascade smallest_area 0 12.0
+value opencascade narrowest 0 1.7142857142857142
+value opencascade free_loops 0 0.0
+value opencascade free_length 0 0.0
+end
+case torus
+why A ring has one face, no edge and nothing that is narrow.
+param ring 10
+param tube 3
+kind numbers
+cannot openscad OpenSCAD has no faces and no edges to measure
+value opencascade face_count 0 1.0
+value opencascade edge_count 0 0.0
+value opencascade shortest 0 0.0
+value opencascade smallest_area 0 1184.352528130723
+value opencascade narrowest 0 0.0
+value opencascade free_loops 0 0.0
+value opencascade free_length 0 0.0
+value formula face_count 0 1.0
+value formula edge_count 0 0.0
+value formula smallest_area 0 1184.352528130723
+end
+case frustum
+why A cut cone: two round edges of different length.
+param r 5
+param top 2
+param height 8
+kind numbers
+cannot openscad OpenSCAD has no faces and no edges to measure
+value opencascade face_count 0 3.0
+value opencascade edge_count 0 2.0
+value opencascade shortest 0 12.566370614359172
+value opencascade smallest_area 0 12.566370614359167
+value opencascade narrowest 0 1.9999999999999991
+value opencascade free_loops 0 0.0
+value opencascade free_length 0 0.0
+value formula face_count 0 3.0
+value formula edge_count 0 2.0
+value formula shortest 0 12.566370614359172
+end
+case open_box
+why A box without its top has one free border of four edges.
+param size 30 20 10
+kind numbers
+cannot openscad OpenSCAD has no faces and no edges to measure
+value opencascade face_count 0 5.0
+value opencascade edge_count 0 12.0
+value opencascade shortest 0 10.0
+value opencascade smallest_area 0 199.99999999999997
+value opencascade narrowest 0 6.666666666666666
+value opencascade free_loops 0 1.0
+value opencascade free_length 0 100.0
+value formula face_count 0 5.0
+value formula edge_count 0 12.0
+value formula free_loops 0 1.0
+value formula free_length 0 100.0
+end
+case open_tube
+why The side of a cylinder has two free circles.
+param r 4
+param height 9
+kind numbers
+cannot openscad OpenSCAD has no faces and no edges to measure
+value opencascade face_count 0 1.0
+value opencascade edge_count 0 2.0
+value opencascade shortest 0 25.132741228718345
+value opencascade smallest_area 0 226.1946710584651
+value opencascade narrowest 0 9.0
+value opencascade free_loops 0 2.0
+value opencascade free_length 0 50.26548245743669
+value formula face_count 0 1.0
+value formula edge_count 0 2.0
+value formula free_loops 0 2.0
+value formula free_length 0 50.26548245743669
+end
+case far_and_small
+why A cube of 0.02 mm far from the origin.
+param size 0.02 0.02 0.02
+param at 1000 -2000 3000
+kind numbers
+cannot openscad OpenSCAD has no faces and no edges to measure
+value opencascade face_count 0 6.0
+value opencascade edge_count 0 12.0
+value opencascade shortest 0 0.02
+value opencascade smallest_area 0 0.00039999999999963616
+value opencascade narrowest 0 0.009999999999990903
+value opencascade free_loops 0 0.0
+value opencascade free_length 0 0.0
+value formula face_count 0 6.0
+value formula edge_count 0 12.0
+value formula shortest 0 0.02
+value formula narrowest 0 0.01
+end

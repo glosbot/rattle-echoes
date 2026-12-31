@@ -1,0 +1,464 @@
+# Written by judges/judge.py on 2026-12-30. Do not change it by hand.
+operation measure_smallest
+about The smallest box in any direction, the smallest ball and cylinder around a body, and the box along any axes.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case box_turned
+why A turned box is its own smallest box.
+param body box
+param size 30 20 5
+param shift 3 -4 7
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade volume 0 3000.0000000000045
+value opencascade a 0 30.0
+value opencascade b 0 20.000000000000007
+value opencascade c 0 5.000000000000005
+value formula volume 0 3000.0
+value formula a 0 30.0
+value formula b 0 20.0
+value formula c 0 5.0
+end
+case box_far
+why The same far from the origin.
+param body box
+param size 20 10 5
+param shift 100000.0 -100000.0 50000.0
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade volume 0 1000.0000000014552
+value opencascade a 0 20.0
+value opencascade b 0 10.000000000014552
+value opencascade c 0 5.0
+value formula volume 0 1000.0
+value formula a 0 20.0
+value formula b 0 10.0
+value formula c 0 5.0
+end
+case box_needle
+why A needle: tiny sides beside a long one.
+param body box
+param size 100 0.01 0.01
+param shift 3 -4 7
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade volume 0 0.010000000000017337
+value opencascade a 0 100.0
+value opencascade b 0 0.010000000000008669
+value opencascade c 0 0.010000000000008669
+value formula volume 0 0.01
+value formula a 0 100.0
+value formula b 0 0.01
+value formula c 0 0.01
+end
+case box_tiny
+why A box of hundredths of a millimetre.
+param body box
+param size 0.04 0.02 0.01
+param shift 3 -4 7
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade volume 0 8.000000000000554e-06
+value opencascade a 0 0.040000000000000924
+value opencascade b 0 0.020000000000000462
+value opencascade c 0 0.010000000000000231
+value formula volume 0 8.000000000000001e-06
+value formula a 0 0.04
+value formula b 0 0.02
+value formula c 0 0.01
+end
+case tetrahedron
+why A regular tetrahedron lies in a cube of side a / sqrt 2: no face of it is flush.
+param body tetrahedron
+param size 10
+param shift 3 -4 7
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade volume 0 353.55339059327423
+value opencascade a 0 7.07106781186548
+value opencascade b 0 7.071067811865477
+value opencascade c 0 7.071067811865477
+value formula volume 0 353.55339059327366
+value formula a 0 7.071067811865475
+value formula b 0 7.071067811865475
+value formula c 0 7.071067811865475
+end
+case octahedron
+why A regular octahedron lies in a cube of side 2 sqrt 2 a / 3, its corners on the faces.
+param body octahedron
+param size 12
+param shift 3 -4 7
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade volume 0 1448.1546878700503
+value opencascade a 0 11.313708498984763
+value opencascade b 0 11.313708498984763
+value opencascade c 0 11.313708498984763
+value formula volume 0 1448.1546878700497
+value formula a 0 11.313708498984761
+value formula b 0 11.313708498984761
+value formula c 0 11.313708498984761
+end
+case pentagon
+why The smallest rectangle around a regular pentagon is flush with a side.
+param body prism
+param size 5 10 40
+param shift 3 -4 7
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade volume 0 13763.819204711743
+value opencascade a 0 40.00000000000001
+value opencascade b 0 19.021130325903073
+value opencascade c 0 18.09016994374948
+value formula volume 0 13763.819204711734
+value formula a 0 40.0
+value formula b 0 19.02113032590307
+value formula c 0 18.090169943749473
+end
+case hexagon
+why Around a hexagon it is 2 R by sqrt 3 R.
+param body prism
+param size 6 10 40
+param shift 3 -4 7
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade volume 0 13856.40646055103
+value opencascade a 0 40.00000000000001
+value opencascade b 0 20.000000000000007
+value opencascade c 0 17.320508075688778
+value formula volume 0 13856.406460551018
+value formula a 0 40.0
+value formula b 0 20.0
+value formula c 0 17.32050807568877
+end
+case ball_box
+why Every box around a ball is a cube.
+param body sphere
+param size 7
+param shift 3 -4 7
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade volume 0 2744.0
+value opencascade a 0 14.0
+value opencascade b 0 14.0
+value opencascade c 0 14.0
+value formula volume 0 2744.0
+value formula a 0 14.0
+value formula b 0 14.0
+value formula c 0 14.0
+end
+case cylinder_box
+why A turned cylinder: its axis has to be found.
+param body cylinder
+param size 4 30
+param shift 3 -4 7
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade volume 0 1920.0000000000023
+value opencascade a 0 30.000000000000007
+value opencascade b 0 8.000000000000007
+value opencascade c 0 8.0
+value formula volume 0 1920.0
+value formula a 0 30.0
+value formula b 0 8.0
+value formula c 0 8.0
+end
+case torus_box
+why A ring: its axis has to be found.
+param body torus
+param size 20 3
+param shift 3 -4 7
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade volume 0 12696.000533600069
+value opencascade a 0 46.00000020000002
+value opencascade b 0 46.00000020000002
+value opencascade c 0 6.000000200000026
+value formula volume 0 12696.0
+value formula a 0 46.0
+value formula b 0 46.0
+value formula c 0 6.0
+end
+case capsule_box
+why Three bodies, a cylinder and two balls, as one.
+param body capsule
+param size 3 20
+param shift 3 -4 7
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade volume 0 936.0000000000007
+value opencascade a 0 26.0
+value opencascade b 0 6.0000000000000036
+value opencascade c 0 6.000000000000001
+value formula volume 0 936.0
+value formula a 0 26.0
+value formula b 0 6.0
+value formula c 0 6.0
+end
+case flat_box_refused
+why A box without a side is none.
+param body box
+param size 0 1 1
+param shift 0 0 0
+kind refused
+refused Standard_DomainError
+end
+case ball_of_box
+why Half the diagonal.
+param body box
+param size 30 20 5
+param shift 3 -4 7
+param middle 0 0 0
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade radius 0 18.200274723201296
+value formula radius 0 18.200274723201296
+end
+case ball_of_tetrahedron
+why a sqrt(3/8).
+param body tetrahedron
+param size 10
+param shift 3 -4 7
+param middle 0 0 2.041241452319315
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade radius 0 6.123724356957945
+value formula radius 0 6.123724356957945
+end
+case ball_of_ball
+why A ball is its own.
+param body sphere
+param size 7
+param shift 3 -4 7
+param middle 0 0 0
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade radius 0 7.0
+value formula radius 0 7.0
+end
+case ball_of_cylinder
+why Through both rims.
+param body cylinder
+param size 4 30
+param shift 3 -4 7
+param middle 0 0 0
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade radius 0 15.524174696260024
+value formula radius 0 15.524174696260024
+end
+case ball_of_torus
+why R + r.
+param body torus
+param size 20 3
+param shift 3 -4 7
+param middle 0 0 0
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade radius 0 23.0
+value formula radius 0 23.0
+end
+case ball_of_tall_cone
+why Through the tip and the rim.
+param body cone
+param size 6 10
+param shift 3 -4 7
+param middle 0 0 3.2
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade radius 0 6.8
+value formula radius 0 6.8
+end
+case ball_of_low_cone
+why That of the base.
+param body cone
+param size 10 2
+param shift 3 -4 7
+param middle 0 0 0
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade radius 0 10.0
+value formula radius 0 10.0
+end
+case ball_of_two
+why Two balls far apart.
+param body balls
+param size 3 5 30 40
+param shift 3 -4 7
+param middle 15.6 20.8 0
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade radius 0 29.0
+value formula radius 0 29.0
+end
+case rod_of_cylinder
+why A cylinder is its own smallest one.
+param body cylinder
+param size 4 30
+param shift 3 -4 7
+param least volume
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade radius 0 4.0
+value opencascade height 0 30.0
+value formula radius 0 4.0
+value formula height 0 30.0
+end
+case rod_thinnest
+why Its thinnest bar too.
+param body cylinder
+param size 4 30
+param shift 3 -4 7
+param least radius
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade radius 0 4.0
+value opencascade height 0 30.0
+value formula radius 0 4.0
+value formula height 0 30.0
+end
+case rod_of_box
+why Along the longest side of the box.
+param body box
+param size 40 6 4
+param shift 3 -4 7
+param least volume
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade radius 0 3.605551275463989
+value opencascade height 0 40.0
+value formula radius 0 3.605551275463989
+value formula height 0 40.0
+end
+case rod_of_torus
+why R + r around, 2 r high.
+param body torus
+param size 20 3
+param shift 3 -4 7
+param least volume
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade radius 0 23.0
+value opencascade height 0 6.0
+value formula radius 0 23.0
+value formula height 0 6.0
+end
+case rod_of_capsule
+why Along the capsule.
+param body capsule
+param size 3 20
+param shift 3 -4 7
+param least volume
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade radius 0 3.0
+value opencascade height 0 26.0
+value formula radius 0 3.0
+value formula height 0 26.0
+end
+case rod_of_hexagon
+why The circle through the corners.
+param body prism
+param size 6 10 40
+param shift 3 -4 7
+param least volume
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade radius 0 10.0
+value opencascade height 0 40.0
+value formula radius 0 10.0
+value formula height 0 40.0
+end
+case rod_of_ball
+why Any axis: 2 r high.
+param body sphere
+param size 7
+param shift 3 -4 7
+param least volume
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade radius 0 7.0
+value opencascade height 0 14.0
+value formula radius 0 7.0
+value formula height 0 14.0
+end
+case along_cylinder
+why A cylinder in a slanted frame.
+param body cylinder
+param size 4 30
+param shift 3 -4 7
+param axis 0.5773502691896258 0.5773502691896258 0.5773502691896258
+param xaxis 0.8164965809277258 -0.40824829046386313 -0.40824829046386313
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade low_x 0 -9.441057453936342
+value opencascade low_y 0 -14.984898198346794
+value opencascade low_z 0 -14.126916776095298
+value opencascade high_x 0 14.3400369395027
+value opencascade high_y 0 0.8427625746158438
+value opencascade high_z 0 14.1269167760953
+end
+case along_cone
+why A cone: the tip and the rim.
+param body cone
+param size 6 10
+param shift 3 -4 7
+param axis 0.25916052767440806 -0.4319342127906801 0.8638684255813602
+param xaxis 0.9658342616078197 0.11590011139293839 -0.23180022278587678
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade low_x 0 -5.6873564192251775
+value opencascade low_y 0 -3.893537572698296
+value opencascade low_z 0 0.5701386742998071
+value opencascade high_x 0 6.305490346654181
+value opencascade high_y 0 6.408427760034826
+value opencascade high_z 0 12.560661394536863
+end
+case along_torus
+why A ring in a slanted frame.
+param body torus
+param size 20 3
+param shift 3 -4 7
+param axis 0.2672612419124244 0.5345224838248488 0.8017837257372732
+param xaxis 0.9636241116594316 -0.14824986333222026 -0.22237479499833038
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade low_x 0 -20.3837996096013
+value opencascade low_y 0 -28.0274513851422
+value opencascade low_z 0 -12.937399752905492
+value opencascade high_x 0 24.238296056239022
+value opencascade high_y 0 13.60524628328624
+value opencascade high_z 0 14.006444720555189
+end
+case along_capsule
+why Three bodies together.
+param body capsule
+param size 3 20
+param shift 3 -4 7
+param axis -0.9128709291752768 0.3651483716701107 0.18257418583505536
+param xaxis 0.40824829046386324 0.8164965809277259 0.40824829046386296
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade low_x 0 -14.471459548168443
+value opencascade low_y 0 -9.734241450961512
+value opencascade low_z 0 -10.573536554893938
+value opencascade high_x 0 9.572480062602086
+value opencascade high_y 0 -2.7877392230373106
+value opencascade high_z 0 4.000865864831943
+end
+case along_box
+why A box along other axes than its own.
+param body box
+param size 30 20 5
+param shift 3 -4 7
+param axis 0.09759000729485331 0.19518001458970663 0.9759000729485331
+param xaxis 0.9952267030562386 -0.019138975058773815 -0.09569487529386908
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade low_x 0 -9.963795717164695
+value opencascade low_y 0 -18.350729816578593
+value opencascade low_z 0 -11.318591977513144
+value opencascade high_x 0 13.40881122774398
+value opencascade high_y 0 5.014832627182082
+value opencascade high_z 0 17.17399241520434
+end

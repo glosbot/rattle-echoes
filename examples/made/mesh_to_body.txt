@@ -1,0 +1,51 @@
+OK    mesh_to_body_pivot | Mesh from the file | result surface, 0.000000 mm3, 15372.984739 mm2, 1374 faces, 2736 edges
+OK    mesh_to_body_pivot | Sides of the triangles | mark solid, 803.206944 mm3, 14955.917571 mm2, 13896 faces, 9264 edges
+OK    mesh_to_body_pivot | Planes | result surface, 0.000000 mm3, 6330.435058 mm2, 2 faces, 11 edges
+OK    mesh_to_body_pivot | Cylinders | result surface, 0.000000 mm3, 3155.164357 mm2, 7 faces, 14 edges
+OK    mesh_to_body_pivot | Cones | result surface, 0.000000 mm3, 1022.136945 mm2, 5 faces, 10 edges
+OK    mesh_to_body_pivot | Ball | result surface, 0.000000 mm3, 2544.690049 mm2, 1 faces, 1 edges
+OK    mesh_to_body_pivot | Rings | result surface, 0.000000 mm3, 2400.954845 mm2, 2 faces, 4 edges
+OK    mesh_to_body_pivot | Axes found | mark solid, 78.893246 mm3, 454.666997 mm2, 15 faces, 10 edges
+OK    mesh_to_body_pivot | Body, cut open | result solid, 34804.110946 mm3, 9835.345297 mm2, 14 faces, 30 edges
+NOTE  mesh_to_body_pivot | Triangles in the file 3088.000000 
+NOTE  mesh_to_body_pivot | Planes found 2.000000 , expected 2.000000
+NOTE  mesh_to_body_pivot | Cylinders found 7.000000 , expected 7.000000
+NOTE  mesh_to_body_pivot | Cones found 5.000000 , expected 5.000000
+NOTE  mesh_to_body_pivot | Balls found 1.000000 , expected 1.000000
+NOTE  mesh_to_body_pivot | Rounded rings found 2.000000 , expected 2.000000
+NOTE  mesh_to_body_pivot | Faces left flat 0.000000 , expected 0.000000
+NOTE  mesh_to_body_pivot | Volume of the body 69608.221893 mm³, expected 69608.221867
+NOTE  mesh_to_body_pivot | Farthest corner of the file from the body 0.052230 mm
+NOTE  mesh_to_body_pivot | Radius of the ball found 15.000000 mm, expected 15.000000
+OK    mesh_to_body_planter | Mesh from the file | result surface, 0.000000 mm3, 27032.532407 mm2, 26 faces, 42 edges
+OK    mesh_to_body_planter | Sides of the triangles | mark solid, 1694.166521 mm3, 17430.245695 mm2, 5832 faces, 3888 edges
+OK    mesh_to_body_planter | Solid with flat faces | result solid, 367848.899520 mm3, 27032.532407 mm2, 26 faces, 42 edges
+OK    mesh_to_body_planter | Planter | result solid, 231048.247419 mm3, 37085.628898 mm2, 29 faces, 46 edges
+OK    mesh_to_body_planter | Planter, cut open | result solid, 115524.123710 mm3, 21037.798245 mm2, 21 faces, 40 edges
+NOTE  mesh_to_body_planter | Triangles in the file 1296.000000 
+NOTE  mesh_to_body_planter | Faces of the solid 26.000000 , expected 26.000000
+NOTE  mesh_to_body_planter | Volume of the solid 367848.899520 mm³, expected 367848.899520
+NOTE  mesh_to_body_planter | Volume that the triangles enclose 367848.899520 mm³, expected 367848.899520
+NOTE  mesh_to_body_planter | Volume of the planter 231048.247419 mm³, expected 231048.247419
+OK    mesh_to_body_grip | Mesh from the file | result surface, 0.000000 mm3, 13969.446269 mm2, 2254 faces, 3452 edges
+OK    mesh_to_body_grip | Sides of the triangles | mark solid, 507.034085 mm3, 10366.876366 mm2, 10800 faces, 7200 edges
+OK    mesh_to_body_grip | Flat ends | result surface, 0.000000 mm3, 1633.760934 mm2, 2 faces, 4 edges
+OK    mesh_to_body_grip | Bore | result surface, 0.000000 mm3, 3392.920066 mm2, 1 faces, 2 edges
+OK    mesh_to_body_grip | Free surfaces | result surface, 0.000000 mm3, 8973.822286 mm2, 7 faces, 21 edges
+OK    mesh_to_body_grip | Grip, cut open | result solid, 27093.676468 mm3, 8562.068031 mm2, 9 faces, 21 edges
+NOTE  mesh_to_body_grip | Triangles in the file 2400.000000 
+NOTE  mesh_to_body_grip | Planes found 2.000000 , expected 2.000000
+NOTE  mesh_to_body_grip | Cylinders found 1.000000 , expected 1.000000
+NOTE  mesh_to_body_grip | Cones, balls and rings found 0.000000 , expected 0.000000
+NOTE  mesh_to_body_grip | Pieces of free surface 7.000000 
+NOTE  mesh_to_body_grip | Largest angle between two pieces 0.226090 deg
+NOTE  mesh_to_body_grip | Pieces go over into each other within 6 degrees 1.000000 , expected 1.000000
+NOTE  mesh_to_body_grip | Farthest corner of the file from the body 0.009631 mm
+NOTE  mesh_to_body_grip | Volume of the body 58136.363465 mm³
+NOTE  mesh_to_body_grip | Volume of the true grip, as an integral 58118.546622 mm³
+NOTE  mesh_to_body_grip | Volume inside the triangles of the file 58043.649585 mm³
+NOTE  mesh_to_body_grip | Body within 0.05 % of the true volume 1.000000 , expected 1.000000
+STEP  mesh_to_body_grip | Grip, cut open: an edge lies 0.0006 mm beside a face at 47.2599, 8.8069, 12.8571
+EQUAL   mesh_to_body_grip | 1 solids, 27093.669940 mm3, 8562.068092 mm2
+EQUAL   mesh_to_body_pivot | 1 solids, 34804.111912 mm3, 9835.346384 mm2
+EQUAL   mesh_to_body_planter | 3 solids, 714421.270657 mm3, 85155.959549 mm2

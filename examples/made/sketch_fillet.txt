@@ -19,7 +19,7 @@ OK    sketch_fillet_pump_gasket | Screw 4 | result solid, 481.417658 mm3, 434.79
 NOTE  sketch_fillet_pump_gasket | Centre of an arc from the middle, both radii together 37.000000 mm, expected 37.000000
 NOTE  sketch_fillet_pump_gasket | Centre of an arc beside the tab from its line 7.000000 mm, expected 7.000000
 OK    sketch_fillet_serving_board | Board | result solid, 96330.665982 mm3, 22546.051069 mm2, 11 faces, 26 edges
-OK    sketch_fillet_serving_board | Sharp corners cut off | mark solid, 82.494143 mm3, 275.065298 mm2, 24 faces, 16 edges
+OK    sketch_fillet_serving_board | Sharp corners cut off | mark solid, 82.494143 mm3, 275.065299 mm2, 24 faces, 16 edges
 OK    sketch_fillet_serving_board | New arcs | result solid, 161.887191 mm3, 348.907123 mm2, 12 faces, 8 edges
 OK    sketch_fillet_serving_board | Wedge of cheese | result solid, 5568.829596 mm3, 2580.588041 mm2, 11 faces, 15 edges
 OK    sketch_fillet_serving_board | Round cheese | result solid, 6371.149901 mm3, 2042.035225 mm2, 3 faces, 2 edges

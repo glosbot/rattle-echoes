@@ -34,8 +34,9 @@ pub struct Way {
 }
 
 impl Way {
-    /// Parameters at equal steps from `from` to `to` for a row of `count` points.
+    /// Parameters at equal steps from `from` to `to` for a row of `count` points, at most a million.
     pub fn even(count: usize, from: f64, to: f64, ends: Ends) -> Way {
+        let count = count.min(1_000_000);
         let steps = if ends == Ends::Open { count.saturating_sub(1) } else { count };
         let step = (to - from) / steps.max(1) as f64;
         let place = |i: usize| if i > 0 && i == steps { to } else { from + step * i as f64 };
@@ -129,6 +130,9 @@ impl SplineSurface {
         let rises = |(from, to): (f64, f64)| (to - from).is_finite() && from < to;
         if spans.contains(&0) || !rises(u) || !rises(v) {
             return Err("a surface needs a part and a rising range in both directions");
+        }
+        if spans[0].max(spans[1]) > 10_000 || spans[0] * spans[1] > 1_000_000 {
+            return Err("more than a million parts of a surface");
         }
         let (knots_u, knots_v) = (even_knots(u, spans[0]), even_knots(v, spans[1]));
         let middles = |knots: &[f64]| -> Vec<f64> {

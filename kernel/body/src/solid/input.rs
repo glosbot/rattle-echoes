@@ -26,20 +26,26 @@ pub fn sound(mesh: &Mesh) -> Result<(), String> {
     }
 }
 
-/// Is this the table on which the body counts? Every surface that a triangle names must be there, and on one in ten of
-/// them at least, or on one, a triangle must lie with all its corners.
-///
-/// It cannot be asked of all surfaces. The tools of roundings and bevels have ends and sides that name a face beside them
-/// and lean away from it or stand outside of it, by more the larger the tool is; of its five surfaces one may be the only
-/// one that is its own. Spline surfaces are not counted, because to measure them takes as long as an operation. Nor is
-/// the plane of `Frame::WORLD`: tools have it for sides that are no surface of the design.
-pub fn belongs(shapes: &Shapes, mesh: &Mesh) -> Result<(), String> {
+/// Can the numbers of a mesh be followed, those of its surfaces too?
+pub fn leads(shapes: &Shapes, mesh: &Mesh) -> Result<(), String> {
     sound(mesh)?;
+    match mesh.surfaces.iter().find(|&&number| number as usize >= shapes.surfaces.len()) {
+        Some(number) => Err(format!("names surface {number}, which is not there")),
+        None => Ok(()),
+    }
+}
+
+/// Is this the table on which the body counts? Every surface that a triangle names must be there, and on each of them a
+/// triangle must lie with all its corners.
+///
+/// Spline surfaces are not counted, because to measure them takes as long as an operation. Nor is the plane of
+/// `Frame::WORLD`: tools have it for sides that are no surface of the design. A tool with sides that name a face beside
+/// them and lean away from it is asked with `leads` alone.
+pub fn belongs(shapes: &Shapes, mesh: &Mesh) -> Result<(), String> {
+    leads(shapes, mesh)?;
     let mut lies = vec![None; shapes.surfaces.len()];
     for (corners, &number) in mesh.triangles.iter().zip(&mesh.surfaces) {
-        let (Some(surface), Some(lies)) = (shapes.surfaces.get(number as usize), lies.get_mut(number as usize)) else {
-            return Err(format!("names surface {number}, which is not there"));
-        };
+        let (surface, lies) = (&shapes.surfaces[number as usize], &mut lies[number as usize]);
         if *lies != Some(true) {
             let near = |corner: &&u32| beside(surface, mesh.points[**corner as usize]).is_some_and(|off| off <= BESIDE);
             *lies = beside(surface, Vec3::ZERO).map(|_| corners.iter().filter(near).count() == 3);
@@ -47,12 +53,22 @@ pub fn belongs(shapes: &Shapes, mesh: &Mesh) -> Result<(), String> {
     }
     let [on, off] = [true, false].map(|is_on| lies.iter().filter(|lies| **lies == Some(is_on)).count());
     match lies.iter().position(|lies| *lies == Some(false)) {
-        Some(first) if 10 * on < on + off => Err(format!(
+        Some(first) => Err(format!(
             "lies beside {off} of the {} surfaces that it names, first surface {first}: it belongs to another table",
             on + off
         )),
-        _ => Ok(()),
+        None => Ok(()),
     }
+}
+
+/// Does every triangle lie on the surface that it names, as exactly as facets do?
+pub fn rests(surfaces: &[Surface], mesh: &Mesh) -> bool {
+    mesh.triangles.iter().zip(&mesh.surfaces).all(|(corners, &number)| {
+        surfaces.get(number as usize).is_some_and(|surface| {
+            let off = |corner: &u32| surface.nearest(mesh.points[*corner as usize]).distance.abs();
+            corners.iter().all(|corner| off(corner) <= 2.0 * geom::DISTANCE)
+        })
+    })
 }
 
 /// How far a point is from a surface, in millimetres, if it is one that counts.

@@ -7,15 +7,19 @@ mod boss;
 mod box_solid;
 mod coil;
 mod cylinder;
+mod deform;
 mod elliptical;
+mod emboss;
 mod evolved;
 mod extrude;
 mod from_faces;
 mod grille;
 mod half_space;
 mod hole;
+mod hull;
 mod lip;
 mod loft;
+mod minkowski;
 mod mould;
 mod pipe;
 mod polyhedron;
@@ -28,6 +32,7 @@ mod sweep;
 mod sweep_solid;
 mod thread;
 mod torus;
+mod wedge;
 
 use crate::{Group, Operation};
 
@@ -65,6 +70,7 @@ pub(crate) const GROUP: Group = Group {
                 "along any direction, from a plane beside the outline, one or two sides, symmetric",
                 "several areas with holes in one step, areas that touch",
                 "open or closed outline as a surface, up to a face or a chain of faces",
+                "with twist, scale and steps",
             ],
             missing: &[],
             examples: extrude::EXAMPLES,
@@ -124,6 +130,9 @@ pub(crate) const GROUP: Group = Group {
                 "path that touches or crosses itself: say so",
                 "path with corners, cut half way",
                 "outline with holes",
+                "outline that keeps its direction on a tight bend",
+                "corner between an arc and a line",
+                "outline that shrinks or turns, measured quickly",
             ],
             missing: &[],
             examples: sweep::EXAMPLES,
@@ -142,7 +151,14 @@ pub(crate) const GROUP: Group = Group {
             folder: "pipe",
             name: "Pipe",
             about: pipe::ABOUT,
-            built: &["round, square and triangular section, hollow or full, along edges and curves with corners"],
+            built: &[
+                "round, square and triangular section, hollow or full, along edges and curves with corners",
+                "along a smooth closed spline",
+                "along a large helix",
+                "hollow, along many bends",
+                "along conics",
+                "along a curve beside a spline",
+            ],
             missing: &[],
             examples: pipe::EXAMPLES,
         },
@@ -169,11 +185,13 @@ pub(crate) const GROUP: Group = Group {
                 "round tip at a point",
                 "straight (ruled) between all outlines",
                 "corners of the outlines joined by hand",
+                "says when the skin crosses itself between two outlines",
                 "outlines with different numbers of corners",
                 "an edge as the first or last section",
                 "centre line around a corner",
+                "where a loft begins on an outline",
             ],
-            missing: &["says when the skin crosses itself between two outlines"],
+            missing: &[],
             examples: loft::EXAMPLES,
         },
         Operation {
@@ -215,12 +233,13 @@ pub(crate) const GROUP: Group = Group {
             about: thread::ABOUT,
             built: &[
                 "table of sizes: ISO metric, UN, pipe, trapezoid",
+                "shown only by its data",
                 "cut into the body: outside and inside, left and right, with run-out",
                 "ACME, square with one and two starts, buttress, round",
                 "a rod that is all thread, with chamfers",
                 "bolt in its nut with a gap for printing, cut open",
             ],
-            missing: &["shown only by its data"],
+            missing: &[],
             examples: thread::EXAMPLES,
         },
         Operation {
@@ -241,10 +260,10 @@ pub(crate) const GROUP: Group = Group {
             id: "emboss",
             folder: "emboss",
             name: "Emboss and engrave on a face",
-            about: "",
-            built: &[],
-            missing: &["on a flat face, raised or sunk", "wrapped around a cylinder or a cone", "on a free face"],
-            examples: &[],
+            about: emboss::ABOUT,
+            built: &["on a flat face, raised or sunk", "wrapped around a cylinder or a cone", "on a free face"],
+            missing: &[],
+            examples: emboss::EXAMPLES,
         },
         Operation {
             id: "boss",
@@ -268,18 +287,22 @@ pub(crate) const GROUP: Group = Group {
             id: "wedge",
             folder: "wedge",
             name: "Wedge",
-            about: "",
-            built: &[],
-            missing: &["box whose upper end is smaller or shifted"],
-            examples: &[],
+            about: wedge::ABOUT,
+            built: &[
+                "box whose upper end is smaller or shifted",
+                "upper end turned against the lower one",
+                "regular prism or pyramid",
+            ],
+            missing: &[],
+            examples: wedge::EXAMPLES,
         },
         Operation {
             id: "cylinder",
             folder: "cylinder",
             name: "Cylinder and cone",
             about: cylinder::ABOUT,
-            built: &["cylinder", "cone, with or without a tip"],
-            missing: &["only a slice of it by an angle"],
+            built: &["cylinder", "cone, with or without a tip", "only a slice of it by an angle"],
+            missing: &[],
             examples: cylinder::EXAMPLES,
         },
         Operation {
@@ -287,8 +310,8 @@ pub(crate) const GROUP: Group = Group {
             folder: "sphere",
             name: "Ball",
             about: sphere::ABOUT,
-            built: &["whole"],
-            missing: &["a slice or a zone of it"],
+            built: &["whole", "a slice or a zone of it"],
+            missing: &[],
             examples: sphere::EXAMPLES,
         },
         Operation {
@@ -296,8 +319,8 @@ pub(crate) const GROUP: Group = Group {
             folder: "torus",
             name: "Ring",
             about: torus::ABOUT,
-            built: &["whole"],
-            missing: &["a slice of it"],
+            built: &["whole", "a slice of it", "a part of its tube"],
+            missing: &[],
             examples: torus::EXAMPLES,
         },
         Operation {
@@ -305,8 +328,8 @@ pub(crate) const GROUP: Group = Group {
             folder: "elliptical",
             name: "Elliptical cylinder and cone",
             about: elliptical::ABOUT,
-            built: &["elliptical cylinder"],
-            missing: &["elliptical cone"],
+            built: &["elliptical cylinder", "elliptical cone"],
+            missing: &[],
             examples: elliptical::EXAMPLES,
         },
         Operation {
@@ -314,8 +337,8 @@ pub(crate) const GROUP: Group = Group {
             folder: "half_space",
             name: "Half space",
             about: half_space::ABOUT,
-            built: &["as a knife that divides a body"],
-            missing: &["as a body of its own in a cut"],
+            built: &["as a knife that divides a body", "as a body of its own in a cut"],
+            missing: &[],
             examples: half_space::EXAMPLES,
         },
         Operation {
@@ -323,7 +346,7 @@ pub(crate) const GROUP: Group = Group {
             folder: "polyhedron",
             name: "Body from flat faces",
             about: polyhedron::ABOUT,
-            built: &["corners and faces given"],
+            built: &["corners and faces given", "from a table of heights", "from the grey values of a picture"],
             missing: &[],
             examples: polyhedron::EXAMPLES,
         },
@@ -337,30 +360,32 @@ pub(crate) const GROUP: Group = Group {
                 "from single faces with outlines, sewn within a limit",
                 "faces whose borders are divided differently: a circle beside two halves of one",
                 "several shells from one heap of faces, with cavities",
+                "a face over almost all of a sphere, a face around both tips of a surface",
+                "smooth surface through a table of heights",
             ],
-            missing: &["a face over almost all of a sphere, a face around both tips of a surface"],
+            missing: &[],
             examples: from_faces::EXAMPLES,
         },
         Operation {
             id: "hull",
             folder: "hull",
             name: "Convex hull",
-            about: "",
-            built: &[],
-            missing: &[
+            about: hull::ABOUT,
+            built: &[
                 "of points and of flat-faced bodies, exact",
                 "of round bodies (balls, cylinders), with exact round faces",
             ],
-            examples: &[],
+            missing: &[],
+            examples: hull::EXAMPLES,
         },
         Operation {
             id: "minkowski",
             folder: "minkowski",
             name: "Minkowski sum",
-            about: "",
-            built: &[],
-            missing: &["of two flat-faced bodies", "of a body with a ball (same as an offset with round edges)"],
-            examples: &[],
+            about: minkowski::ABOUT,
+            built: &["of two flat-faced bodies", "of a body with a ball (same as an offset with round edges)"],
+            missing: &[],
+            examples: minkowski::EXAMPLES,
         },
         Operation {
             id: "evolved",
@@ -426,6 +451,22 @@ pub(crate) const GROUP: Group = Group {
             ],
             missing: &[],
             examples: grille::EXAMPLES,
+        },
+        Operation {
+            id: "deform",
+            folder: "deform",
+            name: "Change the shape of a body",
+            about: deform::ABOUT,
+            built: &[
+                "bend around an axis",
+                "twist",
+                "taper",
+                "stretch a middle part",
+                "move with a net of control points",
+                "lay a flat relief around a face",
+            ],
+            missing: &[],
+            examples: deform::EXAMPLES,
         },
     ],
 };

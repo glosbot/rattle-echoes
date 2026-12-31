@@ -14,11 +14,11 @@ OK    extend_toboggan | Slats as they were | before surface, 0.000000 mm3, 17963
 OK    extend_toboggan | Curled: slats | result solid, 1437111.473694 mm3, 422997.513161 mm2, 40 faces, 90 edges
 OK    extend_toboggan | Curled: added front | result solid, 288000.000000 mm3, 87840.000000 mm2, 30 faces, 60 edges
 OK    extend_toboggan | Curled: cross bars | result solid, 293148.293692 mm3, 67179.817304 mm2, 12 faces, 8 edges
-OK    extend_toboggan | Curled: rope | result solid, 30230.247230 mm3, 17428.367866 mm2, 6 faces, 4 edges
+OK    extend_toboggan | Curled: rope | result solid, 30230.247216 mm3, 17428.367913 mm2, 6 faces, 4 edges
 OK    extend_toboggan | Upright: slats | result solid, 1437111.473694 mm3, 422997.513161 mm2, 40 faces, 90 edges
 OK    extend_toboggan | Upright: added front | result solid, 288000.000000 mm3, 87840.000000 mm2, 30 faces, 60 edges
 OK    extend_toboggan | Upright: cross bars | result solid, 293148.293692 mm3, 67179.817304 mm2, 12 faces, 8 edges
-OK    extend_toboggan | Upright: rope | result solid, 30230.247230 mm3, 17428.367866 mm2, 6 faces, 4 edges
+OK    extend_toboggan | Upright: rope | result solid, 30230.247216 mm3, 17428.367913 mm2, 6 faces, 4 edges
 NOTE  extend_toboggan | Curled: area of the longer slats 215638.934212 mm², expected 215638.934212
 NOTE  extend_toboggan | Curled: wood in the slats 1725111.473694 mm³, expected 1725111.473694
 NOTE  extend_toboggan | Upright: area of the longer slats 215638.934212 mm², expected 215638.934212
@@ -32,6 +32,16 @@ OK    extend_mould_parting | Added margin | result surface, 0.000000 mm3, 15054.
 OK    extend_mould_parting | Upper half | result solid, 501123.983388 mm3, 56791.891983 mm2, 17 faces, 28 edges
 NOTE  extend_mould_parting | Area of the larger surface 25250.232795 mm², expected 25250.232795
 NOTE  extend_mould_parting | Volume of the lower half 667068.367486 mm³, expected 667068.367486
+OK    extend_tank_chute | Tank | result solid, 3015928.947446 mm3, 115610.609652 mm2, 3 faces, 2 edges
+OK    extend_tank_chute | Stub of the chute | before surface, 0.000000 mm3, 4060.000000 mm2, 3 faces, 10 edges
+OK    extend_tank_chute | Stub of the duct | before surface, 0.000000 mm3, 3520.000000 mm2, 4 faces, 12 edges
+OK    extend_tank_chute | Roof | result solid, 117000.000000 mm3, 42360.000000 mm2, 6 faces, 12 edges
+OK    extend_tank_chute | Chute | result surface, 0.000000 mm3, 16475.026579 mm2, 3 faces, 10 edges
+OK    extend_tank_chute | Duct | result surface, 0.000000 mm3, 24657.715394 mm2, 4 faces, 12 edges
+OK    extend_tank_chute | Where the stubs ended | mark solid, 2064.026373 mm3, 2850.995333 mm2, 21 faces, 14 edges
+NOTE  extend_tank_chute | Area of the chute 16475.026579 mm², expected 16475.026579
+NOTE  extend_tank_chute | Area of the duct 24657.715394 mm², expected 24657.715394
 EQUAL   extend_mould_parting | 2 solids, 1170404.036838 mm3, 110528.496534 mm2
-EQUAL   extend_pendant_lamps | 10 solids, 215808.618088 mm3, 49540.433115 mm2
+EQUAL   extend_pendant_lamps | 10 solids, 215808.622187 mm3, 49540.433746 mm2
+EQUAL   extend_tank_chute | 2 solids, 3132928.947446 mm3, 157970.609652 mm2
 EQUAL   extend_toboggan | 32 solids, 4096980.029222 mm3, 1190891.396760 mm2

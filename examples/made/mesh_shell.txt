@@ -1,0 +1,43 @@
+OK    mesh_shell_mouse | Solid mouse | before solid, 147871.183923 mm3, 15463.587321 mm2, 1280 faces, 1920 edges
+OK    mesh_shell_mouse | Mouse shell | result solid, 28529.296115 mm3, 28720.910747 mm2, 2582 faces, 3972 edges
+OK    mesh_shell_mouse | Wheel | result solid, 1761.004783 mm3, 897.855429 mm2, 26 faces, 72 edges
+OK    mesh_shell_mouse | Axle | result solid, 103.322273 mm3, 181.251575 mm2, 3 faces, 2 edges
+OK    mesh_shell_mouse | Cable | result solid, 1212.549256 mm3, 1132.728122 mm2, 4 faces, 3 edges
+OK    mesh_shell_mouse | Section of the wall | result surface, 0.000000 mm3, 436.652074 mm2, 2 faces, 96 edges
+OK    mesh_shell_mouse | Cut open | result surface, 0.000000 mm3, 14360.455374 mm2, 1323 faces, 2084 edges
+NOTE  mesh_shell_mouse | Thinnest place of the wall 1.973755 mm
+NOTE  mesh_shell_mouse | Thickest place of the wall 2.036818 mm
+NOTE  mesh_shell_mouse | Hollows 1.000000 
+NOTE  mesh_shell_mouse | Weight solid 183.360268 g
+NOTE  mesh_shell_mouse | Weight saved 147.308608 g
+NOTE  mesh_shell_mouse | Outer skin is the mouse as it was 147871.183923 mm³, expected 147871.183923
+OK    mesh_shell_case | Flask alone | before solid, 110812.617777 mm3, 13973.248406 mm2, 102 faces, 220 edges
+OK    mesh_shell_case | Lower half | result surface, 0.000000 mm3, 17356.110944 mm2, 246 faces, 532 edges
+OK    mesh_shell_case | Section, lower | result surface, 0.000000 mm3, 1824.776962 mm2, 1 faces, 48 edges
+OK    mesh_shell_case | Flask | result solid, 110812.617777 mm3, 13973.248406 mm2, 102 faces, 220 edges
+OK    mesh_shell_case | Upper half | result surface, 0.000000 mm3, 17356.110944 mm2, 246 faces, 532 edges
+OK    mesh_shell_case | Section, upper | result surface, 0.000000 mm3, 1824.776962 mm2, 1 faces, 48 edges
+NOTE  mesh_shell_case | Thinnest place of the foam 5.907457 mm
+NOTE  mesh_shell_case | Farthest place of the outer skin 6.237731 mm
+NOTE  mesh_shell_case | Volume of the flask 110812.617777 mm³
+NOTE  mesh_shell_case | Foam 103578.767524 mm³
+NOTE  mesh_shell_case | Both halves 103578.767524 mm³, expected 103578.767524
+OK    mesh_shell_shade | Sheet without thickness | result surface, 0.000000 mm3, 17051.328805 mm2, 160 faces, 360 edges
+OK    mesh_shell_shade | Foot | result solid, 22778.225758 mm3, 8223.702655 mm2, 98 faces, 224 edges
+OK    mesh_shell_shade | Stem | result solid, 2336.088297 mm3, 1839.465331 mm2, 3 faces, 2 edges
+OK    mesh_shell_shade | Bulb | result solid, 6993.293207 mm3, 1775.498198 mm2, 320 faces, 480 edges
+OK    mesh_shell_shade | Spoke 1 | result solid, 91.620204 mm3, 189.523594 mm2, 3 faces, 2 edges
+OK    mesh_shell_shade | Spoke 2 | result solid, 82.350536 mm3, 170.984258 mm2, 3 faces, 2 edges
+OK    mesh_shell_shade | Spoke 3 | result solid, 82.350536 mm3, 170.984258 mm2, 3 faces, 2 edges
+OK    mesh_shell_shade | Lampshade | result solid, 25576.540637 mm3, 34916.055062 mm2, 1120 faces, 1760 edges
+OK    mesh_shell_shade | Section of the plate | result surface, 0.000000 mm3, 219.522349 mm2, 2 faces, 20 edges
+OK    mesh_shell_shade | Half of the plate | result surface, 0.000000 mm3, 17458.027531 mm2, 560 faces, 892 edges
+NOTE  mesh_shell_shade | Least distance of the skin outside 0.749722 mm
+NOTE  mesh_shell_shade | Largest distance of the skin outside 0.843453 mm
+NOTE  mesh_shell_shade | Least distance of the skin inside 0.749569 mm
+NOTE  mesh_shell_shade | Largest distance of the skin inside 0.798991 mm
+NOTE  mesh_shell_shade | Volume of the plate 25576.540637 mm³
+NOTE  mesh_shell_shade | Area of the sheet times the thickness 25576.993207 mm³
+EQUAL   mesh_shell_case | 1 solids, 110812.617777 mm3, 13973.248406 mm2
+EQUAL   mesh_shell_mouse | 4 solids, 31606.172427 mm3, 30932.745874 mm2
+EQUAL   mesh_shell_shade | 7 solids, 57940.469176 mm3, 47286.213355 mm2

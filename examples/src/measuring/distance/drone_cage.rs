@@ -10,7 +10,7 @@ use echoes_kernel::{
     Axis, Body, Error, Frame, Matrix, Result, Shapes, Vec3,
     curve::{Curve, Segment},
     join,
-    measures::{Quantity, Thing},
+    measures::{Quantity, Thing, farthest},
     moved,
     solid::{Revolve, revolve, sphere, torus},
     turn,
@@ -22,10 +22,11 @@ pub(super) const EXAMPLE: Example = Example {
     name: "Drone in a cage of wire",
     about: "A small drone flies inside a ball of wires, so that its rotors hurt nobody. The discs are the room in \
             which the blades turn. The operation measures from every disc, a body, to the middle line of every wire, an edge, and gives the smallest distance \
-            and its two places. The thick orange bar connects them; that rotor is yellow and that wire red.",
+            and its two places. The thick orange bar connects them; that rotor is yellow and that wire red. The largest \
+            distance can be asked as well: the thin blue bar goes from the far rim of one rotor to that of the opposite one.",
     look_at: "Push the drone to the side or turn it, and the bar jumps to the pair that is nearest then. Larger rotors \
               make the gap smaller.",
-    variants: &["between bodies, faces, edges, points"],
+    variants: &["between bodies, faces, edges, points", "the largest distance between two things"],
     settings: &[
         Setting::length("aside", "Drone pushed to the front", 10.0, 0.0, 14.0),
         Setting::angle("turned", "Drone turned by", 20.0, 0.0, 90.0),
@@ -116,7 +117,18 @@ fn build(stage: &mut Stage, values: &Values) -> Result<()> {
     }
     stage.mark("Smallest distance", together(&bar)?)?;
 
+    stage.step(
+        "Ask for the largest distance",
+        "Two opposite discs: from rim to rim, from the top of one to the bottom of the other.",
+    );
+    let (first, third) = (Known::new(&stage.shapes, &discs[0])?, Known::new(&stage.shapes, &discs[2])?);
+    let wide = farthest(&first.whole(&stage.shapes), &third.whole(&stage.shapes), &Matrix::IDENTITY)?;
+    let expected = (2.0 * (ARM + rotor)).hypot(DISC);
+    stage.proof("Largest distance between two opposite rotors", wide.distance, "mm", expected);
+    let bar = rod(&mut stage.shapes, wide.points[0], wide.points[1], 1.0)?;
+
     stage.step("Colours", "The nearest rotor is yellow and the nearest wire red.");
+    stage.show("Largest distance", Look::Blue, bar)?;
     stage.show("Nearest rotor", Look::Yellow, discs.remove(pair[0]))?;
     stage.show("Nearest wire", Look::Red, cage.remove(pair[1]))?;
     let rings = cage.split_off(if pair[1] < upright { upright - 1 } else { upright });

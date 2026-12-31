@@ -23,6 +23,8 @@ pub enum Pairing {
 /// The curves may touch or have a common end, where the surface then has a tip. When the second runs against the first,
 /// the lines cross each other; `facing` turns it. Refused: two equal curves.
 pub fn ruled(one: &Segment, two: &Segment, pairing: Pairing) -> Result<SplineSurface> {
+    one.check().map_err(refused)?;
+    two.check().map_err(refused)?;
     let curves = match pairing {
         Pairing::Parameter => [one.to_spline(), two.to_spline()],
         Pairing::Length(within) => [even_speed(one, within)?, even_speed(two, within)?],
@@ -33,6 +35,7 @@ pub fn ruled(one: &Segment, two: &Segment, pairing: Pairing) -> Result<SplineSur
 /// The surface of straight lines from a curve to a point: a cone over any curve. u runs along the curve, v from 0 there
 /// to 1 in the point.
 pub fn ruled_to_point(curve: &Segment, tip: Vec3) -> Result<SplineSurface> {
+    curve.check().map_err(refused)?;
     let base = curve.to_spline();
     let point = Spline { points: vec![tip; base.points.len()], ..base.clone() };
     SplineSurface::through(&[base, point], true, None, None).map_err(refused)

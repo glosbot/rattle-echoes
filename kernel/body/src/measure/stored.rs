@@ -15,9 +15,18 @@ use num::Vec3;
 /// A line that meets a surface or another line with a smaller slope than this has no certain place there.
 const STEEP: f64 = 0.01;
 
+/// As `meeting`, first with the curves that go through the point alone. Those of another body can lie a hair beside.
+pub(super) fn meeting_near(curves: &[&Curve], grounds: &[&Ground], place: Vec3, next: &[Vec3]) -> Option<Vec3> {
+    let through = |curve: &&Curve| (curve.point(curve.nearest(place)) - place).length() <= SAME;
+    let own: Vec<&Curve> = curves.iter().copied().filter(through).collect();
+    let first = if own.len() < curves.len() { meeting(&own, grounds, place, next) } else { None };
+    first.or_else(|| meeting(curves, grounds, place, next))
+}
+
 /// The place near a point of the mesh in which one of the curves meets one of the surfaces, or else another curve. The
-/// curves run past the point. One that lies on a surface has no place there.
-pub(super) fn meeting(curves: &[&Curve], grounds: &[&Ground], place: Vec3) -> Option<Vec3> {
+/// curves run past the point. One that lies on a surface has no place there. A place that is nearer to one of the `next`
+/// points of the border belongs to that one.
+fn meeting(curves: &[&Curve], grounds: &[&Ground], place: Vec3, next: &[Vec3]) -> Option<Vec3> {
     let onto = |p: Vec3, way: Vec3, ground: &Ground| {
         let foot = ground.nearest(p);
         let slope = ground.normal(&foot)?.dot(way);
@@ -31,7 +40,10 @@ pub(super) fn meeting(curves: &[&Curve], grounds: &[&Ground], place: Vec3) -> Op
         let rest = 1.0 - cos * cos;
         (rest > STEEP * STEEP).then(|| (off.dot(way) - cos * off.dot(along)) / rest)
     };
-    let near = |p: &Vec3| (*p - place).length() <= 2.0 * FAR;
+    let near = |p: &Vec3| {
+        let way = (*p - place).length();
+        way <= 2.0 * FAR && next.iter().all(|other| (*p - *other).length() >= way)
+    };
     let on = |curve: &Curve, p: Vec3| (curve.point(curve.nearest(p)) - p).length() <= SAME;
     curves.iter().enumerate().find_map(|(i, curve)| {
         let at_surface = |ground: &&Ground| slid(curve, place, |p, way| onto(p, way, ground)).filter(near);

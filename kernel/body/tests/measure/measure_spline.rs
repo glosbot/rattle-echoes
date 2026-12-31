@@ -62,6 +62,38 @@ fn a_round_bar() {
     }
 }
 
+/// The facets of a thin wire are long and narrow. Only the narrow way they bend, and there as much as those of a short
+/// bar with as many sides.
+#[test]
+fn a_thin_wire() {
+    let mut model = round_bar(0.5, 0.0, 60.0);
+    model.shapes.surfaces[0] = spline(round_side(0.5, 0.0, 60.0, 0.123));
+    let (m, t) = (model.measure(), model.topology());
+    // So few sides stand around a wire this thin that six places in each facet leave 2.5e-7 out
+    near_part(m.volume, 15.0 * PI, 3e-7);
+    near_part(t.faces[face_on(&t, 0) as usize].area, 60.0 * PI, 3e-7);
+}
+
+/// A tall cone without its tip, against its formulas. The area was 4e-7 out.
+#[test]
+fn a_tall_cone() {
+    let (radius, high, part) = (11.0, 140.0, 0.6);
+    let mut model = round_bar(radius, 0.0, high);
+    let mut side = round_side(radius, 0.0, high, 0.123);
+    // Each point moves towards the axis by a part that grows evenly with its height
+    let narrow = |p: &mut Vec3| {
+        let by = 1.0 - (1.0 - part) * p.z / high;
+        (p.x, p.y) = (p.x * by, p.y * by);
+    };
+    side.points.iter_mut().for_each(narrow);
+    model.body.mesh.points.iter_mut().for_each(narrow);
+    model.shapes.surfaces[0] = spline(side);
+    let (m, t) = (model.measure(), model.topology());
+    let slant = high.hypot(radius * (1.0 - part));
+    near_part(t.faces[face_on(&t, 0) as usize].area, PI * radius * (1.0 + part) * slant, 1e-7);
+    near_part(m.volume, PI * radius * radius * high / 3.0 * (1.0 + part + part * part), 1e-7);
+}
+
 #[test]
 fn a_round_hole() {
     let mut model = drilled_block(5.0, 2.0, 0.0, 4.0);
@@ -99,6 +131,23 @@ fn a_ball() {
         near_part(m.area, 36.0 * PI, 1e-6);
         assert!(close(m.centre, by.origin, 1e-6), "{m:?}");
         assert_eq!(counts(&t), [1, 0, 0]);
+    }
+}
+
+/// A ball pressed flat, with narrow zones beside its poles. A short way there is a long step in u, and the derivatives of
+/// one place no longer tell about another one: the second of them led 300000 km away.
+#[test]
+fn a_flat_ball() {
+    let radius = 9.0f64;
+    for low in [1e-2, 1e-5] {
+        for part in [0.6, 1.0 / 9.0, 0.02] {
+            let mut model = zones(radius, &[low - radius, radius - low]);
+            let mut side = swept(0.0, radius, -FRAC_PI_2, FRAC_PI_2);
+            side.points.iter_mut().for_each(|p| p.z *= part);
+            model.shapes.surfaces.fill(spline(side));
+            model.body.mesh.points.iter_mut().for_each(|p| p.z *= part);
+            near_part(model.measure().volume, 4.0 / 3.0 * PI * radius.powi(3) * part, 1e-6);
+        }
     }
 }
 
@@ -243,4 +292,34 @@ fn a_mesh_that_does_not_lie_on_its_spline_is_refused() {
     for error in [body::measure(shapes, body).unwrap_err(), body::topology(shapes, body).unwrap_err()] {
         assert!(error.fault == Fault::Broken && error.text.contains("mm away from the surface"), "{error:?}");
     }
+}
+
+/// Facets on a twisted surface can reach over its whole width: here the surface z = x y turns by 84 degrees under each
+/// of them, and they still lie within 0.002 mm. Six places on a facet are not enough there. (Where a facet stands more
+/// than 90 degrees away from its surface it is folded over, which is no sound mesh.)
+#[test]
+fn a_surface_that_turns_far_under_its_facets() {
+    let (wide, long, count) = (0.9, 0.4, 200_u32);
+    let points = [-wide, wide].into_iter().flat_map(|x| [0.0, long].map(|y| v(x, y, x * y))).collect();
+    let knots = vec![0.0, 0.0, 1.0, 1.0];
+    let (knots_u, knots_v) = (knots.clone(), knots);
+    let surface = SplineSurface { degree_u: 1, degree_v: 1, knots_u, knots_v, points, weights: Vec::new() };
+    let mut mesh = Mesh::default();
+    for i in 0..=count {
+        let y = long * f64::from(i) / f64::from(count);
+        mesh.points.extend([-wide, wide].map(|x| v(x, y, x * y)));
+    }
+    mesh.triangles = (0..count).map(|i| 2 * i).flat_map(|i| [[i, i + 1, i + 3], [i, i + 3, i + 2]]).collect();
+    mesh.surfaces = vec![0; mesh.triangles.len()];
+    let model = Model::new(vec![spline(surface)], mesh).open();
+    // Along y the integral of √(c² + y²) has a closed form, c² = 1 + x²; across it Simpson's rule.
+    let across = |x: f64| {
+        let square = 1.0 + x * x;
+        (long * (square + long * long).sqrt() + square * (long / square.sqrt()).asinh()) / 2.0
+    };
+    let steps = 400;
+    let part = |i: i32| if i == 0 || i == steps { 1.0 } else { f64::from(2 + 2 * (i % 2)) };
+    let step = 2.0 * wide / f64::from(steps);
+    let area = (0..=steps).map(|i| part(i) * across(f64::from(i) * step - wide)).sum::<f64>() * step / 3.0;
+    near_part(model.measure().area, area, 1e-6);
 }

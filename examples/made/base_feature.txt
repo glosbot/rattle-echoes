@@ -1,11 +1,11 @@
-OK    base_feature_mountain | Plate of water | tool solid, 98010.000000 mm3, 23562.000000 mm2, 6 faces, 12 edges
-OK    base_feature_mountain | Water | result solid, 11216.263254 mm3, 11686.313627 mm2, 1230 faces, 2176 edges
-OK    base_feature_mountain | Ground as it came | before solid, 142795.937787 mm3, 25832.098163 mm2, 2053 faces, 3144 edges
-OK    base_feature_mountain | Ground | result solid, 142763.366333 mm3, 25888.965736 mm2, 2055 faces, 3151 edges
+OK    base_feature_mountain | Plate of water | tool solid, 100000.000000 mm3, 24000.000000 mm2, 6 faces, 12 edges
+OK    base_feature_mountain | Water | result solid, 11684.913669 mm3, 12100.919505 mm2, 1229 faces, 2056 edges
+OK    base_feature_mountain | Ground as it came | before solid, 142801.071017 mm3, 25833.412475 mm2, 2053 faces, 3144 edges
+OK    base_feature_mountain | Ground | result solid, 142768.499562 mm3, 25890.280049 mm2, 2055 faces, 3151 edges
 OK    base_feature_mountain | Pole | result solid, 82.702427 mm3, 188.872550 mm2, 3 faces, 2 edges
 OK    base_feature_mountain | Flag | result solid, 33.600000 mm3, 134.272264 mm2, 5 faces, 9 edges
 OK    base_feature_mountain | Board | result solid, 118412.800000 mm3, 30995.200000 mm2, 6 faces, 12 edges
-NOTE  base_feature_mountain | Volume of the ground 142795.937787 mm³, expected 142795.937787
+NOTE  base_feature_mountain | Volume of the ground 142801.071017 mm³, expected 142801.071017
 OK    base_feature_wave_vase | Outside, still full | before solid, 281604.275929 mm3, 25918.434129 mm2, 3922 faces, 5950 edges
 OK    base_feature_wave_vase | Hollow | tool solid, 220330.419578 mm3, 22861.752737 mm2, 3922 faces, 5950 edges
 OK    base_feature_wave_vase | Vase | result solid, 80432.341446 mm3, 51583.836310 mm2, 7845 faces, 12042 edges
@@ -16,6 +16,40 @@ OK    base_feature_carved_tray | Cutter | tool solid, 103303.551391 mm3, 11197.3
 OK    base_feature_carved_tray | Tray | result solid, 214467.632919 mm3, 29885.832496 mm2, 1114 faces, 1752 edges
 NOTE  base_feature_carved_tray | Volume of the stone 88569.882374 mm³
 NOTE  base_feature_carved_tray | Volume of the hollow 39841.499219 mm³
+OK    base_feature_cooled_board | Board | result solid, 20079.575228 mm3, 25915.893807 mm2, 10 faces, 20 edges
+OK    base_feature_cooled_board | Chips | result solid, 9619.200000 mm3, 9014.400000 mm2, 18 faces, 36 edges
+OK    base_feature_cooled_board | Large cooler | result solid, 21583.200000 mm3, 30838.400000 mm2, 50 faces, 144 edges
+OK    base_feature_cooled_board | Blue cooler | result solid, 4892.160000 mm3, 6319.040000 mm2, 26 faces, 72 edges
+OK    base_feature_cooled_board | Small cooler | result solid, 1620.000000 mm3, 2016.000000 mm2, 22 faces, 60 edges
+OK    base_feature_cooled_board | Capacitors | result solid, 2814.867018 mm3, 1809.557368 mm2, 12 faces, 8 edges
+OK    base_feature_cooled_board | Sleeves | result solid, 587.477826 mm3, 2456.725455 mm2, 16 faces, 16 edges
+OK    base_feature_cooled_board | Socket | result solid, 9624.000000 mm3, 4568.000000 mm2, 11 faces, 24 edges
+OK    base_feature_cooled_board | Plug | result solid, 1800.000000 mm3, 1500.000000 mm2, 6 faces, 12 edges
+NOTE  base_feature_cooled_board | Volume of the large cooler 21583.200000 mm³, expected 21583.200000
+NOTE  base_feature_cooled_board | Its skin that meets the air 28722.400000 mm²
+NOTE  base_feature_cooled_board | Air between two of its fins 2.872727 mm, expected 2.872727
+NOTE  base_feature_cooled_board | Fins of the blue cooler 6.000000 , expected 6.000000
+OK    base_feature_linked_wheels | First cart: tray | result solid, 1576332.951964 mm3, 638489.817847 mm2, 19 faces, 48 edges
+OK    base_feature_linked_wheels | First cart: beams | result solid, 867469.035085 mm3, 120072.493509 mm2, 14 faces, 28 edges
+OK    base_feature_linked_wheels | First cart: handle | result solid, 259558.385040 mm3, 58697.517140 mm2, 6 faces, 4 edges
+OK    base_feature_linked_wheels | First cart: grip | result solid, 104049.548687 mm3, 18246.370132 mm2, 3 faces, 2 edges
+OK    base_feature_linked_wheels | First cart: axles | result solid, 152807.066671 mm3, 39006.014387 mm2, 6 faces, 4 edges
+OK    base_feature_linked_wheels | First cart: tyre | result solid, 680016.579426 mm3, 129764.738439 mm2, 24 faces, 24 edges
+OK    base_feature_linked_wheels | First cart: rim | result solid, 449561.908729 mm3, 95221.673330 mm2, 32 faces, 48 edges
+OK    base_feature_linked_wheels | First cart: hub | result solid, 241651.306914 mm3, 45213.801470 mm2, 32 faces, 32 edges
+OK    base_feature_linked_wheels | Second cart: tray | result solid, 1576332.951964 mm3, 638489.817847 mm2, 19 faces, 48 edges
+OK    base_feature_linked_wheels | Second cart: beams | result solid, 867469.035085 mm3, 120072.493509 mm2, 14 faces, 28 edges
+OK    base_feature_linked_wheels | Second cart: handle | result solid, 259558.385040 mm3, 58697.517140 mm2, 6 faces, 4 edges
+OK    base_feature_linked_wheels | Second cart: grip | result solid, 104049.548687 mm3, 18246.370132 mm2, 3 faces, 2 edges
+OK    base_feature_linked_wheels | Second cart: axles | result solid, 152807.066671 mm3, 39006.014387 mm2, 6 faces, 4 edges
+OK    base_feature_linked_wheels | Second cart: tyre | result solid, 1096968.756410 mm3, 209786.624893 mm2, 24 faces, 24 edges
+OK    base_feature_linked_wheels | Second cart: rim | result solid, 1320599.887863 mm3, 233093.608526 mm2, 40 faces, 64 edges
+OK    base_feature_linked_wheels | Second cart: hub | result solid, 241651.306914 mm3, 45213.801470 mm2, 32 faces, 32 edges
+NOTE  base_feature_linked_wheels | Version of the wheel in its file 2.000000 
+NOTE  base_feature_linked_wheels | Height of the axles 100.000000 mm, expected 100.000000
+NOTE  base_feature_linked_wheels | Volume of the four tyres 1096968.756410 mm³, expected 1096968.756410
 EQUAL   base_feature_carved_tray | 2 solids, 303037.515293 mm3, 39991.413116 mm2
-EQUAL   base_feature_mountain | 6 solids, 272508.732014 mm3, 68893.624178 mm2
+EQUAL   base_feature_cooled_board | 17 solids, 72620.480072 mm3, 84438.016631 mm2
+EQUAL   base_feature_linked_wheels | 40 solids, 9950883.721148 mm3, 2507318.674160 mm2
+EQUAL   base_feature_mountain | 5 solids, 272982.515657 mm3, 69309.544368 mm2
 EQUAL   base_feature_wave_vase | 2 solids, 120666.573859 mm3, 78540.755824 mm2

@@ -60,7 +60,8 @@ pub fn evolved(shapes: &mut Shapes, step: &Evolved) -> Result<Body> {
     let way = way.ok_or_else(|| Error::refused("the outline has no direction at its start"))?;
     let out = way.cross(place.z);
     let start = Frame::new(first.start_point(), out.cross(place.z), out);
-    let start = start.ok_or_else(|| Error::broken("a start of a frame without a plane"))?;
+    let start =
+        start.ok_or_else(|| Error::refused("a start of a frame without a plane: the outline has no length there"))?;
     let sweep = Sweep {
         place: start,
         borders: step.section,

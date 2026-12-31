@@ -129,6 +129,8 @@ pub(crate) struct Site {
     /// The corners at these ends. None for a full circle.
     pub corners: Option<[u32; 2]>,
     pub faces: [u32; 2],
+    /// More faces of the same surfaces, where one site stands for pieces of an edge with a gap between them.
+    pub others: [Vec<u32>; 2],
     /// In the cross-section: the edge, then as in `Sight`.
     pub at: Vec2,
     pub into: [Vec2; 2],
@@ -178,7 +180,12 @@ impl Site {
                 }
             }
         }
-        Ok(Site { edge, path, ends, corners, faces, at, into, out, outer: sight.outer() })
+        Ok(Site { edge, path, ends, corners, faces, others: Default::default(), at, into, out, outer: sight.outer() })
+    }
+
+    /// All faces on one side.
+    pub fn all(&self, side: usize) -> impl Iterator<Item = u32> {
+        std::iter::once(self.faces[side]).chain(self.others[side].iter().copied())
     }
 
     pub fn flat(&self, shapes: &Shapes, topology: &Topology, side: usize) -> bool {
@@ -193,6 +200,11 @@ impl Site {
             (Surface::Cylinder { .. } | Surface::Cone { .. }, Path::Circle(_)) => true,
             _ => false,
         }
+    }
+
+    /// May a rounding go on beyond the face on this side? The face is flat, or it is round and the edge is a full circle.
+    pub fn may_spare(&self, shapes: &Shapes, topology: &Topology, side: usize) -> bool {
+        self.flat(shapes, topology, side) || (self.corners.is_none() && self.straight(shapes, topology, side))
     }
 
     /// Is the edge straight, and does the face look the same everywhere along it?

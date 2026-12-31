@@ -254,7 +254,11 @@ def triangles(data):
 def faceted(data):
     """Everything but faces and edges about the triangles of an answer with facets."""
     found = triangles(data)
-    points, number = np.unique(found.reshape(-1, 3), axis=0, return_inverse=True)
+    # OpenSCAD of 2025 for Windows writes some corners twice, with another last one of 16 digits. Corners are one when
+    # they agree in the 24 bits that an stl without text has; their place keeps all digits.
+    every = found.reshape(-1, 3)
+    _, first, number = np.unique(every.astype(np.float32) + np.float32(0), axis=0, return_index=True, return_inverse=True)
+    points = every[first]
     corners = number.reshape(-1, 3)
     corners = corners[(corners != np.roll(corners, 1, axis=1)).all(axis=1)]
     group, sides = list(range(len(corners))), collections.defaultdict(list)
@@ -284,6 +288,7 @@ def faceted(data):
     if whole.zero <= 0:
         raise Refused('the answer of OpenSCAD has no volume')
     shells = np.bincount([top(t) for t in range(len(corners))], d)
+    shells[abs(shells) < 1e-12 * np.abs(d).sum()] = 0       # two triangles on each other are no body: `area` has them
     volume, centre, inertia, _box = sizes(whole, [(0, 0, 0)])
     return Answer(volume, [x + y for x, y in zip(centre, middle)], inertia, [*points.min(axis=0), *points.max(axis=0)],
                   math.fsum(np.linalg.norm(turn, axis=1)) / 2, int((shells > 0).sum()), int((shells < 0).sum()),
@@ -315,12 +320,22 @@ def measured(code, given, means=None, fn=8):
 FLAT = 'flat'
 
 
+def directions(mesh):
+    """How many directions the triangles of a mesh look in, to a thousandth. Slivers have none."""
+    corners = np.array([loops[0] for loops in mesh.faces], dtype=float)
+    turn = np.cross(corners[:, 1] - corners[:, 0], corners[:, 2] - corners[:, 0])
+    size = np.linalg.norm(turn, axis=1)
+    kept = size > 1e-9 * max(1e-9, size.max())
+    return len(np.unique(np.round(turn[kept] / size[kept, None], 3) + 0.0, axis=0))
+
+
 def extrapolated(code, given, means=None, fn=(48, 96, 192), exact=False):
     """A curved body, measured with n, 2n and 4n facets.
 
     The error of facets falls with the square of their number. Two measures give one better value without that part,
     three give two such values and from them the next better one. What the last step still changes, doubled, is the
-    limit of the error. `FLAT` when the number of facets changes nothing: then `measured` gives the exact answer.
+    limit of the error. `FLAT` when the number of facets changes nothing: then `measured` gives the exact answer. The
+    directions of the triangles have to stay too, because no number of a large plate shows its rounding of 0.1 mm.
 
     The number of bodies has to stay the same, except where `means` says which numbers are compared: OpenSCAD of 2025
     divides a flat `projection` into hundreds of slivers, and its area is right all the same.
@@ -335,8 +350,9 @@ def extrapolated(code, given, means=None, fn=(48, 96, 192), exact=False):
         return None
     answers = [faceted(f) for f in files]
     levels, found = [values(a, means) for a in answers], {}
-    if all(abs(b[k] - a[k]).max() <= 1e-6 * max(1e-3, abs(a[k]).max()) for a, b in zip(levels, levels[1:])
-           for k in a):
+    same = means is not None or len({directions(a.mesh) for a in answers}) == 1
+    if same and all(abs(b[k] - a[k]).max() <= 1e-6 * max(1e-3, abs(a[k]).max()) for a, b in zip(levels, levels[1:])
+                    for k in a):
         return FLAT
     for k in levels[0]:
         one, two, four = (level[k] for level in levels)

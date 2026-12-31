@@ -40,7 +40,7 @@ fn part<'a>(name: &'a str, body: &'a Body) -> Part<'a> {
     Part { name, body, look: None, faces: Vec::new() }
 }
 
-fn alone<'a>(shapes: &'a Shapes, name: &'a str, body: &'a Body) -> Scene<'a> {
+pub fn alone<'a>(shapes: &'a Shapes, name: &'a str, body: &'a Body) -> Scene<'a> {
     let items = vec![Item { name, part: 0, place: None }];
     Scene { name, program: "test", shapes, looks: Vec::new(), parts: vec![part(name, body)], items }
 }
@@ -337,7 +337,7 @@ fn what_a_step_file_cannot_say_is_an_error() {
 
 /// The notes for a block of 10 x 5 x 3 mm whose upper edge at the front is stored as a wave: it goes through both ends and
 /// the middle, and a quarter from each end it is 0.28 times this far away.
-fn notes_of_wave(swing: f64) -> Vec<String> {
+fn notes_of_wave(swing: f64) -> Result<Vec<String>, String> {
     let mut shapes = Shapes::default();
     let block = cuboid(&mut shapes, Vec3::ZERO, v(10.0, 5.0, 3.0));
     let topology = body::topology(&shapes, &block).unwrap();
@@ -351,19 +351,30 @@ fn notes_of_wave(swing: f64) -> Vec<String> {
     let knots = [0.0; 4].into_iter().chain([1.0; 4]).collect();
     let curve = Curve::Spline(Arc::new(Spline { degree: 3, knots, points, weights: Vec::new() }));
     shapes.borders.push(Border { surfaces: [a.min(b), a.max(b)], curve: Segment { curve, start: 0.0, end: 1.0 } });
-    step::model(&alone(&shapes, "block", &block)).unwrap().notes
+    step::model(&alone(&shapes, "block", &block)).map(|made| made.notes).map_err(|error| error.to_string())
 }
 
 #[test]
 fn an_edge_that_is_not_where_the_body_is_gets_a_note() {
-    assert_eq!(notes_of_wave(1e-4), Vec::<String>::new());
-    let beside = notes_of_wave(1e-3);
+    assert_eq!(notes_of_wave(1e-4).unwrap(), Vec::<String>::new());
+    let beside = notes_of_wave(1e-3).unwrap();
     assert!(
         beside.len() == 1 && beside[0].starts_with("block: an edge lies 0.0003 mm beside a face at "),
         "{beside:?}"
     );
-    let far = notes_of_wave(10.0);
-    assert!(far[0].starts_with("block: the way of 1 of its edges is not that of its triangles"), "{far:?}");
+    // At most the wave is 0.2887 times its swing away. Above 0.0005 mm the edge is laid again, where both planes meet, and a
+    // note says that it was stored wrong. Above 0.01 mm it is left as it is, and the note says that this is too much. Above
+    // 0.02 mm it is an error with the place
+    let near = notes_of_wave(0.034).unwrap();
+    assert!(near[0].starts_with("block: the way of 1 of its edges is not that of its triangles"), "{near:?}");
+    assert!(near.len() == 1 && !near[0].contains("an edge lies"), "{near:?}");
+    let above = notes_of_wave(0.036).unwrap();
+    let said =
+        |note: &String| note.contains("an edge lies 0.0101 mm") && note.contains("more than the 0.01 mm that the car");
+    assert!(above.iter().any(said), "{above:?}");
+    let far = notes_of_wave(0.072).unwrap_err();
+    assert!(far.contains(" mm beside its corner or its face at ") && far.contains("up to 0.02 mm"), "{far}");
+    assert!(notes_of_wave(10.0).is_err());
 }
 
 #[test]
@@ -773,24 +784,17 @@ fn long_borders_have_few_points() {
 }
 
 #[test]
-fn a_border_that_jumps_on_its_surface_is_not_silent() {
-    // The wire meets itself in the plane of its corner, and `body::topology` does not list the edge there, because the
-    // same surface is on both sides. Other programs then read only one half of the tube, all along. This note goes away
-    // when the edge is found.
-    // The outer half: the way is 340.023 mm long and turns by 3.4745 rad, so with the radius r of 0.75 mm the half has
-    // r (π 340.023 + 2 r 3.4745) = 805.07 mm² of 1602.32 mm². Two cylinders of 6.69 mm² at the corner are read whole:
-    // 805.07 + 6.69 = 811.8 mm². The writer looks at 64 places each way, which is right to about a hundredth.
+fn a_wire_that_meets_itself_has_the_ring_there() {
+    // It meets itself in the plane of its corner. While `sweep` made one surface of it, the edge there was missing, and
+    // other programs read only one half of the tube, all along. Now two surfaces meet there. The way is 340.023 mm long,
+    // so the area is 2 pi 0.75 340.023 = 1602.32 mm² but for the corner.
     let (_, make) = across::all().into_iter().find(|(name, _)| *name == "wing wire").unwrap();
     let mut shapes = Shapes::default();
     let body = make(&mut shapes);
-    let notes = step::model(&alone(&shapes, "wing wire", &body)).unwrap().notes;
-    assert_eq!(notes.len(), 1, "{notes:?}");
-    assert!(
-        notes[0].starts_with("wing wire: other programs read 1 faces as another part of their surface"),
-        "{notes:?}"
-    );
-    let area: f64 = notes[0].split("the body has ").nth(1).unwrap().split(' ').next().unwrap().parse().unwrap();
-    assert!((area - 811.8).abs() < 0.01 * 811.8, "{notes:?}");
+    let made = step::model(&alone(&shapes, "wing wire", &body)).unwrap();
+    assert_eq!(made.notes, Vec::<String>::new());
+    let area = body::measure(&shapes, &body).unwrap().area;
+    assert!((area - 1602.32).abs() < 1e-3 * 1602.32, "{area}");
 }
 
 #[test]
@@ -861,8 +865,22 @@ fn a_file_says_how_exact_it_is() {
     };
     says(|_| (), "0.000001");
     says(|body| body.gap = 3e-5, "0.00005");
-    // Files of other programs have such gaps, and say 0.01 all the same
-    says(|body| body.gap = 0.17, "0.01");
+    // On both sides of the largest gap that a file may have
+    says(|body| body.gap = 0.00999, "0.01");
+    says(|body| body.gap = 0.01001, "0.02");
+    says(|body| body.gap = 0.01999, "0.02");
+    let mut open = model.clone();
+    open.products[0].bodies[0].gap = 0.02001;
+    let error = step::write(&open, &header()).unwrap_err();
+    assert!(error.message.contains("0.0200 mm beside"), "{error}");
+    // What the header asks for does not hide it
+    let asked = |gap: f64| {
+        let mut model = model.clone();
+        model.products[0].bodies[0].gap = gap;
+        let bytes = step::write(&model, &Header { accuracy: 1e-3, ..header() }).unwrap();
+        step::read(&bytes).unwrap().header.accuracy
+    };
+    assert_eq!([0.0009, 0.0011].map(asked), [1e-3, 2e-3]);
     // A flat face that is 0.0004 beside its edges, whichever way it looks
     let beside = |body: &mut io::exact::Body| {
         let face = body.faces.iter_mut().find(|face| matches!(face.surface, Surface::Plane { .. })).unwrap();

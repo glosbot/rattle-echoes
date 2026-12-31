@@ -232,9 +232,13 @@ impl<'a> Way<'a, '_> {
     /// A place where the ball touches both faces beside an edge, and the way from there. It grows out of the edge.
     pub fn start(&self) -> Result<([Touch; 2], Place, Vec3)> {
         const GROWING: u32 = 32;
+        if let Some((law, size)) = self.ring.law.as_ref().and_then(|law| Some((law, law.bevel?))) {
+            return self.start_flat(law, size);
+        }
         let (mut found, mut tight) = (false, None);
         for part in [0.5, 0.25, 0.75, 0.125, 0.375, 0.625, 0.875] {
             for (number, faces) in self.ring.faces.iter().enumerate() {
+                let part = self.ring.between_rests(self.topology, number, part);
                 let (at, along) = self.ring.at(self.topology, number, part)?;
                 let length = self.ring.law.as_ref().map_or(Some(0.0), |law| law.near(at));
                 let length = length.ok_or_else(|| Error::broken("an edge is not on its chain"))?;
@@ -285,7 +289,7 @@ impl<'a> Way<'a, '_> {
     }
 
     /// Does a place on the surface of a face lie on the face? The nearest place of its borders tells.
-    fn inside(&self, face: u32, p: Vec3) -> Result<bool> {
+    pub fn inside(&self, face: u32, p: Vec3) -> Result<bool> {
         let mut sights = Sights::new(self.shapes, self.topology);
         let (mut nearest, mut inside) = (f64::INFINITY, true);
         for (edge, _) in self.topology.faces[face as usize].loops.iter().flat_map(|border| &border.edges) {
@@ -479,12 +483,18 @@ impl<'a> Way<'a, '_> {
         let (edge, backwards) = step;
         let known = &self.topology.edges[edge as usize];
         let curve = &known.curve;
+        let both = if side == 0 { [Touch::Face(face), other] } else { [other, Touch::Face(face)] };
         let [mut own, mut other] = self.sides([Touch::Face(face), other]);
         let next = known.faces.iter().find(|next| **next != face);
         let mut next = next.map(|next| self.side(Touch::Face(*next)));
+        let mut flat = self.ring.law.as_ref().and_then(|law| Some((law, law.bevel?, self.sides(both))));
         // The ball that touches the face at this parameter, and how far the other side is from it
         let mut ball = |at: f64| {
             let touch = curve.curve.point(at);
+            if let Some((law, size, sides)) = &mut flat {
+                let place = size.place(law, sides, law.near(touch)?, self.ring.sign())?;
+                return Some((size.beyond(law, &place, side, touch)?, place));
+            }
             let (_, mut out) = own.look(touch)?;
             if let Some(next) = &mut next
                 && let Some((_, beside)) = next.look(touch)

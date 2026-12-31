@@ -1,0 +1,276 @@
+# Written by judges/judge.py on 2026-12-30. Do not change it by hand.
+operation analysis_hull
+about The convex hull of flat bodies and of points, against `hull()` of OpenSCAD.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case two_blocks
+why Two blocks apart: the hull spans them.
+param shape boxes
+param rows 0.0 0.0 0.0 10.0 10.0 10.0
+param rows 20.0 5.0 3.0 30.0 25.0 8.0
+kind solid
+cannot opencascade OpenCascade has no convex hull
+how openscad exact
+value openscad volume 0.000859 4291.666666666667
+value openscad area 0.000624 1801.2670007486383
+value openscad centre 1.91e-06 14.902912621359222 10.58252427184466 5.184466019417476
+value openscad box 4.77e-07 0.0 0.0 0.0 30.0 25.0 10.0
+value openscad inertia 0.773 186597.65372168284 304159.3446601942 441107.4029126214 -103992.71844660194 -2757.5849514563106 -5160.194174757282
+count openscad bodies 1
+count openscad cavities 0
+count openscad faces 12
+count openscad edges 24
+end
+case table
+why A top on a leg: the hull fills the room under the ledge.
+param shape boxes
+param rows 0.0 0.0 20.0 30.0 30.0 25.0
+param rows 10.0 10.0 0.0 20.0 20.0 20.5
+kind solid
+cannot opencascade OpenCascade has no convex hull
+how openscad exact
+value openscad volume 0.00162 13166.666666666666
+value openscad area 0.000759 3388.8543819998317
+value openscad centre 1.91e-06 15.0 15.0 16.29746835443038
+value openscad box 4.77e-07 0.0 0.0 0.0 30.0 30.0 25.0
+value openscad inertia 1.45 1237834.9156118142 1237834.9156118142 1481666.6666666667 0.0 0.0 0.0
+count openscad bodies 1
+count openscad cavities 0
+count openscad faces 10
+count openscad edges 20
+end
+case cross
+why Three bars through one block: an octahedron-like hull.
+param shape boxes
+param rows -10.0 -1.0 -1.0 10.0 1.0 1.0
+param rows -1.0 -10.0 -1.0 1.0 10.0 1.0
+param rows -1.0 -1.0 -10.0 1.0 1.0 10.0
+kind solid
+cannot opencascade OpenCascade has no convex hull
+how openscad exact
+value openscad volume 0.000425 2168.0
+value openscad area 0.000674 890.6545911249048
+value openscad centre 1.91e-06 0.0 0.0 0.0
+value openscad box 4.77e-07 -10.0 -10.0 -10.0 10.0 10.0 10.0
+value openscad inertia 0.17 58651.73333333333 58651.73333333333 58651.73333333333 0.0 0.0 0.0
+count openscad bodies 1
+count openscad cavities 0
+count openscad faces 26
+count openscad edges 48
+end
+case stairs
+why Steps: many points on the planes of the hull.
+param shape boxes
+param rows 0.0 0.0 0.0 10.0 10.0 2.0
+param rows 2.0 0.0 1.0 10.0 10.0 4.0
+param rows 4.0 0.0 3.0 10.0 10.0 6.0
+param rows 6.0 0.0 5.0 10.0 10.0 8.0
+kind solid
+cannot opencascade OpenCascade has no convex hull
+how openscad exact
+value openscad volume 0.000214 620.0
+value openscad area 0.000219 448.8528137423857
+value openscad centre 1.91e-06 5.870967741935484 5.0 3.4193548387096775
+value openscad box 4.77e-07 0.0 0.0 0.0 10.0 10.0 8.0
+value openscad inertia 0.0214 8144.301075268817 7193.978494623656 9383.010752688173 0.0 0.0 -1213.5483870967741
+count openscad bodies 1
+count openscad cavities 0
+count openscad faces 7
+count openscad edges 15
+end
+case thin_plate
+why A plate of 0.01 mm with a post.
+param shape boxes
+param rows 0.0 0.0 0.0 100.0 80.0 0.01
+param rows 45.0 35.0 0.005 55.0 45.0 20.0
+kind solid
+cannot opencascade OpenCascade has no convex hull
+how openscad exact
+value openscad volume 0.00809 60049.9963760376
+value openscad area 0.00191 16968.916479198593
+value openscad centre 1.91e-06 50.0 40.0 5.6108274002863725
+value openscad box 4.77e-07 0.0 0.0 0.0 100.0 80.0 20.0
+value openscad inertia 80.9 20523072.807596795 31011836.447523706 49284727.19192505 0.0 0.0 0.0
+count openscad bodies 1
+count openscad cavities 0
+count openscad faces 10
+count openscad edges 20
+end
+case flush
+why Blocks that share sides: coplanar faces of the hull.
+param shape boxes
+param rows 0.0 0.0 0.0 10.0 10.0 5.0
+param rows 0.0 0.0 4.0 10.0 4.0 12.0
+param rows 0.0 6.0 4.0 10.0 10.0 12.0
+kind solid
+cannot opencascade OpenCascade has no convex hull
+how openscad exact
+value openscad volume 0.000324 1200.0
+value openscad area 0.000244 680.0
+value openscad centre 1.91e-06 5.0 5.0 6.0
+value openscad box 4.77e-07 0.0 0.0 0.0 10.0 10.0 12.0
+value openscad inertia 0.0467 24400.0 24400.0 20000.0 0.0 0.0 0.0
+count openscad bodies 1
+count openscad cavities 0
+count openscad faces 6
+count openscad edges 12
+end
+case l_prism
+why A prism of an L: the hull closes the corner.
+param shape prism
+param rows 20.0
+param rows 0.0 0.0
+param rows 40.0 0.0
+param rows 40.0 5.0
+param rows 5.0 5.0
+param rows 5.0 30.0
+param rows 0.0 30.0
+kind solid
+cannot opencascade OpenCascade has no convex hull
+how openscad exact
+value openscad volume 0.0019 15250.0
+value openscad area 0.00066 3985.2325267042625
+value openscad centre 1.91e-06 15.218579234972678 11.174863387978142 10.0
+value openscad box 4.77e-07 0.0 0.0 0.0 40.0 30.0 20.0
+value openscad inertia 3.04 1392492.0309653915 2156563.0692167575 2532388.4335154826 552353.7112932605 0.0 0.0
+count openscad bodies 1
+count openscad cavities 0
+count openscad faces 7
+count openscad edges 15
+end
+case star_prism
+why A prism of a star: its hull is a prism of a pentagon.
+param shape prism
+param rows 8.0
+param rows 10.0 0.0
+param rows 3.23606797749979 2.3511410091698925
+param rows 3.0901699437494745 9.510565162951535
+param rows -1.2360679774997894 3.8042260651806146
+param rows -8.090169943749473 5.877852522924733
+param rows -4.0 4.898587196589413e-16
+param rows -8.090169943749476 -5.87785252292473
+param rows -1.2360679774997902 -3.804226065180614
+param rows 3.0901699437494723 -9.510565162951536
+param rows 3.2360679774997894 -2.3511410091698934
+kind solid
+cannot opencascade OpenCascade has no convex hull
+how openscad exact
+value openscad volume 0.000451 1902.1098858267069
+value openscad area 0.000301 945.7552843292203
+value openscad centre 1.91e-06 3.5701685076344496e-06 0.0 4.0
+value openscad box 4.77e-07 -8.090164184570312 -9.51055908203125 0.0 10.0 9.51055908203125 8.0
+value openscad inertia 0.163 46744.538755915986 46744.57978665483 73199.94642708595 0.0 0.0 0.0
+count openscad bodies 1
+count openscad cavities 0
+count openscad faces 7
+count openscad edges 15
+end
+case comb
+why A prism with teeth: the hull is flat across their ends.
+param shape prism
+param rows 3.0
+param rows 0.0 0.0
+param rows 30.0 0.0
+param rows 30.0 10.0
+param rows 25.0 10.0
+param rows 25.0 2.0
+param rows 20.0 2.0
+param rows 20.0 10.0
+param rows 15.0 10.0
+param rows 15.0 2.0
+param rows 10.0 2.0
+param rows 10.0 10.0
+param rows 5.0 10.0
+param rows 5.0 2.0
+param rows 0.0 2.0
+kind solid
+cannot opencascade OpenCascade has no convex hull
+how openscad exact
+value openscad volume 0.000376 840.0
+value openscad area 0.00032 789.3019433961698
+value openscad centre 1.91e-06 15.952380952380953 4.833333333333333 1.5
+value openscad box 4.77e-07 0.0 0.0 0.0 30.0 10.0 3.0
+value openscad inertia 0.339 7566.666666666667 56618.09523809524 62924.76190476191 -1933.3333333333333 0.0 0.0
+count openscad bodies 1
+count openscad cavities 0
+count openscad faces 7
+count openscad edges 15
+end
+case tetrahedron
+why Four points.
+param shape points
+param rows 0.0 0.0 0.0
+param rows 10.0 0.0 0.0
+param rows 0.0 10.0 0.0
+param rows 0.0 0.0 10.0
+kind solid
+cannot opencascade OpenCascade has no convex hull
+how openscad exact
+value openscad volume 0.000113 166.66666666666666
+value openscad area 0.000138 236.60254037844385
+value openscad centre 1.91e-06 2.5 2.5 2.5
+value openscad box 4.77e-07 0.0 0.0 0.0 10.0 10.0 10.0
+value openscad inertia 0.0113 1250.0 1250.0 1250.0 208.33333333333334 208.33333333333334 208.33333333333334
+count openscad bodies 1
+count openscad cavities 0
+count openscad faces 4
+count openscad edges 6
+end
+case cloud
+why Fourteen points anywhere.
+param shape points
+param rows 0.001 5.102 16.081
+param rows 13.497 18.077 11.381
+param rows 10.899 3.881 15.774
+param rows 4.611 5.373 13.623
+param rows 14.934 8.574 15.515
+param rows 10.703 12.598 19.705
+param rows 3.573 17.997 17.826
+param rows 5.563 13.97 19.18
+param rows 14.092 17.692 9.883
+param rows 11.479 14.411 17.642
+param rows 16.175 4.879 18.507
+param rows 10.894 3.726 7.387
+param rows 1.348 12.656 15.544
+param rows 5.618 16.569 5.936
+kind solid
+cannot opencascade OpenCascade has no convex hull
+how openscad exact
+value openscad volume 0.000336 1419.189690551845
+value openscad area 0.000591 704.8891927286508
+value openscad centre 1.91e-06 8.426603092361024 10.87970991511783 13.406207970232389
+value openscad box 4.77e-07 0.00099945068359375 3.7259998321533203 5.935999870300293 16.174999237060547 18.07699966430664 19.704999923706055
+value openscad inertia 0.0879 30446.27588176329 26953.744917680015 33226.09700769061 1674.509313169483 1692.470639285353 727.5074490105424
+count openscad bodies 1
+count openscad cavities 0
+count openscad faces 20
+count openscad edges 30
+end
+case flat_cloud
+why Points in a slab.
+param shape points
+param rows 0.002 9.354 3.0745
+param rows 8.077 6.475 0.433
+param rows 6.647 3.781 4.46
+param rows 1.786 9.85 0.8215
+param rows 4.045 9.052 2.5555
+param rows 6.288 6.43 4.7295
+param rows 9.883 6.327 1.3405
+param rows 6.866 8.945 0.915
+param rows 9.169 5.769 4.059
+param rows 4.379 9.753 1.1715
+param rows 2.987 5.611 1.965
+param rows 6.638 3.497 3.438
+kind solid
+cannot opencascade OpenCascade has no convex hull
+how openscad exact
+value openscad volume 5.12e-05 68.64602426048678
+value openscad area 0.000237 107.39285656045884
+value openscad centre 1.91e-06 5.374860180564129 6.892260108367987 2.4636350666571283
+value openscad box 4.77e-07 0.0019998550415039062 3.496999740600586 0.4329996109008789 9.882999420166016 9.84999942779541 4.729499816894531
+value openscad inertia 0.005 172.09545035146502 312.7018316342118 368.4392208082213 95.11820958453758 38.174776913614345 -7.367557123483532
+count openscad bodies 1
+count openscad cavities 0
+count openscad faces 20
+count openscad edges 30
+end

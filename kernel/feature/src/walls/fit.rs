@@ -3,7 +3,7 @@
 
 //! The curve through places that belong to the parameters of an edge.
 
-use super::{Rail, missing};
+use super::{Rail, SAME, missing};
 use geom::{Curve, Frame, Segment, Spline};
 use num::{Fault, Result, Vec3};
 use std::sync::Arc;
@@ -13,7 +13,7 @@ const EXACT: f64 = 1e-9;
 /// How far a spline may run beside the places, in millimetres; a tenth of what counts as one place.
 const CLOSE: f64 = 1e-7;
 /// The largest jump that is taken for rounding, in millimetres. A bend that would show stays an error.
-const JUMP: f64 = 1e-5;
+pub(super) const JUMP: f64 = 1e-5;
 /// So many parts of an edge tell whether the new one is a line or a circle.
 const FIRST: usize = 8;
 
@@ -47,10 +47,16 @@ pub(super) fn curve(trace: &dyn Trace, [from, to]: [f64; 2], ends: [Vec3; 2], cl
     }
     // Its parameter grows from 0 as that of the old edge goes from the first place to the last one
     let (last, sign) = ((to - from).abs(), (to - from).signum());
+    // A corner lies up to `SAME` beside the edge, as smooth faces agree no better there. The curve goes to it evenly: a
+    // step at its end would be a jump that no spline follows
+    let off = [(from, ends[0]), (to, ends[1])].map(|(t, end)| {
+        let off = trace.place(t).map_or(Vec3::ZERO, |place| end - place);
+        if off.length() <= 2.0 * SAME { off } else { Vec3::ZERO }
+    });
     let place = |s: f64| match s {
         s if s <= 0.0 => Ok(ends[0]),
         s if s >= last => Ok(ends[1]),
-        s => trace.place(from + sign * s),
+        s => Ok(trace.place(from + sign * s)? + off[0] * (1.0 - s / last) + off[1] * (s / last)),
     };
     let stops: Vec<f64> = match &trace.rail().curve.curve {
         Curve::Spline(spline) => spline.knots.iter().map(|knot| (knot - from) * sign).collect(),

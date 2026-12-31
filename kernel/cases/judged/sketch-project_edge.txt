@@ -1,0 +1,464 @@
+# Written by judges/judge.py on 2026-12-30. Do not change it by hand.
+operation sketch-project_edge
+about Curves on the plane of a sketch: lines, circles, ellipses and splines, along any light.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case line
+why A line that rises: shorter on the plane.
+param curves 1 1 2 3 31 42 53
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param look 0 0 -1
+param from_point 0
+kind numbers
+cannot openscad OpenSCAD has no curves, only areas and bodies
+value opencascade length 0 50.0
+value opencascade centre 0 15.999999999999993 21.999999999999986 0.0
+value opencascade box 0 1.0 2.0 0.0 31.0 42.0 0.0
+value opencascade single 0 0.0
+value formula length 0 50.0
+value formula centre 0 16.0 22.0 0.0
+value formula single 0 0.0
+end
+case line_across
+why A line straight towards the plane: a point.
+param curves 1 4 5 6 4 5 60
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param look 0 0 -1
+param from_point 0
+kind numbers
+cannot openscad OpenSCAD has no curves, only areas and bodies
+value opencascade single 0 1.0
+value formula single 0 1.0
+end
+case line_far_away
+why A line two metres away on a slanted plane.
+param curves 1 2000 1500 900 2010 1520 930
+param origin 1990 1500 890
+param up 1 2 2
+param along 2 1 -2
+param look -1 -2 -2
+param from_point 0
+kind numbers
+cannot openscad OpenSCAD has no curves, only areas and bodies
+value opencascade length 0 7.453559924999283
+value opencascade centre 0 -3.333333333333371 -11.666666666666782 0.0
+value opencascade box 0 -6.6666666666667425 -13.333333333333371 0.0 8.881784197001252e-16 -10.000000000000227 0.0
+value opencascade single 0 0.0
+value formula length 0 7.453559924999306
+end
+case line_in_the_plane
+why A line in a slanted plane: as long as before.
+param curves 1 0 0 0 0 20 -20
+param origin 0 0 0
+param up 0 1 1
+param along 1 0 0
+param look 0 -1 -1
+param from_point 0
+kind numbers
+cannot openscad OpenSCAD has no curves, only areas and bodies
+value opencascade length 0 28.284271247461895
+value opencascade centre 0 0.0 14.142135623730962 0.0
+value opencascade box 0 0.0 0.0 0.0 0.0 28.284271247461902 0.0
+value opencascade single 0 0.0
+value formula length 0 28.284271247461902
+value formula centre 0 0.0 14.142135623730951 0.0
+end
+case circle_level
+why A circle beside the plane and level: the same circle.
+param curves 2 8 3 4 25 0 0 1 1 0 0 0 360
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param look 0 0 -1
+param from_point 0
+kind numbers
+cannot openscad OpenSCAD has no curves, only areas and bodies
+value opencascade length 0 50.26548245743669
+value opencascade centre 0 3.0000000000000013 3.9999999999999964 0.0
+value opencascade box 0 -5.0 -4.0 0.0 11.0 12.0 0.0
+value opencascade single 0 0.0
+value formula length 0 50.26548245743669
+value formula centre 0 3.0 4.0 0.0
+value formula box 0 -5.0 -4.0 0.0 11.0 12.0 0.0
+end
+case circle_slanted
+why A circle that leans by 60 degrees: an ellipse half as wide.
+param curves 2 10 0 0 5 0 0.8660254037844386 0.5 1 0 0 0 360
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param look 0 0 -1
+param from_point 0
+kind numbers
+cannot openscad OpenSCAD has no curves, only areas and bodies
+value opencascade length 0 48.44224110273838
+value opencascade centre 0 -7.133380053200018e-16 -1.546304751939711e-15 0.0
+value opencascade box 0 -10.0 -5.000000000000001 0.0 10.0 5.000000000000001 0.0
+value opencascade single 0 0.0
+value formula length 0 48.44224110273838
+value formula centre 0 0.0 0.0 0.0
+value formula box 0 -10.0 -5.0 0.0 10.0 5.0 0.0
+end
+case circle_upright
+why A circle that stands across the plane: a line as long as its diameter, once.
+param curves 2 7 1 2 3 0 1 0 0 0 1 0 360
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param look 0 0 -1
+param from_point 0
+kind numbers
+cannot openscad OpenSCAD has no curves, only areas and bodies
+value opencascade length 0 14.0
+value opencascade centre 0 1.0000000000000002 1.9999999999999767 0.0
+value opencascade box 0 -6.0 2.0 0.0 8.0 2.0 0.0
+value opencascade single 0 0.0
+value formula length 0 14.0
+value formula centre 0 1.0 2.0 0.0
+end
+case arc_upright
+why An upright arc over its top: the line goes to the highest place, not to the ends.
+param curves 2 10 0 0 0 0 1 0 1 0 0 -100 40
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param look 0 0 -1
+param from_point 0
+kind numbers
+cannot openscad OpenSCAD has no curves, only areas and bodies
+value opencascade length 0 11.736481776669303
+value opencascade centre 0 4.131759111665348 0.0 0.0
+value opencascade box 0 -1.7364817766693026 0.0 0.0 10.0 0.0 0.0
+value opencascade single 0 0.0
+value formula length 0 11.736481776669303
+end
+case arc_turned
+why A piece of a circle that leans.
+param curves 2 12 5 0 5 1 2 3 3 0 -1 20 250
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param look 0 0 -1
+param from_point 0
+kind numbers
+cannot openscad OpenSCAD has no curves, only areas and bodies
+value opencascade length 0 44.335447339960794
+value opencascade centre 0 1.059096848806022 3.122383738576801 0.0
+value opencascade box 0 -6.563489438209448 -9.530222661084698 -1e-07 15.003904993847451 10.1418511567422 1e-07
+value opencascade single 0 0.0
+end
+case ellipse_level
+why A level ellipse, turned.
+param curves 4 12 5 1 1 9 0 0 1 1 1 0 0 360
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param look 0 0 -1
+param from_point 0
+kind numbers
+cannot openscad OpenSCAD has no curves, only areas and bodies
+value opencascade length 0 55.69594937108475
+value opencascade centre 0 0.9999999999999982 0.9999999999999947 0.0
+value opencascade box 0 -8.19238815542512 -8.19238815542512 0.0 10.192388155425121 10.19238815542512 0.0
+value opencascade single 0 0.0
+value formula length 0 55.69594937108473
+value formula centre 0 1.0 1.0 0.0
+end
+case ellipse_to_circle
+why An ellipse that leans just so that it looks round.
+param curves 4 10 6 0 0 4 0.8 0 0.6 0.6 0 -0.8 0 360
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param look 0 0 -1
+param from_point 0
+kind numbers
+cannot openscad OpenSCAD has no curves, only areas and bodies
+value opencascade length 0 37.69911184307752
+value opencascade centre 0 -2.2031967324721236e-16 -2.5644559429346334e-15 0.0
+value opencascade box 0 -6.0 -6.0 0.0 6.0 6.0 0.0
+value opencascade single 0 0.0
+value formula length 0 37.69911184307752
+end
+case ellipse_piece
+why A piece of an ellipse on a slanted plane.
+param curves 4 14 6 1 2 3 0 0 1 1 0 0 30 200
+param origin 0 0 0
+param up 1 1 3
+param along 1 -1 0
+param look -1 -1 -3
+param from_point 0
+kind numbers
+cannot openscad OpenSCAD has no curves, only areas and bodies
+value opencascade length 0 29.74742732208576
+value opencascade centre 0 -5.381648304608939 1.8235863636306076 -3.165565705395874e-13
+value opencascade box 0 -11.47743639861419 -9.087351441348817 -1.000011962792712e-07 5.7447870546154 10.313172621652734 1.0000183793418396e-07
+value opencascade single 0 0.0
+end
+case spline
+why A spline in space from above.
+param curves 3 0 0 0 10 0 12 20 25 -6 35 5 9
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param look 0 0 -1
+param from_point 0
+kind numbers
+cannot openscad OpenSCAD has no curves, only areas and bodies
+value opencascade length 0 41.65696659230714
+value opencascade centre 0 17.881059624439732 7.736510271468327 0.0
+value opencascade box 0 -1e-07 -1e-07 -1e-07 35.000000099999994 12.755102140816327 1e-07
+value opencascade single 0 0.0
+end
+case spline_slanted
+why The same spline on a slanted plane.
+param curves 3 0 0 0 10 0 12 20 25 -6 35 5 9
+param origin 5 5 5
+param up 1 -2 2
+param along 2 1 0
+param look -1 2 -2
+param from_point 0
+kind numbers
+cannot openscad OpenSCAD has no curves, only areas and bodies
+value opencascade length 0 35.21721755007823
+value opencascade centre 0 10.208900279943707 -2.6100887151681254 2.5275952298229864e-16
+value opencascade box 0 -6.70820403249937 -5.962848039999437 -1.000000002220446e-07 26.832815829997482 -1.3560706863952288 1.0000000244249065e-07
+value opencascade single 0 0.0
+end
+case spline_upright
+why A spline in an upright plane that goes to and fro: one line.
+param curves 3 0 0 0 30 0 10 -10 0 20 20 0 30
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param look 0 0 -1
+param from_point 0
+kind numbers
+cannot openscad OpenSCAD has no curves, only areas and bodies
+value opencascade length 0 20.0
+value opencascade centre 0 10.00000000000001 0.0 0.0
+value opencascade box 0 0.0 0.0 0.0 20.0 0.0 0.0
+value opencascade single 0 0.0
+end
+case coil
+why A coil seen along its axis: one circle, although it goes around three times and a half.
+param curves 5 9 4 3.5 2 1 0
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param look 0 0 -1
+param from_point 0
+kind numbers
+cannot openscad OpenSCAD has no curves, only areas and bodies
+value opencascade length 0 56.54866776259854
+value opencascade centre 0 2.0000000000000053 0.9999999999999944 0.0
+value opencascade box 0 -7.000000100001415 -8.0000001 -1e-07 11.000000100001413 10.0000001 1e-07
+value opencascade single 0 0.0
+value formula length 0 56.548667764616276
+value formula centre 0 2.0 1.0 0.0
+end
+case coil_aslant
+why The same coil from aslant: loops.
+param curves 5 9 4 3.5 2 1 0
+param origin 0 0 0
+param up 1 0 2
+param along 0 1 0
+param look -1 0 -2
+param from_point 0
+kind numbers
+cannot openscad OpenSCAD has no curves, only areas and bodies
+value opencascade length 0 188.22010207736372
+value opencascade centre 0 1.9463395049855037 1.3416407864998752 -4.886363805303895e-16
+value opencascade box 0 -8.0000001 -9.838699200999075 -1.0000000273780761e-07 10.0000001 12.521980773998843 1.0000000149456517e-07
+value opencascade single 0 0.0
+end
+case light_aslant
+why A square and a circle in light that falls aslant.
+param curves 1 0 0 10 20 0 10
+param curves 1 20 0 10 20 20 10
+param curves 2 6 10 10 10 0 0 1 1 0 0 0 360
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param look 1 2 -4
+param from_point 0
+kind numbers
+cannot openscad OpenSCAD has no curves, only areas and bodies
+value opencascade length 0 77.69911184307752
+value opencascade centre 0 15.074031996709541 12.42596800329042 0.0
+value opencascade box 0 2.5 5.0 0.0 22.5 25.0 0.0
+value opencascade single 0 0.0
+value formula length 0 77.69911184307752
+end
+case light_aslant_circle
+why An upright circle in slanted light: an ellipse.
+param curves 2 6 0 0 10 1 0 0 0 1 0 0 360
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param look 2 1 -3
+param from_point 0
+kind numbers
+cannot openscad OpenSCAD has no curves, only areas and bodies
+value opencascade length 0 32.65722234328369
+value opencascade centre 0 6.666666665982338 3.3333333253603574 -3.339929762329323e-17
+value opencascade box 0 2.6666666577763514 -2.9912225387021176 -1.0000000146025551e-07 10.666666766666665 9.657888762091762 1.0000000123528166e-07
+value opencascade single 0 0.0
+end
+case from_point_line
+why A line in light from a point: longer.
+param curves 1 -5 0 10 5 0 10
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param look 0 0 30
+param from_point 1
+kind numbers
+cannot openscad OpenSCAD has no curves, only areas and bodies
+value opencascade length 0 14.999999999999998
+value opencascade centre 0 -1.089406342913435e-15 0.0 0.0
+value opencascade box 0 -7.499999999999999 0.0 0.0 7.499999999999999 0.0 0.0
+value opencascade single 0 0.0
+value formula length 0 15.0
+value formula centre 0 0.0 0.0 0.0
+end
+case from_point_circle
+why A level circle in light from a point: a larger circle.
+param curves 2 6 4 0 10 0 0 1 1 0 0 0 360
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param look 0 0 40
+param from_point 1
+kind numbers
+cannot openscad OpenSCAD has no curves, only areas and bodies
+value opencascade length 0 50.26548242463711
+value opencascade centre 0 5.3333333333335915 7.902124973691618e-12 0.0
+value opencascade box 0 -2.6666667666666664 -8.000000100000001 -1e-07 13.33333343341368 8.000000099999998 1e-07
+value opencascade single 0 0.0
+value formula length 0 50.26548245743669
+value formula centre 0 5.333333333333333 0.0 0.0
+end
+case from_point_leaning
+why A circle that leans in light from a point.
+param curves 2 6 4 0 10 1 1 3 1 0 0 0 360
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param look 3 -5 40
+param from_point 1
+kind numbers
+cannot openscad OpenSCAD has no curves, only areas and bodies
+value opencascade length 0 46.69420342434887
+value opencascade centre 0 3.903540904119543 1.2759462759320077 0.0
+value opencascade box 0 -3.688141683354174 -6.019635736120833 -1e-07 11.495223487968186 8.57152828972932 1e-07
+value opencascade single 0 0.0
+end
+case from_point_spline
+why A spline in light from a point beside it.
+param curves 3 0 0 0 10 0 12 20 25 -6 35 5 9
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param look 10 0 60
+param from_point 1
+kind numbers
+cannot openscad OpenSCAD has no curves, only areas and bodies
+value opencascade length 0 45.477971278908605
+value opencascade centre 0 19.600298569762526 8.427392658110149 0.0
+value opencascade box 0 -1e-07 -1.0001022320367162e-07 -1e-07 39.41176480588248 13.371947541756628 1e-07
+value opencascade single 0 0.0
+end
+case covered
+why Three lines above each other: each place once.
+param curves 1 0 0 0 20 0 0
+param curves 1 10 0 5 35 0 5
+param curves 1 5 0 9 12 0 1
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param look 0 0 -1
+param from_point 0
+kind numbers
+cannot openscad OpenSCAD has no curves, only areas and bodies
+value opencascade length 0 35.0
+value opencascade centre 0 17.500000000000004 0.0 0.0
+value opencascade box 0 0.0 0.0 0.0 35.0 0.0 0.0
+value opencascade single 0 0.0
+value formula length 0 35.0
+value formula centre 0 17.5 0.0 0.0
+end
+case covered_arcs
+why Two arcs of one circle at two heights that cover each other in part.
+param curves 2 10 0 0 0 0 0 1 1 0 0 0 200
+param curves 2 10 0 0 7 0 0 -1 1 0 0 -90 30
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param look 0 0 -1
+param from_point 0
+kind numbers
+cannot openscad OpenSCAD has no curves, only areas and bodies
+value opencascade length 0 40.14257279586958
+value opencascade centre 0 0.39354691458785274 4.498261817329616 0.0
+value opencascade box 0 -10.0 -5.000000000000002 0.0 10.0 10.0 0.0
+value opencascade single 0 0.0
+value formula length 0 40.142572795869576
+end
+case covered_whole
+why Two whole circles above each other, begun at other places.
+param curves 2 10 0 0 0 0 0 1 1 0 0 0 360
+param curves 2 10 0 0 7 0 0 1 0 1 0 0 360
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param look 0 0 -1
+param from_point 0
+kind numbers
+cannot openscad OpenSCAD has no curves, only areas and bodies
+value opencascade length 0 62.83185307179586
+value opencascade centre 0 -4.297282769621818e-15 4.523455546970335e-15 0.0
+value opencascade box 0 -10.0 -10.0 0.0 10.0 10.0 0.0
+value opencascade single 0 0.0
+value formula length 0 62.83185307179586
+end
+case points_together
+why Two lines above each other and across the plane, and one with its end there.
+param curves 1 4 5 6 4 5 60
+param curves 1 4 5 70 4 5 80
+param curves 1 9 9 0 9 9 8
+param curves 1 9 9 8 20 9 8
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param look 0 0 -1
+param from_point 0
+kind numbers
+cannot openscad OpenSCAD has no curves, only areas and bodies
+value opencascade length 0 11.0
+value opencascade centre 0 14.499999999999988 9.000000000000083 0.0
+value opencascade box 0 9.0 9.0 0.0 20.0 9.0 0.0
+value opencascade single 0 1.0
+value formula length 0 11.0
+value formula single 0 1.0
+end
+case tiny
+why An arc of 0.02 mm beside a line of 500 mm.
+param curves 1 0 0 0 500 0 40
+param curves 2 0.02 500 10 4 0 1 1 1 0 0 0 270
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+param look 0 0 -1
+param from_point 0
+kind numbers
+cannot openscad OpenSCAD has no curves, only areas and bodies
+value opencascade length 0 500.0810386328628
+value opencascade centre 0 250.04051210105078 0.0016210240853701968 0.0
+value opencascade box 0 0.0 0.0 0.0 500.02 10.01414213562373 0.0
+value opencascade single 0 0.0
+end

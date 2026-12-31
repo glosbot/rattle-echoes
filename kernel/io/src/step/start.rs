@@ -4,17 +4,24 @@
 //! Where the parameters of a surface begin. The same surface can begin at another place, and other programs read some
 //! faces only when it does.
 
-use super::chart::{Chart, Step, area};
+use super::chart::{Chart, Step};
 use super::lines::{Line, Outline, SAME, borders};
 use super::scene::Pieces;
+use crate::exact::Side;
 use geom::{Frame, SplineSurface, Surface};
 use num::Vec3;
 use std::collections::BTreeSet;
 use std::f64::consts::FRAC_PI_2;
 use std::sync::Arc;
 
-/// A border this close to the pole of a sphere needs another pole, in radians.
+/// A border this close to the pole of a sphere needs another pole when there is one, in radians.
 const POLE: f64 = 0.05;
+/// A border that passes a pole closer than this turns fast there, and other programs follow it with a coarse curve: one that
+/// passed at 0.09 made a part of 700 mm² 1.4 mm² larger. An axis from which the borders are `FARTHER` away is better.
+const NEAR: f64 = 0.15;
+const FARTHER: f64 = 1.3;
+/// The same as `POLE` when there is none, as for a ball with nothing but a tiny hole.
+const LEAST: f64 = 1e-3;
 
 /// The same spline surface with parameters that begin beside the face, or where a seam cuts few edges. `None` when there
 /// is no such place, or they do already.
@@ -51,6 +58,14 @@ fn has_seam(outline: &Outline) -> [bool; 2] {
             }
         }
         for part in steps.chunk_by(|a, b| a.side == b.side).filter(|part| twice.contains(&sides[part[0].side].edge)) {
+            // What goes around in a tip is no part of the edge
+            let part = if let [.., a, b] = part
+                && a.t == b.t
+            {
+                &part[..part.len() - 1]
+            } else {
+                part
+            };
             let wide = [0, 1].map(|way| {
                 let at = || part.iter().map(|step| step.at[way] / outline.chart.turn(way));
                 at().fold(f64::NEG_INFINITY, f64::max) - at().fold(f64::INFINITY, f64::min)
@@ -121,6 +136,30 @@ pub fn poles(pieces: &Pieces, number: usize, frame: Frame, radius: f64) -> Optio
         ways.extend(sum.unit());
     }
     ways.extend([frame.x, frame.y]);
+    best_pole(pieces, number, frame, radius, &borders, ways).or_else(|| {
+        // The face leaves out nothing but a narrow window
+        let row = |sides: &&Vec<Side>| {
+            let points = sides.iter().flat_map(|side| {
+                let curve = &pieces.edges[side.edge as usize].curve;
+                let (from, to) = if side.forward { (curve.start, curve.end) } else { (curve.end, curve.start) };
+                (0..16).map(move |i| curve.curve.point(from + (to - from) * f64::from(i) / 16.0) - frame.origin)
+            });
+            points.collect::<Vec<Vec3>>()
+        };
+        let ways = body::faces::away_from(&borders.iter().map(row).collect::<Vec<_>>());
+        best_pole(pieces, number, frame, radius, &borders, ways)
+    })
+}
+
+/// The best of some directions for the axis of a sphere.
+fn best_pole(
+    pieces: &Pieces,
+    number: usize,
+    frame: Frame,
+    radius: f64,
+    borders: &[&Vec<Side>],
+    ways: Vec<Vec3>,
+) -> Option<Frame> {
     let mut best: Option<(f64, Frame)> = None;
     for way in ways {
         let Some(turned) = Frame::new(frame.origin, way, frame.x).or_else(|| Frame::around(frame.origin, way)) else {
@@ -128,14 +167,18 @@ pub fn poles(pieces: &Pieces, number: usize, frame: Frame, radius: f64) -> Optio
         };
         let surface = Surface::Sphere { frame: turned, radius };
         let Some(chart) = Chart::new(&surface, frame.origin) else { continue };
-        let traces: Vec<Vec<Step>> = borders.iter().map(|sides| chart.trace(pieces, sides)).collect();
+        let traces: Vec<Vec<Step>> =
+            borders.iter().map(|sides| chart.trace(pieces, sides, pieces.faces[number].flipped)).collect();
         let far = traces.iter().flatten().fold(f64::INFINITY, |far, step| far.min(FRAC_PI_2 - step.at[1].abs()));
         let turns: i32 = traces.iter().map(|steps| chart.turns(0, steps).abs()).sum();
-        // Without a border that runs around, both poles lie in the face when its borders are only those of holes
-        let is_patch = (area(&traces) > 0.0) != pieces.faces[number].flipped;
-        let fits = far > POLE && ((1..=2).contains(&turns) || (turns == 0 && is_patch));
+        // Without a border that runs around, both poles lie in the face when its borders are only those of holes, or none
+        // does. Then it has a seam from one to the other, or needs none
+        let fits = far > LEAST && turns <= 2;
         // The axis that the sphere has is as good as any other
-        if fits && best.is_none_or(|(least, _)| far > least + 0.5) {
+        let is_better = |least: f64| {
+            far > least + 0.5 || (least <= NEAR && far > FARTHER * least) || (least <= POLE && far > least)
+        };
+        if fits && best.is_none_or(|(least, _)| is_better(least)) {
             best = Some((far, turned));
         }
     }

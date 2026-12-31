@@ -4,7 +4,7 @@
 //! All points of a partition. No two of them are closer together than the reach.
 
 use num::Vec3;
-use std::collections::BTreeMap;
+use std::collections::HashMap;
 
 #[derive(Clone)]
 pub struct Pool {
@@ -14,12 +14,12 @@ pub struct Pool {
     /// The middle of everything, so that squares of lengths do not lose digits far away from the origin.
     pub middle: Vec3,
     /// The points of each cell. A cell is twice as wide as the reach, so a search looks into at most two along each axis.
-    cells: BTreeMap<(i64, i64, i64), Vec<u32>>,
+    cells: HashMap<(i64, i64, i64), Vec<u32>>,
 }
 
 impl Pool {
     pub fn new(reach: f64, middle: Vec3) -> Pool {
-        Pool { points: Vec::new(), reach, middle, cells: BTreeMap::new() }
+        Pool { points: Vec::new(), reach, middle, cells: HashMap::new() }
     }
 
     fn cell(&self, x: f64) -> i64 {

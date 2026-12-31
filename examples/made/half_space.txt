@@ -42,6 +42,18 @@ NOTE  half_space_loaf | Slice 3 181463.777501 mm³, expected 181463.777501
 NOTE  half_space_loaf | Slice 4 181463.777501 mm³, expected 181463.777501
 NOTE  half_space_loaf | Slice 5 181463.777501 mm³, expected 181463.777501
 NOTE  half_space_loaf | All slices and the rest, together the loaf 3264588.557903 mm³, expected 3264588.557903
+OK    half_space_thermos | Whole flask | before solid, 249902.700019 mm3, 193332.129214 mm2, 18 faces, 16 edges
+OK    half_space_thermos | Everything below the level | tool solid, 3895173.181848 mm3, 153964.105326 mm2, 6 faces, 12 edges
+OK    half_space_thermos | Table | result solid, 850866.647044 mm3, 136176.568401 mm2, 6 faces, 12 edges
+OK    half_space_thermos | Stopper | result solid, 50686.455873 mm3, 8670.795724 mm2, 5 faces, 4 edges
+OK    half_space_thermos | Flask | result solid, 124951.350010 mm3, 99329.064607 mm2, 19 faces, 48 edges
+OK    half_space_thermos | Tea | result solid, 201597.368210 mm3, 24877.050336 mm2, 5 faces, 9 edges
+OK    half_space_thermos | Cup | result solid, 18118.947131 mm3, 12486.906035 mm2, 6 faces, 12 edges
+OK    half_space_thermos | Tea in the cup | result solid, 33528.836093 mm3, 6406.592510 mm2, 4 faces, 6 edges
+OK    half_space_thermos | Everything behind the cut | tool solid, 7627248.834966 mm3, 297476.845864 mm2, 6 faces, 12 edges
+NOTE  half_space_thermos | Tea in the flask 403194.736420 mm³
+NOTE  half_space_thermos | Tea and air 527442.383310 mm³, expected 527442.383310
 EQUAL   half_space_emerald | 11 solids, 2462851.548159 mm3, 207989.797594 mm2
-EQUAL   half_space_loaf | 13 solids, 5210388.557875 mm3, 862308.850597 mm2
-EQUAL   half_space_sundial | 17 solids, 6485853.249112 mm3, 350145.306881 mm2
+EQUAL   half_space_loaf | 13 solids, 5210388.557876 mm3, 862308.850597 mm2
+EQUAL   half_space_sundial | 17 solids, 6485853.248957 mm3, 350145.306917 mm2
+EQUAL   half_space_thermos | 6 solids, 1279749.603890 mm3, 287946.977625 mm2

@@ -3,6 +3,7 @@
 
 //! Patterns and places. The examples lie in the folders of the operations.
 
+mod arrange;
 mod construction;
 mod mirror;
 mod move_body;
@@ -77,8 +78,13 @@ pub(crate) const GROUP: Group = Group {
             folder: "move_body",
             name: "Move and turn",
             about: move_body::ABOUT,
-            built: &["by a matrix, around an axis", "copy", "surface bodies: move, turn, mirror, scale, repeat"],
-            missing: &["from point to point, two points on two points, align faces"],
+            built: &[
+                "by a matrix, around an axis",
+                "copy",
+                "from point to point, two points on two points, align faces",
+                "surface bodies: move, turn, mirror, scale, repeat",
+            ],
+            missing: &[],
             examples: move_body::EXAMPLES,
         },
         Operation {
@@ -86,21 +92,22 @@ pub(crate) const GROUP: Group = Group {
             folder: "scale",
             name: "Scale",
             about: scale::ABOUT,
-            built: &["evenly, smaller, or up to 1.25 times as large"],
-            missing: &[
+            built: &[
+                "evenly, smaller, or up to 1.25 times as large",
                 "evenly, curved bodies more than 1.25 times as large",
                 "unevenly: cylinders become elliptical, faces become splines",
             ],
+            missing: &[],
             examples: scale::EXAMPLES,
         },
         Operation {
             id: "arrange",
             folder: "arrange",
             name: "Lay parts out on a plate",
-            about: "",
-            built: &[],
-            missing: &["outlines or boxes packed on a plane or in a box, with a gap"],
-            examples: &[],
+            about: arrange::ABOUT,
+            built: &["outlines or boxes packed on a plane or in a box, with a gap"],
+            missing: &[],
+            examples: arrange::EXAMPLES,
         },
         Operation {
             id: "construction",
@@ -113,15 +120,14 @@ pub(crate) const GROUP: Group = Group {
                 "plane through three points",
                 "plane by a point and a direction",
                 "axis by a line",
-                "plane across a path at a distance",
-                "axis where two planes meet, axis square to a face at a point",
-            ],
-            missing: &[
                 "plane in the middle between two faces, through two edges",
                 "plane touching a round face, at an angle or at a point",
+                "plane across a path at a distance",
+                "axis where two planes meet, axis square to a face at a point",
                 "axis of a cylinder, cone or ring",
                 "point at a corner, where two edges, three planes, or an edge and a plane meet; centre of a circle, ball or ring",
             ],
+            missing: &[],
             examples: construction::EXAMPLES,
         },
         Operation {

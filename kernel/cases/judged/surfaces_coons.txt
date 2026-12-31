@@ -1,8 +1,8 @@
-# Written by judges/judge.py on 2026-12-25. Do not change it by hand.
+# Written by judges/judge.py on 2026-12-28. Do not change it by hand.
 operation surfaces_coons
 about Coons: a patch between four, three or two bent curves.
 judge opencascade 7.8.1.1.post1
-judge openscad 2021.01
+judge openscad 2025.02.01
 case flat
 why Four lines in one plane: a plane.
 param curves 0 0 0 0 30 0 0
@@ -1817,13 +1817,12 @@ param curves 1 0.0 10.0 -15.166666666666668 1.0 0.0 -0.0 0 0 1 18.16666666666666
 param blend even
 kind sheet
 how openscad extrapolated from 24, 48 and 96 facets
-wider box 0.16 its box ends at 6.436 mm, but the middle of the patch lies at 600/91 = 6.593 mm by the formula
 value opencascade centre 0 10.0 10.0 4.241177237029181
-value opencascade box 0 -1e-07 -1.0000000088817842e-07 -1e-07 20.0000001 20.0000001 6.436077157793345
+value opencascade box 0 -1e-07 -1.0000000088817842e-07 -1e-07 20.0000001 20.0000001 6.593406593406593
 value opencascade area 0 458.7067923248673
 count opencascade faces 1
 count opencascade edges 4
-value openscad area 5.83e-05 458.7066913897384
+value openscad area 5.61e-05 458.7067934053602
 value formula area 0 458.70679337049296
 value formula box 0 0.0 0.0 0.0 20.0 20.0 6.593406593406593
 face 458.706792 10.0000000 10.0000000 4.2411772

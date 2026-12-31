@@ -3,9 +3,12 @@
 
 //! A place on a spline surface: its point, the derivatives there and the normal.
 
-use super::basis::{shares, span};
+use super::basis::{shares, shares_in, span};
 use crate::{Derivatives, SplineSurface};
 use num::Vec3;
+
+/// How often each of `Derivatives` is derived along u and along v.
+const ORDERS: [(usize, usize); 6] = [(0, 0), (1, 0), (0, 1), (2, 0), (1, 1), (0, 2)];
 
 impl SplineSurface {
     /// The point at the parameters u and v.
@@ -21,13 +24,28 @@ impl SplineSurface {
 
     /// The points that count at a place, summed with their shares and with the derivatives of these, and the sums of the
     /// weights: in the order of `Derivatives`, those of less than `ROWS` derivatives. The others stay 0.
-    fn mixed<const ROWS: usize>(&self, (span_u, span_v): (usize, usize), u: f64, v: f64) -> ([Vec3; 6], [f64; 6]) {
+    fn mixed<const ROWS: usize>(&self, spans: (usize, usize), u: f64, v: f64) -> ([Vec3; 6], [f64; 6]) {
+        // Nearly all surfaces have low degrees, and with loops of a known length they are read several times faster
+        match (self.degree_u, self.degree_v) {
+            (1, 1) => self.mixed_low::<ROWS, 2, 2>(spans, u, v),
+            (1, 2) => self.mixed_low::<ROWS, 2, 3>(spans, u, v),
+            (1, 3) => self.mixed_low::<ROWS, 2, 4>(spans, u, v),
+            (2, 1) => self.mixed_low::<ROWS, 3, 2>(spans, u, v),
+            (2, 2) => self.mixed_low::<ROWS, 3, 3>(spans, u, v),
+            (2, 3) => self.mixed_low::<ROWS, 3, 4>(spans, u, v),
+            (3, 1) => self.mixed_low::<ROWS, 4, 2>(spans, u, v),
+            (3, 2) => self.mixed_low::<ROWS, 4, 3>(spans, u, v),
+            (3, 3) => self.mixed_low::<ROWS, 4, 4>(spans, u, v),
+            _ => self.mixed_any::<ROWS>(spans, u, v),
+        }
+    }
+
+    /// `mixed` for all degrees.
+    fn mixed_any<const ROWS: usize>(&self, (span_u, span_v): (usize, usize), u: f64, v: f64) -> ([Vec3; 6], [f64; 6]) {
         let rows_u: [_; ROWS] = shares(&self.knots_u, self.degree_u, span_u, u);
         let rows_v: [_; ROWS] = shares(&self.knots_v, self.degree_v, span_v, v);
         let count_v = self.count_v();
         let first_v = span_v - self.degree_v;
-        // The order of the derivatives along u and along v
-        let orders = [(0, 0), (1, 0), (0, 1), (2, 0), (1, 1), (0, 2)];
         let mut sums = [Vec3::ZERO; 6];
         let mut weights = [0.0; 6];
         for i in 0..=self.degree_u {
@@ -43,9 +61,53 @@ impl SplineSurface {
                     line_weights[k] += share;
                 }
             }
-            for (k, (along_u, along_v)) in orders.into_iter().take(ROWS * (ROWS + 1) / 2).enumerate() {
+            for (k, (along_u, along_v)) in ORDERS.into_iter().take(ROWS * (ROWS + 1) / 2).enumerate() {
                 sums[k] = sums[k] + line[along_v] * rows_u[along_u][i];
                 weights[k] += line_weights[along_v] * rows_u[along_u][i];
+            }
+        }
+        (sums, weights)
+    }
+
+    /// `mixed` where `NU` by `NV` points count, one more than the degrees: the same steps and so the same digits. Only the
+    /// weights stay 0 when the surface has none.
+    fn mixed_low<const ROWS: usize, const NU: usize, const NV: usize>(
+        &self,
+        (span_u, span_v): (usize, usize),
+        u: f64,
+        v: f64,
+    ) -> ([Vec3; 6], [f64; 6]) {
+        let rows_u: [[f64; NU]; ROWS] = shares_in(&self.knots_u, NU - 1, span_u, u);
+        let rows_v: [[f64; NV]; ROWS] = shares_in(&self.knots_v, NV - 1, span_v, v);
+        let count_v = self.knots_v.len() - NV;
+        let mut sums = [Vec3::ZERO; 6];
+        let mut weights = [0.0; 6];
+        for i in 0..NU {
+            let row = (span_u + 1 - NU + i) * count_v + span_v + 1 - NV;
+            let points = &self.points[row..row + NV];
+            let mut line = [Vec3::ZERO; ROWS];
+            if self.weights.is_empty() {
+                for (k, line) in line.iter_mut().enumerate() {
+                    for j in 0..NV {
+                        *line = *line + points[j] * rows_v[k][j];
+                    }
+                }
+            } else {
+                let own = &self.weights[row..row + NV];
+                let mut line_weights = [0.0; ROWS];
+                for k in 0..ROWS {
+                    for j in 0..NV {
+                        let share = rows_v[k][j] * own[j];
+                        line[k] = line[k] + points[j] * share;
+                        line_weights[k] += share;
+                    }
+                }
+                for (k, (along_u, along_v)) in ORDERS.into_iter().take(ROWS * (ROWS + 1) / 2).enumerate() {
+                    weights[k] += line_weights[along_v] * rows_u[along_u][i];
+                }
+            }
+            for (k, (along_u, along_v)) in ORDERS.into_iter().take(ROWS * (ROWS + 1) / 2).enumerate() {
+                sums[k] = sums[k] + line[along_v] * rows_u[along_u][i];
             }
         }
         (sums, weights)
@@ -98,10 +160,12 @@ impl SplineSurface {
         let across = along_u.cross(along_v);
         let step_u = self.knots_u[span_u + 1] - self.knots_u[span_u];
         let step_v = self.knots_v[span_v + 1] - self.knots_v[span_v];
-        let noise = 1e-9 * self.reach(span_u, span_v);
-        let is_clear = along_u.length() * step_u > noise
-            && along_v.length() * step_v > noise
-            && across.length() > 1e-6 * along_u.length() * along_v.length();
+        // Squares are compared, as this is asked for every place and a length takes longer than all of the rest here
+        let noise = 1e-18 * self.reach(span_u, span_v);
+        let (long_u, long_v) = (along_u.dot(along_u), along_v.dot(along_v));
+        let is_clear = long_u * step_u * step_u > noise
+            && long_v * step_v * step_v > noise
+            && across.dot(across) > 1e-12 * long_u * long_v;
         let normal =
             if is_clear { across.unit() } else { self.normal_of(&self.derivatives_in(span_u, span_v, u, v), u, v) };
         (point, normal)
@@ -150,7 +214,7 @@ impl SplineSurface {
         if there.dot(normal) > 0.99 { Some(normal) } else { None }
     }
 
-    /// How far the points that count in a piece are from the origin at most.
+    /// How far the points that count in a piece are from the origin at most, squared.
     fn reach(&self, span_u: usize, span_v: usize) -> f64 {
         let count_v = self.count_v();
         let mut result = 0.0f64;
@@ -159,7 +223,7 @@ impl SplineSurface {
                 result = result.max(point.dot(*point));
             }
         }
-        result.sqrt()
+        result
     }
 
     /// The largest derivative along one direction, roughly, from the points.

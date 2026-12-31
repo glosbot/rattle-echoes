@@ -22,7 +22,7 @@ use feature::{Axis, Row, circle, mirror, moved, rows, scale, turn};
 use geom::Frame;
 use help::{at, flat, plane, raised, rectangle, refused};
 use judged::{Case, Ours, compare};
-use num::{Error, Fault, Matrix, Result, Vec3};
+use num::{Error, Matrix, Result, Vec3};
 
 /// What `ours` measures, but with the exact box, as in `judged_sheets.rs`.
 fn exact(shapes: &Shapes, body: &Body) -> Result<Ours> {
@@ -275,11 +275,11 @@ fn moves_and_patterns_that_are_refused() {
     let row = Row { direction: Vec3::X, count: 3, spacing: 0.0, symmetric: false };
     refused(rows(&row, None), "same place");
     refused(rows(&Row { count: 0, ..row }, None), "at least the original");
-    let grown = moved(&mut shapes, &tube, &scale(Vec3::ZERO, 3.0).expect("a matrix"));
-    match grown {
-        Err(Error { fault: Fault::Missing, text, .. }) => assert!(text.contains("finer facets"), "{text}"),
-        other => panic!("a tube three times as large: {:?}", other.map(|body| body.mesh.triangles.len())),
-    }
+    // Refused until round bodies could get finer facets; now it is a tube of radius 15 and height 60
+    let grown = moved(&mut shapes, &tube, &scale(Vec3::ZERO, 3.0).expect("a matrix")).expect("a larger tube");
+    assert!(!grown.solid && grown.mesh.triangles.len() > tube.mesh.triangles.len());
+    let area = body::measure(&shapes, &grown).expect("a measure").area;
+    assert!((area / (std::f64::consts::TAU * 15.0 * 60.0) - 1.0).abs() < 1e-6, "{area}");
 }
 
 /// Copies side by side come apart again, each with its front.

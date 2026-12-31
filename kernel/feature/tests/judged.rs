@@ -167,6 +167,14 @@ fn a_wrong_result_is_found() -> Result<()> {
     assert!(mirrored.contains("centre differs") && !mirrored.contains("volume differs"), "{mirrored}");
     assert!(said(Ours { counts: Vec::new(), ..drilled([9.0, 7.0], 4.0)? }).contains("faces: we count nothing"));
     assert!(said(Ours { values: Vec::new(), ..drilled([9.0, 7.0], 4.0)? }).contains("does not measure volume"));
+    // A mesh has no such faces and edges and says so. All else is compared, and the line tells what was not.
+    let mesh = |radius: f64| -> Result<Ours> {
+        Ok(Ours { without: &["faces", "edges"], faces: Vec::new(), ..drilled([9.0, 7.0], radius)? })
+    };
+    let lines = judged::lines(case("drilled"), mesh(4.0)?);
+    assert!(lines.iter().all(|(text, wrong)| wrong.is_empty() && text.contains(" without=faces,edges ")), "{lines:?}");
+    assert!(said(mesh(4.003)?).contains("volume differs"));
+    assert!(said(Ours { counts: Vec::new(), ..mesh(4.0)? }).contains("bodies: we count nothing"));
     // One distance that is no number, before many that are fine.
     let first = std::cell::Cell::new(f64::NAN);
     let beside: judged::Beside = Box::new(move |_, _| (first.replace(0.0), 0.0));

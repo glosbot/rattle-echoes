@@ -1,0 +1,35 @@
+OK    wedge_hopper | Funnel, still solid | before solid, 6023000.000000 mm3, 224314.417471 mm2, 6 faces, 12 edges
+OK    wedge_hopper | Second wedge that hollows it out | tool solid, 5396000.000000 mm3, 208939.617806 mm2, 6 faces, 12 edges
+OK    wedge_hopper | Hopper | result solid, 2304509.332346 mm3, 717400.563607 mm2, 55 faces, 144 edges
+OK    wedge_hopper | Grain | result solid, 10016000.000000 mm3, 270247.222258 mm2, 13 faces, 24 edges
+OK    wedge_hopper | Hopper, cut open | result solid, 1152254.666173 mm3, 362240.281804 mm2, 38 faces, 102 edges
+OK    wedge_hopper | Grain, cut open | result solid, 5008000.000000 mm3, 192573.611129 mm2, 11 faces, 22 edges
+NOTE  wedge_hopper | Room in the funnel 5396000.000000 mm³, expected 5396000.000000
+NOTE  wedge_hopper | Grain 10016000.000000 mm³, expected 10016000.000000
+OK    wedge_chapel | Walls without openings | before solid, 2101967.047405 mm3, 137490.774402 mm2, 50 faces, 144 edges
+OK    wedge_chapel | Walls | result solid, 2060894.647405 mm3, 145193.145277 mm2, 115 faces, 309 edges
+OK    wedge_chapel | Roof | result solid, 684429.907174 mm3, 67145.461178 mm2, 20 faces, 49 edges
+OK    wedge_chapel | Spire | result solid, 200373.333333 mm3, 22952.433352 mm2, 5 faces, 8 edges
+OK    wedge_chapel | Ball on the spire | result solid, 523.598776 mm3, 314.159265 mm2, 1 faces, 0 edges
+OK    wedge_chapel | Ground | result solid, 700333.333333 mm3, 155756.349186 mm2, 6 faces, 12 edges
+NOTE  wedge_chapel | Stone in one buttress 10912.000000 mm³, expected 10912.000000
+NOTE  wedge_chapel | Roof 649677.333333 mm³, expected 649677.333333
+NOTE  wedge_chapel | Spire 200373.333333 mm³, expected 200373.333333
+OK    wedge_keypad | Case | result solid, 145590.000000 mm3, 31092.777709 mm2, 11 faces, 24 edges
+OK    wedge_keypad | Block that hollows out the first key | tool solid, 1178.375000 mm3, 721.430082 mm2, 6 faces, 12 edges
+OK    wedge_keypad | Keys | result solid, 13396.775976 mm3, 17253.604868 mm2, 156 faces, 312 edges
+OK    wedge_keypad | Keys at the edge | result solid, 7814.785986 mm3, 10083.349706 mm2, 91 faces, 182 edges
+OK    wedge_keypad | Enter key | result solid, 1116.397998 mm3, 1444.049361 mm2, 13 faces, 26 edges
+OK    wedge_keypad | Key on its back | result solid, 1116.397998 mm3, 1434.040159 mm2, 13 faces, 26 edges
+NOTE  wedge_keypad | Plastic in one key 1116.397998 mm³, expected 1116.397998
+OK    wedge_twisted_tower | Ground | result solid, 245500.000000 mm3, 70800.000000 mm2, 11 faces, 24 edges
+OK    wedge_twisted_tower | Tower without plates | before solid, 812634.156233 mm3, 64431.942903 mm2, 58 faces, 116 edges
+OK    wedge_twisted_tower | Glass | result solid, 676911.231681 mm3, 138562.666807 mm2, 84 faces, 168 edges
+OK    wedge_twisted_tower | Plates | result solid, 167009.625000 mm3, 122306.250000 mm2, 90 faces, 180 edges
+OK    wedge_twisted_tower | Roof | result solid, 6059.761868 mm3, 2577.923485 mm2, 12 faces, 24 edges
+OK    wedge_twisted_tower | One twisted block | result solid, 88920.407763 mm3, 12710.478147 mm2, 6 faces, 12 edges
+NOTE  wedge_twisted_tower | Room in the tower 812634.156233 mm³, expected 812634.156233
+EQUAL   wedge_chapel | 5 solids, 3646554.820021 mm3, 391361.548258 mm2
+EQUAL   wedge_hopper | 4 solids, 18480763.998520 mm3, 1542461.678798 mm2
+EQUAL   wedge_keypad | 22 solids, 169034.357959 mm3, 61307.821804 mm2
+EQUAL   wedge_twisted_tower | 32 solids, 1184401.026314 mm3, 346957.321228 mm2

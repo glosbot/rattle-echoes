@@ -1,0 +1,36 @@
+OK    lofted_flange_duct_transition | Transition | result solid, 230184.890168 mm3, 309925.596511 mm2, 46 faces, 127 edges
+OK    lofted_flange_duct_transition | Frame | result solid, 116078.159386 mm3, 68004.106097 mm2, 26 faces, 64 edges
+OK    lofted_flange_duct_transition | Collar | result solid, 60770.968291 mm3, 35060.174014 mm2, 4 faces, 4 edges
+OK    lofted_flange_duct_transition | Pipe | result solid, 53273.557423 mm3, 72553.511538 mm2, 4 faces, 4 edges
+OK    lofted_flange_duct_transition | Flat pattern | result solid, 230184.890168 mm3, 309793.460229 mm2, 46 faces, 132 edges
+OK    lofted_flange_duct_transition | Bend lines of the flat pattern | result solid, 7766.655260 mm3, 20876.672062 mm2, 60 faces, 40 edges
+NOTE  lofted_flange_duct_transition | Volume of the folded transition 230184.890168 mm³, expected 230184.890168
+NOTE  lofted_flange_duct_transition | Creases to fold 20.000000 
+NOTE  lofted_flange_duct_transition | Volume of the pipe 53273.557423 mm³, expected 53273.557423
+OK    lofted_flange_cooker_hood | Canopy | result solid, 606254.368242 mm3, 814398.964586 mm2, 22 faces, 55 edges
+OK    lofted_flange_cooker_hood | Rim | result solid, 152702.985095 mm3, 209712.099531 mm2, 18 faces, 48 edges
+OK    lofted_flange_cooker_hood | Pipe | result solid, 243536.262506 mm3, 326237.118316 mm2, 4 faces, 4 edges
+OK    lofted_flange_cooker_hood | Wall | result solid, 7128000.000000 mm3, 760800.000000 mm2, 6 faces, 12 edges
+OK    lofted_flange_cooker_hood | Worktop | result solid, 13252800.000000 mm3, 755600.000000 mm2, 6 faces, 12 edges
+OK    lofted_flange_cooker_hood | Cooker | result solid, 1262858.336053 mm3, 431989.168026 mm2, 10 faces, 24 edges
+OK    lofted_flange_cooker_hood | Ring 1 | result solid, 4552.167755 mm3, 10115.928345 mm2, 4 faces, 4 edges
+OK    lofted_flange_cooker_hood | Ring 2 | result solid, 3421.194400 mm3, 7602.654222 mm2, 4 faces, 4 edges
+OK    lofted_flange_cooker_hood | Ring 3 | result solid, 3421.194400 mm3, 7602.654222 mm2, 4 faces, 4 edges
+OK    lofted_flange_cooker_hood | Ring 4 | result solid, 4552.167755 mm3, 10115.928345 mm2, 4 faces, 4 edges
+OK    lofted_flange_cooker_hood | Pot | result solid, 162765.915382 mm3, 111469.990535 mm2, 4 faces, 4 edges
+OK    lofted_flange_cooker_hood | Bottom of the pot | result solid, 60318.578949 mm3, 41720.350440 mm2, 3 faces, 2 edges
+OK    lofted_flange_cooker_hood | Flat pattern | result solid, 606254.367989 mm3, 813165.194295 mm2, 22 faces, 60 edges
+OK    lofted_flange_cooker_hood | Bend lines of the flat pattern | result solid, 23712.731093 mm3, 30497.873745 mm2, 24 faces, 16 edges
+NOTE  lofted_flange_cooker_hood | Volume of the canopy 606254.368242 mm³, expected 606254.367989
+OK    lofted_flange_grain_scoop | Shovel | result solid, 43531.761409 mm3, 59074.690721 mm2, 10 faces, 24 edges
+OK    lofted_flange_grain_scoop | End wall | result solid, 14276.797004 mm3, 10300.293843 mm2, 6 faces, 12 edges
+OK    lofted_flange_grain_scoop | Ferrule | result solid, 11699.291042 mm3, 2902.831612 mm2, 3 faces, 2 edges
+OK    lofted_flange_grain_scoop | Grip | result solid, 50560.006769 mm3, 9071.348787 mm2, 3 faces, 2 edges
+OK    lofted_flange_grain_scoop | Knob | result solid, 14137.166941 mm3, 2827.433388 mm2, 1 faces, 0 edges
+OK    lofted_flange_grain_scoop | Grain | result solid, 51572.385002 mm3, 25786.192501 mm2, 57 faces, 0 edges
+OK    lofted_flange_grain_scoop | Flat pattern | result solid, 43531.761406 mm3, 59073.419554 mm2, 10 faces, 24 edges
+OK    lofted_flange_grain_scoop | Bend lines of the flat pattern | result solid, 385.487751 mm3, 1289.483065 mm2, 6 faces, 4 edges
+NOTE  lofted_flange_grain_scoop | Volume of the shovel 43531.761409 mm³, expected 43531.761406
+EQUAL   lofted_flange_cooker_hood | 21 solids, 23515150.268629 mm3, 4331027.924412 mm2
+EQUAL   lofted_flange_duct_transition | 25 solids, 698259.120697 mm3, 816213.520451 mm2
+EQUAL   lofted_flange_grain_scoop | 65 solids, 229694.657326 mm3, 170325.693471 mm2

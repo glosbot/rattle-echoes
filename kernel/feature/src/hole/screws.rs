@@ -38,7 +38,7 @@ pub fn for_thread(name: &str, length: Option<f64>) -> Result<Hole> {
     let thread = thread(name)?;
     let depth = match length {
         None => Depth::Through,
-        Some(length) if length > 0.0 && length.is_finite() => Depth::Shoulder(length + 3.0 * thread.pitch),
+        Some(length) if length > 0.0 && length < 1e9 => Depth::Shoulder(length + 3.0 * thread.pitch),
         Some(length) => return Err(Error::refused(format!("a thread cannot be {length} mm long"))),
     };
     Ok(Hole { tip: Some(DRILL_TIP), ..Hole::new(thread.drill, depth) })

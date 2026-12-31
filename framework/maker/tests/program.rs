@@ -66,6 +66,34 @@ fn builds_a_design_into_four_files() {
     assert!(folder.file("hello_box.3mf").starts_with(b"PK") && folder.file("hello_box.glb").starts_with(b"glTF"));
 }
 
+/// Builds a design that Fusion built before, and reads its STEP file again.
+fn writes_all_its_bodies(design: &str, settings: &[&str]) {
+    let folder = Folder::new(design);
+    let (code, printed, errors) = maker(&[&["build", design], settings, &["--out", folder.name()]].concat());
+    let said: Vec<&str> = printed.lines().filter(|line| line.starts_with("stop")).collect();
+    assert_eq!((code, errors.as_str()), (0, ""), "{said:?}");
+    let count = printed.lines().filter(|line| line.contains(" cm³, ")).count();
+    let step = io::step::read(&folder.file(&format!("{design}.step"))).expect("a STEP file");
+    assert_eq!(step.model.placed(1000).expect("its bodies").len(), count);
+    for kind in ["stl", "3mf", "glb"] {
+        assert!(!folder.file(&format!("{design}.{kind}")).is_empty(), "{kind}");
+    }
+}
+
+#[test]
+fn icefinder_v0_goes_into_all_files() {
+    writes_all_its_bodies("icefinder_v0", &[]);
+}
+
+/// Without its letters, whose fonts are not in the repository.
+#[test]
+fn te_sign_v3_goes_into_all_files() {
+    let without =
+        ["enable_gt_annotations", "enable_build_book", "enable_hole_labels", "pb_hole_labels", "td_hole_labels"];
+    let without = without.map(|name| format!("{name}=false"));
+    writes_all_its_bodies("te_sign_v3", &without.each_ref().map(String::as_str));
+}
+
 #[test]
 fn takes_settings_and_gives_the_same_file_again() {
     let (once, again) = (Folder::new("once"), Folder::new("again"));

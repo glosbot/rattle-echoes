@@ -5,6 +5,12 @@
 //! out by hand. Below the depth where the two cylinders cross in a mitre, the corner is a part of a torus whose tube
 //! reaches beyond its axis.
 
+mod branching;
+mod chains;
+mod lids;
+mod second;
+mod touching;
+
 use crate::parts::*;
 use crate::rounds::{lost, takes};
 use geom::{Frame, Segment, Surface};

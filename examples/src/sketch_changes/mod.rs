@@ -4,6 +4,7 @@
 //! Sketch: changing curves. The examples lie in the folders of the operations.
 
 mod project_to_surface;
+mod sketch_auto;
 mod sketch_chamfer;
 mod sketch_fillet;
 mod sketch_offset;
@@ -11,6 +12,7 @@ mod sketch_pattern;
 mod sketch_project;
 mod sketch_shift;
 mod sketch_trim;
+mod spun_profile;
 
 use crate::{Group, Operation};
 
@@ -93,13 +95,14 @@ pub(crate) const GROUP: Group = Group {
             folder: "sketch_project",
             name: "Edges and faces as sketch curves",
             about: sketch_project::ABOUT,
-            built: &["the outline of the face on which the sketch lies"],
-            missing: &[
+            built: &[
+                "the outline of the face on which the sketch lies",
                 "project an edge onto the plane: lines, circles level and slanted, ellipses, splines",
                 "project a whole face or body, with its silhouette",
                 "cut of the sketch plane through a body",
                 "take a curve of the body into the sketch as it lies in space",
             ],
+            missing: &[],
             examples: sketch_project::EXAMPLES,
         },
         Operation {
@@ -115,19 +118,19 @@ pub(crate) const GROUP: Group = Group {
             id: "spun_profile",
             folder: "spun_profile",
             name: "Outline of a body turned around an axis",
-            about: "",
-            built: &[],
-            missing: &["largest outline of a turned body, for lathes"],
-            examples: &[],
+            about: spun_profile::ABOUT,
+            built: &["largest outline of a turned body, for lathes"],
+            missing: &[],
+            examples: spun_profile::EXAMPLES,
         },
         Operation {
             id: "sketch_auto",
             folder: "sketch_auto",
             name: "Find constraints by itself",
-            about: "",
-            built: &[],
-            missing: &["proposes constraints and dimensions that fix a drawn sketch"],
-            examples: &[],
+            about: sketch_auto::ABOUT,
+            built: &["proposes constraints and dimensions that fix a drawn sketch"],
+            missing: &[],
+            examples: sketch_auto::EXAMPLES,
         },
     ],
 };

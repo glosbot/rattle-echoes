@@ -12,10 +12,12 @@
 mod ahead;
 mod front;
 mod grow;
+mod until;
 mod walk;
 
 pub(crate) use ahead::ahead;
 pub(crate) use grow::grow;
+pub(crate) use until::Reach;
 
 /// A step, in millimetres, that tells the direction of a curve.
 const STEP: f64 = 1e-3;

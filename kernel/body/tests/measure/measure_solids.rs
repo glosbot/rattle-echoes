@@ -172,14 +172,18 @@ fn equal_bars_across_each_other() {
 }
 
 #[test]
-#[ignore = "open: the facets of the two bars do not meet where the true surfaces touch"]
 fn equal_bars_whose_facets_do_not_fit() {
-    // The same cross, but one bar is turned around its own axis. Where the surfaces touch in a point, the facets make
-    // a small bridge between two faces: 7 faces and 4 corners. The volume is right all the same.
-    let along = |axis: Vec3, own: f64| {
-        round_bar(2.0, -7.0, 7.0).at(&turn(Vec3::Z, own).then(&turn(axis, PI / 2.0)).then(&skew()))
-    };
-    let (m, t) = examine(along(Vec3::X, 0.1), along(Vec3::Y, 0.0), join);
-    near_part(m.volume, 2.0 * 56.0 * PI - 16.0 * 8.0 / 3.0, 1e-6);
-    assert_eq!([t.faces.len(), t.edges.len(), t.corners.len()], [8, 8, 2]);
+    // The same cross, but the bars are turned around their own axes. Where the surfaces touch in a point, the facets once
+    // made a small bridge between two faces: 7 faces and 4 corners.
+    for (radius, own) in
+        [(2.0, [0.1, 0.0]), (2.0, [0.01, 0.13]), (0.4, [0.05, 0.2]), (0.4, [0.7, 0.3]), (15.0, [0.03, 0.0])]
+    {
+        let along = |axis: Vec3, own: f64| {
+            let bar = round_bar(radius, -3.5 * radius, 3.5 * radius);
+            bar.at(&turn(Vec3::Z, own).then(&turn(axis, PI / 2.0)).then(&skew()))
+        };
+        let (m, t) = examine(along(Vec3::X, own[0]), along(Vec3::Y, own[1]), join);
+        near_part(m.volume, (14.0 * PI - 16.0 / 3.0) * radius.powi(3), 1e-6);
+        assert_eq!([t.faces.len(), t.edges.len(), t.corners.len()], [8, 8, 2], "{radius} {own:?}");
+    }
 }

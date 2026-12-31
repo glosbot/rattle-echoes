@@ -37,6 +37,8 @@ fn cut() {
    Two versions of a font differ in letters, widths and lines. A case with the parameter `font` therefore says in its file which version the judges had (`font Version 2.1.5`, out of the font file itself). Where the font is missing or has another version, `judge.py check` and the test print `NOT RUN` with the reason and leave the case out: neither a difference nor its absence would mean anything there. The test itself stays green, and its line also shows without `--nocapture`.
 5. **The other way round**: with `JUDGED_OURS=/some/folder` the test writes points of our surface, and `python3 judge.py ours NAME /some/folder` measures how far they lie from OpenCascade's shape.
 
+   **Skins that cross**: OpenCascade builds a case the way we do, so both can agree on a body whose faces go through each other. For offsets, shells, thick skins, pipes and sweeps `python3 judge.py crossings NAME` looks at the shape alone. Look at each case it names: loose faces that share their borders are named too. Where the search says `NOT RUN`, nobody knows.
+
 6. **Keep the result**: put the lines that `grep -o 'JUDGED .*'` finds in the output into what you hand over, and say which variants of the operation the cases show. Give a case only to a variant that it really shows. A refusal proves no variant.
 
 `python3 judge.py check` computes all cases again and compares them with the files.
@@ -70,8 +72,11 @@ fn cut() {
 | every face of OpenCascade | one of ours with the same area at the same place |
 
 - **Faces** are counted after neighbours on one surface have become one. **Edges** are counted without seams and without those where two faces pass smoothly into each other (less than 1 degree).
+- **Bodies that touch themselves along a line**: the judges have one edge there with four faces, and it divides a face through which it runs. `body::topology` has two edges or none. `ours.rs` therefore finds such lines in the triangles and counts edges and faces anew as the judges do. OpenCascade also leaves a round wall in two halves there, cut by its own seam; `occt.one_face` counts them as the one face that they are.
 - **Flat bodies**: OpenSCAD's fractions are exact, but it first moves every corner to a multiple of 1/1048576 mm. The limit in the file is what that can do.
 - **Round bodies**: OpenSCAD has facets and is never exact. The body is measured with n, 2n and 4n facets. The error falls with the square of their number, so the three values lead to the one without facets. Twice what the last step still changes is written as the limit of the error. When it is larger than the difference that is allowed, the line shows it: `limit=` is that limit as a part of the difference that is allowed. A hundred times is too rough, and the case is not written.
+- **Boxes**: OpenCascade's search for the highest place of a free face can end at a lower one, and not on every computer. Each side is therefore looked for a second time from a grid on the faces (`occt.highest`).
+- **Meshes** made of a function in space have thousands of flat triangles and none of the judges' faces and edges. Their tests set `without`, the line says `without=faces,edges`, and everything else is compared as always.
 - **Not covered**: OpenCascade alone gives points, faces and edges of round bodies. A case without OpenSCAD and without a formula rests on OpenCascade alone; then its shape is also searched for faces that cross each other.
 
 ## What the tests print

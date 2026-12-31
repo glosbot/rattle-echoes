@@ -1,0 +1,39 @@
+# Written by judges/judge.py on 2026-12-30. Do not change it by hand.
+operation helpers_open_thread
+about Threads that are data, open: a case on which the kernel and the judges do not agree.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case r_half
+why The taper pipe thread R 1/2: wall and grooves grow along the axis.
+param what taper
+param size R1/2
+param side outside
+param wall 20.955
+param long 12.0
+param mirror 0.0
+param left 0
+param runout 0.0
+param klass none
+param heights 0.0 12.0
+param job data
+kind numbers
+cannot openscad OpenSCAD has no thread data
+value opencascade wall_low 0 20.954999993749997
+value opencascade wall_high 0 21.70500000625
+value opencascade ground_low 0 18.63126511683273
+value opencascade ground_high 0 19.38126511683273
+value opencascade depth 0 12.0
+value opencascade rings 0 7.0
+value opencascade lead 0 1.8142857142857143
+value opencascade carriers 0 1.0
+value opencascade left 0 0.0
+value formula wall_low 0 20.955
+value formula wall_high 0 21.705
+value formula ground_low 0 18.631265116832726
+value formula ground_high 0 19.381265116832726
+value formula depth 0 12.0
+value formula rings 0 7.0
+value formula lead 0 1.8142857142857143
+value formula carriers 0 1.0
+value formula left 0 0.0
+end

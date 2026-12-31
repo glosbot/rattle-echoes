@@ -4,6 +4,7 @@
 //! Sketch: curves. The examples lie in the folders of the operations.
 
 mod arc;
+mod blend_curve;
 mod circle;
 mod conic;
 mod control_spline;
@@ -11,6 +12,7 @@ mod curve_on_surface;
 mod ellipse;
 mod fitted_spline;
 mod helix;
+mod import_svg;
 mod line;
 mod point;
 mod polygon;
@@ -134,9 +136,10 @@ pub(crate) const GROUP: Group = Group {
                 "closed",
                 "with a given direction at an end",
                 "closed with a given direction",
+                "with a given curvature at an end",
                 "open with directions at any point",
             ],
-            missing: &["with a given curvature at an end"],
+            missing: &[],
             examples: fitted_spline::EXAMPLES,
         },
         Operation {
@@ -144,18 +147,22 @@ pub(crate) const GROUP: Group = Group {
             folder: "control_spline",
             name: "Spline pulled by its points",
             about: control_spline::ABOUT,
-            built: &["degree 3 and 5, open", "an exact NURBS curve put into a sketch"],
-            missing: &["as a sketch curve whose length and nearest point can be asked by a program"],
+            built: &[
+                "degree 3 and 5, open",
+                "an exact NURBS curve put into a sketch",
+                "as a sketch curve whose length and nearest point can be asked by a program",
+            ],
+            missing: &[],
             examples: control_spline::EXAMPLES,
         },
         Operation {
             id: "blend_curve",
             folder: "blend_curve",
             name: "Curve that joins two curves smoothly",
-            about: "",
-            built: &[],
-            missing: &["same direction at both ends (G1)", "same bend at both ends (G2)"],
-            examples: &[],
+            about: blend_curve::ABOUT,
+            built: &["same direction at both ends (G1)", "same bend at both ends (G2)"],
+            missing: &[],
+            examples: blend_curve::EXAMPLES,
         },
         Operation {
             id: "helix",
@@ -175,8 +182,11 @@ pub(crate) const GROUP: Group = Group {
             folder: "curve_on_surface",
             name: "Curves on a face",
             about: curve_on_surface::ABOUT,
-            built: &["drawn in the parameters of the surface"],
-            missing: &["line of constant parameter through a point of a face, linked to it"],
+            built: &[
+                "drawn in the parameters of the surface",
+                "line of constant parameter through a point of a face, linked to it",
+            ],
+            missing: &[],
             examples: curve_on_surface::EXAMPLES,
         },
         Operation {
@@ -209,10 +219,10 @@ pub(crate) const GROUP: Group = Group {
             id: "import_svg",
             folder: "import_svg",
             name: "Drawing from a file",
-            about: "",
-            built: &[],
-            missing: &["SVG paths as sketch curves", "DXF lines, arcs, polylines, splines as sketch curves"],
-            examples: &[],
+            about: import_svg::ABOUT,
+            built: &["SVG paths as sketch curves", "DXF lines, arcs, polylines, splines as sketch curves"],
+            missing: &[],
+            examples: import_svg::EXAMPLES,
         },
     ],
 };

@@ -1,0 +1,230 @@
+# Written by judges/judge.py on 2026-12-28. Do not change it by hand.
+operation drawings_quick
+about Hidden lines on triangles (`quick_lines`) against OpenCascade's HLRBRep_PolyAlgo, on flat bodies, where both are exact.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case box_front
+why The back edges lie under the front ones.
+param body 1 30 20 10 0 0 0
+param view 0 1 0
+param view 0 0 1
+kind numbers
+cannot openscad OpenSCAD has no hidden lines
+value opencascade visible 0 80.0
+value opencascade hidden 0 0.0
+value opencascade visible_box 0 0.0 0.0 30.0 10.0
+value opencascade hidden_box 0 0.0 0.0 0.0 0.0
+value formula visible 0 80.0
+value formula hidden 0 0.0
+end
+case box_isometric
+why Nine edges seen and three hidden, all shortened alike.
+param body 1 30 20 10 0 0 0
+param view -1 1 -1
+param view 0 0 1
+kind numbers
+cannot openscad OpenSCAD has no hidden lines
+value opencascade visible 0 146.9693845669907
+value opencascade hidden 0 48.989794855663575
+value opencascade visible_box 0 0.0 -12.2474487139159 35.355339059327385 16.329931618554525
+value opencascade hidden_box 0 0.0 -4.082482904638635 35.355339059327385 16.329931618554525
+value formula visible 0 146.9693845669907
+value formula hidden 0 48.98979485566356
+end
+case box_skew
+why A view along no axis and no diagonal.
+param body 1 30 20 10 -15 -10 -5
+param view 2 3 -1
+param view 0 0 1
+kind numbers
+cannot openscad OpenSCAD has no hidden lines
+value opencascade visible 0 140.8294645553813
+value opencascade hidden 0 46.943154851793764
+value opencascade visible_box 0 -18.02775637731996 -9.265616458263766 18.027756377319957 9.265616458263768
+value opencascade hidden_box 0 -18.027756377319957 -4.818120558297159 18.02775637731996 9.265616458263764
+end
+case angle_left
+why A step that lies behind an upright.
+param body 1 40 5 30 0 0 0
+param body -1 31 7 21 10 -1 10
+param view 1 0 0
+param view 0 0 1
+kind numbers
+cannot openscad OpenSCAD has no hidden lines
+value opencascade visible 0 70.0
+value opencascade hidden 0 5.0
+value opencascade visible_box 0 -5.0 0.0 0.0 30.0
+value opencascade hidden_box 0 -5.0 10.0 0.0 10.0
+end
+case angle_isometric
+why An angle that hides a part of its own edges.
+param body 1 40 5 30 0 0 0
+param body -1 31 7 21 10 -1 10
+param view -1 1 -1
+param view 0 0 1
+kind numbers
+cannot openscad OpenSCAD has no hidden lines
+value opencascade visible 0 191.8766965180157
+value opencascade hidden 0 61.237243569579476
+value opencascade visible_box 0 -1.7763568394002505e-15 -16.329931618554525 31.819805153394654 26.53613888015111
+value opencascade hidden_box 0 0.0 -14.288690166235211 31.81980515339465 26.536138880151107
+end
+case angle_top
+why Edges under each other at two heights.
+param body 1 40 5 30 0 0 0
+param body -1 31 7 21 10 -1 10
+param view 0 0 -1
+param view 0 1 0
+kind numbers
+cannot openscad OpenSCAD has no hidden lines
+value opencascade visible 0 95.0
+value opencascade hidden 0 0.0
+value opencascade visible_box 0 0.0 0.0 40.0 5.0
+value opencascade hidden_box 0 0.0 0.0 0.0 0.0
+end
+case hole_isometric
+why A square hole: edges seen through it.
+param body 1 40 30 10 0 0 0
+param body -1 12 8 14 6 9 -2
+param view -1 1 -1
+param view 0 0 1
+kind numbers
+cannot openscad OpenSCAD has no hidden lines
+value opencascade visible 0 235.15101530718516
+value opencascade hidden 0 124.10748030101439
+value opencascade visible_box 0 0.0 -16.329931618554525 49.49747468305834 20.41241452319316
+value opencascade hidden_box 0 0.0 -4.082482904638624 49.49747468305835 20.412414523193156
+end
+case hole_front
+why The hole is only dashed lines from the front.
+param body 1 40 30 10 0 0 0
+param body -1 12 8 14 6 9 -2
+param view 0 1 0
+param view 0 0 1
+kind numbers
+cannot openscad OpenSCAD has no hidden lines
+value opencascade visible 0 100.0
+value opencascade hidden 0 20.0
+value opencascade visible_box 0 0.0 0.0 40.0 10.0
+value opencascade hidden_box 0 6.0 0.0 18.0 10.0
+value formula visible 0 100.0
+value formula hidden 0 20.0
+end
+case in_front
+why One box hides a quarter of another behind it.
+param body 1 10 2 10 0 0 0
+param body 1 10 2 10 5 10 5
+param view 0 1 0
+param view 0 0 1
+kind numbers
+cannot openscad OpenSCAD has no hidden lines
+value opencascade visible 0 70.0
+value opencascade hidden 0 10.0
+value opencascade visible_box 0 0.0 0.0 15.0 15.0
+value opencascade hidden_box 0 5.0 5.0 10.0 10.0
+value formula visible 0 70.0
+value formula hidden 0 10.0
+end
+case in_front_skew
+why Two boxes apart, one partly before the other, seen obliquely.
+param body 1 14 3 14 0 0 0
+param body 1 20 3 6 5 12 4
+param view 2 3 -1
+param view 0 0 1
+kind numbers
+cannot openscad OpenSCAD has no hidden lines
+value opencascade visible 0 115.90314244837244
+value opencascade hidden 0 66.80618930707467
+value opencascade visible_box 0 -4.160251471689224 0.0 14.144855003743348 16.67810962487478
+value opencascade hidden_box 0 -4.160251471689222 0.6671243849949909 14.144855003743343 16.67810962487478
+end
+case notched
+why A block with a notch in a corner.
+param body 1 20 20 20 0 0 0
+param body -1 11 11 11 10 -1 10
+param view -1 1 -1
+param view 0 0 1
+kind numbers
+cannot openscad OpenSCAD has no hidden lines
+value opencascade visible 0 195.9591794226543
+value opencascade hidden 0 24.494897427831795
+value opencascade visible_box 0 0.0 -8.164965809277263 28.284271247461916 24.49489742783179
+value opencascade hidden_box 0 0.0 0.0 28.284271247461916 24.494897427831788
+end
+case wedge
+why A three sided prism with slanted faces.
+param body 6 12 0 0 0 30 0 5 18
+param view -1 1 -1
+param view 0 0 1
+kind numbers
+cannot openscad OpenSCAD has no hidden lines
+value opencascade visible 0 103.93236805214342
+value opencascade hidden 0 45.14461422534713
+value opencascade visible_box 0 0.0 -12.2474487139159 21.213203435596437 15.105186747162943
+value opencascade hidden_box 0 -2.7553788045613463e-16 -12.247448713915897 21.21320343559643 15.10518674716294
+end
+case wedge_top
+why Its slanted faces seen from above, the edges below under them.
+param body 6 12 0 0 0 30 0 5 18
+param view 0 0 -1
+param view 0 1 0
+kind numbers
+cannot openscad OpenSCAD has no hidden lines
+value opencascade visible 0 79.48738529376813
+value opencascade hidden 0 0.0
+value opencascade visible_box 0 -1.835571492220577e-15 -3.289548936433708e-15 30.000000000000004 18.0
+value opencascade hidden_box 0 0.0 0.0 0.0 0.0
+end
+case star
+why A star with deep corners, whose arms hide each other.
+param body 6 8 0 0 -20 4 -4 20 0 4 4 0 20 -4 4 -20 0 -4 -4
+param view 2 3 -1
+param view 0 0 1
+kind numbers
+cannot openscad OpenSCAD has no hidden lines
+value opencascade visible 0 163.8647435256004
+value opencascade hidden 0 84.41649986430203
+value opencascade visible_box 0 -16.64100588675688 -4.447495899966605 16.64100588675688 12.15648879324206
+value opencascade hidden_box 0 -16.64100588675688 -4.447495899966606 16.64100588675688 9.191491526597655
+end
+case steps
+why Three boxes joined to stairs.
+param body 1 30 20 5 0 0 0
+param body 1 20 20 5 10 0 5
+param body 1 10 20 5 20 0 10
+param view -1 1 -1
+param view 0 0 1
+kind numbers
+cannot openscad OpenSCAD has no hidden lines
+value opencascade visible 0 183.71173070873843
+value opencascade hidden 0 77.567175188134
+value opencascade visible_box 0 0.0 -12.2474487139159 35.35533905932739 12.247448713915901
+value opencascade hidden_box 0 0.0 -4.082482904638635 35.355339059327385 12.247448713915897
+end
+case tiny_on_huge
+why A small block on a large plate, both seen.
+param body 1 1000 800 10 0 0 0
+param body 1 2 3 1 500 400 10
+param view -1 1 -1
+param view 0 0 1
+kind numbers
+cannot openscad OpenSCAD has no hidden lines
+value opencascade visible 0 4448.273372894252
+value opencascade hidden 0 1482.757790964751
+value opencascade visible_box 0 0.0 -408.2482904638632 1272.7922061357858 334.7635981803678
+value opencascade hidden_box 0 0.0 -81.64965809277277 1272.7922061357858 334.76359818036775
+end
+case far_away
+why Far from the origin, the drawing moved with it.
+param body 1 30 20 10 1000 -2000 3000
+param view -1 1 -1
+param view 0 0 1
+kind numbers
+cannot openscad OpenSCAD has no hidden lines
+value opencascade visible 0 146.9693845669898
+value opencascade hidden 0 48.98979485566349
+value opencascade visible_box 0 -707.106781186548 1212.4974226776737 -671.7514421272201 1241.074803010144
+value opencascade hidden_box 0 -707.106781186548 1220.662388486951 -671.7514421272201 1241.0748030101438
+value formula visible 0 146.9693845669907
+value formula hidden 0 48.98979485566356
+end

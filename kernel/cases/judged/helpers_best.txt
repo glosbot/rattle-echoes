@@ -1,0 +1,429 @@
+# Written by judges/judge.py on 2026-12-30. Do not change it by hand.
+operation helpers_best
+about Planes that lie best between points, and the plane in which edges lie.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case face_corners
+why The corners of a face of a tilted block give the face.
+param what points
+param points 3.325714089547 -8.886336594421 14.462235226485
+param points 12.787949316032 -7.200621818289 17.223479549648
+param points 11.131202722134 -2.007268978562 19.73032557717
+param points 1.668967495649 -3.692983754694 16.969081254007
+param tol 1e-06
+kind numbers
+cannot openscad OpenSCAD has no helping planes
+value opencascade nx 0 0.16857147761328878
+value opencascade ny 0 0.47158414860524084
+value opencascade nz 0 -0.8655588066212153
+value opencascade d 0 -16.147950002616998
+value opencascade far 0 1.1962653090336062e-14
+value formula nx 0 0.16857147761328972
+value formula ny 0 0.47158414860523795
+value formula nz 0 -0.865558806621217
+value formula d 0 -16.147950002617005
+value formula far 0 0.0
+end
+case face_corners_far
+why The same 5 m away from the origin.
+param what points
+param points 5002.429523384828 -5001.677195347295 5002.698968671471
+param points 5008.201171567111 -5005.184304601788 4995.324128880872
+param points 5011.476365315482 -5000.160078098185 4995.498065510464
+param points 5005.7047171332 -4996.652968843691 5002.872905301063
+param tol 1e-06
+kind numbers
+cannot openscad OpenSCAD has no helping planes
+value opencascade nx 0 0.6073808463113187
+value opencascade ny 0 -0.4192988364636631
+value opencascade nz 0 0.6747421679977951
+value opencascade d 0 8511.109253864162
+value opencascade far 0 1.8970158777165125e-09
+value formula nx 0 0.6073808462070366
+value formula ny 0 -0.4192988368237851
+value formula nz 0 0.6747421678678787
+value formula d 0 8511.109254493502
+value formula far 0 0.0
+end
+case noisy_grid
+why Points with noise from a fixed list on a tilted plane.
+param what points
+param points 0.0 0.0 5.11
+param points 0.0 9.0 2.2300000000000004
+param points 0.0 21.0 -1.2799999999999998
+param points 7.0 0.0 6.49
+param points 7.0 9.0 3.58
+param points 7.0 21.0 0.14000000000000054
+param points 19.0 0.0 8.770000000000001
+param points 19.0 9.0 6.180000000000001
+param points 19.0 21.0 2.4000000000000004
+param points 30.0 0.0 11.01
+param points 30.0 9.0 8.360000000000001
+param points 30.0 21.0 4.65
+param tol 1.0
+kind numbers
+cannot openscad OpenSCAD has no helping planes
+value opencascade nx 0 0.187511532309766
+value opencascade ny 0 -0.28492548989856015
+value opencascade nz 0 -0.9400302603942647
+value opencascade d 0 -4.739372130742662
+value opencascade far 0 0.12231511561251573
+value formula nx 0 0.1875115323097659
+value formula ny 0 -0.28492548989855987
+value formula nz 0 -0.9400302603942648
+value formula d 0 -4.7393721307426615
+value formula far 0 0.12231511561251551
+end
+case noisy_grid_aslant
+why The noisy points turned aslant.
+param what points
+param points 3.138599749396 -9.409794999373 15.423005501834
+param points 1.138965714076 -0.261603391799 16.690465180049
+param points -1.582841587297 11.78036264926 18.666045823854
+param points 9.529535768829 -8.880580781156 18.550347681186
+param points 7.534958877837 0.281758350876 19.791840595202
+param points 4.801351573031 12.290713501533 21.82801035547
+param points 20.499875071653 -7.932934908617 23.837314948077
+param points 18.451355307824 1.078497295862 25.355786680213
+param points 15.775062305407 13.247791057044 27.09766644623
+param points 30.530733710932 -7.134997147747 28.813535430388
+param points 28.492328235761 1.904730105648 30.280073634126
+param points 25.80423522991 14.041012976428 32.082542516607
+param tol 1.0
+kind numbers
+cannot openscad OpenSCAD has no helping planes
+value opencascade nx 0 0.414565001785876
+value opencascade ny 0 0.228292699069676
+value opencascade nz 0 -0.8809190103782295
+value opencascade d 0 -14.369270131247339
+value opencascade far 0 0.12231511561222463
+value formula nx 0 0.4145650017858764
+value formula ny 0 0.2282926990696757
+value formula nz 0 -0.8809190103782293
+value formula d 0 -14.369270131247328
+value formula far 0 0.12231511561222064
+end
+case noisy_grid_far
+why The noisy points 5 m away.
+param what points
+param points 5003.103716124118 -5002.142617056169 5003.447932477805
+param points 5006.2672499096 -4993.398696650712 5001.765579978733
+param points 5010.685730636156 -4981.878504726253 4999.745108228699
+param points 5007.982055419481 -5005.176225929132 4999.216688816044
+param points 5011.127367779576 -4996.419726558569 4997.514094051935
+param points 5015.588365165368 -4984.928885552688 4995.540854253652
+param points 5016.292861567573 -5010.340758382482 4991.905293210063
+param points 5019.632535798453 -5001.718434639703 4990.418615939672
+param points 5023.887023696535 -4990.085032029302 4988.215963804314
+param points 5024.002207663587 -5015.13780795691 4985.304391896429
+param points 5027.305439043696 -5006.490326283922 4983.777230095965
+param points 5031.602443601011 -4994.886274592098 4981.621809912358
+param tol 1.0
+kind numbers
+cannot openscad OpenSCAD has no helping planes
+value opencascade nx 0 0.6182623460998794
+value opencascade ny 0 -0.08980288535554855
+value opencascade nz 0 0.7808246366354556
+value opencascade d 0 7449.188712585158
+value opencascade far 0 0.12231511543348939
+value formula nx 0 0.6182623461018333
+value formula ny 0 -0.0898028854169008
+value formula nz 0 0.7808246366268524
+value formula d 0 7449.188712858675
+value formula far 0 0.1223151156127642
+end
+case square_lifted
+why A square with its corners in turn lifted and lowered: its own plane, each corner h off.
+param what points
+param points 10.0 10.0 1.0
+param points -10.0 10.0 -1.0
+param points -10.0 -10.0 1.0
+param points 10.0 -10.0 -1.0
+param tol 3.0
+kind numbers
+cannot openscad OpenSCAD has no helping planes
+value opencascade nx 0 0.0
+value opencascade ny 0 0.0
+value opencascade nz 0 1.0
+value opencascade d 0 0.0
+value opencascade far 0 1.0
+value formula nx 0 0.0
+value formula ny 0 7.281987618576211e-17
+value formula nz 0 1.0
+value formula d 0 -0.0
+value formula far 0 1.0000000000000007
+end
+case square_lifted_aslant
+why The same turned aslant.
+param what points
+param points 10.532419425709 2.869718693739 18.804879842322
+param points -8.054908072034 0.441457438685 11.551273582754
+param points -2.869562380935 -17.81288699095 4.92623777092
+param points 16.392051027261 -13.498289141474 8.717608804004
+param tol 3.0
+kind numbers
+cannot openscad OpenSCAD has no helping planes
+value opencascade nx 0 0.16857147761324623
+value opencascade ny 0 0.4715841486053101
+value opencascade nz 0 -0.865558806621186
+value opencascade d 0 -12.14795000261719
+value opencascade far 0 0.9999999999999627
+value formula nx 0 0.1685714776132465
+value formula ny 0 0.47158414860531017
+value formula nz 0 -0.8655588066211859
+value formula d 0 -12.147950002617188
+value formula far 0 0.9999999999999591
+end
+case three_points
+why Three points are held exactly.
+param what points
+param points 1.0 2.0 3.0
+param points 7.0 -1.0 4.0
+param points 0.0 5.0 -2.0
+param tol 1e-06
+kind numbers
+cannot openscad OpenSCAD has no helping planes
+value opencascade nx 0 0.34497574474564124
+value opencascade ny 0 0.8336913831353
+value opencascade nz 0 0.4312196809320521
+value opencascade d 0 3.3060175538123966
+value opencascade far 0 8.881784197001252e-16
+value formula nx 0 0.34497574474564136
+value formula ny 0 0.8336913831352999
+value formula nz 0 0.4312196809320517
+value formula d 0 3.306017553812396
+value formula far 0 4.440892098500626e-16
+end
+case ellipse_of_points
+why Points around an ellipse, lifted and lowered by 0.001 mm.
+param what points
+param points 15.0 0.0 0.001
+param points 11.472632809267328 5.153741497901528 -0.001
+param points 2.5495071435036154 7.883597839907681 0.001
+param points -7.572691568997857 6.9056749331909915 -0.001
+param points -14.13333511002987 2.679905201247241 0.001
+param points -14.046850309361945 -2.8062658215169587 -0.001
+param points -7.353912320110503 -6.972606179308702 0.001
+param points 2.7976855413386232 -7.859620900994661 -0.001
+param points 11.633488177653744 -5.050133102978573 0.001
+param tol 0.1
+kind numbers
+cannot openscad OpenSCAD has no helping planes
+value opencascade nx 0 1.4778565769505032e-05
+value opencascade ny 0 -9.851664587221124e-06
+value opencascade nz 0 -0.9999999998422694
+value opencascade d 0 -0.00011047017200324034
+value opencascade far 0 0.0012292463005198879
+value formula nx 0 1.4778565769505006e-05
+value formula ny 0 -9.851664587235488e-06
+value formula nz 0 -0.9999999998422693
+value formula d 0 -0.00011047017200324023
+value formula far 0 0.0012292463005200006
+end
+case points_on_a_line
+why Points on one line: many planes go through it.
+param what points
+param points 0.0 0.0 0.0
+param points 1.0 2.0 3.0
+param points 2.0 4.0 6.0
+param points 7.0 14.0 21.0
+param tol 1e-05
+kind refused
+refused the points settle no plane: a line
+end
+case points_coincide
+why One point four times.
+param what points
+param points 3.0 4.0 5.0
+param points 3.0 4.0 5.0
+param points 3.0 4.0 5.0
+param points 3.0 4.0 5.0
+param tol 1e-05
+kind refused
+refused the points settle no plane: a point
+end
+case two_points
+why Two points settle no plane.
+param what points
+param points 0.0 0.0 0.0
+param points 1.0 1.0 1.0
+param tol 1e-05
+kind refused
+refused fewer than three points settle no plane
+end
+case outline_flat
+why A closed flat outline with an arc and a free curve.
+param what edges
+param edges 0.0 0.0 0.0 0.0 20.0 0.0 0.0
+param edges 1.0 20.0 5.0 0.0 0.0 0.0 1.0 1.0 0.0 0.0 5.0 -90.0 90.0
+param edges 0.0 20.0 10.0 0.0 8.0 10.0 0.0
+param edges 3.0 8.0 10.0 0.0 6.0 16.0 0.0 2.0 6.0 0.0 0.0 8.0 0.0
+param edges 0.0 0.0 8.0 0.0 0.0 0.0 0.0
+param limit 1e-05
+kind numbers
+cannot openscad OpenSCAD has no helping planes
+value opencascade nx 0 0.0
+value opencascade ny 0 0.0
+value opencascade nz 0 1.0
+value opencascade d 0 0.0
+value formula nx 0 0.0
+value formula ny 0 0.0
+value formula nz 0 1.0
+value formula d 0 0.0
+end
+case outline_aslant
+why The same outline turned aslant.
+param what edges
+param edges 0.0 4.0 -7.0 11.0 22.924470452969 -3.628570447735 16.522488646326
+param edges 1.0 21.543848291388 0.699223585371 18.611527002595 -0.168571477613 -0.471584148605 0.865558806621 0.946223522648 0.168571477613 0.276124432316 5.0 -90.0 90.0
+param edges 0.0 20.163226129807 5.027017618477 20.700565358864 8.808543858025 3.004159887118 17.387072171068
+param edges 3.0 8.808543858025 3.004159887118 17.387072171068 5.25935021883 7.860369771618 19.341669333958 4.235700451399 -1.469504205046 14.059094892155 1.79100454147 -0.075529547031 14.34246137003
+param edges 0.0 1.79100454147 -0.075529547031 14.34246137003 4.0 -7.0 11.0
+param limit 1e-05
+kind numbers
+cannot openscad OpenSCAD has no helping planes
+value opencascade nx 0 0.16857147761324326
+value opencascade ny 0 0.47158414860527764
+value opencascade nz 0 -0.8655588066212042
+value opencascade d 0 -12.147950002617353
+value formula nx 0 0.1685714776132361
+value formula ny 0 0.47158414860528014
+value formula nz 0 -0.8655588066212043
+value formula d 0 -12.147950002617442
+end
+case outline_far
+why The same outline 5 m away.
+param what edges
+param edges 0.0 5000.0 -5000.0 5000.0 5011.543296364564 -5007.014218508987 4985.250320418802
+param edges 1.0 5014.272624488208 -5002.827363089317 4985.395267610128 0.607380846207 -0.419298836824 0.674742167868 0.577164818228 -0.35071092545 -0.73748397906 5.0 -90.0 90.0
+param edges 0.0 5017.001952611851 -4998.640507669647 4985.540214801455 5010.075974793112 -4994.431976564256 4994.390022550173
+param edges 3.0 5010.075974793112 -4994.431976564256 4994.390022550173 5012.196838905027 -4988.706328209753 4996.038927137884 5004.429523384828 -4995.677195347295 4998.698968671471 5004.366924997829 -4993.301031328529 5000.231915506121
+param edges 0.0 5004.366924997829 -4993.301031328529 5000.231915506121 5000.0 -5000.0 5000.0
+param limit 1e-05
+kind numbers
+cannot openscad OpenSCAD has no helping planes
+value opencascade nx 0 0.6073808462070286
+value opencascade ny 0 -0.4192988368237985
+value opencascade nz 0 0.674742167867878
+value opencascade d 0 8507.109254493525
+value formula nx 0 0.6073808462070259
+value formula ny 0 -0.41929883682379504
+value formula nz 0 0.6747421678678824
+value formula d 0 8507.109254493516
+end
+case one_circle
+why One circle alone.
+param what edges
+param edges 1.0 1.0 2.0 3.0 1.0 2.0 2.0 1.0 0.0 0.0 6.0 0.0 360.0
+param limit 1e-05
+kind numbers
+cannot openscad OpenSCAD has no helping planes
+value opencascade nx 0 0.3333333333333332
+value opencascade ny 0 0.6666666666666667
+value opencascade nz 0 0.6666666666666667
+value opencascade d 0 3.666666666666667
+value formula nx 0 0.33333333333333337
+value formula ny 0 0.6666666666666665
+value formula nz 0 0.6666666666666666
+value formula d 0 3.666666666666665
+end
+case one_arc
+why One short arc alone.
+param what edges
+param edges 1.0 1.0 2.0 3.0 1.0 -1.0 3.0 1.0 0.0 0.0 6.0 10.0 40.0
+param limit 1e-05
+kind numbers
+cannot openscad OpenSCAD has no helping planes
+value opencascade nx 0 0.3015113445777585
+value opencascade ny 0 -0.3015113445777664
+value opencascade nz 0 0.9045340337332917
+value opencascade d 0 2.412090756622066
+value formula nx 0 0.3015113445777639
+value formula ny 0 -0.3015113445777634
+value formula nz 0 0.9045340337332908
+value formula d 0 2.412090756622112
+end
+case one_ellipse
+why A piece of an ellipse alone.
+param what edges
+param edges 2.0 4.0 0.0 -2.0 2.0 1.0 2.0 1.0 -2.0 0.0 9.0 4.0 30.0 200.0
+param limit 1e-05
+kind numbers
+cannot openscad OpenSCAD has no helping planes
+value opencascade nx 0 0.6666666666666665
+value opencascade ny 0 0.333333333333333
+value opencascade nz 0 0.666666666666667
+value opencascade d 0 1.3333333333333302
+value formula nx 0 0.6666666666666667
+value formula ny 0 0.3333333333333333
+value formula nz 0 0.6666666666666666
+value formula d 0 1.333333333333335
+end
+case one_spline
+why A free curve alone that lies in one plane.
+param what edges
+param edges 3.0 4.0 -7.0 11.0 4.353550677099 1.29574369243 15.588642338233 12.162461026738 -13.778600393911 8.896477552614 11.687638406887 -2.886180281617 14.738542904608
+param limit 1e-05
+kind numbers
+cannot openscad OpenSCAD has no helping planes
+value opencascade nx 0 0.16857147761323982
+value opencascade ny 0 0.47158414860530257
+value opencascade nz 0 -0.8655588066211913
+value opencascade d 0 -12.14795000261735
+value formula nx 0 0.16857147761323696
+value formula ny 0 0.47158414860530384
+value formula nz 0 -0.8655588066211911
+value formula d 0 -12.147950002617383
+end
+case two_lines_cross
+why Two straight edges that cross.
+param what edges
+param edges 0.0 1.0 1.0 5.0 4.0 5.0 5.0
+param edges 0.0 4.0 1.0 5.0 1.0 5.0 5.0
+param limit 1e-05
+kind numbers
+cannot openscad OpenSCAD has no helping planes
+value opencascade nx 0 0.0
+value opencascade ny 0 0.0
+value opencascade nz 0 1.0
+value opencascade d 0 5.0
+value formula nx 0 0.0
+value formula ny 0 0.0
+value formula nz 0 1.0
+value formula d 0 5.0
+end
+case no_plane_lines
+why Skew edges lie in no plane.
+param what edges
+param edges 0.0 0.0 0.0 0.0 10.0 0.0 0.0
+param edges 0.0 5.0 -5.0 1.0 5.0 5.0 1.0
+param limit 1e-05
+kind refused
+refused no plane holds the edges
+end
+case no_plane_arcs
+why Two arcs in different planes.
+param what edges
+param edges 1.0 0.0 0.0 0.0 0.0 0.0 1.0 1.0 0.0 0.0 5.0 0.0 180.0
+param edges 1.0 0.0 0.0 0.0 0.0 1.0 0.0 1.0 0.0 0.0 5.0 0.0 180.0
+param limit 1e-05
+kind refused
+refused no plane holds the edges
+end
+case no_plane_spline
+why A free curve that leaves its plane.
+param what edges
+param edges 3.0 0.0 0.0 0.0 3.0 9.0 0.0 6.0 -9.0 2.0 9.0 3.0 0.0
+param limit 1e-05
+kind refused
+refused no plane holds the edges
+end
+case one_line
+why Edges on one line, which many planes hold.
+param what edges
+param edges 0.0 0.0 0.0 0.0 5.0 0.0 0.0
+param edges 0.0 9.0 0.0 0.0 14.0 0.0 0.0
+param limit 1e-05
+kind refused
+refused the edges lie on one line
+end

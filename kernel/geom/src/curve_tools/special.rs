@@ -120,6 +120,7 @@ impl Segment {
     /// A line and a circle have no special places, and neither has a part of a curve that bends evenly. An error where the
     /// curve stands still.
     pub fn special_places(&self) -> Result<Vec<SpecialPlace>> {
+        self.checked()?;
         let (low, high) = (self.start.min(self.end), self.start.max(self.end));
         if !(low.is_finite() && high.is_finite() && low < high) {
             return Err(Error::refused("a curve without a length, or without an end, has no special places"));

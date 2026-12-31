@@ -3,11 +3,10 @@
 
 //! A faceted planter: flat triangles from the start, so the file holds the body exactly.
 
-use super::{Triangle, body_of, file_of, read, volume};
-use crate::draw::{line, wires};
+use super::{Triangle, body_of, edges, file_of, read, volume};
 use crate::{Example, Look, Setting, Stage, Values};
 use echoes_kernel::{
-    Body, Result, Shapes, Vec3, measure,
+    Body, Result, Vec3, measure,
     solid::{End, cone},
     surface::sew,
 };
@@ -98,7 +97,7 @@ fn build(stage: &mut Stage, values: &Values) -> Result<()> {
     stage.step("Show the triangles", "The pot from the file, with the sides of its triangles as thin wires.");
     let from = body_of(&mut stage.shapes, &pot, &triangles, 1.0, 1.0, Vec3::ZERO)?;
     stage.show("Pot from the triangles", Look::Copper, from)?;
-    let drawn = edges(&mut stage.shapes, &triangles)?;
+    let drawn = edges(&mut stage.shapes, &triangles, 0.9)?;
     stage.mark("Sides of the triangles", drawn)?;
 
     if values.is_on("plant")? {
@@ -108,31 +107,13 @@ fn build(stage: &mut Stage, values: &Values) -> Result<()> {
     Ok(())
 }
 
-/// Each side of the triangles once, as a wire. Sides of the fan that lie in one flat face stay away.
-fn edges(shapes: &mut Shapes, triangles: &[Triangle]) -> Result<Body> {
-    let mut sides: Vec<(Vec3, Vec3)> = Vec::new();
-    for t in triangles {
-        for k in 0..3 {
-            let (a, b) = (t[k], t[(k + 1) % 3]);
-            if !sides.iter().any(|&(c, d)| {
-                ((a - c).length() < 1e-3 && (b - d).length() < 1e-3)
-                    || ((a - d).length() < 1e-3 && (b - c).length() < 1e-3)
-            }) {
-                sides.push((a, b));
-            }
-        }
-    }
-    let lines = sides.iter().map(|&(a, b)| line(a, b)).collect::<Result<Vec<_>>>()?;
-    wires(shapes, &lines, 0.9)
-}
-
 fn plant(stage: &mut Stage, height: f64) -> Result<()> {
     let soil_top = height * 0.82;
     let end = |centre: Vec3, radius: f64| End { centre, radius };
     let soil = cone(&mut stage.shapes, end(Vec3::Z * (soil_top - 6.0), 33.0), end(Vec3::Z * soil_top, 34.0))?;
     stage.show("Soil", Look::Black, soil)?;
     let mut leaves = Vec::new();
-    for (count, lean, long, start) in [(7, 1.15, 30.0, 0.0), (5, 0.65, 34.0, 0.45), (3, 0.25, 30.0, 0.9)] {
+    for (count, lean, long, start) in [(7, 1.15, 30.0, 0.0), (5, 0.65, 34.0, 0.5), (3, 0.25, 30.0, 0.9)] {
         for k in 0..count {
             let angle = TAU * (f64::from(k) / f64::from(count)) + start;
             let way = Vec3::new(angle.cos() * f64::sin(lean), angle.sin() * f64::sin(lean), f64::cos(lean));

@@ -1,0 +1,264 @@
+# Written by judges/judge.py on 2026-12-30. Do not change it by hand.
+operation measure_apart
+about The smallest distance between points, edges, faces, bodies and axes, and the angle between faces, edges and planes.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case points
+why Two points.
+param one_part 0 10 10 10 0 0 0 0 0
+param one 3 1 1 1
+param two_part 0 10 10 10 0 0 0 0 0
+param two 3 4 5 13
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade distance 0 13.0
+value formula distance 0 13.0
+end
+case point_to_ball
+why A point and a round face.
+param one_part 0 10 10 10 0 0 0 0 0
+param one 3 10 0 0
+param two_part 2 3 0 0 0 0 0 0 0
+param two 1 3 0 0
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade distance 0 7.0
+value formula distance 0 7.0
+end
+case point_to_rim
+why A point and a round edge.
+param one_part 1 5 4 0 0 0 0 0 0
+param one 2 5 0 4
+param two_part 0 10 10 10 0 0 0 0 0
+param two 3 0 0 16
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade distance 0 13.0
+value formula distance 0 13.0
+end
+case skew_edges
+why Two edges of blocks that cross at a right angle.
+param one_part 0 10 2 2 0 0 0 0 0
+param one 2 5 0 2
+param two_part 0 2 10 2 4 -4 7 0 0
+param two 2 4 0 7
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade distance 0 5.0
+value formula distance 0 5.0
+end
+case edge_to_rim
+why A straight edge above the rim of a rod.
+param one_part 1 3 5 0 0 0 0 0 0
+param one 2 3 0 5
+param two_part 0 2 20 2 7 -10 8 0 0
+param two 2 7 0 8
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade distance 0 5.0
+value formula distance 0 5.0
+end
+case parallel_faces
+why The faces of two blocks over each other.
+param one_part 0 10 10 10 0 0 0 0 0
+param one 1 5 5 10
+param two_part 0 10 10 2 3 0 14 0 0
+param two 1 8 5 14
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade distance 0 4.0
+value formula distance 0 4.0
+end
+case rod_to_face
+why A lying rod over the top of a block.
+param one_part 0 10 10 10 0 0 0 0 0
+param one 1 5 5 10
+param two_part 1 2 8 1 1 5 15 0 0
+param two 1 5 5 13
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade distance 0 3.0
+value formula distance 0 3.0
+end
+case ball_to_ring
+why A ball in the hole of a ring.
+param one_part 2 2 0 0 1 0 0 0 0
+param one 0 0 0 0
+param two_part 3 10 3 0 0 0 0 0 0
+param two 0 0 0 0
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade distance 0 4.0
+value formula distance 0 4.0
+end
+case block_to_ball
+why A ball beside an edge of a block.
+param one_part 0 10 10 10 0 0 0 0 0
+param one 0 0 0 0
+param two_part 2 1 0 0 13 14 5 0 0
+param two 0 0 0 0
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade distance 0 3.9999999999999996
+value formula distance 0 4.0
+end
+case rods_side_by_side
+why Two parallel rods.
+param one_part 1 2 10 0 0 0 0 0 0
+param one 0 0 0 0
+param two_part 1 3 10 0 8 0 0 0 0
+param two 0 0 0 0
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade distance 0 3.0
+value formula distance 0 3.0
+end
+case touching_bodies
+why A ball on a block.
+param one_part 0 10 10 10 0 0 0 0 0
+param one 0 0 0 0
+param two_part 2 2 0 0 5 5 12 0 0
+param two 0 0 0 0
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade distance 0 0.0
+value formula distance 0 0.0
+end
+case linked_rings
+why Two rings that hang in each other.
+param one_part 3 10 2 0 0 0 0 0 0
+param one 0 0 0 0
+param two_part 3 10 2 2 10 0 0 0 0
+param two 0 0 0 0
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade distance 0 5.999999999999997
+value formula distance 0 6.0
+end
+case axis_to_face
+why An axis beside a face of a block.
+param one_part 0 10 10 10 0 0 0 0 0
+param one 4 13 0 0 0 0 1
+param two_part 0 10 10 10 0 0 0 0 0
+param two 1 10 5 5
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade distance 0 3.0
+value formula distance 0 3.0
+end
+case axis_to_ball
+why An axis past a ball.
+param one_part 2 3 0 0 0 0 0 0 0
+param one 0 0 0 0
+param two_part 0 10 10 10 0 0 0 0 0
+param two 4 0 7 0 1 0 1
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade distance 0 4.0
+value formula distance 0 4.0
+end
+case axis_to_edge
+why An axis and a round edge around it.
+param one_part 1 5 4 0 0 0 0 0 0
+param one 2 5 0 4
+param two_part 0 10 10 10 0 0 0 0 0
+param two 4 0 0 0 0 0 1
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade distance 0 5.0
+value formula distance 0 5.0
+end
+case far_off
+why Balls far from the origin.
+param one_part 2 1 0 0 100000 -100000 200000 0 0
+param one 0 0 0 0
+param two_part 2 2 0 0 100012 -100000 200005 0 0
+param two 0 0 0 0
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade distance 0 9.999999999997762
+value formula distance 0 10.0
+end
+case tiny_over_huge
+why A tiny ball over a huge plate.
+param one_part 0 5000 5000 1 0 0 0 0 0
+param one 0 0 0 0
+param two_part 2 0.05 0 0 100 200 1.1 0 0
+param two 0 0 0 0
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade distance 0 0.050000000000000044
+value formula distance 0 0.05
+end
+case faces_at_right_angle
+why The top and a side of a block.
+param one_part 0 10 10 10 0 0 0 0 0
+param one 1 5 5 10
+param two_part 0 10 10 10 0 0 0 0 0
+param two 1 10 5 5
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade angle 0 90.0
+value formula angle 0 90.0
+end
+case parallel_faces_angle
+why Top and bottom have the angle 0, not 180.
+param one_part 0 10 10 10 0 0 0 0 0
+param one 1 5 5 10
+param two_part 0 10 10 10 0 0 0 0 0
+param two 1 5 5 0
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade angle 0 0.0
+value formula angle 0 0.0
+end
+case turned_block_side
+why A side of a block that is turned by 30 degrees.
+param one_part 0 10 10 10 0 0 0 0 0
+param one 1 10 5 5
+param two_part 0 4 4 4 20 0 0 30 0
+param two 1 22.464101615137753 3 2
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade angle 0 29.999999999999996
+value formula angle 0 30.0
+end
+case edges_of_a_block
+why Two edges that meet at a corner.
+param one_part 0 10 10 10 0 0 0 0 0
+param one 2 5 0 0
+param two_part 0 10 10 10 0 0 0 0 0
+param two 2 0 5 0
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade angle 0 90.0
+value formula angle 0 90.0
+end
+case plane_and_edge
+why The side of a turned block against an edge of a second one.
+param one_part 0 10 10 10 0 0 0 0 0
+param one 1 10 5 5
+param two_part 0 4 4 4 20 0 0 25 0
+param two 2 21.8126155740733 0.8452365234813989 0
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade angle 0 65.0
+value formula angle 0 65.0
+end
+case plane_and_axis
+why An axis at 45 degrees to a face.
+param one_part 0 10 10 10 0 0 0 0 0
+param one 1 5 5 10
+param two_part 0 10 10 10 0 0 0 0 0
+param two 4 0 0 0 1 0 1
+kind numbers
+cannot openscad OpenSCAD measures nothing but volumes
+value opencascade angle 0 45.0
+value formula angle 0 45.0
+end
+case empty_part
+why Nothing is measured to a shape without any points.
+param one_part 0 1 1 1 0 0 0 0 0
+kind refused
+refused OpenCascade finds no distance
+end

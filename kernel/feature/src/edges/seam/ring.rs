@@ -6,12 +6,14 @@
 use super::super::site::Sights;
 use super::super::turning::{Kind, Turning};
 use super::super::{agree, missing};
-use super::branch::{branch, mixed};
+use super::branch::{NO_ROOM, branch, crowded, mixed};
 use super::growing::{Laws, alone};
 use super::law::Law;
+use super::rest::{Rest, corners};
 use super::turned::Across;
 use body::{Shapes, Topology};
 use num::{Error, Result, Vec3};
+use std::collections::BTreeSet;
 use std::rc::Rc;
 
 /// Edges that go on into each other and get the same radius.
@@ -32,6 +34,8 @@ pub(super) struct Ring {
     /// The side of a raised part of the body at which the chain ends, at its beginning and at its end, where the edge
     /// goes straight on on the other side.
     pub across: [Option<Across>; 2],
+    /// The balls on which it begins and ends, in corners where three chains meet.
+    pub rests: [Option<Rest>; 2],
 }
 
 impl Ring {
@@ -51,8 +55,9 @@ impl Ring {
     pub fn turned(&self) -> Ring {
         let edges = self.edges.iter().rev().map(|(edge, forward)| (*edge, !forward)).collect();
         let faces = self.faces.iter().rev().map(|[left, right]| [*right, *left]).collect();
-        let [first, last] = self.across;
-        Ring { edges, faces, across: [last, first], law: self.law.clone(), ..*self }
+        let ([first, last], [begin, end]) = (self.across, self.rests);
+        let law = self.law.as_ref().map(|law| Rc::new(law.turned()));
+        Ring { edges, faces, across: [last, first], rests: [end, begin], law, ..*self }
     }
 
     /// The place at a part of an edge, from 0 to 1 in walking order, and the way forward there.
@@ -65,6 +70,21 @@ impl Ring {
         let with = (curve.end >= curve.start) == forward;
         Ok((curve.curve.point(at), if with { along } else { -along }))
     }
+
+    /// The same part of an edge, or one between the balls that rest at the ends of the chain where it lies behind one.
+    /// A ball that begins its way behind the place where it rests never comes by there.
+    pub fn between_rests(&self, topology: &Topology, number: usize, part: f64) -> f64 {
+        let (edge, forward) = self.edges[number];
+        let curve = &topology.edges[edge as usize].curve;
+        let at = |end: usize, without: f64| {
+            let here = number == if end == 0 { 0 } else { self.edges.len() - 1 };
+            let Some(rest) = self.rests[end].as_ref().filter(|_| here) else { return without };
+            let part = (curve.nearest(rest.centre()) - curve.start) / (curve.end - curve.start);
+            (if forward { part } else { 1.0 - part }).clamp(0.0, 1.0)
+        };
+        let (low, high) = (at(0, 0.0), at(1, 1.0));
+        if low >= high || (low < part && part < high) { part } else { low + part * (high - low) }
+    }
 }
 
 /// `laws` are the edges among them whose radius changes.
@@ -73,8 +93,12 @@ pub(super) fn rings(shapes: &Shapes, topology: &Topology, edges: &[(u32, f64)], 
     let changing = |edge: &u32| laws.iter().any(|(own, _)| own.contains(edge));
     let mut left: Vec<(u32, f64)> = edges.iter().filter(|(edge, _)| !changing(edge)).copied().collect();
     let mut rings = Vec::new();
+    let tips = corners(shapes, topology, &left)?;
+    if !tips.is_empty() && crowded(shapes, topology, edges)? {
+        return Err(Error::refused(NO_ROOM));
+    }
     while !left.is_empty() {
-        match ring(shapes, topology, edges, &mut left)? {
+        match ring(shapes, topology, edges, &mut left, &tips)? {
             Some(parts) => rings.extend(parts),
             None => return Err(branch(shapes, topology, edges)?),
         }
@@ -83,7 +107,7 @@ pub(super) fn rings(shapes: &Shapes, topology: &Topology, edges: &[(u32, f64)], 
         let radius = law.smallest();
         let mut left: Vec<(u32, f64)> = own.iter().map(|edge| (*edge, radius)).collect();
         while !left.is_empty() {
-            let parts = ring(shapes, topology, edges, &mut left)?;
+            let parts = ring(shapes, topology, edges, &mut left, &BTreeSet::new())?;
             let parts = parts.ok_or_else(|| Error::broken("a chain of edges that branches"))?;
             for part in parts {
                 let ring = Ring { law: Some(Rc::new(law.part(&part.edges))), ..part };
@@ -108,18 +132,19 @@ fn ring(
     topology: &Topology,
     all: &[(u32, f64)],
     left: &mut Vec<(u32, f64)>,
+    tips: &BTreeSet<u32>,
 ) -> Result<Option<Vec<Ring>>> {
     let (first, radius) = left.remove(0);
     let mut edges = vec![(first, true)];
-    let mut closed = true;
+    let mut closed = topology.edges[first as usize].corners.is_none_or(|ends| !tips.contains(&ends[0]));
     if let Some([start, end]) = topology.edges[first as usize].corners
         && start != end
     {
-        let Some(last) = follow(topology, left, (end, start), radius, &mut edges)? else { return Ok(None) };
-        closed = last == start;
+        let Some(last) = follow(topology, left, (end, start), radius, &mut edges, tips)? else { return Ok(None) };
+        closed = last == start && !tips.contains(&start);
         if !closed {
             let mut before = Vec::new();
-            if follow(topology, left, (start, last), radius, &mut before)?.is_none() {
+            if follow(topology, left, (start, last), radius, &mut before, tips)?.is_none() {
                 return Ok(None);
             }
             edges = before.into_iter().rev().map(|(edge, forward)| (edge, !forward)).chain(edges).collect();
@@ -149,7 +174,7 @@ fn ring(
         }
         parted(edges, faces, &outer, radius, closed)
     } else {
-        vec![Ring { edges, faces, outer: outer[0], radius, closed, law: None, across: [None; 2] }]
+        vec![Ring { edges, faces, outer: outer[0], radius, closed, law: None, across: [None; 2], rests: [None; 2] }]
     };
     for number in 0..rings.len() {
         // A closed chain comes back to its first part
@@ -164,6 +189,13 @@ fn ring(
             let across = raised(topology, corner, [*before, *after])?;
             rings[number].across[1] = Some(across);
             rings[next].across[0] = Some(across);
+        }
+    }
+    for ring in rings.iter_mut().filter(|ring| !ring.closed) {
+        for end in 0..2 {
+            if let Some(corner) = ring.corner(topology, end).filter(|corner| tips.contains(corner)) {
+                ring.rests[end] = Some(Rest::new(shapes, topology, ring, corner)?);
+            }
         }
     }
     for ring in rings.iter().filter(|ring| !ring.closed) {
@@ -200,7 +232,16 @@ fn parted(
             }
             None => {
                 let (edges, faces) = (vec![edge], vec![faces]);
-                parts.push(Ring { edges, faces, outer, radius, closed: false, law: None, across: [None; 2] });
+                parts.push(Ring {
+                    edges,
+                    faces,
+                    outer,
+                    radius,
+                    closed: false,
+                    law: None,
+                    across: [None; 2],
+                    rests: [None; 2],
+                });
             }
         }
     }
@@ -225,15 +266,16 @@ fn raised(topology: &Topology, corner: u32, edges: [u32; 2]) -> Result<Across> {
 }
 
 /// Walks from a corner along the edges that are left, until there is none or the other corner is reached. Returns the
-/// corner where the walk ends, None where the edges branch.
+/// corner where the walk ends, None where the edges branch. It also ends at the `tips`, where a ball rests.
 fn follow(
     topology: &Topology,
     left: &mut Vec<(u32, f64)>,
     (mut at, goal): (u32, u32),
     radius: f64,
     edges: &mut Vec<(u32, bool)>,
+    tips: &BTreeSet<u32>,
 ) -> Result<Option<u32>> {
-    while at != goal {
+    while at != goal && !tips.contains(&at) {
         let next = |(edge, _): &(u32, f64)| {
             let corners = topology.edges[*edge as usize].corners?;
             corners.iter().position(|corner| *corner == at).map(|end| (*edge, end == 0, corners[1 - end]))

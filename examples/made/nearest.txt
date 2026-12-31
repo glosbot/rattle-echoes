@@ -1,6 +1,6 @@
 OK    nearest_painting_robot | Floor | result solid, 934500.000000 mm3, 200000.000000 mm2, 6 faces, 12 edges
-OK    nearest_painting_robot | Paintwork | result surface, 0.000000 mm3, 63472.593589 mm2, 21 faces, 84 edges
-OK    nearest_painting_robot | Windows | result surface, 0.000000 mm3, 7718.134790 mm2, 4 faces, 16 edges
+OK    nearest_painting_robot | Paintwork | result surface, 0.000000 mm3, 63472.593524 mm2, 21 faces, 84 edges
+OK    nearest_painting_robot | Windows | result surface, 0.000000 mm3, 7718.134827 mm2, 4 faces, 16 edges
 OK    nearest_painting_robot | Tyre 1 | result solid, 30378.642347 mm3, 6750.809410 mm2, 1 faces, 0 edges
 OK    nearest_painting_robot | Wheel 1 | result solid, 5428.672105 mm3, 1809.557368 mm2, 3 faces, 2 edges
 OK    nearest_painting_robot | Tyre 2 | result solid, 30378.642347 mm3, 6750.809410 mm2, 1 faces, 0 edges
@@ -9,7 +9,7 @@ OK    nearest_painting_robot | Tyre 3 | result solid, 30378.642347 mm3, 6750.809
 OK    nearest_painting_robot | Wheel 3 | result solid, 5428.672105 mm3, 1809.557368 mm2, 3 faces, 2 edges
 OK    nearest_painting_robot | Tyre 4 | result solid, 30378.642347 mm3, 6750.809410 mm2, 1 faces, 0 edges
 OK    nearest_painting_robot | Wheel 4 | result solid, 5428.672105 mm3, 1809.557368 mm2, 3 faces, 2 edges
-OK    nearest_painting_robot | Seam | result solid, 2903.623078 mm3, 2928.755243 mm2, 3 faces, 2 edges
+OK    nearest_painting_robot | Seam | result solid, 2903.623077 mm3, 2928.755245 mm2, 3 faces, 2 edges
 OK    nearest_painting_robot | Shortest line to the paint | mark solid, 752.242079 mm3, 700.468252 mm2, 3 faces, 2 edges
 OK    nearest_painting_robot | Shortest line to the seam | mark solid, 792.985393 mm3, 1071.451024 mm2, 3 faces, 2 edges
 OK    nearest_painting_robot | Nearest places | mark solid, 763.407015 mm3, 508.938010 mm2, 2 faces, 0 edges
@@ -27,7 +27,7 @@ NOTE  nearest_painting_robot | Nozzle to seam 112.184484 mm
 OK    nearest_pipe_spacers | Floor | result solid, 792000.000000 mm3, 170000.000000 mm2, 6 faces, 12 edges
 OK    nearest_pipe_spacers | Low pipe | result solid, 33175.218422 mm3, 33376.280352 mm2, 4 faces, 4 edges
 OK    nearest_pipe_spacers | High pipe | result solid, 21111.502632 mm3, 21312.564562 mm2, 4 faces, 4 edges
-OK    nearest_pipe_spacers | Bent pipe | result solid, 36646.164578 mm3, 36847.225229 mm2, 4 faces, 4 edges
+OK    nearest_pipe_spacers | Bent pipe | result solid, 36646.164578 mm3, 36847.225240 mm2, 4 faces, 4 edges
 OK    nearest_pipe_spacers | Posts | result solid, 27017.696821 mm3, 11435.397259 mm2, 12 faces, 8 edges
 OK    nearest_pipe_spacers | Clamps, low and high | result solid, 12993.627215 mm3, 6349.158753 mm2, 8 faces, 8 edges
 OK    nearest_pipe_spacers | Shortest way, low and high | mark solid, 3282.650164 mm3, 1586.190131 mm2, 3 faces, 2 edges

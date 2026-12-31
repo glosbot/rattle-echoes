@@ -16,7 +16,7 @@ pub use places::{at_centre, at_points, from_edges, on_edge, on_face};
 pub use screws::{ForScrew, for_insert, for_pipe, for_screw, for_thread};
 pub use sizes::{Fit, Head, Insert, Pipe, Seat, Thread, clearance, insert, pipe, seat, sizes, thread, threads};
 
-use crate::checks::finite;
+use crate::checks::{known, near};
 use crate::outline::SAME;
 use crate::turned::turned;
 use crate::{Axis, Knife, split};
@@ -104,6 +104,7 @@ impl Hole {
 /// across the hole, a counterbore or countersink deeper than the hole. A hole that is wider than the body takes all of it
 /// away: the result is then empty, as with `body::cut`.
 pub fn hole(shapes: &mut Shapes, body: &Body, topology: &Topology, places: &[Axis], hole: &Hole) -> Result<Body> {
+    known(shapes, Some(body), Some(topology))?;
     if !body.solid {
         return Err(Error::refused("a hole needs a solid, this is a surface body"));
     }
@@ -120,7 +121,7 @@ pub fn hole(shapes: &mut Shapes, body: &Body, topology: &Topology, places: &[Axi
 
 /// The solids that a hole takes away, of which at least one meets the body.
 fn removed(shapes: &mut Shapes, body: &Body, topology: &Topology, place: &Axis, hole: &Hole) -> Result<Vec<Body>> {
-    let around = Frame::around(place.origin, place.direction).filter(|_| finite(place.origin));
+    let around = Frame::around(place.origin, place.direction).filter(|_| near(place.origin));
     let around = around.ok_or_else(|| Error::argument("a hole needs a place and a direction"))?;
     let room = bounds(&body.mesh, &around)?;
     let end = room.max.z + 1.0;
@@ -246,7 +247,7 @@ pub fn drill(shapes: &mut Shapes, place: &Axis, hole: &Hole) -> Result<Body> {
     let (Depth::Shoulder(end) | Depth::Tip(end)) = hole.depth else {
         return Err(Error::refused("without a body only a hole to a depth has a shape"));
     };
-    let around = Frame::around(place.origin, place.direction).filter(|_| finite(place.origin));
+    let around = Frame::around(place.origin, place.direction).filter(|_| near(place.origin));
     let around = around.ok_or_else(|| Error::argument("a hole needs a place and a direction"))?;
     turned(shapes, &around, &[outline(hole, end)?], None, true)
 }

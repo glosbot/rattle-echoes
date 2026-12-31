@@ -146,7 +146,7 @@ fn build(stage: &mut Stage, values: &Values) -> Result<()> {
     let grooved = cut(&stage.shapes, &bolt, &[&slot])?;
     let loose = put(stage, &grooved, Vec3::new(beside, -0.6 * d, 0.0))?;
     stage.show("Loose bolt", Look::Steel, loose)?;
-    // A quarter of the loose nut is taken away: one sees its thread, and OpenCascade can measure it (see the faults).
+    // A quarter of the loose nut is taken away: one sees its thread.
     let quarter = block(&mut stage.shapes, Vec3::new(0.0, -2.0 * d, 0.0), Vec3::new(2.0 * d, 0.0, 9.0 * d))?;
     let open = cut(&stage.shapes, &nut, &[&quarter])?;
     let spare = put(stage, &open, Vec3::new(beside - 0.4 * d, -3.2 * d, -nut_from))?;

@@ -1,0 +1,281 @@
+# Written by judges/judge.py on 2026-12-30. Do not change it by hand.
+operation analysis_wall
+about Walls and gaps: how thick a body is behind a place of its skin, by a ray and by the largest ball.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case plate
+why Parallel faces: ray and ball are the thickness.
+param shape box
+param size 100.0 60.0 3.0
+param points 40.0 30.0 3.0
+param points 10.0 10.0 0.0
+param ways 0.0 0.0 1.0
+param ways 0.0 0.0 -1.0
+param gap 0
+param most 100.0
+kind numbers
+cannot openscad OpenSCAD has no distances and no rays
+value opencascade ray0 0 3.0
+value opencascade ball0 0 3.000000001
+value opencascade ray1 0 3.0
+value opencascade ball1 0 3.000000001
+value formula ray0 0 3.0
+value formula ball0 0 3.0
+end
+case wedge
+why Beside the edge of a wedge the ball is thinner than the ray by the tangent of half the angle.
+param shape wedge
+param size 50.0 30.0 100.0
+param points 3.0 0.0 50.0
+param points 17.0 0.0 50.0
+param points 30.0 0.0 50.0
+param ways 0.0 -1.0 0.0
+param ways 0.0 -1.0 0.0
+param ways 0.0 -1.0 0.0
+param gap 0
+param most 100.0
+kind numbers
+cannot openscad OpenSCAD has no distances and no rays
+value opencascade ray0 0 1.7320508075688772
+value opencascade ball0 0 1.6076951556585324
+value opencascade ray1 0 9.814954576223638
+value opencascade ball1 0 9.11027254372997
+value opencascade ray2 0 17.32050807568877
+value opencascade ball2 0 16.076951546939164
+value formula ray0 0 1.7320508075688772
+value formula ball1 0 9.110272542658171
+end
+case eccentric_tube
+why A tube whose hole lies beside its axis: the thickness changes round about.
+param shape tube
+param size 10.0 6.0 2.0 40.0
+param points 10.0 0.0 20.0
+param points 5.403023058681398 8.414709848078965 20.0
+param points -4.161468365471424 9.092974268256818 20.0
+param points -10.0 1.2246467991473533e-15 20.0
+param ways 1.0 0.0 0.0
+param ways 0.5403023058681398 0.8414709848078965 0.0
+param ways -0.4161468365471424 0.9092974268256817 0.0
+param ways -1.0 1.2246467991473532e-16 0.0
+param gap 0
+param most 100.0
+kind numbers
+cannot openscad OpenSCAD has no distances and no rays
+value opencascade ray0 0 2.0
+value opencascade ball0 0 2.000000001
+value opencascade ray1 0 3.1602542780888934
+value opencascade ball1 0 3.10923509788302
+value opencascade ray2 0 5.114539502244267
+value opencascade ball2 0 5.028778318799022
+value opencascade ray3 0 6.0
+value opencascade ball3 0 6.000000001
+value formula ball0 0 2.0
+value formula ray0 0 2.0
+end
+case cone
+why A solid cone: the ball rests on the other side of the wall or on the base.
+param shape cone
+param size 10.0 4.0 12.0
+param points 7.0 0.0 6.0
+param points -2.9130278558299967 6.365081987779772 6.0
+param ways 1.0 0.0 0.5
+param ways -0.4161468365471424 0.9092974268256817 0.5
+param gap 0
+param most 100.0
+kind numbers
+cannot openscad OpenSCAD has no distances and no rays
+value opencascade ray0 0 13.416407864998732
+value opencascade ball0 0 8.291796068882594
+value opencascade ray1 0 13.416407864998732
+value opencascade ball1 0 8.291796068882594
+end
+case ball_in_cube
+why A ball-shaped hollow under a flat face.
+param shape cubeball
+param size 10.0 5.0
+param points 0.0 0.0 10.0
+param points 2.0 0.0 10.0
+param points 3.0 1.0 10.0
+param ways 0.0 0.0 1.0
+param ways 0.0 0.0 1.0
+param ways 0.0 0.0 1.0
+param gap 0
+param most 100.0
+kind numbers
+cannot openscad OpenSCAD has no distances and no rays
+value opencascade ray0 0 5.0
+value opencascade ball0 0 5.000000001
+value opencascade ray1 0 5.41742430504416
+value opencascade ball1 0 5.266666667684445
+value opencascade ray2 0 6.127016653792584
+value opencascade ball2 0 5.666666667711111
+value formula ball0 0 5.0
+value formula ball1 0 5.266666666666667
+value formula ray0 0 5.0
+end
+case rod
+why In a rod every direction across is as thick: the ball is its width.
+param shape rod
+param size 4.0 40.0
+param points 4.0 0.0 20.0
+param points 2.161209223472559 3.365883939231586 20.0
+param ways 1.0 0.0 0.0
+param ways 0.5403023058681398 0.8414709848078965 0.0
+param gap 0
+param most 100.0
+kind numbers
+cannot openscad OpenSCAD has no distances and no rays
+value opencascade ray0 0 8.0
+value opencascade ball0 0 8.000000199999999
+value opencascade ray1 0 7.999999999999998
+value opencascade ball1 0 8.000000004350689
+value formula ball0 0 8.0
+value formula ray0 0 8.0
+end
+case sphere
+why A ball is as thick as it is wide everywhere.
+param shape sphere
+param size 7.0
+param points 7.0 0.0 0.0
+param points 0.0 7.0 0.0
+param ways 1.0 0.0 0.0
+param ways 0.0 1.0 0.0
+param gap 0
+param most 100.0
+kind numbers
+cannot openscad OpenSCAD has no distances and no rays
+value opencascade ray0 0 14.0
+value opencascade ball0 0 14.000000002
+value opencascade ray1 0 14.0
+value opencascade ball1 0 14.000000002
+value formula ball0 0 14.0
+value formula ray1 0 14.0
+end
+case ring
+why A ring surface from outside, inside and above.
+param shape torus
+param size 10.0 3.0
+param points 13.0 0.0 0.0
+param points 7.0 0.0 0.0
+param points 0.0 10.0 3.0
+param ways 1.0 0.0 0.0
+param ways -1.0 0.0 0.0
+param ways 0.0 0.0 1.0
+param gap 0
+param most 100.0
+kind numbers
+cannot openscad OpenSCAD has no distances and no rays
+value opencascade ray0 0 6.0
+value opencascade ball0 0 6.000000200000001
+value opencascade ray1 0 6.0
+value opencascade ball1 0 6.000000001
+value opencascade ray2 0 6.0
+value opencascade ball2 0 6.000000002
+value formula ball0 0 6.0
+value formula ball1 0 6.0
+value formula ray2 0 6.0
+end
+case elliptical_rod
+why Away from the ends of its axes the ball of an elliptical rod is not along the normal to the end.
+param shape ellipse
+param size 10.0 4.0 80.0
+param points 6.123233995736766e-16 4.0 40.0
+param points 3.623577544766736 3.728156343868905 40.0
+param points 7.648421872844885 2.576870748950764 40.0
+param ways 6.123233995736766e-18 0.25 0.0
+param ways 0.03623577544766736 0.23300977149180657 0.0
+param ways 0.07648421872844885 0.16105442180942275 0.0
+param gap 0
+param most 100.0
+kind numbers
+cannot openscad OpenSCAD has no distances and no rays
+value opencascade ray0 0 8.0
+value opencascade ball0 0 8.000000001
+value opencascade ray1 0 7.698636574974084
+value opencascade ball1 0 7.545935534392374
+value opencascade ray2 0 6.748570863935664
+value opencascade ball2 0 5.705373187866476
+value formula ball0 0 8.0
+value formula ray0 0 8.0
+end
+case drilled_plate
+why A plate with a hole: far from the hole and beside it.
+param shape drilled
+param size 40.0 30.0 10.0 20.0 15.0 5.0
+param points 3.0 3.0 10.0
+param points 8.0 15.0 10.0
+param points 25.0 15.0 5.0
+param ways 0.0 0.0 1.0
+param ways 0.0 0.0 1.0
+param ways -1.0 0.0 0.0
+param gap 0
+param most 100.0
+kind numbers
+cannot openscad OpenSCAD has no distances and no rays
+value opencascade ray0 0 10.0
+value opencascade ball0 0 6.000000002
+value opencascade ray1 0 10.0
+value opencascade ball1 0 10.000000001
+value opencascade ray2 0 15.0
+value opencascade ball2 0 10.000000002
+value formula ray1 0 10.0
+value formula ball1 0 10.0
+value formula ray2 0 15.0
+end
+case slot
+why A gap between two walls, and the ball on its floor between them.
+param shape slot
+param size 40.0 20.0 20.0 10.0 5.0
+param points 15.0 10.0 15.0
+param points 20.0 10.0 5.0
+param ways 1.0 0.0 0.0
+param ways 0.0 0.0 1.0
+param gap 1
+param most 100.0
+kind numbers
+cannot openscad OpenSCAD has no distances and no rays
+value opencascade ray0 0 10.0
+value opencascade ball0 0 10.000000001
+value opencascade ball1 0 10.000000002
+value formula ray0 0 10.0
+value formula ball0 0 10.0
+value formula ball1 0 10.0
+end
+case hole
+why A gap in a round hole: as wide as the hole in every direction.
+param shape tube
+param size 10.0 6.0 0.0 40.0
+param points 6.0 0.0 20.0
+param points 0.0 6.0 7.0
+param ways -1.0 0.0 0.0
+param ways 0.0 -1.0 0.0
+param gap 1
+param most 100.0
+kind numbers
+cannot openscad OpenSCAD has no distances and no rays
+value opencascade ray0 0 12.0
+value opencascade ball0 0 12.000000199999999
+value opencascade ray1 0 12.0
+value opencascade ball1 0 12.000000002
+value formula ray0 0 12.0
+value formula ball1 0 12.0
+end
+case leg_of_l
+why The leg of an L: thin beside the corner of the two legs.
+param shape lshape
+param size 40.0 30.0 5.0 20.0
+param points 20.0 0.0 10.0
+param points 3.0 0.0 10.0
+param ways 0.0 -1.0 0.0
+param ways 0.0 -1.0 0.0
+param gap 0
+param most 100.0
+kind numbers
+cannot openscad OpenSCAD has no distances and no rays
+value opencascade ray0 0 5.0
+value opencascade ball0 0 5.000000001
+value opencascade ray1 0 30.0
+value opencascade ball1 0 5.800000001160001
+value formula ray0 0 5.0
+value formula ball0 0 5.0
+end

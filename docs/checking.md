@@ -13,9 +13,9 @@ A geometry kernel that is wrong by a little looks right. So a picture does not c
 
 OpenCascade and OpenSCAD are used as finished programs. Nobody reads their source for this kernel.
 
-They have to agree with each other first, and with the formula. Then their answer goes into a text file, and our tests compare with that file. So you need neither program to run the tests. [`kernel/cases/judged`](../kernel/cases/judged) has 3451 cases with an answer. For 3220 of them two or three of the judges agree. 198 have one judge, and in 33 nothing is left over, so there is no number to compare.
+They have to agree with each other first, and with the formula. Then their answer goes into a text file, and our tests compare with that file. So you need neither program to run the tests. [`kernel/cases/judged`](../kernel/cases/judged) has 7274 cases with an answer. For 6707 of them two or three of the judges agree. 523 have one judge, and in 44 nothing is left over, so there is no number to compare.
 
-252 more cases have to be refused. Our test passes only when the kernel says that the inputs are wrong, not when it reaches a limit or finds a fault of its own. In 26 of these OpenCascade does build a shape, but one that crosses itself by its own check. 6 were never put to a judge: they have no answer because nothing settles it, for example a circle that has to touch the same line three times.
+652 more cases have to be refused. Our test passes only when the kernel says that the inputs are wrong, not when it reaches a limit or finds a fault of its own. In 35 of these OpenCascade does build a shape, but one that crosses itself by its own check. 31 were never put to a judge: they have no answer because nothing settles it, for example a circle that has to touch the same line three times.
 
 ## One case from beginning to end
 
@@ -54,9 +54,9 @@ JUDGED operation=cut case=square_hole judge=opencascade box=0.0e0 area=2.3e-16 v
 | number of bodies, cavities, faces and sharp edges | none |
 | points of OpenCascade's surface, on every face, from ours | 0.002 mm, and 0.1 degrees between the normals |
 
-82 cases have a wider limit for some of their numbers, nearly always because a judge itself is less exact there. The reason stands in the file and in what the test prints.
+150 cases have a wider limit for some of their numbers, nearly always because a judge itself is less exact there. The reason stands in the file and in what the test prints.
 
-In 191 cases OpenSCAD is not sure of its own number to the limit in the table. It only knows flat facets, so a round body is measured with three numbers of facets, and what the last step still changes, doubled, is written down as its uncertainty. There that is the limit: at most 0.07 % of a volume, an area or a moment of inertia, 0.012 mm for a place, and 0.025 mm² or mm³ for the rest. The test prints it as `limit=`. Where OpenCascade answers too, its own comparison keeps the limit of the table.
+In 287 cases OpenSCAD is not sure of its own number to the limit in the table. It only knows flat facets, so a round body is measured with three numbers of facets, and what the last step still changes, doubled, is written down as its uncertainty. There that is the limit: at most 0.09 % of a volume, an area or a moment of inertia, 0.012 mm for a place, and 0.054 mm² or mm³ for the rest. The test prints it as `limit=`. Where OpenCascade answers too, its own comparison keeps the limit of the table.
 
 ## Look for yourself
 
@@ -78,7 +78,7 @@ Each has [a page](../README.md#the-designs) that says what was compared with wha
 
 - **Cases are examples.** Other sizes can still go wrong. If you find one, please [open an issue](https://github.com/glosbot/rattle-echoes/issues) with the smallest part that shows it.
 - **"In the code"** in the table means that no test is named for it. Take it as not checked.
-- **6 tests are left out on purpose**, because an answer is wrong, not understood yet, or counted in another way than the judges count. `grep -rn 'ignore = "open\|ignore = "known' --include='*.rs' .` shows them with the reason.
+- **1 tests are left out on purpose**, because an answer is wrong, not understood yet, or counted in another way than the judges count. `grep -rn 'ignore = "open\|ignore = "known' --include='*.rs' .` shows them with the reason.
 - **Letters** are compared only where the free fonts of the cases are installed. Without them the tests say NOT RUN for those cases.
 - **Sizes of screws, holes, threads and inserts** come from published charts and formulas, those of threads in part from memory. Nobody compared them with the standards themselves. [The comment on threads](../kernel/feature/src/thread/mod.rs) names the least certain ones.
 - **This is testing, not proof.** There are proofs too, but they say nothing about the shapes: [what they say](validation.md#proofs).

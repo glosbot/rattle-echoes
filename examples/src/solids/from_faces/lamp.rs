@@ -26,7 +26,7 @@ pub(super) const EXAMPLE: Example = Example {
     variants: &["from single faces with outlines, sewn within a limit"],
     settings: &[
         Setting::count("sides", "Corners of every ring", 7, 5, 10),
-        Setting::factor("limit", "Allowed gap, in millimetres", 0.2, 0.05, 0.4),
+        Setting::factor("limit", "Allowed gap, in millimetres", 0.2, 0.05, 1.0),
         Setting::factor("belly", "Width of the shade, as a share", 1.0, 0.8, 1.3),
         Setting::length("tall", "Height of the shade", 130.0, 100.0, 170.0),
     ],

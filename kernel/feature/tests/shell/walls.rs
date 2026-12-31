@@ -3,11 +3,11 @@
 
 //! Corners with many faces, thin places and walls that meet.
 
-use crate::parts::{Part, close, polygon, rectangle, v};
+use crate::parts::{Part, arc, close, polygon, rectangle, sum, v};
 use crate::{face, hollow, refused, try_shell};
-use body::{Body, Mesh, Shapes, cut};
+use body::{Body, Border, Mesh, Shapes, cut, intersect};
 use feature::{Axis, Extrude, OwnWall, Revolve, Shell, extrude, revolve};
-use geom::{Frame, Surface};
+use geom::{Curve, Frame, Segment, Surface};
 use num::Vec3;
 use std::f64::consts::{PI, TAU};
 
@@ -37,31 +37,40 @@ fn four_faces_at_a_tip() {
     close(shell.volume(), 20.0 * 20.0 * 15.0 / 3.0 * (1.0 - share.powi(3)));
 }
 
+/// The room in the pyramid behind walls of 1 mm and one of `own` mm: over the floor each level is a rectangle.
+fn room(own: f64) -> f64 {
+    let down = |wall: f64| wall * 325f64.sqrt() / 15.0;
+    let half = |z: f64| 10.0 * (1.0 - z / 15.0);
+    let long = |z: f64| 2.0 * (half(z) - down(1.0));
+    let wide = |z: f64| 2.0 * half(z) - down(1.0) - down(own);
+    // The thicker wall is at one of the long sides of the ridge; up to there the levels are a square function of z
+    let top = 15.0 * (1.0 - (down(1.0) + down(own)) / 20.0);
+    top / 6.0 * (long(0.0) * wide(0.0) + 4.0 * long(top / 2.0) * wide(top / 2.0) + long(top) * wide(top))
+}
+
 #[test]
-fn a_tip_that_falls_apart_is_named() {
+fn a_tip_that_falls_apart_becomes_a_ridge() {
     let tent = pyramid();
     let [bottom, side] = [face(&tent, 0.0, 0.0, 0.0), face(&tent, 0.0, -5.0, 7.5)];
-    let others = [OwnWall { face: side, inside: 1.5, outside: 0.0 }];
-    let step = Shell { open: &[bottom], inside: 1.0, others: &others, ..Shell::default() };
-    let text = try_shell(&tent, &step).err().expect("four faces without a common place").text;
-    assert!(
-        text.contains("corner that falls apart") && text.contains("4 faces") && text.contains("(0, 0, 15)"),
-        "{text}"
-    );
+    for own in [1.001, 1.5, 4.0] {
+        let others = [OwnWall { face: side, inside: own, outside: 0.0 }];
+        let step = Shell { open: &[bottom], inside: 1.0, others: &others, ..Shell::default() };
+        close(try_shell(&tent, &step).expect("a ridge").volume(), 2000.0 - room(own));
+    }
 }
 
 #[test]
 fn a_tip_at_the_limit() {
-    // The four moved faces may miss each other by 1e-7 mm. One of them moves by a hair less than that, and by more
+    // The four moved faces may miss each other by 1e-7 mm. One of them moves by a hair less than that, and by more: a
+    // ridge that is shorter than what counts as one place is refused
     let tent = pyramid();
     let [bottom, side] = [face(&tent, 0.0, 0.0, 0.0), face(&tent, 0.0, -5.0, 7.5)];
-    let share = (15.0 - 325f64.sqrt() / 10.0) / 15.0;
-    for (more, fits) in [(0.0, true), (0.9e-7, true), (1.1e-7, false), (2e-7, false), (1e-6, false), (1e-5, false)] {
+    for (more, fits) in [(0.0, true), (0.9e-7, true), (1.1e-7, false), (2e-7, false), (1e-5, true), (1e-3, true)] {
         let others = [OwnWall { face: side, inside: 1.0 + more, outside: 0.0 }];
         let step = Shell { open: &[bottom], inside: 1.0, others: &others, ..Shell::default() };
         match try_shell(&tent, &step) {
-            Ok(shell) if fits => close(shell.volume(), 20.0 * 20.0 * 15.0 / 3.0 * (1.0 - share.powi(3))),
-            Err(error) if !fits => assert!(error.text.contains("corner that falls apart"), "{more}: {error}"),
+            Ok(shell) if fits => close(shell.volume(), 2000.0 - room(1.0 + more)),
+            Err(error) if !fits => assert!(error.text.contains("vanishes") && error.text.contains("face 1"), "{error}"),
             Ok(_) => panic!("{more} mm more made a body"),
             Err(error) => panic!("{more}: {error}"),
         }
@@ -204,5 +213,86 @@ fn no_wall_is_left_beside_walls_that_eat_everything() {
     for inside in [15.0 - 1e-7, 15.0, 15.0 + 1e-7, 16.0, 30.0] {
         let text = refused(&block, &[top], inside, 0.0);
         assert!(text.contains("vanishes") && text.contains("face "), "{inside}: {text}");
+    }
+}
+
+/// Half the width of a pointed arch at a height: an arc with the centre `beside` the middle on the other side, moved
+/// inwards by a wall.
+fn half(radius: f64, beside: f64, wall: f64, z: f64) -> f64 {
+    ((radius - wall).powi(2) - z * z).sqrt() - beside
+}
+
+/// The arches of the two pairs of sides of a vault, radius and centre: both are 15 mm high.
+const ARCHES: [(f64, f64); 2] = [(17.0, 8.0), (25.0, 20.0)];
+
+/// Four round sides that meet in a tip. Its edges are splines, since the two pairs have different radii.
+fn vault() -> Part {
+    let mut shapes = Shapes::default();
+    let arch = |(radius, beside): (f64, f64)| {
+        let tip = (15.0f64).atan2(beside);
+        let right = arc(-beside, 0.0, radius, 0.0, tip);
+        let left = arc(beside, 0.0, radius, PI - tip, PI);
+        let foot = radius - beside;
+        let floor = Segment {
+            curve: Curve::Line { origin: v(-foot, 0.0, 0.0), direction: Vec3::X },
+            start: 0.0,
+            end: 2.0 * foot,
+        };
+        vec![(0, right), (1, left), (2, floor)]
+    };
+    let places = [
+        Frame { origin: v(0.0, 40.0, 0.0), x: Vec3::X, y: Vec3::Z, z: v(0.0, -1.0, 0.0) },
+        Frame { origin: v(-40.0, 0.0, 0.0), x: Vec3::Y, y: Vec3::Z, z: Vec3::X },
+    ];
+    let [one, two] = [0, 1].map(|i| {
+        let (place, borders) = (places[i], &[arch(ARCHES[i])]);
+        extrude(&mut shapes, &Extrude { place, borders, start: 0.0, end: 80.0, taper: [0.0; 2], solid: true }).unwrap()
+    });
+    let body = intersect(&shapes, &one, &two).unwrap();
+    Part::new(shapes, body)
+}
+
+/// The room behind walls on the four sides of the vault: each level is a rectangle.
+fn under_the_vault(walls: [[f64; 2]; 2]) -> f64 {
+    let wide = |i: usize, z: f64| walls[i].map(|wall| half(ARCHES[i].0, ARCHES[i].1, wall, z)).iter().sum::<f64>();
+    let least = |z: f64| wide(0, z).min(wide(1, z));
+    let (mut low, mut top) = (0.0, 15.0 + 1e-9);
+    for _ in 0..80 {
+        let middle = (low + top) / 2.0;
+        if least(middle) > 0.0 { low = middle } else { top = middle }
+    }
+    sum(0.0, low, |z| wide(0, z) * wide(1, z))
+}
+
+/// The vault again, with its slanted edges stored as curves that run from the tip down.
+fn vault_from_the_tip() -> Part {
+    let vault = vault();
+    let mut shapes = vault.shapes.clone();
+    for edge in &vault.topology.edges {
+        let Segment { curve: Curve::Spline(spline), start, end } = &edge.curve else { continue };
+        let [one, two] = [0, 1].map(|i| vault.topology.faces[edge.faces[i] as usize].surface);
+        let curve = Segment { curve: Curve::Spline(spline.reversed().into()), start: *start, end: *end };
+        shapes.borders.push(Border { surfaces: [one.min(two), one.max(two)], curve });
+    }
+    Part::new(shapes, vault.body)
+}
+
+#[test]
+fn a_tip_of_round_sides_falls_apart_whatever_way_its_edges_run() {
+    let against = |part: &Part| part.topology.edges.iter().filter(|edge| edge.curve.end < edge.curve.start).count();
+    let [vault, turned] = [vault(), vault_from_the_tip()];
+    assert_eq!([against(&vault), against(&turned)], [0, 4], "edges that run against their curves");
+    let whole = under_the_vault([[0.0; 2]; 2]);
+    // One of the two walls across x, and one of those across y, is thicker than the others
+    let height = |i: usize| (ARCHES[i].0.powi(2) - (3.0 + ARCHES[i].1).powi(2)).sqrt();
+    for (i, x, y) in [(0, 3.0, 0.0), (0, -3.0, 0.0), (1, 0.0, 3.0), (1, 0.0, -3.0)] {
+        let mut walls = [[1.0; 2]; 2];
+        walls[i][0] = 1.5;
+        for vault in [&vault, &turned] {
+            close(vault.volume(), whole);
+            let others = [OwnWall { face: face(vault, x, y, height(i)), inside: 1.5, outside: 0.0 }];
+            let step = Shell { open: &[face(vault, 0.0, 0.0, 0.0)], inside: 1.0, others: &others, ..Shell::default() };
+            close(try_shell(vault, &step).expect("a ridge").volume(), whole - under_the_vault(walls));
+        }
     }
 }

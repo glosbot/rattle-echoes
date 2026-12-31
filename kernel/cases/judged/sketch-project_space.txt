@@ -1,0 +1,182 @@
+# Written by judges/judge.py on 2026-12-30. Do not change it by hand.
+operation sketch-project_space
+about Curves of bodies in a sketch as they lie in space: their places are those of the frame of the sketch.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case line
+why A line beside the plane.
+param parts 
+param curves 1 1 2 3 11 12 13
+param faces 
+param origin 1 2 0
+param up 0 0 1
+param along 1 0 0
+kind numbers
+cannot openscad OpenSCAD has no edges to take
+value opencascade length 0 17.320508075688778
+value opencascade centre 0 4.999999999999999 4.999999999999999 8.0
+value opencascade box 0 0.0 0.0 3.0 10.0 10.0 13.0
+value opencascade chains 0 1.0
+value formula length 0 17.32050807568877
+value formula box 0 0.0 0.0 3.0 10.0 10.0 13.0
+end
+case circle
+why A circle that leans over a leaning plane.
+param parts 
+param curves 2 8 3 4 25 1 2 3 3 0 -1 0 360
+param faces 
+param origin 0 0 0
+param up 1 1 1
+param along 1 -1 0
+kind numbers
+cannot openscad OpenSCAD has no edges to take
+value opencascade length 0 50.26548245743669
+value opencascade centre 0 -0.7071067811865556 -17.554676489946125 18.475208614068055
+value opencascade box 0 -8.562950829682274 -25.113965950130655 15.451492829994208 7.14873726730918 -9.995387029761565 21.498924398141845
+value opencascade chains 0 1.0
+value formula length 0 50.26548245743669
+end
+case ellipse
+why A piece of an ellipse.
+param parts 
+param curves 4 14 6 1 2 3 0 1 1 1 0 0 30 200
+param faces 
+param origin 4 4 4
+param up 1 1 3
+param along 1 -1 0
+kind numbers
+cannot openscad OpenSCAD has no edges to take
+value opencascade length 0 31.281882083157317
+value opencascade centre 0 -4.629186542701943 -1.2140512997607693 -4.986953805455725
+value opencascade box 0 -11.05118721397515 -12.732865487961702 -7.348044196803283 6.366107318554578 7.244489703408256 -0.03566427968611707
+value opencascade chains 0 1.0
+end
+case spline
+why A spline in space.
+param parts 
+param curves 3 0 0 0 10 0 12 20 25 -6 35 5 9
+param faces 
+param origin 5 5 5
+param up 1 -2 2
+param along 2 1 0
+kind numbers
+cannot openscad OpenSCAD has no edges to take
+value opencascade length 0 44.534692166709306
+value opencascade centre 0 12.598445095800024 -3.0208765527152206 1.9313029133816384
+value opencascade box 0 -6.70820403249937 -5.96284803999944 -1.6666667666666666 26.83281582999749 -1.3560706863952292 12.666666766666662
+value opencascade chains 0 1.0
+end
+case coil
+why A coil stays a coil.
+param parts 
+param curves 5 9 4 3.5 2 1 0
+param faces 
+param origin 0 0 0
+param up 1 0 0
+param along 0 1 0
+kind numbers
+cannot openscad OpenSCAD has no edges to take
+value opencascade length 0 198.41486805460983
+value opencascade centre 0 1.8185111358636896 6.999999999999998 1.9999999999999982
+value opencascade box 0 -8.0000001 -1e-07 -7.000000100001415 10.0000001 14.000000100000012 11.000000100001413
+value opencascade chains 0 1.0
+value formula length 0 198.41486806165426
+end
+case body
+why All edges of a drilled block.
+param parts 1 40 30 20 0 0 0
+param parts -2 6 6 30 20 15 -5 0 0 1
+param curves 
+param faces 
+param origin 20 15 10
+param up 0 1 3
+param along 1 0 0
+kind numbers
+cannot openscad OpenSCAD has no edges to take
+value opencascade length 0 435.398223686155
+value opencascade centre 0 1.3689789115338194e-17 -2.056241386283347e-15 1.0444400692232874e-15
+value opencascade box 0 -20.0 -17.39252713092609 -14.230249470757707 20.0 17.39252713092609 14.230249470757707
+value opencascade chains 0 3.0
+value formula length 0 435.398223686155
+value formula chains 0 3.0
+end
+case saddle
+why The rim of a hole through a round bar: a free curve on both.
+param parts 2 15 15 60 0 0 0 1 0 0
+param parts -2 6 6 60 30 0 -30 0 0 1
+param curves 
+param faces 
+param origin 30 0 0
+param up 0 0 1
+param along 1 0 0
+kind numbers
+cannot openscad OpenSCAD has no edges to take
+value opencascade length 0 264.70829771044737
+value opencascade centre 0 1.6761824498117016e-08 -2.73959760387058e-09 -4.917196508091733e-08
+value opencascade box 0 -30.0 -15.0 -15.00000010005328 30.0 15.0 15.0000001
+value opencascade chains 0 4.0
+end
+case face
+why A face on a plane that holds it.
+param parts 1 40 30 20 0 0 0
+param parts -2 6 6 30 20 15 -5 0 0 1
+param curves 
+param faces 20 15 20
+param origin 0 0 20
+param up 0 0 1
+param along 1 0 0
+kind numbers
+cannot openscad OpenSCAD has no edges to take
+value opencascade length 0 177.6991118430775
+value opencascade centre 0 19.999999999999993 14.999999999999998 0.0
+value opencascade box 0 0.0 0.0 0.0 40.0 30.0 0.0
+value opencascade chains 0 2.0
+value formula length 0 177.6991118430775
+value formula box 0 0.0 0.0 0.0 40.0 30.0 0.0
+end
+case faces
+why Two faces that share an edge.
+param parts 1 40 30 20 0 0 0
+param parts -2 6 6 30 20 15 -5 0 0 1
+param curves 
+param faces 40 15 10
+param faces 20 30 10
+param origin 40 0 0
+param up 1 0 0
+param along 0 1 0
+kind numbers
+cannot openscad OpenSCAD has no edges to take
+value opencascade length 0 200.0
+value opencascade centre 0 22.49999999999999 10.000000000000075 -12.000000000000087
+value opencascade box 0 0.0 0.0 -40.0 30.0 20.0 0.0
+value opencascade chains 0 1.0
+value formula length 0 200.0
+value formula chains 0 1.0
+end
+case far
+why A block two metres away.
+param parts 1 40 30 20 2000 -900 700
+param curves 
+param faces 
+param origin 1990 -890 690
+param up 1 2 2
+param along 2 1 -2
+kind numbers
+cannot openscad OpenSCAD has no edges to take
+value opencascade length 0 360.0
+value opencascade centre 0 8.333333333333298 -23.3333333333332 26.666666666666607
+value opencascade box 0 -16.666666666666742 -50.00000000000015 3.3333333333332575 33.33333333333337 3.333333333333485 50.0
+value opencascade chains 0 1.0
+value formula length 0 360.0
+end
+case ball
+why A ball has no edges: nothing.
+param parts 3 10 0 0 0
+param curves 
+param faces 
+param origin 0 0 0
+param up 0 0 1
+param along 1 0 0
+kind nothing
+cannot openscad OpenSCAD has no edges to take
+end

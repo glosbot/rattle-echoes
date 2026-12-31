@@ -1,0 +1,54 @@
+OK    mesh_repair_jug | Scan | result surface, 0.000000 mm3, 21664.446978 mm2, 5079 faces, 15237 edges
+OK    mesh_repair_jug | Turned triangles | result surface, 0.000000 mm3, 2739.947952 mm2, 635 faces, 1905 edges
+OK    mesh_repair_jug | Rims of the holes | mark solid, 329.499453 mm3, 1113.837614 mm2, 168 faces, 112 edges
+OK    mesh_repair_jug | Jug, closed flat | result solid, 35699.123161 mm3, 24274.073590 mm2, 2895 faces, 5746 edges
+OK    mesh_repair_jug | New triangles, flat | result surface, 0.000000 mm3, 591.609552 mm2, 52 faces, 156 edges
+OK    mesh_repair_jug | Jug, closed round | result solid, 35783.330465 mm3, 24277.897515 mm2, 2924 faces, 5788 edges
+OK    mesh_repair_jug | New triangles, round | result surface, 0.000000 mm3, 595.433477 mm2, 78 faces, 234 edges
+NOTE  mesh_repair_jug | Points in the place of another 14322.000000 
+NOTE  mesh_repair_jug | Triangles there twice 138.000000 
+NOTE  mesh_repair_jug | Triangles that look inwards 620.000000 
+NOTE  mesh_repair_jug | Holes 3.000000 
+NOTE  mesh_repair_jug | Pairs of triangles that cross 124.000000 
+NOTE  mesh_repair_jug | Holes closed flat 3.000000 
+NOTE  mesh_repair_jug | Volume lost, closed flat 141.762375 mm³
+NOTE  mesh_repair_jug | Holes closed round 3.000000 
+NOTE  mesh_repair_jug | Volume lost, closed round 57.555071 mm³
+NOTE  mesh_repair_jug | Wall without its foot, closed 33244.711524 mm³, expected 33244.711524
+OK    mesh_repair_truck | File, colour 1 | result surface, 0.000000 mm3, 4615.000000 mm2, 24 faces, 72 edges
+OK    mesh_repair_truck | File, colour 2 | result surface, 0.000000 mm3, 3390.000000 mm2, 12 faces, 36 edges
+OK    mesh_repair_truck | File, colour 3 | result surface, 0.000000 mm3, 3579.289531 mm2, 304 faces, 912 edges
+OK    mesh_repair_truck | File, colour 4 | result surface, 0.000000 mm3, 2255.870118 mm2, 148 faces, 444 edges
+OK    mesh_repair_truck | File, colour 5 | result surface, 0.000000 mm3, 5892.010665 mm2, 132 faces, 396 edges
+OK    mesh_repair_truck | File, colour 6 | result surface, 0.000000 mm3, 3208.000000 mm2, 12 faces, 36 edges
+OK    mesh_repair_truck | Where the parts cross | mark solid, 1342.687801 mm3, 6104.627761 mm2, 1929 faces, 1286 edges
+OK    mesh_repair_truck | File, sawn open | result surface, 0.000000 mm3, 11763.123322 mm2, 430 faces, 1290 edges
+OK    mesh_repair_truck | File, lines of the cut | mark solid, 453.097535 mm3, 1963.186588 mm2, 288 faces, 192 edges
+OK    mesh_repair_truck | Repaired, sawn open | result surface, 0.000000 mm3, 6934.555330 mm2, 944 faces, 2832 edges
+OK    mesh_repair_truck | Repaired, lines of the cut | mark solid, 204.601777 mm3, 978.628334 mm2, 306 faces, 204 edges
+OK    mesh_repair_truck | Repaired truck | result solid, 44630.961656 mm3, 13422.294635 mm2, 262 faces, 761 edges
+NOTE  mesh_repair_truck | Triangles that look inwards 412.000000 
+NOTE  mesh_repair_truck | Pairs of triangles that cross 766.000000 
+NOTE  mesh_repair_truck | Points joined 1540.000000 
+NOTE  mesh_repair_truck | Triangles turned 412.000000 
+NOTE  mesh_repair_truck | Volume of the repaired truck 44630.961656 mm³, expected 44630.961656
+NOTE  mesh_repair_truck | Faults left 0.000000 , expected 0.000000
+OK    mesh_repair_chapel | Walls, sheets | result surface, 0.000000 mm3, 11036.099592 mm2, 448 faces, 1344 edges
+OK    mesh_repair_chapel | Roofs, sheets | result surface, 0.000000 mm3, 4182.846808 mm2, 193 faces, 579 edges
+OK    mesh_repair_chapel | Door and windows, sheets | result surface, 0.000000 mm3, 1268.335354 mm2, 116 faces, 348 edges
+OK    mesh_repair_chapel | Sheets that look inwards | result surface, 0.000000 mm3, 3044.295189 mm2, 184 faces, 552 edges
+OK    mesh_repair_chapel | Open seams | mark solid, 1233.276537 mm3, 6570.517165 mm2, 1206 faces, 804 edges
+OK    mesh_repair_chapel | Chapel as one solid | result solid, 84645.385775 mm3, 13239.237849 mm2, 168 faces, 361 edges
+OK    mesh_repair_chapel | Roofs, on the solid | result surface, 0.000000 mm3, 3595.946433 mm2, 197 faces, 591 edges
+OK    mesh_repair_chapel | Door and windows, on the solid | result surface, 0.000000 mm3, 664.567586 mm2, 194 faces, 582 edges
+NOTE  mesh_repair_chapel | Triangles that look inwards 159.000000 
+NOTE  mesh_repair_chapel | Triangles there twice 157.000000 
+NOTE  mesh_repair_chapel | Holes before sewing 54.000000 
+NOTE  mesh_repair_chapel | Points sewn 292.000000 
+NOTE  mesh_repair_chapel | Triangles turned 154.000000 
+NOTE  mesh_repair_chapel | Holes that had to be filled 0.000000 , expected 0.000000
+NOTE  mesh_repair_chapel | Faults left 0.000000 , expected 0.000000
+NOTE  mesh_repair_chapel | Nave and tower as one, without gaps 84791.111111 mm³, expected 84791.111111
+EQUAL   mesh_repair_chapel | 1 solids, 84645.385775 mm3, 13239.237849 mm2
+EQUAL   mesh_repair_jug | 2 solids, 71482.453645 mm3, 48551.971107 mm2
+EQUAL   mesh_repair_truck | 1 solids, 44630.961656 mm3, 13422.294635 mm2

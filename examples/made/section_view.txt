@@ -71,6 +71,6 @@ OK    section_view_cake | Cherries behind | result solid, 8980.635299 mm3, 3032.
 NOTE  section_view_cake | Cut area of the sponge, holes taken away 5218.563779 mm², expected 5218.563779
 NOTE  section_view_cake | Cut area of the chocolate coat 738.000000 mm², expected 738.000000
 NOTE  section_view_cake | Area of all holes in the sponge 733.436221 mm²
-EQUAL   section_view_cake | 25 solids, 521432.152042 mm3, 179348.119317 mm2
-EQUAL   section_view_engine | 33 solids, 266421.060520 mm3, 126426.348593 mm2
+EQUAL   section_view_cake | 25 solids, 521432.157588 mm3, 179348.113602 mm2
+EQUAL   section_view_engine | 33 solids, 266421.060526 mm3, 126426.348593 mm2
 EQUAL   section_view_valve | 27 solids, 170707.034638 mm3, 56714.607821 mm2

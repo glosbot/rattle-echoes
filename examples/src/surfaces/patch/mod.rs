@@ -45,8 +45,8 @@ fn cut_off(shapes: &mut Shapes, patch: Filled, border: &[Segment], front: Vec3) 
 }
 
 /// A solid from a free-form sheet: from a distance `low` to a distance `high` to the side of its front, below 0 behind it.
-/// Two sheets beside the first one and narrow walls between their borders are sewn together. `surface::thicken` is made
-/// for this, but it does not come to an end on many open spline sheets; see `made/faults/thicken.md`.
+/// Two sheets beside the first one and narrow walls between their borders are sewn together. `surface::thicken` does
+/// the same in one step; here each part is made by itself, to show what a patch is good for.
 pub(in crate::surfaces) fn between(shapes: &mut Shapes, sheet: &Body, low: f64, high: f64) -> Result<Body> {
     let own = topology(shapes, sheet)?;
     let faces: Vec<u32> = (0..own.faces.len() as u32).collect();

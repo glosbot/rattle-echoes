@@ -14,12 +14,12 @@
   #words { touch-action: none; cursor: grab } #words:active { cursor: grabbing }
   #wait { position: fixed; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: #8fa0ac }
   #bar { position: fixed; left: 50%; bottom: calc(92px + env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; gap: 14px; align-items: center; width: min(560px, calc(100vw - 32px)); padding: 6px 14px 6px 6px; border-radius: 10px; background: rgb(20 26 32 / .88); opacity: .9; transition: opacity .2s }
-  @media (hover: hover) { #bar { opacity: 0 } body:hover #bar, #bar:focus-within { opacity: 1 } }
+  #bar.idle:not(:active):not(:has(:focus-visible)) { opacity: 0; pointer-events: none }
   button { min-width: 74px; min-height: 40px; border: 0; border-radius: 7px; background: #e06a4a; color: #1a1005; font: 600 15px/1 inherit; font-family: inherit; cursor: pointer }
   button:hover { background: #ec7c5d } :focus-visible { outline: 2px solid #5ab4f2; outline-offset: 2px }
   input { flex: 1; min-width: 0; height: 40px; accent-color: #e06a4a; cursor: pointer }
   output { font-variant-numeric: tabular-nums; color: #b9c5cd; white-space: nowrap }
-  [data-framed] #bar { opacity: .95 }
+  @media (prefers-reduced-motion: reduce) { #bar { transition: none } }
   [data-failed] #bar { display: none }
 </style>
 </head>

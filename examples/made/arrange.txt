@@ -1,0 +1,107 @@
+OK    arrange_laser_plate | Whole strip | before solid, 1425600.000000 mm3, 487800.000000 mm2, 6 faces, 12 edges
+OK    arrange_laser_plate | Flanges | result solid, 184122.462242 mm3, 75398.223686 mm2, 20 faces, 32 edges
+OK    arrange_laser_plate | Gears | result solid, 54699.839585 mm3, 26421.158306 mm2, 158 faces, 452 edges
+OK    arrange_laser_plate | Angle brackets | result solid, 108357.611200 mm3, 47727.345115 mm2, 44 faces, 96 edges
+OK    arrange_laser_plate | Gussets | result solid, 56954.230559 mm3, 27128.220509 mm2, 48 faces, 102 edges
+OK    arrange_laser_plate | Tabs | result solid, 20878.512961 mm3, 11251.043925 mm2, 48 faces, 112 edges
+OK    arrange_laser_plate | Washers | result solid, 23184.953783 mm3, 13910.972270 mm2, 32 faces, 32 edges
+OK    arrange_laser_plate | Skeleton of the strip | result solid, 845599.899244 mm3, 325285.330284 mm2, 152 faces, 440 edges
+NOTE  arrange_laser_plate | Volume of the cut parts 448197.610331 mm³, expected 448197.610331
+NOTE  arrange_laser_plate | Length of the strip that is used 407.273432 mm
+NOTE  arrange_laser_plate | Part of that length filled by parts 55.579965 
+NOTE  arrange_laser_plate | Parts laid out 26.000000 
+OK    arrange_chair_sheets | Whole sheet | before solid, 5760000.000000 mm3, 993600.000000 mm2, 6 faces, 12 edges
+OK    arrange_chair_sheets | Sides, cut | result solid, 1995099.273912 mm3, 394159.160932 mm2, 72 faces, 204 edges
+OK    arrange_chair_sheets | Seat, cut | result solid, 936118.512237 mm3, 169079.320066 mm2, 10 faces, 24 edges
+OK    arrange_chair_sheets | Rails, cut | result solid, 296140.800000 mm3, 70515.200000 mm2, 44 faces, 120 edges
+OK    arrange_chair_sheets | Back boards, cut | result solid, 443980.800000 mm3, 96211.200000 mm2, 44 faces, 120 edges
+OK    arrange_chair_sheets | Wedges, cut | result solid, 61382.400000 mm3, 21746.242207 mm2, 48 faces, 96 edges
+OK    arrange_chair_sheets | Offcuts of the sheets | result solid, 7272407.242597 mm3, 1388327.751626 mm2, 194 faces, 570 edges
+OK    arrange_chair_sheets | Sides of the chair | result solid, 1995099.273912 mm3, 394159.160932 mm2, 72 faces, 204 edges
+OK    arrange_chair_sheets | Seat of the chair | result solid, 936118.512237 mm3, 169079.320066 mm2, 10 faces, 24 edges
+OK    arrange_chair_sheets | Rails of the chair | result solid, 296140.800000 mm3, 70515.200000 mm2, 44 faces, 120 edges
+OK    arrange_chair_sheets | Back of the chair | result solid, 443980.800000 mm3, 96211.200000 mm2, 44 faces, 120 edges
+OK    arrange_chair_sheets | Wedges of the chair | result solid, 61382.400000 mm3, 21746.242207 mm2, 48 faces, 96 edges
+NOTE  arrange_chair_sheets | Sheets opened 2.000000 
+NOTE  arrange_chair_sheets | Part of sheet 1 that becomes chair 48.552140 
+NOTE  arrange_chair_sheets | Part of sheet 2 that becomes chair 16.252058 
+OK    arrange_parcel_van | Van floor | result solid, 194472000.000000 mm3, 6924000.000000 mm2, 6 faces, 12 edges
+OK    arrange_parcel_van | Van walls | result solid, 116782000.000000 mm3, 9252600.000000 mm2, 12 faces, 29 edges
+OK    arrange_parcel_van | Cab | result solid, 1545118000.000000 mm3, 11618800.052982 mm2, 12 faces, 30 edges
+OK    arrange_parcel_van | Trailer | result solid, 155874000.000000 mm3, 7068800.000000 mm2, 11 faces, 27 edges
+OK    arrange_parcel_van | Drawbar | result solid, 2080000.000000 mm3, 143200.000000 mm2, 6 faces, 12 edges
+OK    arrange_parcel_van | Tyres | result solid, 271433605.270123 mm3, 5202477.434344 mm2, 18 faces, 12 edges
+OK    arrange_parcel_van | Hubs | result solid, 7963937.376853 mm3, 759637.103638 mm2, 18 faces, 12 edges
+OK    arrange_parcel_van | Large carton 1 | result solid, 95520148.149339 mm3, 1302357.804605 mm2, 32 faces, 84 edges
+OK    arrange_parcel_van | Large carton 2 | result solid, 95520148.149339 mm3, 1302357.804605 mm2, 32 faces, 84 edges
+OK    arrange_parcel_van | Large carton 3 | result solid, 95520148.149339 mm3, 1302357.804605 mm2, 32 faces, 84 edges
+OK    arrange_parcel_van | Large carton 4 | result solid, 95520148.149339 mm3, 1302357.804605 mm2, 32 faces, 84 edges
+OK    arrange_parcel_van | Large carton 5 | result solid, 95520148.149339 mm3, 1302357.804605 mm2, 32 faces, 84 edges
+OK    arrange_parcel_van | Large carton 6 | result solid, 95520148.149339 mm3, 1302357.804605 mm2, 32 faces, 84 edges
+OK    arrange_parcel_van | Large carton 7 | result solid, 95520148.149339 mm3, 1302357.804605 mm2, 32 faces, 84 edges
+OK    arrange_parcel_van | Large carton 8 | result solid, 95520148.149339 mm3, 1302357.804605 mm2, 32 faces, 84 edges
+OK    arrange_parcel_van | Large carton 9 | result solid, 95520148.149339 mm3, 1302357.804605 mm2, 32 faces, 84 edges
+OK    arrange_parcel_van | Large carton 10 | result solid, 95520148.149339 mm3, 1302357.804605 mm2, 32 faces, 84 edges
+OK    arrange_parcel_van | Large carton 11 | result solid, 95520148.149339 mm3, 1302357.804605 mm2, 32 faces, 84 edges
+OK    arrange_parcel_van | Medium carton 1 | result solid, 41879460.000000 mm3, 733024.000000 mm2, 14 faces, 36 edges
+OK    arrange_parcel_van | Medium carton 2 | result solid, 41879460.000000 mm3, 733024.000000 mm2, 14 faces, 36 edges
+OK    arrange_parcel_van | Medium carton 3 | result solid, 41879460.000000 mm3, 733024.000000 mm2, 14 faces, 36 edges
+OK    arrange_parcel_van | Medium carton 4 | result solid, 41879460.000000 mm3, 733024.000000 mm2, 14 faces, 36 edges
+OK    arrange_parcel_van | Medium carton 5 | result solid, 41879460.000000 mm3, 733024.000000 mm2, 14 faces, 36 edges
+OK    arrange_parcel_van | Medium carton 6 | result solid, 41879460.000000 mm3, 733024.000000 mm2, 14 faces, 36 edges
+OK    arrange_parcel_van | Medium carton 7 | result solid, 41879460.000000 mm3, 733024.000000 mm2, 14 faces, 36 edges
+OK    arrange_parcel_van | Medium carton 8 | result solid, 41879460.000000 mm3, 733024.000000 mm2, 14 faces, 36 edges
+OK    arrange_parcel_van | Medium carton 9 | result solid, 41879460.000000 mm3, 733024.000000 mm2, 14 faces, 36 edges
+OK    arrange_parcel_van | Medium carton 10 | result solid, 41879460.000000 mm3, 733024.000000 mm2, 14 faces, 36 edges
+OK    arrange_parcel_van | Medium carton 11 | result solid, 41879460.000000 mm3, 733024.000000 mm2, 14 faces, 36 edges
+OK    arrange_parcel_van | Medium carton 12 | result solid, 41879460.000000 mm3, 733024.000000 mm2, 14 faces, 36 edges
+OK    arrange_parcel_van | Medium carton 13 | result solid, 41879460.000000 mm3, 733024.000000 mm2, 14 faces, 36 edges
+OK    arrange_parcel_van | Medium carton 14 | result solid, 41879460.000000 mm3, 733024.000000 mm2, 14 faces, 36 edges
+OK    arrange_parcel_van | Medium carton 15 | result solid, 41879460.000000 mm3, 733024.000000 mm2, 14 faces, 36 edges
+OK    arrange_parcel_van | Medium carton 16 | result solid, 41879460.000000 mm3, 733024.000000 mm2, 14 faces, 36 edges
+OK    arrange_parcel_van | Medium carton 17 | result solid, 41879460.000000 mm3, 733024.000000 mm2, 14 faces, 36 edges
+OK    arrange_parcel_van | Medium carton 18 | result solid, 41879460.000000 mm3, 733024.000000 mm2, 14 faces, 36 edges
+OK    arrange_parcel_van | Medium carton 19 | result solid, 41879460.000000 mm3, 733024.000000 mm2, 14 faces, 36 edges
+OK    arrange_parcel_van | Medium carton 20 | result solid, 41879460.000000 mm3, 733024.000000 mm2, 14 faces, 36 edges
+OK    arrange_parcel_van | Small carton 1 | result solid, 14900460.000000 mm3, 372424.000000 mm2, 14 faces, 36 edges
+OK    arrange_parcel_van | Small carton 2 | result solid, 14900460.000000 mm3, 372424.000000 mm2, 14 faces, 36 edges
+OK    arrange_parcel_van | Small carton 3 | result solid, 14900460.000000 mm3, 372424.000000 mm2, 14 faces, 36 edges
+OK    arrange_parcel_van | Small carton 4 | result solid, 14900460.000000 mm3, 372424.000000 mm2, 14 faces, 36 edges
+OK    arrange_parcel_van | Small carton 5 | result solid, 14900460.000000 mm3, 372424.000000 mm2, 14 faces, 36 edges
+OK    arrange_parcel_van | Small carton 6 | result solid, 14900460.000000 mm3, 372424.000000 mm2, 14 faces, 36 edges
+OK    arrange_parcel_van | Small carton 7 | result solid, 14900460.000000 mm3, 372424.000000 mm2, 14 faces, 36 edges
+OK    arrange_parcel_van | Small carton 8 | result solid, 14900460.000000 mm3, 372424.000000 mm2, 14 faces, 36 edges
+OK    arrange_parcel_van | Small carton 9 | result solid, 14900460.000000 mm3, 372424.000000 mm2, 14 faces, 36 edges
+OK    arrange_parcel_van | Small carton 10 | result solid, 14900460.000000 mm3, 372424.000000 mm2, 14 faces, 36 edges
+OK    arrange_parcel_van | Small carton 11 | result solid, 14900460.000000 mm3, 372424.000000 mm2, 14 faces, 36 edges
+OK    arrange_parcel_van | Small carton 12 | result solid, 14900460.000000 mm3, 372424.000000 mm2, 14 faces, 36 edges
+OK    arrange_parcel_van | Small carton 13 | result solid, 14900460.000000 mm3, 372424.000000 mm2, 14 faces, 36 edges
+OK    arrange_parcel_van | Small carton 14 | result solid, 14900460.000000 mm3, 372424.000000 mm2, 14 faces, 36 edges
+OK    arrange_parcel_van | Small carton 15 | result solid, 14900460.000000 mm3, 372424.000000 mm2, 14 faces, 36 edges
+OK    arrange_parcel_van | Small carton 16 | result solid, 14900460.000000 mm3, 372424.000000 mm2, 14 faces, 36 edges
+OK    arrange_parcel_van | Long carton 1 | result solid, 54732460.000000 mm3, 1097224.000000 mm2, 14 faces, 36 edges
+OK    arrange_parcel_van | Long carton 2 | result solid, 54732460.000000 mm3, 1097224.000000 mm2, 14 faces, 36 edges
+OK    arrange_parcel_van | Long carton 3 | result solid, 54732460.000000 mm3, 1097224.000000 mm2, 14 faces, 36 edges
+OK    arrange_parcel_van | Long carton 4 | result solid, 54732460.000000 mm3, 1097224.000000 mm2, 14 faces, 36 edges
+OK    arrange_parcel_van | Long carton 5 | result solid, 54732460.000000 mm3, 1097224.000000 mm2, 14 faces, 36 edges
+OK    arrange_parcel_van | Deep carton 1 | result solid, 112041148.149339 mm3, 1421757.804605 mm2, 32 faces, 84 edges
+OK    arrange_parcel_van | Deep carton 2 | result solid, 112041148.149339 mm3, 1421757.804605 mm2, 32 faces, 84 edges
+OK    arrange_parcel_van | Deep carton 3 | result solid, 112041148.149339 mm3, 1421757.804605 mm2, 32 faces, 84 edges
+OK    arrange_parcel_van | Deep carton 4 | result solid, 112041148.149339 mm3, 1421757.804605 mm2, 32 faces, 84 edges
+OK    arrange_parcel_van | Deep carton 5 | result solid, 112041148.149339 mm3, 1421757.804605 mm2, 32 faces, 84 edges
+OK    arrange_parcel_van | Glassware 1 | result solid, 47118960.000000 mm3, 798324.000000 mm2, 14 faces, 36 edges
+OK    arrange_parcel_van | Glassware 2 | result solid, 47118960.000000 mm3, 798324.000000 mm2, 14 faces, 36 edges
+OK    arrange_parcel_van | Glassware 3 | result solid, 47118960.000000 mm3, 798324.000000 mm2, 14 faces, 36 edges
+OK    arrange_parcel_van | Glassware 4 | result solid, 47118960.000000 mm3, 798324.000000 mm2, 14 faces, 36 edges
+OK    arrange_parcel_van | Glassware 5 | result solid, 47118960.000000 mm3, 798324.000000 mm2, 14 faces, 36 edges
+OK    arrange_parcel_van | Tape | result solid, 6520675.000000 mm3, 5422795.000000 mm2, 570 faces, 1368 edges
+OK    arrange_parcel_van | Tape on the glassware | result solid, 545125.000000 mm3, 453425.000000 mm2, 50 faces, 120 edges
+NOTE  arrange_parcel_van | Volume of all cartons 3196181030.389429 mm³, expected 3196181030.389436
+NOTE  arrange_parcel_van | Cartons in the van 46.000000 
+NOTE  arrange_parcel_van | Cartons in the trailer 16.000000 
+NOTE  arrange_parcel_van | Van filled 76.221062 
+NOTE  arrange_parcel_van | Trailer filled 37.946429 
+NOTE  arrange_parcel_van | Cartons placed and left 62.000000 , expected 62.000000
+EQUAL   arrange_chair_sheets | 32 solids, 14737850.815221 mm3, 2891749.998036 mm2
+EQUAL   arrange_laser_plate | 27 solids, 1293797.509584 mm3, 527122.294096 mm2
+EQUAL   arrange_parcel_van | 141 solids, 5496970373.036422 mm3, 98377463.464652 mm2

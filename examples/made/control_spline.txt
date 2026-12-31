@@ -1,28 +1,27 @@
-OK    control_spline_mouse | The curves | mark solid, 1996.329839 mm3, 5019.347090 mm2, 30 faces, 52 edges
+OK    control_spline_mouse | The curves | mark solid, 1996.329839 mm3, 5019.347092 mm2, 30 faces, 52 edges
 OK    control_spline_mouse | Lines between the points | mark solid, 132.055480 mm3, 1067.046717 mm2, 81 faces, 54 edges
 OK    control_spline_mouse | Points that pull the curves | mark solid, 971.799328 mm3, 1457.698991 mm2, 29 faces, 0 edges
-OK    control_spline_mouse | Side view pushed across | tool solid, 350354.000003 mm3, 33893.143286 mm2, 4 faces, 6 edges
-OK    control_spline_mouse | Outline pushed upwards | tool solid, 516429.222230 mm3, 38073.525335 mm2, 4 faces, 6 edges
-OK    control_spline_mouse | Front view pushed lengthways | tool solid, 502262.000003 mm3, 41039.883435 mm2, 4 faces, 6 edges
-OK    control_spline_mouse | Base | result solid, 51642.922223 mm3, 15427.010034 mm2, 4 faces, 6 edges
-OK    control_spline_mouse | Back of the shell | result solid, 116636.739977 mm3, 13843.654976 mm2, 7 faces, 15 edges
-OK    control_spline_mouse | Buttons | result solid, 35219.969582 mm3, 9591.651135 mm2, 18 faces, 42 edges
+OK    control_spline_mouse | Side view pushed across | tool solid, 350354.000000 mm3, 33893.143286 mm2, 4 faces, 6 edges
+OK    control_spline_mouse | Outline pushed upwards | tool solid, 516429.222222 mm3, 38073.525335 mm2, 4 faces, 6 edges
+OK    control_spline_mouse | Front view pushed lengthways | tool solid, 502262.000000 mm3, 41039.883435 mm2, 4 faces, 6 edges
+OK    control_spline_mouse | Base | result solid, 51642.922222 mm3, 15427.010034 mm2, 4 faces, 6 edges
+OK    control_spline_mouse | Back of the shell | result solid, 116636.739976 mm3, 13843.654975 mm2, 7 faces, 15 edges
+OK    control_spline_mouse | Buttons | result solid, 35219.969581 mm3, 9591.651135 mm2, 18 faces, 42 edges
 OK    control_spline_mouse | Wheel | result solid, 2171.468842 mm3, 1146.053000 mm2, 4 faces, 4 edges
 OK    control_spline_mouse | Axle | result solid, 113.097336 mm3, 138.230077 mm2, 3 faces, 2 edges
 NOTE  control_spline_mouse | Area of the outline from above 6455.365278 mm², expected 6455.365278
-NOTE  control_spline_mouse | Volume of the base 51642.922223 mm³
-OK    control_spline_propeller | Bare section | mark solid, 226.564145 mm3, 763.235774 mm2, 15 faces, 26 edges
+NOTE  control_spline_mouse | Volume of the base 51642.922222 mm³
+OK    control_spline_propeller | Bare section | mark solid, 226.564145 mm3, 763.235775 mm2, 15 faces, 26 edges
 OK    control_spline_propeller | Lines between the points | mark solid, 31.891068 mm3, 259.840936 mm2, 36 faces, 24 edges
 OK    control_spline_propeller | Points that pull the curves | mark solid, 169.646003 mm3, 339.292007 mm2, 12 faces, 0 edges
-OK    control_spline_propeller | One blade alone | tool solid, 3922.735395 mm3, 3063.263644 mm2, 5 faces, 9 edges
-OK    control_spline_propeller | Propeller | result solid, 31990.574922 mm3, 15062.523950 mm2, 20 faces, 40 edges
+OK    control_spline_propeller | One blade alone | tool solid, 3922.735394 mm3, 3063.263591 mm2, 5 faces, 9 edges
+OK    control_spline_propeller | Propeller | result solid, 31990.574920 mm3, 15062.523420 mm2, 20 faces, 40 edges
 OK    control_spline_propeller | Shaft | result solid, 2312.212193 mm3, 1256.637061 mm2, 3 faces, 2 edges
 OK    control_spline_propeller | Nose cap | result solid, 9960.980768 mm3, 2587.427190 mm2, 2 faces, 1 edges
 NOTE  control_spline_propeller | Area of the section 85.774100 mm², expected 85.774100
-NOTE  control_spline_propeller | Volume of a blade 3922.735395 mm³, expected 3922.735507
+NOTE  control_spline_propeller | Volume of a blade 3922.735394 mm³, expected 3922.735507
 NOTE  control_spline_propeller | Angle of the section at the tip 24.000000 deg
-STEP  control_spline_propeller | Propeller: an edge lies 0.0005 mm beside a face at 14.7407, -6.9670, -6.2205
-OK    control_spline_cam | Outline | mark solid, 126.852295 mm3, 569.572671 mm2, 18 faces, 28 edges
+OK    control_spline_cam | Outline | mark solid, 126.852295 mm3, 569.572678 mm2, 18 faces, 28 edges
 OK    control_spline_cam | Lines between the points | mark solid, 14.001234 mm3, 161.938333 mm2, 30 faces, 20 edges
 OK    control_spline_cam | Points that pull the curves | mark solid, 86.858754 mm3, 217.146884 mm2, 12 faces, 0 edges
 OK    control_spline_cam | Cam | result solid, 15887.134906 mm3, 5553.058141 mm2, 7 faces, 14 edges
@@ -37,6 +36,21 @@ NOTE  control_spline_cam | Radius of the nose arc 9.000000 mm, expected 9.000000
 NOTE  control_spline_cam | Area of the cam face 1985.891863 mm², expected 1985.891863
 NOTE  control_spline_cam | Volume of the cam 15887.134906 mm³, expected 15887.134906
 NOTE  control_spline_cam | Height of the roller above the shaft 31.185415 mm
+OK    control_spline_light_rail | Rail | result solid, 411962.365755 mm3, 96918.890772 mm2, 6 faces, 12 edges
+OK    control_spline_light_rail | Grips and stems | result solid, 97405.080225 mm3, 27245.462288 mm2, 30 faces, 20 edges
+OK    control_spline_light_rail | Shades | result solid, 1424712.268403 mm3, 132718.227731 mm2, 15 faces, 10 edges
+OK    control_spline_light_rail | Bulbs | result solid, 223011.190503 mm3, 30410.616887 mm2, 5 faces, 0 edges
+OK    control_spline_light_rail | Stays | result solid, 23505.306348 mm3, 15839.850235 mm2, 9 faces, 6 edges
+OK    control_spline_light_rail | Ceiling hooks | result solid, 52778.756580 mm3, 12817.698027 mm2, 9 faces, 6 edges
+OK    control_spline_light_rail | Canopy with its cable | result solid, 171860.826115 mm3, 26301.413696 mm2, 6 faces, 4 edges
+OK    control_spline_light_rail | Lines between the points | mark solid, 7790.469973 mm3, 12513.839342 mm2, 15 faces, 10 edges
+OK    control_spline_light_rail | Points that pull the rail | mark solid, 25132.741229 mm3, 7539.822369 mm2, 6 faces, 0 edges
+OK    control_spline_light_rail | Ceiling | before solid, 10080000.000000 mm3, 2058400.000000 mm2, 6 faces, 12 edges
+NOTE  control_spline_light_rail | Length of the rail 1337.540151 mm, expected 1337.540151
+NOTE  control_spline_light_rail | Farthest a lamp is from where own steps put it 0.000000 mm, expected 0.000000
+NOTE  control_spline_light_rail | Farthest a stay is from the shortest of 4000 places 0.000000 mm, expected 0.000000
+NOTE  control_spline_light_rail | Slant of a stay to the rail, as a cosine 0.000000 , expected 0.000000
 EQUAL   control_spline_cam | 7 solids, 49680.114180 mm3, 23383.119910 mm2
+EQUAL   control_spline_light_rail | 29 solids, 2405235.783256 mm3, 342252.159655 mm2
 EQUAL   control_spline_mouse | 6 solids, 205784.197948 mm3, 40146.599055 mm2
-EQUAL   control_spline_propeller | 3 solids, 44263.705028 mm3, 18906.563738 mm2
+EQUAL   control_spline_propeller | 3 solids, 44263.767986 mm3, 18906.579600 mm2

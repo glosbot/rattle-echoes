@@ -1,0 +1,155 @@
+# Written by judges/judge.py on 2026-12-28. Do not change it by hand.
+operation drawings_inside
+about Views: the area inside of the visible lines is that of the projection of OpenSCAD.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case block_iso
+why A block: a hexagon.
+param parts 1 40 30 20 0 0 0
+param up 1 -1 1
+param along 1 1 0
+param eye 0
+kind numbers
+cannot opencascade OpenCascade gives lines, not what they enclose
+how openscad exact
+value openscad inside 0 1501.1098913045134
+value formula inside 0 1501.110699893027
+end
+case step_top
+why A step on a plate from above.
+param parts 1 40 30 20 0 0 0
+param parts 1 10 12 8 5 6 20
+param up 0 0 1
+param along 1 0 0
+param eye 0
+kind numbers
+cannot opencascade OpenCascade gives lines, not what they enclose
+how openscad exact
+value openscad inside 0 1200.0
+value formula inside 0 1200.0
+end
+case cylinder_aslant
+why A cylinder from aslant above.
+param parts 2 8 8 20 0 0 0 0 0 1
+param up 1 -1 1
+param along 1 1 0
+param eye 0
+kind numbers
+cannot opencascade OpenCascade gives lines, not what they enclose
+how openscad extrapolated from 48, 96 and 192 facets
+value openscad inside 5.44e-05 377.36168058956457
+value formula inside 0 377.3620652078623
+end
+case cone_aslant
+why A blunt cone from aslant.
+param parts 2 12 4 20 0 0 0 0 0 1
+param up 1 -1 1
+param along 1 1 0
+param eye 0
+kind numbers
+cannot opencascade OpenCascade gives lines, not what they enclose
+how openscad extrapolated from 48, 96 and 192 facets
+wider inside 0.03 the tangents to both rims move from facet to facet, so OpenSCAD comes no nearer
+value openscad inside 0.0126 416.926475339119
+value formula inside 0 416.90542028835006
+end
+case ball
+why A ball.
+param parts 3 10 1 2 3
+param up 1 -1 1
+param along 1 1 0
+param eye 0
+kind numbers
+cannot opencascade OpenCascade gives lines, not what they enclose
+how openscad extrapolated from 48, 96 and 192 facets
+value openscad inside 0.00415 314.160319208853
+value formula inside 0 314.1592653589793
+end
+case two_posts
+why Two posts on a plate.
+param parts 1 60 40 5 -30 -20 0
+param parts 2 8 8 30 -5 -8 0 0 0 1
+param parts 2 8 8 40 5 8 0 0 0 1
+param up 0 -1 0
+param along 1 0 0
+param eye 0
+kind numbers
+cannot opencascade OpenCascade gives lines, not what they enclose
+how openscad exact
+value openscad inside 0 1110.0
+value formula inside 0 1110.0
+end
+case pipe_cross
+why A pipe through a thicker one.
+param parts 2 10 10 40 0 0 -20 0 0 1
+param parts 2 6 6 40 -20 0 0 1 0 0
+param up 1 -2 1
+param along 2 1 0
+param eye 0
+kind numbers
+cannot opencascade OpenCascade gives lines, not what they enclose
+how openscad extrapolated from 48, 96 and 192 facets
+value openscad inside 0.0539 1097.9143310828497
+end
+case free_profile
+why A free profile from aslant.
+param parts 7 10 -20 12 -3 16 18 -8 22 -12 0
+param up 1 -1 1
+param along 1 1 0
+param eye 0
+kind numbers
+cannot opencascade OpenCascade gives lines, not what they enclose
+how openscad extrapolated from 48, 96 and 192 facets
+value openscad inside 0.00271 370.6270914122669
+end
+case wedge
+why A prism over a triangle.
+param parts 6 12 0 0 0 30 4 11 22
+param up -1 -3 2
+param along 3 -1 0
+param eye 0
+kind numbers
+cannot opencascade OpenCascade gives lines, not what they enclose
+how openscad exact
+value openscad inside 0 440.4464714539936
+end
+case two_blocks
+why A small block before a large one.
+param parts 1 40 30 20 0 0 0
+param parts 0
+param parts 1 10 5 30 15 -20 -5
+param up 0 -1 0
+param along 1 0 0
+param eye 0
+kind numbers
+cannot opencascade OpenCascade gives lines, not what they enclose
+how openscad exact
+value openscad inside 0 900.0
+value formula inside 0 900.0
+end
+case ball_behind_block
+why A ball half behind a block.
+param parts 1 40 30 20 0 0 0
+param parts 0
+param parts 3 12 40 60 14
+param up 0 -1 0
+param along 1 0 0
+param eye 0
+kind numbers
+cannot opencascade OpenCascade gives lines, not what they enclose
+how openscad extrapolated from 48, 96 and 192 facets
+value openscad inside 0.000155 1070.4155398623836
+end
+case far_away
+why A bored block ten metres away.
+param parts 1 40 30 20 10000 10000 0
+param parts -2 5 5 30 10020 10015 -5 0 0 1
+param up 0 -1 0
+param along 1 0 0
+param eye 0
+kind numbers
+cannot opencascade OpenCascade gives lines, not what they enclose
+how openscad exact
+value openscad inside 0 800.0
+value formula inside 0 800.0
+end

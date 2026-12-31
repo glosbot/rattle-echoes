@@ -7,6 +7,7 @@ mod bolted_joint;
 mod screw_press;
 mod tap_connection;
 mod turnbuckle;
+mod valve_body;
 
 use crate::Example;
 use crate::draw::{at, level, polygon, raise};
@@ -21,7 +22,7 @@ pub(super) const ABOUT: &str = "Cuts a screw thread by the name it has on a draw
                                 whole threaded rod: metric, inch, pipe and the forms of lead screws.";
 
 pub(super) const EXAMPLES: &[Example] =
-    &[bolted_joint::EXAMPLE, tap_connection::EXAMPLE, screw_press::EXAMPLE, turnbuckle::EXAMPLE];
+    &[bolted_joint::EXAMPLE, tap_connection::EXAMPLE, screw_press::EXAMPLE, turnbuckle::EXAMPLE, valve_body::EXAMPLE];
 
 /// The mean of the square of the distance from the axis, over one pitch, of a thread with flat crest and root.
 /// Times pi it is the area of every cut across it. For a nut it says what the thread leaves free.

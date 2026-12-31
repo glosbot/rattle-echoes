@@ -2,12 +2,12 @@ OK    mesh_cut_globe | Globe before the cut | before solid, 118048.411110 mm3, 1
 OK    mesh_cut_globe | Cutting plane | tool solid, 2073.600000 mm3, 10483.200000 mm2, 6 faces, 12 edges
 OK    mesh_cut_globe | Sea, left | result surface, 0.000000 mm3, 3031.688602 mm2, 348 faces, 573 edges
 OK    mesh_cut_globe | Land, left | result surface, 0.000000 mm3, 2825.524521 mm2, 308 faces, 513 edges
-OK    mesh_cut_globe | Crust, cut, left | result surface, 0.000000 mm3, 5023.610302 mm2, 169 faces, 265 edges
+OK    mesh_cut_globe | Crust, cut, left | result surface, 0.000000 mm3, 5014.936531 mm2, 169 faces, 308 edges
 OK    mesh_cut_globe | Mantle, left | result solid, 31119.750067 mm3, 6770.235036 mm2, 337 faces, 528 edges
 OK    mesh_cut_globe | Core, left | result solid, 4445.678581 mm3, 1562.163541 mm2, 169 faces, 264 edges
 OK    mesh_cut_globe | Sea, right | result surface, 0.000000 mm3, 3122.761742 mm2, 360 faces, 584 edges
 OK    mesh_cut_globe | Land, right | result surface, 0.000000 mm3, 2726.391958 mm2, 296 faces, 489 edges
-OK    mesh_cut_globe | Crust, cut, right | result surface, 0.000000 mm3, 5023.610302 mm2, 169 faces, 265 edges
+OK    mesh_cut_globe | Crust, cut, right | result surface, 0.000000 mm3, 5014.959751 mm2, 169 faces, 308 edges
 OK    mesh_cut_globe | Mantle, right | result solid, 31119.750067 mm3, 6770.235036 mm2, 337 faces, 528 edges
 OK    mesh_cut_globe | Core, right | result solid, 4445.678581 mm3, 1562.163541 mm2, 169 faces, 264 edges
 OK    mesh_cut_globe | Foot, left | result solid, 6576.032102 mm3, 3126.052904 mm2, 50 faces, 112 edges
@@ -20,10 +20,10 @@ OK    mesh_cut_geode | Lining with all crystals | before solid, 23458.631566 mm3
 OK    mesh_cut_geode | Cutting plane | tool solid, 2310.400000 mm3, 11673.600000 mm2, 6 faces, 12 edges
 OK    mesh_cut_geode | Rock, left | result solid, 39072.914035 mm3, 11571.510431 mm2, 337 faces, 528 edges
 OK    mesh_cut_geode | Agate, left | result surface, 0.000000 mm3, 6520.627231 mm2, 419 faces, 878 edges
-OK    mesh_cut_geode | Crystals, left | result surface, 0.000000 mm3, 1764.188719 mm2, 214 faces, 439 edges
+OK    mesh_cut_geode | Crystals, left | result surface, 0.000000 mm3, 1758.106015 mm2, 214 faces, 483 edges
 OK    mesh_cut_geode | Rock, right | result solid, 37734.501612 mm3, 11400.803403 mm2, 337 faces, 528 edges
 OK    mesh_cut_geode | Agate, right | result surface, 0.000000 mm3, 6278.382089 mm2, 383 faces, 818 edges
-OK    mesh_cut_geode | Crystals, right | result surface, 0.000000 mm3, 2375.657007 mm2, 212 faces, 431 edges
+OK    mesh_cut_geode | Crystals, right | result surface, 0.000000 mm3, 2366.433046 mm2, 212 faces, 522 edges
 NOTE  mesh_cut_geode | Both halves of the rock 76807.415647 mm³, expected 76807.415647
 NOTE  mesh_cut_geode | Both halves of the lining 23458.631566 mm³, expected 23458.631566
 NOTE  mesh_cut_geode | Triangles of the rock 640.000000 
@@ -37,6 +37,36 @@ NOTE  mesh_cut_print | Both pieces together 41717.308682 mm³, expected 41717.30
 NOTE  mesh_cut_print | Upper piece with its holes 12373.724235 mm³, expected 12373.724235
 NOTE  mesh_cut_print | Height of the lower piece with pins 51.000000 mm
 NOTE  mesh_cut_print | Height of the upper piece, lying 28.977775 mm
+OK    mesh_cut_hull | Hull | result solid, 132258.119811 mm3, 19498.452212 mm2, 943 faces, 1446 edges
+OK    mesh_cut_hull | Outlines of the frames | mark solid, 545.957279 mm3, 2791.639819 mm2, 861 faces, 574 edges
+OK    mesh_cut_hull | Cradles | result solid, 9958.659538 mm3, 4729.919430 mm2, 150 faces, 321 edges
+OK    mesh_cut_hull | Frames | result solid, 12484.720651 mm3, 14201.969881 mm2, 28 faces, 42 edges
+OK    mesh_cut_hull | Building board | result solid, 48640.000000 mm3, 26208.000000 mm2, 6 faces, 12 edges
+NOTE  mesh_cut_hull | Outlines 7.000000 
+NOTE  mesh_cut_hull | Length of all outlines 858.190613 mm
+NOTE  mesh_cut_hull | Area inside all outlines 6232.599313 mm²
+NOTE  mesh_cut_hull | Volume from the areas of 48 slices 132258.119811 mm³, expected 132258.119811
+NOTE  mesh_cut_hull | Volume of the frame at the stern 1942.088882 mm³
+NOTE  mesh_cut_hull | Area of its outline times the thickness 1940.305044 mm³
+OK    mesh_cut_island | Terrain mesh | result solid, 113604.982545 mm3, 22850.545869 mm2, 1759 faces, 2766 edges
+OK    mesh_cut_island | Contour lines | mark solid, 868.734737 mm3, 5604.331984 mm2, 3762 faces, 2508 edges
+OK    mesh_cut_island | Sheet 1 | result solid, 37933.564504 mm3, 20348.358072 mm2, 58 faces, 168 edges
+OK    mesh_cut_island | Sheet 2 | result solid, 22482.503440 mm3, 12361.211309 mm2, 134 faces, 396 edges
+OK    mesh_cut_island | Sheet 3 | result solid, 16554.045302 mm3, 9265.656984 mm2, 139 faces, 411 edges
+OK    mesh_cut_island | Sheet 4 | result solid, 12887.780038 mm3, 7338.952624 mm2, 141 faces, 417 edges
+OK    mesh_cut_island | Sheet 5 | result solid, 10058.464454 mm3, 5853.975898 mm2, 144 faces, 426 edges
+OK    mesh_cut_island | Sheet 6 | result solid, 6367.894478 mm3, 3918.661766 mm2, 164 faces, 486 edges
+OK    mesh_cut_island | Sheet 7 | result solid, 4632.221190 mm3, 3011.532754 mm2, 172 faces, 510 edges
+OK    mesh_cut_island | Sheet 8 | result solid, 3087.929200 mm3, 2213.456769 mm2, 179 faces, 531 edges
+NOTE  mesh_cut_island | Length of the contour lines 1728.292842 mm
+NOTE  mesh_cut_island | Volume from the areas of the slices 113604.982545 mm³, expected 113604.982545
+NOTE  mesh_cut_island | Sheets 8.000000 
+NOTE  mesh_cut_island | Pieces to cut 8.000000 
+NOTE  mesh_cut_island | Area of sheet material 28501.100652 mm²
+NOTE  mesh_cut_island | Volume of all pieces 114004.402607 mm³, expected 114004.402607
+NOTE  mesh_cut_island | Volume of the terrain 113604.982545 mm³
 EQUAL   mesh_cut_geode | 2 solids, 76807.415647 mm3, 22972.313834 mm2
 EQUAL   mesh_cut_globe | 6 solids, 84282.921499 mm3, 22916.902963 mm2
+EQUAL   mesh_cut_hull | 11 solids, 203341.499999 mm3, 64638.341524 mm2
+EQUAL   mesh_cut_island | 9 solids, 227609.385152 mm3, 87162.352045 mm2
 EQUAL   mesh_cut_print | 3 solids, 78060.509416 mm3, 30658.991605 mm2

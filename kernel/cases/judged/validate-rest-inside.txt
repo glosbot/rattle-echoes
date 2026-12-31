@@ -1,0 +1,207 @@
+# Written by judges/judge.py on 2026-12-30. Do not change it by hand.
+operation validate-rest-inside
+about Inside: whether a place of a surface belongs to a face or to a hole in it, and where a point is seen from a solid.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case plate
+why A plate with two round holes and a square one: the top face and its borders, to 0.001 mm.
+param size 40 30 5
+param holes 10 10 4
+param holes 28 18 6
+param slot 3 20 9 5
+param on 20 3 5
+param points 1 1 5
+param points 20 3 5
+param points 39.999 29.999 5
+param points 0 0 5
+param points 40 30 5
+param points 40 12 5
+param points 17 0 5
+param points -0.001 5 5
+param points 20 30.001 5
+param points 41 1 5
+param points 10 10 5
+param points 28 18 5
+param points 7 22 5
+param points 14.0 10.0 5
+param points 7.074585193523318 12.727993440249994 5
+param points 28.0 12.0 5
+param points 13.463235589733971 11.9995 5
+param points 13.46496764054154 12.000499999999999 5
+param points 22.37124120149241 15.951299341479245 5
+param points 22.35244734907669 15.944458938612732 5
+param points 3 22 5
+param points 12 25 5
+param points 5 25 5
+param points 2.999 22 5
+param points 3.001 22 5
+param points 7.5 24.999 5
+param points 7.5 25.001 5
+param asked 20 3 2.5
+param asked 20 3 5
+param asked 20 3 5.001
+param asked 10 10 2.5
+param asked 10 10 5
+param asked 13.354682271781696 12.178556140060108 2
+param asked -0.0001 5 2
+param asked 0 0 0
+param asked 40 30 5
+param asked 7 22 1
+param asked 1 28 4.999
+kind numbers
+cannot openscad OpenSCAD has no faces and no way to ask about a point
+value opencascade face 0 1.0 1.0 1.0 1.0 1.0 1.0 1.0 0.0 0.0 0.0 0.0 0.0 0.0 1.0 1.0 1.0 0.0 1.0 0.0 1.0 1.0 1.0 1.0 1.0 0.0 0.0 1.0
+value opencascade places 0 2.0 1.0 0.0 0.0 0.0 1.0 0.0 1.0 1.0 0.0 2.0
+value formula face 0 1.0 1.0 1.0 1.0 1.0 1.0 1.0 0.0 0.0 0.0 0.0 0.0 0.0 1.0 1.0 1.0 0.0 1.0 0.0 1.0 1.0 1.0 1.0 1.0 0.0 0.0 1.0
+end
+case pin
+why The round wall of a bar with two cross holes; the seam of the cylinder runs through one.
+param r 10
+param h 30
+param a 4
+param za 12
+param b 3
+param zb 24
+param on 7.986355100472928 6.018150231520483 5
+param points 10.0 0.0 2
+param points 10.0 0.0 20
+param points 10.0 -1.7453294594158062e-08 2
+param points -10.0 1.2246467991473533e-15 20
+param points 7.986355100472928 6.018150231520483 5
+param points 10.0 0.0 0
+param points 10.0 0.0 30
+param points -9.396926207859085 -3.4202014332566866 0
+param points -9.396926207859085 -3.4202014332566866 30
+param points 10.0 0.0 12
+param points 10.0 0.0 15.9
+param points -10.0 1.2246467991473533e-15 12
+param points 6.123233995736766e-16 10.0 24
+param points -1.8369701987210296e-15 -10.0 24
+param points 10.0 0.0 -0.001
+param points 7.0710678118654755 7.071067811865475 30.001
+param points 10.0 0 16
+param points 10.0 0 8
+param points 9.16515138991168 4 12
+param points 9.16515138991168 -4 12
+param points 10.0 0 16.001
+param points 10.0 0 15.999
+param points 9.16950925622522 3.99 12
+param points 9.160780534430458 4.01 12
+param points 3 9.539392014169456 24
+param points 0 10.0 27
+param points 3.001 9.539077471118473 24
+param points 2.999 9.539706442024304 24
+param asked 0 0 2
+param asked 0 0 12
+param asked 0 0 24
+param asked 10.0 0.0 2
+param asked 10.0 0.0 12
+param asked -5.446390350150271 8.38670567945424 17
+param asked 9.999 0 2
+param asked 10.001 0 2
+param asked 0 0 30
+param asked 0 0 30.001
+param asked 5 0 12
+param asked 5 0 16
+kind numbers
+cannot openscad OpenSCAD has no faces and no way to ask about a point
+value opencascade face 0 1.0 1.0 1.0 1.0 1.0 1.0 1.0 1.0 1.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 1.0 1.0 1.0 1.0 1.0 0.0 0.0 1.0 1.0 1.0 1.0 0.0
+value opencascade places 0 2.0 0.0 0.0 1.0 0.0 1.0 2.0 0.0 1.0 0.0 0.0 1.0
+value formula face 0 1.0 1.0 1.0 1.0 1.0 1.0 1.0 1.0 1.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 1.0 1.0 1.0 1.0 1.0 0.0 0.0 1.0 1.0 1.0 1.0 0.0
+end
+case dome
+why A ball cut off below: the poles, the seam and the rim.
+param r 10
+param cut -3
+param on 0 0 10
+param points 10.0 0.0 0.0
+param points 0.00017453292519072937 0.0 9.999999998476913
+param points 6.123233995736766e-16 0.0 10.0
+param points 1.3774279433351825e-16 5.966295905121188e-16 10.0
+param points 7.0710678118654755 0.0 7.071067811865475
+param points 8.660254037831196 -1.5114994702295227e-05 4.999999999999999
+param points -9.84807753012208 1.2060416625018977e-15 1.7364817766693033
+param points 9.539392014169456 0.0 -3.0
+param points -6.74536878161602 6.745368781616021 -3.0
+param points 9.538868270103269 0.0 -3.0016648922917923
+param points 9.539915467649148 0.0 -2.9983350163229834
+param points 7.5440650673548895 1.33022221559489 -6.4278760968653925
+param points 6.123233995736766e-16 0.0 -10.0
+param asked 0 0 0
+param asked 0 0 -3
+param asked 0 0 -3.001
+param asked 0 0 10
+param asked 0 0 10.001
+param asked 10.0 0.0 0.0
+param asked 4.923546361184535 4.131345935754181 7.659678386746662
+param asked 4.924531168937547 4.132172287576514 7.661210475632899
+param asked 0 9 -3
+kind numbers
+cannot openscad OpenSCAD has no faces and no way to ask about a point
+value opencascade face 0 1.0 1.0 1.0 1.0 1.0 1.0 1.0 1.0 1.0 0.0 1.0 0.0 0.0
+value opencascade places 0 2.0 1.0 0.0 1.0 0.0 1.0 2.0 0.0 1.0
+end
+case horseshoe
+why Half a ring: the seams of a torus go through it.
+param major 10
+param minor 3
+param on 6.123233995736766e-16 10.0 3.0
+param points 13.0 0.0 0.0
+param points 10.0 0.0 3.0
+param points 12.999999999995431 0.0 -5.235987756101949e-06
+param points 7.0 0.0 3.6739403974420594e-16
+param points 7.960204194457795e-16 13.0 0.0
+param points 6.123233995736766e-16 10.0 -3.0
+param points -12.121320158941376 0.0021155694861015573 2.1213203435596424
+param points -12.121320343559642 1.4844336160180012e-15 2.1213203435596424
+param points -12.121320341713458 -0.0002115569496740009 2.1213203435596424
+param points 12.121320341713458 -0.00021155694967334537 2.1213203435596424
+param points -2.3880612583373385e-15 -13.0 0.0
+param points 7.180922137642275 1.2533073463120714e-08 -1.026060429977006
+param points -2.2574263096700937 12.802500789158705 0.0
+param asked 7.421735102061889e-16 12.120613236778457 2.120613236778456
+param asked 7.422601058118124e-16 12.122027450340829 2.1220274503408287
+param asked 10 0 0
+param asked 0 -10 0
+param asked 10 0 3
+param asked 0 0 0
+param asked -10 0 0
+kind numbers
+cannot openscad OpenSCAD has no faces and no way to ask about a point
+value opencascade face 0 1.0 1.0 1.0 1.0 1.0 1.0 1.0 1.0 0.0 0.0 0.0 1.0 1.0
+value opencascade places 0 2.0 0.0 1.0 0.0 1.0 0.0 1.0
+end
+case cone
+why The wall of a frustum with a blind hole in one side.
+param r 10
+param s 4
+param h 20
+param a 3
+param z 8
+param on -8.5 1.0409497792752501e-15 5
+param points 9.7 0.0 1
+param points 4.6 0.0 18
+param points 7.6 0.0 8
+param points -7.6 9.307315673519883e-16 8
+param points 4.653657836759942e-16 7.6 8
+param points -1.3960973510279824e-15 -7.6 8
+param points 10.0 0.0 0
+param points 3.354682271781696 2.1785561400601083 20
+param points 9.399999999985683 -1.6406094969119444e-05 2
+param points 6.7299999999999995 0.0 10.9
+param points 6.609999999999999 0.0 11.3
+param points 7.4845389228927806 1.3197261502686704 8
+param points 6.887939181478539 3.211898789229316 8
+param points 3.3544306706113125 2.1783927483496037 20.001
+param points 10.0003 0.0 -0.001
+param asked 0 0 8
+param asked 0 0 19.999
+param asked 0 0 20
+param asked 8.5 0 8
+param asked -7.6 0 8
+param asked 6 0 8
+kind numbers
+cannot openscad OpenSCAD has no faces and no way to ask about a point
+value opencascade face 0 1.0 1.0 0.0 1.0 1.0 1.0 1.0 1.0 1.0 0.0 1.0 0.0 1.0 0.0 0.0
+value opencascade places 0 1.0 2.0 1.0 0.0 1.0 0.0
+end

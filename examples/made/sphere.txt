@@ -33,6 +33,29 @@ OK    sphere_molecule | Ball that hollows the dish | tool solid, 730129.855644 m
 OK    sphere_molecule | Stand | result solid, 54578.601223 mm3, 12319.516466 mm2, 3 faces, 2 edges
 NOTE  sphere_molecule | Volume of all atoms 54286.721054 mm³, expected 54286.721054
 NOTE  sphere_molecule | Volume of the rods of the five-sided rings 1523.745927 mm³, expected 1523.745927
-EQUAL   sphere_ball_joint | 3 solids, 51601.784986 mm3, 17199.545708 mm2
+OK    sphere_earth_layers | Slice for the mantle, still solid | before solid, 160813.680373 mm3, 17272.336783 mm2, 3 faces, 3 edges
+OK    sphere_earth_layers | Mantle | result solid, 129471.519363 mm3, 20092.467714 mm2, 4 faces, 6 edges
+OK    sphere_earth_layers | Outer core | result solid, 29961.040317 mm3, 6157.985859 mm2, 4 faces, 6 edges
+OK    sphere_earth_layers | Inner core | result solid, 1912.320959 mm3, 745.060114 mm2, 1 faces, 0 edges
+OK    sphere_earth_layers | Southern ice | result solid, 888.310600 mm3, 1232.142529 mm2, 5 faces, 9 edges
+OK    sphere_earth_layers | Southern temperate zone | result solid, 8799.610645 mm3, 8331.514109 mm2, 6 faces, 12 edges
+OK    sphere_earth_layers | Tropics | result solid, 13425.668824 mm3, 12190.316316 mm2, 6 faces, 12 edges
+OK    sphere_earth_layers | Northern temperate zone | result solid, 8799.610645 mm3, 8331.514109 mm2, 6 faces, 12 edges
+OK    sphere_earth_layers | Northern ice | result solid, 888.310600 mm3, 1232.142529 mm2, 5 faces, 9 edges
+OK    sphere_earth_layers | Stand | result solid, 95749.444141 mm3, 19230.233175 mm2, 3 faces, 2 edges
+NOTE  sphere_earth_layers | Mantle 129471.519363 mm³, expected 129471.519363
+NOTE  sphere_earth_layers | Skin of the tropics 13425.668824 mm³, expected 13425.668824
+OK    sphere_rod_end | Eye without its socket | before solid, 44245.297494 mm3, 10023.665956 mm2, 9 faces, 15 edges
+OK    sphere_rod_end | Ball for the socket | tool solid, 34015.493926 mm3, 5076.939392 mm2, 1 faces, 0 edges
+OK    sphere_rod_end | Eye | result solid, 27194.387142 mm3, 9561.160686 mm2, 10 faces, 17 edges
+OK    sphere_rod_end | Ring | result solid, 19260.057362 mm3, 5252.742917 mm2, 4 faces, 4 edges
+OK    sphere_rod_end | Lock nut | result solid, 2851.368397 mm3, 1790.096651 mm2, 9 faces, 20 edges
+OK    sphere_rod_end | Eye, cut open | result solid, 13597.193571 mm3, 5837.373295 mm2, 12 faces, 30 edges
+OK    sphere_rod_end | Half ring | result solid, 9630.028681 mm3, 3063.735297 mm2, 6 faces, 12 edges
+NOTE  sphere_rod_end | Ring 19260.057362 mm³, expected 19260.057362
+NOTE  sphere_rod_end | Half ring 9630.028681 mm³, expected 9630.028681
+EQUAL   sphere_ball_joint | 3 solids, 51601.801698 mm3, 17199.543100 mm2
 EQUAL   sphere_bearing | 12 solids, 135091.793824 mm3, 45801.337939 mm2
+EQUAL   sphere_earth_layers | 9 solids, 289895.911111 mm3, 77543.668827 mm2
 EQUAL   sphere_molecule | 151 solids, 111150.946423 mm3, 44651.154589 mm2
+EQUAL   sphere_rod_end | 5 solids, 72533.035154 mm3, 25505.108844 mm2

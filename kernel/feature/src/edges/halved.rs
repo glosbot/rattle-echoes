@@ -13,6 +13,7 @@
 use super::corner::{Corners, End, Joint, Stop, mitre};
 use super::cut::Cut;
 use super::ends::meets;
+use super::path::Path;
 use super::{SAME, SLIGHT};
 use body::{Shapes, Topology};
 use geom::{Frame, Surface};
@@ -44,6 +45,13 @@ pub(crate) fn halve(shapes: &Shapes, topology: &Topology, cuts: &[Cut], corners:
     inwards.extend(outwards);
     let edges = inwards.iter().flat_map(|joint| joint.ends.map(|(number, _)| number)).collect();
     corners.joints.extend(inwards);
+    for joint in &corners.joints {
+        for (k, (number, end)) in joint.ends.into_iter().enumerate() {
+            if let Some(plane) = step.further(joint, k) {
+                corners.stops[number][end] = Stop::Mitre(plane);
+            }
+        }
+    }
     edges
 }
 
@@ -87,6 +95,29 @@ impl Step<'_> {
         };
         let equal = (0..2).all(|side| together(side) == Some(true));
         equal.then_some(Joint { ends, crossed, stop: Stop::Mitre(plane) })
+    }
+
+    /// Where a tool can end behind the plane of a mitre at a corner that goes outwards. There the other tool takes away all that it
+    /// covers, so nothing changes; but `body` divides two equal ends in one plane differently where the roundings cross
+    /// the walls at a flat angle, and a skin would stay between them. `None` if the corner is so slight that the tools
+    /// would hardly leave each other.
+    fn further(&self, joint: &Joint, k: usize) -> Option<Frame> {
+        const LEAVES: f64 = 0.005;
+        let Stop::Mitre(plane) = joint.stop else { return None };
+        let [one, other] = [k, 1 - k].map(|k| (&self.cuts[joint.ends[k].0].site, joint.ends[k].1));
+        let [away, back] = [one, other].map(|(site, end)| site.away(end));
+        let short = [one, other].iter().map(|(site, _)| site.ends[1] - site.ends[0]).fold(f64::MAX, f64::min);
+        let lines = [one, other].iter().all(|(site, _)| matches!(site.path, Path::Line(_)));
+        let way = if one.0.outer { 1.0 } else { -1.0 };
+        let far = (short / 4.0).min(1.0);
+        // The edge goes on into the air of the other one's faces, or into the material at an inner edge.
+        let on = one.0.path.point(one.0.ends[one.1], one.0.at) - away * far;
+        let (_, on) = other.0.path.place(on);
+        let covered = other.0.out.iter().all(|out| (on - other.0.at).dot(*out) * way > -1e-9);
+        if !covered || !lines {
+            return None;
+        }
+        (away.cross(back).length() * far > LEAVES).then(|| Frame { origin: plane.origin - away * far, ..plane })
     }
 
     /// Is something left of an edge's tool between its ends?

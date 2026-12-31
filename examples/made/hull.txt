@@ -1,0 +1,42 @@
+OK    hull_bell_crank | Hull of the first arm | before solid, 17717.337244 mm3, 6188.522420 mm2, 6 faces, 12 edges
+OK    hull_bell_crank | Hull of the second arm | before solid, 13895.844980 mm3, 4914.691665 mm2, 6 faces, 12 edges
+OK    hull_bell_crank | Lever | result solid, 27757.898067 mm3, 11706.552287 mm2, 38 faces, 81 edges
+OK    hull_bell_crank | Bush of the pivot | result solid, 714.044740 mm3, 1080.095262 mm2, 4 faces, 4 edges
+OK    hull_bell_crank | Pin of the pivot | result solid, 1368.650548 mm3, 739.546619 mm2, 3 faces, 2 edges
+OK    hull_bell_crank | Bush of the first eye | result solid, 440.726179 mm3, 666.661669 mm2, 4 faces, 4 edges
+OK    hull_bell_crank | Pin of the first eye | result solid, 414.863018 mm3, 376.378508 mm2, 3 faces, 2 edges
+OK    hull_bell_crank | Bush of the second eye | result solid, 440.726179 mm3, 666.661669 mm2, 4 faces, 4 edges
+OK    hull_bell_crank | Pin of the second eye | result solid, 414.863018 mm3, 376.378508 mm2, 3 faces, 2 edges
+NOTE  hull_bell_crank | Volume of an arm's hull 17717.337244 mm³, expected 17717.337244
+NOTE  hull_bell_crank | Volume of an arm's hull 13895.844980 mm³, expected 13895.844980
+NOTE  hull_bell_crank | Mass in aluminium, in grams 74.946325 
+OK    hull_duct | Square plate | tool solid, 32400.000000 mm3, 17640.000000 mm2, 6 faces, 12 edges
+OK    hull_duct | Disc | tool solid, 19634.954085 mm3, 5497.787144 mm2, 3 faces, 2 edges
+OK    hull_duct | Outer hull | before solid, 352796.898987 mm3, 29701.707642 mm2, 14 faces, 24 edges
+OK    hull_duct | Transition | result solid, 67174.136561 mm3, 51676.472937 mm2, 45 faces, 92 edges
+OK    hull_duct | Transition, cut open | result solid, 33587.068280 mm3, 26267.478209 mm2, 38 faces, 97 edges
+OK    hull_mouse | Ball or disc 1 | tool solid, 4071.504079 mm3, 2488.141382 mm2, 3 faces, 2 edges
+OK    hull_mouse | Ball or disc 2 | tool solid, 4071.504079 mm3, 2488.141382 mm2, 3 faces, 2 edges
+OK    hull_mouse | Ball or disc 3 | tool solid, 2463.008640 mm3, 1583.362697 mm2, 3 faces, 2 edges
+OK    hull_mouse | Ball or disc 4 | tool solid, 2463.008640 mm3, 1583.362697 mm2, 3 faces, 2 edges
+OK    hull_mouse | Ball or disc 5 | tool solid, 44602.238101 mm3, 6082.123377 mm2, 1 faces, 0 edges
+OK    hull_mouse | Ball or disc 6 | tool solid, 4188.790205 mm3, 1256.637061 mm2, 1 faces, 0 edges
+OK    hull_mouse | Ball or disc 7 | tool solid, 4188.790205 mm3, 1256.637061 mm2, 1 faces, 0 edges
+OK    hull_mouse | Hull | before solid, 141006.920984 mm3, 17099.694442 mm2, 46 faces, 88 edges
+OK    hull_mouse | Base | result solid, 67902.850461 mm3, 15336.697440 mm2, 51 faces, 118 edges
+OK    hull_mouse | Top | result solid, 65301.163723 mm3, 13356.565065 mm2, 32 faces, 81 edges
+OK    hull_mouse | Wheel | result solid, 1692.611985 mm3, 1042.338876 mm2, 3 faces, 2 edges
+OK    hull_gem_ring | Corner points | tool solid, 2.683444 mm3, 32.201325 mm2, 41 faces, 0 edges
+OK    hull_gem_ring | Stone | result solid, 226.675746 mm3, 203.334931 mm2, 73 faces, 112 edges
+OK    hull_gem_ring | Band | result solid, 270.032376 mm3, 450.053961 mm2, 1 faces, 0 edges
+OK    hull_gem_ring | Prong 1 | result solid, 15.700924 mm3, 47.036019 mm2, 5 faces, 5 edges
+OK    hull_gem_ring | Prong 2 | result solid, 15.700924 mm3, 47.036019 mm2, 5 faces, 5 edges
+OK    hull_gem_ring | Prong 3 | result solid, 15.700924 mm3, 47.036019 mm2, 5 faces, 5 edges
+OK    hull_gem_ring | Prong 4 | result solid, 15.700924 mm3, 47.036019 mm2, 5 faces, 5 edges
+OK    hull_gem_ring | Prong 5 | result solid, 15.700924 mm3, 47.036019 mm2, 5 faces, 5 edges
+OK    hull_gem_ring | Prong 6 | result solid, 15.700924 mm3, 47.036019 mm2, 5 faces, 5 edges
+NOTE  hull_gem_ring | Volume of the stone (crown and pavilion made alone add up to it) 226.675746 mm³, expected 226.675746
+EQUAL   hull_bell_crank | 7 solids, 31551.772353 mm3, 15612.274522 mm2
+EQUAL   hull_duct | 2 solids, 100761.223854 mm3, 77943.968371 mm2
+EQUAL   hull_gem_ring | 8 solids, 590.913675 mm3, 935.604957 mm2
+EQUAL   hull_mouse | 3 solids, 134896.625907 mm3, 29735.601281 mm2

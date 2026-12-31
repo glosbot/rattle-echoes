@@ -11,16 +11,16 @@ OK    surface_offset_phone_case | Phone, sliced | result solid, 96484.375000 mm3
 NOTE  surface_offset_phone_case | Area of the skin at the gap 15182.647859 mm², expected 15182.647859
 NOTE  surface_offset_phone_case | Plastic in the case before the openings 41400.832067 mm³, expected 41400.832067
 NOTE  surface_offset_phone_case | Outer length of the case 149.000000 mm
-OK    surface_offset_rowing_boat | Hull | result surface, 0.000000 mm3, 17413.873460 mm2, 1 faces, 4 edges
-OK    surface_offset_rowing_boat | Back part of the hull | tool surface, 0.000000 mm3, 8987.421065 mm2, 1 faces, 4 edges
-OK    surface_offset_rowing_boat | Lining | result surface, 0.000000 mm3, 7540.462559 mm2, 1 faces, 4 edges
+OK    surface_offset_rowing_boat | Hull | result surface, 0.000000 mm3, 17413.873458 mm2, 1 faces, 4 edges
+OK    surface_offset_rowing_boat | Back part of the hull | tool surface, 0.000000 mm3, 8987.421067 mm2, 1 faces, 4 edges
+OK    surface_offset_rowing_boat | Lining | result surface, 0.000000 mm3, 7540.462568 mm2, 1 faces, 4 edges
 OK    surface_offset_rowing_boat | Frames | result solid, 6732.508995 mm3, 7998.593827 mm2, 36 faces, 72 edges
 OK    surface_offset_rowing_boat | Stern board | result solid, 4260.038528 mm3, 3297.227952 mm2, 4 faces, 6 edges
 OK    surface_offset_rowing_boat | Bow board | result solid, 3400.375134 mm3, 2660.135606 mm2, 4 faces, 6 edges
-OK    surface_offset_rowing_boat | Rails | result solid, 2770.328294 mm3, 3495.080269 mm2, 6 faces, 4 edges
+OK    surface_offset_rowing_boat | Rails | result solid, 2770.328314 mm3, 3495.080289 mm2, 6 faces, 4 edges
 OK    surface_offset_rowing_boat | Seats | result solid, 2671.785850 mm3, 2771.785850 mm2, 12 faces, 24 edges
 NOTE  surface_offset_rowing_boat | Space between hull and lining 5.000000 mm, expected 5.000000
-NOTE  surface_offset_rowing_boat | Area of the hull 17413.873460 mm²
+NOTE  surface_offset_rowing_boat | Area of the hull 17413.873458 mm²
 OK    surface_offset_water_tank | Shape of the tank | before solid, 1558388.093777 mm3, 71739.938637 mm2, 4 faces, 3 edges
 OK    surface_offset_water_tank | Skin of the tank | tool surface, 0.000000 mm3, 71739.938637 mm2, 4 faces, 3 edges
 OK    surface_offset_water_tank | Skin at the jacket | tool surface, 0.000000 mm3, 121789.815053 mm2, 4 faces, 3 edges
@@ -37,6 +37,14 @@ NOTE  surface_offset_water_tank | Area of the moved skin 121789.815053 mm², exp
 NOTE  surface_offset_water_tank | Insulation 1448744.736152 mm³, expected 1448744.736152
 NOTE  surface_offset_water_tank | Metal of the jacket 249277.956714 mm³, expected 249277.956714
 NOTE  surface_offset_water_tank | Outer diameter 164.000000 mm
+OK    surface_offset_porch_roof | Roof space | before solid, 209251.051825 mm3, 26275.117092 mm2, 5 faces, 9 edges
+OK    surface_offset_porch_roof | Step along the ridge | mark solid, 76.213878 mm3, 106.343830 mm2, 3 faces, 2 edges
+OK    surface_offset_porch_roof | Lining | result surface, 0.000000 mm3, 9788.965545 mm2, 2 faces, 8 edges
+OK    surface_offset_porch_roof | Roofing | result surface, 0.000000 mm3, 12457.866701 mm2, 2 faces, 7 edges
+OK    surface_offset_porch_roof | Posts | result solid, 11432.671503 mm3, 6840.831224 mm2, 12 faces, 8 edges
+NOTE  surface_offset_porch_roof | Area of the lining 9788.965545 mm², expected 9788.965545
+NOTE  surface_offset_porch_roof | Length of the step 7.921512 mm, expected 7.921512
 EQUAL   surface_offset_phone_case | 13 solids, 259974.369440 mm3, 89747.773800 mm2
-EQUAL   surface_offset_rowing_boat | 12 solids, 19835.035468 mm3, 20222.823614 mm2
+EQUAL   surface_offset_porch_roof | 4 solids, 11432.671503 mm3, 6840.831224 mm2
+EQUAL   surface_offset_rowing_boat | 12 solids, 19835.036731 mm3, 20222.823992 mm2
 EQUAL   surface_offset_water_tank | 14 solids, 1490604.287242 mm3, 456460.707028 mm2

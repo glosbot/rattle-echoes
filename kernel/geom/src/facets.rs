@@ -164,8 +164,9 @@ impl Surface {
     /// extra lines.
     ///
     /// `distance` should be at most a tenth of the thinnest place of the piece; the caller sees to that. Otherwise a
-    /// few triangles next to the sides can stand upright, still without gaps and within the distance. One can even fold
-    /// over on a side where a spline surface turns by more than a right angle between two points of the side.
+    /// few triangles next to the sides can stand upright, still without gaps and within the distance. On a side where a
+    /// spline surface turns by more than a right angle between two points of the side, the triangle there stands at about
+    /// half of that turn to both.
     ///
     /// Next to the sides some points can lie off the lines, and an extra line can be missing where it is nearer to a
     /// side than the distance. The sides themselves always have their points on all extra lines.
@@ -502,7 +503,7 @@ impl Net<'_> {
             open.push(corner);
         }
         let mut triangles: Vec<_> = triangles.iter().map(|t| t.map(|corner| self.on_surface(corner))).collect();
-        mend(self.surface, &mut self.patch.points, &mut triangles, 0, 0.9 * self.distance);
+        mend(self.surface, &mut self.patch.points, &mut triangles, 0..0, 0.9 * self.distance);
         self.patch.triangles.extend(triangles.iter().map(|t| t.map(|corner| corner.point)));
     }
 

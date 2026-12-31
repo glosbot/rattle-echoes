@@ -3,18 +3,35 @@
 
 //! DXF.
 
+mod bicycle_dropout;
 mod chain_ring;
+mod clock_dial;
+mod clock_file;
+mod dropout_drawing;
+mod guitar_drawing;
+mod guitar_templates;
 mod head_gasket;
+mod ink;
 mod pencil_box;
+mod sheet;
+mod words;
 
 use crate::Example;
 use crate::draw::{arc, at, border, line};
 use echoes_kernel::{Error, Result, Vec2, Vec3, file, sketch::Border};
 
-pub(super) const ABOUT: &str = "Writes flat outlines as a DXF drawing for a laser or water jet cutter. Straight \
-                                lines and circle arcs stay exact, in millimetres.";
+pub(super) const ABOUT: &str = "Writes and reads DXF drawings in millimetres or inches: outlines for a laser or \
+                                water jet cutter, exact arcs and splines, layers, line types, blocks, filled areas \
+                                and dimensions with their arrows and words.";
 
-pub(super) const EXAMPLES: &[Example] = &[pencil_box::EXAMPLE, head_gasket::EXAMPLE, chain_ring::EXAMPLE];
+pub(super) const EXAMPLES: &[Example] = &[
+    pencil_box::EXAMPLE,
+    head_gasket::EXAMPLE,
+    chain_ring::EXAMPLE,
+    guitar_templates::EXAMPLE,
+    bicycle_dropout::EXAMPLE,
+    clock_dial::EXAMPLE,
+];
 
 /// A closed outline as the file has it: the corners, each with the bulge of the way to the next one.
 type Outline = Vec<(Vec2, f64)>;

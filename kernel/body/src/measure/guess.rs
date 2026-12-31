@@ -7,10 +7,18 @@ use super::SAME;
 use super::ground::Ground;
 use geom::{Curve, Frame, Surface};
 use num::Vec3;
+use std::sync::Arc;
+
+/// Places on a surface whose u or v differ by less than this lie on one of its lines, in mm along it. The curve itself is
+/// then compared with every sample.
+const NEAR: f64 = 1e-5;
+
+/// Up to this difference in millimetres two radii are equal, and two axes meet.
+const EQUAL: f64 = 1e-9;
 
 /// The circles that surfaces have by themselves: around an axis and around the tube of a torus.
 pub(super) fn circles(surfaces: &[&Ground], samples: &[Vec3]) -> Vec<Curve> {
-    let mut circles = Vec::new();
+    let mut circles: Vec<Curve> = touching(surfaces).into_iter().collect();
     let mut around = |centre: Vec3, axis: Vec3, radius: Option<f64>| {
         let Some(axis) = axis.unit() else { return };
         let (mut height, mut out) = (0.0, 0.0);
@@ -41,13 +49,109 @@ pub(super) fn circles(surfaces: &[&Ground], samples: &[Vec3]) -> Vec<Curve> {
     circles
 }
 
+/// The lines of the spline surfaces, with a fixed u or a fixed v, on which all of the samples seem to lie: the rim of an
+/// extruded spline is the spline itself, moved.
+pub(super) fn own_lines(surfaces: &[&Ground], samples: &[Vec3]) -> Vec<Curve> {
+    let mut lines = Vec::new();
+    let last = samples.len() - 1;
+    for ground in surfaces {
+        let Surface::Spline(spline) = ground.surface else { continue };
+        let feet = [1, 3, 4, 5, 7].map(|part| ground.nearest(samples[last * part / 8]));
+        let on = spline.derivatives(feet[2].u, feet[2].v);
+        for (is_u, at, (first, end), speed) in [
+            (true, feet.map(|foot| foot.u), spline.domain_u(), on.u.length()),
+            (false, feet.map(|foot| foot.v), spline.domain_v(), on.v.length()),
+        ] {
+            // Rims lie exactly at an end of the surface, and a seam at both of them
+            let same = |a: f64, b: f64| (a - b).abs() * speed <= NEAR;
+            let middle = [first, end].into_iter().find(|&rim| same(rim, at[2])).unwrap_or(at[2]);
+            let is_end = middle == first || middle == end;
+            if at.iter().all(|&at| same(at, middle) || is_end && (same(at, first) || same(at, end))) {
+                let line = if is_u { spline.line_at_u(middle) } else { spline.line_at_v(middle) };
+                lines.push(Curve::Spline(Arc::new(line)));
+            }
+        }
+    }
+    lines
+}
+
+/// The circle on which two surfaces touch each other and have no other place in common: a ball in a cone, or a tube that
+/// lies on a plane, as the rounded foot of a round post does.
+pub(super) fn touching(surfaces: &[&Ground]) -> Option<Curve> {
+    ball_in_cone(surfaces).or_else(|| tube_on_plane(surfaces))
+}
+
+/// The circle on which a torus lies on a plane.
+fn tube_on_plane(surfaces: &[&Ground]) -> Option<Curve> {
+    let [a, b] = surfaces else { return None };
+    let ((Surface::Torus { frame, major, minor }, Surface::Plane { frame: plane })
+    | (Surface::Plane { frame: plane }, Surface::Torus { frame, major, minor })) = (a.surface, b.surface)
+    else {
+        return None;
+    };
+    let height = (plane.origin - frame.origin).dot(plane.z);
+    // Over the whole circle the plane leaves the tube by less than what counts as none
+    let tilt = frame.z.cross(plane.z).length() * (major + minor);
+    if tilt > SAME || (height.abs() - minor).abs() > SAME || *major <= SAME {
+        return None;
+    }
+    let frame = Frame::around(frame.origin + plane.z * height, frame.z)?;
+    Some(Curve::Circle { frame, radius: *major })
+}
+
+/// The circle on which a ball touches a cone from inside. Points beside it tell neither its height nor its radius well.
+fn ball_in_cone(surfaces: &[&Ground]) -> Option<Curve> {
+    let [a, b] = surfaces else { return None };
+    let ((Surface::Cone { frame, radius, half_angle }, Surface::Sphere { frame: ball, radius: size })
+    | (Surface::Sphere { frame: ball, radius: size }, Surface::Cone { frame, radius, half_angle })) =
+        (a.surface, b.surface)
+    else {
+        return None;
+    };
+    let height = (ball.origin - frame.origin).dot(frame.z);
+    let away = (ball.origin - frame.origin - frame.z * height).length();
+    let (sin, cos) = half_angle.sin_cos();
+    // From a point of the axis to the cone
+    let far = (radius + height * sin / cos) * cos;
+    if away > SAME || (far - size).abs() > SAME {
+        return None;
+    }
+    let frame = Frame::around(frame.origin + frame.z * (height - far * sin), frame.z)?;
+    Some(Curve::Circle { frame, radius: far * cos })
+}
+
+/// The planes in which two cylinders of equal radius cross whose axes meet: the two that halve the angles between them.
+/// Near the place where the four parts of the crossing come together the surfaces touch, and points tell little there.
+fn halving(surfaces: &[&Ground]) -> Option<[(Vec3, Vec3); 2]> {
+    let [a, b] = surfaces else { return None };
+    let (Surface::Cylinder { frame: one, radius }, Surface::Cylinder { frame: two, radius: other }) =
+        (a.surface, b.surface)
+    else {
+        return None;
+    };
+    let (across, away) = (one.z.cross(two.z), two.origin - one.origin);
+    let square = across.dot(across);
+    if square < 1e-6 || (radius - other).abs() > EQUAL || away.dot(across).abs() > EQUAL * square.sqrt() {
+        return None;
+    }
+    let middle = one.origin + one.z * (away.cross(two.z).dot(across) / square);
+    Some([(middle, (one.z + two.z).unit()?), (middle, (one.z - two.z).unit()?)])
+}
+
 /// The ellipses in which the plane of the samples cuts the cylinders and cones.
 pub(super) fn ellipses(surfaces: &[&Ground], samples: &[Vec3]) -> Vec<Curve> {
+    if let Some(planes) = halving(surfaces) {
+        return planes.into_iter().filter_map(|plane| sections(&surfaces[..1], plane).pop()).collect();
+    }
     let plane = surfaces.iter().find_map(|ground| match ground.surface {
         Surface::Plane { frame } => Some((frame.origin, frame.z)),
         _ => None,
     });
-    let Some((through, normal)) = plane.or_else(|| flat(samples)) else { return Vec::new() };
+    plane.or_else(|| flat(samples)).map_or_else(Vec::new, |plane| sections(surfaces, plane))
+}
+
+/// The ellipses in which a plane cuts the cylinders and cones.
+fn sections(surfaces: &[&Ground], (through, normal): (Vec3, Vec3)) -> Vec<Curve> {
     let section = |ground: &&Ground| {
         let (frame, radius, slope) = match ground.surface {
             Surface::Cylinder { frame, radius } => (frame, *radius, 0.0),
@@ -146,4 +250,25 @@ pub(super) fn ellipse(samples: &[Vec3]) -> Option<Curve> {
     let (sin, cos) = (b.atan2(a - c) / 2.0).sin_cos();
     let frame = Frame::new(plane.point(Vec3::new(x, y, 0.0)), plane.z, plane.vector(Vec3::new(-sin, cos, 0.0)))?;
     oval(frame, (level / (middle - half)).sqrt(), (level / (middle + half)).sqrt())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_tube_on_a_plane() {
+        let tube = Surface::Torus { frame: Frame::around(Vec3::Z * 3.0, Vec3::Z).unwrap(), major: 5.0, minor: 1.0 };
+        let level = |z: f64| Surface::Plane { frame: Frame::around(Vec3::new(9.0, 2.0, z), Vec3::Z).unwrap() };
+        let found = |z: f64| {
+            let plane = level(z);
+            touching(&[&Ground::new(&plane), &Ground::new(&tube)])
+        };
+        for z in [2.0, 4.0] {
+            let Some(Curve::Circle { frame, radius }) = found(z) else { panic!("no circle at {z}") };
+            assert!((frame.origin - Vec3::Z * z).length() < 1e-12 && radius == 5.0);
+        }
+        // A plane that cuts the tube, and one beside it
+        assert!(found(2.001).is_none() && found(1.999).is_none());
+    }
 }

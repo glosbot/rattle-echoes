@@ -60,6 +60,9 @@ pub fn sweep_solid(shapes: &mut Shapes, step: &SweepSolid) -> Result<Body> {
         return Err(Error::refused("an empty body passes through no room"));
     }
     check_path(step.path)?;
+    if step.body.mesh.surfaces.iter().any(|surface| *surface as usize >= shapes.surfaces.len()) {
+        return Err(Error::argument("the body names a surface that the table does not have"));
+    }
     if let Some(room) = ball::sweep(shapes, step)? {
         return Ok(room);
     }
@@ -120,6 +123,9 @@ fn check_path(path: &[Segment]) -> Result<()> {
     }
     for piece in path {
         let [a, b] = ends(piece);
+        if !crate::checks::in_reach(piece) {
+            return Err(Error::argument("the path has numbers that are not finite or beyond 1e9 mm"));
+        }
         if !(finite(a) && finite(b) && (piece.end - piece.start).abs() > 0.0) {
             return Err(Error::refused("a piece of the path has no length"));
         }

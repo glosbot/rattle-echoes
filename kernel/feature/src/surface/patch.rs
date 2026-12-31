@@ -7,7 +7,7 @@
 use super::parts::{Part, part, walks};
 use super::stitch::{joined, place};
 use super::trim::CLOSE;
-use crate::checks::{finite, missing};
+use crate::checks::{finite, known, missing};
 use body::{Body, Shapes, Topology};
 use geom::crossing::curve_and_curve;
 use geom::{Curve, Ends, Frame, Segment, SplineSurface, Surface, Way};
@@ -53,6 +53,7 @@ pub fn patch(shapes: &mut Shapes, outline: &[Segment], holes: &[Vec<Segment>]) -
 ///
 /// Refused: a solid, an edge between two faces, neighbours that lead away from the inside of the border.
 pub fn patch_border(shapes: &mut Shapes, body: &Body, topology: &Topology, edge: u32, meets: Meets) -> Result<Body> {
+    known(shapes, Some(body), Some(topology))?;
     if body.solid {
         return Err(Error::refused("patch: a solid has no free border"));
     }

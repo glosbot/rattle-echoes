@@ -47,13 +47,15 @@ export async function readScene(data, url, { joined = false, only = null } = {})
     if (shapes.has(f.key)) continue;
     const line = f.edges?.geometry, p = numbers(line?.getAttribute('position'));
     const faces = numbers(g.getAttribute('_face')), ends = model && numbers(line?.getAttribute('_edge'));
-    const edgeOf = ends && Array.from({ length: (line.index?.count ?? ends.length) / 2 }, (_, i) => ends[line.index ? line.index.array[i * 2] : i * 2]);
+    // A body without any line shows none, also when it has edges: those of a fine net of flat triangles are left out.
+    const none = model && !line;
+    const edgeOf = none ? [] : ends && Array.from({ length: (line.index?.count ?? ends.length) / 2 }, (_, i) => ends[line.index ? line.index.array[i * 2] : i * 2]);
     if (model) agree(model, faces, edgeOf, f.id);
     shapes.set(f.key, new Part(numbers(g.getAttribute('position')), g.index?.array ?? null, {
       normals: numbers(g.getAttribute('normal')),
       faces, edgeOf, model,
       layered: !!joined,
-      lines: line && (line.index ? Float32Array.from({ length: line.index.count * 3 }, (_, i) => p[line.index.array[(i / 3) | 0] * 3 + (i % 3)]) : p),
+      lines: none ? new Float32Array(0) : line && (line.index ? Float32Array.from({ length: line.index.count * 3 }, (_, i) => p[line.index.array[(i / 3) | 0] * 3 + (i % 3)]) : p),
     }));
   }
   const parts = found.map(({ node, mesh, id, key, name, count }) => {

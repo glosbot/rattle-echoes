@@ -6,7 +6,7 @@
 use body::exact::{Body, Edge, Face, Loop, Shell, Side};
 use body::faces::Kept;
 use body::{Coarse, Shapes, faces, light, lines, measure, topology};
-use geom::{Curve, Frame, Segment, Surface};
+use geom::{Curve, Frame, Segment, Spline, Surface};
 use num::{Fault, Vec3};
 use std::f64::consts::{FRAC_PI_2, PI, TAU};
 use std::sync::Arc;
@@ -407,6 +407,69 @@ fn an_open_wall() {
     expect("open wall", &wall, 0.0, 42.0 * PI, [1, 2, 0]);
 }
 
+/// Half of the front of a tent, whose sides turn by only 23.6 degrees at one corner. This corner was once taken for a
+/// place on a curve, and the area was 6151 mm².
+#[test]
+fn an_open_sheet_with_a_gentle_corner() {
+    let mut make = Make::default();
+    make.flat(&[v(-105.0, 0.0, 0.0), v(-34.0, 0.0, 0.0), v(0.0, 0.0, 78.0), v(0.0, 0.0, 135.0)]);
+    let mut sheet = make.solid();
+    sheet.solid = false;
+    sheet.shells[0].closed = false;
+    // Half of 105 x 135, without half of 34 x 78
+    expect("front of a tent", &sheet, 0.0, 5761.5, [1, 4, 4]);
+}
+
+/// A sheet over a line of 40 mm, with two parabolas that meet 30 mm above it and turn by only 15 degrees there.
+#[test]
+fn an_open_sheet_whose_curves_meet_at_a_gentle_corner() {
+    let [a, b, top] = [v(0.0, 0.0, 0.0), v(40.0, 0.0, 0.0), v(20.0, 30.0, 0.0)];
+    let parabola = |points: [Vec3; 3]| {
+        let knots = vec![0.0, 0.0, 0.0, 1.0, 1.0, 1.0];
+        let spline = Spline { degree: 2, knots, points: points.to_vec(), weights: Vec::new() };
+        Segment { curve: Curve::Spline(Arc::new(spline)), start: 0.0, end: 1.0 }
+    };
+    let (right, left) = (parabola([b, v(35.0, 28.0, 0.0), top]), parabola([a, v(5.0, 28.0, 0.0), top]));
+    // The left one runs against the loop: once its edge does, once the edge runs against its curve
+    let against = Segment { start: 1.0, end: 0.0, ..left.clone() };
+    for (left, forward) in [(left, false), (against, true)] {
+        let mut make = Make::default();
+        let sides = vec![make.line(a, b), side(make.edge(right.clone()), true), side(make.edge(left), forward)];
+        make.face(Surface::Plane { frame: Frame::WORLD }, false, vec![sides]);
+        let mut sheet = make.solid();
+        sheet.solid = false;
+        sheet.shells[0].closed = false;
+        // The triangle, and beside each of its two upper sides two thirds of the triangle around the parabola
+        expect("two parabolas", &sheet, 0.0, 600.0 + 2.0 * 205.0 * 2.0 / 3.0, [1, 3, 3]);
+    }
+}
+
+/// A sheet of 105 x 72 mm with round corners of 14 mm. Its sides go on smoothly into the corners; one curve was once put
+/// through all of them, and the area was 7413 mm².
+#[test]
+fn an_open_sheet_with_round_corners() {
+    let mut make = Make::default();
+    let mut sides = Vec::new();
+    let places = [(1.0, 1.0), (-1.0, 1.0), (-1.0, -1.0), (1.0, -1.0)];
+    for (i, (x, y)) in places.into_iter().enumerate() {
+        let turn = i as f64 * FRAC_PI_2;
+        sides.push(side(make.arc(frame(v(38.5 * x, 22.0 * y, 0.0)), 14.0, turn, turn + FRAC_PI_2), true));
+        let (x, y) = (v(38.5, 0.0, 0.0), v(0.0, 22.0, 0.0));
+        let [from, to] = match i {
+            0 => [x + y, y - x].map(|p| p + v(0.0, 14.0, 0.0)),
+            1 => [y - x, -x - y].map(|p| p - v(14.0, 0.0, 0.0)),
+            2 => [-x - y, x - y].map(|p| p - v(0.0, 14.0, 0.0)),
+            _ => [x - y, x + y].map(|p| p + v(14.0, 0.0, 0.0)),
+        };
+        sides.push(make.line(from, to));
+    }
+    make.face(Surface::Plane { frame: Frame::WORLD }, false, vec![sides]);
+    let mut sheet = make.solid();
+    sheet.solid = false;
+    sheet.shells[0].closed = false;
+    expect("round corners", &sheet, 0.0, 105.0 * 72.0 - (4.0 - PI) * 14.0 * 14.0, [1, 8, 8]);
+}
+
 /// A round plate, 1 mm thick and with a radius of 5 mm, with a round hole of 2 mm so far from its centre, in a direction
 /// in which no step of the wall ends. The first face is the wall around the plate, and its edges are the first two.
 fn plate(far: f64) -> Body {
@@ -655,4 +718,149 @@ fn borders_that_cross_on_a_curved_face_are_a_limit() {
     make.face(Surface::Cylinder { frame: Frame::WORLD, radius: 5.0 }, false, vec![sides]);
     let error = faces::body(&mut Shapes::default(), &make.solid()).unwrap_err();
     assert!(error.fault == Fault::Limit && error.text.contains("cross each other, or"), "{error:?}");
+}
+
+/// A plate of 40 x 40 with two holes that touch in one corner: triangles of 10 x 8 / 2 each. The common corner is one
+/// point of the mesh, not a triangle between two.
+#[test]
+fn two_holes_that_touch_in_a_corner() {
+    let mut make = Make::default();
+    let mut ring = |corners: &[Vec3]| -> Vec<Side> {
+        (0..corners.len()).map(|i| make.line(corners[i], corners[(i + 1) % corners.len()])).collect()
+    };
+    let square = ring(&[v(-20.0, -20.0, 0.0), v(20.0, -20.0, 0.0), v(20.0, 20.0, 0.0), v(-20.0, 20.0, 0.0)]);
+    let right = ring(&[v(0.0, 0.0, 0.0), v(8.0, 5.0, 0.0), v(8.0, -5.0, 0.0)]);
+    let left = ring(&[v(0.0, 0.0, 0.0), v(-8.0, -5.0, 0.0), v(-8.0, 5.0, 0.0)]);
+    make.face(Surface::Plane { frame: Frame::WORLD }, false, vec![square, right, left]);
+    make.0.shells = vec![Shell { closed: false, faces: vec![0] }];
+    let mut shapes = Shapes::default();
+    let body = faces::body(&mut shapes, &make.0).unwrap();
+    let area = measure(&shapes, &body).unwrap().area;
+    assert!((area - 1520.0).abs() < 1e-9, "{area}");
+}
+
+/// A tube of radius `r` around a way that goes `quarters` quarter turns around the z axis at `ring` from it and rises by
+/// `rise` in each of them, as a CAD program sweeps a circle along a helix. u goes around the tube, v along it.
+fn tube_along_a_helix(ring: f64, r: f64, rise: f64, quarters: usize) -> geom::SplineSurface {
+    let half = 0.5f64.sqrt();
+    // The circle in the plane of x and z, as nine points with weights
+    let ways = [(1., 0.), (1., 1.), (0., 1.), (-1., 1.), (-1., 0.), (-1., -1.), (0., -1.), (1., -1.), (1., 0.)];
+    let mut points = Vec::new();
+    let mut weights = Vec::new();
+    let count = 2 * quarters + 1;
+    for (i, (a, b)) in ways.into_iter().enumerate() {
+        let (out, up) = (ring + r * a, r * b);
+        for k in 0..count {
+            // Every quarter turn: its beginning, the corner of its square, and its end, which begins the next one
+            let turn = (k / 2) as f64 * FRAC_PI_2 + if k % 2 == 1 { FRAC_PI_2 / 2.0 } else { 0.0 };
+            let far = if k % 2 == 1 { out / half } else { out };
+            points.push(v(far * turn.cos(), far * turn.sin(), up + rise * k as f64 / 2.0));
+            weights.push([1.0, half][i % 2] * [1.0, half][k % 2]);
+        }
+    }
+    let knots = |quarters: usize| {
+        let mut knots = vec![0.0];
+        (0..=quarters).for_each(|i| knots.extend([i as f64, i as f64]));
+        knots.push(quarters as f64);
+        knots
+    };
+    geom::SplineSurface { degree_u: 2, degree_v: 2, knots_u: knots(4), knots_v: knots(quarters), points, weights }
+}
+
+/// The two ends of a long tube are far from each other along it and close in space. The first triangles run from one end
+/// to the other, around the whole helix: they have to be divided there before anything is asked about their shape. Without
+/// that the face of nine quarter turns needed more than four million triangles.
+#[test]
+fn a_tube_of_more_than_two_turns_along_a_helix() {
+    let (ring, r, rise, quarters) = (5.0, 0.8, 0.75, 9);
+    let surface = tube_along_a_helix(ring, r, rise, quarters);
+    let mut make = Make::default();
+    let spline = |curve: geom::Spline| {
+        let (start, end) = (curve.knots[curve.degree], curve.knots[curve.points.len()]);
+        Segment { curve: Curve::Spline(Arc::new(curve)), start, end }
+    };
+    let low = make.edge(spline(surface.line_at_v(0.0)));
+    let seam = make.edge(spline(surface.line_at_u(0.0)));
+    let high = make.edge(spline(surface.line_at_v(quarters as f64)));
+    let side = |edge, forward| Side { edge, forward };
+    let border = vec![side(low, true), side(seam, true), side(high, false), side(seam, false)];
+    make.face(Surface::Spline(Arc::new(surface.clone())), false, vec![border]);
+    make.0.solid = false;
+    make.0.shells = vec![Shell { closed: false, faces: vec![0] }];
+
+    let mut shapes = Shapes::default();
+    let body = faces::body(&mut shapes, &make.0).unwrap();
+    let count = body.mesh.triangles.len();
+    assert!(count < 100_000, "{count} triangles");
+    // The area from the surface itself, by the rule of three places of Gauss on many squares
+    let places = [(-(0.6f64).sqrt(), 5.0 / 9.0), (0.0, 8.0 / 9.0), (0.6f64.sqrt(), 5.0 / 9.0)];
+    let mut exact = 0.0;
+    for i in 0..4 * 16 {
+        for j in 0..quarters * 32 {
+            for (a, wa) in places {
+                for (b, wb) in places {
+                    let at = surface.derivatives((i as f64 + 0.5 + a / 2.0) / 16.0, (j as f64 + 0.5 + b / 2.0) / 32.0);
+                    exact += wa * wb * at.u.cross(at.v).length() / 4.0 / (16.0 * 32.0);
+                }
+            }
+        }
+    }
+    // Facets within 0.002 mm of a tube of 0.8 mm lose less than half a hundredth of its area
+    let facets: f64 = body
+        .mesh
+        .triangles
+        .iter()
+        .map(|t| {
+            let [a, b, c] = t.map(|i| body.mesh.points[i as usize]);
+            (b - a).cross(c - a).length() / 2.0
+        })
+        .sum();
+    assert!((facets - exact).abs() < 5e-3 * exact, "{facets}, not {exact}");
+    assert!(
+        body.mesh
+            .triangles
+            .iter()
+            .flatten()
+            .all(|&i| { surface.nearest(body.mesh.points[i as usize]).distance.abs() < 0.002 })
+    );
+}
+
+/// A sheet folded sharply along its middle, as one spline surface. The normal jumps over the fold on every way across,
+/// however short: that is no winding, and dividing such ways would never end.
+#[test]
+fn a_fold_inside_a_face() {
+    // Two strips of 5 x 4 mm, the second turned back by 143 degrees
+    let line = [v(0.0, 0.0, 0.0), v(5.0, 0.0, 0.0), v(1.0, 0.0, 3.0)];
+    let points = [0.0, 4.0].iter().flat_map(|y| line.map(|p| p + Vec3::Y * *y)).collect();
+    let surface = geom::SplineSurface {
+        degree_u: 1,
+        degree_v: 1,
+        knots_u: vec![0.0, 0.0, 1.0, 1.0],
+        knots_v: vec![0.0, 0.0, 1.0, 2.0, 2.0],
+        points,
+        weights: Vec::new(),
+    };
+    let mut make = Make::default();
+    let spline = |curve: geom::Spline| {
+        let (start, end) = (curve.knots[curve.degree], curve.knots[curve.points.len()]);
+        Segment { curve: Curve::Spline(Arc::new(curve)), start, end }
+    };
+    let edges = [surface.line_at_v(0.0), surface.line_at_u(1.0), surface.line_at_v(2.0), surface.line_at_u(0.0)];
+    let edges = edges.map(|curve| make.edge(spline(curve)));
+    let border = edges.iter().zip([true, true, false, false]).map(|(&edge, forward)| Side { edge, forward }).collect();
+    make.face(Surface::Spline(Arc::new(surface)), false, vec![border]);
+    make.0.solid = false;
+    make.0.shells = vec![Shell { closed: false, faces: vec![0] }];
+    let mut shapes = Shapes::default();
+    let body = faces::body(&mut shapes, &make.0).unwrap();
+    let area: f64 = body
+        .mesh
+        .triangles
+        .iter()
+        .map(|t| {
+            let [a, b, c] = t.map(|i| body.mesh.points[i as usize]);
+            (b - a).cross(c - a).length() / 2.0
+        })
+        .sum();
+    assert!((area - 40.0).abs() < 0.05, "{area}");
 }

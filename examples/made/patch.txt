@@ -1,19 +1,19 @@
-OK    patch_mirror_hole | Whole panel | before solid, 60521.801561 mm3, 122028.021772 mm2, 6 faces, 12 edges
+OK    patch_mirror_hole | Whole panel | before solid, 60521.801561 mm3, 122028.021797 mm2, 6 faces, 12 edges
 OK    patch_mirror_hole | Glass | result solid, 7735.938944 mm3, 15853.409672 mm2, 10 faces, 24 edges
 OK    patch_mirror_hole | Door | result solid, 30734.933760 mm3, 62773.173736 mm2, 25 faces, 68 edges
 OK    patch_mirror_hole | Patch | result solid, 1311.457196 mm3, 2757.327677 mm2, 3 faces, 2 edges
 OK    patch_mirror_hole | Handle | result solid, 1641.327412 mm3, 1092.194671 mm2, 10 faces, 24 edges
 NOTE  patch_mirror_hole | From the patch to the door as it was, in the middle 0.000046 mm
 NOTE  patch_mirror_hole | Largest angle of the patch to the door along the border 0.000785 deg
-OK    patch_clamping_knobs | Open wall | before surface, 0.000000 mm3, 3916.962509 mm2, 1 faces, 2 edges
-OK    patch_clamping_knobs | Knob 1 | result solid, 34925.416052 mm3, 5623.466217 mm2, 3 faces, 2 edges
+OK    patch_clamping_knobs | Open wall | before surface, 0.000000 mm3, 3916.962511 mm2, 1 faces, 2 edges
+OK    patch_clamping_knobs | Knob 1 | result solid, 34925.416052 mm3, 5623.466219 mm2, 3 faces, 2 edges
 OK    patch_clamping_knobs | Patch 1 | result surface, 0.000000 mm3, 993.373041 mm2, 1 faces, 1 edges
 OK    patch_clamping_knobs | Stud 1 | result solid, 3185.574951 mm3, 1627.344995 mm2, 5 faces, 4 edges
-OK    patch_clamping_knobs | Knob 2 | result solid, 38872.626096 mm3, 5811.062824 mm2, 3 faces, 2 edges
-OK    patch_clamping_knobs | Patch 2 | result surface, 0.000000 mm3, 1180.969648 mm2, 1 faces, 1 edges
+OK    patch_clamping_knobs | Knob 2 | result solid, 38872.626096 mm3, 5811.062827 mm2, 3 faces, 2 edges
+OK    patch_clamping_knobs | Patch 2 | result surface, 0.000000 mm3, 1180.969649 mm2, 1 faces, 1 edges
 OK    patch_clamping_knobs | Stud 2 | result solid, 3185.574951 mm3, 1627.344995 mm2, 5 faces, 4 edges
-OK    patch_clamping_knobs | Knob 3 | result solid, 38787.428655 mm3, 5804.181186 mm2, 3 faces, 2 edges
-OK    patch_clamping_knobs | Patch 3 | result surface, 0.000000 mm3, 1174.088009 mm2, 1 faces, 1 edges
+OK    patch_clamping_knobs | Knob 3 | result solid, 38787.428655 mm3, 5804.181190 mm2, 3 faces, 2 edges
+OK    patch_clamping_knobs | Patch 3 | result surface, 0.000000 mm3, 1174.088010 mm2, 1 faces, 1 edges
 OK    patch_clamping_knobs | Stud 3 | result solid, 3185.574951 mm3, 1627.344995 mm2, 5 faces, 4 edges
 NOTE  patch_clamping_knobs | Only touching (G0): largest angle to the wall that was asked for 0.000000 deg
 NOTE  patch_clamping_knobs | Only touching (G0): height of the top 0.000000 mm
@@ -21,40 +21,40 @@ NOTE  patch_clamping_knobs | Same slope (G1): largest angle to the wall that was
 NOTE  patch_clamping_knobs | Same slope (G1): height of the top 7.830254 mm
 NOTE  patch_clamping_knobs | Same bend (G2): largest angle to the wall that was asked for 0.092185 deg
 NOTE  patch_clamping_knobs | Same bend (G2): height of the top 7.477914 mm
-STEP  patch_clamping_knobs | Knob 2: an edge lies 0.0002 mm beside a face at 19.7258, 0.0000, 24.0000
-STEP  patch_clamping_knobs | Knob 3: an edge lies 0.0002 mm beside a face at 50.2742, 0.0000, 24.0000
+STEP  patch_clamping_knobs | Knob 2: an edge lies 0.0006 mm beside a face at -12.5073, 14.9056, 24.0000
+STEP  patch_clamping_knobs | Knob 3: an edge lies 0.0007 mm beside a face at 63.5860, 18.3329, 24.0000
 OK    patch_tent | Poles | result solid, 1524.372970 mm3, 2430.137851 mm2, 24 faces, 16 edges
 OK    patch_tent | Ropes to the ground | result solid, 142.324023 mm3, 819.437651 mm2, 24 faces, 16 edges
 OK    patch_tent | Pegs | result solid, 113.097336 mm3, 226.194671 mm2, 8 faces, 0 edges
-OK    patch_tent | Border | mark solid, 1079.233909 mm3, 3108.157181 mm2, 24 faces, 16 edges
+OK    patch_tent | Border | mark solid, 1079.233909 mm3, 3108.157189 mm2, 24 faces, 16 edges
 OK    patch_tent | Masts | result solid, 2767.366137 mm3, 2576.608631 mm2, 6 faces, 4 edges
-OK    patch_tent | Rope | mark solid, 188.641797 mm3, 475.625852 mm2, 3 faces, 2 edges
-OK    patch_tent | Cloth | result surface, 0.000000 mm3, 40720.150505 mm2, 1 faces, 8 edges
+OK    patch_tent | Rope | mark solid, 188.641797 mm3, 475.625858 mm2, 3 faces, 2 edges
+OK    patch_tent | Cloth | result surface, 0.000000 mm3, 40720.150517 mm2, 1 faces, 8 edges
 OK    patch_tent | Flags | result solid, 58.231556 mm3, 170.940683 mm2, 8 faces, 6 edges
 NOTE  patch_tent | Largest distance of the cloth from border, tips and rope 0.000034 mm
 NOTE  patch_tent | Height of the cloth at the tip of a mast 92.000000 mm, expected 92.000000
-OK    patch_petal_roof | Border of a large leaf | mark solid, 611.509142 mm3, 1544.858103 mm2, 12 faces, 8 edges
-OK    patch_petal_roof | Patch of a large leaf | tool surface, 0.000000 mm3, 5531.960684 mm2, 1 faces, 4 edges
-OK    patch_petal_roof | Large leaf 1 | result solid, 5532.123877 mm3, 11369.040566 mm2, 6 faces, 12 edges
-OK    patch_petal_roof | Large leaf 2 | result solid, 5532.123877 mm3, 11369.040566 mm2, 6 faces, 12 edges
-OK    patch_petal_roof | Large leaf 3 | result solid, 5532.123877 mm3, 11369.040566 mm2, 6 faces, 12 edges
-OK    patch_petal_roof | Large leaf 4 | result solid, 5532.123877 mm3, 11369.040566 mm2, 6 faces, 12 edges
-OK    patch_petal_roof | Large leaf 5 | result solid, 5532.123877 mm3, 11369.040566 mm2, 6 faces, 12 edges
-OK    patch_petal_roof | Large leaf 6 | result solid, 5532.123877 mm3, 11369.040566 mm2, 6 faces, 12 edges
-OK    patch_petal_roof | Large leaf 7 | result solid, 5532.123877 mm3, 11369.040566 mm2, 6 faces, 12 edges
-OK    patch_petal_roof | Border of a small leaf | mark solid, 164.006082 mm3, 512.598084 mm2, 9 faces, 6 edges
-OK    patch_petal_roof | Small leaf 1 | result solid, 1065.220326 mm3, 1467.241475 mm2, 3 faces, 4 edges
-OK    patch_petal_roof | Small leaf 2 | result solid, 1065.220326 mm3, 1467.241475 mm2, 3 faces, 4 edges
-OK    patch_petal_roof | Small leaf 3 | result solid, 1065.220326 mm3, 1467.241475 mm2, 3 faces, 4 edges
-OK    patch_petal_roof | Small leaf 4 | result solid, 1065.220326 mm3, 1467.241475 mm2, 3 faces, 4 edges
-OK    patch_petal_roof | Small leaf 5 | result solid, 1065.220326 mm3, 1467.241475 mm2, 3 faces, 4 edges
-OK    patch_petal_roof | Small leaf 6 | result solid, 1065.220326 mm3, 1467.241475 mm2, 3 faces, 4 edges
-OK    patch_petal_roof | Small leaf 7 | result solid, 1065.220326 mm3, 1467.241475 mm2, 3 faces, 4 edges
+OK    patch_petal_roof | Border of a large leaf | mark solid, 611.509142 mm3, 1544.858114 mm2, 12 faces, 8 edges
+OK    patch_petal_roof | Patch of a large leaf | tool surface, 0.000000 mm3, 5531.960685 mm2, 1 faces, 4 edges
+OK    patch_petal_roof | Large leaf 1 | result solid, 5532.123881 mm3, 11369.040616 mm2, 6 faces, 12 edges
+OK    patch_petal_roof | Large leaf 2 | result solid, 5532.123881 mm3, 11369.040616 mm2, 6 faces, 12 edges
+OK    patch_petal_roof | Large leaf 3 | result solid, 5532.123881 mm3, 11369.040616 mm2, 6 faces, 12 edges
+OK    patch_petal_roof | Large leaf 4 | result solid, 5532.123881 mm3, 11369.040616 mm2, 6 faces, 12 edges
+OK    patch_petal_roof | Large leaf 5 | result solid, 5532.123881 mm3, 11369.040616 mm2, 6 faces, 12 edges
+OK    patch_petal_roof | Large leaf 6 | result solid, 5532.123881 mm3, 11369.040616 mm2, 6 faces, 12 edges
+OK    patch_petal_roof | Large leaf 7 | result solid, 5532.123881 mm3, 11369.040616 mm2, 6 faces, 12 edges
+OK    patch_petal_roof | Border of a small leaf | mark solid, 164.006082 mm3, 512.598090 mm2, 9 faces, 6 edges
+OK    patch_petal_roof | Small leaf 1 | result solid, 1065.220321 mm3, 1467.241456 mm2, 3 faces, 4 edges
+OK    patch_petal_roof | Small leaf 2 | result solid, 1065.220321 mm3, 1467.241456 mm2, 3 faces, 4 edges
+OK    patch_petal_roof | Small leaf 3 | result solid, 1065.220321 mm3, 1467.241456 mm2, 3 faces, 4 edges
+OK    patch_petal_roof | Small leaf 4 | result solid, 1065.220321 mm3, 1467.241456 mm2, 3 faces, 4 edges
+OK    patch_petal_roof | Small leaf 5 | result solid, 1065.220321 mm3, 1467.241456 mm2, 3 faces, 4 edges
+OK    patch_petal_roof | Small leaf 6 | result solid, 1065.220321 mm3, 1467.241456 mm2, 3 faces, 4 edges
+OK    patch_petal_roof | Small leaf 7 | result solid, 1065.220321 mm3, 1467.241456 mm2, 3 faces, 4 edges
 OK    patch_petal_roof | Column | result solid, 7332.728581 mm3, 3147.624511 mm2, 7 faces, 6 edges
 OK    patch_petal_roof | Floor | result solid, 57340.349113 mm3, 39697.164771 mm2, 3 faces, 2 edges
 OK    patch_petal_roof | Bench | result solid, 7125.132138 mm3, 5767.964112 mm2, 4 faces, 4 edges
 OK    patch_petal_roof | Legs of the bench | result solid, 339.292007 mm3, 537.212344 mm2, 18 faces, 12 edges
-NOTE  patch_petal_roof | Volume of a large leaf, and from three areas 5532.123877 mm³, expected 5532.123885
+NOTE  patch_petal_roof | Volume of a large leaf, and from three areas 5532.123881 mm³, expected 5532.123887
 OK    patch_gas_bottle | Open tube | before surface, 0.000000 mm3, 16738.405658 mm2, 1 faces, 2 edges
 OK    patch_gas_bottle | Upper patch | result surface, 0.000000 mm3, 8143.008158 mm2, 1 faces, 1 edges
 OK    patch_gas_bottle | Lower patch | result surface, 0.000000 mm3, 4071.504079 mm2, 1 faces, 1 edges
@@ -65,8 +65,8 @@ NOTE  patch_gas_bottle | Area of the round patch, half a ball 8143.008158 mm², 
 NOTE  patch_gas_bottle | Volume of the steel 80836.320570 mm³, expected 80836.320570
 NOTE  patch_gas_bottle | Volume of the gas 318171.079178 mm³
 NOTE  patch_gas_bottle | Area of the foot 4448.275182 mm², expected 4448.275182
-EQUAL   patch_clamping_knobs | 6 solids, 122142.196545 mm3, 22120.745092 mm2
+EQUAL   patch_clamping_knobs | 6 solids, 122142.196632 mm3, 22120.745106 mm2
 EQUAL   patch_gas_bottle | 3 solids, 143867.799109 mm3, 95614.605139 mm2
-EQUAL   patch_mirror_hole | 4 solids, 41423.659486 mm3, 82476.105823 mm2
-EQUAL   patch_petal_roof | 23 solids, 118318.910720 mm3, 139003.923063 mm2
+EQUAL   patch_mirror_hole | 4 solids, 41423.659485 mm3, 82476.105823 mm2
+EQUAL   patch_petal_roof | 23 solids, 118318.908893 mm3, 139003.923663 mm2
 EQUAL   patch_tent | 28 solids, 4605.392021 mm3, 6223.319486 mm2

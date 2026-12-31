@@ -310,8 +310,8 @@ impl Pocket {
 }
 
 /// The rounding of the sharp edge would take away most of the roof and of the inner edge around it. With a smaller ball,
-/// or a blunt edge, both have room. But the wall of the pocket is a spline that ends at the roof, so there is nothing
-/// above the roof at which the rounding of the outer edge could end.
+/// or a blunt edge, both have room. The wall of the pocket is a spline that ends at the roof; the rounding of the outer edge
+/// ends where that surface goes on above it, but the corner between both roundings has a shape that is not written yet.
 #[test]
 fn an_inner_edge_and_a_sharp_outer_one() {
     let mut part = POCKET.part();
@@ -319,11 +319,11 @@ fn an_inner_edge_and_a_sharp_outer_one() {
     for radius in [0.99 * POCKET.largest(), 0.2] {
         assert_eq!(why_not(&mut part, &edges, radius), Fault::Limit);
     }
-    is_missing(&mut part, edges, 0.05, "does not end cleanly at the faces across");
+    is_missing(&mut part, edges, 0.05, "meet in a corner of this shape");
     let blunt = Pocket { slope: 1.0, ..POCKET };
     let mut part = blunt.part();
     let edges = blunt.edges(&part).concat();
-    is_missing(&mut part, edges, 0.2, "does not end cleanly at the faces across");
+    is_missing(&mut part, edges, 0.2, "meet in a corner of this shape");
 }
 
 /// The inner edge alone. The rounding goes on under the open part of the pocket, narrower and narrower, until the ball

@@ -28,10 +28,12 @@ pub(super) const EXAMPLE: Example = Example {
 /// The side of the square, and how thick the ground is where it is lowest.
 const SIDE: f64 = 100.0;
 const GROUND: f64 = 4.0;
+/// No corner of the grid lies nearer to the water level: it would leave slivers of faces at the shore.
+const SHORE: f64 = 0.2;
 
 fn build(stage: &mut Stage, values: &Values) -> Result<()> {
     let (count, water) = (values.count("points")?, values.number("water")?);
-    let land = Land { high: values.number("height")?, turn: values.angle("turn")?, count };
+    let land = Land { high: values.number("height")?, turn: values.angle("turn")?, count, water };
 
     stage.step(
         "Ground from the program",
@@ -43,8 +45,8 @@ fn build(stage: &mut Stage, values: &Values) -> Result<()> {
     stage.proof("Volume of the ground", volume, "mm³", land.volume());
 
     stage.step("Lake", "A flat plate of water, cut by the ground. What is left has the shore as its border.");
-    let edge = 0.5;
-    let plate = block(&mut stage.shapes, at(edge, edge) + Vec3::Z, at(SIDE - edge, SIDE - edge) + Vec3::Z * water)?;
+    // It ends where the ground does: a rim further inside would pass between the corners of the grid and leave slivers.
+    let plate = block(&mut stage.shapes, at(0.0, 0.0) + Vec3::Z, at(SIDE, SIDE) + Vec3::Z * water)?;
     let lake = cut(&stage.shapes, &plate, &[&ground])?;
     stage.tool("Plate of water", plate)?;
     stage.show("Water", Look::Blue, lake)?;
@@ -72,6 +74,7 @@ struct Land {
     high: f64,
     turn: f64,
     count: u32,
+    water: f64,
 }
 
 impl Land {
@@ -83,7 +86,9 @@ impl Land {
         let hill = |a: f64, b: f64, wide: f64| (-((along - a).powi(2) + (across - b).powi(2)) / wide).exp();
         let rough = 0.05 * (9.0 * x + 4.0 * y).sin() * (7.0 * y - 3.0 * x).cos();
         let shape = hill(-0.3, 0.25, 0.09) + 0.62 * hill(0.42, 0.3, 0.07) + 0.3 * hill(0.05, 0.3, 0.35) + 0.12 + rough;
-        GROUND + self.high * shape.max(0.02) / 1.35
+        let height = GROUND + self.high * shape.max(0.02) / 1.35;
+        let above = height - self.water;
+        if above.abs() < SHORE { self.water + SHORE.copysign(above) } else { height }
     }
 
     /// The point of the ground above a corner of the grid.

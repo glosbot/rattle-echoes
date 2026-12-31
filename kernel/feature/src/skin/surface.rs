@@ -215,6 +215,9 @@ pub(super) fn simple(track: &Track, sections: [usize; 2], strip: usize) -> Optio
             (out(0) - out(1)).length() * reach < 1e-9
         });
         let turn = |start: f64, end: f64, frame: &Frame| (end - start) * frame.z.dot(one.z).signum();
+        if whole(start, end) && track.is_joined && !same {
+            return None;
+        }
         if !whole(start, end) && !(same && (turn(start, end, &one) - turn(from, to, &two)).abs() < 1e-6) {
             return None;
         }

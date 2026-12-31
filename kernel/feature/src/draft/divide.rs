@@ -217,6 +217,11 @@ fn split(net: &mut Net, edge: usize, t: f64, corner: usize) {
             net.edges[edge].ends = Some([corner; 2]);
             return;
         }
+        // At its start the curve has its corner already: a piece from there to there would be none
+        if (old.curve.curve.point(t) - old.curve.start_point()).length() < 10.0 * SAME {
+            net.edges[edge].ends = Some([corner; 2]);
+            return;
+        }
         net.corners.push(old.curve.start_point());
         let first = net.corners.len() - 1;
         net.edges[edge].ends = Some([first; 2]);

@@ -28,5 +28,7 @@ pub use fit::Fit;
 pub use near::{Near, Shape, Spot, near};
 pub use special::{Special, SpecialPlace};
 
+pub(crate) use bend::rising;
+pub(crate) use equations::exact;
 pub(crate) use follow::follow;
 pub(crate) use length::integral;

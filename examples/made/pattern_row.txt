@@ -44,4 +44,4 @@ NOTE  pattern_row_billiard_rack | Balls 15.000000 , expected 15.000000
 EQUAL   pattern_row_billiard_rack | 31 solids, 272626.869119 mm3, 125711.547242 mm2
 EQUAL   pattern_row_bottle_crates | 74 solids, 23473731.643778 mm3, 3406960.697600 mm2
 EQUAL   pattern_row_calculator | 119 solids, 115508.713299 mm3, 42351.465306 mm2
-EQUAL   pattern_row_radiator | 9 solids, 9768222.044966 mm3, 1415776.294692 mm2
+EQUAL   pattern_row_radiator | 9 solids, 9768222.044967 mm3, 1415776.294692 mm2

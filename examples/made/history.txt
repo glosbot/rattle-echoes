@@ -9,10 +9,10 @@ OK    history_bracket | Tool 7 | tool solid, 8144.578954 mm3, 2747.322776 mm2, 5
 OK    history_bracket | Tool 8 | tool solid, 8144.578954 mm3, 2747.322776 mm2, 5 faces, 4 edges
 OK    history_bracket | Casting: whole | result surface, 0.000000 mm3, 3645.137244 mm2, 26 faces, 66 edges
 OK    history_bracket | Casting: will be cut | result surface, 0.000000 mm3, 17121.238652 mm2, 11 faces, 52 edges
-OK    history_bracket | Casting: will be gone | result surface, 0.000000 mm3, 14718.796476 mm2, 5 faces, 6 edges
+OK    history_bracket | Casting: will be gone | result surface, 0.000000 mm3, 14686.654101 mm2, 5 faces, 13 edges
 OK    history_bracket | Bracket: whole | result surface, 0.000000 mm3, 3645.137244 mm2, 26 faces, 66 edges
 OK    history_bracket | Bracket: cut | result surface, 0.000000 mm3, 14978.606047 mm2, 11 faces, 54 edges
-OK    history_bracket | Bracket: new | result surface, 0.000000 mm3, 16510.087273 mm2, 12 faces, 16 edges
+OK    history_bracket | Bracket: new | result surface, 0.000000 mm3, 16477.944899 mm2, 12 faces, 23 edges
 OK    history_bracket | Shaft | result solid, 83043.415072 mm3, 11032.079594 mm2, 3 faces, 2 edges
 OK    history_bracket | Left bolt | result solid, 3787.975342 mm3, 1707.455607 mm2, 5 faces, 4 edges
 OK    history_bracket | Right bolt | result solid, 3787.975342 mm3, 1707.455607 mm2, 5 faces, 4 edges
@@ -36,10 +36,10 @@ OK    history_stand | Weld seams | mark solid, 10259.940881 mm3, 10712.330223 mm
 NOTE  history_stand | Length of all seams 816.460154 mm, expected 816.460154
 NOTE  history_stand | Volume of the stand 358835.219025 mm³, expected 358835.219025
 OK    history_camera | Rough body: leather | result surface, 0.000000 mm3, 13855.433316 mm2, 8 faces, 24 edges
-OK    history_camera | Rough body: metal | result surface, 0.000000 mm3, 16484.966800 mm2, 27 faces, 68 edges
+OK    history_camera | Rough body: metal | result surface, 0.000000 mm3, 16537.581743 mm2, 27 faces, 82 edges
 OK    history_camera | Camera: leather | result surface, 0.000000 mm3, 9449.190956 mm2, 12 faces, 45 edges
-OK    history_camera | Camera: metal | result surface, 0.000000 mm3, 13846.123492 mm2, 27 faces, 112 edges
-OK    history_camera | Camera: new | result surface, 0.000000 mm3, 9884.933170 mm2, 40 faces, 105 edges
+OK    history_camera | Camera: metal | result surface, 0.000000 mm3, 13871.551019 mm2, 27 faces, 131 edges
+OK    history_camera | Camera: new | result surface, 0.000000 mm3, 9882.889489 mm2, 40 faces, 105 edges
 OK    history_camera | Lens | result solid, 48915.042211 mm3, 9009.446919 mm2, 9 faces, 8 edges
 OK    history_camera | Glass | result solid, 549.653051 mm3, 834.658336 mm2, 3 faces, 2 edges
 OK    history_camera | Button | result solid, 788.162765 mm3, 478.527393 mm2, 3 faces, 2 edges
@@ -47,6 +47,56 @@ OK    history_camera | Dial | result solid, 3126.915133 mm3, 1230.499011 mm2, 3 
 NOTE  history_camera | Leather that is left 9449.190956 mm², expected 9449.190956
 NOTE  history_camera | Leather faces before 8.000000 
 NOTE  history_camera | Leather faces after 12.000000 
+OK    history_cover_steps | Disc: new | result surface, 0.000000 mm3, 15550.883635 mm2, 3 faces, 2 edges
+OK    history_cover_steps | Hub: as before | result surface, 0.000000 mm3, 9189.158512 mm2, 2 faces, 2 edges
+OK    history_cover_steps | Hub: changed | result surface, 0.000000 mm3, 4841.194279 mm2, 1 faces, 2 edges
+OK    history_cover_steps | Hub: new | result surface, 0.000000 mm3, 5114.512840 mm2, 2 faces, 2 edges
+OK    history_cover_steps | Bore: as before | result surface, 0.000000 mm3, 11262.609663 mm2, 3 faces, 4 edges
+OK    history_cover_steps | Bore: changed | result surface, 0.000000 mm3, 6820.397651 mm2, 2 faces, 4 edges
+OK    history_cover_steps | Bore: new | result surface, 0.000000 mm3, 2940.530724 mm2, 1 faces, 2 edges
+OK    history_cover_steps | Bolt holes: as before | result surface, 0.000000 mm3, 10351.547794 mm2, 4 faces, 6 edges
+OK    history_cover_steps | Bolt holes: changed | result surface, 0.000000 mm3, 10210.176124 mm2, 2 faces, 16 edges
+OK    history_cover_steps | Bolt holes: new | result surface, 0.000000 mm3, 1319.468915 mm2, 6 faces, 12 edges
+OK    history_cover_steps | Rounding: as before | result surface, 0.000000 mm3, 13676.923617 mm2, 10 faces, 17 edges
+OK    history_cover_steps | Rounding: changed | result surface, 0.000000 mm3, 7048.163118 mm2, 2 faces, 10 edges
+OK    history_cover_steps | Rounding: new | result surface, 0.000000 mm3, 925.907893 mm2, 1 faces, 2 edges
+OK    history_cover_steps | Milling: as before | result surface, 0.000000 mm3, 14679.800530 mm2, 10 faces, 17 edges
+OK    history_cover_steps | Milling: changed | result surface, 0.000000 mm3, 5101.946469 mm2, 2 faces, 4 edges
+OK    history_cover_steps | Milling: new | result surface, 0.000000 mm3, 989.601686 mm2, 1 faces, 2 edges
+OK    history_cover_steps | Milling: lost | result surface, 0.000000 mm3, 989.601686 mm2, 1 faces, 2 edges
+OK    history_cover_steps | Finished cover | result solid, 78264.032869 mm3, 20771.348686 mm2, 13 faces, 19 edges
+NOTE  history_cover_steps | Disc: new faces 3.000000 
+NOTE  history_cover_steps | Disc: changed faces 0.000000 
+NOTE  history_cover_steps | Disc: lost faces 0.000000 
+NOTE  history_cover_steps | Disc: all faces 3.000000 , expected 3.000000
+NOTE  history_cover_steps | Disc: all edges 2.000000 , expected 2.000000
+NOTE  history_cover_steps | Hub: new faces 2.000000 
+NOTE  history_cover_steps | Hub: changed faces 1.000000 
+NOTE  history_cover_steps | Hub: lost faces 0.000000 
+NOTE  history_cover_steps | Hub: all faces 5.000000 , expected 5.000000
+NOTE  history_cover_steps | Hub: all edges 4.000000 , expected 4.000000
+NOTE  history_cover_steps | Bore: new faces 1.000000 
+NOTE  history_cover_steps | Bore: changed faces 2.000000 
+NOTE  history_cover_steps | Bore: lost faces 0.000000 
+NOTE  history_cover_steps | Bore: all faces 6.000000 , expected 6.000000
+NOTE  history_cover_steps | Bore: all edges 6.000000 , expected 6.000000
+NOTE  history_cover_steps | Bolt holes: new faces 6.000000 
+NOTE  history_cover_steps | Bolt holes: changed faces 2.000000 
+NOTE  history_cover_steps | Bolt holes: lost faces 0.000000 
+NOTE  history_cover_steps | Bolt holes: all faces 12.000000 , expected 12.000000
+NOTE  history_cover_steps | Bolt holes: all edges 18.000000 , expected 18.000000
+NOTE  history_cover_steps | Rounding: new faces 1.000000 
+NOTE  history_cover_steps | Rounding: changed faces 2.000000 
+NOTE  history_cover_steps | Rounding: lost faces 0.000000 
+NOTE  history_cover_steps | Rounding: all faces 13.000000 , expected 13.000000
+NOTE  history_cover_steps | Rounding: all edges 19.000000 , expected 19.000000
+NOTE  history_cover_steps | Milling: new faces 1.000000 
+NOTE  history_cover_steps | Milling: changed faces 2.000000 
+NOTE  history_cover_steps | Milling: lost faces 1.000000 
+NOTE  history_cover_steps | Milling: all faces 13.000000 , expected 13.000000
+NOTE  history_cover_steps | Milling: all edges 19.000000 , expected 19.000000
+NOTE  history_cover_steps | Volume of the cover 78264.032869 mm³, expected 78264.032869
 EQUAL   history_bracket | 3 solids, 90619.365757 mm3, 14446.990809 mm2
 EQUAL   history_camera | 4 solids, 53379.773159 mm3, 11553.131659 mm2
+EQUAL   history_cover_steps | 1 solids, 78264.032869 mm3, 20771.348686 mm2
 EQUAL   history_stand | 5 solids, 358835.219025 mm3, 88238.793229 mm2

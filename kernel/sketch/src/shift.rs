@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: The RattleEchoes authors
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 
+use crate::plane::given;
 use crate::solver::Entity;
 use crate::{CurveKind, Drawing};
 use num::{Error, Matrix, Result, Vec3};
@@ -34,6 +35,9 @@ impl Drawing {
         }
         points.sort_unstable();
         points.dedup();
+        for &point in &points {
+            given(by.point(self.points[point as usize]))?;
+        }
         let mut curves = self.curves.clone();
         for (number, curve) in curves.iter_mut().enumerate() {
             let hangs = curve.kind.points();

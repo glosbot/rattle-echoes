@@ -1,0 +1,75 @@
+OK    hidden_lines_bearing | Bearing block | result solid, 246894.333543 mm3, 41431.131666 mm2, 25 faces, 50 edges
+OK    hidden_lines_bearing | Front board | result solid, 77220.000000 mm3, 53418.000000 mm2, 6 faces, 12 edges
+OK    hidden_lines_bearing | Top board | result solid, 102600.000000 mm3, 70620.000000 mm2, 6 faces, 12 edges
+OK    hidden_lines_bearing | Side board | result solid, 77220.000000 mm3, 53418.000000 mm2, 6 faces, 12 edges
+OK    hidden_lines_bearing | Front view, seen lines | result solid, 2284.483899 mm3, 5122.435308 mm2, 30 faces, 18 edges
+OK    hidden_lines_bearing | Front view, hidden lines | result solid, 100.876540 mm3, 339.590458 mm2, 33 faces, 22 edges
+OK    hidden_lines_bearing | Front view, title | result solid, 262.335537 mm3, 980.764161 mm2, 175 faces, 471 edges
+OK    hidden_lines_bearing | Top view, seen lines | result solid, 2175.561209 mm3, 4936.368067 mm2, 63 faces, 40 edges
+OK    hidden_lines_bearing | Top view, hidden lines | result solid, 251.357235 mm3, 842.427668 mm2, 78 faces, 52 edges
+OK    hidden_lines_bearing | Top view, title | result solid, 195.067785 mm3, 729.778525 mm2, 148 faces, 402 edges
+OK    hidden_lines_bearing | Side view, seen lines | result solid, 1175.695933 mm3, 2694.087710 mm2, 48 faces, 32 edges
+OK    hidden_lines_bearing | Side view, hidden lines | result solid, 206.398710 mm3, 690.820517 mm2, 63 faces, 42 edges
+OK    hidden_lines_bearing | Side view, title | result solid, 221.595379 mm3, 832.490472 mm2, 190 faces, 522 edges
+NOTE  hidden_lines_bearing | Seen lines of the front view 897.745444 mm
+NOTE  hidden_lines_bearing | Hidden lines of the front view 90.000000 mm
+NOTE  hidden_lines_bearing | Seen edge of the bore in the front view 113.097336 mm, expected 113.097336
+NOTE  hidden_lines_bearing | Seen lines of the top view 854.941532 mm
+NOTE  hidden_lines_bearing | Hidden lines of the top view 255.871581 mm
+NOTE  hidden_lines_bearing | Seen lines of the side view 462.019307 mm
+NOTE  hidden_lines_bearing | Hidden lines of the side view 194.000000 mm
+NOTE  hidden_lines_bearing | Width of the top view 140.000000 mm, expected 140.000000
+NOTE  hidden_lines_bearing | Height of the front view 92.000000 mm, expected 92.000000
+NOTE  hidden_lines_bearing | Area of the bore 1017.876020 mm²
+OK    hidden_lines_teapot | Teapot | result solid, 370215.692271 mm3, 30412.637675 mm2, 15 faces, 16 edges
+OK    hidden_lines_teapot | Eye | result solid, 1436.755040 mm3, 615.752160 mm2, 1 faces, 0 edges
+OK    hidden_lines_teapot | Pane | result solid, 25070.754096 mm3, 17812.651877 mm2, 6 faces, 12 edges
+OK    hidden_lines_teapot | Frame of the pane | result solid, 2589.023764 mm3, 3508.580353 mm2, 12 faces, 8 edges
+OK    hidden_lines_teapot | Picture, seen lines | result solid, 330.318638 mm3, 1536.789466 mm2, 162 faces, 108 edges
+OK    hidden_lines_teapot | Outlines, seen | mark solid, 640.088708 mm3, 2019.941988 mm2, 57 faces, 38 edges
+OK    hidden_lines_teapot | Sight rays | result solid, 504.115951 mm3, 2523.595684 mm2, 9 faces, 6 edges
+NOTE  hidden_lines_teapot | Length of the seen outlines on the pot 482.272784 mm
+NOTE  hidden_lines_teapot | Length of the seen lines on the pane 519.010835 mm
+NOTE  hidden_lines_teapot | Outline of the knob, seen and hidden together 48.004125 mm, expected 48.004125
+OK    hidden_lines_engine | Crankshaft | result solid, 54232.214646 mm3, 14917.891375 mm2, 21 faces, 42 edges
+OK    hidden_lines_engine | Flywheel | result solid, 53972.561789 mm3, 17831.679902 mm2, 10 faces, 16 edges
+OK    hidden_lines_engine | Bearing blocks | result solid, 103067.631679 mm3, 28535.001472 mm2, 18 faces, 40 edges
+OK    hidden_lines_engine | Connecting rod | result solid, 11331.819521 mm3, 5550.898152 mm2, 8 faces, 16 edges
+OK    hidden_lines_engine | Piston | result solid, 40089.974970 mm3, 13551.954889 mm2, 18 faces, 35 edges
+OK    hidden_lines_engine | Gudgeon pin | result solid, 4544.376605 mm3, 1778.392769 mm2, 3 faces, 2 edges
+OK    hidden_lines_engine | Cylinder | result solid, 109013.265080 mm3, 46275.659787 mm2, 16 faces, 16 edges
+OK    hidden_lines_engine | Left board | result solid, 93600.000000 mm3, 64620.000000 mm2, 6 faces, 12 edges
+OK    hidden_lines_engine | Left board, title | result solid, 133.664567 mm3, 502.207019 mm2, 107 faces, 291 edges
+OK    hidden_lines_engine | Right board | result solid, 93600.000000 mm3, 64620.000000 mm2, 6 faces, 12 edges
+OK    hidden_lines_engine | Right board, title | result solid, 135.888277 mm3, 512.115631 mm2, 169 faces, 477 edges
+OK    hidden_lines_engine | Exact, seen lines | result solid, 2096.440542 mm3, 7080.874954 mm2, 127 faces, 82 edges
+OK    hidden_lines_engine | Exact, hidden lines | result solid, 623.936659 mm3, 2954.997158 mm2, 429 faces, 286 edges
+OK    hidden_lines_engine | Quick, seen lines | result solid, 2442.500905 mm3, 8381.436036 mm2, 452 faces, 346 edges
+OK    hidden_lines_engine | Quick, hidden lines | result solid, 1188.929344 mm3, 5672.195650 mm2, 1031 faces, 726 edges
+NOTE  hidden_lines_engine | The two rims of the flywheel, all pieces 603.185789 mm, expected 603.185789
+NOTE  hidden_lines_engine | Triangles of the quick view 2566.000000 
+NOTE  hidden_lines_engine | Seen lines, exact 1853.660417 mm
+NOTE  hidden_lines_engine | Seen lines, quick 2160.049968 mm
+NOTE  hidden_lines_engine | Hidden lines, exact 1286.766453 mm
+NOTE  hidden_lines_engine | Hidden lines, quick 2267.056601 mm
+OK    hidden_lines_housing | Housing | result solid, 248959.769691 mm3, 51512.545008 mm2, 28 faces, 34 edges
+OK    hidden_lines_housing | Cutting planes | result solid, 15520.000000 mm3, 31554.000000 mm2, 6 faces, 12 edges
+OK    hidden_lines_housing | Top, board | result solid, 106080.000000 mm3, 72988.000000 mm2, 6 faces, 12 edges
+OK    hidden_lines_housing | Top, edges | result solid, 3143.277455 mm3, 6995.239771 mm2, 20 faces, 4 edges
+OK    hidden_lines_housing | Top, thin lines | result solid, 117.024326 mm3, 493.230047 mm2, 48 faces, 32 edges
+OK    hidden_lines_housing | Top, arrow 1 | result solid, 10.080000 mm3, 39.644359 mm2, 5 faces, 9 edges
+OK    hidden_lines_housing | Top, arrow 2 | result solid, 10.080000 mm3, 39.644359 mm2, 5 faces, 9 edges
+OK    hidden_lines_housing | Top, letter 1 | result solid, 35.641528 mm3, 126.331791 mm2, 13 faces, 33 edges
+OK    hidden_lines_housing | Top, letter 2 | result solid, 35.641528 mm3, 126.331791 mm2, 13 faces, 33 edges
+OK    hidden_lines_housing | Housing after the cut | result solid, 124479.884846 mm3, 28129.272504 mm2, 26 faces, 62 edges
+OK    hidden_lines_housing | Section, board | result solid, 65136.000000 mm3, 45236.000000 mm2, 6 faces, 12 edges
+OK    hidden_lines_housing | Section, edges | result solid, 1806.902889 mm3, 4244.361858 mm2, 135 faces, 90 edges
+OK    hidden_lines_housing | Section, hatching | result solid, 237.692827 mm3, 1227.671213 mm2, 117 faces, 78 edges
+OK    hidden_lines_housing | Section, letter 1 | result solid, 64.134443 mm3, 237.219083 mm2, 32 faces, 78 edges
+NOTE  hidden_lines_housing | Area of the cut faces 2373.000000 mm², expected 2373.000000
+NOTE  hidden_lines_housing | Length of all hatch lines 472.874855 mm
+NOTE  hidden_lines_housing | Half of the housing 124479.884846 mm³, expected 124479.884846
+EQUAL   hidden_lines_bearing | 137 solids, 510807.706823 mm3, 236055.894551 mm2
+EQUAL   hidden_lines_engine | 621 solids, 570073.204454 mm3, 282785.304233 mm2
+EQUAL   hidden_lines_housing | 128 solids, 565636.129543 mm3, 242949.491784 mm2
+EQUAL   hidden_lines_teapot | 64 solids, 400148.767181 mm3, 56410.115948 mm2

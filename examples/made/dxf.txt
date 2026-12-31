@@ -40,6 +40,79 @@ NOTE  dxf_chain_ring | Radius through the roller centres 72.858079 mm
 NOTE  dxf_chain_ring | Size of the file 14477.000000 bytes
 NOTE  dxf_chain_ring | Arcs in the file 130.000000 
 NOTE  dxf_chain_ring | Area in the file 8864.942020 mm², expected 8864.942020
+OK    dxf_guitar_templates | Sheet of the drawing | result solid, 396628.646003 mm3, 531957.743339 mm2, 10 faces, 24 edges
+OK    dxf_guitar_templates | Layer BODY | result solid, 4643.579093 mm3, 17167.207429 mm2, 4 faces, 4 edges
+OK    dxf_guitar_templates | Layer NECK | result solid, 1118.373442 mm3, 4189.790408 mm2, 48 faces, 96 edges
+OK    dxf_guitar_templates | Layer PICKUPS | result solid, 2616.228276 mm3, 9830.516658 mm2, 144 faces, 288 edges
+OK    dxf_guitar_templates | Layer CONTROL | result solid, 926.916418 mm3, 3426.781928 mm2, 4 faces, 4 edges
+OK    dxf_guitar_templates | Layer DRILL | result solid, 272.519340 mm3, 1093.877429 mm2, 36 faces, 36 edges
+OK    dxf_guitar_templates | Layer CENTRE | result solid, 961.950000 mm3, 3668.500000 mm2, 102 faces, 204 edges
+OK    dxf_guitar_templates | Dimension 1: 428.1 | mark solid, 2682.406742 mm3, 10414.274834 mm2, 101 faces, 255 edges
+OK    dxf_guitar_templates | Dimension 2: 333 | mark solid, 1911.118106 mm3, 7447.759396 mm2, 121 faces, 315 edges
+OK    dxf_guitar_templates | Dimension 3: 56 | mark solid, 919.420765 mm3, 3601.868598 mm2, 79 faces, 195 edges
+OK    dxf_guitar_templates | Dimension 4: 55 | mark solid, 650.448900 mm3, 2566.927511 mm2, 76 faces, 186 edges
+OK    dxf_guitar_templates | Blank | before solid, 4667593.635340 mm3, 270771.652042 mm2, 3 faces, 2 edges
+OK    dxf_guitar_templates | Body | result solid, 4229034.343407 mm3, 297116.903194 mm2, 53 faces, 111 edges
+OK    dxf_guitar_templates | Pickups | result solid, 208237.724762 mm3, 34390.406744 mm2, 30 faces, 72 edges
+OK    dxf_guitar_templates | Knobs | result solid, 14184.290832 mm3, 4756.260559 mm2, 9 faces, 6 edges
+OK    dxf_guitar_templates | Neck | result solid, 554830.500000 mm3, 76224.234398 mm2, 12 faces, 30 edges
+NOTE  dxf_guitar_templates | Size of the file 18145.000000 bytes
+NOTE  dxf_guitar_templates | Splines in the file 2.000000 , expected 2.000000
+NOTE  dxf_guitar_templates | Dimensions in the file 4.000000 , expected 4.000000
+NOTE  dxf_guitar_templates | Volume of the blank, from the file 4667593.635340 mm³, expected 4667593.635340
+NOTE  dxf_guitar_templates | Length, from the dimension in the file 428.116390 mm, expected 428.116390
+NOTE  dxf_guitar_templates | Width, from the dimension in the file 332.992217 mm, expected 332.992217
+NOTE  dxf_guitar_templates | Neck pocket, from the dimension in the file 56.000000 mm, expected 56.000000
+OK    dxf_bicycle_dropout | Sheet of the drawing | result solid, 40753.646003 mm3, 55312.743339 mm2, 10 faces, 24 edges
+OK    dxf_bicycle_dropout | Layer OUTLINE | result solid, 551.749476 mm3, 2441.314395 mm2, 126 faces, 252 edges
+OK    dxf_bicycle_dropout | Layer CENTRE | result solid, 150.000000 mm3, 698.000000 mm2, 120 faces, 240 edges
+OK    dxf_bicycle_dropout | Dimension 1: 28 | mark solid, 118.289561 mm3, 588.721696 mm2, 85 faces, 213 edges
+OK    dxf_bicycle_dropout | Dimension 2: 44 | mark solid, 107.834162 mm3, 537.872368 mm2, 60 faces, 138 edges
+OK    dxf_bicycle_dropout | Dimension 3: 46° | mark solid, 189.875305 mm3, 933.931403 mm2, 91 faces, 225 edges
+OK    dxf_bicycle_dropout | Dimension 4: R17 | mark solid, 66.191259 mm3, 339.325271 mm2, 64 faces, 156 edges
+OK    dxf_bicycle_dropout | Dimension 5: ⌀10 | mark solid, 70.550811 mm3, 367.225598 mm2, 87 faces, 219 edges
+OK    dxf_bicycle_dropout | Dimension 6: 43.8 | mark solid, 60.710324 mm3, 316.692116 mm2, 93 faces, 249 edges
+OK    dxf_bicycle_dropout | Dimension 7: 34.7 | mark solid, 44.452443 mm3, 236.211361 mm2, 68 faces, 174 edges
+OK    dxf_bicycle_dropout | Plate that was drawn | before solid, 15802.929341 mm3, 7930.390492 mm2, 19 faces, 48 edges
+OK    dxf_bicycle_dropout | Dropout from the file | result solid, 15802.929341 mm3, 7930.390492 mm2, 19 faces, 48 edges
+OK    dxf_bicycle_dropout | Chain stay | result solid, 12063.715790 mm3, 3418.052807 mm2, 3 faces, 2 edges
+OK    dxf_bicycle_dropout | Seat stay | result solid, 9236.282402 mm3, 2946.813909 mm2, 3 faces, 2 edges
+OK    dxf_bicycle_dropout | Axle | result solid, 4156.751196 mm3, 1833.449181 mm2, 3 faces, 2 edges
+OK    dxf_bicycle_dropout | Nuts | result solid, 1846.660995 mm3, 1723.440399 mm2, 18 faces, 40 edges
+NOTE  dxf_bicycle_dropout | Area of the face 2633.821557 mm²
+NOTE  dxf_bicycle_dropout | Size of the file 18937.000000 bytes
+NOTE  dxf_bicycle_dropout | Area read back from the file 2633.821557 mm², expected 2633.821557
+NOTE  dxf_bicycle_dropout | Dimensions in the file 7.000000 , expected 7.000000
+NOTE  dxf_bicycle_dropout | Hanger hole below the axle 28.000000 mm, expected 28.000000
+NOTE  dxf_bicycle_dropout | Axle to the seat stay hole 44.000000 mm, expected 44.000000
+NOTE  dxf_bicycle_dropout | Angle between the stays 46.000000 deg, expected 46.000000
+NOTE  dxf_bicycle_dropout | Radius at the hub 17.000000 mm, expected 17.000000
+NOTE  dxf_bicycle_dropout | Hanger thread hole 10.000000 mm, expected 10.000000
+NOTE  dxf_bicycle_dropout | Chain stay hole from the axle, along x 43.758963 mm, expected 43.758963
+NOTE  dxf_bicycle_dropout | Seat stay hole from the axle, along y 34.672473 mm, expected 34.672473
+NOTE  dxf_bicycle_dropout | Volume of the plate made from the file 15802.929341 mm³, expected 15802.929341
+OK    dxf_clock_dial | Dial | result solid, 232218.798315 mm3, 77588.670663 mm2, 4 faces, 4 edges
+OK    dxf_clock_dial | Roman numbers | result solid, 3896.188337 mm3, 6682.396256 mm2, 372 faces, 948 edges
+OK    dxf_clock_dial | Minute marks | result solid, 665.445895 mm3, 2068.331347 mm2, 360 faces, 720 edges
+OK    dxf_clock_dial | Star | result solid, 2728.679264 mm3, 3577.059427 mm2, 27 faces, 74 edges
+OK    dxf_clock_dial | Motto | result solid, 68.211937 mm3, 414.469312 mm2, 171 faces, 447 edges
+OK    dxf_clock_dial | Hour hand | result solid, 588.503320 mm3, 968.506906 mm2, 9 faces, 21 edges
+OK    dxf_clock_dial | Minute hand | result solid, 653.892578 mm3, 1173.764619 mm2, 9 faces, 21 edges
+OK    dxf_clock_dial | Arbor | result solid, 536.736991 mm3, 410.562328 mm2, 3 faces, 2 edges
+OK    dxf_clock_dial | Sheet of the drawing | result solid, 44128.646003 mm3, 59857.743339 mm2, 10 faces, 24 edges
+OK    dxf_clock_dial | Layer SHEET | result solid, 1292.202745 mm3, 7321.347975 mm2, 2148 faces, 4296 edges
+OK    dxf_clock_dial | Names of the blocks | mark solid, 142.465754 mm3, 814.263088 mm2, 244 faces, 624 edges
+NOTE  dxf_clock_dial | Size of the file 9005.000000 bytes
+NOTE  dxf_clock_dial | Blocks in the file 18.000000 , expected 18.000000
+NOTE  dxf_clock_dial | Things left out 0.000000 , expected 0.000000
+NOTE  dxf_clock_dial | Strokes of the numbers 28.000000 , expected 28.000000
+NOTE  dxf_clock_dial | Volume of the dial 232218.798315 mm³, expected 232218.798315
+NOTE  dxf_clock_dial | Volume of the numbers 3896.188337 mm³, expected 3896.188337
+NOTE  dxf_clock_dial | Marks around the dial 60.000000 , expected 60.000000
+NOTE  dxf_clock_dial | Hour hand against minute hand 0.900000 , expected 0.900000
+EQUAL   dxf_bicycle_dropout | 48 solids, 84561.735204 mm3, 76304.204521 mm2
 EQUAL   dxf_chain_ring | 121 solids, 50091.716989 mm3, 58596.595631 mm2
+EQUAL   dxf_clock_dial | 463 solids, 286777.305734 mm3, 160062.852111 mm2
+EQUAL   dxf_guitar_templates | 69 solids, 5413455.071573 mm3, 983822.217486 mm2
 EQUAL   dxf_head_gasket | 23 solids, 902064.197024 mm3, 223385.581070 mm2
 EQUAL   dxf_pencil_box | 25 solids, 259285.938575 mm3, 146913.031729 mm2

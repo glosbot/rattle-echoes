@@ -6,9 +6,9 @@
 use super::super::missing;
 use super::roll::Touch;
 use body::{Body, Shapes, Topology};
-use geom::{Curve, DISTANCE, Finder, Segment, SplineSurface, Surface};
+use geom::{Curve, DISTANCE, Finder, Foot, Segment, SplineSurface, Surface};
 use num::{Error, Result, Vec3};
-use std::cell::RefCell;
+use std::cell::{OnceCell, RefCell};
 use std::collections::BTreeMap;
 use std::rc::Rc;
 
@@ -41,12 +41,45 @@ impl Place {
 
 /// What finds the nearest place on each surface. It takes long to make, and the ball comes back to the same few surfaces.
 #[derive(Default)]
-pub(super) struct Finders<'a>(RefCell<BTreeMap<u32, Rc<Finder<'a>>>>);
+pub(super) struct Finders<'a>(RefCell<BTreeMap<u32, Rc<Known<'a>>>>);
+
+struct Known<'a> {
+    finder: Finder<'a>,
+    /// The surface as it goes on beyond its borders, made when a ball gets there. None where it does not go on.
+    longer: OnceCell<Option<SplineSurface>>,
+}
 
 impl<'a> Finders<'a> {
-    fn of(&self, surface: u32, net: &'a SplineSurface) -> Rc<Finder<'a>> {
-        self.0.borrow_mut().entry(surface).or_insert_with(|| Rc::new(net.finder())).clone()
+    fn of(&self, surface: u32, net: &'a SplineSurface) -> Rc<Known<'a>> {
+        let known = || Rc::new(Known { finder: net.finder(), longer: OnceCell::new() });
+        self.0.borrow_mut().entry(surface).or_insert_with(known).clone()
     }
+}
+
+/// The surface with borders farther out: by its own width where it can go on so far, or by less.
+fn longer(net: &SplineSurface, closed: [bool; 2]) -> Option<SplineSurface> {
+    let mut found: Option<SplineSurface> = None;
+    let ends = [net.domain_u(), net.domain_v()];
+    for (k, end) in [(0, 0), (0, 1), (1, 0), (1, 1)] {
+        if closed[k] {
+            continue;
+        }
+        for part in [1.0, 0.25, 0.05] {
+            let last = found.as_ref().unwrap_or(net);
+            let mut ways = [last.domain_u(), last.domain_v()];
+            let more = part * (ends[k].1 - ends[k].0);
+            if end == 0 {
+                ways[k].0 -= more
+            } else {
+                ways[k].1 += more
+            }
+            if let Ok(next) = last.longer(ways[0], ways[1]) {
+                found = Some(next);
+                break;
+            }
+        }
+    }
+    found
 }
 
 /// One side of the ball: a face, as far as its surface goes, or an edge.
@@ -57,21 +90,9 @@ pub(super) struct Side<'a> {
 }
 
 enum Kind<'a> {
-    Exact {
-        surface: &'a Surface,
-        reversed: bool,
-    },
-    Spline {
-        net: &'a SplineSurface,
-        finder: Rc<Finder<'a>>,
-        closed: [bool; 2],
-        reversed: bool,
-        last: Option<(f64, f64)>,
-    },
-    Edge {
-        curve: &'a Segment,
-        last: Option<f64>,
-    },
+    Exact { surface: &'a Surface, reversed: bool },
+    Spline { net: &'a SplineSurface, known: Rc<Known<'a>>, closed: [bool; 2], reversed: bool, last: Option<(f64, f64)> },
+    Edge { curve: &'a Segment, last: Option<f64> },
 }
 
 impl<'a> Side<'a> {
@@ -91,7 +112,7 @@ impl<'a> Side<'a> {
                 match &shapes.surfaces[face.surface as usize] {
                     Surface::Spline(net) => Kind::Spline {
                         net,
-                        finder: finders.of(face.surface, net),
+                        known: finders.of(face.surface, net),
                         closed: [net.is_closed_u(), net.is_closed_v()],
                         reversed,
                         last: None,
@@ -138,9 +159,9 @@ impl<'a> Side<'a> {
                 let foot = surface.nearest(p);
                 (*surface, *reversed, foot.u, foot.v, foot.distance)
             }
-            Kind::Spline { net, finder, closed, reversed, last } => {
+            Kind::Spline { net, known, closed, reversed, last } => {
                 let foot = match *last {
-                    None => finder.nearest(p),
+                    None => known.finder.nearest(p),
                     Some((u, v)) => {
                         let foot = net.nearest_from(p, u, v);
                         // A walk stops at the seam of a closed surface. The other side of the seam goes on.
@@ -154,13 +175,38 @@ impl<'a> Side<'a> {
                     }
                 };
                 *last = Some((foot.u, foot.v));
-                let normal = net.normal(foot.u, foot.v)?;
-                return Some(if *reversed { (-foot.distance, -normal) } else { (foot.distance, normal) });
+                let (normal, distance) = match past(net, known, *closed, p, foot) {
+                    Some((longer, foot)) => (longer.normal(foot.u, foot.v)?, foot.distance),
+                    None => (net.normal(foot.u, foot.v)?, foot.distance),
+                };
+                return Some(if *reversed { (-distance, -normal) } else { (distance, normal) });
             }
         };
         let normal = surface.normal(u, v)?;
         Some(if reversed { (-distance, -normal) } else { (distance, normal) })
     }
+}
+
+/// Where a place lies beyond an open border of a surface, its nearest place would be on the border, and the way there not
+/// square to the surface. So the surface goes on there, and this is the place on what it gets.
+fn past<'a>(
+    net: &SplineSurface,
+    known: &'a Known,
+    closed: [bool; 2],
+    p: Vec3,
+    foot: Foot,
+) -> Option<(&'a SplineSurface, Foot)> {
+    let at_end = |t: f64, (first, last): (f64, f64), closed: bool| !closed && (t <= first || t >= last);
+    if !at_end(foot.u, net.domain_u(), closed[0]) && !at_end(foot.v, net.domain_v(), closed[1]) {
+        return None;
+    }
+    let (on, normal) = net.point_and_normal(foot.u, foot.v);
+    if (p - on).cross(normal?).length() < CLOSE {
+        return None;
+    }
+    let longer = known.longer.get_or_init(|| longer(net, closed)).as_ref()?;
+    let found = longer.nearest_from(p, foot.u, foot.v);
+    (found.distance.abs() < foot.distance.abs()).then_some((longer, found))
 }
 
 /// The same place on the other side of the seam, when this one lies on it.

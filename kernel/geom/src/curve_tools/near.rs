@@ -131,6 +131,7 @@ impl<'a> Net<'a> {
             Shape::Point(point) if point.length().is_finite() => Ok(Net::Point(point)),
             Shape::Point(_) => Err(Error::refused("a point is not a number")),
             Shape::Curve(segment) => {
+                segment.checked()?;
                 let (low, high) = (segment.start.min(segment.end), segment.start.max(segment.end));
                 if !(low.is_finite() && high.is_finite() && low < high) {
                     return Err(Error::refused("a curve needs two different ends"));
@@ -140,6 +141,7 @@ impl<'a> Net<'a> {
                 Ok(Net::Curve(segment, net))
             }
             Shape::Surface(surface, window) => {
+                surface.check().map_err(Error::refused)?;
                 let [a, b, c, d] = window;
                 if window.iter().any(|x| !x.is_finite()) || a >= b || c >= d {
                     return Err(Error::refused("a surface needs a first and a last u and v"));

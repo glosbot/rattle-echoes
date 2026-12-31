@@ -8,6 +8,7 @@
 //! a row, so that each cell has either four corners or lies between two neighbouring rows.
 
 use super::legs::{Leg, ahead, around};
+use super::local::Row;
 use super::meet::{Meet, Pass};
 use super::thread::{Dot, Thread};
 use crate::checks::missing;
@@ -82,6 +83,12 @@ pub(super) struct Plan<'a> {
 
 /// The body of a plan. None when the walls at a corner do not meet point by point.
 pub(super) fn body(shapes: &mut Shapes, plan: Plan) -> Result<Option<Body>> {
+    Ok(body_in_rows(shapes, plan)?.map(|(body, _)| body))
+}
+
+/// The same with the section of each triangle and the row behind which it stands. The flat ends stand before and behind
+/// all rows of the first and the last section.
+pub(super) fn body_in_rows(shapes: &mut Shapes, plan: Plan) -> Result<Option<(Body, Vec<Row>)>> {
     let Plan { threads, rings_closed, legs, smooth, corners, closed, solid, round } = plan;
     let flat_threads: Vec<&Thread> = threads.iter().flatten().collect();
     let pairs: Vec<[usize; 2]> =
@@ -272,7 +279,7 @@ pub(super) fn body(shapes: &mut Shapes, plan: Plan) -> Result<Option<Body>> {
     let all: Vec<&Column> = columns.iter().flatten().collect();
     let back = if closed { returned(&sections, &all, round)? } else { Vec::new() };
 
-    let mut net = Net { mesh: Mesh::default(), inner: HashMap::new(), joints: Vec::new() };
+    let mut net = Net { mesh: Mesh::default(), rows: Vec::new(), inner: HashMap::new(), joints: Vec::new() };
     for column in &all {
         let mut joints: Vec<u32> = Vec::new();
         for (s, section) in sections.iter().enumerate() {
@@ -323,7 +330,7 @@ pub(super) fn body(shapes: &mut Shapes, plan: Plan) -> Result<Option<Body>> {
         rims.push([0, last].map(|row| (start..start + own.len()).map(|column| net.joints[column][row]).collect()));
         start += own.len();
     }
-    let mut mesh = net.mesh;
+    let (mut mesh, mut places) = (net.mesh, net.rows);
     if solid && !closed {
         let (first, last) = (&sections[0].leg.ride, &sections[sections.len() - 1].leg.ride);
         for (end, plane) in [first.at(0.0), last.at(1.0)].iter().enumerate() {
@@ -331,6 +338,7 @@ pub(super) fn body(shapes: &mut Shapes, plan: Plan) -> Result<Option<Body>> {
             let place = place.ok_or_else(|| Error::broken("an end without a plane"))?;
             let surface = shapes.number(Surface::Plane { frame: place });
             close(&mut mesh, &place, rims.iter().map(|rim| &rim[end]), end == 0, surface)?;
+            places.resize(mesh.triangles.len(), if end == 0 { (0, -1.0) } else { (sections.len() - 1, 2.0) });
         }
     }
     let turned = |thread: usize| -> usize {
@@ -339,11 +347,13 @@ pub(super) fn body(shapes: &mut Shapes, plan: Plan) -> Result<Option<Body>> {
         first.and_then(|i| back.get(i)).map_or(thread, |&i| all[i].thread)
     };
     borders(shapes, threads, &rings_closed, &sections, closed, &turned);
-    finished(mesh, solid).map(Some)
+    Ok(Some((finished(mesh, solid)?, places)))
 }
 
 struct Net {
     mesh: Mesh,
+    /// Where each triangle stands.
+    rows: Vec<Row>,
     /// The points between the ends of a section: column, section and place.
     inner: HashMap<(usize, usize, u64), u32>,
     /// For each column its points between the sections.
@@ -370,6 +380,7 @@ impl Net {
         let own = ranges.map(|range| range.unwrap_or(either));
         let (low, high) = (own[0].0.max(own[1].0), own[0].1.min(own[1].1));
         let mut rows: Vec<[u32; 2]> = vec![columns.map(|column| self.joints[column][s])];
+        let mut places = vec![low];
         for &level in section.levels.iter().filter(|level| low - HAIR <= **level && **level <= high + HAIR) {
             let mut row = [0; 2];
             for k in 0..2 {
@@ -386,14 +397,16 @@ impl Net {
                 };
             }
             rows.push(row);
+            places.push(level);
         }
         rows.push(columns.map(|column| self.joints[column][s + 1]));
-        for pair in rows.windows(2) {
+        for (pair, place) in rows.windows(2).zip(places) {
             let ([a, b], [d, c]) = (pair[0], pair[1]);
             for triangle in [[a, b, c], [a, c, d]] {
                 if triangle[0] != triangle[1] && triangle[1] != triangle[2] && triangle[2] != triangle[0] {
                     self.mesh.triangles.push(triangle);
                     self.mesh.surfaces.push(surface);
+                    self.rows.push((s, place));
                 }
             }
         }

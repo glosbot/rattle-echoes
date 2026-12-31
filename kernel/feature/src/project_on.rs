@@ -11,6 +11,7 @@ mod wrap;
 
 pub use wrap::wrap_on;
 
+use crate::checks::{in_reach, near};
 use body::{Body, Crossings, Look, Piece, Shapes, Topology, Trimmed, together};
 use geom::{Curve, Segment};
 use num::{Error, Result, Vec3};
@@ -57,6 +58,13 @@ pub fn project_on(
     curves: &[Segment],
     how: Throw,
 ) -> Result<Crossings> {
+    let eye = match how {
+        Throw::Along(way) | Throw::From(way) => near(way),
+        Throw::Square | Throw::Nearest => true,
+    };
+    if !(eye && curves.iter().all(in_reach)) {
+        return Err(Error::argument("project_on: a curve, a point or a direction is not finite or beyond 1e9 mm"));
+    }
     let trimmed = Trimmed::new(shapes, body, topology, faces)?;
     let (mut pieces, mut points) = (Vec::new(), Vec::new());
     for curve in curves {

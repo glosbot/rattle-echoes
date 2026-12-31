@@ -1,0 +1,3 @@
+# Tests compare these files byte by byte, on every computer.
+* binary
+.gitattributes text eol=lf

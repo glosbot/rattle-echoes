@@ -7,9 +7,13 @@
 //! cone, sphere or torus, and a spline surface goes on along its last pieces. All of them divide the solid. From the
 //! places of the old faces on, the new ones count up to where the surface of a neighbour cuts them off. Rooms with
 //! nothing between them but what does not count are one again.
+//!
+//! A spline surface goes on over the sides that are free edges inside the body; there it is refused when its polynomials
+//! turn back. Over a side where a neighbour goes on smoothly it stays as it is: what came after it would divide the
+//! body beside the neighbour. Over other sides it goes on if it can.
 
 use super::{Partition, Piece, broken};
-use crate::measure::Tree;
+use crate::measure::{Place, Tree};
 use crate::solid::bounds::Bounds;
 use crate::solid::meet::Groups;
 use crate::{Body, Mesh, Shapes, topology};
@@ -111,21 +115,40 @@ fn extended(shapes: &mut Shapes, body: &Body, knife: &Body) -> Result<(Partition
     let faces = topology(shapes, knife)?;
     let mut bounds = Bounds::of(&body.mesh.points);
     knife.mesh.points.iter().for_each(|&p| bounds.add(p));
-    let mut whole: Vec<Body> = Vec::with_capacity(faces.faces.len());
-    let mut is_spline = Vec::with_capacity(faces.faces.len());
-    for face in &faces.faces {
-        let mut number = face.surface;
-        let longer = match &shapes.surfaces[number as usize] {
-            Surface::Spline(spline) => Some(longer(spline, &bounds)?),
-            _ => None,
-        };
-        is_spline.push(longer.is_some());
-        if let Some(longer) = longer {
-            number = shapes.surfaces.len() as u32;
-            shapes.surfaces.push(Surface::Spline(Arc::new(longer)));
+    // Which faces have each side of the facets, and where their facets look there
+    let mut shared: BTreeMap<[u32; 2], Vec<(usize, Vec3)>> = BTreeMap::new();
+    for (i, face) in faces.faces.iter().enumerate() {
+        for &t in &face.triangles {
+            let corners = knife.mesh.triangles[t as usize];
+            let [a, b, c] = corners.map(|i| knife.mesh.points[i as usize]);
+            let normal = (b - a).cross(c - a).unit().unwrap_or(Vec3::ZERO);
+            for side in sides_of(corners) {
+                shared.entry(side).or_default().push((i, normal));
+            }
         }
+    }
+    let inside = Inside::new(body)?;
+    let mut whole: Vec<Body> = faces.faces.iter().map(|_| Body { mesh: Mesh::default(), solid: false }).collect();
+    let is_spline: Vec<bool> =
+        faces.faces.iter().map(|face| matches!(shapes.surfaces[face.surface as usize], Surface::Spline(_))).collect();
+    // As far as the others reach, which in a turned plane is beyond the box: a spline surface that ends before them
+    // lets a plane pass around it outside of the solid and come back
+    let mut far = bounds;
+    for (i, face) in faces.faces.iter().enumerate().filter(|(i, _)| !is_spline[*i]) {
+        let number = face.surface;
         let mesh = reaching(&shapes.surfaces[number as usize], number, &bounds)?;
-        whole.push(Body { mesh, solid: false });
+        mesh.points.iter().for_each(|&p| far.add(p));
+        whole[i] = Body { mesh, solid: false };
+    }
+    for (i, face) in faces.faces.iter().enumerate().filter(|(i, _)| is_spline[*i]) {
+        let Surface::Spline(spline) = &shapes.surfaces[face.surface as usize] else { continue };
+        let joined = joined(&knife.mesh, &face.triangles, i, &shared);
+        let way = |along_u, at_end| inside.way(spline, along_u, at_end, &joined);
+        let longer = longer(spline, [&bounds, &far], &way)?;
+        let number = shapes.surfaces.len() as u32;
+        shapes.surfaces.push(Surface::Spline(Arc::new(longer)));
+        let mesh = reaching(&shapes.surfaces[number as usize], number, &bounds)?;
+        whole[i] = Body { mesh, solid: false };
     }
     // The faces of the knife as bodies of their own, so that a new face knows its old one. The facets of a spline surface
     // change with its ends, so those of old and new would cross everywhere: there the place tells.
@@ -249,22 +272,120 @@ pub fn split_sheet(shapes: &mut Shapes, body: &Body, knife: &Body, extend: bool)
     Ok(made.into_iter().map(|(_, body)| body).collect())
 }
 
-/// A spline surface that goes on over all of its ends until it has left a box.
-fn longer(surface: &SplineSurface, bounds: &Bounds) -> Result<SplineSurface> {
-    let mut whole = surface.clone();
+/// The sides of a triangle, each with its corners in rising order.
+fn sides_of([a, b, c]: [u32; 3]) -> [[u32; 2]; 3] {
+    [[a, b], [b, c], [c, a]].map(|[a, b]| [a.min(b), a.max(b)])
+}
+
+/// Where a place counts as on a side of the facets, in mm: the chords of an edge stay within `DISTANCE` of it.
+const ON: f64 = 5.0 * DISTANCE;
+
+/// Above this angle between the facets on both sides of an edge the faces meet at a crease. The facets of one smooth
+/// surface turn by less than this unless its radius is below 0.5 mm.
+const CREASE: f64 = 10.0;
+
+/// The sides of the facets that a face has in common with others, each with whether the faces go on smoothly there.
+fn joined(
+    mesh: &Mesh,
+    own: &[u32],
+    face: usize,
+    shared: &BTreeMap<[u32; 2], Vec<(usize, Vec3)>>,
+) -> Vec<([Vec3; 2], bool)> {
+    let mut found = Vec::new();
+    for side in own.iter().flat_map(|&t| sides_of(mesh.triangles[t as usize])) {
+        let Some(faces) = shared.get(&side) else { continue };
+        let Some(&(_, normal)) = faces.iter().find(|(i, _)| *i == face) else { continue };
+        let others = faces.iter().filter(|(i, _)| *i != face);
+        if let Some(cos) = others.map(|(_, other)| normal.dot(*other).abs()).reduce(f64::max) {
+            found.push((side.map(|i| mesh.points[i as usize]), cos >= CREASE.to_radians().cos()));
+        }
+    }
+    found
+}
+
+/// How a spline surface goes on over one of its sides.
+#[derive(Clone, Copy, PartialEq)]
+enum Way {
+    /// A free edge inside the body: it has to.
+    Has,
+    /// Neither: it does if it can.
+    May,
+    /// A neighbour goes on smoothly: it does not.
+    Not,
+}
+
+/// The body that is divided, to ask which places are inside of it.
+struct Inside {
+    bounds: Bounds,
+    tree: Tree,
+}
+
+impl Inside {
+    fn new(body: &Body) -> Result<Inside> {
+        Ok(Inside { bounds: Bounds::of(&body.mesh.points).grown(ON), tree: Tree::new(&body.mesh)? })
+    }
+
+    /// Inside or on a solid; for a surface body, which has no inside, within its box.
+    fn holds(&self, p: Vec3) -> bool {
+        self.bounds.holds(p) && self.tree.place_apart(p) != Some(Place::Outside)
+    }
+
+    /// How the surface goes on over one side. `joined` are the sides of the facets that the face has with others.
+    fn way(&self, surface: &SplineSurface, along_u: bool, at_end: bool, joined: &[([Vec3; 2], bool)]) -> Way {
+        let (domain, across) =
+            if along_u { (surface.domain_u(), surface.domain_v()) } else { (surface.domain_v(), surface.domain_u()) };
+        let end = if at_end { domain.1 } else { domain.0 };
+        let on = |p: Vec3, [a, b]: [Vec3; 2]| {
+            let way = b - a;
+            let t = ((p - a).dot(way) / way.dot(way).max(f64::MIN_POSITIVE)).clamp(0.0, 1.0);
+            (a + way * t - p).length() <= ON
+        };
+        let mut found = Way::May;
+        // Not the corners, where the sides of other neighbours begin
+        for i in 1..64 {
+            let x = across.0 + (across.1 - across.0) * f64::from(i) / 64.0;
+            let p = if along_u { surface.point(end, x) } else { surface.point(x, end) };
+            let mut there = joined.iter().filter(|(side, _)| on(p, *side)).peekable();
+            if there.peek().is_none() {
+                if self.holds(p) {
+                    return Way::Has;
+                }
+            } else if there.any(|(_, smooth)| *smooth) {
+                found = Way::Not;
+            }
+        }
+        found
+    }
+}
+
+/// A spline surface that goes on over its ends until it has left the first box, and the second one where it can, each
+/// end as `way` says. The sides that have to are made longer first.
+fn longer(surface: &SplineSurface, boxes: [&Bounds; 2], way: &dyn Fn(bool, bool) -> Way) -> Result<SplineSurface> {
+    let mut sides = Vec::with_capacity(4);
     for along_u in [true, false] {
         if if along_u { surface.is_closed_u() } else { surface.is_closed_v() } {
             continue;
         }
-        for at_end in [true, false] {
-            whole = one_side(&whole, bounds, along_u, at_end)?;
+        sides.extend([true, false].map(|at_end| (along_u, at_end, way(along_u, at_end))));
+    }
+    sides.retain(|side| side.2 != Way::Not);
+    sides.sort_by_key(|side| side.2 != Way::Has);
+    let mut whole = surface.clone();
+    for (along_u, at_end, way) in sides {
+        match one_side(&whole, boxes, along_u, at_end) {
+            Ok(made) => whole = made,
+            Err(error) if way == Way::Has => return Err(error),
+            Err(_) => {}
         }
     }
     Ok(whole)
 }
 
-fn one_side(surface: &SplineSurface, bounds: &Bounds, along_u: bool, at_end: bool) -> Result<SplineSurface> {
-    let box_ = bounds.grown(BEYOND / 2.0);
+fn one_side(surface: &SplineSurface, boxes: [&Bounds; 2], along_u: bool, at_end: bool) -> Result<SplineSurface> {
+    let [near, far] = boxes.map(|bounds| bounds.grown(BEYOND / 2.0));
+    // The first length with which it has left the near box, in case that it turns back before it leaves the far one
+    let mut enough = None;
+    let turns = || Error::refused("split: the knife turns back when its spline surface is made longer");
     let domain = if along_u { surface.domain_u() } else { surface.domain_v() };
     let across = if along_u { surface.domain_v() } else { surface.domain_u() };
     let point = |s: &SplineSurface, along: f64, x: f64| if along_u { s.point(along, x) } else { s.point(x, along) };
@@ -276,21 +397,28 @@ fn one_side(surface: &SplineSurface, bounds: &Bounds, along_u: bool, at_end: boo
         let (old, new) = if at_end { (domain.1, domain.1 + by) } else { (domain.0, domain.0 - by) };
         let places = (0..=32).map(|i| across.0 + (across.1 - across.0) * f64::from(i) / 32.0);
         // Its end is outside, and on the way there it does not turn back
-        let mut gone = true;
+        let (mut gone, mut left, mut back) = (true, true, false);
         for x in places {
-            gone &= !box_.holds(point(&made, new, x));
+            gone &= !far.holds(point(&made, new, x));
+            left &= !near.holds(point(&made, new, x));
             let steps: Vec<Vec3> = (0..=16).map(|k| point(&made, old + (new - old) * f64::from(k) / 16.0, x)).collect();
             let ways: Vec<Vec3> = steps.windows(2).map(|pair| pair[1] - pair[0]).collect();
-            if ways.iter().any(|way| way.dot(ways[0]) < 0.0) {
-                return Err(Error::refused("split: the knife turns back when its spline surface is made longer"));
-            }
+            back |= ways.iter().any(|way| way.dot(ways[0]) < 0.0);
+        }
+        if back {
+            return enough.ok_or_else(turns);
         }
         if gone {
             return Ok(made);
         }
+        if left && enough.is_none() {
+            enough = Some(made);
+        }
         by *= 2.0;
     }
-    Err(Error::refused("split: the spline surface of the knife does not leave the body when it is made longer"))
+    enough.ok_or_else(|| {
+        Error::refused("split: the spline surface of the knife does not leave the body when it is made longer")
+    })
 }
 
 /// The same surface with a piece more at one end, on the polynomials of its last one. `None` when a weight falls to 0.

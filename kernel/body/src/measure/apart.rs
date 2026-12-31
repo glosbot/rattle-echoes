@@ -5,6 +5,7 @@
 
 use super::approach::{Side, approach};
 use super::check::corners;
+use super::check::has_triangles;
 use super::{Bounds, Gap, SAME, Tree};
 use crate::{Mesh, Shapes, Topology};
 use geom::Segment;
@@ -66,7 +67,7 @@ pub enum Thing<'a> {
 ///
 /// A `Limit` between two axes. Refused when `place` does more than to move and turn.
 pub fn apart(one: &Thing, two: &Thing, place: &Matrix) -> Result<Gap> {
-    if place.even_scale() != Some(1.0) {
+    if place.even_scale() != Some(1.0) || !place.origin.is_finite() {
         return Err(Error::refused("a distance is measured only between things that keep their size"));
     }
     let back = back(place);
@@ -146,7 +147,8 @@ impl Thing<'_> {
         Ok(Some(match self {
             Thing::Body { tree, .. } => Cow::Borrowed(*tree),
             Thing::Face { mesh, topology, face, .. } => {
-                let face = topology.faces.get(*face).filter(|face| !face.triangles.is_empty());
+                let face = topology.faces.get(*face);
+                let face = face.filter(|face| !face.triangles.is_empty() && has_triangles(mesh, &face.triangles));
                 let face = face.ok_or_else(|| Error::broken("the face does not belong to this body"))?;
                 let triangles: Vec<[Vec3; 3]> = face.triangles.iter().map(|&t| corners(mesh, t as usize)).collect();
                 Cow::Owned(Tree::build(&triangles, false, vec![triangles[0][0]]))

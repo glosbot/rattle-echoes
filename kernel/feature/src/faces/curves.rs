@@ -10,7 +10,7 @@ use std::f64::consts::{PI, TAU};
 use std::sync::Arc;
 
 /// A corner may lie this far beside its edges and faces, in millimetres: what a body allows for its own points.
-pub(super) const CLOSE: f64 = 2e-6;
+pub(crate) const CLOSE: f64 = 2e-6;
 /// Lines that are no exact curves lie this close to the true ones, in millimetres.
 const EXACT: f64 = 2e-7;
 /// A spline surface goes on by this share of its length behind each of its ends.
@@ -18,7 +18,7 @@ const FURTHER: f64 = 0.3;
 
 /// The space in which surfaces are followed: a ball around the body.
 #[derive(Clone, Copy, Debug)]
-pub(super) struct Room {
+pub(crate) struct Room {
     middle: Vec3,
     far: f64,
 }
@@ -212,7 +212,7 @@ fn polished(surfaces: &[&Surface], mut p: Vec3) -> Vec3 {
 }
 
 /// A spline surface that goes on behind its ends as its last pieces do; every other surface as it is.
-pub(super) fn extended(surface: &Surface) -> Surface {
+pub(crate) fn extended(surface: &Surface) -> Surface {
     let Surface::Spline(spline) = surface else { return surface.clone() };
     let mut own = spline.as_ref().clone();
     if !own.is_closed_u() {

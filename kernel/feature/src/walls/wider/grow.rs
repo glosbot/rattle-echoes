@@ -3,47 +3,93 @@
 
 //! Faces that become larger on their own surfaces.
 
-use super::super::base::{Reach, longer};
+use super::super::base::{Base, Needs, longer};
 use super::super::face::{Face, faces};
 use super::super::{Rail, SAME, SMOOTH, at, fit, missing, shells};
 use super::STEP;
 use super::front::{Front, fronts};
+use super::until::Reach;
 use super::walk::walk;
 use body::exact::{self, Loop, Side};
 use body::{Body, Edge, Shapes, Topology};
-use geom::{Curve, Segment};
-use num::{Error, Result, Vec3};
+use geom::{Curve, Segment, Surface};
+use num::{Error, Fault, Result, Vec3};
 use std::f64::consts::TAU;
 
-/// The free edges in `chosen` go on by `distance` millimetres, measured on the surface and square to the edge.
+/// The free edges in `chosen` go on, each place on the surface and square to the edge.
 pub(crate) fn grow(
     shapes: &mut Shapes,
     sheet: &Body,
     topology: &Topology,
     chosen: &[u32],
-    distance: f64,
+    reach: Reach,
 ) -> Result<Body> {
     let none = vec![0.0; topology.faces.len()];
-    let splines = {
-        let faces = faces(shapes, sheet, topology, &none, &[])?;
-        let mut reaches = Vec::new();
-        for front in fronts(topology, &faces, chosen, distance, false)? {
-            for t in front.rail.looks() {
-                let (from, way) = front.start(t)?;
-                reaches.push(Reach { face: front.beside, from, way: way * distance });
-            }
-            // Where the edges beside a front lean outwards it goes on beyond its ends
-            if front.edge.corners.is_some() {
-                for (t, sign) in [(front.rail.curve.start, -1.0), (front.rail.curve.end, 1.0)] {
-                    let (from, way) = front.rail.at(t).ok_or_else(|| Error::broken("an edge stands still"))?;
-                    reaches.push(Reach { face: front.beside, from, way: way * (sign * distance) });
-                }
+    // How far a spline has to go on to reach something is only known when it is there
+    let more = match reach {
+        Reach::Far(_) => &[1.0][..],
+        Reach::To(_) => &[1.2, 2.0, 4.0],
+    };
+    let mut result = Err(Error::broken("a surface body that goes on nowhere"));
+    for more in more {
+        let splines = splines(shapes, sheet, topology, chosen, reach, *more)?;
+        let none_longer = splines.iter().all(Option::is_none);
+        result = grown(shapes, topology, chosen, reach, &splines, sheet, &none);
+        if none_longer || !result.as_ref().is_err_and(|error| error.fault == Fault::Missing) {
+            break;
+        }
+    }
+    body::faces::body(shapes, &result?)
+}
+
+/// The surfaces of the spline faces, longer where they have to go on; `more` times as far as a straight way goes.
+fn splines(
+    shapes: &Shapes,
+    sheet: &Body,
+    topology: &Topology,
+    chosen: &[u32],
+    reach: Reach,
+    more: f64,
+) -> Result<Vec<Option<Base>>> {
+    let faces = faces(shapes, sheet, topology, &vec![0.0; topology.faces.len()], &[])?;
+    let mut reaches = Vec::new();
+    for front in fronts(topology, &faces, chosen, reach, true)? {
+        if !matches!(front.face.surface(), Surface::Spline(_)) {
+            continue;
+        }
+        let mut widest = 0.0f64;
+        for t in front.rail.looks() {
+            let (from, way) = front.start(t)?;
+            let far = more * front.far(t)?;
+            widest = widest.max(far);
+            reaches.push(Needs { face: front.beside, from, way: way * far });
+        }
+        // Where the edges beside a front lean outwards it goes on beyond its ends
+        if front.edge.corners.is_some() {
+            // An edge can run against its curve, and `way` always goes with the curve
+            let Segment { start, end, .. } = *front.rail.curve;
+            for (t, other) in [(start, end), (end, start)] {
+                let (from, way) = front.rail.at(t).ok_or_else(|| Error::broken("an edge stands still"))?;
+                let sign = if t < other { -1.0 } else { 1.0 };
+                reaches.push(Needs { face: front.beside, from, way: way * (sign * widest) });
             }
         }
-        longer(shapes, sheet, topology, &reaches)?
-    };
-    let faces = faces(shapes, sheet, topology, &none, &splines)?;
-    let fronts = fronts(topology, &faces, chosen, distance, false)?;
+    }
+    longer(shapes, sheet, topology, &reaches)
+}
+
+/// The larger faces.
+fn grown(
+    shapes: &Shapes,
+    topology: &Topology,
+    chosen: &[u32],
+    reach: Reach,
+    splines: &[Option<Base>],
+    sheet: &Body,
+    none: &[f64],
+) -> Result<exact::Body> {
+    let faces = faces(shapes, sheet, topology, none, splines)?;
+    let fronts = fronts(topology, &faces, chosen, reach, false)?;
     for front in &fronts {
         let loops = &topology.faces[front.beside].loops;
         let edges = loops.iter().flat_map(|border| &border.edges).map(|side| side.0);
@@ -58,8 +104,7 @@ pub(crate) fn grow(
             .collect();
         front.is_free(&others)?;
     }
-    let exact = Plan::new(topology, &faces, fronts)?.exact()?;
-    body::faces::body(shapes, &exact)
+    Plan::new(topology, &faces, fronts)?.exact()
 }
 
 /// How an edge goes on beyond one of its ends.
@@ -71,13 +116,15 @@ enum Onward<'a> {
 }
 
 impl<'a> Onward<'a> {
-    fn new(edge: &'a Edge, end: usize, front: &Front<'a>, faces: &'a [Face<'a>]) -> Result<Onward<'a>> {
+    fn new(edge: &'a Edge, end: usize, front: &Front<'a>, far: f64, faces: &'a [Face<'a>]) -> Result<Onward<'a>> {
         let Segment { curve, start, end: last } = &edge.curve;
-        let (from, sign) = if end == 1 { (*last, 1.0) } else { (*start, -1.0) };
+        // An edge can run against its curve
+        let from = if end == 1 { *last } else { *start };
+        let sign = if (end == 1) == (last >= start) { 1.0 } else { -1.0 };
         let [place, way, _] = curve.derivatives(from);
         let itself = Onward::Itself(curve, from, sign / way.length());
         let stays = |share: f64| {
-            let place = itself.place(share * front.distance).ok();
+            let place = itself.place(share * far).ok();
             edge.faces.iter().all(|face| {
                 let look = place.and_then(|place| faces[*face as usize].look(place, 0.0, None));
                 look.is_some_and(|look| look.above.abs() < 0.1 * SAME)
@@ -190,10 +237,11 @@ impl<'a> Plan<'a> {
     /// The new corner between a front and an edge that goes on.
     fn onward(&mut self, number: usize, end: usize, edge: u32, beside: usize) -> Result<()> {
         let front = &self.fronts[number];
-        let onward = Onward::new(&self.topology.edges[edge as usize], beside, front, self.faces)?;
         let t = parameter(front, end);
+        let far = front.far(t)?;
+        let onward = Onward::new(&self.topology.edges[edge as usize], beside, front, far, self.faces)?;
         let steps = [STEP * front.speed(t), STEP];
-        let [t, distance] = meet([&|t| front.place(t), &|s| onward.place(s)], [t, front.distance], steps, front)?;
+        let [t, distance] = meet([&|t| front.place(t), &|s| onward.place(s)], [t, far], steps, front)?;
         let place = onward.place(distance)?;
         if distance <= SAME {
             return Err(missing(&format!(
@@ -377,6 +425,6 @@ fn meet(curves: [Way; 2], start: [f64; 2], steps: [f64; 2], front: &Front) -> Re
     if apart < 0.1 * SAME {
         return Ok([s, t]);
     }
-    let (name, distance) = (&front.face.name, front.distance);
-    Err(missing(&format!("{name} going on by {distance} mm: its new border does not close")))
+    let (name, reach) = (&front.face.name, front.reach);
+    Err(missing(&format!("{name} going on {reach}: its new border does not close")))
 }

@@ -1,0 +1,224 @@
+# Written by judges/judge.py on 2026-12-30. Do not change it by hand.
+operation tessellation_limits
+about Tessellation: how many steps a circle needs within a distance, an angle and a longest side.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case usual
+why A circle of 10 mm within 0.1 mm.
+param r 10
+param d 0.1
+param angle 180
+param at 0 0 0
+kind numbers
+cannot openscad OpenSCAD takes no distance and measures nothing
+value opencascade steps 0 23.0
+value opencascade sag 0 0.09314053963669328
+value opencascade chord 0 2.723332981924932
+value opencascade holds 0 1.0
+value formula steps 0 23.0
+value formula sag 0 0.09314053963669244
+value formula chord 0 2.7233329819249317
+value formula holds 0 1.0
+end
+case angle_decides
+why Within 0.1 mm a small circle would do with few steps, but no step turns more than 10 degrees.
+param r 1
+param d 0.1
+param angle 10
+param at 0 0 0
+kind numbers
+cannot openscad OpenSCAD takes no distance and measures nothing
+value opencascade steps 0 36.0
+value opencascade sag 0 0.0038053019082544435
+value opencascade chord 0 0.17431148549531633
+value opencascade holds 0 1.0
+value formula steps 0 36.0
+value formula sag 0 0.003805301908254455
+value formula chord 0 0.17431148549531633
+value formula holds 0 1.0
+end
+case fine
+why A circle of 50 mm within the 0.002 mm of the kernel.
+param r 50
+param d 0.002
+param angle 180
+param at 0 0 0
+kind numbers
+cannot openscad OpenSCAD takes no distance and measures nothing
+value opencascade steps 0 352.0
+value opencascade sag 0 0.001991368092931803
+value opencascade chord 0 0.8924860643077399
+value opencascade holds 0 1.0
+value formula steps 0 352.0
+value formula sag 0 0.0019913680929295463
+value formula chord 0 0.8924860643077398
+value formula holds 0 1.0
+end
+case exactly_on
+why The distance is exactly that of 18 steps: one more step would be too many.
+param r 10
+param d 0.1519224698779198
+param angle 180
+param at 0 0 0
+kind numbers
+cannot openscad OpenSCAD takes no distance and measures nothing
+value opencascade steps 0 18.0
+value opencascade sag 0 0.1519224698779195
+value opencascade chord 0 3.4729635533386065
+value opencascade holds 0 1.0
+value formula steps 0 18.0
+value formula sag 0 0.1519224698779198
+value formula chord 0 3.4729635533386065
+value formula holds 0 1.0
+end
+case just_under
+why A little less than the distance of 18 steps: now 19 are needed.
+param r 10
+param d 0.15177054740804188
+param angle 180
+param at 0 0 0
+kind numbers
+cannot openscad OpenSCAD takes no distance and measures nothing
+value opencascade steps 0 19.0
+value opencascade sag 0 0.1363869659727761
+value opencascade chord 0 3.2918918056146773
+value opencascade holds 0 1.0
+value formula steps 0 19.0
+value formula sag 0 0.13638696597277677
+value formula chord 0 3.2918918056146778
+value formula holds 0 1.0
+end
+case angle_exactly
+why Steps of exactly 15 degrees: 24 of them.
+param r 10
+param d 5
+param angle 15
+param at 0 0 0
+kind numbers
+cannot openscad OpenSCAD takes no distance and measures nothing
+value opencascade steps 0 24.0
+value opencascade sag 0 0.08555138626189668
+value opencascade chord 0 2.6105238444010315
+value opencascade holds 0 1.0
+value formula steps 0 24.0
+value formula sag 0 0.08555138626189618
+value formula chord 0 2.6105238444010315
+value formula holds 0 1.0
+end
+case far_away
+why A circle 37 m from the origin.
+param r 4
+param d 0.01
+param angle 180
+param at 10000 -20000 30000
+kind numbers
+cannot openscad OpenSCAD takes no distance and measures nothing
+value opencascade steps 0 45.0
+value opencascade sag 0 0.009743798960129984
+value opencascade chord 0 0.5580517899521845
+value opencascade holds 0 1.0
+value formula steps 0 45.0
+value formula sag 0 0.00974379896070321
+value formula chord 0 0.5580517899530024
+value formula holds 0 1.0
+end
+case tiny
+why A circle of 0.1 mm within 0.001 mm.
+param r 0.05
+param d 0.001
+param angle 180
+param at 0 0 0
+kind numbers
+cannot openscad OpenSCAD takes no distance and measures nothing
+value opencascade steps 0 16.0
+value opencascade sag 0 0.0009607359798384798
+value opencascade chord 0 0.01950903220161283
+value opencascade holds 0 1.0
+value formula steps 0 16.0
+value formula sag 0 0.0009607359798384785
+value formula chord 0 0.019509032201612826
+value formula holds 0 1.0
+end
+case huge
+why A circle of 5 m within 0.01 mm.
+param r 5000
+param d 0.01
+param angle 180
+param at 0 0 0
+kind numbers
+cannot openscad OpenSCAD takes no distance and measures nothing
+value opencascade steps 0 1571.0
+value opencascade sag 0 0.009997403924732116
+value opencascade chord 0 19.997393760268185
+value opencascade holds 0 1.0
+value formula steps 0 1571.0
+value formula sag 0 0.009997403924710824
+value formula chord 0 19.997393760268185
+value formula holds 0 1.0
+end
+case coarse
+why Within 2 mm a circle of 10 mm would do with five steps, but no step turns more than 60 degrees.
+param r 10
+param d 2
+param angle 60
+param at 0 0 0
+kind numbers
+cannot openscad OpenSCAD takes no distance and measures nothing
+value opencascade steps 0 6.0
+value opencascade sag 0 1.339745962155613
+value opencascade chord 0 9.999999999999998
+value opencascade holds 0 1.0
+value formula steps 0 6.0
+value formula sag 0 1.339745962155613
+value formula chord 0 9.999999999999998
+value formula holds 0 1.0
+end
+case longest_side
+why No side is longer than 3 mm.
+param r 10
+param d 1
+param longest 3
+param at 0 0 0
+kind numbers
+cannot openscad OpenSCAD takes no distance and measures nothing
+value opencascade holds 0 1.0
+value formula holds 0 1.0
+end
+case longest_and_distance
+why The longest side and the distance both count.
+param r 10
+param d 0.005
+param longest 5
+param at 0 0 0
+kind numbers
+cannot openscad OpenSCAD takes no distance and measures nothing
+value opencascade holds 0 1.0
+value formula holds 0 1.0
+end
+case no_distance
+why A distance of nothing cannot be held.
+param r 5
+param d 0
+param angle 20
+param at 0 0 0
+kind refused
+refused BRepMesh: BRepMesh_IncrementalMesh::initParameters : invalid parameter value
+end
+case negative_distance
+why A negative distance means nothing.
+param r 5
+param d -0.1
+param angle 20
+param at 0 0 0
+kind refused
+refused BRepMesh: BRepMesh_IncrementalMesh::initParameters : invalid parameter value
+end
+case no_angle
+why An angle of nothing cannot be held.
+param r 5
+param d 0.1
+param angle 0
+param at 0 0 0
+kind refused
+refused BRepMesh: BRepMesh_IncrementalMesh::initParameters : invalid parameter value
+end

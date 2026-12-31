@@ -26,7 +26,7 @@
 //! within 0.00001 mm.
 //!
 //! `joints` finds what belongs together where outlines have different numbers of corners, where the caller joins corners
-//! by hand, and where a loft ends in an edge. `ends` and `fields` give the skin a direction or a curvature at its ends.
+//! by hand, and where a loft ends in an edge. `start` says where it begins on outlines without corners. `ends` and `fields` give the skin a direction or a curvature at its ends.
 //! A straight loft has a row of faces between each two outlines (`bands`). `wall` puts facets on the faces, and
 //! `crossing` looks whether the skin crosses itself; its page says what is passed over.
 //!
@@ -46,13 +46,16 @@ mod crossing;
 pub(crate) mod curves;
 mod ends;
 mod fields;
+pub(crate) mod grid;
 mod guide;
 mod joints;
+pub(crate) mod long;
 mod matching;
 pub(crate) mod motion;
 mod pins;
 mod rails;
 pub(crate) mod ring;
+mod start;
 pub(crate) mod surface;
 mod walk;
 mod wall;

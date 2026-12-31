@@ -5,6 +5,7 @@
 
 use super::into;
 use crate::Axis;
+use crate::checks::near as within;
 use body::{Shapes, Topology};
 use geom::{Curve, Frame, Surface};
 use num::{Error, Result, Vec3};
@@ -103,6 +104,9 @@ pub fn on_edge(shapes: &Shapes, topology: &Topology, face: u32, edge: u32, share
 /// towards the axis.
 pub fn on_face(shapes: &Shapes, topology: &Topology, face: u32, near: Vec3) -> Result<Axis> {
     let (known, surface) = face_of(shapes, topology, face)?;
+    if !within(near) {
+        return Err(Error::argument("a hole needs a point with numbers below 1e9 mm"));
+    }
     let foot = surface.nearest(near);
     let (origin, normal) = surface.point_and_normal(foot.u, foot.v);
     let normal = normal.ok_or_else(|| Error::refused("the face has no direction at that place"))?;

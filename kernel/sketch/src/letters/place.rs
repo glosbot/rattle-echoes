@@ -7,6 +7,7 @@ use super::line::{Line, Paragraph, Setter, leaning, letter};
 use super::style::{Level, Side, Size, Style, TextAlong, TextPoint};
 use super::{Band, Contour, Font, Outline, Piece, Spot, areas, areas_in, lines, track};
 use crate::Area;
+use crate::plane::{REACH, TOUCH};
 use geom::Segment;
 use num::{Error, Fault, Result, Vec2};
 
@@ -170,7 +171,7 @@ pub fn spots_in(text: &Text, style: &Style, font: &impl Font) -> Result<Vec<(u16
 }
 
 fn drawn<F: Font>(text: &Text, set: &Setter<F>) -> Result<Drawn> {
-    if !(text.height > 0.0 && text.height.is_finite() && text.spacing.is_finite()) {
+    if !(text.height >= TOUCH && text.height <= REACH && text.spacing.abs() <= REACH) {
         return Err(Error::refused(format!(
             "a text cannot have the height {} mm and the spacing {} %",
             text.height, text.spacing

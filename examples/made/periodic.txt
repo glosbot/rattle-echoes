@@ -82,7 +82,29 @@ OK    periodic_composite | Common faces of the pulled cell | result surface, 0.0
 OK    periodic_composite | Common face of the lifted fibre | result surface, 0.000000 mm3, 678.584013 mm2, 1 faces, 2 edges
 NOTE  periodic_composite | Common faces 29.000000 , expected 29.000000
 NOTE  periodic_composite | Area of all common faces 14875.008158 mm², expected 14875.008158
+OK    periodic_concrete | Stones, still whole | before solid, 348.557611 mm3, 335.019441 mm2, 3 faces, 0 edges
+OK    periodic_concrete | Cement, one cell | result solid, 1379.442389 mm3, 1008.889688 mm2, 14 faces, 28 edges
+OK    periodic_concrete | Stones, one cell | result solid, 348.557611 mm3, 525.149193 mm2, 20 faces, 16 edges
+OK    periodic_concrete | Where stones go on | result surface, 0.000000 mm3, 190.083944 mm2, 12 faces, 20 edges
+OK    periodic_concrete | Cement | result solid, 11035.539116 mm3, 5375.636514 mm2, 48 faces, 60 edges
+OK    periodic_concrete | Stones | result solid, 2788.460884 mm3, 3440.674535 mm2, 82 faces, 48 edges
+NOTE  periodic_concrete | Stone in the cell 348.557611 mm³, expected 348.557611
+NOTE  periodic_concrete | Cement and stones 1728.000000 mm³, expected 1728.000000
+NOTE  periodic_concrete | Stone in the sides, against its twins 95.064876 mm², expected 95.064876
+NOTE  periodic_concrete | All stones 2788.460884 mm³, expected 2788.460884
+OK    periodic_trivet | One ring | before solid, 3958.406744 mm3, 3769.911184 mm2, 4 faces, 4 edges
+OK    periodic_trivet | Cell | result solid, 2974.162062 mm3, 2802.398630 mm2, 50 faces, 132 edges
+OK    periodic_trivet | Copy 1 | result solid, 2974.162062 mm3, 2802.398630 mm2, 50 faces, 132 edges
+OK    periodic_trivet | Copy 2 | result solid, 2974.162062 mm3, 2802.398630 mm2, 50 faces, 132 edges
+OK    periodic_trivet | Copy 3 | result solid, 2974.162062 mm3, 2802.398630 mm2, 50 faces, 132 edges
+OK    periodic_trivet | Copy 4 | result solid, 2974.162062 mm3, 2802.398630 mm2, 50 faces, 132 edges
+OK    periodic_trivet | All cells | before solid, 297416.206161 mm3, 246679.632803 mm2, 1526 faces, 4560 edges
+OK    periodic_trivet | Trivet | result solid, 85000.740850 mm3, 64119.936113 mm2, 339 faces, 1010 edges
+NOTE  periodic_trivet | Volume of all cells 297416.206161 mm³, expected 297416.206161
+NOTE  periodic_trivet | Part of the trivet that is open 0.396059 
 EQUAL   periodic_brick_wall | 18 solids, 179200.000000 mm3, 53600.000000 mm2
 EQUAL   periodic_composite | 24 solids, 112687.008158 mm3, 49624.352369 mm2
+EQUAL   periodic_concrete | 52 solids, 15551.992200 mm3, 10350.348861 mm2
 EQUAL   periodic_foam | 13 solids, 52000.000000 mm3, 17409.996299 mm2
 EQUAL   periodic_honeycomb | 14 solids, 27068.949166 mm3, 42998.183794 mm2
+EQUAL   periodic_trivet | 16 solids, 99871.551158 mm3, 78131.929263 mm2

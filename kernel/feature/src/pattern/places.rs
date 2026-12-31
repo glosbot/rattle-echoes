@@ -47,7 +47,11 @@ pub fn screw(axis: &Axis, count: u32, angle: f64, rise: f64, symmetric: bool) ->
         let turned = turn(axis, angle * k as f64)?;
         Ok(turned.then(&shift(axis.direction * (rise * k as f64))))
     };
-    original_first(steps(count, symmetric)?.map(place).collect::<Result<_>>()?)
+    let places: Vec<Matrix> = steps(count, symmetric)?.map(place).collect::<Result<_>>()?;
+    if !places.iter().all(|place| finite(place.origin)) {
+        return Err(Error::argument(format!("a staircase with the rise {rise} goes beyond all numbers")));
+    }
+    original_first(places)
 }
 
 /// One copy on each point, all in the same direction. `from` is the point of the original; when it is among the points
@@ -89,6 +93,8 @@ pub fn onto_frames(from: &Frame, frames: &[Frame]) -> Result<Vec<Matrix>> {
 /// `combined(row, circle)`. Copies that fall on each other are refused.
 pub fn combined(first: &[Matrix], second: &[Matrix]) -> Result<Vec<Matrix>> {
     not_too_many(first.len().saturating_mul(second.len()))?;
+    begins_with_original(first)?;
+    begins_with_original(second)?;
     let all: Vec<Matrix> = first.iter().flat_map(|a| second.iter().map(move |b| b.then(a))).collect();
     // The images of three points settle a place; those of one point sort out most pairs.
     let same = |a: &Matrix, b: &Matrix| {

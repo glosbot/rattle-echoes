@@ -3,6 +3,7 @@
 
 //! One body cut into several.
 
+use crate::checks::finite;
 use crate::outline::SAME;
 use crate::surface::{self, Cutter, Lies};
 use body::partition::{self, split_extended};
@@ -33,6 +34,12 @@ pub enum Knife<'a> {
 pub fn split(shapes: &mut Shapes, body: &Body, knife: Knife) -> Result<Vec<Body>> {
     if body.mesh.triangles.is_empty() {
         return Err(Error::refused("split: there is no body"));
+    }
+    if let Knife::Plane(plane) = knife {
+        let fits = finite(plane.origin) && (plane.z.length() - 1.0).abs() < 1e-9;
+        if !fits {
+            return Err(Error::argument("split: a knife plane needs a place and a normal of length 1"));
+        }
     }
     if !body.solid {
         return split_sheet(shapes, body, knife);

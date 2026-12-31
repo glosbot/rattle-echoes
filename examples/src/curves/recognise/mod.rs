@@ -3,6 +3,8 @@
 
 //! Recognise simple shapes.
 
+mod ball_stud;
+mod gasket_file;
 mod milling;
 mod pipeline;
 mod tapers;
@@ -12,9 +14,11 @@ use echoes_kernel::surface::Surface;
 
 pub(super) const ABOUT: &str = "Tells whether two descriptions mean one and the same surface: another starting point, \
                                 the other direction or the other side of a cone's tip make no difference, a shift, a \
-                                tilt or another size of more than 0.000001 mm does.";
+                                tilt or another size of more than 0.000001 mm does. And finds the line, circle, \
+                                ellipse, plane, cylinder, cone, ball or ring that a spline is.";
 
-pub(super) const EXAMPLES: &[Example] = &[pipeline::EXAMPLE, milling::EXAMPLE, tapers::EXAMPLE];
+pub(super) const EXAMPLES: &[Example] =
+    &[pipeline::EXAMPLE, milling::EXAMPLE, tapers::EXAMPLE, gasket_file::EXAMPLE, ball_stud::EXAMPLE];
 
 /// The colours of the groups, in the order in which they are found.
 const COLOURS: [Look; 5] = [Look::Blue, Look::Green, Look::Yellow, Look::Red, Look::White];

@@ -11,14 +11,17 @@
 //!   directions. What stands on both sides of that plane is the same only for an outline that keeps its size.
 //! - Rounded: the outer half of the outline turns around the corner, and on the inner side the runs meet or are cut as above.
 
+use super::crossing::apart;
+use super::glue::{glued, placed};
 use super::legs::{Leg, Motion};
+use super::local::{self, Reach, Row, Skin};
 use super::net::{self, Plan};
 use super::thread::{Thread, border, is_good};
 use crate::checks::missing;
 use crate::outline::SAME;
 use crate::{Axis, Extrude, Revolve, extrude, revolve};
 use area2d::common;
-use body::{Body, Shapes, cut, intersect, join, pieces};
+use body::{Body, Shapes, cut, intersect, join, many, pieces};
 use geom::{Curve, Frame, Segment};
 use num::{Error, Matrix, Result, Vec3};
 use sketch::Border;
@@ -38,6 +41,22 @@ pub(super) struct Bend {
     pub rounded: bool,
 }
 
+/// The pieces of the path between two corners.
+struct Run {
+    pieces: Vec<usize>,
+    /// The corners at its ends.
+    bends: [Option<usize>; 2],
+    /// Those in which it is cut half way.
+    cuts: [Option<usize>; 2],
+}
+
+/// What one ring leaves behind, in parts.
+struct Ring {
+    bodies: Vec<Body>,
+    /// The tips among them: the corner in which one stands, and its number.
+    tips: Vec<(usize, usize)>,
+}
+
 pub(super) struct Runs<'a> {
     pub motion: &'a Motion<'a>,
     pub threads: &'a [Vec<Thread>],
@@ -48,27 +67,85 @@ pub(super) struct Runs<'a> {
     pub reach: f64,
 }
 
+/// In so many ways the parts of a corner are joined.
+const ORDERS: usize = 6;
+
 /// What the outer border leaves behind without what the inner ones do.
-pub(super) fn body(shapes: &mut Shapes, runs: &Runs) -> Result<Body> {
-    let bodies = (0..runs.threads.len()).map(|ring| runs.solid(shapes, ring)).collect::<Result<Vec<Body>>>()?;
+///
+/// The wedge that stands in a corner thins out to nothing along a line. There the boolean operation can break off or
+/// leave a crumb. In another order it meets other triangles, and the body is the same. What it made is looked at before
+/// it counts, so what no order can do is refused with the reason of the first one.
+pub(super) fn body(shapes: &mut Shapes, runs: &Runs, may_touch: bool) -> Result<Body> {
+    let mut first = None;
+    // First only the parts beside the corners. What does not fit together afterwards is made as a whole
+    for is_local in [true, false] {
+        let (mut rings, mut skins) = (Vec::new(), Vec::new());
+        for ring in 0..runs.threads.len() {
+            let (parts, aside) = runs.solid(shapes, ring, is_local)?;
+            rings.push(parts);
+            skins.extend(aside.into_iter().map(|skin| (skin, ring > 0)));
+        }
+        for order in 0..ORDERS {
+            match in_order(shapes, runs, &rings, &skins, may_touch, order) {
+                Ok(Some(body)) => return Ok(body),
+                Ok(None) => break,
+                Err(why) => first = first.or(Some(why)),
+            }
+        }
+    }
+    Err(first.unwrap_or_else(|| Error::broken("a sweep whose parts do not fit together")))
+}
+
+/// `None` when the parts beside the corners do not go on in the skins that were set aside.
+fn in_order(
+    shapes: &Shapes,
+    runs: &Runs,
+    rings: &[Ring],
+    skins: &[(Skin, bool)],
+    may_touch: bool,
+    order: usize,
+) -> Result<Option<Body>> {
+    let joined = many::pieces(rings.len(), 1, |range| together(shapes, runs, &rings[range.start], order));
+    let bodies = joined.into_iter().collect::<Result<Vec<Body>>>()?;
     let (outer, holes) = bodies.split_first().ok_or_else(|| Error::broken("a sweep without an outline"))?;
-    let body = if holes.is_empty() { outer.clone() } else { cut(shapes, outer, &holes.iter().collect::<Vec<_>>())? };
+    let near = if holes.is_empty() { outer.clone() } else { cut(shapes, outer, &holes.iter().collect::<Vec<_>>())? };
+    apart(shapes, &near, may_touch)?;
+    let made = if skins.is_empty() { Some(near) } else { local::whole(near, skins, rings.len())? };
+    let Some(body) = made else { return Ok(None) };
     match pieces(&body)?.len() {
-        1 => Ok(body),
+        1 => Ok(Some(body)),
         _ => Err(Error::refused("a piece of the path is too short for the outline between its corners")),
     }
 }
 
+/// All parts as one body, glued or joined at once or, from the first order on, one behind the other.
+fn together(shapes: &Shapes, runs: &Runs, ring: &Ring, order: usize) -> Result<Body> {
+    let mut all: Vec<&Body> = ring.bodies.iter().collect();
+    if order == 0 {
+        if let Some(body) = runs.glued(shapes, ring) {
+            return Ok(body);
+        }
+        return join(shapes, &all);
+    }
+    if order >= ORDERS / 2 {
+        all.reverse();
+    }
+    let count = all.len();
+    all.rotate_left(order % count);
+    all[1..].iter().try_fold(all[0].clone(), |made, next| join(shapes, &[&made, next]))
+}
+
 impl Runs<'_> {
-    /// What one ring leaves behind.
-    fn solid(&self, shapes: &mut Shapes, ring: usize) -> Result<Body> {
+    /// The parts of what one ring leaves behind. With `is_local` the skin of long runs is set aside where no corner is near.
+    fn solid(&self, shapes: &mut Shapes, ring: usize, is_local: bool) -> Result<(Ring, Vec<Skin>)> {
         let threads = &self.threads[ring..=ring];
         let count = self.legs.len();
         let mut meets = Vec::new();
         for bend in self.bends {
             meets.push(!self.motion.is_turning() && self.reaches_around(&threads[0], bend)?);
         }
-        let mut bodies = Vec::new();
+        let (mut bodies, mut tips) = (Vec::new(), Vec::new());
+        let mut skins = Vec::new();
         for (i, bend) in self.bends.iter().enumerate() {
             // From this corner to the next one
             let last = i + 1 == self.bends.len();
@@ -81,32 +158,91 @@ impl Runs<'_> {
                 count
             };
             let open = |bend: Option<usize>| bend.filter(|&bend| !meets[bend]);
+            let mut add = |run: Run| -> Result<()> {
+                let (near, aside) = self.run(shapes, threads, run, is_local)?;
+                bodies.extend(near);
+                skins.extend(aside);
+                Ok(())
+            };
             if i == 0 && !self.closed {
-                bodies.push(self.run(shapes, threads, (0..bend.behind).collect(), [None, open(Some(0))])?);
+                let pieces = (0..bend.behind).collect();
+                add(Run { pieces, bends: [None, Some(0)], cuts: [None, open(Some(0))] })?;
             }
             let pieces = (bend.behind..to).map(|k| k % count).collect();
-            bodies.push(self.run(shapes, threads, pieces, [open(Some(i)), open(next)])?);
+            add(Run { pieces, bends: [Some(i), next], cuts: [open(Some(i)), open(next)] })?;
             if bend.rounded {
                 bodies.push(self.turned(shapes, &threads[0], bend)?);
             } else if meets[i] {
+                tips.push((i, bodies.len()));
                 bodies.push(self.tip(shapes, threads, bend)?);
             }
         }
-        join(shapes, &bodies.iter().collect::<Vec<_>>())
+        Ok((Ring { bodies, tips }, skins))
+    }
+
+    /// The runs joined, and the tips set between them. None where that is not all there is to do, as where the path comes
+    /// back to one of its corners. An outline that grows has true faces a few thousandths of a millimetre wide between a
+    /// tip and the runs, which must not close.
+    fn glued(&self, shapes: &Shapes, ring: &Ring) -> Option<Body> {
+        let tips: Vec<(&Bend, usize)> = ring.tips.iter().map(|&(bend, i)| (&self.bends[bend], i)).collect();
+        let keeps = |(bend, _): &(&Bend, usize)| self.legs[self.before(bend)].rigid && self.legs[bend.behind].rigid;
+        if tips.is_empty() || !tips.iter().all(keeps) {
+            return None;
+        }
+        let mut bodies = ring.bodies.clone();
+        self.agree(&mut bodies);
+        let others = bodies.iter().enumerate().filter(|(i, _)| tips.iter().all(|tip| tip.1 != *i));
+        let mut body = join(shapes, &others.map(|(_, body)| body).collect::<Vec<_>>()).ok()?;
+        for (bend, i) in &tips {
+            let reach = self.size(bend, 0).ok()?.max(self.size(bend, 1).ok()?);
+            let sides = bend.ways.map(|way| (bend.point, way));
+            body.mesh = glued(shapes, &body.mesh, &bodies[*i].mesh, &sides, reach)?;
+        }
+        let corners: Vec<Vec3> = tips.iter().map(|(bend, _)| bend.point).collect();
+        placed(shapes, &mut body.mesh, |p| corners.iter().any(|c| (p - *c).length() <= 4.0 * self.reach));
+        body.mesh.check().ok()?;
+        apart(shapes, &body, false).ok()?;
+        Some(body)
+    }
+
+    /// Where two pieces end in one corner, their points are the same but for less than `SAME`, because the one was
+    /// carried along the path and the other set straight there. They become the same: otherwise slivers of nothing stay between
+    /// the pieces, or they cannot be joined at all.
+    fn agree(&self, bodies: &mut [Body]) {
+        for bend in self.bends {
+            for way in bend.ways {
+                let mut known: Vec<Vec3> = Vec::new();
+                for body in bodies.iter_mut() {
+                    let mut own = Vec::new();
+                    for point in &mut body.mesh.points {
+                        let from = *point - bend.point;
+                        if from.dot(way).abs() > SAME || from.length() > 2.0 * self.reach + SAME {
+                            continue;
+                        }
+                        match known.iter().find(|known| (**known - *point).length() <= SAME) {
+                            Some(known) => *point = *known,
+                            None => own.push(*point),
+                        }
+                    }
+                    known.extend(own);
+                }
+            }
+        }
     }
 
     fn before(&self, bend: &Bend) -> usize {
         (bend.behind + self.legs.len() - 1) % self.legs.len()
     }
 
-    /// The pieces between two corners. `cuts` are the corners in which the run is cut half way.
+    /// The bodies of the pieces between two corners, and the skin between them that is set aside.
     fn run(
         &self,
         shapes: &mut Shapes,
         threads: &[Vec<Thread>],
-        pieces: Vec<usize>,
-        cuts: [Option<usize>; 2],
-    ) -> Result<Body> {
+        run: Run,
+        is_local: bool,
+    ) -> Result<(Vec<Body>, Option<Skin>)> {
+        let Run { pieces, bends, cuts } = run;
         let mut legs: Vec<Leg> = pieces.iter().map(|&k| self.legs[k].clone()).collect();
         let mut smooth: Vec<bool> = pieces.iter().enumerate().map(|(i, &k)| i > 0 && self.smooth[k]).collect();
         let ends = [pieces[0], pieces[pieces.len() - 1]];
@@ -135,7 +271,29 @@ impl Runs<'_> {
                 smooth.push(true);
             }
         }
-        let mut body = plain(shapes, threads, legs, smooth)?;
+        let (body, rows) = plain(shapes, threads, legs.clone(), smooth)?;
+        let mut reaches = [None; 2];
+        for (reach, bend) in reaches.iter_mut().zip(bends) {
+            let Some(bend) = bend.map(|bend| &self.bends[bend]) else { continue };
+            // In the corner both runs end within `far`, and a cross section farther away than that and its own size does
+            // not reach it. A little more leaves room for a path that bends
+            let size = self.size(bend, 0)?.max(self.size(bend, 1)?);
+            *reach = Some(Reach { corner: bend.point, far: 1.1 * (self.far(bend)? + size) });
+        }
+        if !is_local {
+            return Ok((vec![self.trimmed(shapes, body, cuts, more)?], None));
+        }
+        let parts = local::divided(shapes, body, &rows, &legs, reaches)?;
+        let mut near = Vec::new();
+        for (body, ends) in parts.near {
+            let own = [0, 1].map(|end| cuts[end].filter(|_| ends[end]));
+            near.push(self.trimmed(shapes, body, own, more)?);
+        }
+        Ok((near, parts.far))
+    }
+
+    /// The body of a run, or of a part of it, cut half way in its corners. The run went on by `more` there.
+    fn trimmed(&self, shapes: &mut Shapes, mut body: Body, cuts: [Option<usize>; 2], more: [f64; 2]) -> Result<Body> {
         for (end, bend) in cuts.iter().enumerate() {
             let Some(bend) = bend.map(|bend| &self.bends[bend]) else { continue };
             let knife = self.beyond_the_middle(shapes, bend, end == 0)?;
@@ -221,7 +379,7 @@ impl Runs<'_> {
                 let more = self.motion.slope() * if end { far } else { -far };
                 match self.motion.beyond(k, end, far, self.reach)? {
                     Some(leg) if is_good(&threads[0], by + more) => {
-                        ends.push(plain(shapes, threads, vec![leg], vec![false])?)
+                        ends.push(plain(shapes, threads, vec![leg], vec![false])?.0)
                     }
                     _ => {
                         return Err(Error::refused("an outline that grows this fast does not meet itself in a corner"));
@@ -319,8 +477,8 @@ fn rectangle([low, high]: [f64; 2], side: f64) -> Border {
     (0..4).map(line).collect()
 }
 
-/// A run without corners.
-fn plain(shapes: &mut Shapes, threads: &[Vec<Thread>], legs: Vec<Leg>, smooth: Vec<bool>) -> Result<Body> {
+/// A run without corners, and where its triangles stand.
+fn plain(shapes: &mut Shapes, threads: &[Vec<Thread>], legs: Vec<Leg>, smooth: Vec<bool>) -> Result<(Body, Vec<Row>)> {
     let plan = Plan {
         threads,
         rings_closed: vec![true],
@@ -331,5 +489,5 @@ fn plain(shapes: &mut Shapes, threads: &[Vec<Thread>], legs: Vec<Leg>, smooth: V
         solid: true,
         round: false,
     };
-    net::body(shapes, plan)?.ok_or_else(|| Error::broken("a sweep without corners that does not meet itself"))
+    net::body_in_rows(shapes, plan)?.ok_or_else(|| Error::broken("a sweep without corners that does not meet itself"))
 }

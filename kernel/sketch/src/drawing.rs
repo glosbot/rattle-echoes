@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 
 use crate::area::Border;
-use crate::plane::{TOUCH, line};
+use crate::plane::{REACH, TOUCH, line, near};
 use crate::solver::Entity;
 use geom::{Frame, Segment, Spline};
 use num::{Error, Result, Vec3};
@@ -12,6 +12,10 @@ use std::sync::Arc;
 /// An arc or a piece of an ellipse whose ends are closer than this, in millimetres, is the whole curve. Far below what
 /// anybody draws, and above what is lost when the same place is worked out twice.
 const SAME: f64 = 1e-9;
+
+/// The longer radius of an ellipse is at most this many times the shorter one. A thinner one is a line that is walked
+/// twice, and looking for the areas in it takes longer than anybody waits.
+pub(crate) const THIN: f64 = 1e6;
 
 /// What is drawn on one sketch, in the sketch's own coordinates and in millimetres: x and y in its plane, z off it. A
 /// sketch in space has points off the plane; curves that lie in one plane there border areas in it.
@@ -180,11 +184,17 @@ impl Drawing {
     /// circles and ellipses run counter-clockwise from their x axis and from their longer axis.
     ///
     /// Refused: a line or a curve without a size, an arc whose ends are not equally far from its centre, a spline with
-    /// too few points. A number of a point or a curve that does not exist is a broken drawing.
+    /// too few points, a spline of a degree above 25 or with knots that do not fit, a number that is none, anything
+    /// farther than 1e9 mm from the origin, and an ellipse whose radii differ more than a million times. A number of a
+    /// point or a curve that does not exist is a broken drawing.
     pub fn segment(&self, curve: u32) -> Result<Segment> {
         let Some(drawn) = self.curves.get(curve as usize) else {
             return Err(Error::broken(format!("the sketch has no curve {curve}")));
         };
+        sound(curve, self.shape_of(curve, drawn)?)
+    }
+
+    fn shape_of(&self, curve: u32, drawn: &Curve) -> Result<Segment> {
         match &drawn.kind {
             CurveKind::Line { start, end } => line(self.at(*start)?, self.at(*end)?),
             CurveKind::Circle { centre, radius } => {
@@ -231,6 +241,32 @@ impl Drawing {
             }
             CurveKind::Gone => Err(Error::refused(format!("curve {curve} was erased"))),
         }
+    }
+}
+
+/// The curve, when every number in it is one and nothing lies beyond [`REACH`].
+pub(crate) fn sound(curve: u32, segment: Segment) -> Result<Segment> {
+    let size = |r: f64| r > 0.0 && r <= REACH;
+    let fits = match &segment.curve {
+        geom::Curve::Line { origin, direction } => near(*origin) && near(*direction),
+        geom::Curve::Circle { frame, radius } => near(frame.origin) && size(*radius),
+        geom::Curve::Ellipse { frame, major, minor } => {
+            if size(*major) && size(*minor) && major.max(*minor) > THIN * major.min(*minor) {
+                return Err(Error::refused(format!(
+                    "curve {curve} is an ellipse of {major} by {minor} mm, thinner than 1 to a million"
+                )));
+            }
+            near(frame.origin) && size(*major) && size(*minor)
+        }
+        geom::Curve::Spline(spline) => {
+            spline.check().map_err(|wrong| Error::refused(format!("curve {curve}: {wrong}")))?;
+            spline.points.iter().all(|&p| near(p))
+        }
+    };
+    if fits && segment.start.abs() <= REACH && segment.end.abs() <= REACH {
+        Ok(segment)
+    } else {
+        Err(Error::refused(format!("curve {curve} has a number that is none, or reaches beyond {REACH:e} mm")))
     }
 }
 

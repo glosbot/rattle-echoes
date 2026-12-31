@@ -6,7 +6,7 @@
 use super::parts::{Part, part, tip, walks};
 use super::stitch::{joined, place};
 use super::trim::CLOSE;
-use crate::checks::{finite, missing};
+use crate::checks::{finite, known, missing};
 use body::faces::Piece;
 use body::measure::Patch;
 use body::{Body, Mesh, Shapes, Topology};
@@ -35,6 +35,7 @@ pub enum Untrim<'a> {
 ///
 /// Refused: a solid, a border that another face shares, holes in a face that has none.
 pub fn untrim(shapes: &mut Shapes, sheet: &Body, topology: &Topology, face: u32, what: &Untrim) -> Result<Body> {
+    known(shapes, Some(sheet), Some(topology))?;
     if sheet.solid {
         return Err(Error::refused("untrim: the faces of a solid have no free borders"));
     }

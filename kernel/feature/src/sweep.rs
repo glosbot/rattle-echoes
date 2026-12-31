@@ -1,11 +1,13 @@
 // SPDX-FileCopyrightText: The RattleEchoes authors
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 
-mod crossing;
+pub(crate) mod crossing;
 mod fit;
 mod frames;
+mod glue;
 mod joined;
 mod legs;
+mod local;
 mod meet;
 mod net;
 mod rail;
@@ -23,6 +25,7 @@ use net::{Corner, Plan};
 use road::{Road, Stretch};
 use thread::{Thread, threads};
 
+use crate::checks::drawn;
 use crate::checks::missing;
 use crate::outline::SAME;
 use crate::skin::motion::STRAIGHT;
@@ -76,18 +79,21 @@ pub fn sweep_by(shapes: &mut Shapes, step: &Sweep, ways: &Ways) -> Result<Body> 
     if step.keeps_direction && step.twist != 0.0 {
         return Err(Error::refused("an outline that keeps its direction cannot turn around the path"));
     }
+    if !drawn(&step.place, step.borders) {
+        return Err(Error::argument("a sweep needs an outline and a plane with numbers below 1e9 mm"));
+    }
     let outline = Outline::new(&step.place, step.borders, step.solid)?;
     if outline.rings.is_empty() {
         return Err(Error::refused("a sweep needs an outline"));
     }
-    let body = built(shapes, &outline, step, ways)?;
     // An outline whose parts touch in a point makes walls that touch all along the path, and nothing is wrong with that
     let touching = step.solid && area2d::check_lines(step.borders).is_err();
+    let body = built(shapes, &outline, step, ways, touching)?;
     crossing::apart(shapes, &body, touching)?;
     Ok(body)
 }
 
-fn built(shapes: &mut Shapes, outline: &Outline, step: &Sweep, ways: &Ways) -> Result<Body> {
+fn built(shapes: &mut Shapes, outline: &Outline, step: &Sweep, ways: &Ways, touching: bool) -> Result<Body> {
     if *ways == Ways::default() {
         // The simple way, which knows neither corners beside curves nor any way to stand but the first two
         match carried(shapes, outline, step) {
@@ -95,7 +101,7 @@ fn built(shapes: &mut Shapes, outline: &Outline, step: &Sweep, ways: &Ways) -> R
             result => return result,
         }
     }
-    planned(shapes, outline, step, ways)
+    planned(shapes, outline, step, ways, touching)
 }
 
 /// The greatest distance of the outline from the origin of its plane.
@@ -136,7 +142,7 @@ fn halfway(road: &Road, place: &Frame) -> Result<Option<(Vec<Segment>, Frame)>> 
     Ok(Some((path, Frame { origin, ..there })))
 }
 
-fn planned(shapes: &mut Shapes, outline: &Outline, step: &Sweep, ways: &Ways) -> Result<Body> {
+fn planned(shapes: &mut Shapes, outline: &Outline, step: &Sweep, ways: &Ways, touching: bool) -> Result<Body> {
     let road = Road::new(step.path, &step.place, [ways.behind, ways.ahead])?;
     let (stands, turns) = (road.stands(), step.twist != 0.0 || step.scale != 1.0 || ways.taper != 0.0);
     if stands > SAME && turns {
@@ -177,7 +183,7 @@ fn planned(shapes: &mut Shapes, outline: &Outline, step: &Sweep, ways: &Ways) ->
             && let Some((path, place)) = halfway(&road, &step.place)?
         {
             let outline = Outline::new(&place, step.borders, step.solid)?;
-            return planned(shapes, &outline, &Sweep { place, path: &path, ..*step }, ways);
+            return planned(shapes, &outline, &Sweep { place, path: &path, ..*step }, ways, touching);
         }
     }
     let legs = (0..count).map(|k| motion.leg(k, reach)).collect::<Result<Vec<Leg>>>()?;
@@ -250,5 +256,5 @@ fn planned(shapes: &mut Shapes, outline: &Outline, step: &Sweep, ways: &Ways) ->
         closed: road.closed,
         reach,
     };
-    joined::body(shapes, &runs)
+    joined::body(shapes, &runs, touching)
 }

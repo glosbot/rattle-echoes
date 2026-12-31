@@ -1,0 +1,777 @@
+# Written by judges/judge.py on 2026-12-30. Do not change it by hand.
+operation helpers_face
+about Rules and sizes from a flat sketch to a face: a point or a line on it, a line parallel or square to it, a distance.
+judge opencascade 7.8.1.1.post1
+judge openscad 2021.01
+case point_on_upright
+why A point on a plane that stands upright on the sketch.
+param what point
+param rule on
+param wish 0.0
+param origin 0.0 0.0 0.0
+param normal 0.0 0.0 1.0
+param right 1.0 0.0 0.0
+param face plane
+param at 15.0 0.0 0.0
+param way 0.8 0.6 6.123233995736766e-17
+param side 0.6 -0.8000000000000002 -8.16431199431569e-17
+param radius 0.0
+param slope 0.0
+param start 3.0 4.0
+param rail 3.0 4.0 1.0 0.25
+kind numbers
+cannot openscad OpenSCAD has no sketches and measures no distance
+value opencascade x1 0 10.578947368421051
+value opencascade y1 0 5.894736842105263
+value opencascade z1 0 0.0
+value opencascade d1 0 1.9860273225978185e-15
+value formula x1 0 10.578947368421055
+value formula y1 0 5.894736842105264
+value formula z1 0 0.0
+value formula d1 0 0.0
+end
+case point_on_60
+why A point on a plane at 60 degrees, on a sketch aslant.
+param what point
+param rule on
+param wish 0.0
+param origin 30.0 -20.0 10.0
+param normal 1.0 2.0 2.0
+param right 2.0 1.0 -2.0
+param face plane
+param at 40.0 -15.0 0.0
+param way 0.2821367205045919 0.9106836025229591 -0.30175196277525496
+param side 0.6534321339919155 -0.4127063403143791 -0.6345864188044708
+param radius 0.0
+param slope 0.0
+param start 3.0 4.0
+param rail 3.0 4.0 1.0 0.25
+kind numbers
+cannot openscad OpenSCAD has no sketches and measures no distance
+value opencascade x1 0 33.12280701754387
+value opencascade y1 0 -12.543859649122817
+value opencascade z1 0 0.9824561403508616
+value opencascade d1 0 1.8610729195778454e-15
+value formula x1 0 33.12280701754388
+value formula y1 0 -12.543859649122815
+value formula z1 0 0.9824561403508598
+value formula d1 0 0.0
+end
+case point_on_30
+why A point on a plane at 30 degrees.
+param what point
+param rule on
+param wish 0.0
+param origin 30.0 -20.0 10.0
+param normal 1.0 2.0 2.0
+param right 2.0 1.0 -2.0
+param face plane
+param at 40.0 -15.0 0.0
+param way 0.3553418012614795 0.910683602522959 0.21068360252295915
+param side 0.5723090910854332 -0.03375842510349236 -0.819342829953065
+param radius 0.0
+param slope 0.0
+param start 3.0 4.0
+param rail 3.0 4.0 1.0 0.25
+kind numbers
+cannot openscad OpenSCAD has no sketches and measures no distance
+value opencascade x1 0 33.12280701754388
+value opencascade y1 0 -12.543859649122812
+value opencascade z1 0 0.9824561403508518
+value opencascade d1 0 3.614624287906422e-15
+value formula x1 0 33.122807017543884
+value formula y1 0 -12.543859649122808
+value formula z1 0 0.9824561403508474
+value formula d1 0 0.0
+end
+case point_on_5
+why A point on a plane at only 5 degrees to the sketch.
+param what point
+param rule on
+param wish 0.0
+param origin 30.0 -20.0 10.0
+param normal 1.0 2.0 2.0
+param right 2.0 1.0 -2.0
+param face plane
+param at 40.0 -15.0 0.0
+param way 0.3436856650636029 0.722233627226269 0.6002155873795476
+param side 0.6442712997412503 0.28366625127629713 -0.7102449930950393
+param radius 0.0
+param slope 0.0
+param start 3.0 4.0
+param rail 3.0 4.0 1.0 0.25
+kind numbers
+cannot openscad OpenSCAD has no sketches and measures no distance
+value opencascade x1 0 33.122807017543934
+value opencascade y1 0 -12.543859649122759
+value opencascade z1 0 0.9824561403507728
+value opencascade d1 0 2.1556631856153973e-15
+value formula x1 0 33.12280701754394
+value formula y1 0 -12.543859649122746
+value formula z1 0 0.982456140350755
+value formula d1 0 0.0
+end
+case line_on_60
+why A line on a plane at 60 degrees.
+param what line
+param rule on
+param wish 0.0
+param origin 0.0 0.0 0.0
+param normal 0.0 0.0 1.0
+param right 1.0 0.0 0.0
+param face plane
+param at 15.0 0.0 0.0
+param way 0.6928203230275509 0.5196152422706631 0.5000000000000001
+param side 0.7211102550927978 -0.49923017660270613 -0.4803844614152614
+param radius 0.0
+param slope 0.0
+param start -2.0 1.0
+param start2 5.0 9.0
+param rail -2.0 1.0 1.0 0.1
+param rail2 -2.0 12.0 1.0 -0.2
+kind numbers
+cannot openscad OpenSCAD has no sketches and measures no distance
+value opencascade x1 0 13.116279069767442
+value opencascade y1 0 2.5116279069767455
+value opencascade z1 0 0.0
+value opencascade d1 0 5.551115123125784e-16
+value opencascade x2 0 7.411764705882348
+value opencascade y2 0 10.117647058823536
+value opencascade z2 0 0.0
+value opencascade d2 0 0.0
+value formula x1 0 13.11627906976744
+value formula y1 0 2.511627906976745
+value formula z1 0 0.0
+value formula d1 0 0.0
+value formula x2 0 7.411764705882348
+value formula y2 0 10.117647058823536
+value formula z2 0 0.0
+value formula d2 0 0.0
+end
+case line_on_askew
+why A line on a plane at 120 degrees, on a sketch aslant.
+param what line
+param rule on
+param wish 0.0
+param origin 30.0 -20.0 10.0
+param normal 1.0 2.0 2.0
+param right 2.0 1.0 -2.0
+param face plane
+param at 40.0 -15.0 0.0
+param way -0.051196612828741384 0.24401693585629258 -0.9684186294419216
+param side 0.9736884416020899 0.2278062749059691 0.005926196415877938
+param radius 0.0
+param slope 0.0
+param start -2.0 1.0
+param start2 5.0 9.0
+param rail -2.0 1.0 1.0 0.1
+param rail2 -2.0 12.0 1.0 -0.2
+kind numbers
+cannot openscad OpenSCAD has no sketches and measures no distance
+value opencascade x1 0 37.069767441860414
+value opencascade y1 0 -13.953488372093005
+value opencascade z1 0 0.41860465116279677
+value opencascade d1 0 8.881784197001252e-16
+value opencascade x2 0 28.1960784313725
+value opencascade y2 0 -10.784313725490177
+value opencascade z2 0 1.686274509803929
+value opencascade d2 0 6.661338147750939e-16
+value formula x1 0 37.069767441860414
+value formula y1 0 -13.953488372093005
+value formula z1 0 0.41860465116279677
+value formula d1 0 0.0
+value formula x2 0 28.1960784313725
+value formula y2 0 -10.784313725490177
+value formula z2 0 1.686274509803929
+value formula d2 0 0.0
+end
+case line_parallel_40
+why A line parallel to a plane at 40 degrees runs along its trace.
+param what line
+param rule parallel
+param wish 0.0
+param origin 0.0 0.0 0.0
+param normal 0.0 0.0 1.0
+param right 1.0 0.0 0.0
+param face plane
+param at 15.0 0.0 0.0
+param way 0.5142300877492315 0.3856725658119236 0.7660444431189781
+param side 0.8576522703598572 -0.23124108011364905 -0.45930397996801137
+param radius 0.0
+param slope 0.0
+param start -2.0 1.0
+param start2 5.0 2.5
+param rail 5.0 2.5 0.3 1.0
+kind numbers
+cannot openscad OpenSCAD has no sketches and measures no distance
+value opencascade x1 0 -2.0
+value opencascade y1 0 1.0
+value opencascade z1 0 0.0
+value opencascade d1 0 8.356238925925012
+value opencascade x2 0 2.6785714285714297
+value opencascade y2 0 -5.23809523809524
+value opencascade z2 0 0.0
+value opencascade d2 0 8.356238925925012
+value formula x1 0 -2.0
+value formula y1 0 1.0
+value formula z1 0 0.0
+value formula x2 0 2.6785714285714297
+value formula y2 0 -5.23809523809524
+value formula z2 0 0.0
+end
+case line_parallel_askew
+why The same on a sketch aslant, to a plane at 75 degrees.
+param what line
+param rule parallel
+param wish 0.0
+param origin 30.0 -20.0 10.0
+param normal 1.0 2.0 2.0
+param right 2.0 1.0 -2.0
+param face plane
+param at 40.0 -15.0 0.0
+param way 0.21506312520604937 0.8164965809277259 -0.5357995758769697
+param side 0.7885006918386622 -0.46887744311905977 -0.39802085661945397
+param radius 0.0
+param slope 0.0
+param start -2.0 1.0
+param start2 5.0 2.5
+param rail 5.0 2.5 0.3 1.0
+kind numbers
+cannot openscad OpenSCAD has no sketches and measures no distance
+value opencascade x1 0 28.0
+value opencascade y1 0 -20.0
+value opencascade z1 0 11.0
+value opencascade d1 0 12.557035741757892
+value opencascade x2 0 35.277777777777814
+value opencascade y2 0 -22.599206349206348
+value opencascade z2 0 9.960317460317485
+value opencascade d2 0 12.557035741757897
+value formula x1 0 28.0
+value formula y1 0 -20.0
+value formula z1 0 11.0
+value formula x2 0 35.277777777777814
+value formula y2 0 -22.599206349206344
+value formula z2 0 9.960317460317484
+end
+case line_square_upright
+why A line square to a plane that stands upright.
+param what line
+param rule square
+param wish 0.0
+param origin 0.0 0.0 0.0
+param normal 0.0 0.0 1.0
+param right 1.0 0.0 0.0
+param face plane
+param at 15.0 0.0 0.0
+param way 0.8 0.6 6.123233995736766e-17
+param side 0.6 -0.8000000000000002 -8.16431199431569e-17
+param radius 0.0
+param slope 0.0
+param start -2.0 1.0
+param start2 5.0 2.5
+param rail 5.0 2.5 0.3 1.0
+kind numbers
+cannot openscad OpenSCAD has no sketches and measures no distance
+value opencascade x1 0 -2.0
+value opencascade y1 0 1.0
+value opencascade z1 0 0.0
+value opencascade d1 0 13.000000000000002
+value opencascade x2 0 6.451612903225805
+value opencascade y2 0 7.338709677419353
+value opencascade z2 0 0.0
+value opencascade d2 0 2.4354838709677447
+value formula x1 0 -2.0
+value formula y1 0 1.0
+value formula z1 0 0.0
+value formula x2 0 6.4516129032258025
+value formula y2 0 7.338709677419351
+value formula z2 0 6.468900430979967e-16
+end
+case line_square_askew
+why The same on a sketch aslant.
+param what line
+param rule square
+param wish 0.0
+param origin 30.0 -20.0 10.0
+param normal 1.0 2.0 2.0
+param right 2.0 1.0 -2.0
+param face plane
+param at 40.0 -15.0 0.0
+param way 0.1333333333333334 0.6666666666666666 -0.7333333333333333
+param side 0.9333333333333333 -0.33333333333333354 -0.1333333333333333
+param radius 0.0
+param slope 0.0
+param start -2.0 1.0
+param start2 5.0 2.5
+param rail 5.0 2.5 0.3 1.0
+kind numbers
+cannot openscad OpenSCAD has no sketches and measures no distance
+value opencascade x1 0 28.0
+value opencascade y1 0 -20.0
+value opencascade z1 0 11.0
+value opencascade d1 0 13.000000000000002
+value opencascade x2 0 29.408602150537625
+value opencascade y2 0 -12.956989247311842
+value opencascade z2 0 3.2526881720430088
+value opencascade d2 0 2.435483870967752
+value formula x1 0 28.0
+value formula y1 0 -20.0
+value formula z1 0 11.0
+value formula x2 0 29.408602150537632
+value formula y2 0 -12.956989247311842
+value formula z2 0 3.252688172043026
+end
+case distance_upright
+why A point 7 mm from an upright plane.
+param what point
+param rule distance
+param wish 7.0
+param origin 0.0 0.0 0.0
+param normal 0.0 0.0 1.0
+param right 1.0 0.0 0.0
+param face plane
+param at 15.0 0.0 0.0
+param way 0.8 0.6 6.123233995736766e-17
+param side 0.6 -0.8000000000000002 -8.16431199431569e-17
+param radius 0.0
+param slope 0.0
+param start 3.0 4.0
+param rail 3.0 4.0 1.0 0.25
+kind numbers
+cannot openscad OpenSCAD has no sketches and measures no distance
+value opencascade x1 0 3.210526315789473
+value opencascade y1 0 4.052631578947368
+value opencascade z1 0 0.0
+value opencascade d1 0 7.000000000000002
+value formula x1 0 3.210526315789475
+value formula y1 0 4.052631578947369
+value formula z1 0 0.0
+value formula d1 0 7.0
+end
+case distance_60
+why A point 7 mm from a plane at 60 degrees: in the sketch it is farther.
+param what point
+param rule distance
+param wish 7.0
+param origin 30.0 -20.0 10.0
+param normal 1.0 2.0 2.0
+param right 2.0 1.0 -2.0
+param face plane
+param at 40.0 -15.0 0.0
+param way 0.2821367205045919 0.9106836025229591 -0.30175196277525496
+param side 0.6534321339919155 -0.4127063403143791 -0.6345864188044708
+param radius 0.0
+param slope 0.0
+param start 3.0 4.0
+param rail 3.0 4.0 1.0 0.25
+kind numbers
+cannot openscad OpenSCAD has no sketches and measures no distance
+value opencascade x1 0 28.868647139304507
+value opencascade y1 0 -16.798019527362154
+value opencascade z1 0 7.363695957709905
+value opencascade d1 0 7.000000000000002
+value formula x1 0 28.86864713930451
+value formula y1 0 -16.798019527362154
+value formula z1 0 7.3636959577099015
+value formula d1 0 7.0
+end
+case distance_30
+why The same at 30 degrees: in the sketch twice as far.
+param what point
+param rule distance
+param wish 7.0
+param origin 30.0 -20.0 10.0
+param normal 1.0 2.0 2.0
+param right 2.0 1.0 -2.0
+param face plane
+param at 40.0 -15.0 0.0
+param way 0.3553418012614795 0.910683602522959 0.21068360252295915
+param side 0.5723090910854332 -0.03375842510349236 -0.819342829953065
+param radius 0.0
+param slope 0.0
+param start 3.0 4.0
+param rail 3.0 4.0 1.0 0.25
+kind numbers
+cannot openscad OpenSCAD has no sketches and measures no distance
+value opencascade x1 0 25.754385964912252
+value opencascade y1 0 -19.912280701754383
+value opencascade z1 0 12.035087719298279
+value opencascade d1 0 7.000000000000002
+value formula x1 0 25.754385964912256
+value formula y1 0 -19.912280701754383
+value formula z1 0 12.035087719298277
+value formula d1 0 7.0
+end
+case distance_5
+why At 5 degrees, 1 mm from the face is 11.5 mm in the sketch.
+param what point
+param rule distance
+param wish 1.0
+param origin 30.0 -20.0 10.0
+param normal 1.0 2.0 2.0
+param right 2.0 1.0 -2.0
+param face plane
+param at 40.0 -15.0 0.0
+param way 0.3436856650636029 0.722233627226269 0.6002155873795476
+param side 0.6442712997412503 0.28366625127629713 -0.7102449930950393
+param radius 0.0
+param slope 0.0
+param start 3.0 4.0
+param rail 3.0 4.0 1.0 0.25
+kind numbers
+cannot openscad OpenSCAD has no sketches and measures no distance
+value opencascade x1 0 27.084010572454407
+value opencascade y1 0 -18.582656094212243
+value opencascade z1 0 10.040650807985052
+value opencascade d1 0 1.0000000000000009
+value formula x1 0 27.084010572454403
+value formula y1 0 -18.582656094212247
+value formula z1 0 10.040650807985058
+value formula d1 0 1.0
+end
+case line_distance_60
+why A line 2 mm from a plane at 60 degrees.
+param what line
+param rule distance
+param wish 2.0
+param origin 30.0 -20.0 10.0
+param normal 1.0 2.0 2.0
+param right 2.0 1.0 -2.0
+param face plane
+param at 40.0 -15.0 0.0
+param way 0.2821367205045919 0.9106836025229591 -0.30175196277525496
+param side 0.6534321339919155 -0.4127063403143791 -0.6345864188044708
+param radius 0.0
+param slope 0.0
+param start -2.0 1.0
+param start2 5.0 9.0
+param rail -2.0 1.0 1.0 0.1
+param rail2 -2.0 12.0 1.0 -0.2
+kind numbers
+cannot openscad OpenSCAD has no sketches and measures no distance
+value opencascade x1 0 35.45855738830798
+value opencascade y1 0 -15.027628407794637
+value opencascade z1 0 2.298349713640645
+value opencascade d1 0 1.9999999999999987
+value opencascade x2 0 25.47913598812722
+value opencascade y2 0 -11.463549336301508
+value opencascade z2 0 3.723981342237899
+value opencascade d2 0 2.0000000000000004
+value formula x1 0 35.45855738830798
+value formula y1 0 -15.027628407794637
+value formula z1 0 2.298349713640647
+value formula d1 0 2.0
+value formula x2 0 25.47913598812722
+value formula y2 0 -11.463549336301508
+value formula z2 0 3.723981342237899
+value formula d2 0 2.0
+end
+case line_distance_30
+why A line 4.5 mm from a plane at 30 degrees, on the other side.
+param what line
+param rule distance
+param wish 4.5
+param origin 0.0 0.0 0.0
+param normal 0.0 0.0 1.0
+param right 1.0 0.0 0.0
+param face plane
+param at 15.0 0.0 0.0
+param way 0.39999999999999997 0.29999999999999993 0.8660254037844387
+param side 0.916515138991168 -0.13093073414159537 -0.3779644730092272
+param radius 0.0
+param slope 0.0
+param start 30.0 1.0
+param start2 30.0 9.0
+param rail -2.0 1.0 1.0 0.1
+param rail2 -2.0 12.0 1.0 -0.2
+kind numbers
+cannot openscad OpenSCAD has no sketches and measures no distance
+value opencascade x1 0 23.58139534883721
+value opencascade y1 0 3.558139534883723
+value opencascade z1 0 0.0
+value opencascade d1 0 4.5
+value opencascade x2 0 20.647058823529402
+value opencascade y2 0 7.4705882352941355
+value opencascade z2 0 0.0
+value opencascade d2 0 4.500000000000001
+value formula x1 0 23.58139534883721
+value formula y1 0 3.558139534883723
+value formula z1 0 0.0
+value formula d1 0 4.5
+value formula x2 0 20.647058823529402
+value formula y2 0 7.4705882352941355
+value formula z2 0 0.0
+value formula d2 0 4.5
+end
+case on_cylinder_upright
+why A point on a cylinder whose axis stands upright: a circle.
+param what point
+param rule on
+param wish 0.0
+param origin 30.0 -20.0 10.0
+param normal 1.0 2.0 2.0
+param right 2.0 1.0 -2.0
+param face cylinder
+param at 30.0 -15.0 5.0
+param way 0.3333333333333333 0.6666666666666666 0.6666666666666666
+param side 0.6666666666666666 0.3333333333333333 -0.6666666666666666
+param radius 6.0
+param slope 0.0
+param start 3.0 4.0
+param rail 3.0 4.0 1.0 0.25
+kind numbers
+cannot openscad OpenSCAD has no sketches and measures no distance
+value opencascade x1 0 27.491256155465564
+value opencascade y1 0 -18.175410511201086
+value opencascade z1 0 9.429782433468313
+value opencascade d1 0 1.7852165294699933e-14
+value formula x1 0 27.491256155465575
+value formula y1 0 -18.175410511201076
+value formula z1 0 9.4297824334683
+value formula d1 0 0.0
+end
+case on_cylinder_slanted
+why A point on a slanted cylinder: an ellipse.
+param what point
+param rule on
+param wish 0.0
+param origin 30.0 -20.0 10.0
+param normal 1.0 2.0 2.0
+param right 2.0 1.0 -2.0
+param face cylinder
+param at 31.0 -13.0 7.0
+param way 0.5962847939999438 0.7453559924999298 0.2981423969999719
+param side 0.447213595499958 5.551115123125783e-17 -0.8944271909999159
+param radius 6.0
+param slope 0.0
+param start 3.0 4.0
+param rail 3.0 4.0 1.0 0.25
+kind numbers
+cannot openscad OpenSCAD has no sketches and measures no distance
+value opencascade x1 0 26.511872972360287
+value opencascade y1 0 -19.154793694306356
+value opencascade z1 0 10.898857208126229
+value opencascade d1 0 1.637720085286689e-14
+value formula x1 0 26.511872972360297
+value formula y1 0 -19.15479369430635
+value formula z1 0 10.898857208126216
+value formula d1 0 0.0
+end
+case on_cone
+why A point on a cone: a circle.
+param what point
+param rule on
+param wish 0.0
+param origin 30.0 -20.0 10.0
+param normal 1.0 2.0 2.0
+param right 2.0 1.0 -2.0
+param face cone
+param at 30.0 -15.0 5.0
+param way 0.3333333333333333 0.6666666666666666 0.6666666666666666
+param side 0.6666666666666666 0.3333333333333333 -0.6666666666666666
+param radius 6.0
+param slope 17.0
+param start 3.0 4.0
+param rail 3.0 4.0 1.0 0.25
+kind numbers
+cannot openscad OpenSCAD has no sketches and measures no distance
+value opencascade x1 0 27.491256155465564
+value opencascade y1 0 -18.175410511201086
+value opencascade z1 0 9.429782433468315
+value opencascade d1 0 2.07157025572446e-14
+value formula d1 0 0.0
+end
+case on_ball
+why A point on a ball.
+param what point
+param rule on
+param wish 0.0
+param origin 30.0 -20.0 10.0
+param normal 1.0 2.0 2.0
+param right 2.0 1.0 -2.0
+param face sphere
+param at 30.666666666666668 -15.666666666666668 11.333333333333334
+param way 0.5962847939999438 0.7453559924999298 0.2981423969999719
+param side 0.447213595499958 5.551115123125783e-17 -0.8944271909999159
+param radius 7.0
+param slope 0.0
+param start 3.0 4.0
+param rail 3.0 4.0 1.0 0.25
+kind numbers
+cannot openscad OpenSCAD has no sketches and measures no distance
+value opencascade x1 0 30.85249550683679
+value opencascade y1 0 -14.814171159829886
+value opencascade z1 0 4.387923406411485
+value opencascade d1 0 3.040633126371917e-14
+value formula x1 0 30.85249550683677
+value formula y1 0 -14.814171159829906
+value formula z1 0 4.387923406411513
+value formula d1 0 0.0
+end
+case beside_cylinder
+why A point 1.5 mm outside a slanted cylinder.
+param what point
+param rule beside
+param wish 1.5
+param origin 30.0 -20.0 10.0
+param normal 1.0 2.0 2.0
+param right 2.0 1.0 -2.0
+param face cylinder
+param at 31.0 -13.0 7.0
+param way 0.5962847939999438 0.7453559924999298 0.2981423969999719
+param side 0.447213595499958 5.551115123125783e-17 -0.8944271909999159
+param radius 6.0
+param slope 0.0
+param start 3.0 4.0
+param rail 3.0 4.0 1.0 0.25
+kind numbers
+cannot openscad OpenSCAD has no sketches and measures no distance
+value opencascade x1 0 25.697850232893746
+value opencascade y1 0 -19.96881643377289
+value opencascade z1 0 12.119891317326037
+value opencascade d1 0 1.4999999999999993
+value formula x1 0 25.697850232893746
+value formula y1 0 -19.968816433772894
+value formula z1 0 12.119891317326038
+value formula d1 0 1.5
+end
+case inside_cylinder
+why A point 2 mm inside an upright cylinder.
+param what point
+param rule beside
+param wish -2.0
+param origin 30.0 -20.0 10.0
+param normal 1.0 2.0 2.0
+param right 2.0 1.0 -2.0
+param face cylinder
+param at 30.0 -15.0 5.0
+param way 0.3333333333333333 0.6666666666666666 0.6666666666666666
+param side 0.6666666666666666 0.3333333333333333 -0.6666666666666666
+param radius 6.0
+param slope 0.0
+param start 3.0 4.0
+param rail 3.0 4.0 1.0 0.25
+kind numbers
+cannot openscad OpenSCAD has no sketches and measures no distance
+value opencascade x1 0 28.46619150465746
+value opencascade y1 0 -17.200475162009198
+value opencascade z1 0 7.9673794096804755
+value opencascade d1 0 2.000000000000002
+value formula x1 0 28.46619150465746
+value formula y1 0 -17.200475162009198
+value formula z1 0 7.967379409680475
+value formula d1 0 2.0
+end
+case beside_cone
+why A point 1.5 mm outside a cone.
+param what point
+param rule beside
+param wish 1.5
+param origin 30.0 -20.0 10.0
+param normal 1.0 2.0 2.0
+param right 2.0 1.0 -2.0
+param face cone
+param at 30.0 -15.0 5.0
+param way 0.3333333333333333 0.6666666666666666 0.6666666666666666
+param side 0.6666666666666666 0.3333333333333333 -0.6666666666666666
+param radius 6.0
+param slope 17.0
+param start 3.0 4.0
+param rail 3.0 4.0 1.0 0.25
+kind numbers
+cannot openscad OpenSCAD has no sketches and measures no distance
+value opencascade x1 0 26.728424666948722
+value opencascade y1 0 -18.938241999717924
+value opencascade z1 0 10.574029666243579
+value opencascade d1 0 1.499999999999996
+value formula d1 0 1.5
+end
+case beside_ball
+why A point 3 mm outside a ball.
+param what point
+param rule beside
+param wish 3.0
+param origin 30.0 -20.0 10.0
+param normal 1.0 2.0 2.0
+param right 2.0 1.0 -2.0
+param face sphere
+param at 30.666666666666668 -15.666666666666668 11.333333333333334
+param way 0.5962847939999438 0.7453559924999298 0.2981423969999719
+param side 0.447213595499958 5.551115123125783e-17 -0.8944271909999159
+param radius 7.0
+param slope 0.0
+param start 3.0 4.0
+param rail 3.0 4.0 1.0 0.25
+kind numbers
+cannot openscad OpenSCAD has no sketches and measures no distance
+value opencascade x1 0 32.54621759361043
+value opencascade y1 0 -13.12044907305626
+value opencascade z1 0 1.84734027625103
+value opencascade d1 0 2.9999999999999996
+value formula x1 0 32.54621759361043
+value formula y1 0 -13.12044907305626
+value formula z1 0 1.84734027625103
+value formula d1 0 3.0
+end
+case parallel_holds
+why A plane parallel to the sketch: the wished distance is the one that it has.
+param what point
+param rule distance
+param wish 6.0
+param origin 30.0 -20.0 10.0
+param normal 1.0 2.0 2.0
+param right 2.0 1.0 -2.0
+param face plane
+param at 31.333333333333332 -14.333333333333334 12.666666666666668
+param way 0.3333333333333333 0.6666666666666666 0.6666666666666666
+param side 0.6666666666666666 0.3333333333333333 -0.6666666666666666
+param radius 0.0
+param slope 0.0
+param start 3.0 4.0
+param rail 3.0 4.0 1.0 0.25
+kind numbers
+cannot openscad OpenSCAD has no sketches and measures no distance
+value opencascade d1 0 6.000000000000001
+value opencascade d2 0 6.000000000000001
+value formula d1 0 6.0
+value formula d2 0 6.0
+end
+case parallel_other
+why A plane parallel to the sketch has one distance: another one is refused.
+param what point
+param rule distance
+param wish 5.0
+param origin 30.0 -20.0 10.0
+param normal 1.0 2.0 2.0
+param right 2.0 1.0 -2.0
+param face plane
+param at 31.333333333333332 -14.333333333333334 12.666666666666668
+param way 0.3333333333333333 0.6666666666666666 0.6666666666666666
+param side 0.6666666666666666 0.3333333333333333 -0.6666666666666666
+param radius 0.0
+param slope 0.0
+param start 3.0 4.0
+param rail 3.0 4.0 1.0 0.25
+kind refused
+refused the sketch is 6 mm from the face everywhere
+end
+case square_to_slanted
+why No line of the sketch is square to a plane that leans.
+param what line
+param rule square
+param wish 0.0
+param origin 0.0 0.0 0.0
+param normal 0.0 0.0 1.0
+param right 1.0 0.0 0.0
+param face plane
+param at 15.0 0.0 0.0
+param way 0.5142300877492315 0.3856725658119236 0.7660444431189781
+param side 0.8576522703598572 -0.23124108011364905 -0.45930397996801137
+param radius 0.0
+param slope 0.0
+param start -2.0 1.0
+param start2 5.0 2.5
+param rail 5.0 2.5 0.3 1.0
+kind refused
+refused the normal of the face leaves the plane of the sketch
+end

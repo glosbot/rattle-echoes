@@ -37,6 +37,7 @@ pub(crate) const GROUP: Group = Group {
                 "fixed in place",
                 "a point on a spline",
                 "a circle tangent to an ellipse or a spline between its ends",
+                "to a face: point on a face, line on a plane, line parallel to a plane, square to a face",
                 "a line tangent to an ellipse or a spline",
                 "middle of a line, an arc, a piece of an ellipse or a spline",
                 "smooth: equal curvature",
@@ -53,7 +54,7 @@ pub(crate) const GROUP: Group = Group {
                 "ring of copies",
                 "offset of lines and arcs",
             ],
-            missing: &["to a face: point on a face, line on a plane, line parallel to a plane, square to a face"],
+            missing: &[],
             examples: constraints::EXAMPLES,
         },
         Operation {
@@ -69,6 +70,7 @@ pub(crate) const GROUP: Group = Group {
                 "the two radii of an ellipse",
                 "gap between circles, distance to a tangent, diameter across an axis, distance of an offset",
                 "only measuring (driven)",
+                "from a point or a line to a face",
                 "length of any curve",
                 "shortest distance to a curve",
                 "longest distance to a curve",
@@ -76,7 +78,7 @@ pub(crate) const GROUP: Group = Group {
                 "angle at a corner",
                 "diameter across an axis",
             ],
-            missing: &["from a point or a line to a face"],
+            missing: &[],
             examples: dimensions::EXAMPLES,
         },
         Operation {

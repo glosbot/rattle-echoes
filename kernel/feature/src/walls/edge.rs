@@ -4,7 +4,7 @@
 //! Where two moved faces meet.
 
 use super::face::{Face, Look};
-use super::{LOOKS, Rail, SAME, SMOOTH, at, fit, missing};
+use super::{LOOKS, Rail, SAME, SMOOTH, at, fit, lean, missing};
 use body::{Edge, Topology};
 use geom::Segment;
 use num::{Error, Result, Vec3, solve};
@@ -87,6 +87,11 @@ impl<'a> Meeting<'a> {
         Ok(Meeting { rail: Rail { curve: &edge.curve }, beside: beside(edge, faces)?, smooth, last: Cell::new(None) })
     }
 
+    /// An edge as only one of its faces moves it: along the normals of that face.
+    pub fn of(edge: &'a Edge, face: &'a Face<'a>) -> Meeting<'a> {
+        Meeting { rail: Rail { curve: &edge.curve }, beside: [face, face], smooth: true, last: Cell::new(None) }
+    }
+
     /// The place where the moved faces meet, in the plane across the edge at a parameter.
     pub fn place(&self, t: f64) -> Result<Vec3> {
         let (from, way) = self.rail.at(t).ok_or_else(|| Error::broken("an edge stands still"))?;
@@ -158,6 +163,45 @@ impl<'a> Meeting<'a> {
         Some(Vec3::new(step[0], step[1], step[2]))
     }
 
+    /// The one face at a free border.
+    pub fn own(&self) -> Option<&'a Face<'a>> {
+        let [a, b] = self.beside;
+        std::ptr::eq(a, b).then_some(a)
+    }
+
+    /// The place on the moved face, or on two that go on into each other, that lies nearest to a place beside it.
+    pub fn onto(&self, mut place: Vec3) -> Result<Vec3> {
+        let mut last = self.last.get();
+        let mut far = 0.0f64;
+        for _ in 0..40 {
+            let look = |i: usize| {
+                let face = self.beside[i];
+                face.look(place, 1.0, last.as_ref().map(|last| &last[i])).ok_or_else(|| no_normal(face, place))
+            };
+            let looks = [look(0)?, look(1)?];
+            last = Some(looks);
+            let [a, b] = looks;
+            let up = (a.normal + b.normal).unit().ok_or_else(|| no_normal(self.beside[0], place))?;
+            let above = (a.above + b.above) / 2.0;
+            far = a.above.abs().max(b.above.abs());
+            place = place - up * above;
+            if above.abs() < 1e-12 * (1.0 + place.length()) {
+                break;
+            }
+        }
+        if far > SAME {
+            let [a, b] = self.beside;
+            return Err(missing(&format!(
+                "a wall at a corner in which two smooth edges meet a sharp one and that falls apart, near {}: beside \
+                 their edge {} and {} are {far:.6} mm apart",
+                at(place),
+                a.name,
+                b.name
+            )));
+        }
+        Ok(place)
+    }
+
     /// The curve in which they meet, between two corners. `closed` says that both are one.
     pub fn curve(&self, ends: [Vec3; 2], closed: bool) -> Result<Segment> {
         let old = self.rail.curve;
@@ -176,21 +220,26 @@ impl<'a> Meeting<'a> {
         if self.beside.iter().all(|face| face.out == 0.0) && start == old.start && end == old.end {
             return Ok(old.clone());
         }
-        // Two borders that come to a sharp edge at a slant pass through the new edge in two places
-        let [a, b] = self.beside;
-        if std::ptr::eq(a, b) && !closed {
-            for (t, end) in [(start, ends[0]), (end, ends[1])] {
-                if (self.place(t)? - end).length() > SAME {
-                    let old = self.rail.at(if t == start { old.start } else { old.end });
-                    let near = at(old.ok_or_else(lost)?.0);
-                    return Err(missing(&format!(
-                        "{} moved with a free border that comes to a sharp edge at a slant, at {near}",
-                        a.name
-                    )));
-                }
-            }
+        if (self.smooth || self.own().is_some()) && !closed {
+            return lean::border(self, [start, end], ends);
         }
         fit::curve(self, [start, end], ends, closed)
+    }
+}
+
+impl Meeting<'_> {
+    /// How far a free border goes astray, in millimetres, because its curve does not run quite square to the normals of
+    /// its face. Such a curve is exact in its places only, and its direction errs a hundred times as much.
+    fn lean(&self) -> f64 {
+        let [face, other] = self.beside;
+        if !std::ptr::eq(face, other) {
+            return 0.0;
+        }
+        let leans = self.rail.looks().filter_map(|t| {
+            let (place, way) = self.rail.at(t)?;
+            Some((face.look(place, 0.0, None)?.normal.dot(way) * face.out).abs())
+        });
+        leans.fold(0.0, f64::max)
     }
 }
 
@@ -208,6 +257,6 @@ impl fit::Trace for Meeting<'_> {
     }
 
     fn jump(&self) -> f64 {
-        self.rail.kink() * self.beside.iter().map(|face| face.out.abs()).fold(0.0, f64::max)
+        self.rail.kink() * self.beside.iter().map(|face| face.out.abs()).fold(0.0, f64::max) + self.lean()
     }
 }

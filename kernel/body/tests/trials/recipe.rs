@@ -29,6 +29,11 @@ use std::sync::Arc;
 /// | `letter` | height, how many corners the outer border has, those, then those of a hole, all counter-clockwise |
 /// | `slot` | height, radius of the ends, distance between their middles along x |
 /// | `spline` | height, then x and y of the points that pull a closed curve of degree 3 with a corner at the first |
+/// | `sector` | height, inner and outer radius, the angles in degrees where it begins and ends |
+/// | `strip` | height, count of pull points, where the piece begins and ends on their curve, x and y of the points that
+/// pull an open curve of degree 3, then corners from the end of the piece back to its start |
+///
+/// The judges do not know `sector` and `strip` yet; only the second list of families uses them.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Solid {
     pub kind: String,
@@ -123,6 +128,8 @@ impl Solid {
             }
             "slot" => raise(shapes, &[slot(n[1], n[2])], n[0]),
             "spline" => raise(shapes, &[closed(&corners(&n[1..]))], n[0]),
+            "sector" => raise(shapes, &[sector(n[1], n[2], n[3], n[4])], n[0]),
+            "strip" => raise(shapes, &[strip(&n[1..])], n[0]),
             other => Err(Error::refused(format!("a solid of the kind {other}"))),
         }
     }
@@ -158,12 +165,79 @@ fn slot(r: f64, long: f64) -> Border {
 
 /// Of degree 3, with knots at 0, 1, 2 ..., from the first point through the pull of the others back to the first.
 fn closed(pull: &[[f64; 2]]) -> Border {
-    let mut points: Vec<Vec3> = pull.iter().map(|p| Vec3::new(p[0], p[1], 0.0)).collect();
-    points.push(points[0]);
+    let mut pull = pull.to_vec();
+    pull.push(pull[0]);
+    let spans = pull.len() - 3;
+    vec![(0, Segment { curve: open(&pull), start: 0.0, end: spans as f64 })]
+}
+
+/// Of degree 3, with knots at 0, 1, 2 ..., from the first pull point to the last.
+pub fn open(pull: &[[f64; 2]]) -> Curve {
+    let points: Vec<Vec3> = pull.iter().map(|p| Vec3::new(p[0], p[1], 0.0)).collect();
     let spans = points.len() - 3;
     let knots = (0..points.len() + 4).map(|i| i.saturating_sub(3).min(spans) as f64).collect();
-    let curve = Curve::Spline(Arc::new(Spline { degree: 3, knots, points, weights: Vec::new() }));
-    vec![(0, Segment { curve, start: 0.0, end: spans as f64 })]
+    Curve::Spline(Arc::new(Spline { degree: 3, knots, points, weights: Vec::new() }))
+}
+
+/// A piece of a ring-shaped area around the origin.
+fn sector(r: f64, outer: f64, from: f64, to: f64) -> Border {
+    let [from, to] = [from, to].map(f64::to_radians);
+    let at = |r: f64, a: f64| [r * a.cos(), r * a.sin()];
+    let arc = |radius: f64, start: f64, end: f64| Segment {
+        curve: Curve::Circle { frame: Frame::WORLD, radius },
+        start,
+        end,
+    };
+    let parts =
+        [line(at(r, from), at(outer, from)), arc(outer, from, to), line(at(outer, to), at(r, to)), arc(r, to, from)];
+    parts.into_iter().enumerate().map(|(i, part)| (i as u32, part)).collect()
+}
+
+/// The piece of an open curve and straight lines from its end over the corners back to its start. The numbers are those
+/// of a `strip` without the height.
+fn strip(n: &[f64]) -> Border {
+    let count = n[0] as usize;
+    let (pull, back) = n[3..].split_at(2 * count);
+    let curve = open(&corners(pull));
+    let flat = |t: f64| {
+        let p = curve.point(t);
+        [p.x, p.y]
+    };
+    let mut way = vec![flat(n[2])];
+    way.extend(corners(back));
+    way.push(flat(n[1]));
+    let mut parts = vec![Segment { curve: curve.clone(), start: n[1], end: n[2] }];
+    parts.extend(way.windows(2).map(|two| line(two[0], two[1])));
+    if strip_area(n) < 0.0 {
+        parts.reverse();
+        parts = parts.iter().map(Segment::reversed).collect();
+    }
+    parts.into_iter().enumerate().map(|(i, part)| (i as u32, part)).collect()
+}
+
+/// The area of a strip by Green's formula, positive when its border runs counter-clockwise. Along the curve x dy - y dx
+/// is a polynomial of degree 5 between knots, which three points of Gauss give exactly.
+fn strip_area(n: &[f64]) -> f64 {
+    let count = n[0] as usize;
+    let (pull, back) = n[3..].split_at(2 * count);
+    let curve = open(&corners(pull));
+    let (start, end) = (n[1], n[2]);
+    let mut twice = 0.0;
+    let mut from = start;
+    while from < end {
+        let to = (from.floor() + 1.0).min(end);
+        let (middle, half) = ((from + to) / 2.0, (to - from) / 2.0);
+        for (place, weight) in [(-(0.6f64.sqrt()), 5.0 / 9.0), (0.0, 8.0 / 9.0), (0.6f64.sqrt(), 5.0 / 9.0)] {
+            let [p, d, _] = curve.derivatives(middle + half * place);
+            twice += weight * half * (p.x * d.y - p.y * d.x);
+        }
+        from = to;
+    }
+    let mut way = vec![curve.point(end)];
+    way.extend(corners(back).iter().map(|c| Vec3::new(c[0], c[1], 0.0)));
+    way.push(curve.point(start));
+    twice += way.windows(2).map(|w| w[0].x * w[1].y - w[0].y * w[1].x).sum::<f64>();
+    twice / 2.0
 }
 
 /// What an operation does with the solids: the first against the others, or all of them.
@@ -259,6 +333,8 @@ pub fn volume(solid: &Solid) -> Option<f64> {
             n[0] * (area(outer) - area(hole))
         }
         "slot" => n[0] * (PI * n[1] * n[1] + 2.0 * n[1] * n[2]),
+        "sector" => n[0] * (n[2] * n[2] - n[1] * n[1]) * (n[4] - n[3]).to_radians() / 2.0,
+        "strip" => n[0] * strip_area(&n[1..]).abs(),
         _ => return None,
     })
 }
@@ -284,6 +360,15 @@ pub fn depth(solid: &Solid, p: Vec3) -> Option<f64> {
             within(n[0], beside(&corners(outer), flat).min(-beside(&corners(hole), flat)))
         }
         "slot" => within(n[0], n[1] - (p.x - p.x.clamp(0.0, n[2])).hypot(p.y)),
+        "sector" => {
+            // How far the angle is from the nearer of the two flat sides; the distance to a side is at least this.
+            let angle = (p.y.atan2(p.x).to_degrees() - n[3]).rem_euclid(360.0);
+            let span = n[4] - n[3];
+            let inside = angle <= span;
+            let off = if inside { angle.min(span - angle) } else { (angle - span).min(360.0 - angle) };
+            let side = out * off.min(90.0).to_radians().sin() * if inside { 1.0 } else { -1.0 };
+            within(n[0], side.min(out - n[1]).min(n[2] - out))
+        }
         _ => return None,
     })
 }
